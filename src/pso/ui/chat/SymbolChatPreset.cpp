@@ -270,7 +270,7 @@ void SymbolChatPreset::set_symbol_index(s32 symbol_index) {
     flags |= 1;
 }
 
-void SymbolChatPreset::set_flag_bit9(s32 enable) {
+void SymbolChatPreset::set_capture_allowed(s32 enable) {
     s32 bit = enable;
     if (bit != 0) {
         bit = 1;
@@ -286,7 +286,7 @@ void SymbolChatPreset::set_entry_name(const char *text) {
     flags |= 1;
 }
 
-int is_preset_flag_bit9_set(const SymbolChatPreset *preset) {
+int is_preset_capture_allowed(const SymbolChatPreset *preset) {
     return (preset->payload.appearance & 0x200) != 0;
 }
 

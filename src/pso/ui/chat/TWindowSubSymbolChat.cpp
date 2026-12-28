@@ -33,11 +33,11 @@ void TWindowSubSymbolChatHelp::enable_color_change() {
     feature_flags |= 2;
 }
 
-void TWindowSubSymbolChatHelp::set_flag60_bit1() {
+void TWindowSubSymbolChatHelp::enable_add_part() {
     feature_flags |= 1;
 }
 
-void TWindowSubSymbolChatHelp::clear_help_feature_flag1() {
+void TWindowSubSymbolChatHelp::disable_add_part() {
     feature_flags &= ~1;
 }
 
@@ -71,11 +71,11 @@ s32 TWindowSubSymbolChatPartsSet::get_cursor_pos() {
     return cursor_y;
 }
 
-void SymbolChatPreset::clear_flag_bit2() {
+void SymbolChatPreset::clear_being_edited() {
     flags &= ~0x2;
 }
 
-void SymbolChatPreset::set_flag_bit2() {
+void SymbolChatPreset::set_being_edited() {
     flags |= 2;
 }
 
@@ -131,7 +131,7 @@ SymbolChatPreset *SymbolChatPreset::commit(const SymbolChatPreset *src) {
     return this;
 }
 
-void SymbolChatPreset::set_flag_bit1() {
+void SymbolChatPreset::set_initialized() {
     flags |= 1;
 }
 
@@ -192,7 +192,7 @@ TWindowSubSymbolChat::~TWindowSubSymbolChat() {
     }
     if (option_window != NULL) {
         if (has_window_task_root() && (selected_value == SYMBOL_CHAT_CAPTURE_OPTION)) {
-            selected_preset->set_flag_bit9(option_window->update_selected_item());
+            selected_preset->set_capture_allowed(option_window->update_selected_item());
         }
         option_window->close();
         option_window = NULL;
@@ -234,7 +234,7 @@ TWindowSubSymbolChat::~TWindowSubSymbolChat() {
         symbol_window = NULL;
     }
     if (selected_preset != NULL) {
-        selected_preset->clear_flag_bit2();
+        selected_preset->clear_being_edited();
         selected_preset = NULL;
     }
     if (close_callback != NULL) {
@@ -251,7 +251,7 @@ void TWindowSubSymbolChat::run_task() {
     case SYMBOL_CHAT_INIT:
     case SYMBOL_CHAT_OPEN_PRESET_LIST:
         if (this->selected_preset != NULL) {
-            selected_preset->clear_flag_bit2();
+            selected_preset->clear_being_edited();
             this->selected_preset = NULL;
         }
         if (this->confirm_window != NULL) {
@@ -280,7 +280,7 @@ void TWindowSubSymbolChat::run_task() {
             update_symbol_chat_result(this->selected_list_index);
             this->selected_preset = get_instance();
             this->selected_preset->update_selected_symbol();
-            selected_preset->set_flag_bit2();
+            selected_preset->set_being_edited();
             this->symbol_window->update_visibility();
             this->selected_value = SYMBOL_CHAT_PRESET_SELECTED;
             return;
@@ -440,9 +440,9 @@ void TWindowSubSymbolChat::run_task() {
             this->help_window = new TWindowSubSymbolChatHelp(&symbol_chat_color, &symbol_chat_mirror_mode);
         }
         if (count_instance_empty_slots() > 1) {
-            help_window->set_flag60_bit1();
+            help_window->enable_add_part();
         } else {
-            help_window->clear_help_feature_flag1();
+            help_window->disable_add_part();
         }
         help_window->set_flip_targets(&symbol_chat_flip_u, &symbol_chat_flip_v);
         this->selected_value = SYMBOL_CHAT_FACE_PARTS_LIST;
@@ -577,7 +577,7 @@ void TWindowSubSymbolChat::run_task() {
         }
         help_window->disable_flip();
         help_window->disable_color_change();
-        help_window->clear_help_feature_flag1();
+        help_window->disable_add_part();
         this->selected_value = SYMBOL_CHAT_PARTS_EDIT_LIST;
     case SYMBOL_CHAT_PARTS_EDIT_LIST:
     case SYMBOL_CHAT_DELETE_PARTS_LIST_UNUSED:
@@ -602,7 +602,7 @@ void TWindowSubSymbolChat::run_task() {
         if (parts_set->start_part_move(&symbol_chat_color, &symbol_chat_mirror_mode) != 0) {
             help_window->enable_color_change();
         } else if (count_instance_empty_slots() > 0) {
-            help_window->set_flag60_bit1();
+            help_window->enable_add_part();
         }
         help_window->set_flip_targets(&symbol_chat_flip_u, &symbol_chat_flip_v);
         this->selected_value = SYMBOL_CHAT_MOVE_PARTS_PLACE;
@@ -622,7 +622,7 @@ void TWindowSubSymbolChat::run_task() {
         this->selected_value = SYMBOL_CHAT_DELETE_ALL_PARTS_APPLY;
     case SYMBOL_CHAT_DELETE_ALL_PARTS_APPLY:
         this->selected_preset->clear_entries();
-        selected_preset->set_flag_bit2();
+        selected_preset->set_being_edited();
         this->symbol_window->update_visibility();
         this->selected_value = SYMBOL_CHAT_OPEN_MAIN_MENU;
         return;
@@ -658,8 +658,8 @@ void TWindowSubSymbolChat::run_task() {
         this->selected_value = SYMBOL_CHAT_USE_CAPTURE_APPLY;
     case SYMBOL_CHAT_USE_CAPTURE_APPLY:
         this->selected_preset->commit(get_symbol_chat_receive_buffer());
-        this->selected_preset->set_flag_bit1();
-        selected_preset->set_flag_bit2();
+        this->selected_preset->set_initialized();
+        selected_preset->set_being_edited();
         this->selected_preset->set_entry_name(TWindowSubStatusDisp::get_message_10(TEXT_MENU_CAPTURED_SYMBOL_NAME));
         this->symbol_window->update_visibility();
         this->selected_value = SYMBOL_CHAT_OPEN_MAIN_MENU;
@@ -712,7 +712,7 @@ void TWindowSubSymbolChat::run_task() {
         this->selected_value = SYMBOL_CHAT_CAPTURE_OPTION;
     case SYMBOL_CHAT_CAPTURE_OPTION:
         if (this->option_window->is_cancelled()) {
-            this->selected_preset->set_flag_bit9(this->option_window->update_selected_item());
+            this->selected_preset->set_capture_allowed(this->option_window->update_selected_item());
             this->selected_value = SYMBOL_CHAT_OPEN_MAIN_MENU;
             return;
         }
@@ -922,7 +922,7 @@ TWindowCheckBox *TWindowSubSymbolChat::create_confirm_window() {
     check_box_window->ensure_status_display(TWindowSubStatusDisp::get_message_10(TEXT_MENU_CAPTURE));
     check_box_window->add_menu_item(TWindowSubStatusDisp::get_message_10(TEXT_MENU_CAPTURE_TRUE), 1);
     check_box_window->add_menu_item(TWindowSubStatusDisp::get_message_10(TEXT_MENU_CAPTURE_FALSE), 0);
-    if (is_preset_flag_bit9_set(selected_preset)) {
+    if (is_preset_capture_allowed(selected_preset)) {
         check_box_window->set_selected_index(0);
     } else {
         check_box_window->set_selected_index(1);

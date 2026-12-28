@@ -329,7 +329,7 @@ void TObjWarpBoss::update_warp_dialogs() {
                 yes_no_window->set_menu_selected_index(1);
                 yes_no_window->set_choice_cursor_ignores_main_stick();
                 TWindowCtrl::begin_client_keyboard_hold(local_client_id);
-                request_active_window_close();
+                disable_chat_dpad_shortcuts();
                 TWindowCtrl::suppress_slot(local_client_id);
             }
         }
@@ -357,7 +357,7 @@ void TObjWarpBoss::update_warp_dialogs() {
                 player_list_window->dispatch_without_flags(player_names[i], i);
             }
         }
-        request_active_window_close();
+        disable_chat_dpad_shortcuts();
     }
     if (player_list_window != 0) {
         for (j = 0; j < player_count; j++) {
@@ -596,7 +596,7 @@ void TObjWarpBoss::warp_boss_handle_window() {
                     menu_window->align_menu_entry_positions();
                 }
                 TWindowCtrl::begin_client_keyboard_hold(local_client_id);
-                request_active_window_close();
+                disable_chat_dpad_shortcuts();
                 TWindowCtrl::suppress_slot(local_client_id);
             }
         } else {
@@ -605,7 +605,7 @@ void TObjWarpBoss::warp_boss_handle_window() {
                 menu_window = NULL;
             }
             TWindowCtrl::end_client_keyboard_hold(local_client_id);
-            TWindowCtrl::clear_flag();
+            TWindowCtrl::enable_chat_dpad_shortcuts();
             TWindowCtrl::unsuppress_slot(local_client_id);
         }
         if (player_on_dest_floor == 0) {
@@ -618,7 +618,7 @@ void TObjWarpBoss::warp_boss_handle_window() {
             menu_window = NULL;
         }
         TWindowCtrl::end_client_keyboard_hold(local_client_id);
-        TWindowCtrl::clear_flag();
+        TWindowCtrl::enable_chat_dpad_shortcuts();
         TWindowCtrl::unsuppress_slot(local_client_id);
         break;
     }
@@ -694,7 +694,7 @@ void TObjWarpBoss::close_windows() {
         player_list_window = NULL;
     }
     TWindowCtrl::end_client_keyboard_hold(local_client_id);
-    TWindowCtrl::clear_flag();
+    TWindowCtrl::enable_chat_dpad_shortcuts();
     TWindowCtrl::unsuppress_slot(local_client_id);
 }
 

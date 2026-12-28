@@ -223,7 +223,7 @@ void TObjCityMainWarpChallenge::update_warp_dialogs() {
                 this->yes_no_window->set_menu_selected_index(1);
                 this->yes_no_window->set_choice_cursor_ignores_main_stick();
                 TWindowCtrl::begin_client_keyboard_hold(local_client_id);
-                request_active_window_close();
+                disable_chat_dpad_shortcuts();
                 TWindowCtrl::suppress_slot(local_client_id);
             }
         }
@@ -250,7 +250,7 @@ void TObjCityMainWarpChallenge::update_warp_dialogs() {
                 this->player_list_window->dispatch_without_flags(this->player_names[i], i);
             }
         }
-        request_active_window_close();
+        disable_chat_dpad_shortcuts();
     }
     if (this->player_list_window != 0) {
         for (j = 0; j < this->player_count; j++) {
@@ -485,7 +485,7 @@ void TObjCityMainWarpChallenge::update_warp_window() {
                     menu_window->align_menu_entry_positions();
                 }
                 TWindowCtrl::begin_client_keyboard_hold(local_client_id);
-                request_active_window_close();
+                disable_chat_dpad_shortcuts();
                 TWindowCtrl::suppress_slot(local_client_id);
             }
         } else {
@@ -494,7 +494,7 @@ void TObjCityMainWarpChallenge::update_warp_window() {
                 menu_window = NULL;
             }
             TWindowCtrl::end_client_keyboard_hold(local_client_id);
-            TWindowCtrl::clear_flag();
+            TWindowCtrl::enable_chat_dpad_shortcuts();
             TWindowCtrl::unsuppress_slot(local_client_id);
         }
         if (player_on_dest_floor == 0) {
@@ -507,7 +507,7 @@ void TObjCityMainWarpChallenge::update_warp_window() {
             menu_window = NULL;
         }
         TWindowCtrl::end_client_keyboard_hold(local_client_id);
-        TWindowCtrl::clear_flag();
+        TWindowCtrl::enable_chat_dpad_shortcuts();
         TWindowCtrl::unsuppress_slot(local_client_id);
         break;
     }
@@ -572,7 +572,7 @@ void TObjCityMainWarpChallenge::close_windows() {
         player_list_window = NULL;
     }
     TWindowCtrl::end_client_keyboard_hold(local_client_id);
-    TWindowCtrl::clear_flag();
+    TWindowCtrl::enable_chat_dpad_shortcuts();
     TWindowCtrl::unsuppress_slot(local_client_id);
 }
 

@@ -11,7 +11,7 @@
 #include <string.h>
 #include "pso/system/GameModeQueries.h"
 
-int TWindowItemTeamStatus::get_flag_4_bit() {
+int TWindowItemTeamStatus::has_content() {
     return (this->flags & 0x4) != 0;
 }
 
@@ -42,7 +42,7 @@ void TWindowItemTeamStatus::render(WindowDrawContext *context) {
     f32 y;
     ItemListPosition pos;
     static const char *separator = "/";
-    if (get_flag_4_bit() == 0) {
+    if (has_content() == 0) {
         return;
     }
     y = win->inner_y + this->y;

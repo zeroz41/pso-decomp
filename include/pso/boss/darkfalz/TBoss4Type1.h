@@ -68,7 +68,7 @@ struct TBoss4Type1 : public TObjEnemy {
     void update_attack_countdown();
     void update_state();
     void set_motion_for_state();
-    void tick_countdown_set_state7();
+    void tick_countdown_to_hakiend();
     void update_spawn_uro();
     void start_motion_for_index();
     void tick_dead_timer();

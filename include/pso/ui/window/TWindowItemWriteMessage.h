@@ -25,9 +25,9 @@ public:
     void set_text(const char *label_text, const char *string, s32 id);
     void set_text(const char *label_text, s32 id);
     s32 get_entry_id();
-    int is_flag_4_set();
-    // TWindowItemWriteMessage's copy of TWindowItem::is_flag80_set (next to get_entry_id).
-    int is_flag80_set();
+    int has_content();
+    // TWindowItemWriteMessage's copy of TWindowItem::is_grayed_out (next to get_entry_id).
+    int is_grayed_out();
 };
 
 LAYOUT_ASSERT(TWindowItemWriteMessage_size, sizeof(TWindowItemWriteMessage) == 0x28);

@@ -576,7 +576,7 @@ void TCMCharacter::draw_creation_figure() {
             set_texture_list(&char_select_current_entry->hair_textures.textures.list);
             TObjPlayer::draw_part_model(v);
             pop_matrix();
-            TCharaMaking::clear_flag_bit0();
+            TCharaMaking::disable_making();
         }
         v = creation_hair_model_parts[char_select_current_entry->hair].model;
         if (v != 0) {
@@ -585,7 +585,7 @@ void TCMCharacter::draw_creation_figure() {
             set_texture_list(&char_select_current_entry->hair_textures.textures.list);
             TCharaMaking::setup_from_data(v, creation_player_character);
             pop_matrix();
-            TCharaMaking::clear_flag_bit0();
+            TCharaMaking::disable_making();
         }
         pop_matrix();
         end_effect_render();

@@ -596,7 +596,7 @@ void impose_battle_player_hold(int client, s32 local) {
     }
     if (local != 0) {
         TWindowCtrl::begin_client_keyboard_hold(local_client_id);
-        request_active_window_close();
+        disable_chat_dpad_shortcuts();
         TWindowCtrl::suppress_slot(local_client_id);
     }
 }
@@ -608,7 +608,7 @@ void release_battle_player_hold(int client, s32 local) {
     }
     if (local != 0) {
         TWindowCtrl::end_client_keyboard_hold(local_client_id);
-        TWindowCtrl::clear_flag();
+        TWindowCtrl::enable_chat_dpad_shortcuts();
         TWindowCtrl::unsuppress_slot(local_client_id);
     }
 }

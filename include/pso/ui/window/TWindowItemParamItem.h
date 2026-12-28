@@ -28,14 +28,14 @@ public:
     void set_compare_color(s32 count);
     void set_value(s32 value);
     void set_help_text(const char *str);
-    int is_flag20_set();
-    void set_flag0_bit20();
+    int shows_percent();
+    void set_shows_percent();
     s32 get_value();
 };
 
 LAYOUT_ASSERT(TWindowItemParamItem_size, sizeof(TWindowItemParamItem) == 0x24);
 
-inline void TWindowItemParamItem::set_flag0_bit20() {
+inline void TWindowItemParamItem::set_shows_percent() {
     flags |= 0x20;
 }
 

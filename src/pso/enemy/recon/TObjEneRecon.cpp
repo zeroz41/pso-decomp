@@ -362,7 +362,7 @@ void TObjEneRecon::update_ground_contact_flag() {
     recon_flags &= ~2;
 }
 
-void TObjEneRecon::set_flag2(f32 x, f32 z, f32 r) {
+void TObjEneRecon::move_and_update_ground_contact_flag(f32 x, f32 z, f32 r) {
     if (this->move_with_wall_slide_commit(x, z, r) != NULL) {
         recon_flags |= 2;
         return;
@@ -899,7 +899,7 @@ void TObjEneRecon::state_orbit(s32 reason) {
                 break;
             }
             VecCopy(&velocity, &destination_direction);
-            set_flag2(velocity.x, velocity.z, r);
+            move_and_update_ground_contact_flag(velocity.x, velocity.z, r);
             hover_height = approach_value(hover_height, destination.y + h);
             clamp_min_height();
             t = current_target;
@@ -985,7 +985,7 @@ void TObjEneRecon::state_damage(s32 reason) {
         velocity.x = TObjAction::velocity.x;
         velocity.z = TObjAction::velocity.z;
         v = normalize_vector_xz(&velocity);
-        set_flag2(velocity.x, velocity.z, v);
+        move_and_update_ground_contact_flag(velocity.x, velocity.z, v);
         clamp_min_height();
         TObjAction::velocity.x *= 0.5f;
         TObjAction::velocity.z *= 0.5f;
@@ -1026,7 +1026,7 @@ void TObjEneRecon::state_death(s32 reason) {
         switch (state_step) {
         case DEATH_STEP_FALL:
         case DEATH_STEP_BOUNCE:
-            set_flag2(velocity.x, velocity.z, move_speed);
+            move_and_update_ground_contact_flag(velocity.x, velocity.z, move_speed);
             {
                 Vec v = position;
                 v.y += hover_height;

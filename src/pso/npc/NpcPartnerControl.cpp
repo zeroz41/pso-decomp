@@ -67,10 +67,10 @@ s32 TObjPlayer::get_npc_type() {
     return npc_control.npc_type;
 }
 
-void apply_to_battle_player_slot(u16 client, s16 photon_blast) {
+void use_player_animation(u16 client, s16 anim) {
     TObjPlayer *player;
-    if (photon_blast < 0x10 && (player = get_player_by_client_id(client)) != NULL) {
-        player->try_begin_service_hold_animation(photon_blast);
+    if (anim < 0x10 && (player = get_player_by_client_id(client)) != NULL) {
+        player->try_begin_service_hold_animation(anim);
     }
 }
 

@@ -137,18 +137,18 @@ s32 TAdMultiSelGameModeGC::get_max_difficulty_for_party_level() {
 void TAdMultiSelGameModeGC::run_task() {
     TAdMultiChgGameModeGC::set_default_camera();
     static StateAction tbl[5] = {
-        &TAdMultiSelGameModeGC::run_state_0,        &TAdMultiSelGameModeGC::run_state_1,
-        &TAdMultiSelGameModeGC::run_state_2,        &TAdMultiSelGameModeGC::update_transition_state,
+        &TAdMultiSelGameModeGC::run_init,           &TAdMultiSelGameModeGC::run_cursor,
+        &TAdMultiSelGameModeGC::run_menu,           &TAdMultiSelGameModeGC::update_transition_state,
         &TAdMultiSelGameModeGC::exit_keyboard_mode,
     };
     (this->*tbl[state])();
 }
 
-void TAdMultiSelGameModeGC::run_state_0() {
+void TAdMultiSelGameModeGC::run_init() {
     state = STATE_CURSOR;
 }
 
-void TAdMultiSelGameModeGC::run_state_1() {
+void TAdMultiSelGameModeGC::run_cursor() {
     selection = cursor->selection_index();
     if (prev_selection != selection) {
         guide->set_line(0, get_localized_text_entry(TEXT_GROUP_MULTI_GAME_MODE_SELECT, selection));
@@ -176,7 +176,7 @@ void TAdMultiSelGameModeGC::run_state_1() {
     prev_selection = selection;
 }
 
-void TAdMultiSelGameModeGC::run_state_2() {
+void TAdMultiSelGameModeGC::run_menu() {
     switch (cursor->selection_index()) {
     case MENU_DIFFICULTY:
         if (menu->is_cancelled()) {

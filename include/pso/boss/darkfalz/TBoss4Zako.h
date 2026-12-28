@@ -39,7 +39,7 @@ struct TBoss4Zako : public TObjEnemy {
     s32 is_hunting();
     s32 is_not_sinking();
     void apply_contact_damage();
-    void set_state3();
+    void start_sink();
     void update_rise_state();
     void update_move_to_target_state();
     void update_surround_player_state();

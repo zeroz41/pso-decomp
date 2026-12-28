@@ -36,20 +36,20 @@ void TWindowKeyBoardSoft::set_cursor_ignores_main_stick() {
 }
 
 s32 TWindowChat::closes_after_send() {
-    return (u8)((this->flags & 0x240) != 0);
+    return (u8)((this->flags & (FLAG_PLAYER_HOLD | FLAG_CLOSE_AFTER_SEND)) != 0);
 }
 
-int TWindowChat::is_open() {
-    return this->flags & 0x1;
+int TWindowChat::is_suspended() {
+    return this->flags & FLAG_SUSPENDED;
 }
 
-int TWindowChat::is_mode_bit4() {
-    return (this->flags & 0x10) != 0;
+int TWindowChat::has_submission() {
+    return (this->flags & FLAG_SUBMITTED) != 0;
 }
 
-void TWindowChat::consume_active_flag() {
-    if (is_mode_bit4()) {
-        flags &= ~0x10;
+void TWindowChat::consume_submission() {
+    if (has_submission()) {
+        flags &= ~FLAG_SUBMITTED;
         if (composer != NULL) {
             composer->flush_if_flagged();
         }
@@ -57,27 +57,27 @@ void TWindowChat::consume_active_flag() {
     }
 }
 
-int TWindowChat::is_visible() {
-    return (this->flags & 0x20) != 0;
+int TWindowChat::is_input_cancelled() {
+    return (this->flags & FLAG_INPUT_CANCELLED) != 0;
 }
 
-void TWindowChat::consume_input_active_flag() {
-    if (is_visible()) {
-        flags &= ~0x20;
+void TWindowChat::consume_input_cancelled() {
+    if (is_input_cancelled()) {
+        flags &= ~FLAG_INPUT_CANCELLED;
         open_next_input_window();
     }
 }
 
-int TWindowChat::is_mode_bit6() {
-    return (this->flags & 0x40) != 0;
+int TWindowChat::holds_player() {
+    return (this->flags & FLAG_PLAYER_HOLD) != 0;
 }
 
-void TWindowChat::set_input_active() {
-    this->flags |= 0x20;
+void TWindowChat::set_input_cancelled() {
+    this->flags |= FLAG_INPUT_CANCELLED;
 }
 
-void TWindowChat::set_active_flag() {
-    this->flags |= 0x10;
+void TWindowChat::set_submitted() {
+    this->flags |= FLAG_SUBMITTED;
 }
 
 int TWindowChatSymbolCtrl::is_cancelled() {
@@ -111,7 +111,7 @@ void TWindowKeyBoardBase::reject_blank_text() {
 TWindowChat::TWindowChat(TObject *object, ChatShortcut *result) : TObject(object) {
     m_name = class_name;
     this->inputMode = INPUT_MODE_KEYBOARD;
-    this->flags = 2;
+    this->flags = FLAG_INPUT_CLOSED;
     this->composer = new TWindowKeyBoardBase;
     composer->init_keyboard_text_field(200, 2);
     this->hardKeyboard = new TWindowKeyBoardHard(composer);
@@ -126,8 +126,8 @@ TWindowChat::TWindowChat(TObject *object, ChatShortcut *result) : TObject(object
 TWindowChat::~TWindowChat() {
     TObjPlayer *player = get_player_by_client_id(local_client_id);
     if (player != NULL) {
-        if (!(this->flags & 2)) {
-            if (this->is_mode_bit6()) {
+        if (!(this->flags & FLAG_INPUT_CLOSED)) {
+            if (this->holds_player()) {
                 player->init_parts();
                 TWindowCtrl::end_client_keyboard_hold(local_client_id);
             }
@@ -160,28 +160,28 @@ TWindowChat::~TWindowChat() {
 }
 
 void TWindowChat::run_task() {
-    if (this->is_open()) {
+    if (this->is_suspended()) {
         return;
     }
-    if (this->is_mode_bit4()) {
+    if (this->has_submission()) {
         return;
     }
-    if (this->is_visible()) {
+    if (this->is_input_cancelled()) {
         return;
     }
     this->handle_chat_input();
     this->handle_input();
     if (composer->has_text()) {
-        flags |= 4;
+        flags |= FLAG_HAS_TEXT;
         return;
     }
-    flags &= ~0x4;
+    flags &= ~FLAG_HAS_TEXT;
 }
 
 void TWindowChat::render() {}
 
 void TWindowChat::open_next_input_window() {
-    if (flags & 2) {
+    if (flags & FLAG_INPUT_CLOSED) {
         result->value = CHAT_SHORTCUT_KIND_TEXT;
         copy_vec2(composer->target_position, get_window_layout_position(183));
         composer->tween_ticks = 3;
@@ -217,14 +217,14 @@ void TWindowChat::handle_chat_input() {
     ControllerInputContext *context;
     TObjPlayer *player = get_player_by_client_id(local_client_id);
     if (player != 0) {
-        if (flags & 2) {
+        if (flags & FLAG_INPUT_CLOSED) {
             context = &controller_input_state.controllers[0];
             if (test_pressed_buttons_with_cstick(context, BUTTON_Y) &&
                 !test_held_buttons_with_cstick(context, get_palette_button(local_client_id))) {
-                flags &= ~0x2;
+                flags &= ~FLAG_INPUT_CLOSED;
                 close_all_children();
                 open_next_input_window();
-                if (is_mode_bit6()) {
+                if (holds_player()) {
                     TWindowCtrl::begin_client_keyboard_hold(local_client_id);
                     player->reset_equip_slots();
                 }
@@ -237,9 +237,9 @@ void TWindowChat::handle_chat_input() {
                 composer->reset_input();
             }
             close_all_children();
-            flags |= 2;
+            flags |= FLAG_INPUT_CLOSED;
             open_next_input_window();
-            if (is_mode_bit6()) {
+            if (holds_player()) {
                 player->init_parts();
                 TWindowCtrl::end_client_keyboard_hold(local_client_id);
             }
@@ -259,7 +259,7 @@ void TWindowChat::handle_chat_input() {
 void TWindowChat::handle_input() {
     TObjPlayer *player = get_player_by_client_id(local_client_id);
     if (player != 0) {
-        if (this->flags & 2) {
+        if (this->flags & FLAG_INPUT_CLOSED) {
             this->handle_dpad_shortcuts();
             if (this->submit_keyboard_input() != 0) {
                 this->close_all_children();
@@ -268,34 +268,34 @@ void TWindowChat::handle_input() {
             switch ((s8)this->inputMode) {
             case INPUT_MODE_KEYBOARD:
                 if ((this->submit_keyboard_input() != 0) && (closes_after_send() != 0)) {
-                    if (is_mode_bit6()) {
+                    if (holds_player()) {
                         player->init_parts();
                         TWindowCtrl::end_client_keyboard_hold(local_client_id);
                     }
                     this->close_all_children();
-                    this->flags |= 2;
+                    this->flags |= FLAG_INPUT_CLOSED;
                     return;
                 }
                 break;
             case INPUT_MODE_WORD_SELECT:
                 if ((update_word_select_window() != 0) && (closes_after_send() != 0)) {
-                    if (is_mode_bit6()) {
+                    if (holds_player()) {
                         player->init_parts();
                         TWindowCtrl::end_client_keyboard_hold(local_client_id);
                     }
                     this->close_all_children();
-                    this->flags |= 2;
+                    this->flags |= FLAG_INPUT_CLOSED;
                     return;
                 }
                 break;
             case INPUT_MODE_SYMBOL_CHAT:
                 if ((update_symbol_chat_window() != 0) && (closes_after_send() != 0)) {
-                    if (is_mode_bit6()) {
+                    if (holds_player()) {
                         player->init_parts();
                         TWindowCtrl::end_client_keyboard_hold(local_client_id);
                     }
                     this->close_all_children();
-                    this->flags |= 2;
+                    this->flags |= FLAG_INPUT_CLOSED;
                 }
                 break;
             }
@@ -325,7 +325,7 @@ void TWindowChat::close_all_children() {
 
 void TWindowChat::handle_dpad_shortcuts() {
     ControllerInputContext *pad;
-    if (flags & 8) {
+    if (flags & FLAG_DPAD_SHORTCUTS_OFF) {
         return;
     }
     pad = &controller_input_state.controllers[0];
@@ -368,25 +368,25 @@ void TWindowChat::handle_dpad_shortcuts() {
     }
 }
 
-void TWindowChat::open_input() {
-    if (is_open()) {
-        consume_active_flag();
-        consume_input_active_flag();
+void TWindowChat::resume() {
+    if (is_suspended()) {
+        consume_submission();
+        consume_input_cancelled();
         flags &= 0xFFFE;
-        flags |= 2;
+        flags |= FLAG_INPUT_CLOSED;
         hardKeyboard->resume_input();
         open_next_input_window();
     }
 }
 
-void TWindowChat::update() {
+void TWindowChat::suspend() {
     TObjPlayer *player;
-    if (!is_open()) {
-        this->flags |= 1;
-        consume_active_flag();
-        consume_input_active_flag();
+    if (!is_suspended()) {
+        this->flags |= FLAG_SUSPENDED;
+        consume_submission();
+        consume_input_cancelled();
         player = get_player_by_client_id(local_client_id);
-        if ((player != NULL) && !(this->flags & 2) && is_mode_bit6()) {
+        if ((player != NULL) && !(this->flags & FLAG_INPUT_CLOSED) && holds_player()) {
             if (!TWindowCtrl::has_player_active_menu(local_client_id)) {
                 player->init_parts();
             }
@@ -405,16 +405,16 @@ s32 TWindowChat::submit_keyboard_input() {
     }
     if (kb->is_cancelled()) {
         composer->reset_input();
-        this->set_input_active();
+        this->set_input_cancelled();
         return 1;
     }
     if (!this->composer->is_confirmed()) {
         return 0;
     }
-    this->set_active_flag();
+    this->set_submitted();
     if (composer->has_chosen_chat_shortcut() != 0) {
         *this->result = *get_chat_shortcut((s8)composer->get_active_chat_shortcut());
-        if ((this->result->value == CHAT_SHORTCUT_KIND_SYMBOL_CHAT) && !this->is_mode_bit6()) {
+        if ((this->result->value == CHAT_SHORTCUT_KIND_SYMBOL_CHAT) && !this->holds_player()) {
             open_symbol_chat(&this->result->body.symbol_chat_preset)->update_selected_symbol();
         }
     } else {
@@ -435,13 +435,13 @@ s32 TWindowChat::update_word_select_window() {
         return 0;
     }
     if (mode_code == WORD_SELECT_RESULT_CLOSED) {
-        this->set_input_active();
+        this->set_input_cancelled();
         return 1;
     }
     if (mode_code != WORD_SELECT_RESULT_FINISHED) {
         return 0;
     }
-    this->set_active_flag();
+    this->set_submitted();
     return 1;
 }
 
@@ -451,16 +451,16 @@ s32 TWindowChat::update_symbol_chat_window() {
         return 0;
     }
     if (this->symbolChatWindow->is_cancelled()) {
-        this->set_input_active();
+        this->set_input_cancelled();
         return 1;
     }
     if (!this->symbolChatWindow->is_decided()) {
         return 0;
     }
-    this->set_active_flag();
+    this->set_submitted();
     preset_index = &this->result->body.symbol_chat_preset;
     *preset_index = this->symbolChatWindow->get_selected_index();
-    if (this->flags & 0x80) {
+    if (this->flags & FLAG_SYMBOL_CHAT_PREVIEW) {
         open_symbol_chat(preset_index)->update_selected_symbol();
     }
     return 1;
@@ -470,7 +470,7 @@ s32 TWindowChat::is_chat_in_use() {
     if (composer->has_text()) {
         return 1;
     }
-    if (!(flags & 2)) {
+    if (!(flags & FLAG_INPUT_CLOSED)) {
         return 1;
     }
     return hardKeyboard->is_status_text_shown() ? 1 : 0;
@@ -483,8 +483,8 @@ void TWindowChat::reject_blank_keyboard_text() {
     }
 }
 
-void TWindowChat::close_and_clear_flag() {
+void TWindowChat::start_input() {
     close_all_children();
-    flags &= ~2;
+    flags &= ~FLAG_INPUT_CLOSED;
     open_next_input_window();
 }

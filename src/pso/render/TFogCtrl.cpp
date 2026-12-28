@@ -436,7 +436,7 @@ void TFogCtrl::apply_fog_entry() {
     end_effect_render();
 }
 
-void TFogCtrl::clear_active_flag() {
+void TFogCtrl::apply_dirty_entry() {
     s32 dirty_flags;
 
     if (!is_split_screen()) {
@@ -456,7 +456,7 @@ void TFogCtrl::update_all() {
     if (!is_split_screen()) {
         for (i = 0; i != ARRAY_COUNT(fog_instance_table); i++) {
             if (fog_instance_table[i] != NULL) {
-                fog_instance_table[i]->clear_active_flag();
+                fog_instance_table[i]->apply_dirty_entry();
             }
         }
     }
@@ -467,7 +467,7 @@ void TFogCtrl::clear_split_screen_fog() {
     if (is_split_screen() == 1) {
         fog = fog_instance_table[TCameraCtrl::get_nth_view_player_id(TCameraCtrl::get_camera_mode())];
         if (fog != NULL) {
-            fog->clear_active_flag();
+            fog->apply_dirty_entry();
         }
     }
 }

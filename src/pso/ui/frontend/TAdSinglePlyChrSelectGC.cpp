@@ -150,10 +150,10 @@ void TAdSinglePlyChrSelectGC::run_task() {
     TAdMultiChgGameModeGC::set_default_camera();
     static StateHandler tbl[STATE_COUNT] = {
         &TAdSinglePlyChrSelectGC::cleanup,
-        &TAdSinglePlyChrSelectGC::run_state_1,
-        &TAdSinglePlyChrSelectGC::run_state_2,
-        &TAdSinglePlyChrSelectGC::run_state_3,
-        &TAdSinglePlyChrSelectGC::run_state_4,
+        &TAdSinglePlyChrSelectGC::check_guild_card_file,
+        &TAdSinglePlyChrSelectGC::load_guild_card_file,
+        &TAdSinglePlyChrSelectGC::wait_guild_card_load,
+        &TAdSinglePlyChrSelectGC::add_cursor_entries,
         &TAdSinglePlyChrSelectGC::handle_slot_selection,
         &TAdSinglePlyChrSelectGC::handle_menu_selection,
         &TAdSinglePlyChrSelectGC::update,
@@ -222,7 +222,7 @@ void TAdSinglePlyChrSelectGC::cleanup() {
     }
 }
 
-void TAdSinglePlyChrSelectGC::run_state_1() {
+void TAdSinglePlyChrSelectGC::check_guild_card_file() {
     s32 frames;
     if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_B) ||
         test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B)) {
@@ -257,7 +257,7 @@ void TAdSinglePlyChrSelectGC::run_state_1() {
     }
 }
 
-void TAdSinglePlyChrSelectGC::run_state_2() {
+void TAdSinglePlyChrSelectGC::load_guild_card_file() {
     s32 frames;
     if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_B) ||
         test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B)) {
@@ -292,7 +292,7 @@ void TAdSinglePlyChrSelectGC::run_state_2() {
     }
 }
 
-void TAdSinglePlyChrSelectGC::run_state_3() {
+void TAdSinglePlyChrSelectGC::wait_guild_card_load() {
     if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_B) ||
         test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B)) {
         play_sound_effect(0x52F16, 0, 0, 0);
@@ -312,7 +312,7 @@ void TAdSinglePlyChrSelectGC::run_state_3() {
     }
 }
 
-void TAdSinglePlyChrSelectGC::run_state_4() {
+void TAdSinglePlyChrSelectGC::add_cursor_entries() {
     if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_B) ||
         test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B)) {
         play_sound_effect(0x52F16, 0, 0, 0);

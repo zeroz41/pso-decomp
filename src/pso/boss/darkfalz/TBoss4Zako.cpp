@@ -135,7 +135,7 @@ TBoss4Zako::~TBoss4Zako() {
 
 void TBoss4Zako::run_death_reaction() {
     if (state != STATE_SINK) {
-        set_state3();
+        start_sink();
     }
 }
 
@@ -143,7 +143,7 @@ void TBoss4Zako::run_task() {
     void (TBoss4Zako::*fn)();
 
     if (is_not_sinking() && owner->get_phase() != TBoss4DarkFalz::STATE_ZAKO) {
-        set_state3();
+        start_sink();
     }
     if (is_hunting()) {
         surface_timer--;
@@ -313,7 +313,7 @@ void TBoss4Zako::update_sink_state() {
     }
 }
 
-void TBoss4Zako::set_state3() {
+void TBoss4Zako::start_sink() {
     owner->count_minion_lost();
     surfaced = 0;
     state = STATE_SINK;
@@ -586,11 +586,11 @@ TBoss4Bishi::~TBoss4Bishi() {}
 void TBoss4Bishi::run_death_reaction() {
     if (state != STATE_SINK) {
         distribute_experience();
-        enter_state_3();
+        start_sink();
     }
 }
 
-void TBoss4Bishi::enter_state_3() {
+void TBoss4Bishi::start_sink() {
     if (state != STATE_SINK) {
         owner->count_minion_lost();
         state = STATE_SINK;
@@ -599,7 +599,7 @@ void TBoss4Bishi::enter_state_3() {
 
 void TBoss4Bishi::run_task() {
     if (state != STATE_SINK && owner->get_phase() != TBoss4DarkFalz::STATE_TYPE2) {
-        enter_state_3();
+        start_sink();
         return;
     }
     static void (TBoss4Bishi::*state_handlers[5])() = {
@@ -650,7 +650,7 @@ void TBoss4Bishi::vt1() {
     Vec v = position;
     v.y = 0.0f;
     if (--charge_timer < 0 || vector_length(&v) > 260.0f) {
-        enter_state_3();
+        start_sink();
     }
 }
 

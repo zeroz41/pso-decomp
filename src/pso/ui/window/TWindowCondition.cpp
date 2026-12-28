@@ -28,9 +28,9 @@ WindowDescriptor window_condition_window_descriptor = {
     0x82B,
 };
 
-void request_active_window_close(void) {
+void disable_chat_dpad_shortcuts(void) {
     if ((TWindowCtrl::instance != NULL) && (TWindowCtrl::instance->chat_window != NULL)) {
-        TWindowCtrl::instance->chat_window->set_flag1e_bit8();
+        TWindowCtrl::instance->chat_window->disable_dpad_shortcuts();
     }
 }
 

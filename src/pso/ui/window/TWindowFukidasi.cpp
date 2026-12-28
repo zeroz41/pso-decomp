@@ -67,55 +67,55 @@ int TWindowItemString::is_fully_shown() {
     return flags & 0x10;
 }
 
-int TWindowFukidasi::is_balloon_visible() {
-    return (this->balloon_flags & 0x20) != 0;
+int TWindowFukidasi::is_speaker_in_view() {
+    return (this->balloon_flags & BALLOON_SPEAKER_IN_VIEW) != 0;
 }
 
-void TWindowFukidasi::clear_flag() {
+void TWindowFukidasi::clear_active() {
     this->balloon_flags &= 0xfffffffb;
 }
 
 int TWindowFukidasi::is_active() {
-    return (this->balloon_flags & 4) != 0;
+    return (this->balloon_flags & BALLOON_ACTIVE) != 0;
 }
 
-void TWindowFukidasi::clear_flag_20() {
+void TWindowFukidasi::clear_speaker_in_view() {
     this->balloon_flags &= 0xffffffdf;
 }
 
-int TWindowFukidasi::is_flag_set() {
-    return this->balloon_flags & 0x1;
+int TWindowFukidasi::holds_slot() {
+    return this->balloon_flags & BALLOON_HOLDS_SLOT;
 }
 
-void TWindowFukidasi::set_balloon_visible() {
-    this->balloon_flags |= 0x20;
+void TWindowFukidasi::set_speaker_in_view() {
+    this->balloon_flags |= BALLOON_SPEAKER_IN_VIEW;
 }
 
-void TWindowFukidasi::set_flag() {
-    this->balloon_flags |= 0x1;
+void TWindowFukidasi::set_holds_slot() {
+    this->balloon_flags |= BALLOON_HOLDS_SLOT;
 }
 
-void TWindowFukidasi::clear_visible_flag() {
+void TWindowFukidasi::clear_holds_slot() {
     this->balloon_flags &= 0xfe;
 }
 
 void TWindowFukidasi::set_active() {
-    balloon_flags |= 0x4;
+    balloon_flags |= BALLOON_ACTIVE;
 }
 
-void TWindowFukidasi::clear_flag2c_bit100() {
+void TWindowFukidasi::clear_avoids_overlap() {
     this->window_flags &= ~0x100;
 }
 
-void TWindowFukidasi::set_flag2c_bit200() {
+void TWindowFukidasi::set_placed_in_slot() {
     this->window_flags |= 0x200;
 }
 
-void TWindowFukidasi::clear_flag2c_bit200() {
+void TWindowFukidasi::clear_placed_in_slot() {
     this->window_flags &= ~0x200;
 }
 
-void TWindowFukidasi::set_flag2c_bit100() {
+void TWindowFukidasi::set_avoids_overlap() {
     this->window_flags |= 0x100;
 }
 
@@ -125,8 +125,8 @@ TWindowFukidasi::TWindowFukidasi(u16 speaker, const char *text, s32 client, f32 
 }
 
 TWindowFukidasi::~TWindowFukidasi() {
-    if (this->is_flag_set()) {
-        this->clear_visible_flag();
+    if (this->holds_slot()) {
+        this->clear_holds_slot();
         TWindowCtrl::release_slot(&this->slot);
     }
     if (this->name != NULL) {
@@ -140,8 +140,8 @@ void TWindowFukidasi::run_task() {
     case STATE_OPEN:
         calc_text_size(&target_size[0]);
         tween_ticks = 6;
-        this->clear_flag();
-        this->set_flag2c_bit100();
+        this->clear_active();
+        this->set_avoids_overlap();
         state = STATE_OPENING;
     case STATE_OPENING:
         if (this->approach(1.0f) != 0) {
@@ -151,10 +151,10 @@ void TWindowFukidasi::run_task() {
         break;
     case STATE_SHOW:
         set_active();
-        this->set_flag2c_bit100();
+        this->set_avoids_overlap();
         state = STATE_SHOWN;
     case STATE_SHOWN:
-        if (balloon_flags & 8) {
+        if (balloon_flags & BALLOON_TIMED) {
             hide_ticks -= 1;
             display_age += 0.1f;
             this->sort_depth += 0.1f;
@@ -166,8 +166,8 @@ void TWindowFukidasi::run_task() {
     case STATE_RESTART:
         this->clamp_text_size(target_size);
         tween_ticks = 6;
-        this->clear_flag();
-        this->set_flag2c_bit100();
+        this->clear_active();
+        this->set_avoids_overlap();
         state = STATE_RESTARTING;
     case STATE_RESTARTING:
         if (this->approach(0.5f) != 0) {
@@ -176,10 +176,10 @@ void TWindowFukidasi::run_task() {
         this->sync_display_pos();
         break;
     case STATE_CLOSE:
-        this->clear_flag();
-        this->clear_flag2c_bit100();
+        this->clear_active();
+        this->clear_avoids_overlap();
         this->window_flags &= ~0x1;
-        balloon_flags |= 0x10;
+        balloon_flags |= BALLOON_CLOSING;
         state = STATE_CLOSING;
     case STATE_CLOSING:
         if (this->approach(0.0f) != 0) {
@@ -334,7 +334,7 @@ void TWindowFukidasi::draw_tail(WindowDrawContext *context, u32 color, f32 *off,
     f32 s;
     f32 y0;
     s32 angle;
-    if (this->is_balloon_visible()) {
+    if (this->is_speaker_in_view()) {
         this->project_anchor(&pos, scr);
         cx = balloon_center[0];
         cy = balloon_center[1];
@@ -456,8 +456,8 @@ void TWindowFukidasi::init_balloon(u16 speaker, const char *str, s32 client, f32
     this->scale = scale;
     this->frame_size[0] = 0.0f;
     this->frame_size[1] = 0.0f;
-    this->clear_flag();
-    this->clear_flag2c_bit100();
+    this->clear_active();
+    this->clear_avoids_overlap();
 }
 
 void TWindowFukidasi::init_flags(s32 flags) {
@@ -466,27 +466,27 @@ void TWindowFukidasi::init_flags(s32 flags) {
     if (this->is_closed()) {
         this->window_flags |= 1;
     }
-    this->balloon_flags &= ~0x50;
+    this->balloon_flags &= ~(BALLOON_CLOSING | BALLOON_PLACED_AT_ONCE);
     if (flags & 2) {
-        this->balloon_flags |= 8;
+        this->balloon_flags |= BALLOON_TIMED;
     } else {
-        this->balloon_flags &= ~0x8;
+        this->balloon_flags &= ~BALLOON_TIMED;
     }
     if (flags & 0x20) {
-        this->balloon_flags |= 2;
-        this->set_flag();
-        this->set_flag2c_bit200();
+        this->balloon_flags |= BALLOON_FIXED_SLOT;
+        this->set_holds_slot();
+        this->set_placed_in_slot();
         this->slot = 4;
         return;
     }
-    this->balloon_flags &= ~0x2;
+    this->balloon_flags &= ~BALLOON_FIXED_SLOT;
 }
 
 void TWindowFukidasi::set_text(const char *str, s32 flags) {
     u32 length;
     TWindowItemString *entry;
     init_flags(flags);
-    clear_flag();
+    clear_active();
     if (content_kind != CONTENT_TEXT) {
         content_kind = CONTENT_TEXT;
         entry_list.destroy_all_items();
@@ -542,7 +542,7 @@ void TWindowFukidasi::open(SymbolChatPayload *payload, s32 flags) {
     }
     if (restart != 0) {
         state = STATE_RESTART;
-        clear_flag();
+        clear_active();
         if (TWindowSubStatusDisp::get_text_reveal_step(client_index) > 0.0f) {
             open_tick = 0;
         }
@@ -656,7 +656,7 @@ void TWindowFukidasi::follow_anchor() {
 
     cx = __fmadds(0.5f, target_size[0], target_position[0]);
     cy = __fmadds(0.5f, target_size[1], target_position[1]);
-    if (balloon_flags & 0x40) {
+    if (balloon_flags & BALLOON_PLACED_AT_ONCE) {
         balloon_center[0] = cx;
         balloon_center[1] = cy;
     } else {
@@ -698,11 +698,11 @@ s32 TWindowFukidasi::is_speaker_far_or_offscreen() {
     f32 xx;
     f32 yy;
     f32 zz;
-    clear_flag_20();
+    clear_speaker_in_view();
     if (project_anchor(&pos, scr) == 0) {
         return 1;
     }
-    if (this->is_flag_set()) {
+    if (this->holds_slot()) {
         m = -50.0f;
     } else {
         m = 0.0f;
@@ -739,8 +739,8 @@ s32 TWindowFukidasi::is_speaker_far_or_offscreen() {
     if (zz + (xx + yy) > FUSED_MUL_ADD(40.0f, m, 14400.0f)) {
         return 1;
     }
-    this->set_balloon_visible();
-    return this->get_flag_bit1() != 0 ? 1 : 0;
+    this->set_speaker_in_view();
+    return this->has_fixed_slot() != 0 ? 1 : 0;
 }
 
 #pragma fp_contract reset
@@ -786,8 +786,8 @@ void TWindowFukidasi::refresh_rect_placement() {
     if (is_speaker_far_or_offscreen() != 0) {
         const NJS_POINT2 *m;
         if (slot == -1) {
-            set_flag();
-            set_flag2c_bit200();
+            set_holds_slot();
+            set_placed_in_slot();
             slot = alloc_nearest_free_slot();
         }
         m = TWindowCtrl::get_message_by_type(slot, client_index);
@@ -801,8 +801,8 @@ void TWindowFukidasi::refresh_rect_placement() {
         f32 e[2];
         f32 *res;
         if (slot != -1) {
-            clear_visible_flag();
-            clear_flag2c_bit200();
+            clear_holds_slot();
+            clear_placed_in_slot();
             TWindowCtrl::release_slot(&slot);
         }
         res = NULL;
@@ -989,8 +989,8 @@ void TWindowFukidasi::place_rect_at_head_or_slot() {
     if (is_speaker_far_or_offscreen() != 0) {
         const NJS_POINT2 *m;
         if (slot == -1) {
-            set_flag();
-            set_flag2c_bit200();
+            set_holds_slot();
+            set_placed_in_slot();
             slot = alloc_nearest_free_slot();
         }
         m = TWindowCtrl::get_message_by_type(slot, client_index);
@@ -1000,8 +1000,8 @@ void TWindowFukidasi::place_rect_at_head_or_slot() {
     } else {
         f32 p[2];
         if (slot != -1) {
-            clear_visible_flag();
-            clear_flag2c_bit200();
+            clear_holds_slot();
+            clear_placed_in_slot();
             TWindowCtrl::release_slot(&slot);
         }
         project_anchor(NULL, p);
@@ -1024,7 +1024,7 @@ s32 TWindowFukidasi::calc_name_plate_angle(Vec *world, f32 *scr, f32 *rect, f32 
 }
 
 void TWindowFukidasi::request_balloon_hide() {
-    if (!(this->balloon_flags & 0x10)) {
+    if (!(this->balloon_flags & BALLOON_CLOSING)) {
         this->state = STATE_CLOSE;
     }
 }
@@ -1123,11 +1123,11 @@ s32 TWindowFukidasi::is_speech_balloon_ready() {
 void TWindowFukidasi::show_immediately() {
     s32 t;
     state = STATE_SHOWN;
-    balloon_flags |= 0x40;
+    balloon_flags |= BALLOON_PLACED_AT_ONCE;
     calc_text_size(target_size);
     refresh_rect_placement();
     set_active();
-    set_flag2c_bit100();
+    set_avoids_overlap();
     save_position();
     tail_scale = 1.0f;
     sync_display_pos();

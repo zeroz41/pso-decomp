@@ -33,6 +33,19 @@ struct TWindowCtrl : public TObject {
     static const char *class_name;
     TWindowCtrl(TObject *parent);
     virtual ~TWindowCtrl();
+
+    // Bits of flags.
+    enum flag_id {
+        FLAG_AREA_MAP_OPEN = 0x1,
+        FLAG_MENUS_BLOCKED = 0x2, // block_menus: the chat is suspended and the main menu stays shut
+        FLAG_QUEST_WINDOW_OPEN = 0x4,
+        FLAG_SHORT_LIST_OPEN = 0x8,
+        FLAG_QUEST_BOARD_OPEN = 0x10,
+        FLAG_RETURN_CITY_OPEN = 0x20,
+        FLAG_BALLOON_SLOT_0 = 0x40,  // balloon slot n is taken: FLAG_BALLOON_SLOT_0 << n, four slots
+        FLAG_BALLOON_SLOT_3 = 0x200, // the slot of balloons with a fixed place
+    };
+
     static TWindowCtrl *instance;
     u16 flags;
     s16 tick;      // frames since the windows opened; the open sequence and the pulse colour read it
@@ -55,17 +68,17 @@ struct TWindowCtrl : public TObject {
     virtual void run_task();
     virtual void render();
     static s32 is_short_list_open();
-    static void clear_close_flag();
-    static void set_close_flag();
+    static void unblock_menus();
+    static void block_menus();
     static s32 get_pulse_color();
     static s32 is_area_map_open();
-    static void clear_flag();
+    static void enable_chat_dpad_shortcuts();
     static void start_client_countdown(s32 client);
     static s32 is_client_countdown_done(s32 client);
     static void start_submit_cooldown();
     static s32 is_submit_cooldown_clear();
-    static void update_focused();
-    static s32 get_active_sub();
+    static void suspend_chat();
+    static s32 is_chat_input_open();
     static s32 is_chat_window_in_use();
     // Flag 0x10 is held while a quest board is open.
     static void set_quest_board_open();
@@ -139,7 +152,7 @@ struct TWindowCtrl : public TObject {
     static void call_window_method(s32 client_id, PlayerWindowCommand command);
     static s32 is_quest_board_open();
     static s32 is_return_city_open();
-    static s32 get_display_flag();
+    static s32 are_menus_blocked();
     static TWindowMessageLog *get_message_log();
     static void set_short_list_open();
     static void clear_short_list_open();
@@ -167,7 +180,7 @@ s32 is_com_card_window_open(void);
 void complete_actor_speech_balloons(u16 id);
 s32 is_actor_speech_balloon_done(u16 id);
 const char *get_party_member_name(s32 n);
-s32 is_chat_flag2_clear(const TWindowChat *chat);
+s32 chat_has_input_open(const TWindowChat *chat);
 void destroy_com_card_window(void);
 s32 is_player_input_active(s32 client);
 void send_card_window_state();
@@ -176,18 +189,18 @@ inline s32 TWindowCtrl::is_area_map_open() {
     if (instance == NULL) {
         return 0;
     }
-    return instance->flags & 1;
+    return instance->flags & FLAG_AREA_MAP_OPEN;
 }
 
 inline void TWindowCtrl::set_quest_board_open() {
     if (instance != NULL) {
-        instance->flags |= 0x10;
+        instance->flags |= FLAG_QUEST_BOARD_OPEN;
     }
 }
 
 inline void TWindowCtrl::clear_quest_board_open() {
     if (instance != NULL) {
-        instance->flags &= ~0x10;
+        instance->flags &= ~FLAG_QUEST_BOARD_OPEN;
     }
 }
 

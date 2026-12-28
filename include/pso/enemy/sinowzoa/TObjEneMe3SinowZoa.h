@@ -150,8 +150,8 @@ struct TObjEneMe3SinowZoa : public TObjEneDD_ST {
     virtual s32 is_target_in_range();
     virtual void select_next_attack_state();
     virtual void update_player_state_default();
-    virtual s32 try_run_effect_m6();
-    virtual s32 try_run_effect_m7();
+    virtual s32 begin_fade_draw();
+    virtual s32 end_fade_draw();
     virtual void on_target_lost();
     virtual void apply_effect_pair();
     // MODE_RESET (the ctor enters it, state_vanish ends in it): back at home_position, intangible,

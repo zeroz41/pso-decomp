@@ -244,7 +244,7 @@ struct TWindowDD : public TObject {
     static void spawn_window();
     static void play_se();
     static void play_sound();
-    int test_input_flag_4();
+    int is_word_select_decide_input();
     s32 get_word_select_context();
     void build_item_list();
     // Word-select entry value lookups per language; get_entry_value_by_language picks one by data_language.

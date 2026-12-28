@@ -48,7 +48,7 @@ char *build_text_from_comma_list(char *list);
 char *parse_csv_token(char *src, char *dst);
 char *skip_to_comma_field(char *s, s32 a, s32 b);
 
-void set_short_mail_flag_bit2(void);
+void set_com_card_active(void);
 
 GuildCardRecord *get_com_card_entry(int a0);
 

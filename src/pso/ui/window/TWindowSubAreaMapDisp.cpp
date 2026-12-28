@@ -45,13 +45,13 @@ void TRaderMapCore::clear() {
 
 void TWindowCtrl::clear_area_map_open() {
     if (instance != NULL) {
-        instance->flags &= ~1;
+        instance->flags &= ~FLAG_AREA_MAP_OPEN;
     }
 }
 
 void TWindowCtrl::set_area_map_open() {
     if (instance != NULL) {
-        instance->flags |= 1;
+        instance->flags |= FLAG_AREA_MAP_OPEN;
     }
 }
 

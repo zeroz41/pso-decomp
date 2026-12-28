@@ -4,11 +4,11 @@
 
 // The com-card record's constructor and accessors and the short mail flag helpers.
 
-void clear_short_mail_flag_4() {
+void clear_com_card_active() {
     short_mail_flags &= ~4;
 }
 
-void set_short_mail_flag_bit2(void) {
+void set_com_card_active(void) {
     short_mail_flags |= 4;
 }
 

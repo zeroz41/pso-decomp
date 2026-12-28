@@ -699,16 +699,18 @@ struct TObjPlayer : public TObjAction {
         STATE_FLAG_CHARGING = 0x80,         // an attack, technique or photon blast charge
         STATE_FLAG_CONTROLS_LOCKED = 0x100, // is_controls_locked
         STATE_FLAG_FROZEN = 0x200,          // set_frozen_flag
-        STATE_FLAG_ACTION_INPUT_DISABLED = 0x400,       // disable_action_input
-        STATE_FLAG_CITY_RETURN = 0x800,                 // a return to the medical center or the guild is under way
-        STATE_FLAG_WARP_DISABLED = 0x1000,              // disable_warp
-        STATE_FLAG_TELEPORTED = 0x4000,                 // set_teleported_flag
-        STATE_FLAG_QUEST_CONTROL = 0x8000,              // set_player_quest_control_flag
-        STATE_FLAG_TRAP_VISION = 0x10000,               // can_see_traps
-        STATE_FLAG_ITEMS_HIDDEN = 0x20000,              // hide_items
-        STATE_FLAG_INVISIBLE = 0x40000,                 // 6x22 set player invisible, 6x23 visible
-        STATE_FLAG_RECORD_EXPORT = 0x80000,             // while the player is copied to a record
-        STATE_FLAG_VISIBLE = 0x200000,                  // set_visible_flag
+        STATE_FLAG_ACTION_INPUT_DISABLED = 0x400, // disable_action_input
+        STATE_FLAG_CITY_RETURN = 0x800,           // a return to the medical center or the guild is under way
+        STATE_FLAG_WARP_DISABLED = 0x1000,        // disable_warp
+        STATE_FLAG_TELEPORTED = 0x4000,           // set_teleported_flag
+        STATE_FLAG_QUEST_CONTROL = 0x8000,        // set_player_quest_control_flag
+        STATE_FLAG_TRAP_VISION = 0x10000,         // can_see_traps
+        STATE_FLAG_ITEMS_HIDDEN = 0x20000,        // hide_items
+        STATE_FLAG_INVISIBLE = 0x40000,           // 6x22 set player invisible, 6x23 visible
+        STATE_FLAG_RECORD_EXPORT = 0x80000,       // while the player is copied to a record
+        STATE_FLAG_OFFLINE_CITY_ARRIVED =
+            0x100000,                  // place_on_area_entry has put the player at the offline city arrival point
+        STATE_FLAG_VISIBLE = 0x200000, // set_visible_flag
         STATE_FLAG_POSITION_KNOWN = 0x400000,           // set by the set-position paths; the appear fade waits for it
         STATE_FLAG_STEALTH_SUIT = 0x800000,             // set_stealth_suit_flags
         STATE_FLAG_KEEPS_WEAPON_ON_DEATH = 0x1000000,   // disable_drop_weapon_on_death
@@ -717,6 +719,7 @@ struct TObjPlayer : public TObjAction {
         STATE_FLAG_OPPOSITE_GENDER_MOTIONS = 0x8000000, // set_opposite_gender_motions
         STATE_FLAG_ALT_CHAIR = 0x10000000,              // set_alt_chair
         STATE_FLAG_LOBBY_POSE_HOLD = 0x20000000,        // clear_lobby_pose_hold
+        STATE_FLAG_TARGETING_DISABLED = 0x40000000,     // disable_player_targeting: is_target_valid fails
     };
 
     u32 state_flags;
@@ -963,7 +966,7 @@ struct TObjPlayer : public TObjAction {
     // Quest opcode set_returnhunter: sets PLAYER_RETURN_HUNTERS_GUILD.
     void set_return_hunter();
     player_return_destination get_return_destination();
-    int is_hold_flag_set();
+    int is_targeting_disabled();
     void clear_item_drop_pending();
     int unregister_sub();
     void set_control_role(s32 v);
@@ -1901,8 +1904,8 @@ inline player_return_destination TObjPlayer::get_return_destination() {
     return this->return_destination;
 }
 
-inline int TObjPlayer::is_hold_flag_set() {
-    return (this->state_flags & 0x40000000) != 0;
+inline int TObjPlayer::is_targeting_disabled() {
+    return (this->state_flags & STATE_FLAG_TARGETING_DISABLED) != 0;
 }
 
 inline void TObjPlayer::clear_item_drop_pending() {

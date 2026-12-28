@@ -27,8 +27,8 @@ struct TWindowShortCut;
 
 const char *TWindowSubShortCut::class_name = "TWindowSubShortCut";
 
-void TWindowChat::set_flag1e_bit80() {
-    flags |= 0x80;
+void TWindowChat::set_symbol_chat_preview() {
+    flags |= FLAG_SYMBOL_CHAT_PREVIEW;
 }
 
 TWindowSubShortCut::TWindowSubShortCut(TObject *parent, s32 client) : TObject(parent) {
@@ -137,16 +137,16 @@ void TWindowSubShortCut::run_task() {
         if (this->chat_window == NULL) {
             this->chat_window = new TWindowChat(this, &this->chat_submission);
             this->chat_window->reject_blank_keyboard_text();
-            this->chat_window->close_and_clear_flag();
-            this->chat_window->set_flag1e_bit80();
+            this->chat_window->start_input();
+            this->chat_window->set_symbol_chat_preview();
         }
         this->state = STATE_CHAT_INPUT;
     case STATE_CHAT_INPUT:
-        if (this->chat_window->is_visible()) {
+        if (this->chat_window->is_input_cancelled()) {
             this->state = STATE_OPEN_SHORTCUT_LIST;
             return;
         }
-        if (this->chat_window->is_mode_bit4()) {
+        if (this->chat_window->has_submission()) {
             this->state = STATE_OPEN_REGISTER_CONFIRM;
             return;
         }

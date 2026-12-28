@@ -87,7 +87,7 @@ void TWindowMenuInfomation::set_entry_string_by_id(const char *string, s32 entry
     TWindowItemWriteMessage *e;
     for (i = 0; i < entry_capacity; i++) {
         e = (TWindowItemWriteMessage *)get_array_entry(i);
-        if (e != 0 && e->is_flag_4_set() && entry_id == e->get_entry_id()) {
+        if (e != 0 && e->has_content() && entry_id == e->get_entry_id()) {
             e->set_string(string);
         }
     }
@@ -98,7 +98,7 @@ void TWindowMenuInfomation::disable_entry_by_id(s32 id) {
     TWindowItemWriteMessage *e;
     for (i = 0; i < entry_capacity; i++) {
         e = (TWindowItemWriteMessage *)get_array_entry(i);
-        if (e != 0 && e->is_flag_4_set() && id == e->get_entry_id()) {
+        if (e != 0 && e->has_content() && id == e->get_entry_id()) {
             e->flags &= 0xFFFE;
             e->color = 0xFF909090;
         }
@@ -110,7 +110,7 @@ void TWindowMenuInfomation::mark_entry_by_id(s32 entry_id) {
     TWindowItemWriteMessage *e;
     for (i = 0; i < entry_capacity; i++) {
         e = (TWindowItemWriteMessage *)get_array_entry(i);
-        if (e != 0 && e->is_flag_4_set() && entry_id == e->get_entry_id()) {
+        if (e != 0 && e->has_content() && entry_id == e->get_entry_id()) {
             e->flags |= 1;
             e->color = -1;
         }
@@ -122,7 +122,7 @@ char *TWindowMenuInfomation::find_entry_value_by_id(s32 key) {
     TWindowItemWriteMessage *e;
     for (i = 0; i < entry_capacity; i++) {
         e = (TWindowItemWriteMessage *)get_array_entry(i);
-        if (e != NULL && e->is_flag_4_set() && key == e->get_entry_id()) {
+        if (e != NULL && e->has_content() && key == e->get_entry_id()) {
             return e->label;
         }
     }
@@ -133,7 +133,7 @@ s32 TWindowMenuInfomation::update_selected_entry() {
     return ((TWindowItemWriteMessage *)get_array_entry(index))->get_entry_id();
 }
 
-int TWindowItem::is_flag80_set() const {
+int TWindowItem::is_grayed_out() const {
     return flags & 0x80;
 }
 
@@ -198,7 +198,7 @@ void TWindowMenuIconLine::run_task() {
         }
         if (test_pressed_buttons_with_cstick(context, BUTTON_B) ||
             test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B)) {
-            this->set_flag4();
+            this->cancel();
         }
     }
     if ((f32)this->open_tick >= 7.5f) {
@@ -435,7 +435,7 @@ void TWindowMenuIconLine::move_cursor_next() {
 
 void TWindowMenuIconLine::handle_open() {
     TWindowItem *entry = static_cast<TWindowItem *>(get_array_entry(this->cursor));
-    if (!entry->is_flag_4_set() || entry->is_flag80_set()) {
+    if (!entry->has_content() || entry->is_grayed_out()) {
         play_sound_effect(0x53F06, 0, 0, 0);
         return;
     }
@@ -448,7 +448,7 @@ void TWindowMenuIconLine::handle_open() {
     }
 }
 
-void TWindowMenuIconLine::set_flag4() {
+void TWindowMenuIconLine::cancel() {
     if (!(this->state_flags & 8) && !is_decided()) {
         play_sound_effect(0x52F16, 0, 0, 0);
         this->state_flags |= 4;
@@ -591,7 +591,7 @@ void TWindowMenuIconLine::refresh_selected_entry(s32 play_sound) {
     TWindowItemIconLine *entry;
 
     entry = static_cast<TWindowItemIconLine *>(get_array_entry(cursor));
-    if (!entry->is_flag80_set()) {
+    if (!entry->is_grayed_out()) {
         if (play_sound != 0) {
             play_sound_effect(0x52D01, 0, 0, 0);
         }
@@ -601,7 +601,7 @@ void TWindowMenuIconLine::refresh_selected_entry(s32 play_sound) {
 
 void TWindowMenuIconLine::advance_all_entries(s32 play_sound) {
     s32 i;
-    if (!static_cast<TWindowItemIconLine *>(get_array_entry(cursor))->is_flag80_set()) {
+    if (!static_cast<TWindowItemIconLine *>(get_array_entry(cursor))->is_grayed_out()) {
         if (play_sound != 0) {
             play_sound_effect(0x52D01, 0, 0, 0);
         }
@@ -733,7 +733,7 @@ void TWindowMenuIconLine::clamp_selection_to_valid_entry() {
             return;
         }
         e = (TWindowItem *)get_array_entry(saved_cursor);
-        while (!e->is_flag_4_set()) {
+        while (!e->has_content()) {
             saved_cursor -= 1;
             e = (TWindowItem *)get_array_entry(saved_cursor);
         }

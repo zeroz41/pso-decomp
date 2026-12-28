@@ -824,7 +824,7 @@ void TPlayerBattleCtrl4P::hold_player(u16 client_id, s32 hold_input) {
     }
     if (hold_input != 0) {
         TWindowCtrl::begin_client_keyboard_hold(id);
-        request_active_window_close();
+        disable_chat_dpad_shortcuts();
         TWindowCtrl::suppress_slot(id);
     }
 }
@@ -915,7 +915,7 @@ void TPlayerBattleCtrl4P::release_player(u16 client_id, s32 release_input) {
     }
     if (release_input != 0) {
         TWindowCtrl::end_client_keyboard_hold(client_id);
-        TWindowCtrl::clear_flag();
+        TWindowCtrl::enable_chat_dpad_shortcuts();
         TWindowCtrl::unsuppress_slot(client_id);
     }
 }

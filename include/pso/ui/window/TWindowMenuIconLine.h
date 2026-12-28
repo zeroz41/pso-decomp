@@ -32,8 +32,8 @@ public:
     void move_cursor();
     void move_cursor_next();
     void handle_open();
-    void set_flag4();
-    void clear_flag4();
+    void cancel();
+    void clear_cancelled();
     void disable_input();
     void enable_input();
     void set_close_flag();

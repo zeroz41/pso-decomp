@@ -560,7 +560,7 @@ s32 TObjEneMe3Stelth::apply_fade_if_flag_4() {
     return 0;
 }
 
-s32 TObjEneMe3Stelth::clear_fade_if_flag_4() {
+s32 TObjEneMe3Stelth::end_fade_draw() {
     if (behavior_flags & 4) {
         fade.clear_flag_and_notify();
         return 1;
@@ -1705,7 +1705,7 @@ void TObjEneMe3Stelth::render() {
                     fade.clear_flag_and_notify();
                 }
             } else {
-                clear_fade_if_flag_4();
+                end_fade_draw();
             }
         } else {
             s32 i;
@@ -1754,7 +1754,7 @@ void TObjEneMe3Stelth::render() {
             }
             set_model_node_callback(0);
             pop_matrix();
-            clear_fade_if_flag_4();
+            end_fade_draw();
             if (stealthed != 0) {
                 reset_particle_tev();
             }

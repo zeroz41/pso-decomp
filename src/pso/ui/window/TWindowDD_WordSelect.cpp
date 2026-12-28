@@ -461,7 +461,7 @@ s32 TWindowDD::get_entry_value_by_language(u32 state, s32 entry_id, s32 value_in
     }
 }
 
-int TWindowDD::test_input_flag_4() {
+int TWindowDD::is_word_select_decide_input() {
     return TWindowDD_check_input_mask(&menu_index, 4);
 }
 

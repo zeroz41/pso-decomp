@@ -707,11 +707,11 @@ void TWindowHelpItem::show_weapon_attributes() {
         c->set_help_text("Machine");
         d->set_help_text("Dark");
         e->set_help_text("Hit");
-        a->set_flag0_bit20();
-        b->set_flag0_bit20();
-        c->set_flag0_bit20();
-        d->set_flag0_bit20();
-        e->set_flag0_bit20();
+        a->set_shows_percent();
+        b->set_shows_percent();
+        c->set_shows_percent();
+        d->set_shows_percent();
+        e->set_shows_percent();
         set_percentage_rows(player->get_attribute_entry(0), &TWindowItemParamItem::set_value);
         if (primary_item != 0) {
             if (is_item_already_equipped()) {
@@ -919,7 +919,7 @@ void TWindowHelpItem::show_mag_growth() {
     lv->set_help_text(TWindowSubStatusDisp::get_message_10(TEXT_MENU_MAG_LEVEL));
     sy->set_help_text(TWindowSubStatusDisp::get_message_10(TEXT_MENU_MAG_SYNCHRO));
     iq->set_help_text(TWindowSubStatusDisp::get_message_10(TEXT_MENU_MAG_IQ));
-    sy->set_flag0_bit20();
+    sy->set_shows_percent();
     lv->set_value(mag.get_level());
     sy->set_value(mag.get_synchro());
     iq->set_value(mag.get_iq());

@@ -95,7 +95,7 @@ void TBoss6PlotFalz::reset_and_recreate() {
     TBoss6Demo11_TYPE1_DEAD::create(this, &target);
 }
 
-void TBoss6PlotFalz::set_state4_if_ready() {
+void TBoss6PlotFalz::request_demo_wait_t2_if_ready() {
     if (is_ready()) {
         send_6xA3_action(STATE_DEMO_WAIT_T2);
     }
@@ -251,7 +251,7 @@ TBoss6PlotFalzScriptState boss6_plot_falz_script_states[TBoss6PlotFalz::STATE_CO
       &TBoss6PlotFalz::tick_timeout },
     { "VS_TYPE1", &TBoss6PlotFalz::enter_active_state, 0, &TBoss6PlotFalz::update_phase,
       &TBoss6PlotFalz::update_vs_type1 },
-    { "DEMO_DED_T1", &TBoss6PlotFalz::reset_and_recreate, 0, &TBoss6PlotFalz::set_state4_if_ready,
+    { "DEMO_DED_T1", &TBoss6PlotFalz::reset_and_recreate, 0, &TBoss6PlotFalz::request_demo_wait_t2_if_ready,
       &TBoss6PlotFalz::update_demo_ded_t1 },
     { "DEMO_WAIT_T2", &TBoss6PlotFalz::init_hall_boss_scene, 0, &TBoss6PlotFalz::check_and_advance_state,
       &TBoss6PlotFalz::update_cutscene_fade },

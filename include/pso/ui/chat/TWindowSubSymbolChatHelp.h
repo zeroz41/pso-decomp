@@ -23,8 +23,8 @@ struct TWindowSubSymbolChatHelp : public TWindowBase {
     void disable_color_change();
     void disable_flip();
     void set_flip_targets(s32 *flip_u_flag, s32 *flip_v_flag);
-    void set_flag60_bit1();
-    void clear_help_feature_flag1();
+    void enable_add_part();
+    void disable_add_part();
     void enable_color_change();
     void draw_help_entries(struct WindowDrawContext *context);
     void handle_toggle_input();

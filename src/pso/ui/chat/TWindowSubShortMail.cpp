@@ -460,7 +460,7 @@ s32 TWindowSubShortMail::refresh_mail_list(TWindowMenuIconLine *mail_list) {
     s32 i;
     s16 sel = -1;
     ShortMailEntry *e;
-    clear_short_mail_flag_1();
+    clear_new_mail_flag();
     mail_list->save_cursor_selection();
     mail_list->reset_list();
     n = get_short_mail_entry_count();

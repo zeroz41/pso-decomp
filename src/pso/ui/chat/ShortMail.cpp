@@ -17,7 +17,7 @@ ShortMailEntry short_mail_entries[8];
 s32 short_mail_next_id;
 int lobby_short_mail_entry_count;
 
-void clear_short_mail_flag_1() {
+void clear_new_mail_flag() {
     short_mail_flags &= 0xFFFE;
 }
 
@@ -82,7 +82,7 @@ void clear_short_mails() {
     ShortMailEntry *entry;
     short_mail_next_id = 0;
     lobby_short_mail_entry_count = 0;
-    clear_short_mail_flag_1();
+    clear_new_mail_flag();
     entry = short_mail_entries;
     for (i = 0; i < ARRAY_COUNT(short_mail_entries); i++) {
         entry->flags &= ~1;

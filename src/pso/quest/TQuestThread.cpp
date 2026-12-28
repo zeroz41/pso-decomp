@@ -608,8 +608,8 @@ void TQuestThread::run_task() {
             ctx.list_window = NULL;
             state = QST_RUNNING;
             TWindowCtrl::enable_client_main_menu(local_client_id);
-            TWindowCtrl::clear_flag();
-            TWindowCtrl::clear_close_flag();
+            TWindowCtrl::enable_chat_dpad_shortcuts();
+            TWindowCtrl::unblock_menus();
         }
         break;
     case QST_WAIT_FADE:
@@ -659,8 +659,8 @@ void TQuestThread::run_task() {
             state = QST_RUNNING;
             TWindowCtrl::enable_client_main_menu(local_client_id);
             TWindowCtrl::clear_quest_window_open();
-            TWindowCtrl::clear_flag();
-            TWindowCtrl::clear_close_flag();
+            TWindowCtrl::enable_chat_dpad_shortcuts();
+            TWindowCtrl::unblock_menus();
         }
         break;
     }
@@ -735,8 +735,8 @@ void TQuestThreadBoard::run_task() {
         }
         if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_START) ||
             !TWindowCtrl::has_player_active_menu(local_client_id)) {
-            TWindowCtrl::clear_flag();
-            TWindowCtrl::clear_close_flag();
+            TWindowCtrl::enable_chat_dpad_shortcuts();
+            TWindowCtrl::unblock_menus();
             close_windows();
             queue_destruction();
         }
@@ -750,8 +750,8 @@ void TQuestThreadBoard::run_task() {
             ctx.list_window = NULL;
             state = QST_RUNNING;
             TWindowCtrl::enable_client_main_menu(local_client_id);
-            TWindowCtrl::clear_flag();
-            TWindowCtrl::clear_close_flag();
+            TWindowCtrl::enable_chat_dpad_shortcuts();
+            TWindowCtrl::unblock_menus();
         }
         if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_START) ||
             !TWindowCtrl::has_player_active_menu(local_client_id)) {
@@ -763,8 +763,8 @@ void TQuestThreadBoard::run_task() {
                 ctx.list_window->close();
                 ctx.list_window = NULL;
             }
-            TWindowCtrl::clear_flag();
-            TWindowCtrl::clear_close_flag();
+            TWindowCtrl::enable_chat_dpad_shortcuts();
+            TWindowCtrl::unblock_menus();
             close_windows();
             queue_destruction();
         }

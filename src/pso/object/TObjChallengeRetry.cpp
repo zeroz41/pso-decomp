@@ -62,7 +62,7 @@ void TObjChallengeRetry::run_task() {
     this->is_designated = is_designated_client();
     switch (this->state) {
     case STATE_WAIT_IN_PIONEER2:
-        this->update_state_0();
+        this->wait_in_pioneer2();
         break;
     case STATE_CONFIRM:
         this->handle_challenge_retry_confirm();
@@ -85,7 +85,7 @@ void TObjChallengeRetry::run_task() {
     }
 }
 
-void TObjChallengeRetry::update_state_0() {
+void TObjChallengeRetry::wait_in_pioneer2() {
     s32 no_player_flagged;
     s32 client;
     TObjPlayer *player;

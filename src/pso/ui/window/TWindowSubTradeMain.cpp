@@ -46,7 +46,7 @@ static const NJS_POINT2 trade_list_window_pos = { 326.0f, 104.0f };
 
 // Child-window flag helpers; their only callers are TWindowSubTradeMain's
 // set_child_windows_enabled and run_task, and they follow its dtor/ctor here.
-void TWindowMenuIconLine::clear_flag4() {
+void TWindowMenuIconLine::clear_cancelled() {
     state_flags &= ~4;
 }
 
@@ -144,11 +144,11 @@ void TWindowSubTradeMain::run_task() {
     s32 entry;
     s32 n;
     const char *error_text;
-    if (this->chat->is_mode_bit4() && chat_accept_submission(&this->submission) != 0) {
-        this->chat->consume_active_flag();
+    if (this->chat->has_submission() && chat_accept_submission(&this->submission) != 0) {
+        this->chat->consume_submission();
     }
-    if (this->chat->is_visible()) {
-        this->chat->consume_input_active_flag();
+    if (this->chat->is_input_cancelled()) {
+        this->chat->consume_input_cancelled();
     }
     if (this->chat->is_chat_in_use()) {
         this->set_labels(10);
@@ -292,7 +292,7 @@ void TWindowSubTradeMain::run_task() {
         }
         if (this->request != NULL) {
             this->request->clear_decided();
-            this->request->clear_flag4();
+            this->request->clear_cancelled();
             this->request->deactivate();
         }
         this->state = STATE_OPEN_MENU;
@@ -363,7 +363,7 @@ void TWindowSubTradeMain::run_task() {
         }
         if (this->offer != NULL) {
             this->offer->clear_decided();
-            this->offer->clear_flag4();
+            this->offer->clear_cancelled();
             this->offer->deactivate();
         }
         if (is_local_trade_offer_confirmation_requested()) {

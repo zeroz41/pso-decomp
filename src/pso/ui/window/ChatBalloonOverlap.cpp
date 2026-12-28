@@ -33,9 +33,9 @@ void resolve_chat_balloon_overlaps(void) {
             while (p->m_next != NULL) {
                 q = p->find_balloon_overlap_for(p->m_next);
                 while (q != NULL) {
-                    if (p->get_visible_flag() != 0) {
+                    if (p->is_placed_in_slot() != 0) {
                         q->mark_overlapped();
-                    } else if (q->get_visible_flag() != 0) {
+                    } else if (q->is_placed_in_slot() != 0) {
                         p->mark_overlapped();
                     } else if (p->display_age > q->display_age) {
                         p->mark_overlapped();

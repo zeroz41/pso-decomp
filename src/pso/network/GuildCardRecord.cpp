@@ -44,7 +44,7 @@ void reset_com_card_list_on_unload() {
 
 void reset_com_card_list() {
     com_card_entry_count = 0;
-    clear_short_mail_flag_4();
+    clear_com_card_active();
 }
 
 s32 remove_com_card_by_id(u32 id) {
@@ -70,7 +70,7 @@ void add_found_user_com_card(TUserAns &response) {
     entry += slot;
     init_player_entry(entry, &response);
     com_card_entry_count++;
-    set_short_mail_flag_bit2();
+    set_com_card_active();
 }
 
 void remove_com_card_entry(s32 index) {

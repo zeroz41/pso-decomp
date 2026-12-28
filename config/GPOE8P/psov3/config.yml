@@ -1629,7 +1629,7 @@ force_active:
   - mark_overlapped__15TWindowFukidasiFv
   - item_layout_entries__15TWindowHelpItem
   - resistance_layout_entries__15TWindowHelpItem
-  - is_flag20_set__20TWindowItemParamItemFv
+  - shows_percent__20TWindowItemParamItemFv
   - update__15TWindowItemRareFv
   - __dt__15TWindowItemRareFv
   - show_weapon_requirements__15TWindowHelpItemFv
@@ -1682,7 +1682,7 @@ force_active:
   - draw_heading_text__12HeadingEntryFP17WindowDrawContext
   - is_enabled__12HeadingEntryFv
   - get_difficulty_name__21TWindowItemTeamStatusFSc
-  - get_flag_4_bit__21TWindowItemTeamStatusFv
+  - has_content__21TWindowItemTeamStatusFv
   - draw_scanline_sweep__Fv
   - window_layout__20TWindowSubStatusDisp
   - draw_face_selection__28TWindowSubSymbolChatFaceTypeFP17WindowDrawContext
@@ -3825,7 +3825,7 @@ force_active:
   - begin_meseta_withdrawal__18TCheckRoomSequenceFv
   - begin_parse__12TShopMessageFPCcPc
   - begin_review__13TCamCharaMakeFv
-  - begin_state_1__16TObjCityDoorBaseFv
+  - open_if_player_in_range__16TObjCityDoorBaseFv
   - berura_init_params
   - bg_lightning_texture_handle
   - bgm_adx_filename_table
@@ -4709,7 +4709,7 @@ force_active:
   - clear_technique_level_overflows__12TPlyCharDataFv
   - clear__14PadRumbleLevelFv
   - clear__15PadRumbleEffectFv
-  - clear_active_flag__8TFogCtrlFv
+  - apply_dirty_entry__8TFogCtrlFv
   - clear_short_mails__Fv
   - clear_alt_model_flag__Fv
   - clear_battle_player_ready_flags__Fv
@@ -5577,7 +5577,7 @@ force_active:
   - enter_serial_formatted_buffer
   - enter_emerge__15TObjEneSlimeOneFv
   - enter_emerge__15TObjEneDelDepthFv
-  - enter_state_3__11TBoss4BishiFv
+  - start_sink__11TBoss4BishiFv
   - __ct__13TItemWpnSambaFP7TObjectP9TItemData
   - environment_sound_tables_by_area
   - ep2_area_gsl_filename_table
@@ -6727,11 +6727,11 @@ force_active:
   - is_mag_full__FP8TItemMag
   - is_idle__15TBoss3VoloptP02Fv
   - is_frozen__16TBoss3VoloptCoreFv
-  - is_mode_bit6__11TWindowChatFv
+  - holds_player__11TWindowChatFv
   - is_mode_entry_enabled__21TAdMultiSelGameModeGCFlUl
   - is_move_done__24TObjWaitEntryHairMoveSimFP10TObjPlayer
   - is_not_special__9TItemDropFv
-  - is_open__11TWindowChatFv
+  - is_suspended__11TWindowChatFv
   - is_other_tombstone_closer__13TObjTombstoneFv
   - is_out_of_range__13TBoss6KakusanFv
   - is_p02_idle__12TBoss3VoloptFv
@@ -10061,7 +10061,7 @@ force_active:
   - set_action_from_table__11TBoss4Type3Fl
   - set_action_motion__8TItemMagFv
   - set_action_state__15TObjEneDelDepthFQ215TObjEneDelDepth9action_id
-  - set_active_flag__11TWindowChatFv
+  - set_submitted__11TWindowChatFv
   - set_active_flag__11TWindowMenuFv
   - set_segment_flags__20TBoss5GryphonColli_CFv
   - set_segment_flags__19TBoss8DragonColli_CFv
@@ -10132,7 +10132,7 @@ force_active:
   - set_log_active__15TWindowMainMenuFv
   - disable_help_toggle__15TWindowHelpItemFv
   - disable_chat_shortcuts__19TWindowKeyBoardBaseFv
-  - set_flag_10__21TWindowMenuInfomationFv
+  - set_cursor_ignores_main_stick__21TWindowMenuInfomationFv
   - enter_flight_mode__13TBoss5GryphonFv
   - set_flag__16TObjEneBm5GibonUFv
   - set_flag_and_clear_download__6TTitleFv
@@ -10157,7 +10157,7 @@ force_active:
   - set_hover_target_position__13TObjEneMorfosFv
   - set_checksum__13CharacterFileFl
   - set_texture_palette_bank
-  - set_input_active__11TWindowChatFv
+  - set_input_cancelled__11TWindowChatFv
   - set_item_effect__22PlayerAttackControllerFv
   - set_items_and_refresh__15TWindowHelpItemFP9TItemDatal
   - set_labels__19TWindowSubTradeMainFl
@@ -10185,7 +10185,7 @@ force_active:
   - set_npc_data__12TObjNpcEnemyFP17TObjNpcEnemyEntry
   - set_offscreen_height__13TBoss5GryphonFv
   - set_orbit_destination__19TObjEneEpsilonGuardFl
-  - set_owner_flag_bit0__11TBoss6Type2Fv
+  - enable_body_2_collision__11TBoss6Type2Fv
   - set_marked_row__11TWindowMenuFs
   - set_params__12TBoss1DragonFP29G_DragonBossActions_6x10_6x11
   - set_particle__11TPlayerSoulFP13TParticleCtrl
@@ -10225,11 +10225,11 @@ force_active:
   - set_sound_effect_gain__19TWindowSoundBalanceFs
   - set_speed_params__12TObjEneLappyFl
   - set_speed__15PlayerMoveSpeedFf
-  - set_state3__10TBoss4ZakoFv
-  - set_state4_if_ready__14TBoss6PlotFalzFv
+  - start_sink__10TBoss4ZakoFv
+  - request_demo_wait_t2_if_ready__14TBoss6PlotFalzFv
   - __ct__16TItemWpnStarCaneFP7TObjectP9TItemData
   - start_attribute_switch__11TBoss6Type2Fv
-  - set_state_2__13TBoss5GryphonFv
+  - emit_part_2_attack_effect__13TBoss5GryphonFv
   - set_state__15TObjEneSlimeOneFl
   - start_checked_save__16TAdChrSelASlotGCFv
   - set_state__20TAdSystemFileCheckGCFQ220TAdSystemFileCheckGC8state_id
@@ -10526,14 +10526,14 @@ force_active:
   - enter_tail_attack__15TObjEneSlimeOneFv
   - start_win_timer__15TObjSoloPlayWinFv
   - stat__10TTcpSocketFv
-  - state_0__10TBoss6MineFv
-  - state_1__10TBoss6MineFv
-  - state_2__10TBoss6MineFv
-  - state_3__10TBoss6MineFv
-  - state_4__10TBoss6MineFv
-  - state_5__10TBoss6MineFv
-  - state_6__10TBoss6MineFv
-  - state_7__10TBoss6MineFv
+  - update_travel__10TBoss6MineFv
+  - update_rise_delay__10TBoss6MineFv
+  - update_rise__10TBoss6MineFv
+  - update_spread__10TBoss6MineFv
+  - update_arm_delay__10TBoss6MineFv
+  - update_fly_to_target__10TBoss6MineFv
+  - update_explode__10TBoss6MineFv
+  - update_dead__10TBoss6MineFv
   - state_appear__13TObjEneMorfosFl
   - state_formation__13TObjEneMe1GeeFl
   - update_fade_in_state__16TObjEneRe7BeruraFl
@@ -10629,7 +10629,7 @@ force_active:
   - get_target_yaw__9TCamZeldaFv
   - close_message__18TObjChallengeRetryFv
   - open_message__18TObjChallengeRetryFv
-  - update_state_0__18TObjChallengeRetryFv
+  - wait_in_pioneer2__18TObjChallengeRetryFv
   - draw_echo__17TDuelEffectNumberFP14QuadSpriteRect
   - draw_digit__17TDuelEffectNumberFP14QuadSpriteRect
   - detach__18TObjEneBalClawClawFv
@@ -10808,9 +10808,9 @@ force_active:
   - update_stopped__15TObjBoss7TunnelFv
   - update_arrival__15TObjBoss7TunnelFv
   - run_task_stub__15TObjBoss7TunnelFv
-  - run_state_2__21TAdMultiSelGameModeGCFv
-  - run_state_1__21TAdMultiSelGameModeGCFv
-  - run_state_0__21TAdMultiSelGameModeGCFv
+  - run_menu__21TAdMultiSelGameModeGCFv
+  - run_cursor__21TAdMultiSelGameModeGCFv
+  - run_init__21TAdMultiSelGameModeGCFv
   - apply_variant__14TObjEneDolmOlmFv
   - retarget_attacker__16TObjEneDellBiterFv
   - turn_orbit_toward__18TObjLiveCameraCtrlFi
@@ -11652,7 +11652,7 @@ force_active:
   - update_stat_line_if_positive__19TWindowItemIconLineFl
   - update_stat_messages__17TWindowSetLevelUpFv
   - run_death_reaction__10TBoss4ZakoFv
-  - update_state_3__13TBoss5GryphonFv
+  - emit_part_3_attack_effect__13TBoss5GryphonFv
   - update_state__10TObjMapCsnFv
   - update_state__11TBoss6Type1Fv
   - update_state__12TObjNpcEnemyFv
@@ -12143,13 +12143,13 @@ force_active:
   - volopt_p02_movement_params
   - vsUpdateBuffer
   - update_rise_state__11TBoss4BishiFv
-  - state_0__13TBoss6MagMineFv
+  - update_drop__13TBoss6MagMineFv
   - vt1__11TBoss4BishiFv
-  - state_1__13TBoss6MagMineFv
+  - update_rise__13TBoss6MagMineFv
   - update_sink_state__11TBoss4BishiFv
-  - state_2__13TBoss6MagMineFv
-  - state_3__13TBoss6MagMineFv
-  - state_4__13TBoss6MagMineFv
+  - update_armed__13TBoss6MagMineFv
+  - update_explode__13TBoss6MagMineFv
+  - update_dead__13TBoss6MagMineFv
   - is_selected__17TChCrTagPlGraphicFv
   - vt4__9TBoss4UroFv
   - update_sink_state__9TBoss4UroFv

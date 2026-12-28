@@ -79,7 +79,7 @@ void TWindowMenu::mark_selected_value() {
     set_marked_row((s16)get_selected_value());
 }
 
-void TWindowMenuInfomation::set_flag_10() {
+void TWindowMenuInfomation::set_cursor_ignores_main_stick() {
     state_flags |= 0x10;
 }
 
@@ -1266,7 +1266,7 @@ void TWindowSubComCard::rebuild_com_card_list(TWindowMenu *list_window) {
     s16 sel = -1;
     s16 pos;
     GuildCardRecord *e;
-    clear_short_mail_flag_4();
+    clear_com_card_active();
     pos = list_window->get_cursor_pos();
     list_window->reset_entries();
     n = get_com_card_data();
@@ -1313,7 +1313,7 @@ TWindowChoiceSetting *TWindowSubComCard::create_choice_search_window() {
         }
     }
     w->add_text_entry(get_message_text(TEXT_GAME_MESSAGES_SEARCH), 0);
-    w->set_flag_10();
+    w->set_cursor_ignores_main_stick();
     return w;
 }
 
@@ -1348,7 +1348,7 @@ TWindowChoiceSetting *TWindowSubComCard::create_entry_list_window() {
             }
         }
     }
-    w->set_flag_10();
+    w->set_cursor_ignores_main_stick();
     return w;
 }
 

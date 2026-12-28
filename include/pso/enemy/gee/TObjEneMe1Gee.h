@@ -159,6 +159,28 @@ struct TObjEneMe1Gee : public TObjEneDD_ST {
     void state_spawn(s32);
     void render();
     void run_task();
+
+    // Bits of status_flags.
+    enum status_flag_id {
+        STATUS_ACTIVATION_ORDERED = 0x1, // order_activation
+        STATUS_FORMATION_ORDERED = 0x2,  // start_formation
+        STATUS_ATTACK_ORDERED = 0x4,     // order_attack
+        STATUS_WAVE_RETURNED = 0x8,      // report_wave_returned, on the leader
+        STATUS_RELEASE_REQUESTED =
+            0x10,                     // leader: half the members are gone; update_formation_state signals the release
+        STATUS_VANISH_ORDERED = 0x40, // order_vanish
+        STATUS_IN_FIGHTER = 0x100,    // set_in_fighter
+        STATUS_OUT_FIGHTER = 0x200,   // set_out_fighter
+        STATUS_ACTIVATED = 0x8000,    // the appear fade has finished
+        STATUS_ATTACKING = 0x40000,   // set by the attack states
+        STATUS_AT_HOVER_HEIGHT = 0x80000, // approach_hover_y / climb_hover_y reached the height
+        STATUS_ALONE = 0x100000,          // orbits alone, no regroup
+        STATUS_NOT_DRAWN = 0x400000,      // render uses view detail 0: before the appear fade and once dead
+        STATUS_OVER_GROUND = 0x1000000,   // move_xz_on_ground found ground below
+        STATUS_LOW_APPEAR = 0x2000000,    // set_low_appear
+        STATUS_HIGH_APPEAR = 0x4000000,   // set_high_appear
+    };
+
     TObjEneMe1Gee *leader;
     s32 kind;
     s32 status_flags;
@@ -228,11 +250,11 @@ struct TObjEneMe1Gee : public TObjEneDD_ST {
     void state_melee_attack(s32 mode);
     void state_ranged_attack(s32 mode);
     void state_high_appear(s32 mode);
-    // status_flags 0x100000 (orbit alone, no regroup) | 4 (order_attack); the leader sends it to every member when
+    // STATUS_ALONE | STATUS_ATTACK_ORDERED; the leader sends it to every member when
     // its formation_state reaches TObjEneMe1GeeLeader::FORMATION_STATE_RELEASED (name inferred)
     void release_from_formation();
     void order_activation_now();
-    // current_target while status 0x40000 (set by the attack states) is on, else NULL; the leader counts members on its target (name inferred)
+    // current_target while STATUS_ATTACKING is on, else NULL; the leader counts members on its target (name inferred)
     TObjAction *get_attacking_target();
     s32 has_status_flag(s32 mask);
     int is_activated();

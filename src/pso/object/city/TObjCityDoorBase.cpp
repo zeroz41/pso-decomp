@@ -101,7 +101,7 @@ s32 TObjCityDoorBase::is_any_city_player_in_range(const Vec *center, f32 range_s
     return 0;
 }
 
-void TObjCityDoorBase::begin_state_1() {
+void TObjCityDoorBase::open_if_player_in_range() {
     if (check_player_in_range(params->open_range_sq)) {
         phase = PHASE_OPENING;
         city_door_play_open_sound();
@@ -154,7 +154,7 @@ void TObjCityDoorBase::city_door_play_open_sound() {
 void TObjCityDoorBase::dispatch_state() {
     switch (phase) {
     case PHASE_CLOSED:
-        begin_state_1();
+        open_if_player_in_range();
         return;
     case PHASE_OPENING:
         city_door_tick_opening();

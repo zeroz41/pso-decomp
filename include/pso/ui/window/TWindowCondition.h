@@ -58,7 +58,7 @@ status_effect_icon_id get_status_effect_icon_index(u32 effect_type);
 // The status icon of the player's place in a photon blast chain.
 s32 get_chain_help_mode(s32 chain_slot);
 
-// Defined in TWindowCondition.cpp.
-void request_active_window_close(void);
+// Turns the chat window's d-pad shortcuts off (TWindowCtrl.cpp).
+void disable_chat_dpad_shortcuts(void);
 
 #endif

@@ -64,11 +64,11 @@ int TWindowFukidasi::is_overlapped() {
     return ((u32)window_flags >> 10) & 0x1;
 }
 
-int TWindowFukidasi::get_visible_flag() {
+int TWindowFukidasi::is_placed_in_slot() {
     return ((u32)window_flags >> 9) & 0x1;
 }
 
-int TWindowFukidasi::is_bit8_set() {
+int TWindowFukidasi::avoids_overlap() {
     return ((u32)window_flags >> 8) & 0x1;
 }
 
@@ -684,7 +684,7 @@ TWindowFukidasi *TWindowFukidasi::find_balloon_overlap_for(TObject *first) {
 }
 
 TWindowFukidasi *TWindowFukidasi::find_overlapping_balloon(const f32 *position, const f32 *size, TObject *first) {
-    if (!is_bit8_set()) {
+    if (!avoids_overlap()) {
         return NULL;
     }
     if (is_overlapped()) {
@@ -695,8 +695,8 @@ TWindowFukidasi *TWindowFukidasi::find_overlapping_balloon(const f32 *position, 
     }
     for (TWindowFukidasi *p = static_cast<TWindowFukidasi *>(first); p != NULL;
          p = static_cast<TWindowFukidasi *>(p->m_next)) {
-        if (p->is_bit8_set() && !p->is_overlapped() && p->is_open_and_unblocked() && p != this &&
-            (get_visible_flag() == 0 || p->get_visible_flag() == 0) && is_balloon_overlapping(p, position, size)) {
+        if (p->avoids_overlap() && !p->is_overlapped() && p->is_open_and_unblocked() && p != this &&
+            (is_placed_in_slot() == 0 || p->is_placed_in_slot() == 0) && is_balloon_overlapping(p, position, size)) {
             return p;
         }
     }

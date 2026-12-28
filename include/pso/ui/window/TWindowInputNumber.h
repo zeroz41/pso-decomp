@@ -18,7 +18,7 @@ struct TWindowInputNumber : public TWindowBase {
     s32 test_input_flag(s32 buttons);
     void disable_input();
     // Bit 0x10: run_task reads the digit keys with test_buttons_press_or_repeat_with_cstick.
-    void set_flag_10();
+    void set_cursor_ignores_main_stick();
     // Drops the confirmation confirm_input set and puts the title back to its open state.
     void clear_confirmed();
     void enable_input();

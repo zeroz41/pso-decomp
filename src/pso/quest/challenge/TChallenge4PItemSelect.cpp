@@ -48,12 +48,12 @@ TChallenge4PResult *challenge4p_result_slot_entries[4];
 void resume_challenge_result_processing(TChallenge4PResult *result);
 const char *challenge_4p_result_class_name = "TChallenge4PResult";
 
-void set_player_hold_flag(TObjPlayer *player) {
-    player->state_flags |= 0x40000000;
+void disable_player_targeting(TObjPlayer *player) {
+    player->state_flags |= TObjPlayer::STATE_FLAG_TARGETING_DISABLED;
 }
 
-void clear_player_hold_flag(TObjPlayer *player) {
-    player->state_flags &= ~0x40000000;
+void enable_player_targeting(TObjPlayer *player) {
+    player->state_flags &= ~TObjPlayer::STATE_FLAG_TARGETING_DISABLED;
 }
 
 s32 TChallenge4PResult::get_slot_index() {
@@ -291,11 +291,11 @@ s32 update_challenge_result_player_locks() {
                 player->disable_palette_slot(ACTION_PALETTE_SLOT_A);
                 player->disable_palette_slot(ACTION_PALETTE_SLOT_X);
                 player->disable_palette_slot(ACTION_PALETTE_SLOT_B);
-                if (!(player)->is_hold_flag_set())
-                    set_player_hold_flag(player);
+                if (!(player)->is_targeting_disabled())
+                    disable_player_targeting(player);
                 TWindowCtrl::disable_client_main_menu(player->get_entity_id());
-                request_active_window_close();
-                TWindowCtrl::set_close_flag();
+                disable_chat_dpad_shortcuts();
+                TWindowCtrl::block_menus();
             }
         }
     } else {
@@ -305,11 +305,11 @@ s32 update_challenge_result_player_locks() {
                 send_release_hold(player);
                 enable_actions(player);
                 player->enable_all_palette_slots();
-                if ((player)->is_hold_flag_set())
-                    clear_player_hold_flag(player);
+                if ((player)->is_targeting_disabled())
+                    enable_player_targeting(player);
                 TWindowCtrl::enable_client_main_menu(player->get_entity_id());
-                TWindowCtrl::clear_flag();
-                TWindowCtrl::clear_close_flag();
+                TWindowCtrl::enable_chat_dpad_shortcuts();
+                TWindowCtrl::unblock_menus();
             }
         }
     }

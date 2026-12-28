@@ -847,8 +847,8 @@ void TObjPlayer::place_on_area_entry() {
     TObjPlayerSet *other;
 
     if (get_main_phase() == MAIN_PHASE_OFFLINE_GAME && !is_multi_view() && this->is_locally_controlled() &&
-        !this->has_active_camera_event() && !this->check_flag(0x100000) && is_in_city()) {
-        this->set_state_flags(0x100000);
+        !this->has_active_camera_event() && !this->check_flag(STATE_FLAG_OFFLINE_CITY_ARRIVED) && is_in_city()) {
+        this->set_state_flags(STATE_FLAG_OFFLINE_CITY_ARRIVED);
         this->set_position_from(this->get_offline_city_arrival_position());
         this->rotation.y = get_offline_city_arrival_yaw();
         send_impose_hold(this, 30);
@@ -1444,7 +1444,7 @@ void TObjPlayer::draw_head_attachments() {
         }
         TCharaMaking::enable_making();
         draw_chunk_object(this->head_model);
-        TCharaMaking::clear_flag_bit0();
+        TCharaMaking::disable_making();
         set_default_alpha_blend();
         pop_matrix();
     }
@@ -1458,7 +1458,7 @@ void TObjPlayer::draw_head_attachments() {
         TCharaMaking::enable_making();
         f32 alpha = this->render_material_state.get_alpha();
         draw_colored_hair(alpha, this->hair_model, &this->appearance, special_color);
-        TCharaMaking::clear_flag_bit0();
+        TCharaMaking::disable_making();
         set_default_alpha_blend();
         pop_matrix();
     }
@@ -4041,7 +4041,7 @@ s32 TObjPlayer::is_target_valid() {
         return 0;
     }
     if (((u16)this->interactor != NO_ENTITY_ID) || is_controls_locked() || !this->lock_on_cursor->is_cursor_enabled() ||
-        this->is_hold_flag_set() || !test_action_mask(0x1E)) {
+        this->is_targeting_disabled() || !test_action_mask(0x1E)) {
         return 0;
     }
     return 1;

@@ -352,7 +352,7 @@ void TCharaMaking::enable_making() {
     set_alpha_ref_override(0x1F);
 }
 
-void TCharaMaking::clear_flag_bit0() {
+void TCharaMaking::disable_making() {
     restore_alpha_ref();
     model_render_flags &= ~0x1;
 }

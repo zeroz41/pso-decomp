@@ -11,7 +11,7 @@
 #include <string.h>
 #include "fused.h"
 
-int TWindowItemWriteMessage::is_flag_4_set() {
+int TWindowItemWriteMessage::has_content() {
     return flags & 4;
 }
 
@@ -29,13 +29,13 @@ TWindowItemWriteMessage::~TWindowItemWriteMessage() {
 }
 
 void TWindowItemWriteMessage::update() {
-    if (is_flag_4_set())
+    if (has_content())
         return;
 }
 
 void TWindowItemWriteMessage::render(WindowDrawContext *context) {
     NJS_POINT2 pos;
-    if (is_flag_4_set() && context->open_tick >= 0) {
+    if (has_content() && context->open_tick >= 0) {
         pos.x = context->inner_x + x;
         pos.y = context->inner_y + y;
         set_text_draw_params(context, 1, 1, -1.0f / (0.0897f + context->depth), 100000.0f);

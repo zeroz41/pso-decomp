@@ -496,7 +496,7 @@ void TBoss6Type1::advance_plot_to_state2() {
     action_duration = 300;
     action_timer = 300;
     plot_falz->free_child();
-    plot_falz->set_state_2();
+    plot_falz->start_quake_shake();
     spawn_map_csn();
     play_sound_effect(0x40039C13, &position, 0, 0);
     release_effect_slot(0);

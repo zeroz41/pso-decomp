@@ -576,7 +576,7 @@ s32 TObjEneMe3SinowZoa::is_target_in_range() {
 
 void TObjEneMe3SinowZoa::select_next_attack_state() {}
 
-s32 TObjEneMe3SinowZoa::try_run_effect_m6() {
+s32 TObjEneMe3SinowZoa::begin_fade_draw() {
     if (this->behavior_flags & 4) {
         fade.set_flags_and_apply_damage_color();
         return 1;
@@ -584,7 +584,7 @@ s32 TObjEneMe3SinowZoa::try_run_effect_m6() {
     return 0;
 }
 
-s32 TObjEneMe3SinowZoa::try_run_effect_m7() {
+s32 TObjEneMe3SinowZoa::end_fade_draw() {
     if (this->behavior_flags & 4) {
         fade.clear_flag_and_notify();
         return 1;
@@ -1753,7 +1753,7 @@ void TObjEneMe3SinowZoa::render() {
             }
         }
         draw = 1;
-        if (this->try_run_effect_m6() != 0) {
+        if (this->begin_fade_draw() != 0) {
             if (defer_render() != 0) {
                 draw = 0;
             } else if (this->stealthed != 0) {
@@ -1780,7 +1780,7 @@ void TObjEneMe3SinowZoa::render() {
             }
             pop_matrix();
         }
-        if (this->try_run_effect_m7() == 0 && this->fade.has_partial_opacity()) {
+        if (this->end_fade_draw() == 0 && this->fade.has_partial_opacity()) {
             this->fade.clear_flag_and_notify();
         }
         model_material_color = saved_model_draw_color;

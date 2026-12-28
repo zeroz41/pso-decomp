@@ -872,7 +872,7 @@ void TBoss6PlotFalz::reset_state() {
     shake_preset = CAMERA_SHAKE_LIGHT;
 }
 
-void TBoss6PlotFalz::set_state_2() {
+void TBoss6PlotFalz::start_quake_shake() {
     shake_timer = 0;
     shake_preset = CAMERA_SHAKE_QUAKE;
 }

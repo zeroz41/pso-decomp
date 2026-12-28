@@ -16,7 +16,7 @@
 #include "pso/system/vector.h"
 #include <string.h>
 
-int TWindowItemParamItem::is_flag20_set() {
+int TWindowItemParamItem::shows_percent() {
     return flags & 0x20;
 }
 
@@ -60,7 +60,7 @@ void TWindowItemParamItem::render(WindowDrawContext *context) {
     draw_window_text((f32 *)&text_pos, ":", -1, 0, 100000.0f);
     text_pos.x += 64.0f;
     if (flags & 4) {
-        draw_number_value((f32 *)&text_pos, value, color, is_flag20_set());
+        draw_number_value((f32 *)&text_pos, value, color, shows_percent());
     }
     if (flags & 8) {
         draw_window_text((f32 *)&text_pos, "\tJ\x81\xA8", -1, 0, 100000.0f);
@@ -74,7 +74,7 @@ void TWindowItemParamItem::render(WindowDrawContext *context) {
         } else {
             compare_color = 0xFFDD8C41;
         }
-        draw_number_value((f32 *)&text_pos, compare_value, compare_color, is_flag20_set());
+        draw_number_value((f32 *)&text_pos, compare_value, compare_color, shows_percent());
     }
 }
 

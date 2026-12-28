@@ -153,8 +153,8 @@ void TBoss6MagMine::run_task() {
     }
     VecCopy(&prev_position, &position);
     static void (TBoss6MagMine::*const handlers[STATE_COUNT])() = {
-        &TBoss6MagMine::state_0, &TBoss6MagMine::state_1, &TBoss6MagMine::state_2,
-        &TBoss6MagMine::state_3, &TBoss6MagMine::state_4,
+        &TBoss6MagMine::update_drop,    &TBoss6MagMine::update_rise, &TBoss6MagMine::update_armed,
+        &TBoss6MagMine::update_explode, &TBoss6MagMine::update_dead,
     };
     void (TBoss6MagMine::*handler)() = handlers[state];
     if (handler) {
@@ -190,7 +190,7 @@ void TBoss6MagMine::run_task() {
     }
 }
 
-void TBoss6MagMine::state_0() {
+void TBoss6MagMine::update_drop() {
     flight_velocity.y += -0.25f;
     if (flight_velocity.y < -20.0f) {
         flight_velocity.y = -20.0f;
@@ -203,7 +203,7 @@ void TBoss6MagMine::state_0() {
     }
 }
 
-void TBoss6MagMine::state_1() {
+void TBoss6MagMine::update_rise() {
     position.x = destination.x;
     position.z = destination.z;
     position.y += 1.0f;
@@ -214,7 +214,7 @@ void TBoss6MagMine::state_1() {
     }
 }
 
-void TBoss6MagMine::state_2() {
+void TBoss6MagMine::update_armed() {
     f32 frame;
     if (is_player_in_range() != 0) {
         state_timer = 150;
@@ -230,7 +230,7 @@ void TBoss6MagMine::state_2() {
     }
 }
 
-void TBoss6MagMine::state_3() {
+void TBoss6MagMine::update_explode() {
     explode();
     spawn_particle_effect_with_flags(&position, 251, PARTICLE_FLAG_ANY_DISTANCE);
     spawn_particle_effect_with_flags(&position, 252, PARTICLE_FLAG_ANY_DISTANCE);
@@ -238,7 +238,7 @@ void TBoss6MagMine::state_3() {
     queue_destruction();
 }
 
-void TBoss6MagMine::state_4() {
+void TBoss6MagMine::update_dead() {
     spawn_particle_effect_with_flags(&position, 252, PARTICLE_FLAG_ANY_DISTANCE);
     queue_destruction();
 }

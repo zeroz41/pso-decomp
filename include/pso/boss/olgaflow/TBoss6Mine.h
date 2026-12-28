@@ -23,7 +23,7 @@ struct TBoss6MineSetData {
 };
 
 struct TBoss6Mine : public TObjEnemy {
-    // state: the index of run_task's handler (state_0 .. state_7).
+    // state: the index of run_task's handler (update_travel .. update_dead).
     enum state_id {
         STATE_TRAVEL = 0,        // arcs travel_distance along heading, for 30 frames
         STATE_RISE_DELAY = 1,    // waits rise_delay frames
@@ -70,14 +70,14 @@ struct TBoss6Mine : public TObjEnemy {
     static TBoss6Mine *create(TBoss6MineSetData *set_data);
     static f32 next_random_float(s32 *seed);
     void explode_damage_players();
-    void state_0();
-    void state_1();
-    void state_2();
-    void state_3();
-    void state_4();
-    void state_5();
-    void state_6();
-    void state_7();
+    void update_travel();
+    void update_rise_delay();
+    void update_rise();
+    void update_spread();
+    void update_arm_delay();
+    void update_fly_to_target();
+    void update_explode();
+    void update_dead();
     static CollisionBody collision_body_template[1];
 };
 

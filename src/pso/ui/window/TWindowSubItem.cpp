@@ -97,7 +97,7 @@ void TWindowSubItemList::gray_out_battle_item_entries() {
 
     for (i = 0; i < entry_capacity; i++) {
         e = (TWindowItemIconLine *)get_array_entry(i);
-        if (e->is_flag_4_set() && (e->get_item() & -0x10) == -0x10) {
+        if (e->has_content() && (e->get_item() & -0x10) == -0x10) {
             e->category_style = 0xFFAAAAAA;
             e->style = 0xFF909090;
             e->suffix_style = 0xFF909090;
@@ -113,7 +113,7 @@ void TWindowSubItemList::gray_out_unusable_entries() {
 
     for (i = 0; i < entry_capacity; i++) {
         e = (TWindowItemIconLine *)get_array_entry(i);
-        if (e->is_flag_4_set() && e->get_item() == -0xFF) {
+        if (e->has_content() && e->get_item() == -0xFF) {
             e->category_style = 0xFFAAAAAA;
             e->suffix_style = 0xFF909090;
             e->flags |= 0x80;
@@ -148,7 +148,7 @@ void TWindowInputNumber::clear_confirmed() {
     }
 }
 
-void TWindowInputNumber::set_flag_10() {
+void TWindowInputNumber::set_cursor_ignores_main_stick() {
     inputFlags |= 0x10;
 }
 
@@ -489,7 +489,7 @@ TWindowInputNumber *TWindowSubItem::create_count_input(s32 maximum) {
     window->create(TWindowSubStatusDisp::get_message_10(TEXT_MENU_AMOUNT_TITLE));
     window->set_depth(get_main_menu_layer_depth(this->parent_menu, 3));
     window->set_value(224.0f);
-    window->set_flag_10();
+    window->set_cursor_ignores_main_stick();
     return window;
 }
 

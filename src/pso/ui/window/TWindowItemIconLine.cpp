@@ -79,7 +79,7 @@ TWindowItemIconLine::~TWindowItemIconLine() {
 }
 
 void TWindowItemIconLine::update() {
-    if (is_flag_4_set())
+    if (has_content())
         return;
 }
 
@@ -89,7 +89,7 @@ void TWindowItemIconLine::render(WindowDrawContext *context) {
     f32 y;
     f32 depth;
     s32 style;
-    if (is_flag_4_set()) {
+    if (has_content()) {
         y = win->inner_y + this->y;
         if (((!((this->height + y) < win->clip_y0)) && (!((win->inner_y + this->y) > win->clip_y1))) &&
             (win->open_tick >= 0)) {
@@ -181,7 +181,7 @@ const NJS_POINT2 *get_entry_ptr(int index) {
 
 void TWindowItemIconLine::calc_row_width() {
     this->width = 0.0f;
-    if (this->is_flag_4_set()) {
+    if (this->has_content()) {
         if (this->status_icon != ITEM_LIST_ICON_NONE) {
             this->width += 36.0f;
         } else if (this->category_icon != ITEM_LIST_ICON_NONE) {

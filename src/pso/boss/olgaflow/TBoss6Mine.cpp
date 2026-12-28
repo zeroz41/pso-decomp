@@ -146,8 +146,9 @@ void TBoss6Mine::run_task() {
     }
     VecCopy(&this->prev_position, &this->position);
     static void (TBoss6Mine::*const handlers[STATE_COUNT])() = {
-        &TBoss6Mine::state_0, &TBoss6Mine::state_1, &TBoss6Mine::state_2, &TBoss6Mine::state_3,
-        &TBoss6Mine::state_4, &TBoss6Mine::state_5, &TBoss6Mine::state_6, &TBoss6Mine::state_7,
+        &TBoss6Mine::update_travel,  &TBoss6Mine::update_rise_delay, &TBoss6Mine::update_rise,
+        &TBoss6Mine::update_spread,  &TBoss6Mine::update_arm_delay,  &TBoss6Mine::update_fly_to_target,
+        &TBoss6Mine::update_explode, &TBoss6Mine::update_dead,
     };
     void (TBoss6Mine::*handler)() = handlers[this->state];
     if (handler != 0) {
@@ -176,7 +177,7 @@ void TBoss6Mine::run_task() {
     }
 }
 
-void TBoss6Mine::state_0() {
+void TBoss6Mine::update_travel() {
     f32 step;
     f32 height;
     s32 frames = this->state_frames;
@@ -200,7 +201,7 @@ void TBoss6Mine::state_0() {
     }
 }
 
-void TBoss6Mine::state_1() {
+void TBoss6Mine::update_rise_delay() {
     s32 frames = this->state_frames + 1;
     this->state_frames = frames;
     if (frames > (s32)this->rise_delay) {
@@ -209,7 +210,7 @@ void TBoss6Mine::state_1() {
     }
 }
 
-void TBoss6Mine::state_2() {
+void TBoss6Mine::update_rise() {
     this->anim_frame += 0.33333334f;
     if (this->anim_frame >= 10.0f) {
         this->anim_frame -= 10.0f;
@@ -223,7 +224,7 @@ void TBoss6Mine::state_2() {
     play_persistent_sound(0x4003B21C, this, &this->position, 0, 0);
 }
 
-void TBoss6Mine::state_3() {
+void TBoss6Mine::update_spread() {
     Vec v;
     f32 len;
     f32 remaining = (f32)((s32)this->spread_frames - this->state_frames + 1);
@@ -247,7 +248,7 @@ void TBoss6Mine::state_3() {
     }
 }
 
-void TBoss6Mine::state_4() {
+void TBoss6Mine::update_arm_delay() {
     s32 frames = this->state_frames + 1;
     this->state_frames = frames;
     if (frames > (s32)this->arm_delay) {
@@ -257,7 +258,7 @@ void TBoss6Mine::state_4() {
     }
 }
 
-void TBoss6Mine::state_5() {
+void TBoss6Mine::update_fly_to_target() {
     Vec step;
     Vec ground;
     f32 ground_y;
@@ -284,7 +285,7 @@ void TBoss6Mine::state_5() {
     }
 }
 
-void TBoss6Mine::state_6() {
+void TBoss6Mine::update_explode() {
     explode_damage_players();
     spawn_particle_effect_with_flags(&this->position, 251, PARTICLE_FLAG_ANY_DISTANCE);
     spawn_particle_effect_with_flags(&this->position, 252, PARTICLE_FLAG_ANY_DISTANCE);
@@ -292,7 +293,7 @@ void TBoss6Mine::state_6() {
     queue_destruction();
 }
 
-void TBoss6Mine::state_7() {
+void TBoss6Mine::update_dead() {
     spawn_particle_effect_with_flags(&this->position, 252, PARTICLE_FLAG_ANY_DISTANCE);
     queue_destruction();
 }

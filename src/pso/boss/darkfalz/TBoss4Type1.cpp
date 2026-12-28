@@ -77,7 +77,7 @@ TBoss4Type1State boss4_type1_states[11] = {
     { "DEAD", 1, &TBoss4Type1::init_dead_state, &TBoss4Type1::update_dead_idle, &TBoss4Type1::tick_dead_timer },
     { "WAITKILL", -1, 0, 0, 0 },
     { "HAKILOOP", 2, &TBoss4Type1::start_motion_for_index, 0, &TBoss4Type1::update_spawn_uro },
-    { "PAKULOOP", 2, &TBoss4Type1::start_motion_for_index, 0, &TBoss4Type1::tick_countdown_set_state7 },
+    { "PAKULOOP", 2, &TBoss4Type1::start_motion_for_index, 0, &TBoss4Type1::tick_countdown_to_hakiend },
     { "HAKIEND", 4, &TBoss4Type1::set_motion_for_state, &TBoss4Type1::update_state, &TBoss4Type1::update_attack_countdown },
     { "BEAM_L", 11, &TBoss4Type1::init_child_and_set_timer, &TBoss4Type1::update_scale_state, &TBoss4Type1::update_tech_charge },
     { "BEAM_R", 12, &TBoss4Type1::init_child_and_set_timer, &TBoss4Type1::update_scale_state, &TBoss4Type1::update_tech_charge },
@@ -1061,7 +1061,7 @@ void TBoss4Type1::update_spawn_uro() {
     }
 }
 
-void TBoss4Type1::tick_countdown_set_state7() {
+void TBoss4Type1::tick_countdown_to_hakiend() {
     if (--state_timer < 0) {
         collider_count = 5;
         set_state(STATE_HAKIEND);

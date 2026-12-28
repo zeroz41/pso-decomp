@@ -1918,8 +1918,8 @@ void qst_op_mes(void) {
     s32 end;
     s32 i;
     close_window_if_active(local_client_id);
-    request_active_window_close();
-    TWindowCtrl::set_close_flag();
+    disable_chat_dpad_shortcuts();
+    TWindowCtrl::block_menus();
     qst_message_speaker = speaker;
     if (speaker < 100) {
         TWindowCtrl::open(static_cast<u16>(speaker), text, 0x2D);
@@ -1973,8 +1973,8 @@ void qst_op_select(void) {
     qst_result_register = idx;
     qst_suspend_reason = QST_WAIT_LIST;
     close_window_if_active(local_client_id);
-    request_active_window_close();
-    TWindowCtrl::set_close_flag();
+    disable_chat_dpad_shortcuts();
+    TWindowCtrl::block_menus();
     delete list;
 }
 
@@ -2009,8 +2009,8 @@ void qst_op_window(void) {
     qst_suspend_reason = QST_WAIT_MESSAGE;
     TWindowCtrl::set_quest_window_open();
     close_window_if_active(local_client_id);
-    request_active_window_close();
-    TWindowCtrl::set_close_flag();
+    disable_chat_dpad_shortcuts();
+    TWindowCtrl::block_menus();
 }
 
 void qst_op_window_board(void) {
@@ -2059,8 +2059,8 @@ void qst_op_mend(void) {
     s32 f;
     s32 v;
     TWindowCtrl::enable_client_main_menu(local_client_id);
-    TWindowCtrl::clear_flag();
-    TWindowCtrl::clear_close_flag();
+    TWindowCtrl::enable_chat_dpad_shortcuts();
+    TWindowCtrl::unblock_menus();
     id = qst_message_speaker;
     if (id < 100) {
         TWindowCtrl::close_windows_by_flags(id);
@@ -2092,8 +2092,8 @@ void qst_op_winend(void) {
     }
     TWindowCtrl::clear_quest_window_open();
     TWindowCtrl::enable_client_main_menu(local_client_id);
-    TWindowCtrl::clear_flag();
-    TWindowCtrl::clear_close_flag();
+    TWindowCtrl::enable_chat_dpad_shortcuts();
+    TWindowCtrl::unblock_menus();
 }
 
 void qst_op_apc_crt(void) {
@@ -5137,7 +5137,7 @@ static void end_quest(TObject *) {
 }
 
 void qst_op_use_animation(u8 slot_reg, u8 anim_reg) {
-    apply_to_battle_player_slot(qst_registers[slot_reg].i, qst_registers[anim_reg].i);
+    use_player_animation(qst_registers[slot_reg].i, qst_registers[anim_reg].i);
 }
 
 void qst_op_stop_animation(u8 reg) {
@@ -5965,8 +5965,8 @@ void qst_op_get_chosen_item_id(u8 a0) {
     qst_suspend_reason = QST_WAIT_ITEM_CHOICE;
     TWindowCtrl::set_quest_window_open();
     close_window_if_active(local_client_id);
-    request_active_window_close();
-    TWindowCtrl::set_close_flag();
+    disable_chat_dpad_shortcuts();
+    TWindowCtrl::block_menus();
 }
 
 void qst_op_add_color_overlay() {
@@ -6001,8 +6001,8 @@ void qst_op_chat_box() {
     qst_suspend_reason = QST_WAIT_MESSAGE;
     TWindowCtrl::set_quest_window_open();
     close_window_if_active(local_client_id);
-    request_active_window_close();
-    TWindowCtrl::set_close_flag();
+    disable_chat_dpad_shortcuts();
+    TWindowCtrl::block_menus();
 }
 
 void qst_op_chat_bubble(void) {

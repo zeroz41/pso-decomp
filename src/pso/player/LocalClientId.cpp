@@ -18,15 +18,15 @@ s32 is_stored_target(TObject *target) {
     return stored_target == target ? TRUE : FALSE;
 }
 
-void TWindowCtrl::set_close_flag() {
+void TWindowCtrl::block_menus() {
     if (instance != NULL) {
-        instance->flags |= 2;
+        instance->flags |= FLAG_MENUS_BLOCKED;
     }
 }
 
-void TWindowCtrl::clear_close_flag() {
+void TWindowCtrl::unblock_menus() {
     if (instance != NULL) {
-        instance->flags &= ~2;
+        instance->flags &= ~FLAG_MENUS_BLOCKED;
     }
 }
 

@@ -52,6 +52,17 @@ struct TWindowCtrlPlayer : public TObject {
     s32 is_lock_on_window_hidden();
     s32 is_keyboard_held();
     s32 is_status_window_hidden();
+
+    // Bits of flags.
+    enum flag_id {
+        FLAG_SUPPRESSED = 0x1, // suppress: the radar is hidden too
+        FLAG_MAIN_MENU_DISABLED = 0x2,
+        FLAG_LOCK_ON_WINDOW_HIDDEN = 0x4,
+        FLAG_KEYBOARD_HELD = 0x8,
+        FLAG_STATUS_WINDOW_HIDDEN = 0x10,
+        FLAG_MAIN_MENU_LOCKED = 0x40,
+    };
+
     s32 is_suppressed();
     u16 flags;
     s16 open_timer;

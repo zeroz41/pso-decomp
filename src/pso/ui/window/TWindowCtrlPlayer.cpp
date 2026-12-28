@@ -30,7 +30,7 @@ const char *TWindowCtrlPlayer::class_name = "TWindowCtrlPlayer";
 const NJS_POINT2 message_information_window_extent = { 255.0f, 120.0f };
 
 s32 TWindowCtrlPlayer::is_main_menu_locked() {
-    return (flags & 0x40) != 0;
+    return (flags & FLAG_MAIN_MENU_LOCKED) != 0;
 }
 
 void TWindowMainMenu::close_main_menu() {}
@@ -222,8 +222,8 @@ void TWindowCtrlPlayer::update_main_menu_request() {
         short_list = NULL;
         return;
     }
-    if (TWindowCtrl::get_active_sub() != 0) {
-        TWindowCtrl::update_focused();
+    if (TWindowCtrl::is_chat_input_open() != 0) {
+        TWindowCtrl::suspend_chat();
         return;
     }
     if (player->is_item_drop_pending() != 0) {
@@ -268,7 +268,7 @@ void TWindowCtrlPlayer::update_short_list_request() {
             idx = is_player_input_active(client_id);
             id = TObjPlayer::get_current_target_id();
             if (is_main_menu_open() || is_suppressed() || (id != NO_ENTITY_ID && id != client_id) ||
-                is_main_menu_disabled() || TWindowCtrl::get_display_flag() != 0) {
+                is_main_menu_disabled() || TWindowCtrl::are_menus_blocked() != 0) {
                 if (short_list != NULL) {
                     short_list->queue_destruction();
                     short_list = NULL;

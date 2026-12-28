@@ -422,14 +422,14 @@ void TObjCityMainWarp::open_confirm_window(s32 client_id) {
             menu_window->align_menu_entry_positions();
         }
     }
-    request_active_window_close();
+    disable_chat_dpad_shortcuts();
     user_client_id = client_id;
 }
 
 void TObjCityMainWarp::close_menu() {
     if (menu_window != NULL) {
         TObjWarpBase::close_menu();
-        TWindowCtrl::clear_flag();
+        TWindowCtrl::enable_chat_dpad_shortcuts();
     }
 }
 

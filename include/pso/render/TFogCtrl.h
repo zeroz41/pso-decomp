@@ -78,7 +78,7 @@ struct TFogCtrl : public TObject {
     static void set_entry(int index, FogEntry *entry);
     static void clear_split_screen_fog();
     static void update_all();
-    void clear_active_flag();
+    void apply_dirty_entry();
     s32 restore_fog(s32 flags);
     void request_transition(s32 slot, s32 flags);
     s32 get_param();

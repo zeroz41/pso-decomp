@@ -103,14 +103,14 @@ void TObjWarpLobby::run_task() {
             if (menu_window != NULL) {
                 menu_window->queue_destruction();
                 menu_window = NULL;
-                TWindowCtrl::clear_flag();
+                TWindowCtrl::enable_chat_dpad_shortcuts();
             }
             TLobby::send_room_change(selected_menu_value);
         }
     } else if (menu_window != NULL) {
         menu_window->close();
         menu_window = NULL;
-        TWindowCtrl::clear_flag();
+        TWindowCtrl::enable_chat_dpad_shortcuts();
     }
 }
 
@@ -140,7 +140,7 @@ void TObjWarpLobby::open_lobby_menu() {
     this->menu_window->calc_window_size();
     this->menu_window->align_menu_entry_positions();
     this->menu_window->set_cursor_ignores_main_stick();
-    request_active_window_close();
+    disable_chat_dpad_shortcuts();
 }
 
 void TObjWarpLobby::debug_print_area_num() {

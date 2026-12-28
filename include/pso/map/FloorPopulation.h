@@ -16,6 +16,15 @@ struct ObjectFactoryEntry;
 struct EnemyFactoryEntry;
 class THeap;
 
+// Bits of a set row's flags (object, enemy and decoration rows alike).
+enum set_row_flag_id {
+    SET_ROW_SPAWN_PENDING = 0x1, // its wave was started; the floor pass creates the row and clears the bit
+    SET_ROW_SPAWNED = 0x2,       // its object exists
+    SET_ROW_FINISHED = 0x8,      // finish_set_entry: never created again
+    SET_ROW_WAVE_STARTED =
+        0x10, // set with SPAWNED when its wave creates it; the floor pass creates such a row whatever its wave
+};
+
 // Live object and enemy rows in the floor set buffers.
 struct FloorObjectSetRow {
     s16 type;

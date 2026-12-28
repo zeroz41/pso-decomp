@@ -484,7 +484,7 @@ void TSetManager::spawn_decorations_in_range() {
     }
     p = floor_decoration_rows;
     for (i = 0; i < floor_decoration_row_count; i++, p++) {
-        if (p->type != -1 && !(p->flags & 2) && !(p->flags & 8) &&
+        if (p->type != -1 && !(p->flags & SET_ROW_SPAWNED) && !(p->flags & SET_ROW_FINISHED) &&
             is_within_camera_distance(this, &p->placement.position, tbl[p->type].creation_distance_squared) == 1) {
             p->placement.entity_id = NO_ENTITY_ID;
             p->placement.set_index = -1;
@@ -493,10 +493,10 @@ void TSetManager::spawn_decorations_in_range() {
                 p->object = obj;
                 obj->room = p->placement.room;
                 obj->set_entry = p;
-                p->flags |= 2;
+                p->flags |= SET_ROW_SPAWNED;
             } else {
                 p->object = NULL;
-                p->flags |= 8;
+                p->flags |= SET_ROW_FINISHED;
             }
         }
     }
@@ -597,12 +597,12 @@ void assign_objects_to_slots(FloorObjectSetRow *rows, s32 object_count) {
     row = rows;
     for (i = 0; i < object_count; i++, row++) {
         flags = row->flags;
-        if (!(flags & 8) && !(flags & 2) && (row->type != -1) &&
-            ((flags & 0x10) || (flags & 1) || (row->placement.wave == 0))) {
+        if (!(flags & SET_ROW_FINISHED) && !(flags & SET_ROW_SPAWNED) && (row->type != -1) &&
+            ((flags & SET_ROW_WAVE_STARTED) || (flags & SET_ROW_SPAWN_PENDING) || (row->placement.wave == 0))) {
             set_object = create_set_object_from_row(row);
             if (set_object != NULL) {
                 row->object = set_object;
-                row->flags |= 2;
+                row->flags |= SET_ROW_SPAWNED;
                 set_object->room = row->placement.room;
                 set_object->set_index = row->placement.set_index;
                 set_object->set_entry = row;
@@ -613,7 +613,7 @@ void assign_objects_to_slots(FloorObjectSetRow *rows, s32 object_count) {
             } else {
                 row->object = NULL;
             }
-            row->flags &= ~0x1;
+            row->flags &= ~SET_ROW_SPAWN_PENDING;
         }
     }
 }
@@ -630,12 +630,12 @@ void attach_objects_by_id(s32 floor) {
     count = get_obj_table_entry(floor);
     for (i = 0; i < count; i++, row++) {
         flags = row->flags;
-        if (!(flags & 8) && !(flags & 2) && (row->type != -1) &&
-            ((flags & 0x10) || (flags & 1) || (row->placement.wave == 0))) {
+        if (!(flags & SET_ROW_FINISHED) && !(flags & SET_ROW_SPAWNED) && (row->type != -1) &&
+            ((flags & SET_ROW_WAVE_STARTED) || (flags & SET_ROW_SPAWN_PENDING) || (row->placement.wave == 0))) {
             set_object = create_set_object_from_row(row);
             if (set_object != NULL) {
                 row->object = set_object;
-                row->flags |= 2;
+                row->flags |= SET_ROW_SPAWNED;
                 set_object->room = row->placement.room;
                 set_object->set_index = row->placement.set_index;
                 set_object->set_entry = row;
@@ -646,7 +646,7 @@ void attach_objects_by_id(s32 floor) {
             } else {
                 row->object = NULL;
             }
-            row->flags &= ~0x1;
+            row->flags &= ~SET_ROW_SPAWN_PENDING;
         }
     }
 }
@@ -692,11 +692,12 @@ void assign_display_objects(EnemySetRecord *rows, s32 enemy_count) {
     row = rows;
     for (row_index = 0; row_index < enemy_count; row_index++, row++) {
         flags = row->flags;
-        if (!(flags & 8) && !(flags & 2) && (row->type != -1) && ((flags & 1) || (row->placement.wave == 0))) {
+        if (!(flags & SET_ROW_FINISHED) && !(flags & SET_ROW_SPAWNED) && (row->type != -1) &&
+            ((flags & SET_ROW_SPAWN_PENDING) || (row->placement.wave == 0))) {
             enemy = construct_enemy_from_set_row(row);
             if (enemy != NULL) {
                 row->enemy = enemy;
-                row->flags |= 2;
+                row->flags |= SET_ROW_SPAWNED;
                 enemy->room = row->placement.room;
                 enemy->set_group = row->placement.wave;
                 enemy->set_index = row->placement.enemy_index;
@@ -708,7 +709,7 @@ void assign_display_objects(EnemySetRecord *rows, s32 enemy_count) {
             } else {
                 row->enemy = NULL;
             }
-            row->flags &= ~1;
+            row->flags &= ~SET_ROW_SPAWN_PENDING;
         }
     }
 }
@@ -725,11 +726,12 @@ void create_objects(s32 floor) {
     row_count = get_object_type(floor);
     for (row_index = 0; row_index < row_count; row_index++, row++) {
         flags = row->flags;
-        if (!(flags & 8) && !(flags & 2) && (row->type != -1) && ((flags & 1) || (row->placement.wave == 0))) {
+        if (!(flags & SET_ROW_FINISHED) && !(flags & SET_ROW_SPAWNED) && (row->type != -1) &&
+            ((flags & SET_ROW_SPAWN_PENDING) || (row->placement.wave == 0))) {
             enemy = construct_enemy_from_set_row(row);
             if (enemy != NULL) {
                 row->enemy = enemy;
-                row->flags |= 2;
+                row->flags |= SET_ROW_SPAWNED;
                 enemy->room = row->placement.room;
                 enemy->set_group = row->placement.wave;
                 enemy->set_index = row->placement.enemy_index;
@@ -741,7 +743,7 @@ void create_objects(s32 floor) {
             } else {
                 row->enemy = NULL;
             }
-            row->flags &= ~1;
+            row->flags &= ~SET_ROW_SPAWN_PENDING;
         }
     }
 }
@@ -783,11 +785,12 @@ s32 spawn_objects_at_pos(s16 room, s16 wave) {
     obj_table_entry = get_obj_table_entry(active_set_floor);
     for (k = 0; k < obj_table_entry; k++, row++) {
         flags = row->flags;
-        if (!(flags & 8) && !(flags & 2) && (row->placement.room == room) && (row->placement.wave == wave)) {
+        if (!(flags & SET_ROW_FINISHED) && !(flags & SET_ROW_SPAWNED) && (row->placement.room == room) &&
+            (row->placement.wave == wave)) {
             set_object = create_set_object_from_row(row);
             if (set_object != NULL) {
                 row->object = set_object;
-                row->flags |= 0x12;
+                row->flags |= SET_ROW_SPAWNED | SET_ROW_WAVE_STARTED;
                 set_object->room = row->placement.room;
                 set_object->set_group = row->placement.wave;
                 set_object->set_index = row->placement.set_index;
@@ -818,16 +821,16 @@ s32 unhide_room_set_objects(s32 floor, s16 room, s16 group) {
         local = 1;
     }
     if (local == 0) {
-        return set_room_group_flags(floor, room, group, 1);
+        return set_room_group_flags(floor, room, group, SET_ROW_SPAWN_PENDING);
     }
     set = get_active_floor_object_rows(floor);
     n = get_obj_table_entry(floor);
     for (i = 0; i < n; i++, set++) {
-        if (set->flags & 8)
+        if (set->flags & SET_ROW_FINISHED)
             continue;
-        if (set->flags & 2)
+        if (set->flags & SET_ROW_SPAWNED)
             continue;
-        if (set->flags & 1)
+        if (set->flags & SET_ROW_SPAWN_PENDING)
             continue;
         if (set->placement.room != room)
             continue;
@@ -837,7 +840,7 @@ s32 unhide_room_set_objects(s32 floor, s16 room, s16 group) {
             obj = create_set_object_from_row(set);
             if (obj != NULL) {
                 set->object = obj;
-                set->flags |= 0x12;
+                set->flags |= SET_ROW_SPAWNED | SET_ROW_WAVE_STARTED;
                 obj->room = set->placement.room;
                 obj->set_group = set->placement.wave;
                 obj->set_index = set->placement.set_index;
@@ -850,7 +853,7 @@ s32 unhide_room_set_objects(s32 floor, s16 room, s16 group) {
                 set->object = NULL;
             }
         } else {
-            set->flags |= 1;
+            set->flags |= SET_ROW_SPAWN_PENDING;
             count++;
         }
     }
@@ -874,11 +877,12 @@ s32 link_matching_objects(s16 room, s16 wave) {
     row_count = get_object_type(active_set_floor);
     for (row_index = 0; row_index < row_count; row_index += 1, row++) {
         flags = row->flags;
-        if (!(flags & 8) && !(flags & 2) && (row->placement.room == room) && (row->placement.wave == wave)) {
+        if (!(flags & SET_ROW_FINISHED) && !(flags & SET_ROW_SPAWNED) && (row->placement.room == room) &&
+            (row->placement.wave == wave)) {
             enemy = construct_enemy_from_set_row(row);
             if (enemy != NULL) {
                 row->enemy = enemy;
-                row->flags |= 2;
+                row->flags |= SET_ROW_SPAWNED;
                 enemy->room = row->placement.room;
                 enemy->set_group = row->placement.wave;
                 enemy->set_index = row->placement.enemy_index;
@@ -909,16 +913,16 @@ s32 unhide_enemies_at(s32 floor, s16 room, s16 wave) {
         local = 1;
     }
     if (local == 0) {
-        return set_flags_on_matching_entries(floor, room, wave, 1);
+        return set_flags_on_matching_entries(floor, room, wave, SET_ROW_SPAWN_PENDING);
     }
     set = get_active_floor_enemy_rows(floor);
     n = get_object_type(floor);
     for (i = 0; i < n; i++, set++) {
-        if (set->flags & 8)
+        if (set->flags & SET_ROW_FINISHED)
             continue;
-        if (set->flags & 2)
+        if (set->flags & SET_ROW_SPAWNED)
             continue;
-        if (set->flags & 1)
+        if (set->flags & SET_ROW_SPAWN_PENDING)
             continue;
         if (set->placement.room != room)
             continue;
@@ -928,7 +932,7 @@ s32 unhide_enemies_at(s32 floor, s16 room, s16 wave) {
             obj = construct_enemy_from_set_row(set);
             if (obj != NULL) {
                 set->enemy = obj;
-                set->flags |= 2;
+                set->flags |= SET_ROW_SPAWNED;
                 obj->room = set->placement.room;
                 obj->set_group = set->placement.wave;
                 obj->set_index = set->placement.enemy_index;
@@ -941,7 +945,7 @@ s32 unhide_enemies_at(s32 floor, s16 room, s16 wave) {
                 set->enemy = NULL;
             }
         } else {
-            set->flags |= 1;
+            set->flags |= SET_ROW_SPAWN_PENDING;
             count++;
         }
     }
@@ -965,11 +969,12 @@ s32 spawn_matching_objects(s16 room, s16 wave, TEnemyTaskList *wave_members) {
     row_count = get_object_type(active_set_floor);
     for (row_index = 0; row_index < row_count; row_index += 1, row++) {
         flags = row->flags;
-        if (!(flags & 8) && !(flags & 2) && (row->placement.room == room) && (row->placement.wave == wave)) {
+        if (!(flags & SET_ROW_FINISHED) && !(flags & SET_ROW_SPAWNED) && (row->placement.room == room) &&
+            (row->placement.wave == wave)) {
             enemy = construct_enemy_from_set_row(row);
             if (enemy != NULL) {
                 row->enemy = enemy;
-                row->flags |= 2;
+                row->flags |= SET_ROW_SPAWNED;
                 enemy->room = row->placement.room;
                 enemy->set_group = row->placement.wave;
                 enemy->set_index = row->placement.enemy_index;
@@ -993,7 +998,7 @@ s32 TObjColli::finish_set_entry() {
 
     set_entry = (FloorObjectSetRow *)this->set_entry;
     if (set_entry != NULL) {
-        set_entry->flags |= 8;
+        set_entry->flags |= SET_ROW_FINISHED;
         return 1;
     }
     return 0;
@@ -1001,7 +1006,7 @@ s32 TObjColli::finish_set_entry() {
 
 s32 TObjEnemy::send_entity_set_flags() {
     if (this->set_entry != NULL) {
-        send_6x76_set_entity_set_flags(this, 8);
+        send_6x76_set_entity_set_flags(this, SET_ROW_FINISHED);
         return 1;
     }
     return 0;
@@ -1083,7 +1088,8 @@ s32 is_room_free_of_active_enemies(s32 floor, s16 room) {
     s32 count = get_object_type(floor);
     if (rows != NULL) {
         for (; count > 0; count--, rows++) {
-            if (rows[0].placement.room == room && !(rows[0].flags & 8) && (rows[0].flags & 2)) {
+            if (rows[0].placement.room == room && !(rows[0].flags & SET_ROW_FINISHED) &&
+                (rows[0].flags & SET_ROW_SPAWNED)) {
                 return 0;
             }
         }
@@ -1102,7 +1108,7 @@ s32 TWindowDD::check_all_ready(s32 floor) {
     if (active_floor_enemy_rows != NULL) {
         for (i = 0; i < object_type; i++) {
             flags = active_floor_enemy_rows->flags;
-            if (!(flags & 8) && (flags & 2)) {
+            if (!(flags & SET_ROW_FINISHED) && (flags & SET_ROW_SPAWNED)) {
                 return 0;
             }
             active_floor_enemy_rows++;
@@ -1117,7 +1123,7 @@ s32 is_room_enemy_set_cleared(s32 floor, s16 room) {
         if (current_floor_enemy_set_rows != NULL) {
             for (i = 0; i < current_floor_enemy_set_count; i++) {
                 EnemySetRecord *row = &current_floor_enemy_set_rows[i];
-                if (room == row->placement.room && !(row->flags & 8)) {
+                if (room == row->placement.room && !(row->flags & SET_ROW_FINISHED)) {
                     return 0;
                 }
             }
@@ -1128,7 +1134,7 @@ s32 is_room_enemy_set_cleared(s32 floor, s16 room) {
         FloorSavedSetRow *row = saved->enemy_rows;
         if (row != NULL) {
             for (i = 0; i < saved->enemy_count; i++, row++) {
-                if (row->room == room && !(row->flags & 8)) {
+                if (row->room == room && !(row->flags & SET_ROW_FINISHED)) {
                     return 0;
                 }
             }
@@ -1144,7 +1150,7 @@ s32 count_finished_quest_enemies() {
     if (current_floor_enemy_set_rows != NULL) {
         for (j = 0; j < current_floor_enemy_set_count; j++) {
             EnemySetRecord *a = &current_floor_enemy_set_rows[j];
-            if (a->type != -1 && (a->flags & 8)) {
+            if (a->type != -1 && (a->flags & SET_ROW_FINISHED)) {
                 n++;
             }
         }
@@ -1155,7 +1161,7 @@ s32 count_finished_quest_enemies() {
             FloorSavedSetRow *b = t->enemy_rows;
             if (b != NULL) {
                 for (j = 0; j < t->enemy_count; j++) {
-                    if (b->flags & 8) {
+                    if (b->flags & SET_ROW_FINISHED) {
                         n++;
                     }
                     b++;
@@ -1462,7 +1468,7 @@ int pack_floor_set_flags(FloorSetFlagsPayload *buf) {
                 FloorObjectSetRow *s = current_floor_object_set_rows;
                 if (s != NULL) {
                     for (s32 j = 0; j < n; j++) {
-                        s16 flags = s->flags & ~2;
+                        s16 flags = s->flags & ~SET_ROW_SPAWNED;
                         bswap_16((u16 *)&flags);
                         *p++ = flags;
                         s++;
@@ -1471,7 +1477,7 @@ int pack_floor_set_flags(FloorSetFlagsPayload *buf) {
                 }
             } else {
                 for (s32 j = 0; j < n; j++) {
-                    s16 flags = e->flags & ~2;
+                    s16 flags = e->flags & ~SET_ROW_SPAWNED;
                     bswap_16((u16 *)&flags);
                     *p++ = flags;
                     e++;
@@ -1491,7 +1497,7 @@ int pack_floor_set_flags(FloorSetFlagsPayload *buf) {
                 EnemySetRecord *s = current_floor_enemy_set_rows;
                 if (s != NULL) {
                     for (s32 j = 0; j < n; j++) {
-                        s16 flags = s->flags & ~2;
+                        s16 flags = s->flags & ~SET_ROW_SPAWNED;
                         bswap_16((u16 *)&flags);
                         *p++ = flags;
                         s++;
@@ -1500,7 +1506,7 @@ int pack_floor_set_flags(FloorSetFlagsPayload *buf) {
                 }
             } else {
                 for (s32 j = 0; j < n; j++) {
-                    s16 flags = e->flags & ~2;
+                    s16 flags = e->flags & ~SET_ROW_SPAWNED;
                     bswap_16((u16 *)&flags);
                     *p++ = flags;
                     e++;

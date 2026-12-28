@@ -378,8 +378,8 @@ struct TBoss5Gryphon : public TObjEneDD_ST {
     void emit_part_attack_effect(int part);
     void query_default();
     void attack_default();
-    void set_state_2();
-    void update_state_3();
+    void emit_part_2_attack_effect();
+    void emit_part_3_attack_effect();
     void run_default_state();
     void emit_run_foot_attacks();  // the same on the run step frames
     void emit_walk_foot_attacks(); // emit_part_attack_effect per foot on the walk step frames

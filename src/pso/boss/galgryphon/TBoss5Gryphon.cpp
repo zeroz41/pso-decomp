@@ -872,11 +872,11 @@ void TBoss5Gryphon::emit_walk_foot_attacks() {
         return;
     }
     if (is_passing_frame(20.0f)) {
-        set_state_2();
+        emit_part_2_attack_effect();
         return;
     }
     if (is_passing_frame(8.0f)) {
-        update_state_3();
+        emit_part_3_attack_effect();
     }
 }
 
@@ -890,11 +890,11 @@ void TBoss5Gryphon::emit_run_foot_attacks() {
         return;
     }
     if (is_passing_frame(15.0f)) {
-        set_state_2();
+        emit_part_2_attack_effect();
         return;
     }
     if (is_passing_frame(11.0f)) {
-        update_state_3();
+        emit_part_3_attack_effect();
     }
 }
 
@@ -906,11 +906,11 @@ void TBoss5Gryphon::attack_default() {
     emit_part_attack_effect(1);
 }
 
-void TBoss5Gryphon::set_state_2() {
+void TBoss5Gryphon::emit_part_2_attack_effect() {
     emit_part_attack_effect(2);
 }
 
-void TBoss5Gryphon::update_state_3() {
+void TBoss5Gryphon::emit_part_3_attack_effect() {
     emit_part_attack_effect(3);
 }
 

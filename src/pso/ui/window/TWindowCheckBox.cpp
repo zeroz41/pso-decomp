@@ -26,7 +26,7 @@ int TWindowMenuIconLine::is_input_disabled() {
     return (this->state_flags & 0x40) != 0;
 }
 
-int TWindowItem::is_flag_4_set() const {
+int TWindowItem::has_content() const {
     return flags & 0x4;
 }
 
@@ -76,7 +76,7 @@ void TWindowCheckBox::run_task() {
         }
         if (test_pressed_buttons_with_cstick(context, BUTTON_B) ||
             test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B)) {
-            this->set_flag4();
+            this->cancel();
         }
     }
     this->center_list_selection();
@@ -157,7 +157,7 @@ void TWindowCheckBox::advance_matching_entries(s32 finalize, s32 item) {
     TWindowItemIconLine *e;
     for (i = 0; i < entry_capacity; i++) {
         e = static_cast<TWindowItemIconLine *>(get_array_entry(i));
-        if (e != NULL && e->is_flag_4_set() && item == e->get_item()) {
+        if (e != NULL && e->has_content() && item == e->get_item()) {
             if (finalize != 0) {
                 e->finalize_state();
             } else {
@@ -172,7 +172,7 @@ void TWindowCheckBox::set_item_color(u32 color, s32 item) {
     TWindowItemIconLine *e;
     for (i = 0; i < entry_capacity; i++) {
         e = static_cast<TWindowItemIconLine *>(get_array_entry(i));
-        if (e != NULL && e->is_flag_4_set() && item == e->get_item()) {
+        if (e != NULL && e->has_content() && item == e->get_item()) {
             e->category_style = color;
             e->style = color;
         }

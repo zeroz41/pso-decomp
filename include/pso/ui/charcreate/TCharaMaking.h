@@ -33,7 +33,7 @@ struct TCharaMaking : public TObject {
     u32 light_yaw;
     static s32 query_state();
     static void setup_from_data(NJS_OBJECT *model, disp_data_part2 *appearance);
-    static void clear_flag_bit0();
+    static void disable_making();
     static void enable_making();
     static s32 is_end();
     void update_light_direction();

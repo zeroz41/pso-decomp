@@ -23,7 +23,7 @@ struct Boss6MagMineSetData {
 // one its constructor gives the object.
 class TBoss6MagMine : public TObjEnemy {
 public:
-    // state: the index of run_task's handler (state_0 .. state_4).
+    // state: the index of run_task's handler (update_drop .. update_dead).
     enum state_id {
         STATE_DROP = 0,    // falls along flight_velocity until it is below the floor
         STATE_RISE = 1,    // rises at destination to y 10
@@ -44,11 +44,11 @@ public:
     void damage_player(TObjPlayer *player);
     void explode();
     s32 is_player_in_range();
-    void state_0();
-    void state_1();
-    void state_2();
-    void state_3();
-    void state_4();
+    void update_drop();
+    void update_rise();
+    void update_armed();
+    void update_explode();
+    void update_dead();
     static TBoss6MagMine *create(Boss6MagMineSetData *set_data);
     static void spawn_mag_mine_at(const Vec *origin, const Vec *destination);
     BmlResource *archive; // TBoss6PlotFalz::get_scene_archive(): texlist, model and motion

@@ -372,7 +372,7 @@ void TWindowDD::run_task() {
     case WORD_SELECT_CONFIRMING:
         mode_window->handle_input();
         done = 0;
-        if (this->test_input_flag_4()) {
+        if (this->is_word_select_decide_input()) {
             if (mode_window != 0) {
                 switch (mode_window->get_selected_row()) {
                 case 0:
@@ -682,7 +682,7 @@ void TWindowDD::open_numeric_parameter_input(s32 minimum, s32 maximum, s32 initi
     number_window = new TWindowInputNumber(&position, minimum, maximum, initial, (s16)local_client_id);
     if (number_window) {
         number_window->set_depth(word_cursor_depth);
-        number_window->set_flag_10();
+        number_window->set_cursor_ignores_main_stick();
         word_windows[depth]->disable_input();
     }
 }
@@ -731,7 +731,7 @@ s32 TWindowDD::update_numeric_parameter_input() {
 void TWindowDD::handle_form_state() {
     s16 id;
     refresh_word_select_child_list();
-    if (test_input_flag_4()) {
+    if (is_word_select_decide_input()) {
         play_sound();
         id = word_windows[depth]->get_selected_id();
         message.type = get_word_message_type(id);
@@ -749,7 +749,7 @@ void TWindowDD::handle_form_state() {
 
 void TWindowDD::handle_fixed_phrase_state() {
     this->update_selection_state();
-    if (test_input_flag_4()) {
+    if (is_word_select_decide_input()) {
         play_sound();
         if (state == WORD_SELECT_STATE_FIXED_PHRASE) {
             next_state = WORD_SELECT_STATE_TARGET;
@@ -773,7 +773,7 @@ void TWindowDD::handle_answer_state() {
     case 0:
         refresh_word_select_child_list();
         update_selection_state();
-        if (test_input_flag_4()) {
+        if (is_word_select_decide_input()) {
             play_sound();
             done = !update_close_flag();
         } else if (is_word_select_cancel_input()) {
@@ -815,7 +815,7 @@ void TWindowDD::handle_answer_state() {
 void TWindowDD::handle_question_word_state() {
     refresh_word_select_child_list();
     update_selection_state();
-    if (test_input_flag_4()) {
+    if (is_word_select_decide_input()) {
         play_sound();
         next_state = WORD_SELECT_STATE_QUESTION_PHRASE;
         begin_word_select_state();
@@ -829,7 +829,7 @@ void TWindowDD::handle_question_word_state() {
 
 void TWindowDD::handle_question_phrase_state() {
     this->update_selection_state();
-    if (test_input_flag_4()) {
+    if (is_word_select_decide_input()) {
         play_sound();
         next_state = WORD_SELECT_STATE_TARGET;
         list_ids[1] = WORD_SELECT_LIST_TARGETS;
@@ -844,7 +844,7 @@ void TWindowDD::handle_question_phrase_state() {
 
 void TWindowDD::handle_japanese_topic_state() {
     refresh_word_select_child_list();
-    if (test_input_flag_4()) {
+    if (is_word_select_decide_input()) {
         play_sound();
         store_selected_word_plain();
         begin_word_select_state();
@@ -874,7 +874,7 @@ void TWindowDD::handle_japanese_noun_state() {
     case 0:
         refresh_word_select_child_list();
         update_selection_state();
-        if (test_input_flag_4()) {
+        if (is_word_select_decide_input()) {
             play_sound();
             confirmed = update_close_flag() == 0;
         } else if (is_word_select_cancel_input()) {
@@ -897,7 +897,7 @@ void TWindowDD::handle_japanese_predicate_state() {
     switch (dialog_locked) {
     case 0:
         update_selection_state();
-        if (test_input_flag_4()) {
+        if (is_word_select_decide_input()) {
             play_sound();
             done = update_close_flag() == 0;
         } else if (is_word_select_cancel_input()) {
@@ -923,7 +923,7 @@ void TWindowDD::handle_japanese_predicate_state() {
 
 void TWindowDD::handle_topic_state() {
     refresh_word_select_child_list();
-    if (test_input_flag_4()) {
+    if (is_word_select_decide_input()) {
         play_sound();
         store_selected_word();
         begin_word_select_state();
@@ -953,7 +953,7 @@ void TWindowDD::store_selected_word() {
 void TWindowDD::handle_subject_state() {
     refresh_word_select_child_list();
     update_selection_state();
-    if (test_input_flag_4()) {
+    if (is_word_select_decide_input()) {
         play_sound();
         if (static_cast<s16>(word_windows[depth]->get_selected_id()) == WORD_SELECT_WORD_OTHER_SUBJECTS) {
             next_state = WORD_SELECT_STATE_DESCRIPTION_SUBJECT;
@@ -976,7 +976,7 @@ void TWindowDD::handle_subject_state() {
 void TWindowDD::handle_verb_state() {
     refresh_word_select_child_list();
     update_selection_state();
-    if (test_input_flag_4()) {
+    if (is_word_select_decide_input()) {
         play_sound();
         next_state = WORD_SELECT_STATE_OBJECT;
         begin_word_select_state();
@@ -996,7 +996,7 @@ void TWindowDD::handle_object_state() {
     case 0:
         refresh_word_select_child_list();
         update_selection_state();
-        if (test_input_flag_4()) {
+        if (is_word_select_decide_input()) {
             play_sound();
             done = update_close_flag() == 0;
         } else if (is_word_select_cancel_input()) {
@@ -1022,7 +1022,7 @@ void TWindowDD::handle_description_subject_state() {
     case 0:
         refresh_word_select_child_list();
         update_selection_state();
-        if (test_input_flag_4()) {
+        if (is_word_select_decide_input()) {
             play_sound();
             confirmed = update_close_flag() == 0;
         } else if (is_word_select_cancel_input()) {
@@ -1048,7 +1048,7 @@ void TWindowDD::handle_description_state() {
     case 0:
         refresh_word_select_child_list();
         update_selection_state();
-        if (test_input_flag_4()) {
+        if (is_word_select_decide_input()) {
             play_sound();
             confirmed = update_close_flag() == 0;
         } else if (is_word_select_cancel_input()) {
@@ -1068,7 +1068,7 @@ void TWindowDD::handle_description_state() {
 
 void TWindowDD::handle_target_state() {
     update_selection_state();
-    if (test_input_flag_4()) {
+    if (is_word_select_decide_input()) {
         play_sound();
         finish_word_select();
         return;
@@ -1082,7 +1082,7 @@ void TWindowDD::handle_target_state() {
 void TWindowDD::handle_end_mark_state() {
     refresh_word_select_child_list();
     update_selection_state();
-    if (test_input_flag_4()) {
+    if (is_word_select_decide_input()) {
         play_sound();
         if (state == WORD_SELECT_STATE_JAPANESE_VERB_END_MARK) {
             if (static_cast<s16>(word_windows[depth]->get_selected_id()) == WORD_SELECT_WORD_QUESTION_MARK) {

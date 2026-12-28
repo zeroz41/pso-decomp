@@ -289,7 +289,7 @@ struct TBoss6Type2 : public TObjEnemy {
     void init_range();
     void update_target();
     s32 push_players_away(const Vec *target, f32 range);
-    void set_owner_flag_bit0();
+    void enable_body_2_collision();
     void set_child_flags();
     void clear_part_flags();
     void update_parts_flags();

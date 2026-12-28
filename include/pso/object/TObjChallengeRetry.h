@@ -9,7 +9,7 @@ struct TWindowSubComCardList;
 
 class TObjChallengeRetry : public TObject {
 public:
-    // state (update_state_0 acts only in Pioneer 2).
+    // state (wait_in_pioneer2 acts only in Pioneer 2).
     enum state_id {
         STATE_WAIT_IN_PIONEER2 = 0,  // until no player has actor flag 0x02000000
         STATE_CONFIRM = 1,           // the menu was closed: A opens it again
@@ -29,7 +29,7 @@ public:
     TObjChallengeRetry(TObject *parent);
     virtual ~TObjChallengeRetry();
     static TObjChallengeRetry *create(TObject *parent);
-    void update_state_0();
+    void wait_in_pioneer2();
     void handle_challenge_retry_confirm();
     void update_challenge_retry();
     void handle_loss_sequence();

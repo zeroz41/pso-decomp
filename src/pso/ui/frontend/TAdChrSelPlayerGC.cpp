@@ -312,7 +312,7 @@ void TAdChrSelPlayerGC::update_chara_making() {
         set_texture_list(preview_data->get_chara_making_data());
         TCharaMaking::enable_making();
         TObjPlayer::draw_part_model(preview_data->get_head_model());
-        TCharaMaking::clear_flag_bit0();
+        TCharaMaking::disable_making();
         pop_matrix();
     }
     if (preview_data->get_hair_model() != NULL) {
@@ -320,7 +320,7 @@ void TAdChrSelPlayerGC::update_chara_making() {
         set_texture_list(preview_data->get_chara_making_data());
         TCharaMaking::enable_making();
         draw_model_tinted_opaque(preview_data->get_hair_model(), &visual_record);
-        TCharaMaking::clear_flag_bit0();
+        TCharaMaking::disable_making();
         pop_matrix();
     }
     pop_matrix();

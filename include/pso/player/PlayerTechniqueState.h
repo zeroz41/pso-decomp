@@ -27,7 +27,7 @@ public:
     void set_technique_state(s32 v);
     s32 get_state();
     void decrement_state();
-    s32 test_flag_2();
+    s32 are_techniques_disabled();
     f32 get_charge_step();
     void set_charge_step(f32 step);
     void set_field18(f32 v);
@@ -113,7 +113,7 @@ inline void PlayerTechniqueState::set_level(u8 v) {
     level = v;
 }
 
-inline s32 PlayerTechniqueState::test_flag_2() {
+inline s32 PlayerTechniqueState::are_techniques_disabled() {
     return flags.test_flags_any(2);
 }
 

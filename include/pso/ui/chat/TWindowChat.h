@@ -18,11 +18,24 @@ public:
         INPUT_MODE_COUNT = 3,
     };
 
+    // Bits of flags.
+    enum flag_id {
+        FLAG_SUSPENDED = 0x1,            // suspend: nothing runs until resume
+        FLAG_INPUT_CLOSED = 0x2,         // no input window is open; Y opens one
+        FLAG_HAS_TEXT = 0x4,             // the composer holds text
+        FLAG_DPAD_SHORTCUTS_OFF = 0x8,   // the D-pad sends no chat shortcut
+        FLAG_SUBMITTED = 0x10,           // a message was confirmed and waits in the result
+        FLAG_INPUT_CANCELLED = 0x20,     // the input window was cancelled
+        FLAG_PLAYER_HOLD = 0x40,         // field chat: the player is held while the input window is open
+        FLAG_SYMBOL_CHAT_PREVIEW = 0x80, // a decided symbol chat is shown at once
+        FLAG_CLOSE_AFTER_SEND = 0x200,
+    };
+
     static const char *class_name;
     virtual void render();
     TWindowChat(TObject *object, ChatShortcut *result);
     virtual ~TWindowChat();
-    // Flags 0x40 or 0x200: the chat closes once a message is sent.
+    // FLAG_PLAYER_HOLD or FLAG_CLOSE_AFTER_SEND: the chat closes once a message is sent.
     s32 closes_after_send();
     // Text is being typed, the chat is open, or the keyboard shows its status text.
     s32 is_chat_in_use();
@@ -31,17 +44,16 @@ public:
     virtual void run_task();
 
     s32 submit_keyboard_input();
-    void open_input();
+    void resume();
     void handle_dpad_shortcuts();
     void close_all_children();
-    void close_and_clear_flag();
+    void start_input();
     void reject_blank_keyboard_text();
-    void set_flag1e_bit80();
-    void set_flag1e_bit40();
-    void set_flag1e_bit8();
-    void clear_flag1e_bit8();
-    // Flag 0x200: the chat closes once a message is sent (closes_after_send), without the field chat's player hold
-    // (flag 0x40).
+    void set_symbol_chat_preview();
+    void set_player_hold();
+    void disable_dpad_shortcuts();
+    void enable_dpad_shortcuts();
+    // The chat closes once a message is sent (closes_after_send), without the field chat's player hold.
     void set_close_after_send();
     void open_next_input_window();
 
@@ -56,18 +68,18 @@ public:
     class TWindowDD *wordSelectWindow;
     ChatShortcut *result; // what the player chose: its chat_shortcut_kind, then its payload
 public:
-    void update();
+    void suspend();
     void handle_input();
     void handle_chat_input();
-    void set_active_flag();
-    void set_input_active();
-    int is_mode_bit6();
-    int is_visible();
-    int is_mode_bit4();
-    int is_open();
+    void set_submitted();
+    void set_input_cancelled();
+    int holds_player();
+    int is_input_cancelled();
+    int has_submission();
+    int is_suspended();
     static struct SymbolChatPreset *open_symbol_chat(s32 *index);
-    void consume_active_flag();
-    void consume_input_active_flag();
+    void consume_submission();
+    void consume_input_cancelled();
 };
 
 #include <stddef.h>

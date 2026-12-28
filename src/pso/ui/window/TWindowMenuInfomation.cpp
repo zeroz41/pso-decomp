@@ -36,7 +36,7 @@ WindowDescriptor choice_setting_popup_window_descriptor = {
     3,
 };
 
-int TWindowItemWriteMessage::is_flag80_set() {
+int TWindowItemWriteMessage::is_grayed_out() {
     return flags & 0x80;
 }
 
@@ -261,7 +261,7 @@ void TWindowMenuInfomation::move_next_choice() {
 }
 
 void TWindowMenuInfomation::draw() {
-    if (!static_cast<TWindowItemWriteMessage *>(get_array_entry(this->index))->is_flag80_set()) {
+    if (!static_cast<TWindowItemWriteMessage *>(get_array_entry(this->index))->is_grayed_out()) {
         play_sound_effect(0x52D01, 0, 0, 0);
         this->state_flags = (u16)(this->state_flags | 2);
         if (this->heading != 0) {

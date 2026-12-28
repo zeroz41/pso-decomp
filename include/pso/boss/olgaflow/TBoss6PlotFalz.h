@@ -85,7 +85,7 @@ struct TBoss6PlotFalz : public TObjEnemy {
     static s32 is_in_olga_flow_area(TObjPlayer *player);
     // Puts the player at pos (position and previous position).
     static void move_player_to(TObjPlayer *player, Vec *pos);
-    void set_state_2();
+    void start_quake_shake();
     void reset_state();
     void activate_warp();
     void free_child();
@@ -127,7 +127,7 @@ struct TBoss6PlotFalz : public TObjEnemy {
     void reset_ending_state();
     void update_plot_timer();
     void check_and_advance_state();
-    void set_state4_if_ready();
+    void request_demo_wait_t2_if_ready();
     void reset_and_recreate();
     void update_phase();
     void enter_active_state();

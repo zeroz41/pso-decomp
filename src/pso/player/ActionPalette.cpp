@@ -234,7 +234,7 @@ s32 TObjPlayer::is_palette_entry_displayable(u8 kind, u8 sub) {
         }
         return 1;
     case ACTION_PALETTE_MODE_TECHNIQUE:
-        if (technique_state.test_flag_2() ||
+        if (technique_state.are_techniques_disabled() ||
             test_actor_flags(ACTOR_STATUS_PARALYSIS | ACTOR_STATUS_SHOCK | ACTOR_FLAG_ACTIONS_DISABLED) ||
             get_camera_field() == 0) {
             return 0;

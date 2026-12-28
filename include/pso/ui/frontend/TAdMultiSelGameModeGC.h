@@ -15,9 +15,9 @@ class TAdMultiSelGameModeGC : public TObject {
 public:
     // The run_task steps (its handler table).
     enum state_id {
-        STATE_INIT = 0,   // run_state_0
-        STATE_CURSOR = 1, // run_state_1: moves between the menu lines
-        STATE_MENU = 2,   // run_state_2: a line's option menu is open
+        STATE_INIT = 0,   // run_init
+        STATE_CURSOR = 1, // run_cursor: moves between the menu lines
+        STATE_MENU = 2,   // run_menu: a line's option menu is open
         STATE_LEAVE = 3,  // update_transition_state (B)
         STATE_START = 4,  // exit_keyboard_mode: the offline game starts
     };
@@ -48,9 +48,9 @@ public:
     TWindowMenu *build_mode_menu(s32 menu);
     void exit_keyboard_mode();
     void update_transition_state();
-    void run_state_2();
-    void run_state_1();
-    void run_state_0();
+    void run_menu();
+    void run_cursor();
+    void run_init();
 
     state_id state;                  // 0x1C: run_task's step
     mode_id mode;                    // 0x20: the ctor's mode; update_transition_state picks the next scene by it

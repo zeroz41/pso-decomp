@@ -242,14 +242,14 @@ void TObjWarpJungMain::open_confirm_window(s32 client_id) {
         menu_window->align_menu_entry_positions();
         menu_window->set_cursor_ignores_main_stick();
         menu_window->set_loss_flag();
-        request_active_window_close();
+        disable_chat_dpad_shortcuts();
         user_client_id = client_id;
     }
 }
 
 void TObjWarpJungMain::close_menu() {
     TObjWarpBase::close_menu();
-    TWindowCtrl::clear_flag();
+    TWindowCtrl::enable_chat_dpad_shortcuts();
 }
 
 void TObjWarpJungMain::confirm_area_transfer(TObjPlayer *player) {

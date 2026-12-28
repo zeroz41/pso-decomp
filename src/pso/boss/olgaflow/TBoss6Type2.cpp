@@ -1289,7 +1289,7 @@ void TBoss6Type2::update_parts_flags() {
         set_child_flags();
     }
     if (this->action_flags & 2) {
-        set_owner_flag_bit0();
+        enable_body_2_collision();
     }
 }
 
@@ -1310,7 +1310,7 @@ void TBoss6Type2::set_child_flags() {
     }
 }
 
-void TBoss6Type2::set_owner_flag_bit0() {
+void TBoss6Type2::enable_body_2_collision() {
     CollisionBody *bodies = this->bodies;
     if (bodies != NULL) {
         bodies[2].flags |= COLLISION_BODY_ENABLED;

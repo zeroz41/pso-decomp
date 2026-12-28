@@ -63,8 +63,8 @@ void remove_short_mail_at(s32 idx);
 
 void send_simple_mail(s32 target_card_id, void *message);
 
-void clear_short_mail_flag_1();
+void clear_new_mail_flag();
 int get_short_mail_entry_count();
-void clear_short_mail_flag_4();
+void clear_com_card_active();
 
 #endif

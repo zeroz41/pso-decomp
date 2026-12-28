@@ -20,7 +20,7 @@ const NJS_POINT2 message_log_window_position = { 17.0f, 36.0f };
 const f32 message_log_window_extent[2] = { 303.0f, 408.0f };
 
 void TWindowChat::set_close_after_send() {
-    flags |= 0x200;
+    flags |= FLAG_CLOSE_AFTER_SEND;
 }
 
 void TWindowMainMenu::hide_for_subwindow() {
@@ -69,11 +69,11 @@ TWindowSubLog::~TWindowSubLog() {
 
 void TWindowSubLog::run_task() {
     ControllerInputContext *context;
-    if (chat->is_mode_bit4() && (chat_accept_submission(&submission) != 0)) {
-        chat->consume_active_flag();
+    if (chat->has_submission() && (chat_accept_submission(&submission) != 0)) {
+        chat->consume_submission();
     }
-    if (chat->is_visible()) {
-        chat->consume_input_active_flag();
+    if (chat->is_input_cancelled()) {
+        chat->consume_input_cancelled();
     }
     if (chat->is_chat_in_use()) {
         log_window->set_target_height(200.0f);

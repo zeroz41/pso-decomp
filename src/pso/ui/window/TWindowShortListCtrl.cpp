@@ -44,13 +44,13 @@
 
 void TWindowCtrl::clear_short_list_open() {
     if (instance != NULL) {
-        instance->flags &= ~8;
+        instance->flags &= ~FLAG_SHORT_LIST_OPEN;
     }
 }
 
 void TWindowCtrl::set_short_list_open() {
     if (instance != NULL) {
-        instance->flags |= 8;
+        instance->flags |= FLAG_SHORT_LIST_OPEN;
     }
 }
 

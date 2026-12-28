@@ -1943,7 +1943,7 @@ void TObjPlayer::exit_technique_cast() {
 }
 
 s32 TObjPlayer::can_start_technique(s32 tech) {
-    if (technique_state.test_flag_2() ||
+    if (technique_state.are_techniques_disabled() ||
         this->test_actor_flags(ACTOR_STATUS_PARALYSIS | ACTOR_STATUS_SHOCK | ACTOR_FLAG_ACTIONS_DISABLED) ||
         this->test_actor_flags(ACTOR_FLAG_HIDDEN) || !this->test_action_mask(0x11E) ||
         (tech == TECHNIQUE_RYUKER && !is_warp_enabled()) || (tech == TECHNIQUE_REVERSER && is_camera_mode_active()) ||

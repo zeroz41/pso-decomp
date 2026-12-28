@@ -8,8 +8,8 @@ struct WindowDrawContext;
 // Polymorphic entry stored in a window layout entry list.
 class TWindowItem {
 public:
-    int is_flag_4_set() const;
-    int is_flag80_set() const;
+    int has_content() const;
+    int is_grayed_out() const;
     // Flag 2 keeps draw_visible_window_entries from rendering the entry.
     void show();
     void hide();
