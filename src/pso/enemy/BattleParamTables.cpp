@@ -24,7 +24,6 @@
 #include <ginja/MemoryMove.h>
 #include "pso/ui/TLevelSelect.h"
 #include "pso/map/FloorMapSelection.h"
-#include "pso/ui/hud/SplitScreenQuery.h"
 #include "ArrayCount.h"
 
 BattleParameterBank *battle_parameter_buffer;

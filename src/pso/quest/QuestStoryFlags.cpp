@@ -8,7 +8,7 @@
 #include "pso/ui/city/THunterGuildSeqOffline.h"
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
-#include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/system/GameModeQueries.h"
 #include "ArrayCount.h"
 
 u8 quest_story_flags_by_difficulty[DIFFICULTY_COUNT][128];

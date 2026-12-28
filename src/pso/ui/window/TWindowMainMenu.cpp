@@ -56,9 +56,13 @@ extern const f32 main_menu_help_message_size[2] = { 206.0f, 140.0f };
 #include "pso/ui/window/TWindowSubLog.h"
 #include "pso/ui/window/TWindowSubShortCut.h"
 #include "pso/ui/window/TWindowSubInformationBoard.h"
-#include "pso/ui/frontend/TWindowSubStatusSimple.h"
+#include "pso/ui/window/TWindowSubStatusSimple.h"
 #include "ArrayCount.h"
 #include "pso/player/PlayerClassFlags.h"
+#include "pso/system/ControllerInputState.h"
+#include "pso/ui/window/TWindowBase.h"
+#include "pso/system/ControllerInput.h"
+#include "pso/ui/window/TWindowCtrl.h"
 
 int get_cursor_position_option(s32 client_id) {
     return test_card_flag(client_id, 4);
@@ -522,3 +526,27 @@ f32 get_main_menu_layer_depth(TWindowMainMenu *parent, u32 layer) {
 }
 
 void equip_window_stub(void *, s32) {}
+
+void call_if_split_screen(TWindowBase *window, s32 client_id) {
+    if (is_split_screen() && (window != NULL)) {
+        window->hide_window();
+    }
+}
+
+void toggle_help_window_on_button(TWindowBase *window, s32 client_index) {
+    if (!is_split_screen()) {
+        return;
+    }
+    if (window == NULL) {
+        return;
+    }
+    if (!test_pressed_buttons_packed(&controller_input_state.controllers[is_player_input_active(client_index)],
+                                     BUTTON_X)) {
+        return;
+    }
+    if (window->is_closed()) {
+        window->request_show();
+        return;
+    }
+    window->request_close();
+}

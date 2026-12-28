@@ -16,7 +16,7 @@
 #include "pso/ui/window/WindowLayoutRecord.h"
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 #include <string.h>
-#include "pso/ui/window/BoundedStrlen.h"
+#include "pso/system/StringHelpers.h"
 
 #define TEXT_ENTRY_ZERO              0.0f
 #define TEXT_ENTRY_NO_WRAP_WIDTH     10000000.0f

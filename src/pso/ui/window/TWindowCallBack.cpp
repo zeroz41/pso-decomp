@@ -6,6 +6,18 @@
 #include "pso/ui/chat/TWindowSubSymbolChatPartsSet.h"
 #include "pso/ui/window/WindowLayoutRecord.h"
 #include "pso/system/vector.h"
+#include "pso/math/Vec2Constants.h"
+
+TWindowCallBack *create_callback_at_zero_vec2(WindowCallback callback) {
+    const NJS_POINT2 *zero_vec2;
+
+    zero_vec2 = get_zero_vec2();
+    return TWindowCallBack::create(get_zero_vec2(), zero_vec2, callback);
+}
+
+TWindowCallBack *TWindowCallBack::create(const NJS_POINT2 *position, const NJS_POINT2 *scale, WindowCallback callback) {
+    return new TWindowCallBack(position, scale, callback);
+}
 
 WindowDescriptor window_callback_base_params = {
     { 0.0f, 0.0f },

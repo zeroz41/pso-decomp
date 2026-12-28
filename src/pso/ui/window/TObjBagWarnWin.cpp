@@ -23,7 +23,6 @@
 #include "pso/player/TPlyItem.h"
 
 #include "pso/ui/window/TObjBagWarnWin.h"
-#include "pso/ui/hud/SplitScreenQuery.h"
 
 const char *TObjBagWarnWin::class_name = "TObjBagWarnWin";
 

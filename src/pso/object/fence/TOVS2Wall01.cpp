@@ -43,7 +43,7 @@
 #include "pso/quest/QuestFloorDesignation.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerCommands.h"
-#include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/system/GameModeQueries.h"
 #include "pso/object/base/EntityId.h"
 #include "pso/map/FloorPopulation.h"
 #include "pso/network/protocol/subcmd_6x.h"

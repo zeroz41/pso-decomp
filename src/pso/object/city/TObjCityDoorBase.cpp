@@ -37,7 +37,6 @@
 #include "pso/system/GameModeQueries.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/player/PlayerSlots.h"
-#include "pso/ui/hud/SplitScreenQuery.h"
 #include "ArrayCount.h"
 
 __declspec(section ".rodata") CollisionBody city_door_init_params = { { 0.0f, 0.0f, 0.0f }, 0.0f, 0.0f, 1, 0x10003,

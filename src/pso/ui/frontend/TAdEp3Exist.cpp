@@ -171,6 +171,5 @@ void TAdEp3Exist::draw_message_window(TWindowCallBack *window, WindowDrawContext
 }
 
 TWindowCallBack *TAdEp3Exist::create_callback_window() {
-    return TAdEnterSerialAccessGC::create_callback(&serial_access_window_pos, &serial_access_window_size,
-                                                   draw_message_window);
+    return TWindowCallBack::create(&serial_access_window_pos, &serial_access_window_size, draw_message_window);
 }

@@ -3,7 +3,7 @@
 #include "pso/render/render_util.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/ui/charcreate/TChCrTag.h"
-#include "pso/ui/charcreate/CharCreationTagSelect.h"
+#include "pso/ui/charcreate/TChCrTagInformationStr.h"
 #include "pso/ui/charcreate/TChCrTagInformation.h"
 #include "pso/ui/charcreate/TChCrCharSelect.h"
 #include "pso/ui/charcreate/TObjCMAssignMenu.h"

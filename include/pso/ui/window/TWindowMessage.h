@@ -40,6 +40,8 @@ struct TWindowMessage : public TWindowAddition {
     s32 next_line;
     s32 line_count;
     void complete_reveal();
+    // True once the reveal animation and scrolling are over and every line is fully shown.
+    s32 is_message_window_ready();
     // Adds "label : value" with the colon at the window's centre.
     s32 add_label_value_line(const char *label, const char *value, u32 flags);
     s32 append_line_colored(const char *text, s32 flags, s32 color);

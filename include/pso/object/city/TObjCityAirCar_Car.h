@@ -3,6 +3,7 @@
 #include "types.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/object/city/TObjCityCommon.h"
+#include <dolphin/mtx/GeoTypes.h>
 
 class TParticleCtrl;
 
@@ -28,5 +29,11 @@ public:
 };
 
 LAYOUT_ASSERT(TObjCityAirCar_Car_size, sizeof(TObjCityAirCar_Car) == 0xAC);
+
+struct Vec;
+
+void free_buffer_pair_table(void);
+void measure_traffic_path_lengths(void);
+s32 sample_aircar_path_position(s32 lane, Vec *pos, f32 frame);
 
 #endif

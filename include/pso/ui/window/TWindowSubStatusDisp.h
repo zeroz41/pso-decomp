@@ -4,6 +4,7 @@
 struct GuildCardRecord;
 
 #include "types.h"
+#include "pso/system/StringHelpers.h"
 #include <stddef.h>
 #include "pso/ui/window/TWindowBase.h"
 #include "pso/ui/window/WindowLayoutRecord.h"
@@ -96,7 +97,6 @@ LAYOUT_ASSERT(TWindowSubStatusDisp_offset_scale_x, offsetof(TWindowSubStatusDisp
 LAYOUT_ASSERT(TWindowSubStatusDisp_offset_scale_y, offsetof(TWindowSubStatusDisp, scale_y) == 0x70);
 
 LAYOUT_ASSERT(TWindowSubStatusDisp_size, sizeof(TWindowSubStatusDisp) == 0x74);
-s32 measure_string_len(const char *str);
 
 struct SummaryPageLayout {
     u32 cols;

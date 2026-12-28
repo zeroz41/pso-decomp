@@ -34,7 +34,6 @@
 #include "pso/object/base/TObjAction.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/quest/QuestFloorDesignation.h"
-#include "pso/ui/hud/SplitScreenQuery.h"
 
 // One monument model per area: Cave 1 (default), Cave 2 and Mine 2.
 const char *bm_fs_obj_o_monument01_model_names[] = { "fs_obj_o_monument01.gj", NULL };

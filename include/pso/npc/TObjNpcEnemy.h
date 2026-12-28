@@ -66,4 +66,7 @@ struct TObjNpcEnemy : public TObjNpcBase {
 
 LAYOUT_ASSERT(TObjNpcEnemy_size, sizeof(TObjNpcEnemy) == 0x3BC);
 
+void reset_npc_enemy_anims_on_floor_load();
+void forward_npc_enemy();
+
 #endif

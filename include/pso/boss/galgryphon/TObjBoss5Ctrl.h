@@ -44,4 +44,12 @@ f32 calc_sq_offset(const DragonAttackParams *params, f32 padding);
 void boss5_attack_floor_in_range(const Vec *pos, const DragonAttackParams *params);
 void boss5_attack_pillars_in_range(const Vec *pos, const DragonAttackParams *params);
 
+struct NJS_OBJECT;
+struct NJS_TEXLIST;
+
+// Draws object, its children and its siblings, each visible node also as a projected-shadow receiver.
+void draw_shadowed_node_tree(NJS_OBJECT *object);
+// Draws object's tree with shadows, its textures taken from texlist.
+void draw_shadowed_object(NJS_TEXLIST *texlist, NJS_OBJECT *object);
+
 #endif

@@ -1109,7 +1109,7 @@ void TLobby::update_connection_lost() {
 void TLobby::update_message_window() {
     if (message_window != NULL) {
         if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_START)) {
-            if (!((TWindowMessagePage *)message_window)->is_message_window_ready()) {
+            if (!message_window->is_message_window_ready()) {
                 message_window->complete_reveal();
             } else {
                 message_window->close();
@@ -1276,7 +1276,7 @@ void TLobby::update_error_message_window() {
     if (description_window != NULL) {
         context = &controller_input_state.controllers[0];
         if (test_pressed_buttons_packed(context, BUTTON_A)) {
-            if (!((TWindowMessagePage *)description_window)->is_message_window_ready()) {
+            if (!description_window->is_message_window_ready()) {
                 description_window->complete_reveal();
             } else {
                 description_window->close();
@@ -1300,7 +1300,7 @@ void TLobby::update_lobby_text_window() {
     if (message_window != NULL) {
         context = &controller_input_state.controllers[0];
         if (test_pressed_buttons_packed(context, BUTTON_A)) {
-            if (!((TWindowMessagePage *)message_window)->is_message_window_ready()) {
+            if (!message_window->is_message_window_ready()) {
                 message_window->complete_reveal();
             } else {
                 message_window->close();

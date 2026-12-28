@@ -32,7 +32,7 @@
 #include "pso/render/psoLoadTexture.h"
 #include <ginja/MatrixStack.h>
 #include "pso/quest/QuestFloorDesignation.h"
-#include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/system/GameModeQueries.h"
 #include "ArrayCount.h"
 
 struct BmlResource;

@@ -5,7 +5,7 @@
 #include "types.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/system/GameModeQueries.h"
 
 #include "pso/ui/hud/TRaderMapCore.h"
 const char *rain_ctrl_class_name = "TObjRainCtrl";

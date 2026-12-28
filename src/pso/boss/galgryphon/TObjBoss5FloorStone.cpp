@@ -5,7 +5,6 @@
 #include "types.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/render/ShadowedObjectDraw.h"
 #include "pso/boss/goldragon/TBoss8Dragon.h"
 #include "pso/boss/galgryphon/TObjBoss5Ctrl.h"
 #include "pso/boss/galgryphon/TBoss5Gryphon.h"

@@ -6,7 +6,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/render/TCloseUpAlpha.h"
 #include "pso/enemy/dd/TObjEneDD_ST.h"
-#include "pso/boss/derolle/AccelerationCurve.h"
+#include "pso/system/MotionCurves.h"
 
 #include "pso/math/CurvePathPoint.h"
 #include "pso/system/SubtractiveRng.h"

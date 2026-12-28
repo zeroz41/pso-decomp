@@ -19,6 +19,12 @@
 #include "pso/system/NinjaTypes.h"
 #include "pso/object/door/GreenDoorResource.h"
 #include "pso/boss/goldragon/TBoss8Dragon.h"
+#include "pso/render/CameraCapture.h"
+#include <ginja/GinjaMaterial.h>
+#include <ginja/MatrixStack.h>
+#include "pso/player/TObjPlayer.h"
+#include "pso/system/scene/TScene.h"
+#include <ginja/TextureState.h>
 
 const char *TObjBoss5Ctrl::class_name = "TObjBoss5Ctrl";
 
@@ -148,4 +154,29 @@ s32 is_within_xz_distance(const Vec *pos, const NJS_OBJECT *node, f32 range_squa
     f32 dx = pos->x - node->pos[0];
     f32 dz = pos->z - node->pos[2];
     return __fmadds(dx, dx, dz * dz) < range_squared;
+}
+
+void draw_shadowed_object(NJS_TEXLIST *texlist, NJS_OBJECT *object) {
+    bind_shadow_map_texture();
+    set_texture_list(texlist);
+    push_matrix();
+    draw_shadowed_node_tree(object);
+    pop_matrix();
+}
+
+void draw_shadowed_node_tree(NJS_OBJECT *object) {
+    if (object != NULL) {
+        push_matrix();
+        post_translate_matrix(object->pos);
+        rotate_matrix_by_node_angles(object->ang, 1);
+        scale_current_matrix(object->scl);
+        if (!(object->evalflags & NJD_EVAL_HIDE) && object->model != NULL) {
+            render_projected_shadow_receiver(object->pos, object->ang);
+            ::draw_ginja_model(object->model);
+            TScene::apply_single_screen_state();
+        }
+        draw_shadowed_node_tree(object->child);
+        pop_matrix();
+        draw_shadowed_node_tree(object->sibling);
+    }
 }

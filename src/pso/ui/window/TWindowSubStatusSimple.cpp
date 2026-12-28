@@ -3,7 +3,7 @@
 #include <stddef.h>
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/ui/frontend/TAdMultiPlyChrSelectGC.h"
-#include "pso/ui/frontend/TWindowSubStatusSimple.h"
+#include "pso/ui/window/TWindowSubStatusSimple.h"
 #include "pso/ui/window/TWindowBase.h"
 #include "pso/ui/window/TWindowCallBack.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"

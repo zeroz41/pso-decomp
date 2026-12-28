@@ -35,7 +35,6 @@
 #include "pso/system/GameModeQueries.h"
 #include "pso/ui/window/TWindowCondition.h"
 #include "pso/ui/keyboard/KeyBoardMenu.h"
-#include "pso/ui/hud/SplitScreenQuery.h"
 #include "ArrayCount.h"
 #include "pso/system/TextGroup.h"
 

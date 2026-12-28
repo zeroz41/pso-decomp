@@ -22,7 +22,7 @@
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
 #include "pso/system/GameUtil.h"
-#include "pso/boss/derolle/AccelerationCurve.h"
+#include "pso/system/MotionCurves.h"
 #include "pso/render/TDLGraph.h"
 #include "pso/network/TLobby.h"
 #include "pso/system/scene/TScene.h"

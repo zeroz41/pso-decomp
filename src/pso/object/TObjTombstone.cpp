@@ -40,7 +40,7 @@
 #include <dolphin/base/PPCArch.h>
 #include "pso/ui/window/TObjBagWarnWin.h"
 #include "pso/ui/font/MenuFontGlyphs.h"
-#include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/system/GameModeQueries.h"
 #include "AngleUnits.h"
 #include "ArrayCount.h"
 

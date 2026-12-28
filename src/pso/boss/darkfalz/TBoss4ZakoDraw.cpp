@@ -194,3 +194,7 @@ void TBoss4ZakoDraw::render() {
     draw_queued();
     end_effect_render();
 }
+
+TBoss4ZakoDraw *create_boss4_zako_draw(TObject *parent) {
+    return new TBoss4ZakoDraw(parent);
+}

@@ -1,5 +1,5 @@
-#ifndef PSO_BOSS_TBOSS7LASERIMPACT_H
-#define PSO_BOSS_TBOSS7LASERIMPACT_H
+#ifndef PSO_BOSS_BARBARAY_TBOSS7LASERIMPACT_H
+#define PSO_BOSS_BARBARAY_TBOSS7LASERIMPACT_H
 #include "types.h"
 #include "pso/system/task/TObject.h"
 #include "pso/object/base/TObjMotion.h"
@@ -18,6 +18,7 @@ public:
 
     // Empty load/unload pair in TBoss7DeRolLeC's resource table (names
     // inferred from the TBoss7Crawfish entry of the same table).
+    static void load_static_resource();
     static void destroy_instance();
 };
 

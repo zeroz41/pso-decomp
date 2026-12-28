@@ -9,7 +9,7 @@
 #include "pso/item/shop/ShopArmorStock.h"
 #include "pso/item/shop/ShopToolStock.h"
 #include "pso/item/shop/ShopWeaponStock.h"
-#include "pso/object/city/CityTraffic.h"
+#include "pso/object/city/TObjCityAirCar_Car.h"
 #include "pso/object/collision/TObjBgmColCtrl.h"
 #include "pso/quest/TQuestBgmCtrl.h"
 #include "pso/quest/TQuestListChallenge.h"

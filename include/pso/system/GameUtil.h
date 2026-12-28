@@ -2,10 +2,11 @@
 #define PSO_SYSTEM_GAMEUTIL_H
 
 #include "types.h"
+#include "pso/system/MotionCurves.h"
 
 // The game's general utility file (file name ours): the screen snapshot and its memory card file, vector, angle
 // and ground helpers, model node counts and the 6xB2 sound packet helpers. The two motion curves it also defines
-// are in AccelerationCurve.h.
+// are in MotionCurves.h.
 
 struct NJS_OBJECT;
 

@@ -15,7 +15,7 @@
 #include "pso/quest/QuestStoryFlags.h"
 #include "pso/map/FloorWaveEvents.h"
 #include "pso/audio/SoundPlayback.h"
-#include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/system/GameModeQueries.h"
 
 s32 init_jungle_area() {
     load_floor_sound_bank(get_current_floor_area());

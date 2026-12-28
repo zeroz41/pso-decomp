@@ -7,7 +7,6 @@
 #include "types.h"
 #include "pso/render/StripBufferPair.h"
 #include "pso/system/SoundEffect.h"
-#include "pso/object/city/CityTraffic.h"
 #include "pso/object/city/CityTrafficTables.h"
 #include <ginja/MatrixStack.h>
 #include "pso/system/vector.h"

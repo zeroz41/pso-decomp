@@ -200,7 +200,7 @@ s32 get_battle_ctrl_default(void);
 // Final places and scores of the current network battle.
 extern BattleRanking duel_result_table[4];
 
-// Plays the result jingle and shows the duel result window for duration frames.
+// Plays the result jingle and lowers the music volume by 50 for duration frames.
 void play_duel_result_stream(const char *file, s32 duration);
 
 extern s32 battle_ctrl_default_value;
@@ -231,5 +231,9 @@ struct UpdateBattleIntroName {
 void release_battle_player_hold(int client, s32 local);
 
 void impose_battle_player_hold(int client, s32 local);
+
+struct G_SetBattleModeData_6x7D;
+
+void build_6x7D_set_battle_mode_data(G_SetBattleModeData_6x7D *cmd);
 
 #endif

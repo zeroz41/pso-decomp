@@ -19,7 +19,7 @@
 #include "pso/network/client_id.h"
 #include "pso/quest/TQuestBgmCtrl.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/system/GameModeQueries.h"
 #include "ArrayCount.h"
 
 const char *area_music_filename_table[BGM_ZONE_COUNT] = {

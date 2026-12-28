@@ -58,7 +58,7 @@
 #include "pso/object/switch/TSwitch.h"
 #include <ginja/MatrixStack.h>
 #include "pso/ui/TLevelSelect.h"
-#include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/system/GameModeQueries.h"
 #include "ArrayCount.h"
 
 // The model's light nodes (3-6) the key saw draws with the effect blend.

@@ -7,7 +7,7 @@
 #include "pso/system/NinjaTypes.h"
 #include "pso/render/NinjaUtil.h"
 #include <ginja/GinjaMaterial.h>
-#include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/system/GameModeQueries.h"
 
 TFadeInOut::TFadeInOut() {
     reset();

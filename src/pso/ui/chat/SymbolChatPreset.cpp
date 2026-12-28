@@ -21,6 +21,12 @@
 #include "pso/ui/keyboard/KeyBoardMenu.h"
 #include "ArrayCount.h"
 #include "pso/system/TextGroup.h"
+#include "pso/object/base/TObjBase.h"
+#include "pso/player/PlayerSlots.h"
+#include "pso/player/TObjPlayer.h"
+#include "pso/system/TLanguage.h"
+#include "pso/ui/chat/TSymbolChatCapture.h"
+#include "pso/ui/window/TWindowCtrl.h"
 
 static const s32 symbol_chat_sound_ids[9] = {
     0x53507, 0x52608, 0x52A09, 0x5250A, 0x5230B, 0x5250C, 0x5280D, 0x5250E, 0x53719,
@@ -291,4 +297,29 @@ void send_selected_symbol_chat(s32 *preset_index) {
     packet.client_id = local_client_id;
     packet.data = preset->payload;
     packet.send();
+}
+
+SymbolChatPreset symbol_chat_receive_buffer;
+
+void handle_6x07_symbol_chat(game_subcommand *subcommand) {
+    G_SymbolChat_6x07 *command = static_cast<G_SymbolChat_6x07 *>(subcommand);
+    SymbolChatPayload *p;
+    TObjPlayer *player;
+    command->bswap();
+    p = &command->data;
+    player = get_player_by_client_id(command->client_id);
+    if (player != NULL) {
+        capture_slot_symbol_chat(command->client_id, p);
+        TWindowCtrl::open_balloon(player->get_entity_id(), p, 2, local_client_id);
+        if (p->appearance & 0x200) {
+            for (; static_cast<s8>(pending_symbol_chat_count) >= 1; pending_symbol_chat_count--) {
+            }
+            pending_symbol_chat_count++;
+            *symbol_chat_receive_buffer.get_data_ptr() = *p;
+        }
+    }
+}
+
+const char *get_technique_name(u32 id) {
+    return text_language_group_table[TEXT_GROUP_TECHNIQUE_NAMES][id];
 }

@@ -4,7 +4,7 @@
 #include "pso/ui/window/TextBuilder.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"
 #include "pso/ui/font/MenuFontGlyphs.h"
-#include "pso/ui/window/BoundedStrlen.h"
+#include "pso/system/StringHelpers.h"
 #include "pso/ui/window/TWindowKeyBoardSoft.h"
 #include "pso/ui/Language.h"
 #include "pso/network/TLobby.h"

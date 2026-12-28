@@ -162,7 +162,7 @@
 #include "pso/boss/BossPhaseQuery.h"
 #include "pso/map/MapSetData.h"
 #include "pso/object/door/TODoor.h"
-#include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/system/GameModeQueries.h"
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"

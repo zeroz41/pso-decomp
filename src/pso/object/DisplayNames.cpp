@@ -8,6 +8,10 @@
 #include "pso/system/Difficulty.h"
 #include "pso/system/TextGroup.h"
 #include "pso/enemy/EnemyRtIndex.h"
+#include "pso/player/ClassTypeName.h"
+#include "pso/network/TLobby.h"
+#include "pso/player/PlayerClassFlags.h"
+#include "pso/ui/window/TObjBagWarnWin.h"
 
 // Section ID names, indexed by a character's section id (TObjCMName, TAdPlyStatusGC).
 const char *luker_stat_entry_ptr_table[] = {
@@ -45,4 +49,21 @@ const char *get_floor_destination_name(u32 area) {
         area = AREA_DARK_FALZ;
     }
     return get_localized_text_entry(TEXT_GROUP_FLOOR_NAMES, floor_destination_text_id_table[area]);
+}
+
+const char *select_main_menu_item_10(s32 id) {
+    return get_localized_text_entry(TEXT_GROUP_MENU, id);
+}
+
+const char *get_class_type_name(s32 class_flags) {
+    if (class_flags & CLASS_FLAG_HUNTER) {
+        return get_message_text(TEXT_GAME_MESSAGES_HUNTER);
+    }
+    if (class_flags & CLASS_FLAG_RANGER) {
+        return get_message_text(TEXT_GAME_MESSAGES_RANGER);
+    }
+    if (class_flags & CLASS_FLAG_FORCE) {
+        return get_message_text(TEXT_GAME_MESSAGES_FORCE);
+    }
+    return 0;
 }

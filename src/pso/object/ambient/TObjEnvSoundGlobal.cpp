@@ -12,7 +12,7 @@
 #include "pso/map/FloorArea.h"
 #include "pso/object/base/TObjAction.h"
 #include "pso/system/task/TObject.h"
-#include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/system/GameModeQueries.h"
 
 // Per-area {sound cue, mode} rows, indexed by the object's set parameter.
 const EnvSoundRow env_sound_table_pioneer2[] = {

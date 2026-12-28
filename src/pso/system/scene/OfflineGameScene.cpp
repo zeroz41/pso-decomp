@@ -57,7 +57,7 @@
 #include "pso/ui/city/THunterGuildSeqOffline.h"
 #include "pso/object/warp/TObjCityMainWarp.h"
 #include "pso/ui/chat/ShortMail.h"
-#include "pso/ui/window/TSnapshotFileSetup.h"
+#include "pso/network/InfoBoardRequests.h"
 #include "pso/ui/window/TWindowSubComCard_CardSlots.h"
 #include "pso/audio/TSeSound.h"
 #include "pso/network/protocol/choice_search.h"
@@ -104,7 +104,6 @@
 #include "pso/ui/TVMSave.h"
 #include "pso/item/FloorItemSync.h"
 #include "pso/item/TItemIdCounters.h"
-#include "pso/ui/hud/SplitScreenQuery.h"
 
 // Load and release hooks of the offline game scene, in pairs: init_offline_game_scene runs
 // each load front to back (run_load_callback_table), teardown_scene each release

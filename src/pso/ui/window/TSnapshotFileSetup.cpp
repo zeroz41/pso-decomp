@@ -282,11 +282,3 @@ void TSnapshotFileSetup::open_confirm_dialog(const char *message, s32 yes_no) {
 TSnapshotFileSetup::result_id TSnapshotFileSetup::get_result() {
     return this->result;
 }
-
-void reset_info_board_on_load() {
-    reset_info_board();
-}
-
-void reset_info_board_on_unload() {
-    reset_info_board();
-}

@@ -944,7 +944,7 @@ TMainCursor::TMainCursor(TObject *parent, u16 entity_id, s32 target_id, action_p
 
 TMainCursor::~TMainCursor() {}
 
-#include "pso/ui/hud/TMainCursorMarkerHelpers.h"
+#include "pso/ui/hud/TMainCursorColorDrawHelpers.h"
 
 void TMainCursor::refresh_target_marker() {
     TObjPlayer *player = get_owner_player();

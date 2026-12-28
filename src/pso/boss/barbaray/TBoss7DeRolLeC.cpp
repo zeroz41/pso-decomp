@@ -51,7 +51,7 @@ struct NJS_OBJECT;
 
 #include "pso/boss/barbaray/TBoss7LaserPtcl.h"
 #include "pso/map/CsnQuery.h"
-#include "pso/boss/TBoss7LaserImpact.h"
+#include "pso/boss/barbaray/TBoss7LaserImpact.h"
 #include "pso/network/protocol/subcmd_6x.h"
 #include <ginja/MatrixStack.h>
 #include "pso/boss/barbaray/TBoss7TentacleNeedle.h"
@@ -605,7 +605,7 @@ FloorResourceCallbacks boss7_derolle_c_load_callbacks[6] = {
     { TBoss7BreakParts_Mask::load_static_resource, TBoss7BreakParts_Mask::destroy_instance },
     { TBoss7Crawfish::load_static_resource, TBoss7Crawfish::destroy_instance },
     { TBoss7TentacleNeedle::load_static_resource, TBoss7TentacleNeedle::destroy_instance },
-    { load_static_resource, TBoss7LaserImpact::destroy_instance },
+    { TBoss7LaserImpact::load_static_resource, TBoss7LaserImpact::destroy_instance },
 };
 
 EnemyMoveParams boss7_derolle_c_movement = { 225.0f, 0.0f, 0x600, { 0, 0, 0, 0 } };

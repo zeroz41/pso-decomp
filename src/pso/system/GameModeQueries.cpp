@@ -7,9 +7,17 @@
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/ui/TLevelSelect.h"
-#include "pso/boss/darkfalz/TBoss4ZakoDrawCreate.h"
-#include "pso/ui/hud/SplitScreenQuery.h"
 #include "pso/system/Difficulty.h"
+#include "pso/object/base/TObjAction.h"
+#include "pso/system/scene/TScene.h"
+
+int get_ult_map_flag() {
+    return ult_map_flag;
+}
+
+s32 is_split_screen_active() {
+    return is_split_screen() == 1 ? 1 : 0;
+}
 
 s32 get_game_play_mode(void) {
     s32 n;

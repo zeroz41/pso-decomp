@@ -45,4 +45,9 @@ struct TObjPathObj : public TObjBase {
 };
 
 LAYOUT_ASSERT(TObjPathObj_size, sizeof(TObjPathObj) == 0x98);
+
+// The lobby event theme the pigeons show in (LOBBY_EVENT_VALENTINE and LOBBY_EVENT_WHITE_DAY share one); the argument
+// is unused.
+s32 filter_lobby_pigeon_theme(void *);
+
 #endif

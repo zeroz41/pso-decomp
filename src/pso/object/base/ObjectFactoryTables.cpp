@@ -255,7 +255,7 @@
 #include "pso/object/container/TContainerAbe.h"
 #include "pso/object/container/TOContainerAncientEnemy.h"
 #include "pso/map/FloorLifecycleTables.h"
-#include "pso/object/lobby/LobbyPigeonPath.h"
+#include "pso/object/lobby/TObjPathObj.h"
 #include "pso/quest/TQuestThread.h"
 #include "pso/object/warp/ForestWarpResources.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"

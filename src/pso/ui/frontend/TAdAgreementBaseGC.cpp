@@ -120,8 +120,7 @@ void TAdAgreementBaseGC::update_state() {
 }
 
 TWindowCallBack *TAdAgreementBaseGC::create_agreement_callback() {
-    return TAdEnterSerialAccessGC::create_callback(&agreement_text_window_pos, &agreement_text_window_size,
-                                                   draw_agreement_text);
+    return TWindowCallBack::create(&agreement_text_window_pos, &agreement_text_window_size, draw_agreement_text);
 }
 
 void TAdAgreementBaseGC::on_cancel() {

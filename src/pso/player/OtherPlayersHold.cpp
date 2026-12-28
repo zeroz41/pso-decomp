@@ -10,7 +10,7 @@
 #include "pso/ui/window/TWindowCtrl.h"
 #include "pso/object/base/TObjAction.h"
 #include "pso/player/PlayerSlots.h"
-#include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/system/GameModeQueries.h"
 
 void impose_other_players_hold(TObject *caller) {
     u16 self_slot;

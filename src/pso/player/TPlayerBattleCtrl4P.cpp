@@ -8,7 +8,6 @@
 #include "pso/player/TPlayerBattleCtrl.h"
 #include "pso/player/TBgmVolOfs.h"
 #include "pso/audio/SoundRequests.h"
-#include "pso/network/BattleModeDataCmd.h"
 #include "pso/player/PlayerTrapCounts.h"
 #include "pso/ui/window/TWindowBase.h"
 #include "pso/item/TItem.h"
@@ -1090,7 +1089,7 @@ void TPlayerBattleCtrl4P::reset_score_counters() {
 
 void TPlayerBattleCtrl4P::notify_lobby(const char *file, s32 duration) {
     play_cue_stream_file(file);
-    show_duel_result_window(-50, duration);
+    start_bgm_volume_offset(-50, duration);
 }
 
 void TPlayerBattleCtrl4P::reset_phase() {

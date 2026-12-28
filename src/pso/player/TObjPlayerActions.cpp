@@ -188,7 +188,6 @@ const f64 player_radians_to_angle_scale = RADIANS_TO_ANGLE;
 #include "pso/player/TObjPlayerCreate.h"
 #include "pso/object/TObjWaitEntryHairMoveSim.h"
 #include "pso/quest/QuestStoryFlags.h"
-#include "pso/ui/hud/SplitScreenQuery.h"
 #include "pso/item/Meseta.h"
 #include "ArrayCount.h"
 #include "pso/player/PlayerClassFlags.h"

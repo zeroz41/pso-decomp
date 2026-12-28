@@ -49,7 +49,7 @@
 #include "pso/ui/TLevelSelect.h"
 #include "pso/object/TObjControl.h"
 #include "pso/camera/TCameraCtrl.h"
-#include "pso/boss/darkfalz/TBoss4ZakoDrawCreate.h"
+#include "pso/boss/darkfalz/TBoss4ZakoDraw.h"
 #include "pso/network/protocol/subcmd_6x.h"
 #include <ginja/MatrixOps.h>
 #include <ginja/MatrixTransforms.h>
@@ -865,4 +865,17 @@ void ModelNodeTables::scroll_strips() {
 
 s32 TBoss4DarkFalz::has_instance() {
     return (u8)(dark_falz_controller_instance != 0);
+}
+
+int is_boss_phase_reached() {
+    s32 phase;
+
+    if (dark_falz_controller_instance == 0) {
+        return 0;
+    }
+    phase = dark_falz_controller_instance->get_phase();
+    if (game_difficulty_selection == DIFFICULTY_NORMAL) {
+        return (phase >= TBoss4DarkFalz::STATE_DIE_TYPE2) ? 1 : 0;
+    }
+    return (phase >= TBoss4DarkFalz::STATE_DIE_TYPE3) ? 1 : 0;
 }

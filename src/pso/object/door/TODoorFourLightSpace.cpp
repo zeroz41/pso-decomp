@@ -26,7 +26,7 @@
 #include <ginja/MatrixStack.h>
 #include "pso/object/base/ActorCollision.h"
 #include "pso/quest/QuestFloorDesignation.h"
-#include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/system/GameModeQueries.h"
 #include "ArrayCount.h"
 
 const char *bm_obj_door_ruins_model_names[2] = { "obj_o_vs2door02l.gj", NULL };

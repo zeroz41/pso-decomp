@@ -2,42 +2,13 @@
 #define PSO_BOSS_DEROLLE_TOBJBOSS2TUNNEL_H
 
 #include "types.h"
+#include "pso/system/MotionCurves.h"
 #include "pso/boss/derolle/TObjBoss2Common.h"
 #include <dolphin/mtx/GeoTypes.h>
 #include "pso/system/task/TObject.h"
 #include <ginja/MatrixOps.h>
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/effect/particle/TParticleBehaiv.h"
-
-class TParticleCtrl;
-struct Vec;
-
-// A velocity/position ramp: accelerate from v0 to peak, cruise, brake to rest over dist.
-// init fills it, speed_at reads the speed and sample the distance at a time; advance samples
-// the distance at t and steps t by one frame.
-// TObjBoss2Tunnel (+0x68) and TObjBoss7Tunnel (+0x20) hold one as a member.
-struct PiecewiseCurve {
-    PiecewiseCurve();
-    ~PiecewiseCurve();
-    void reset_floats();
-    void init(f32 accel, f32 decel, f32 dist, f32 v0, f32 peak);
-    f32 speed_at(f32 time);
-    f32 current_speed();
-    s32 sample(f32 *out, f32 time);
-    s32 advance(f32 *out);
-
-    f32 accel;
-    f32 decel;
-    f32 v0;
-    f32 peak;
-    f32 accelEnd;
-    f32 decelStart;
-    f32 end;
-    f32 t;
-    f32 accelDist;
-    f32 decelPos;
-    f32 dist;
-};
 
 class TObjBoss2RaftSplash;
 class TParticleCtrl;
@@ -159,9 +130,6 @@ struct TObjBoss2Tunnel : public TObject, public TObjBoss2Common {
     static TObjBoss2Tunnel *create();
     static s32 is_fog_on();
     static void clear_target_flags();
-
-    // Drops from 20 units above from to the ground: out gets the ground point and normal its
-    // normal, or out = from and 0 when there is no ground.
 
     // Hand the emitter's particles over to particle_parent, adding offset to their
     // step or speed to its z, so they outlive the emitter (TObjBoss2Tunnel_ParticleParent.cpp).

@@ -25,7 +25,7 @@
 #include <ginja/MatrixReflect.h>
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/system/GameModeQueries.h"
 
 BmlResource *TObjTuitate::bml_resource;
 BmlResource *TObjBigTuitate::bml_resource;

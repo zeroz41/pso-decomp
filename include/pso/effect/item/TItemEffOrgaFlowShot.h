@@ -5,8 +5,6 @@
 #include "pso/item/TItemAttackColBase.h"
 #include <ginja/TrailStrip.h>
 
-struct G_OlgaFlowSubordinateBossActions_6xAD;
-
 // The spawn parameters TItemWeaponDarkMeteor::emit_marker_effects fills after
 // reset_defaults and hands to create.
 struct OrgaFlowShotParams : AttackColParams {
@@ -43,8 +41,7 @@ public:
 
 LAYOUT_ASSERT(TItemEffOrgaFlowShot_size, sizeof(TItemEffOrgaFlowShot) == 0x1A0);
 
-// The Olga Flow subordinate-boss action packet (6xAD): built and handled here, sent by Boss6SubordinateActions.
-void disable_olga_flow_subordinate_actions(void);
-void enable_olga_flow_subordinate_actions(void);
-void build_6xAD_olga_flow_subordinate_boss_actions(G_OlgaFlowSubordinateBossActions_6xAD *packet);
+// TBoss6PlotFalz.cpp reaches enable / disable_olga_flow_subordinate_actions through this header.
+#include "pso/boss/olgaflow/Boss6SubordinateActions.h"
+
 #endif

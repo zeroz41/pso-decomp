@@ -11,6 +11,14 @@
 #include "pso/ui/window/TWindowSubInformationBoard.h"
 #include "pso/ui/window/TextBuilder.h"
 
+void reset_info_board_on_load() {
+    reset_info_board();
+}
+
+void reset_info_board_on_unload() {
+    reset_info_board();
+}
+
 void reset_info_board() {
     (info_board_state_flags) = 0;
     (information_board_response_buffer) = 0;

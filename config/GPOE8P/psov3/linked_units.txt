@@ -235,7 +235,6 @@ pso/boss/darkfalz/TBoss4DarkFalz_States.cpp
 pso/boss/darkfalz/TBoss4Fade.cpp
 pso/boss/darkfalz/TBoss4Thanks.cpp
 pso/boss/darkfalz/TBoss4Type1.cpp
-pso/effect/GroundContactSound.cpp
 ParticleStrip.c
 pso/effect/particle/ParticleResources.cpp
 pso/boss/darkfalz/TBoss4Type3.cpp
@@ -280,6 +279,7 @@ pso/boss/barbaray/TBoss7Crawfish.cpp
 pso/boss/barbaray/TBoss7Joint.cpp
 pso/boss/barbaray/TBoss7LaserLight.cpp
 pso/boss/barbaray/TBoss7LaserPtcl.cpp
+pso/boss/barbaray/TBoss7LaserImpact.cpp
 pso/player/PhotonChairSeat.cpp
 pso/boss/barbaray/TBoss7PhotonBullet.cpp
 pso/boss/barbaray/TBoss7TentacleNeedle.cpp
@@ -374,7 +374,7 @@ pso/effect/enemy/TObjEneHoldEffect.cpp
 pso/enemy/illgill/TObjEneIllGill.cpp
 pso/enemy/lappy/TObjEneLappy.cpp
 pso/enemy/canadin/TObjEneMe1Canadin.cpp
-pso/enemy/canadin/TObjEneMe1CanadinLeader.cpp
+pso/math/FloatRounding.cpp
 pso/enemy/gee/GeeData.cpp
 pso/enemy/gee/TObjEneMe1Gee.cpp
 pso/enemy/gigue/TObjEneMe1GiGue.cpp
@@ -666,7 +666,6 @@ pso/object/lobby/TLobbyEventTheme.cpp
 pso/network/TLobbyAutoReply.cpp
 pso/enemy/BattleParamTables.cpp
 pso/system/BmlResource.cpp
-pso/boss/BossPhaseQuery.cpp
 pso/quest/challenge/ChallengeModeQuest.cpp
 pso/object/TObjChallengeRetry.cpp
 pso/quest/QuestActiveFlag.cpp
@@ -679,7 +678,6 @@ pso/player/LocalClientId.cpp
 pso/item/FloorItemSync.cpp
 pso/item/item_create.cpp
 pso/system/FileExtension.cpp
-pso/player/ClassTypeName.cpp
 pso/map/MapCollisionSetup.cpp
 pso/network/NetworkConnect.cpp
 pso/system/scene/OfflineGameScene.cpp
@@ -717,7 +715,6 @@ pso/camera/TCamFree.cpp
 pso/camera/TCamSetEditor.cpp
 pso/network/TradeItemList.cpp
 pso/system/GameModeQueries.cpp
-pso/boss/darkfalz/TBoss4ZakoDrawCreate.cpp
 pso/player/LobbyPlayerActionProvider.cpp
 pso/player/LobbyPlayerActions.cpp
 pso/ui/TitleTextures.cpp
@@ -878,7 +875,6 @@ pso/effect/particle/TParticleVacuum.cpp
 pso/effect/particle/TEffSunShine.cpp
 pso/effect/particle/TParticleCtrl.cpp
 pso/effect/particle/TParticleBehaiv.cpp
-pso/effect/particle/EffectRender.cpp
 pso/effect/particle/ParticleDefinition.cpp
 pso/effect/particle/TEffIndFramePoly.cpp
 pso/effect/TEffIndirectFrameSet.cpp
@@ -914,7 +910,6 @@ AskDicFile.cpp
 AskNameCache.cpp
 AskDicConvert.cpp
 pso/ui/hud/TRaderMapCore.cpp
-pso/ui/hud/SplitScreenQuery.cpp
 pso/system/save/TSaveChCr.cpp
 pso/system/scene/TScene.cpp
 pso/system/scene/TSceneSora.cpp
@@ -989,7 +984,7 @@ pso/ui/window/TWindowDD_WordSelect.cpp
 pso/ui/window/WordSelectDataTables.cpp
 pso/ui/window/TWindowDeposit.cpp
 pso/ui/window/TWindowDuelResult.cpp
-pso/player/TBattleMusicGainTask.cpp
+pso/player/TBgmVolOfs.cpp
 pso/ui/window/TWindowEffectLight.cpp
 pso/ui/window/TWindowEffectParty.cpp
 pso/ui/window/TWindowFukidasi.cpp
@@ -1000,10 +995,9 @@ pso/ui/window/TWindowInputNumber.cpp
 pso/ui/window/TWindowKeyBoardBase.cpp
 pso/ui/window/TWindowKeyBoardHard.cpp
 pso/ui/window/KeyboardTextBuffer.cpp
-pso/ui/window/BoundedStrlen.cpp
+pso/system/StringHelpers.cpp
 pso/ui/window/WindowDrawContext.cpp
 pso/ui/window/TWindowLoadItemTexture.cpp
-pso/ui/window/WindowLayoutY.cpp
 pso/ui/window/TWindowMainMenu.cpp
 pso/ui/window/TWindowMainMenu1P.cpp
 pso/ui/window/TWindowMainMenu4P.cpp
@@ -1063,7 +1057,6 @@ pso/ui/chat/TWindowSubShortMail.cpp
 pso/ui/window/WindowArrayEntry.cpp
 pso/ui/window/ChallengeRank.cpp
 pso/ui/window/SmallFontText.cpp
-pso/ui/window/StringLength.cpp
 pso/ui/window/TextBuilder.cpp
 pso/ui/window/WindowTextDraw.cpp
 pso/ui/window/TWindowItem.cpp
@@ -1091,7 +1084,6 @@ pso/ui/chat/TWindowSubSymbolChatFaceType.cpp
 pso/ui/chat/TWindowSubSymbolChatHelp.cpp
 pso/ui/chat/TWindowSubSymbolChatPartsSet.cpp
 pso/ui/chat/SymbolChatPreset.cpp
-pso/ui/chat/ZeroVec2Callback.cpp
 pso/ui/window/TWindowSubTechnique.cpp
 pso/ui/window/TWindowSubTrade.cpp
 pso/ui/window/TWindowSubTradeMain.cpp
@@ -1199,7 +1191,6 @@ pso/boss/darkfalz/TBoss4DarkFalz.cpp
 pso/ui/window/TObjDeadListWin.cpp
 pso/object/TObjDoaEx01.cpp
 pso/object/door/TObjDoorJung.cpp
-pso/object/door/GinjaTextureSlots.cpp
 pso/object/door/TObjDoorKey.cpp
 pso/object/door/TObjDoor.cpp
 pso/object/TObjEZBoneRotBase.cpp
@@ -1232,7 +1223,6 @@ pso/object/warp/TObjMapWarpAncient.cpp
 pso/object/TObjMesBase.cpp
 pso/object/ambient/TObjMistCtrl.cpp
 pso/object/base/TObjMotion.cpp
-pso/object/ending/OnlineEndingCardValue.cpp
 pso/object/ending/TObjOnlineEndingHexLine.cpp
 pso/object/ending/TObjOnlineEnding.cpp
 pso/object/TObjParticle.cpp
@@ -1295,7 +1285,6 @@ pso/player/DamageStatSlot.cpp
 pso/player/TObjEndingPlayer.cpp
 pso/player/PlayerClassParams.cpp
 pso/player/TObjPlayerTechniqueLevels.cpp
-pso/render/GinjaMotionDraw.cpp
 pso/player/PrsTextureLoad.cpp
 pso/render/GinjaRenderTarget.cpp
 pso/player/TPlyCharDataInit.cpp
@@ -1373,7 +1362,6 @@ pso/ui/frontend/TAdEnterBaseGC.cpp
 pso/ui/frontend/TAdEnterPPPPassGC.cpp
 pso/ui/frontend/TAdEnterPasswordGC.cpp
 pso/ui/frontend/TAdEnterSerialAccessGC.cpp
-pso/ui/frontend/TAdEnterSerialAccessGC_Callback.cpp
 pso/ui/frontend/TAdEp3Exist.cpp
 pso/ui/frontend/TAdExNetConfirmGC.cpp
 pso/ui/frontend/TAdFadeGC.cpp
@@ -1404,7 +1392,7 @@ pso/ui/frontend/TAdSystemFileCheckGC.cpp
 pso/ui/frontend/TAdMultiConfirmGC.cpp
 pso/ui/frontend/TAdMultiPlayerNoGC.cpp
 pso/ui/frontend/TAdMultiPlyChrSelectGC.cpp
-pso/ui/frontend/TAdMultiPlyChrSelectTransitionGC.cpp
+pso/ui/window/TWindowSubStatusSimple.cpp
 pso/ui/frontend/TAdMultiSaveGC.cpp
 pso/ui/frontend/TAdMultiSelGameModeGC.cpp
 pso/ui/frontend/TAdPlayerLoadGC.cpp
@@ -1458,17 +1446,14 @@ pso/ui/window/TWindowSubTradeMessage.cpp
 pso/weapon/TItemWpnRifle.cpp
 pso/weapon/TItemWpnSpreadGun.cpp
 pso/weapon/TItemWpnYasumuraShiki2.cpp
-pso/system/MainPhaseCheck.cpp
 pso/ui/frontend/TAdDrawLineCtrl.cpp
 pso/ui/frontend/TitleBackground.cpp
 pso/boss/darkfalz/TObjDFDemo0.cpp
 pso/boss/galgryphon/TObjBoss5Common.cpp
-pso/render/ShadowedObjectDraw.cpp
 pso/quest/challenge/ChallengeStagePlayers.cpp
 pso/network/ChallengePackets.cpp
 pso/network/LobbyName.cpp
 pso/ui/chat/ChatShortcuts.cpp
-pso/ui/chat/SymbolChatCommand.cpp
 pso/network/protocol/choice_search.cpp
 pso/effect/TDuelEffectCtrl.cpp
 pso/network/LegacyEnemyKill.cpp
@@ -1485,22 +1470,16 @@ pso/player/ZeroedGlobalObject.cpp
 pso/quest/QuestFlagSync.cpp
 pso/quest/QuestStoryFlags.cpp
 pso/player/OtherPlayersHold.cpp
-pso/ui/chat/ChatKeyword.cpp
-pso/system/ToUpperLatin1.cpp
 pso/technique/TTecBomb.cpp
 pso/system/save/CardFileChannel.cpp
 pso/ui/window/TWindowAddition.cpp
 pso/ui/window/TWindowChoiceSetting.cpp
 pso/ui/window/TWindowHelpItem.cpp
 pso/ui/window/TWindowLockOn.cpp
-pso/ui/window/HelpWindowToggle.cpp
-pso/ui/window/MessageWindowReveal.cpp
-pso/ui/chat/ChatLogText.cpp
 pso/ui/window/ListPageIndicator.cpp
 pso/math/Vec2Constants.cpp
 pso/object/door/GreenDoorResource.cpp
 pso/render/NodeChainFlags.cpp
-pso/system/MainFrame.cpp
 pso/ui/UISprite.cpp
 pso/ui/frontend/OpeningMovie.cpp
 pso/render/MericarolTexture.cpp

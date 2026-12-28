@@ -24,7 +24,7 @@
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/camera/TCamPath.h"
-#include "pso/npc/NpcEnemyAnimReset.h"
+#include "pso/npc/TObjNpcEnemy.h"
 #include "pso/render/reflection.h"
 #include "pso/object/TObjControl.h"
 #include "pso/network/LegacyEnemyKill.h"

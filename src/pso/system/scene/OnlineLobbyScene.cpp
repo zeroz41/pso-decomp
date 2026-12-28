@@ -65,7 +65,7 @@
 #include "pso/ui/city/THunterGuildSeqOffline.h"
 #include "pso/object/warp/TObjCityMainWarp.h"
 #include "pso/ui/chat/ShortMail.h"
-#include "pso/ui/window/TSnapshotFileSetup.h"
+#include "pso/network/InfoBoardRequests.h"
 #include "pso/ui/window/TWindowSubComCard_CardSlots.h"
 #include "pso/audio/TSeSound.h"
 #include "pso/ui/chat/SymbolChatPreset.h"

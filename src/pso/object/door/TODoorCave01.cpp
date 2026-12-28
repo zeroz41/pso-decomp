@@ -29,7 +29,6 @@
 #include "pso/system/SoundEffect.h"
 #include <ginja/MatrixReflect.h>
 #include "pso/system/GameModeQueries.h"
-#include "pso/ui/hud/SplitScreenQuery.h"
 
 const char *fs_obj_do_doa01_model_names[] = { "fs_obj_do_doa01.gj", NULL };
 const char *fs_obj_do_doa01_motion_names[] = { "fs_obj_do_doa01.njm", NULL };

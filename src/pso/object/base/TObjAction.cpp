@@ -87,7 +87,7 @@
 
 #include "pso/ui/frontend/OpeningMovie.h"
 
-#include "pso/system/MainFrame.h"
+#include "pso/ui/charcreate/CharCreateScene.h"
 
 #include "pso/ui/frontend/TAdEndText.h"
 

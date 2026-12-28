@@ -1,8 +1,8 @@
-#ifndef PSO_UI_HUD_TMAINCURSORMARKERHELPERS_H
-#define PSO_UI_HUD_TMAINCURSORMARKERHELPERS_H
+#ifndef PSO_UI_HUD_TMAINCURSORCOLORDRAWHELPERS_H
+#define PSO_UI_HUD_TMAINCURSORCOLORDRAWHELPERS_H
 
 #ifndef TMAINCURSOR_CPP
-#error "TMainCursorMarkerHelpers.h holds definitions of TMainCursor.cpp; include it only there"
+#error "TMainCursorColorDrawHelpers.h holds definitions of TMainCursor.cpp; include it only there"
 #endif
 
 // ConstantColorDraw's methods and the TargetCursorList/TargetCursorRecord accessors; TMainCursor.cpp includes this

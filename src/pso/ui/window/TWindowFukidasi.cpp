@@ -42,7 +42,7 @@
 #include "pso/ui/window/TWindowItemString.h"
 #include <ginja/MatrixReflect.h>
 #include "pso/math/Vec2Constants.h"
-#include "pso/ui/window/BoundedStrlen.h"
+#include "pso/system/StringHelpers.h"
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 #include "fused.h"

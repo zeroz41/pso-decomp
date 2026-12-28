@@ -6,6 +6,8 @@
 #include "pso/object/base/TMotionModel.h"
 #include "pso/render/ConstantColorDraw.h"
 
+struct BmlResource;
+
 // The photon chair a lobby player sits on: two animated seat models that unfold
 // while the owner is mounted and fold away (then the chair is destroyed) once
 // the owner gets up, and a marker tinted with the owner's section id colour.

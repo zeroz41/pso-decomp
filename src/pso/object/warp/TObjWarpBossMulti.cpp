@@ -63,7 +63,7 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/ui/window/TWindowCondition.h"
 #include "pso/enemy/TObjEnemyCustom.h"
-#include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/system/GameModeQueries.h"
 #include "ArrayCount.h"
 const char *boss_warp_model_names[4] = {
     "fs_obj_warp_dai.gj",

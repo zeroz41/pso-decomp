@@ -51,7 +51,7 @@
 #include "pso/enemy/EnemyTargeting.h"
 #include "pso/object/CursorAction.h"
 #include "pso/network/protocol/subcmd_6x_player.h"
-#include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/system/GameModeQueries.h"
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 

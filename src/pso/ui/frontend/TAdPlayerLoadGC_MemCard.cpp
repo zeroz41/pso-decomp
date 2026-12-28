@@ -1035,12 +1035,3 @@ void system_reset(void) {
     VIWaitForRetrace();
     OSResetSystem(OS_RESET_HOTRESET, 0, 1);
 }
-
-void draw_ginja_motion_link(NJS_OBJECT *model, NJS_MOTION_LINK *link, f32 frame) {
-    bind_motion_blend_channels(link, frame);
-    ModelDrawContext *g = model_draw_context;
-    g->draw = draw_ginja_model_lists;
-    prepare_ginja_model();
-    render_model_tree(model);
-    end_ginja_model_draw();
-}

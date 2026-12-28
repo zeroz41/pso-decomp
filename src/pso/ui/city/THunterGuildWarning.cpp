@@ -18,7 +18,6 @@
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/system/ControllerInputState.h"
 #include "pso/render/NinjaUtil.h"
-#include "pso/ui/hud/SplitScreenQuery.h"
 #include "ArrayCount.h"
 
 const char *hunter_guild_warning_name = "THunterGuildWarning";

@@ -19,7 +19,7 @@
 #include "pso/ui/CounterTextLookup.h"
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/object/base/TObjBase.h"
-#include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/system/GameModeQueries.h"
 
 OfflineQuestEntry offline_quest_catalog_ep1[28] = {
     { 1, 0, 1, 2, 106, 107, 0, "quest04" },     { 2, 3, 4, 5, 102, 103, 0, "quest02" },

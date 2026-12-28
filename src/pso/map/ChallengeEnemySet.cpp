@@ -19,7 +19,7 @@
 #include "pso/map/FloorWaveEvents.h"
 #include <stdlib.h>
 #include "pso/map/TSetEvtDestroy.h"
-#include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/system/GameModeQueries.h"
 #include <string.h>
 #include <dolphin/ar.h>
 
@@ -507,4 +507,37 @@ EventShuffleTable *destroy_event_shuffle_table(EventShuffleTable *table, s16 del
         }
     }
     return table;
+}
+
+void init_event_shuffle_table(EventShuffleTable *event_shuffle_table, s32 count) {
+    s32 off;
+    s32 i = 0;
+    event_shuffle_table->cursor = off = 0;
+    event_shuffle_table->count = count;
+    while (i < event_shuffle_table->count) {
+        *(s32 *)((u8 *)event_shuffle_table->entries + off) = i;
+        i++;
+        off += 4;
+    }
+    shuffle_event_entries(event_shuffle_table);
+    shuffle_event_entries(event_shuffle_table);
+    shuffle_event_entries(event_shuffle_table);
+    shuffle_event_entries(event_shuffle_table);
+}
+
+void shuffle_event_entries(EventShuffleTable *event_shuffle_table) {
+    EventShuffleTable *s = event_shuffle_table;
+    s32 i = 0;
+    for (; i < s->count; i++) {
+        s32 k = item_drop_rng_below(s->rngState, s->count);
+        s32 t = s->entries[i];
+        s->entries[i] = s->entries[k];
+        s->entries[k] = t;
+    }
+}
+
+s32 next_event_shuffle_entry(EventShuffleTable *s) {
+    if (s->count < s->cursor)
+        return 0;
+    return s->entries[s->cursor++];
 }

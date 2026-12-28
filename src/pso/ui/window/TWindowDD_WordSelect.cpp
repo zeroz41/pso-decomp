@@ -31,7 +31,7 @@
 #include "pso/system/SoundEffect.h"
 #include "pso/network/TGameProtocol.h"
 #include "pso/system/byteswap.h"
-#include "pso/system/ToUpperLatin1.h"
+#include "pso/system/StringHelpers.h"
 #include "pso/ui/window/TWindowDD_WordSelect.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"

@@ -27,7 +27,7 @@
 #include "pso/object/base/TObjAction.h"
 #include <ginja/MatrixReflect.h>
 #include "pso/system/FileExtension.h"
-#include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/system/GameModeQueries.h"
 
 s32 TSceneSora::sky_active_flag = 1;
 const char *TSceneSora::name = "TSceneSora";

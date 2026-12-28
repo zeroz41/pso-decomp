@@ -90,7 +90,6 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/npc/NpcPartnerControl.h"
 #include "pso/quest/QuestStoryFlags.h"
-#include "pso/ui/hud/SplitScreenQuery.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
 #include "pso/system/TextGroup.h"

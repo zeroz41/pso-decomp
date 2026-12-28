@@ -103,7 +103,6 @@ TObjMotionAction bringer_motion_actions[11] = {
 #include "pso/network/TLobby.h"
 #include "pso/item/TItem.h"
 
-#include "pso/enemy/bringer/BringerEffects.h"
 #include "pso/enemy/bringer/TObjEneDf2Bringer_Eff_Rush.h"
 #include "pso/enemy/TObjEneDf2BringerTpDrainPoint.h"
 #include "pso/ui/hud/TNowLoading.h"

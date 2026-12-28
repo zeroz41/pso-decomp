@@ -1,7 +1,6 @@
 #include "pso/enemy/AreaAttackContact.h"
 #include <ginja/TrailStrip.h>
 #include "types.h"
-#include "pso/enemy/bringer/BringerEffects.h"
 #include "pso/enemy/bringer/TObjEneDf2Bringer_Eff_Rush.h"
 #include "pso/enemy/AttackTargetHistory.h"
 #include "pso/enemy/bringer/TObjEneDf2Bringer_Eff_TpAbsorb1.h"

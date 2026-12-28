@@ -8,16 +8,9 @@
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/audio/SoundRequests.h"
-#include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/system/GameModeQueries.h"
 
-TBgmVolOfs *duel_result_window;
-
-BattleRanking *get_battle_rankings(void) {
-    if (is_split_screen_active() == 1) {
-        return get_split_screen_battle_rankings();
-    }
-    return duel_result_table;
-}
+TBgmVolOfs *bgm_volume_offset_task;
 
 TBgmVolOfs::TBgmVolOfs(TObject *parent, s32 gain, s32 duration) : TObject(parent) {
     countdown = duration;
@@ -37,15 +30,15 @@ void TBgmVolOfs::run_task() {
 }
 
 TBgmVolOfs::~TBgmVolOfs() {
-    duel_result_window = NULL;
+    bgm_volume_offset_task = NULL;
 }
 
-void show_duel_result_window(s32 gain, s32 duration) {
-    if (duel_result_window != NULL) {
-        duel_result_window->countdown = duration;
-        duel_result_window->gain_offset = gain;
+void start_bgm_volume_offset(s32 gain, s32 duration) {
+    if (bgm_volume_offset_task != NULL) {
+        bgm_volume_offset_task->countdown = duration;
+        bgm_volume_offset_task->gain_offset = gain;
         set_and_notify(gain);
         return;
     }
-    duel_result_window = new TBgmVolOfs(tl_00, gain, duration);
+    bgm_volume_offset_task = new TBgmVolOfs(tl_00, gain, duration);
 }

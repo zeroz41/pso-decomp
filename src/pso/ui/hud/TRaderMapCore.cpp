@@ -67,7 +67,6 @@
 #include <ginja/MatrixReflect.h>
 #include "pso/system/FileExtension.h"
 #include "pso/system/GameModeQueries.h"
-#include "pso/ui/hud/SplitScreenQuery.h"
 #include "pso/map/Episode.h"
 #include "AngleUnits.h"
 #include "ArrayCount.h"

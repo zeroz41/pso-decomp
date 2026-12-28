@@ -38,6 +38,7 @@ LAYOUT_ASSERT(Boss4ZakoDrawEntriesOffset, offsetof(Boss4ZakoDrawBuffer, entries)
 LAYOUT_ASSERT(Boss4ZakoDrawBuffersSize, sizeof(Boss4ZakoDrawBuffer[2]) == 0xF08);
 extern "C" Boss4ZakoDrawBuffer boss4_zako_draw_buffers[2];
 
+TBoss4ZakoDraw *create_boss4_zako_draw(TObject *parent);
 void draw_area_chunk_objects();
 
 #endif

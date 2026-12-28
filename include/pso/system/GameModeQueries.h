@@ -17,7 +17,11 @@ s32 is_ult_map();
 s32 is_online();
 // Nonzero during an offline game.
 s32 is_offline_game();
+// The flag behind is_ult_map, set by set_ult_map and cleared by clear_ult_map.
+int get_ult_map_flag();
 // Views on screen: split_screen_view_count in a split-screen game, otherwise 1.
 s32 get_active_view_count();
+// Same result as is_split_screen(), which returns 0 or 1.
+s32 is_split_screen_active(void);
 
 #endif

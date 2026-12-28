@@ -18,7 +18,6 @@
 #include "pso/map/FloorWaveEvents.h"
 #include "pso/system/GameModeQueries.h"
 #include "pso/system/FileExtension.h"
-#include "pso/ui/hud/SplitScreenQuery.h"
 #include "pso/map/FloorArea.h"
 #include "pso/object/base/EntityId.h"
 #include "pso/player/TPlayerBattleCtrl.h"

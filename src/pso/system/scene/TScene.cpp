@@ -52,7 +52,7 @@
 #include <ginja/MatrixOps.h>
 #include <ginja/MatrixStack.h>
 #include "pso/system/FileExtension.h"
-#include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/system/GameModeQueries.h"
 
 const char *current_floor_name = "SCENE";
 s32 area_total = 10;

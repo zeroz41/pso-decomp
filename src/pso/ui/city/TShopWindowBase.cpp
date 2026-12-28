@@ -11,7 +11,7 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/ControllerInput.h"
 #include "pso/object/base/TObjBase.h"
-#include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/system/GameModeQueries.h"
 
 const char *TShopWindowBase::class_name = "TShopWindowBase";
 

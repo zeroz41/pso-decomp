@@ -63,7 +63,6 @@
 #include "pso/player/PlayerDataLoad.h"
 #include "pso/ui/LoadingInfoIcon.h"
 #include "pso/ui/font/TNECFontEORFunction.h"
-#include "pso/system/MainFrame.h"
 #include "pso/ui/frontend/OpeningMovie.h"
 #include <ginja/DebugFont.h>
 #include "pso/render/GinjaTexture.h"
@@ -395,4 +394,13 @@ void poll_input_devices_frame(void) {
     flush_input();
     update_pad_rumble();
     reset_state_byte();
+}
+
+s32 is_game_scene_phase(MainPhaseState *state) {
+    u8 result = 0;
+    s32 phase = state->cur;
+    if (phase == MAIN_PHASE_OFFLINE_GAME || phase == MAIN_PHASE_ONLINE) {
+        result = 1;
+    }
+    return result;
 }

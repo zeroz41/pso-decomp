@@ -61,11 +61,10 @@
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/quest/QuestOpcodeHandlers.h"
 #include "pso/audio/MusicControl.h"
-#include "pso/network/BattleModeDataCmd.h"
 #include "pso/item/FloorItemSync.h"
 #include "pso/player/PlayerBattleScore.h"
 #include "pso/player/PlayerCharDataEntry.h"
-#include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/system/GameModeQueries.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
 #include "pso/network/protocol/protocol_types.h"
@@ -762,7 +761,7 @@ void init_char_slots(void) {
     TPlayerSonar::clear_player_sonar();
     clear_battle_player_ready_flags();
     battle_ctrl_default_value = 1;
-    clear_duel_result_window();
+    clear_bgm_volume_offset_task();
 }
 
 void free_char_slots(void) {
@@ -1005,7 +1004,7 @@ void TPlayerBattleCtrl::record_results() {
 
 void play_duel_result_stream(const char *file, s32 duration) {
     play_cue_stream_file(file);
-    show_duel_result_window(-50, duration);
+    start_bgm_volume_offset(-50, duration);
 }
 
 s32 TPlayerBattleCtrl::calc_local_battle_score() {
@@ -1375,4 +1374,11 @@ s32 TPlayerBattleCtrl::are_all_players_shown() {
         }
     }
     return 1;
+}
+
+BattleRanking *get_battle_rankings(void) {
+    if (is_split_screen_active() == 1) {
+        return get_split_screen_battle_rankings();
+    }
+    return duel_result_table;
 }

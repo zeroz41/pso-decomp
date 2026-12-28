@@ -32,7 +32,6 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/system/GameModeQueries.h"
-#include "pso/ui/hud/SplitScreenQuery.h"
 #include "pso/system/Difficulty.h"
 #include "pso/player/SectionId.h"
 #include "pso/item/ItemType.h"

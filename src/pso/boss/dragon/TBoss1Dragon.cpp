@@ -24,7 +24,7 @@ struct NJS_OBJECT;
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/system/task/TObject.h"
 #include "pso/effect/particle/TParticleCtrl.h"
-#include "pso/boss/derolle/AccelerationCurve.h"
+#include "pso/system/MotionCurves.h"
 #include "pso/boss/TBoss1Dragon_FreezeDamage.h"
 #include "pso/math/FloatRounding.h"
 #include "pso/enemy/TObjEnemy.h"
