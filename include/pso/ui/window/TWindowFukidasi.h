@@ -74,7 +74,8 @@ public:
     void set_avoids_overlap();
 
     TWindowFukidasi *find_overlapping_balloon(const NJS_POINT2 *position, const NJS_POINT2 *size, TObject *first);
-    TWindowFukidasi *draw_resolved_window(const NJS_POINT2 *position, const NJS_POINT2 *size, s32 viewport);
+    TWindowFukidasi *find_overlapping_balloon_in_viewport(const NJS_POINT2 *position, const NJS_POINT2 *size,
+                                                          s32 viewport);
     // Window flag 0x400 marks the balloon that loses an overlap (resolve_chat_balloon_overlaps).
     void mark_overlapped();
     void clear_overlapped();
@@ -91,7 +92,7 @@ public:
     s32 shift_rect_with_head(NJS_POINT2 *rect, NJS_POINT2 *out);
     s32 rest_balloon(NJS_POINT2 *rect, NJS_POINT2 *out);
     s32 try_place_bubble(NJS_POINT2 *rect, NJS_POINT2 *out);
-    // random spot in the client view; true when draw_resolved_window returns NULL there
+    // random spot in the client view; true when find_overlapping_balloon_in_viewport returns NULL there
     s32 find_random_free_position(NJS_POINT2 *rect, NJS_POINT2 *out);
     void clamp_text_size(NJS_POINT2 *out);
     s32 is_speech_balloon_ready();

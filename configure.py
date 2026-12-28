@@ -324,8 +324,7 @@ cflags_pso = [
     # (TMainTask), 5->13 (TObject) with zero regressions (2026-06-12).
     # Code generation is deferred: a file's functions are generated at its end,
     # last to first, so each file lists them from the highest address down.
-    # Files built without it are GAME_EXCEPTIONS (-inline off or on, no deferred);
-    # a few switch it with `#pragma defer_codegen` for a stretch only.
+    # Files built without it are GAME_EXCEPTIONS (-inline off).
     "-inline off,deferred",
     # Target game code loads f64 constant-pool literals (int->float magic
     # 0x4330000080000000 etc.) from .rodata via lis/@l, never @sda21 — the
@@ -457,25 +456,21 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     # stride shifts and leaves invariant hoisting to the backend. The frame-buffer
     # functions after it (flush_cache..flush_framebuffer, same TU) match under these too.
     "pso/system/movie/MovieFramePack.cpp": {"cflags": _switch(cflags_pso, "-opt nolifetimes,nocse,noprop,noloop")},
+    # -opt nopropagation: take_snapshot.
     "pso/system/GameUtil.cpp": {"cflags": _switch(cflags_pso, "-opt nopropagation")},
-    # Not deferred by default (it turns deferral on with `#pragma defer_codegen on` for one stretch): with the
-    # default on, the compiler-made gc_tag::operator= would be inlined into ActionPalette::operator= even
-    # inside the file's `#pragma defer_codegen off` stretch.
-    "pso/ui/frontend/TAdPlayerLoadGC_MemCard.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     # GC/1.3: the const vfunc_79 overrides load through const this in source
     # order; 1.3.2 hoists those loads above the stores (whole unit exact on 1.3).
     "pso/object/container/TOContainerAncientEnemy.cpp": {"mw_version": "GC/1.3", "cflags": _switch(cflags_pso)},
-    # send_subordinate_actions loads its two flag bytes from .sdata2 ahead of its float literals: constant references
-    # break_rocks_in_wave loads the bitmap length from .sdata2 ahead of run_task's float literals: a constant reference
     # Not deferred (-inline off): the original lays out these files' functions in the order the files define
     # them, first to last (deferred, the same source comes out last to first). TPlyItem
-    # turns deferral on (`#pragma defer_codegen on`) for the functions it defines last.
+    # turns deferral on (`#pragma defer_codegen on` ... `#pragma pop`) for all but the small functions at its end.
     "pso/enemy/panarms/TObjEnePanarmsAtkColli.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/network/TProtocol.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/player/TPlyItem.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/render/render_util.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/system/MallocLoadFilePrc.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/technique/TTecRaBarta.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
+    "pso/ui/frontend/TAdPlayerLoadGC_MemCard.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/ui/window/TWindowSubCustomSelect.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     # Optimizer switches for the whole unit: each file compiles identically with the switch on its command
     # line, and the function named matches only with it.
@@ -497,7 +492,8 @@ cflags_musyx = _switch(cflags_pso, "-O4,p", "-inline auto", "-bool off", "-str r
 # Prebuilt middleware after MusyX, in link order: (name, first .text address,
 # compiler, flags, per-file exceptions). Each library runs to the next one's
 # address; the version strings in their data name them.
-# Unlike the game code, they keep writable string literals (-str reuse) and the default -sdata 8.
+# Unlike the game code, they use the default -sdata 8. String literals are writable (-str reuse) unless a
+# library's own flags say readonly.
 cflags_middleware = _switch(cflags_pso, "-O4,p", "-inline off", "-str reuse", drop=("-sdata", "-sdata2", "-sym"))
 # CRI built its libraries with -inline auto (the RE4 decomp builds every CRI file with it).
 # Their string literals are read-only: .sdata2 and .rodata.

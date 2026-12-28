@@ -90,7 +90,7 @@ void TWindowKeyBoardHard::run_task() {
                 if (current_language == LANGUAGE_JAPANESE) {
                     this->mode_label_timer = 60;
                 }
-                this->input_flags &= ~0x100;
+                this->input_flags &= ~INPUT_FLAG_WAITING_FOR_KEY;
                 m_control->composition_flags &= ~TWindowKeyBoardBase::COMPOSITION_FLAG_COMMITS_EACH_CHARACTER;
                 if (!(this->input_flags & INPUT_FLAG_ASCII_ONLY)) {
                     m_control->load_input_mode_options();
@@ -649,5 +649,5 @@ s32 TWindowKeyBoardHard::is_printable_key(u8 key) {
 
 void TWindowKeyBoardHard::reset_status_text() {
     mode_label_timer = 0;
-    input_flags |= 0x100;
+    input_flags |= INPUT_FLAG_WAITING_FOR_KEY;
 }

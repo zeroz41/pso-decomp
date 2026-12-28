@@ -842,7 +842,7 @@ s32 TWindowFukidasi::shift_rect_with_head(NJS_POINT2 *rect, NJS_POINT2 *out) {
     out->x = rect->x + (head_position[0] - x);
     out->y = rect->y + (head_position[1] - y);
     clamp_position(out, 1.0f);
-    if (draw_resolved_window(out, &target_size, 4) == 0) {
+    if (find_overlapping_balloon_in_viewport(out, &target_size, 4) == 0) {
         return 1;
     }
     return 0;
@@ -888,7 +888,7 @@ s32 TWindowFukidasi::rest_balloon(NJS_POINT2 *rect, NJS_POINT2 *out) {
     if (clamp_position(o, 1.0f) != 0) {
         return 0;
     }
-    if (draw_resolved_window(o, &target_size, 4) == NULL) {
+    if (find_overlapping_balloon_in_viewport(o, &target_size, 4) == NULL) {
         return 1;
     }
     t = (1.0f / 32768.0f) * (f32)rand();
@@ -896,7 +896,7 @@ s32 TWindowFukidasi::rest_balloon(NJS_POINT2 *rect, NJS_POINT2 *out) {
     FUSED_ADD_TO(edge[1], t, dy - edge[1]);
     o->x = __fnmsubs(0.5f, target_size.x, head_position[0] + edge[0]);
     o->y = __fnmsubs(0.5f, target_size.y, head_position[1] + edge[1]);
-    if (draw_resolved_window(o, &target_size, 4) == NULL) {
+    if (find_overlapping_balloon_in_viewport(o, &target_size, 4) == NULL) {
         return 1;
     }
     angle = (s32)((f32)a + __fmsubs(32768.0f, (1.0f / 32768.0f) * (f32)rand(), 16384.0f));
@@ -909,7 +909,7 @@ s32 TWindowFukidasi::rest_balloon(NJS_POINT2 *rect, NJS_POINT2 *out) {
     if (clamp_position(o, 1.0f) != 0) {
         return 0;
     }
-    if (draw_resolved_window(o, &target_size, 4) == NULL) {
+    if (find_overlapping_balloon_in_viewport(o, &target_size, 4) == NULL) {
         return 1;
     }
     angle = (s32)(65536.0f * ((1.0f / 32768.0f) * (f32)rand()));
@@ -922,7 +922,7 @@ s32 TWindowFukidasi::rest_balloon(NJS_POINT2 *rect, NJS_POINT2 *out) {
     if (clamp_position(o, 1.0f) != 0) {
         return 0;
     }
-    return draw_resolved_window(o, &target_size, 4) == NULL ? 1 : 0;
+    return find_overlapping_balloon_in_viewport(o, &target_size, 4) == NULL ? 1 : 0;
 }
 
 #pragma fp_contract reset
@@ -954,7 +954,7 @@ s32 TWindowFukidasi::try_place_bubble(NJS_POINT2 *rect, NJS_POINT2 *o) {
     if (clamp_position(o, 1.0f) != 0) {
         return 0;
     }
-    if (draw_resolved_window(o, &target_size, 4) == NULL) {
+    if (find_overlapping_balloon_in_viewport(o, &target_size, 4) == NULL) {
         return 1;
     }
     angle = (s32)((f32)a + __fmsubs(32768.0f, (1.0f / 32768.0f) * (f32)rand(), 16384.0f));
@@ -967,7 +967,7 @@ s32 TWindowFukidasi::try_place_bubble(NJS_POINT2 *rect, NJS_POINT2 *o) {
     if (clamp_position(o, 1.0f) != 0) {
         return 0;
     }
-    return draw_resolved_window(o, &target_size, 4) == NULL ? 1 : 0;
+    return find_overlapping_balloon_in_viewport(o, &target_size, 4) == NULL ? 1 : 0;
 }
 
 s32 TWindowFukidasi::find_random_free_position(NJS_POINT2 *rect, NJS_POINT2 *out) {
@@ -982,7 +982,7 @@ s32 TWindowFukidasi::find_random_free_position(NJS_POINT2 *rect, NJS_POINT2 *out
     h = (TWindowCtrlMain::get_bottom(client_index) - TWindowCtrlMain::get_top(client_index)) - target_size.y;
     t = (1.0f / 32768.0f) * (f32)rand();
     out->y = __fmadds(t, h, y);
-    return draw_resolved_window(out, &target_size, 4) == NULL ? 1 : 0;
+    return find_overlapping_balloon_in_viewport(out, &target_size, 4) == NULL ? 1 : 0;
 }
 
 void TWindowFukidasi::place_rect_at_head_or_slot() {

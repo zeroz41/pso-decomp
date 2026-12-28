@@ -231,12 +231,6 @@ struct TObjEneMe1Canadin : public TObjEneDD_ST {
     void update_fade_sequence();
 };
 
-// Battle-param row ids of the three kinds (CanadinData), read by load_resources through get_battle_*_params.
-extern const u32 canadin_stats_param_ids[3];
-extern const u32 canadin_attack_param_ids[3];
-extern const u32 canadin_resistance_param_ids[3];
-extern const u32 canadin_movement_param_ids[3];
-
 LAYOUT_ASSERT(TObjEneMe1Canadin_size, sizeof(TObjEneMe1Canadin) == 0x4CC);
 
 void canadin_capture_node_points(NJS_OBJECT *);

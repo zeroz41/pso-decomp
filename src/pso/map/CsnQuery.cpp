@@ -39,8 +39,6 @@ void free_wall_query_buffer(void) {
     }
 }
 
-extern CsnContact csn_query_contacts[32];
-
 CsnHit *csnVector(const Vec *from, const Vec *to, u32 mask) {
     CsnHit *hit;
     csn_debug_hook_query_begin();

@@ -73,8 +73,8 @@ inline void LockOnNearestTarget::reset() {
     candidate_part_index = 0;
     published_target_id = NO_ENTITY_ID;
     candidate_target_id = NO_ENTITY_ID;
-    published_target_dist = cursor_float_zero;
-    candidate_target_dist = lock_on_max_target_dist;
+    published_target_dist = 0.0f;
+    candidate_target_dist = 640000.0f; // 800 units, squared
 }
 
 inline void TLockOnCursor::set_start_task(TObject *task) {
@@ -454,7 +454,7 @@ inline void LockOnSelection::reset_state() {
     unk_8.init();
     unk_0 = 0xffff;
     unk_2 = 0;
-    unk_4 = cursor_float_zero;
+    unk_4 = 0.0f;
 }
 
 inline ActionListBase::~ActionListBase() {}

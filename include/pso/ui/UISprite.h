@@ -34,9 +34,6 @@ void resolve_creation_sprite_table(NJS_TEXANIM **table, s32 *id);
 void free_creation_sprites(void);
 void load_creation_sprites(void);
 
-#include <stddef.h>
-LAYOUT_ASSERT(UISpriteScaleSize, sizeof(NJS_POINT2) == 8);
-
 s32 get_creation_sprite_id(s32 sprite_id);
 
 void draw_default_sprite(s32 sprite_id, const NJS_POINT2 *position, f32 depth);

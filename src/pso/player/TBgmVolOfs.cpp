@@ -3,7 +3,6 @@
 #include "pso/player/TBgmVolOfs.h"
 #include "pso/network/TLobby.h"
 #include "pso/player/TPlayerBattleCtrl4P.h"
-#include "pso/player/TBgmVolOfs.h"
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"

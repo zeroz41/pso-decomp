@@ -229,7 +229,7 @@ void TWindowChat::handle_input_window_buttons() {
                     player->reset_equip_slots();
                 }
             }
-        } else if (!hardKeyboard->is_key_held() ||
+        } else if (!hardKeyboard->is_waiting_for_key() ||
                    ((closes_after_send() != 0) &&
                     test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_Y))) {
             if ((closes_after_send() != 0) &&

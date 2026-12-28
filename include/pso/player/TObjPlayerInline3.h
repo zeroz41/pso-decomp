@@ -79,7 +79,7 @@ inline short TObjPlayer::get_stand_up_action() {
     return action_provider->get_stand_up_action();
 }
 
-inline void release_control_lock(TObjPlayer *player) {
+inline void unfreeze_player(TObjPlayer *player) {
     player->clear_frozen_flag();
 }
 

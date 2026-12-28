@@ -90,7 +90,6 @@ AccountEntry *get_account_entry(int idx);
 void get_link_state(s16 *state, s16 *reason);
 int CableConnectCheck();
 char *get_modem_phone_number(s32 idx);
-void init_network_settings();
 s32 poll_connect();
 void remove_default_route();
 void set_default_gateway(s32 gateway);
@@ -108,6 +107,9 @@ void init_account_entries();
 char *get_ppp_password_buffer(void);
 
 // --- end of C functions
+
+// Allocates the network configuration work buffer and loads the saved settings (NetworkSettings.cpp).
+void init_network_settings();
 
 // net_session_mode: init_account_entries picks broadband when has_broadband_adapter finds one;
 // init_network_and_connect and NetworkDisconnect run the PPP dial-up or the LAN sequence by it.

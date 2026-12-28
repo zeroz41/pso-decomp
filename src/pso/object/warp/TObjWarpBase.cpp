@@ -66,7 +66,6 @@
 #include "pso/system/SoundEffect.h"
 #include "pso/player/PlayerCommands.h"
 #include <ginja/MatrixStack.h>
-#include <ginja/MatrixStack.h>
 #include <ginja/MatrixOps.h>
 #include <ginja/ModelDrawContext.h>
 #include <ginja/GinjaMaterial.h>
@@ -96,8 +95,6 @@
 #include "pso/system/scene/OfflineGameScene.h"
 #include "pso/system/scene/TScene.h"
 #include "pso/network/protocol/subcmd_6x_player.h"
-
-// The table is 4-aligned in the original, so its entries are float pairs, not s64.
 
 BmlResource *forest_warp_bml_resource;
 NJS_TEXLIST *forest_warp_texture_list;

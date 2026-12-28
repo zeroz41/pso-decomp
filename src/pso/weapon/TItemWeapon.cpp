@@ -11,21 +11,12 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/weapon/WeaponSpecialId.h"
 
-// Data-only unit split off the weapon attack actions; TItemWeapon reads these.
-
-const SRankModelIds srank_weapon_model_ids = {
-    { 0xAA, 0xAB, 0xAC, 0xAD, 0xAE, 0xAF, 0xB0, 0xB1, 0xB2, 0xB3, 0xB4, 0xB5, 0xB6, 0xB7, 0xB8 },
-};
-
-struct NJS_OBJECT;
 #include <string.h>
 #include "pso/item/WeaponAttribute.h"
-#include "pso/weapon/TItemWeapon.h"
 #include "pso/weapon/TItemWeaponTsumikiri.h"
 #include "pso/system/vector.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/weapon/TItemWpnWindCane.h"
-#include "pso/player/TObjPlayer.h"
 #include "pso/item/TItem.h"
 #include "pso/weapon/TItemAttackCol.h"
 #include "pso/item/TItemData.h"
@@ -75,8 +66,12 @@ struct NJS_OBJECT;
 #include <ginja/GinjaTextureMatrices.h>
 #include <ginja/GinjaDrawUtil.h>
 #include "fused.h"
-#include "pso/weapon/WeaponSpecialId.h"
 #include "pso/object/base/ActorCollision.h"
+
+// The S-rank weapons' model ids.
+const SRankModelIds srank_weapon_model_ids = {
+    { 0xAA, 0xAB, 0xAC, 0xAD, 0xAE, 0xAF, 0xB0, 0xB1, 0xB2, 0xB3, 0xB4, 0xB5, 0xB6, 0xB7, 0xB8 },
+};
 
 static const u8 weapon_unidentified_flag = 0x80;
 

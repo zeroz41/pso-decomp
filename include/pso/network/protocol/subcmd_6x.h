@@ -61,9 +61,6 @@ struct G_AddBattleDamageScores_6x8F : G_ClientIDHeader {
 
 LAYOUT_ASSERT(G_AddBattleDamageScores_6x8FSize, sizeof(G_AddBattleDamageScores_6x8F) == 0x8);
 
-// Body of 6x0C/6x0D: the status effect the sender added or removed.
-// Used by our code; size not checked against a sender yet.
-
 // 6x0C: Adds a status effect to a player. Sent by TObjPlayer::send_status_effect_add; received by
 // handle_6x0C_add_or_remove_status_effect. Size checked: G_AddStatusEffect_6x0C::init sets the
 // header size to 3 words.
@@ -148,9 +145,7 @@ struct G_Attack_6x45 : G_ClientIDHeader {
 
 LAYOUT_ASSERT(G_Attack_6x45Size, sizeof(G_Attack_6x45) == 0x8);
 
-// 6xA9/6xAA: Barba Ray (TBoss7DeRolLeC) action changes. The client swaps
-// their header through G_ClientIDHeader::bswap; client_id holds the boss's
-// entity id.
+// 6xA9/6xAA: Barba Ray (TBoss7DeRolLeC) action changes; entity_id holds the boss's entity id.
 // Sent by TBoss7DeRolLeC::set_state_and_send; received by handle_6xA9_barba_ray_boss_actions. Size
 // checked: G_BarbaRayBossActions_6xA9::init sets the header size to 2 words.
 struct G_BarbaRayBossActions_6xA9 : G_ClientIDHeader {
@@ -469,9 +464,7 @@ LAYOUT_ASSERT(G_DonateToPhotonBlast_6x38Size, sizeof(G_DonateToPhotonBlast_6x38)
 // right after the join burst; the other clients paused when the player joined, and
 // handle_6x72_resume_game closes the "joined" dialog and resumes them. Size checked:
 // init_6x72_resume_packet sets the header size to 1 word.
-struct G_ResumeGame_6x72 : G_ClientIDHeader {
-    // The client swaps the header through bswap_client_id_header.
-};
+struct G_ResumeGame_6x72 : G_ClientIDHeader {};
 
 LAYOUT_ASSERT(G_ResumeGame_6x72Size, sizeof(G_ResumeGame_6x72) == 0x4);
 
@@ -621,7 +614,7 @@ struct G_FeedMag_6x28 : G_ClientIDHeader {
 LAYOUT_ASSERT(G_FeedMag_6x28Size, sizeof(G_FeedMag_6x28) == 0xC);
 
 // 6x9F: The Gal Gryphon's target (TBoss5Gryphon::send_target_update, applied by
-// TBoss5Gryphon::set_target_from_action); header.client_id holds the gryphon's entity id.
+// TBoss5Gryphon::set_target_from_action); entity_id holds the gryphon's entity id.
 // Sent by TBoss5Gryphon::send_target_update; received by handle_6x9F_gal_gryphon_boss_actions.
 // Size checked: G_GalGryphonBossActions_6x9F::init sets the header size to 4 words.
 struct G_GalGryphonBossActions_6x9F : G_ClientIDHeader {
@@ -654,7 +647,7 @@ LAYOUT_ASSERT(G_GalGryphonBossActions_6xA0Size, sizeof(G_GalGryphonBossActions_6
 // handle_6x79_gogo_ball reads.
 
 // 6xA8: The Gol Dragon's next action (TBoss8Dragon::send_action_packet / send_6xA8_action,
-// applied by TBoss8Dragon::apply_6xA8_action); header.client_id holds the dragon's entity id.
+// applied by TBoss8Dragon::apply_6xA8_action); entity_id holds the dragon's entity id.
 // Sent by TBoss8Dragon::send_6xA8_action and TBoss8Dragon::send_action_packet; received by
 // handle_6xA8_gol_dragon_boss_actions. Size checked: G_GolDragonBossActions_6xA8::init sets the
 // header size to 6 words.
@@ -908,7 +901,6 @@ LAYOUT_ASSERT(G_NPCControl_6x69Size, sizeof(G_NPCControl_6x69) == 0xC);
 // handle_6xAD_olga_flow_subordinate_boss_actions. Size checked:
 // build_6xAD_olga_flow_subordinate_boss_actions sets the header size to 17 words.
 struct G_OlgaFlowSubordinateBossActions_6xAD : G_ClientIDHeader {
-    // The client swaps the header through G_ClientIDHeader::bswap.
     s8 actions[64];
     void bswap();
     // Byte-swaps the header and sends the packet.
@@ -1015,7 +1007,7 @@ struct G_ReleaseHold_6x2D : G_ClientIDHeader {
 
 LAYOUT_ASSERT(G_ReleaseHold_6x2DSize, sizeof(G_ReleaseHold_6x2D) == 0x4);
 
-// 6x88: restore a shrunken player (client_id) to its size. Received by
+// 6x88: restore a shrunken player (entity_id) to its size. Received by
 // handle_6x88_restore_shrunken_player.
 struct PlayerRestoreSizePacket : G_ClientIDHeader {
     void initialize();
@@ -1069,7 +1061,7 @@ struct G_SelectChallengeModeFailureOption_6x97 : G_ClientIDHeader {
 LAYOUT_ASSERT(G_SelectChallengeModeFailureOption_6x97Size, sizeof(G_SelectChallengeModeFailureOption_6x97) == 0x14);
 
 // 6x06: our code carries this as G_SendGuildCard_6x06
-// (pso/network/protocol/SendGuildCardPacket.h).
+// (pso/player/GuildCardEntry.h).
 
 // 6x52: A player's animation state. Sent by TObjPlayer::send_6x52_animation_state; received by
 // handle_6x52_set_animation_state. Size checked: G_SetAnimationState_6x52::init sets the header
@@ -1167,7 +1159,7 @@ struct G_SetChallengeDeadFlag_6x9D : G_ClientIDHeader {
 
 LAYOUT_ASSERT(G_SetChallengeDeadFlag_6x9DSize, sizeof(G_SetChallengeDeadFlag_6x9D) == 0x8);
 
-// 6x7C: The start of 6x7C. Layout from newserv, not used by our code yet.
+// 6x7C: The start of 6x7C, before the records (base of G_SetChallengeRecords_V3_6x7C).
 struct G_SetChallengeRecordsBase_6x7C : G_ClientIDHeader {
     u16 client_id;
     u8 unused[2];
@@ -1356,7 +1348,6 @@ LAYOUT_ASSERT(G_SetPosition_6x3FSize, sizeof(G_SetPosition_6x3F) == 0x18);
 // send_6x6F_quest_flags; received by handle_6x6F_set_quest_flags_v2. Size
 // checked: init_6x6F_quest_flags_packet sets the header size to sizeof / 4.
 struct G_SetQuestFlags_V2_V3_6x6F : G_ClientIDHeader {
-    // The client swaps the header through bswap_client_id_header.
     u8 quest_flags[512];
 };
 
@@ -1445,7 +1436,7 @@ struct G_ShowChallengeTimeRecordsWindow_6x8A : G_ClientIDHeader {
 
 LAYOUT_ASSERT(G_ShowChallengeTimeRecordsWindow_6x8ASize, sizeof(G_ShowChallengeTimeRecordsWindow_6x8A) == 0x8);
 
-// 6x87: shrink a player (client_id) to scalar times its size. Received by handle_6x87_shrink_player.
+// 6x87: shrink a player (entity_id) to scalar times its size. Received by handle_6x87_shrink_player.
 struct PlayerShrinkPacket : G_ClientIDHeader {
     void initialize();
     void byte_swap();
@@ -1771,8 +1762,8 @@ struct G_UpdateEntityStat_6x9A : G_ClientIDHeader {
 
 LAYOUT_ASSERT(G_UpdateEntityStat_6x9ASize, sizeof(G_UpdateEntityStat_6x9A) == 0x8);
 
-// 6x75: The first part of 6x75: the flag and what to do with it. Layout from newserv, not used by
-// our code yet.
+// 6x75: The first part of 6x75: the flag and what to do with it (base of
+// G_UpdateQuestFlag_V3_BB_6x75).
 struct G_UpdateQuestFlag_DC_PC_6x75 : G_UnusedHeader {
     u16 flag;
     u16 action;
@@ -1893,9 +1884,6 @@ LAYOUT_ASSERT(G_WalkToPosition_6x40Size, sizeof(G_WalkToPosition_6x40) == 0x10);
 // 6x99: handled by handle_6x99 (ignored); no known layout.
 // 6xA7: handled by handle_6xA7 (ignored); no known layout.
 // 6xB1: handled by handle_6xB1 (ignored); no known layout.
-
-#include "pso/system/byteswap.h"
-#include "pso/object/base/EntityId.h"
 
 inline void init_6x0A_enemy_state_packet(G_UpdateEnemyState_6x0A *packet) {
     packet->subcommand = SUBCMD_6x0A_UPDATE_ENEMY_STATE;

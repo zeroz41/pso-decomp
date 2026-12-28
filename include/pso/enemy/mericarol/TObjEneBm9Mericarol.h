@@ -163,12 +163,6 @@ struct TObjEneBm9Mericarol : public TObjEneDD_ST {
 
 extern TObjEneBm9MericarolParams *mericarol_species_movement_params[TObjEneBm9Mericarol::SPECIES_COUNT];
 
-// MericarolData.cpp: the battle-parameter ids of the three species, one table per getter.
-extern const u32 mericarol_species_stats_param_ids[TObjEneBm9Mericarol::SPECIES_COUNT];
-extern const u32 mericarol_species_attack_param_ids[TObjEneBm9Mericarol::SPECIES_COUNT];
-extern const u32 mericarol_species_resistance_param_ids[TObjEneBm9Mericarol::SPECIES_COUNT];
-extern const u32 mericarol_species_movement_param_ids[TObjEneBm9Mericarol::SPECIES_COUNT];
-
 LAYOUT_ASSERT(TObjEneBm9MericarolParams_size, sizeof(TObjEneBm9MericarolParams) == 0x30);
 LAYOUT_ASSERT(TObjEneBm9MericarolFadeOffset, offsetof(TObjEneBm9Mericarol, appear_fade) == 0x46C);
 LAYOUT_ASSERT(TObjEneBm9Mericarol_size, sizeof(TObjEneBm9Mericarol) == 0x4B0);

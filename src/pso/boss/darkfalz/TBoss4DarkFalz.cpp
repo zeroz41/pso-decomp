@@ -14,8 +14,6 @@
 #include "pso/player/TObjPlayerActions.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/effect/particle/ParticleFactory.h"
-#include "types.h"
-#include "pso/boss/darkfalz/TBoss4DarkFalz.h"
 #include "pso/object/ending/TObjOnlineEnding.h"
 #include "pso/system/vector.h"
 #include <ginja/GinjaDrawUtil.h>
@@ -28,12 +26,8 @@
 #include "pso/enemy/TObjEnemy.h"
 #include <stddef.h>
 #include "pso/enemy/BattleParameters.h"
-#include "pso/network/TLobby.h"
 #include "pso/ui/window/TWindowCtrl.h"
 #include "pso/boss/darkfalz/TBoss4Type1.h"
-#include "pso/boss/darkfalz/TBoss4Type2.h"
-#include "pso/boss/darkfalz/TBoss4Uro.h"
-#include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/player/PlayerSlots.h"
@@ -191,9 +185,6 @@ BmlResourceDescriptor darkfalz_dat_resource_descriptor = {
 };
 
 const char *TBoss4DarkFalz::name = "TBoss4DarkFalz";
-
-// Read-only start positions (.rodata) of the two functions that copy them. Declared const, the visible
-// definition lets CodeWarrior hoist the copy above the stmw in both users, so they are placed explicitly.
 
 Vec dark_falz_zako_ring_origin_vec = { 0.0f, -13.0f, 0.0f };
 

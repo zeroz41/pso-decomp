@@ -1636,7 +1636,7 @@ _DIRECTIVE = re.compile(r"^[ \t]*#[ \t]*(if|ifdef|ifndef|elif|else|endif|define|
 def repeat_defines(blanked: "_Blanked") -> list[tuple[int, str]]:
     """(line, #define NAME) of each #define of a macro the same file has already defined, with no #undef between,
     where the first is reached whenever the second is (at the same or an outer level of the same #if branches):
-    `#define TOBJECT_OUT_OF_LINE_HELPERS` before one include and again before the next. The second changes
+    `#define TPROTOCOL_CPP` before one include and again before the next. The second changes
     nothing; a macro defined in each branch of an #if/#else is not counted."""
     out = []
     path = []        # [conditional group, branch] of each open #if
@@ -3410,7 +3410,7 @@ KEPT_FORMS: dict[str, dict[str, dict[str, str]]] = {
             "middleware/musyx/src/runtime/hw_aramdma.c": "44",
             "middleware/musyx/src/runtime/hw_dspctrl.c": "617 624",
             "middleware/musyx/src/runtime/synthmacros.c": "1239 1240 1783 1826",
-            "src/pso/boss/darkfalz/TBoss4DarkFalz.cpp": "876 878",
+            "src/pso/boss/darkfalz/TBoss4DarkFalz.cpp": "867 869",
             "src/pso/boss/dragon/TBoss1Dragon.cpp": "5259",
             "src/pso/boss/galgryphon/TBoss5Gryphon.cpp": "2632",
             "src/pso/boss/goldragon/TBoss8DragonLeaderPart.cpp": "174",
@@ -3422,7 +3422,7 @@ KEPT_FORMS: dict[str, dict[str, dict[str, str]]] = {
             "src/pso/camera/TCameraCtrl.cpp": "1297",
             "src/pso/camera/TCamZelda.cpp": "565",
             "src/pso/enemy/dubchik/TObjEneDubchik.cpp": "185",
-            "src/pso/enemy/gibon/TObjEneBm5GibonU.cpp": "324",
+            "src/pso/enemy/gibon/TObjEneBm5GibonU.cpp": "323",
             "src/pso/enemy/lappy/TObjEneLappy.cpp": "336",
             "src/pso/enemy/morfos/TObjEneMorfos.cpp": "468",
             "src/pso/enemy/sorcerer/TObjEneRe4Bit.cpp": "128",
@@ -3440,10 +3440,10 @@ KEPT_FORMS: dict[str, dict[str, dict[str, str]]] = {
             "src/pso/object/TObjWaitEntryHairMoveSim.cpp": "505",
             "src/pso/object/cave/TORainbowCave01.cpp": "61",
             "src/pso/object/door/TODoorCave01.cpp": "131",
-            "src/pso/object/warp/TObjWarpBoss.cpp": "736",
+            "src/pso/object/warp/TObjWarpBoss.cpp": "735",
             "src/pso/player/PhotonBlastResults.cpp": "415 416",
             "src/pso/player/PlayerTrapCounts.cpp": "140",
-            "src/pso/player/TObjPlayer.cpp": "1232 1619 2145 4076 4516 4549 6237 6247",
+            "src/pso/player/TObjPlayer.cpp": "1229 1616 2142 4073 4513 4546 6234 6244",
             "src/pso/player/TObjPlayerActions.cpp": "350 368",
             "src/pso/player/TObjPlayerTechniqueLevels.cpp": "108",
             "src/pso/player/TPlayerBattleCtrl.cpp": "279 905",
@@ -3490,13 +3490,13 @@ KEPT_FORMS: dict[str, dict[str, dict[str, str]]] = {
             "src/pso/npc/TNpcPlayer.cpp": "2042",
             "src/pso/object/TOHealGeneral.cpp": "277",
             "src/pso/object/collision/TOSymbolchatColli.cpp": "148",
-            "src/pso/player/TObjPlayer.cpp": "6245",
+            "src/pso/player/TObjPlayer.cpp": "6242",
             "src/pso/quest/TQuestVmDownLoadServer.cpp": "381",
             "src/pso/system/GameModeQueries.cpp": "20",
-            "src/pso/ui/charcreate/TCharaMaking.cpp": "573",
+            "src/pso/ui/charcreate/TCharaMaking.cpp": "568",
             "src/pso/ui/city/TCheckRoomSequence.cpp": "893",
             "src/pso/ui/frontend/TAdSinglePlyChrSelectGC_CardSequence.cpp": "2208 2225 2858 3073",
-            "src/pso/ui/hud/TMainCursor.cpp": "595",
+            "src/pso/ui/hud/TMainCursor.cpp": "590",
             "src/pso/ui/window/TWindowDD_WordSelect.cpp": "764",
             "src/pso/ui/window/TWindowHelpItem.cpp": "1256",
             "src/pso/ui/window/TWindowMenuMainMenu.cpp": "340",
@@ -3529,6 +3529,7 @@ KEPT_FORMS: dict[str, dict[str, dict[str, str]]] = {
             "middleware/avetcp/src/NetIpv6.c": "639 720",
             "middleware/avetcp/src/NetIpv6Route.c": "224 525 686 1144 1168 1214 1270 1336 1404 1574",
             "middleware/avetcp/src/NetTcp.c": "64 729",
+            "middleware/avetcp/src/NetTcpInput.c": "1134 1171 1209 1300 1368 1391 1412 1496 1586",
             "middleware/avetcp/src/NetUdp.c": "132 263",
             "middleware/avetcp/src/PppFraming.c": "1207 1234 1288 1315",
             "middleware/eth/src/eth.c": "513 517 561 585 691",
@@ -3561,7 +3562,7 @@ KEPT_FORMS: dict[str, dict[str, dict[str, str]]] = {
             "src/pso/enemy/panarms/TObjEnePanBARA.cpp": "494",
             "src/pso/enemy/recon/TObjEneRecobox.cpp": "274",
             "src/pso/enemy/saver/TObjEneSaver.cpp": "160",
-            "src/pso/enemy/sinowzoa/TObjEneMe3SinowZoa.cpp": "914",
+            "src/pso/enemy/sinowzoa/TObjEneMe3SinowZoa.cpp": "906",
             "src/pso/enemy/sorcerer/TObjEneRe4Sorcerer.cpp": "252",
             "src/pso/enemy/stelth/TObjEneMe3Stelth.cpp": "884",
             "src/pso/item/mag/TItemMag.cpp": "1191",

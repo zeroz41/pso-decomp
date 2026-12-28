@@ -54,7 +54,6 @@
 #include "pso/system/SoundEffect.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/object/base/ActorCollision.h"
-#include <ginja/MatrixStack.h>
 #include <ginja/GinjaMaterial.h>
 #include "pso/object/base/TObjAction.h"
 #include "pso/ui/frontend/TAdVIConfigGC.h"

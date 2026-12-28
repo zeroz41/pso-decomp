@@ -35,7 +35,7 @@ u32 ply_status_index;
 s32 TAdPlyStatusGC::is_shown;
 
 // Status window size handed to TWindowCallBack::create.
-static const NJS_POINT2 ply_status_window_position = { 199.0f, 112.0f };
+static const NJS_POINT2 ply_status_window_size = { 199.0f, 112.0f };
 // Status window position per TAdPlyStatusGC::window_offset_index.
 static const NJS_POINT2 ply_status_window_offset_table[3] = {
     { 426.0f, 250.0f },
@@ -188,7 +188,7 @@ void TAdPlyStatusGC::set_load_state(s32 load_result) {
 }
 
 TWindowBase *TAdPlyStatusGC::create_status_window(const NJS_POINT2 *position) {
-    TWindowBase *status_window = TWindowCallBack::create(position, &ply_status_window_position, draw_status_window);
+    TWindowBase *status_window = TWindowCallBack::create(position, &ply_status_window_size, draw_status_window);
     status_window->set_depth(60000.0f);
     return status_window;
 }

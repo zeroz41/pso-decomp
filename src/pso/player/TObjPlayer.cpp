@@ -346,7 +346,6 @@ void TObjPlayer::create_active_players() {
     } while (slot < CLIENT_SLOT_COUNT);
 }
 
-// C linkage: TObjPlayer_801BC194.cpp declares it unmangled.
 extern "C" TObjPlayerSet *find_player_arrival_set(TObjPlayer *player, s32 slot) {
     TObjPlayerSet *set;
     s32 side;
@@ -898,8 +897,6 @@ void send_6x28_feed_mag(TObjAction *chara, s32 mag_id, s32 fed_item_id);
 const char *TObjPlayer_name = "TObjPlayer";
 
 s16 item_equip_attach_equip_flag_table[10] = { 0x3E, 0x3F, 0x18, 0x24, 0x32, 0x23, 0x30, 0x0A, 0x13, 0x00 };
-
-// The level-up light colour and direction (spawn_level_change_feedback).
 
 void TObjPlayer::update_position(PlayerSyncRecord *record) {
     set_position_from(&record->position);
@@ -1912,12 +1909,12 @@ s32 TObjPlayer::preview_equip_stats(PlayerRequirementStats *out, u8 *incoming) {
             }
         }
         ((TItemData *)incoming)->apply_equip_effects(this, &a, &d, &b, NULL);
-        b.atp = clamp_s32(b.atp, 0, ((s16 *)get_class_stat_entry())[0]);
-        b.mst = clamp_s32(b.mst, 0, ((s16 *)get_class_stat_entry())[1]);
-        b.evp = clamp_s32(b.evp, 0, ((s16 *)get_class_stat_entry())[2]);
-        b.dfp = clamp_s32(b.dfp, 0, ((s16 *)get_class_stat_entry())[4]);
-        b.ata = clamp_s32(b.ata, 0, ((s16 *)get_class_stat_entry())[5]);
-        b.lck = clamp_s32(b.lck, 0, ((s16 *)get_class_stat_entry())[6]);
+        b.atp = clamp_s32(b.atp, 0, get_class_stat_entry()->atp);
+        b.mst = clamp_s32(b.mst, 0, get_class_stat_entry()->mst);
+        b.evp = clamp_s32(b.evp, 0, get_class_stat_entry()->evp);
+        b.dfp = clamp_s32(b.dfp, 0, get_class_stat_entry()->dfp);
+        b.ata = clamp_s32(b.ata, 0, get_class_stat_entry()->ata);
+        b.lck = clamp_s32(b.lck, 0, get_class_stat_entry()->lck);
         out->set(this, &b, &a, &d);
         rate = this->get_status_effect_amount(STATUS_SLOT_ATTACK);
         {
@@ -3145,7 +3142,7 @@ void handle_6x30_change_player_level(game_subcommand *subcommand) {
     }
 }
 
-// Made up: the linker dropped this function; it fits the emission order.
+// Dead-stripped from the DOL: no code of it survives; name and body are inferred.
 void TObjPlayer::send_6x30_level_down() {
     G_ChangePlayerLevel_6x30 m;
     player_stats *stats;
@@ -3534,7 +3531,7 @@ u16 TObjPlayer::get_action_palette_mode(s32 index) {
     return refresh_effect()->get_current_tag_mode(index);
 }
 
-// Made up: the linker dropped this function; it fits the emission order.
+// Dead-stripped from the DOL: no code of it survives; name and body are inferred.
 u16 TObjPlayer::get_selected_palette_tag_mode(s32 secondary, s32 row, s32 index) {
     return select_action_palette(secondary)->get_tag_mode(row, index);
 }
@@ -3547,7 +3544,7 @@ u16 TObjPlayer::get_selected_palette_tag_slot(s32 secondary, s32 row, s32 index)
     return this->select_action_palette(secondary)->get_tag_slot(row, index);
 }
 
-// Made up: the linker dropped this function; it fits the emission order.
+// Dead-stripped from the DOL: no code of it survives; name and body are inferred.
 void TObjPlayer::set_selected_palette_tag_mode(s32 secondary, s32 row, s32 index, action_palette_mode mode) {
     select_action_palette(secondary)->set_tag_mode(row, index, mode);
 }
@@ -3580,7 +3577,7 @@ s32 TObjPlayer::is_action_channel_available(s32 channel) {
     return this->refresh_effect()->is_channel_active(channel);
 }
 
-// Made up: the linker dropped this function; it fits the emission order.
+// Dead-stripped from the DOL: no code of it survives; name and body are inferred.
 s32 TObjPlayer::is_selected_palette_channel_active(s32 secondary, s32 row, s32 index) {
     return select_action_palette(secondary)->is_channel_active_at(row, index);
 }
@@ -4516,7 +4513,7 @@ s32 TObjPlayer::check_can_add_item(s8 kind, s8 group) {
     return obj->all_parents_unqueued_for_destruction() ? 1 : 0;
 }
 
-// Made up: the linker dropped this function; it fits the emission order.
+// Dead-stripped from the DOL: no code of it survives; name and body are inferred.
 void TObjPlayer::set_inventory_item(TPlyInventoryItem *slot, const TPlyInventoryItem *item) {
     copy_inventory_item(slot, item);
 }
@@ -6050,7 +6047,7 @@ void TObjPlayer::set_action_provider_variant(s16 variant) {
     }
 }
 
-// Made up: the linker dropped this function; it fits the emission order.
+// Dead-stripped from the DOL: no code of it survives; name and body are inferred.
 s16 TObjPlayer::get_motion_body_type() {
     return (s16)(this->action_provider->get_body_type());
 }
@@ -6298,7 +6295,7 @@ void handle_6x9B_level_up_all_techniques(game_subcommand *subcommand) {
     }
 }
 
-// Made up: the linker dropped this function; it fits the emission order.
+// Dead-stripped from the DOL: no code of it survives; name and body are inferred.
 u8 TObjPlayer::get_technique_level(s16 technique) const {
     return technique_state.get_technique_level(technique);
 }

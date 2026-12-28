@@ -306,8 +306,6 @@ void set_quest_list_online_state(s32 state);
 
 extern TObject *lobby_player_construction_window;
 
-struct gc_tag;
-
 // TLobbyHelpers.cpp.
 void init_6x6F_quest_flags_packet(G_SetQuestFlags_V2_V3_6x6F *packet);
 void init_6x72_resume_packet(G_ResumeGame_6x72 *packet);
@@ -315,8 +313,6 @@ void bswap_and_send_extended_subcommand(void *p, u32 client_id);
 void set_item_drop_server_seed(u32 seed);
 void set_area_random_seed(int a0);
 const char *get_online_message_text(s32 id);
-TPlyCharData *copy_char_data(TPlyCharData *dst, TPlyCharData *src);
-void copy_guild_card_tag_triplet(gc_tag *dst, gc_tag *src);
 
 inline s32 TLobby::is_idle() {
     return (u8)(lobby_state == LOBBY_STATE_IDLE);
@@ -335,7 +331,6 @@ s32 is_choice_search_disabled(s32 client_id);
 void set_lobby_player_count(int);
 char *get_serial_number_string();
 void send_packet_60(G_ResumeGame_6x72 *packet);
-void bswap_header_fields(extended_game_command_header *header);
 void bswap_and_handle_packet(G_SetQuestFlags_V2_V3_6x6F *packet, int client_id);
 void bswap_player_data(PlayerSyncRecord *record);
 s32 get_option_state();

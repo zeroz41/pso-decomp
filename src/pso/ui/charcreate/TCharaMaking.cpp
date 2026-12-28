@@ -42,9 +42,8 @@
 #include "pso/player/SectionId.h"
 #include "pso/player/PlayerClassFlags.h"
 
+// The render flags draw_colored_hair adds to model_render_flags.
 static const s32 hair_render_flags = 0x81C;
-
-disp_data_part2 *get_class_appearance_preset(s32 class_id);
 
 // The character-creation motion archive: no models, 49 body motions.
 const char *charamakingmot_model_names[1] = { NULL };
@@ -136,10 +135,6 @@ CharacterHeightRange character_proportion_height_table[CHAR_CLASS_COUNT] = {
 
 disp_data_part2 *creation_player_character;
 TObjCMMainMenu *creation_main_menu_obj;
-
-// Render flags OR'ed into model_render_flags for the hair pass. The original
-// loads them from .sdata2 (lwz) between the pool's 1.0 and 1/255, so they are
-// a const object, not a folded literal.
 
 TCharaMaking::TCharaMaking(TObject *parent) : TObject(parent) {
     m_name = name;
@@ -495,7 +490,7 @@ void TCharaMaking::setup_from_data(NJS_OBJECT *model, disp_data_part2 *appearanc
     draw_colored_hair(1.0f, model, appearance, 0);
 }
 
-void draw_colored_hair(f32 alpha, NJS_OBJECT *model, disp_data_part2 *character_appearance_fields, s32 specialColor) {
+void draw_colored_hair(f32 alpha, NJS_OBJECT *model, disp_data_part2 *appearance, s32 specialColor) {
     NJS_ARGB color;
     saved_model_render_flags = model_render_flags;
     saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
@@ -509,9 +504,9 @@ void draw_colored_hair(f32 alpha, NJS_OBJECT *model, disp_data_part2 *character_
         set_shadow_material_state();
     } else {
         color.a = alpha;
-        color.r = (1.0f / 255.0f) * (f32)character_appearance_fields->parts.hair_r;
-        color.g = (1.0f / 255.0f) * (f32)character_appearance_fields->parts.hair_g;
-        color.b = (1.0f / 255.0f) * (f32)character_appearance_fields->parts.hair_b;
+        color.r = (1.0f / 255.0f) * (f32)appearance->parts.hair_r;
+        color.g = (1.0f / 255.0f) * (f32)appearance->parts.hair_g;
+        color.b = (1.0f / 255.0f) * (f32)appearance->parts.hair_b;
         set_constant_material((const NJS_ARGB *)((&color.a)));
     }
     draw_chunk_object(model);

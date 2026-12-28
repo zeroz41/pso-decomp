@@ -5,19 +5,14 @@
 
 static const f32 cursor_float_zero = 0.0f;
 
-static const f32 lock_on_max_target_dist = 640000.0f;
-
-#define TMAINCURSOR_CPP
 #include "pso/system/SoundEffect.h"
 #include <ginja/MatrixReflect.h>
 #include "pso/system/BmlAccessors.h"
-#include "types.h"
 #include "pso/system/BmlResource.h"
 #include "pso/object/base/TObjAction.h"
 #include "pso/technique/TTecCtrl.h"
 #include "pso/ui/hud/LockOnTask.h"
 #include "pso/ui/hud/TLOC_ListClear.h"
-#include "pso/ui/hud/TMainCursor.h"
 #include "pso/network/TPlyJoinLobbyEntry.h"
 #include "pso/ui/hud/TLOC_End.h"
 #include "pso/ui/keyboard/SystemBootInit.h"

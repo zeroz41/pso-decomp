@@ -3,7 +3,7 @@
 
 #include <ginja/GinjaTexture.h>
 
-// GinjaTextureSlots.cpp
+// GinjaUvScroll.cpp
 s32 find_texture_entry_by_name(const NJS_TEXLIST *texlist, const char *name);
 
 #endif

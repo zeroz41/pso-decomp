@@ -18,7 +18,7 @@
 #include "types.h"
 #include "pso/system/scene/OfflineGameScene.h"
 
-// The gibon enemy's constant tables.
+// Battle-param row ids of the normal and the leader variant, read by load_resources.
 
 static const u32 gibon_stats_param_ids[2] = {
     59,
@@ -52,7 +52,6 @@ struct NJS_OBJECT;
 #include <ginja/ChunkModelDraw.h>
 #include "pso/enemy/TObjEnemy.h"
 #include "pso/effect/particle/TParticleCtrl.h"
-#include "types.h"
 #include "pso/system/AreaSound.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/network/TLobby.h"

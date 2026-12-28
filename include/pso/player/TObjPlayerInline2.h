@@ -1,11 +1,8 @@
 #ifndef PSO_PLAYER_TOBJPLAYERINLINE2_H
 #define PSO_PLAYER_TOBJPLAYERINLINE2_H
 
-// A second header of TObjPlayer's inline functions: the files that include it emit its functions as a group of their
-// own, apart from those in TObjPlayer.h itself. No theme separates the two headers (both hold accessors of TObjPlayer
-// and PlayerSyncRecord). The guild card file (TWindowSubComCard_CardSlots.cpp) holds the game's copies of
-// get_section_id and get_name; TObjPlayer.cpp holds the rest. TObjPlayer's vtable makes TObjPlayer.cpp emit get_name
-// ahead of its own code, which is what starts this group there.
+// More inline members of TObjPlayer and PlayerSyncRecord, in a header of their own because each header's functions
+// are emitted as one group.
 
 #include "pso/player/TObjPlayer.h"
 #include "pso/player/PlayerSyncRecord.h"
@@ -50,7 +47,7 @@ inline void set_position_known_flag(TObjPlayer *player) {
 }
 
 inline int TObjPlayer::has_action_state_changed() {
-    return check_flag(48);
+    return check_flag(STATE_FLAG_ACTION_STATE_CHANGED | 0x20);
 }
 
 inline int TObjPlayer::has_action_request() {

@@ -107,9 +107,6 @@ struct TMainCursor : public TObject {
 
 LAYOUT_ASSERT(TMainCursor_size, sizeof(TMainCursor) == 0x68);
 
-extern const f32 cursor_float_zero;
-// The square of the farthest distance a target can be locked on from (800 units).
-extern const f32 lock_on_max_target_dist;
 extern NJS_OBJECT *lock_on_cursor_model;
 extern NJS_OBJECT *main_cursor_model;
 

@@ -543,7 +543,7 @@ extern u32 shared_state_flags;
 extern int shared_count;
 extern int shared_flag;
 
-// Constants the player code shares from its .sdata2 pool.
+// TObjPlayer's class name, which has_name compares.
 extern const char *TObjPlayer_name;
 
 // Where a player who leaves the field arrives in the city (TObjPlayer::return_destination).
@@ -789,7 +789,7 @@ struct TObjPlayer : public TObjAction {
     PlayerSonarStock sonar_stock;
     PlayerAttackController attack_state; // the attack accuracy/damage-scale block
     PlayerPkState pk_state;
-    PlayerTelepipe telepipe;              // TTecLuker::init_fields, PlayerTelepipe::send_telepipe_packet
+    PlayerTelepipe telepipe;              // PlayerTelepipe::init_fields, PlayerTelepipe::send_telepipe_packet
     PlayerMarkerPosition marker_position; // above the head (calc_marker_position), where the lobby marker is drawn
 
     // Bits of death_flags.
@@ -1711,8 +1711,8 @@ extern TObjPlayer *player_slot_table[CLIENT_SLOT_COUNT];
 
 void send_6x25_equip_item(TObjPlayer *player, s32 item_id, s32 slot);
 
-// Clears the player's control-lock flag (0x200); run on every player slot.
-void release_control_lock(TObjPlayer *player);
+// Clears the player's STATE_FLAG_FROZEN; run on every player slot.
+void unfreeze_player(TObjPlayer *player);
 
 // Empty; pickup_item calls it when an item can be picked up and again as it joins the inventory.
 void on_inventory_item_added(TItem *item);
@@ -2040,7 +2040,7 @@ inline TItem *TObjPlayer::get_equipped_weapon() {
 #include "pso/player/TObjPlayerInline2.h"
 
 inline s32 TObjPlayer::has_movement_hold() {
-    return check_flag(1);
+    return check_flag(STATE_FLAG_MOVEMENT_HOLD);
 }
 
 inline s32 TObjPlayer::check_flag(s32 flag) {

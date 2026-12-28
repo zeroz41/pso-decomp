@@ -18,8 +18,6 @@
 #include "AngleUnits.h"
 #include "pso/object/base/AttackKind.h"
 
-extern "C" {}
-
 TWindowSimpleStatus *get_simple_status_window(s8 i) {
     if (TWindowCtrl::instance == 0)
         return 0;

@@ -82,7 +82,6 @@ LAYOUT_ASSERT(CharacterSelectionCursorOffset, offsetof(TAdChrSelPlyPlateGC, curs
 LAYOUT_ASSERT(CharacterSelectionHomeOffset, offsetof(TAdChrSelPlyPlateGC, home) == 0x384);
 LAYOUT_ASSERT(CharacterSelectionAlphaOffset, offsetof(TAdChrSelPlyPlateGC, cursor_alpha) == 0x444);
 LAYOUT_ASSERT(CharacterSelectionPositionOffset, offsetof(TAdChrSelPlyPlateGC, pos) == 0x4A4);
-LAYOUT_ASSERT(CharacterSelectionPositionSize, sizeof(NJS_POINT2) == 8);
 LAYOUT_ASSERT(TAdChrSelPlyPlateGC_size, sizeof(TAdChrSelPlyPlateGC) == 0x538);
 
 extern TAdChrSelPlyPlateGC *ad_chr_sel_ply_plate_instance;

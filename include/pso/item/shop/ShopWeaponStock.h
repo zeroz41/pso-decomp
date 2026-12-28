@@ -37,7 +37,7 @@ struct ShopWeaponCode {
     s32 subtype;
 };
 
-// The weapon shop's .rodata tables (ShopWeaponTables.cpp).
+// The weapon shop's tables.
 extern const ShopWeaponCode shop_weapon_group_subtype_table[72];
 extern const ShopWeaponCode shop_section_id_weapon_table_a[SECTION_ID_COUNT];
 extern const ShopWeaponCode shop_section_id_weapon_table_b[SECTION_ID_COUNT];

@@ -45,7 +45,6 @@
 #include "pso/object/base/TObjAction.h"
 #include "pso/network/protocol/protocol_types.h"
 #include "pso/system/GlobalNewDelete.h"
-#include <ginja/MatrixStack.h>
 #include "pso/system/vector.h"
 #include <ginja/DebugFont.h>
 #include "pso/network/TGameProtocol.h"

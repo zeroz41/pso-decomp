@@ -87,7 +87,7 @@ void TKeyBoardControl::run_task() {
                 m_soft->request_show();
             }
         }
-    } else if (!m_hard->is_key_held()) {
+    } else if (!m_hard->is_waiting_for_key()) {
         flags |= 1;
         if (m_soft != NULL) {
             m_soft->request_close();

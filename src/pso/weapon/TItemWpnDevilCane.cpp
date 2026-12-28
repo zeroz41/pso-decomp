@@ -34,7 +34,6 @@ struct TItemEquipBase;
 #include "pso/item/mag/TItemMag.h"
 #include "pso/camera/TObjCamera.h"
 #include "pso/weapon/SpecialProjectileWeapons.h"
-#include <ginja/MatrixStack.h>
 #include "pso/render/model_render_state.h"
 #include "pso/system/scene/TScene.h"
 

@@ -32,7 +32,7 @@ from compiled source instead of the original. Data includes `.bss`.
 | Game | Phantasy Star Online Episode I & II Plus, USA v1.02 (`GPOE8P`) |
 | Disc | SHA-1 `0ff155311f4cc57951c03baeb1a8cc15de5fe1cd` |
 | Executable | `files/PsoV3.dol`, SHA-1 `0d85744b51d7379efb025a943d0cd5aaae2191a3` |
-| Compiler | Metrowerks CodeWarrior for GameCube: GC/2.6 for most game code, older versions for the SDK, MetroTRK, MusyX and some game units |
+| Compiler | Metrowerks CodeWarrior for GameCube: GC/1.3.2 for the game code (GC/1.3 for one unit), other versions for the SDK, MetroTRK, MusyX and the other middleware |
 
 ## Building
 

@@ -2415,7 +2415,7 @@ void release_photon_blast_player_holds(u16 *p) {
 }
 
 void release_all_players_control_lock(void) {
-    TObjPlayer::for_each_player_slot(release_control_lock);
+    TObjPlayer::for_each_player_slot(unfreeze_player);
 }
 
 f32 TObjPlayer::calc_photon_blast_charge(s32 damage) {
@@ -2745,7 +2745,7 @@ void TObjPlayer::send_6x51_set_player_angle() {
     }
 }
 
-// Made up: the linker dropped this function; it fits the emission order.
+// Dead-stripped from the DOL: no code of it survives; name and body are inferred.
 void handle_6x51_set_player_angle(game_subcommand *subcommand) {
     G_SetPlayerAngle_6x51 *command = static_cast<G_SetPlayerAngle_6x51 *>(subcommand);
     G_SetPlayerAngle_6x51 pkt;
