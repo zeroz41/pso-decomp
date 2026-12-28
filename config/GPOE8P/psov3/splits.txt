@@ -1937,7 +1937,7 @@ pso/item/TItemLockCountCtrl.cpp:
 
 pso/item/mag/TItemMag.cpp:
 	.text       start:0x80110A18 end:0x80113F38
-	.rodata     start:0x8043E528 end:0x8043E568
+	.rodata     start:0x8043E528 end:0x8043E590
 	.data       start:0x8049F478 end:0x8049F588
 	.sdata      start:0x805D2C00 end:0x805D2C04
 	.sbss       start:0x805D54A8 end:0x805D54B4
@@ -1945,7 +1945,7 @@ pso/item/mag/TItemMag.cpp:
 
 pso/item/mag/TItemMagSub.cpp:
 	.text       start:0x80113F38 end:0x801159C8
-	.rodata     start:0x8043E568 end:0x8043E5E0
+	.rodata     start:0x8043E590 end:0x8043E5E0
 	.data       start:0x8049F588 end:0x8049F5D0
 	.sdata      start:0x805D2C08 end:0x805D2C18
 	.sbss       start:0x805D54B8 end:0x805D54C0
@@ -4456,15 +4456,15 @@ pso/player/TObjEndingPlayer.cpp:
 
 pso/player/PlayerClassParams.cpp:
 	.text       start:0x801D8ADC end:0x801D94C8
-	.rodata     start:0x804471A8 end:0x804493E8
-	.data       start:0x804C4680 end:0x804C4A20
+	.rodata     start:0x804471A8 end:0x804492F8
+	.data       start:0x804C4680 end:0x804C49F0
 	.sbss       start:0x805D5E10 end:0x805D5E18
 	.sdata2     start:0x805DC400 end:0x805DC408
 
 pso/player/TObjPlayerTechniqueLevels.cpp:
 	.text       start:0x801D94C8 end:0x801D9E50
-	.rodata     start:0x804493E8 end:0x80449568
-	.data       start:0x804C4A20 end:0x804C4A50
+	.rodata     start:0x804492F8 end:0x80449568
+	.data       start:0x804C49F0 end:0x804C4A50
 	.sdata2     start:0x805DC408 end:0x805DC410
 
 pso/network/TProtocol.cpp:

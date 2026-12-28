@@ -503,7 +503,6 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     "pso/network/PSOV3Encryption.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/network/TProtocol.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/network/TTcpSocket.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
-    "pso/player/PlayerClassParams.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/player/TPlyItem.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/render/render_util.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/system/MallocLoadFilePrc.cpp": {"cflags": _switch(cflags_pso, "-inline off")},

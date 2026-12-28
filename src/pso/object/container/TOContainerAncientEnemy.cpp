@@ -17,7 +17,7 @@
 #include "pso/map/FloorArea.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/object/base/TObjAction.h"
-#include "pso/object/container/TObjContainerBase.h"
+#include "pso/object/container/TObjContainerBaseInline.h"
 #include "pso/object/container/TOContainerAncientItem.h"
 #include "pso/object/container/TOContainerAncientEnemy.h"
 #include "pso/object/container/TOContainerAncientEnemyCommon.h"
@@ -59,7 +59,6 @@ LAYOUT_ASSERT(AncientContainerBmlSize, sizeof(AncientContainerBml) == 0x20);
 LAYOUT_ASSERT(AncientContainerBmlDescriptorOffset, offsetof(AncientContainerBml, descriptor) == 0x10);
 
 // The 6x67 packet receive_physical_attack sends (its fields are not named yet).
-extern const f32 ancient_container_one;
 
 const char *bm_o_container_ancient_motion_names[1] = { NULL };
 const char *fe_obj_o_vs2container_motion_names[1] = { NULL };
@@ -107,46 +106,6 @@ static const TObjChipParams ancient_enemy_break_debris_desc_b = {
     0.5f, 0.07f, 0.26f, { 0.0f, 0.0f, 0.0f }, { 4.0f, 4.5f, 4.0f }, { 0x200, 0x100, 0x200 }, 6, 50, 0.0f, 0.5f,
     0,    0,     0x16,
 };
-
-void G_FloorEvent_6x67::init() {
-    subcommand = SUBCMD_6x67_FLOOR_EVENT;
-    size = 4;
-}
-
-void G_FloorEvent_6x67::bswap() {
-    bswap_header();
-    bswap_32(reinterpret_cast<u32 *>(&floor));
-    bswap_32(reinterpret_cast<u32 *>(&event_id));
-    bswap_32(reinterpret_cast<u32 *>(&sender_client_id));
-}
-
-void G_FloorEvent_6x67::send() {
-    bswap();
-    send_subcommand(this);
-}
-
-void TObjContainerBase::apply_saved_state(QuestObjectEntry *, s32) {}
-
-TObjContainerBase::~TObjContainerBase() {}
-
-s32 TObjContainerBase::roll_physical_accuracy(TObjAction *, s32, f32) {
-    return 1;
-}
-
-s32 TObjContainerBase::try_start_action(TObjAction *, s32, f32) {
-    return 1;
-}
-
-void TObjContainerBase::apply_knockback_from_attacker(TObjBase *, f32) {}
-
-f32 TObjContainerBase::receive_weapon_special_attack(TObjAction *, CollisionBody *) {
-    receive_physical_attack(NULL, ancient_container_one);
-    return 0.0f;
-}
-
-int TObjContainerBase::calc_distance_accuracy_penalty(TObjAction *, CollisionBody *, const Vec *, float) {
-    return 1;
-}
 
 void load_ancient_container_resources() {
     AncientContainerBml *bmls = ancient_container_bmls;
@@ -503,4 +462,3 @@ TOContainerAncientEnemyRare::~TOContainerAncientEnemyRare() {}
 
 BmlResource *TOContainerAncient::model_archive;
 NJS_TEXLIST **TOContainerAncient::fragment_texture_lists;
-extern const f32 ancient_container_one = 1.0f;

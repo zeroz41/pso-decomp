@@ -17,8 +17,6 @@ struct TContainerAncient01R : public TObjAction {
     };
 
     TContainerAncient01R(TObject *parent, ObjectSetData *set_data);
-    virtual s32 roll_physical_accuracy(TObjAction *, s32, f32);
-    virtual f32 receive_weapon_special_attack(TObjAction *, CollisionBody *);
     virtual ~TContainerAncient01R();
     virtual s32 select_melee_contact_body(TObjAction *, f32);
     virtual int calc_distance_accuracy_penalty(TObjAction *, CollisionBody *, const Vec *, float);
@@ -30,8 +28,23 @@ struct TContainerAncient01R : public TObjAction {
     void update_blast();
     void reset_state();
     virtual void apply_saved_state(QuestObjectEntry *, s32);
-    virtual s32 try_start_action(TObjAction *, s32, f32);
-    virtual void apply_knockback_from_attacker(TObjBase *, f32);
+
+    // Any special attack opens the container like a plain hit at full strength.
+    virtual f32 receive_weapon_special_attack(TObjAction *, CollisionBody *) {
+        receive_physical_attack(NULL, 1.0f);
+        return 0.0f;
+    }
+
+    virtual void apply_knockback_from_attacker(TObjBase *, f32) {}
+
+    virtual s32 try_start_action(TObjAction *, s32, f32) {
+        return 1;
+    }
+
+    virtual s32 roll_physical_accuracy(TObjAction *, s32, f32) {
+        return 1;
+    }
+
     virtual void render();
     virtual void run_task();
     static void init_table_entries();

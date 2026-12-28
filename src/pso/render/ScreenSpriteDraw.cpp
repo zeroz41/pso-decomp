@@ -10,7 +10,7 @@
 #include <ginja/DebugFont.h>
 #include "pso/render/render_util.h"
 #include "pso/render/ScreenSpriteDraw.h"
-#include "pso/map/FloorTransition.h"
+#include "pso/render/ScreenSprite.h"
 #include <ginja/ScreenPrimitiveDraw.h>
 #include "pso/system/byteswap.h"
 #include "pso/system/main_loop.h"

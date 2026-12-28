@@ -12,10 +12,8 @@
 CreationIconState creation_icon_states[7];
 f32 TObjCMIcon::horizontal_scroll_offset;
 
-extern const char TObjCMIcon_class_name_string[11] = "TObjCMIcon";
-__declspec(section ".rodata") CreationIconState creation_initial_icon_state = { 0x1 };
-
-const char *cm_icon_name_ptr = TObjCMIcon_class_name_string;
+const char *cm_icon_name_ptr = "TObjCMIcon";
+const CreationIconState creation_initial_icon_state = { 0x1 };
 
 CreationIconGroup TObjCMIcon::icon_group_table[7] = {
     { 2, { 0x38, 0xA8, 0, 0 } },    { 2, { 0x38, 0xA9, 0, 0 } }, { 2, { 0x38, 0xAA, 0, 0 } },

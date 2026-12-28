@@ -70,7 +70,7 @@ void TItemMag::load_data_files() {
     MagAxisOscillationParameters *axis;
     MagEditData *edit;
 
-    item_mag_motions = (MagFollowParameters *)load_data_file(item_mag_motion_path);
+    item_mag_motions = (MagFollowParameters *)load_data_file("itemmagmotion.dat");
     motion = item_mag_motions;
     for (i = 0; i < 90; i++, motion++) {
         bswap_32((u32 *)&motion->joint_index);
@@ -93,7 +93,7 @@ void TItemMag::load_data_files() {
         }
     }
     edit = NULL;
-    item_mag_edit_file = new RelocatedFile(item_mag_edit_path, 0x1000);
+    item_mag_edit_file = new RelocatedFile("ItemMagEdit.prs", 0x1000);
     if (item_mag_edit_file != NULL) {
         edit = (MagEditData *)item_mag_edit_file->get_root();
     }

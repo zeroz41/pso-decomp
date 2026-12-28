@@ -35,4 +35,12 @@ public:
 
 LAYOUT_ASSERT(TWindowItemParamItem_size, sizeof(TWindowItemParamItem) == 0x24);
 
+inline void TWindowItemParamItem::set_flag0_bit20() {
+    flags |= 0x20;
+}
+
+inline s32 TWindowItemParamItem::get_value() {
+    return value;
+}
+
 #endif

@@ -163,7 +163,12 @@ const char *bm_boss5_gryphon_motion_names[28] = {
 BmlResourceDescriptor boss5_gryphon_body_bml_desc = {
     "bm_boss5_gryphon.bml", bm_boss5_gryphon_model_names, bm_boss5_gryphon_motion_names, 4, 27,
 };
-extern const char boss5_gryphon_type_name[] = "TBoss5Gryphon";
+extern "C" {
+// Ids resolved into boss5_gryphon_stats_params / boss5_gryphon_resistance_params by the resource loader.
+s32 boss5_gryphon_stats_param_ids[1] = { 30 };
+s32 boss5_gryphon_resistance_param_ids[1] = { 30 };
+const char *boss5_gryphon_type_name_pointer = "TBoss5Gryphon";
+}
 extern const s32 gryphon_part_attack_index_table[4] = { 1, 2, 12, 13 };
 extern const DragonAttackParams gryphon_part_attack_params = { 0, 10.0f, 15.0f, { 8.0f, 1 } };
 extern const DragonAttackParams gryphon_collider_desc = { 0, 0.0f, 80.0f, { 0.0f, 1 } };
@@ -251,13 +256,6 @@ typedef void (TBoss5Gryphon::*StateAction)(s32 event); // dispatch_action passes
 const f32 gryphon_max_floor_height = 6.0f;
 extern "C" {
 typedef void (TBoss5Gryphon::*ScriptAction)(Boss5GryphonMotionEntry *, Boss5GryphonActionStep *);
-}
-
-extern "C" {
-// Ids resolved into boss5_gryphon_stats_params / boss5_gryphon_resistance_params by the resource loader.
-s32 boss5_gryphon_stats_param_ids[1] = { 30 };
-s32 boss5_gryphon_resistance_param_ids[1] = { 30 };
-const char *boss5_gryphon_type_name_pointer = boss5_gryphon_type_name;
 }
 
 void attach_particle_model(TParticleCtrl *particle, NJS_OBJECT *model, NJS_TEXLIST *texlist, NJS_MOTION *motion,

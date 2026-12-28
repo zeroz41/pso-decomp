@@ -1,5 +1,5 @@
 #include "types.h"
-#include "pso/map/FloorTransition.h"
+#include "pso/render/ScreenSprite.h"
 #include <ginja/TextureState.h>
 #include <ginja/ScreenQuadDraw.h>
 #include <ginja/MatrixOps.h>
@@ -8,8 +8,6 @@
 #include "pso/render/model_render_state.h"
 #include "pso/system/NinjaTypes.h"
 
-// Draws one frame of a sprite on the screen; flags 1 rotates the quad by the
-// sprite's angle, 2 tints it with the model material colour, 0x20 blends.
 void draw_screen_sprite(NJS_SPRITE *sprite, s32 frame_index, s32 flags, f32 depth) {
     TLobbyScreenQuad quad;
     NJS_COLOR color;

@@ -124,6 +124,11 @@ public:
     // Thunder and ice resistance (element_resist 1 and 2), named as in the item help window.
     s16 get_eth();
     s16 get_eic();
+    s16 get_dfp();
+    // Fire, dark and light resistance (element_resist 0, 3 and 4).
+    s16 get_efr();
+    s16 get_edk();
+    s16 get_elt();
     s32 recalc_combat_stats(player_stats *base_stats, AttackParams *attack_stats, ActorParamBlock *resistance_stats,
                             f32 xscale, f32 yscale);
     s32 set_motion_params(player_stats *base_stats);
@@ -406,6 +411,22 @@ inline s16 TObjAction::get_eic() {
 
 inline s16 TObjAction::get_eth() {
     return this->element_resist[ELEMENT_THUNDER];
+}
+
+inline s16 TObjAction::get_dfp() {
+    return dfp;
+}
+
+inline s16 TObjAction::get_efr() {
+    return element_resist[ELEMENT_FIRE];
+}
+
+inline s16 TObjAction::get_edk() {
+    return element_resist[ELEMENT_DARK];
+}
+
+inline s16 TObjAction::get_elt() {
+    return element_resist[ELEMENT_LIGHT];
 }
 
 inline void TObjAction::adjust_dfp(int amount) {

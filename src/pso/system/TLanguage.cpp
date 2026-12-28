@@ -13,31 +13,6 @@
 #include "pso/render/psoLoadTexture.h"
 #include "pso/system/BmlResource.h"
 
-extern const char f256_alphabet_gvp[];
-extern const char f256_symbolsetumei_jpn_gvp[];
-extern const char f128_keyjpn_gvp[];
-extern const char f064_wordmojitex_jpn_gvp[];
-extern const char b256_menutext01_j_gvp[];
-extern const char TextureJapanese_gvm[];
-extern const char f256_symbolsetumei_ger_gvp[];
-extern const char f128_keyeng_gvp[];
-extern const char f064_wordmojitex_ger_gvp[];
-extern const char b256_menutext01_e_gvp[];
-extern const char TextureGerman_gvm[];
-extern const char f256_symbolsetumei_fre_gvp[];
-extern const char f064_wordmojitex_fre_gvp[];
-extern const char TextureFrench_gvm[];
-extern const char f256_symbolsetumei_spa_gvp[];
-extern const char f064_wordmojitex_spa_gvp[];
-extern const char TextureSpanish_gvm[];
-extern const char f256_symbolsetumei_eng_gvp[];
-extern const char f064_wordmojitex_eng_gvp[];
-extern const char TextureEnglish_gvm[];
-extern const char TextJapanese[];
-extern const char TextGerman[];
-extern const char TextFrench[];
-extern const char TextSpanish[];
-extern const char TextEnglish[];
 void **TLanguage::text_resource;
 char ***text_language_group_table;
 NJS_TEXLIST *localized_alphabet_list;
@@ -102,19 +77,19 @@ s32 TLanguage::set_language(s8 language) {
 void TLanguage::load_text_resources(s32 language) {
     switch (language) {
     case LANGUAGE_JAPANESE:
-        text_resource = load_text_resource_pair(TextJapanese);
+        text_resource = load_text_resource_pair("TextJapanese");
         break;
     case LANGUAGE_GERMAN:
-        text_resource = load_text_resource_pair(TextGerman);
+        text_resource = load_text_resource_pair("TextGerman");
         break;
     case LANGUAGE_FRENCH:
-        text_resource = load_text_resource_pair(TextFrench);
+        text_resource = load_text_resource_pair("TextFrench");
         break;
     case LANGUAGE_SPANISH:
-        text_resource = load_text_resource_pair(TextSpanish);
+        text_resource = load_text_resource_pair("TextSpanish");
         break;
     default:
-        text_resource = load_text_resource_pair(TextEnglish);
+        text_resource = load_text_resource_pair("TextEnglish");
         break;
     }
     soft_keyboard_layouts = (u8 *)text_resource[0];
@@ -124,48 +99,48 @@ void TLanguage::load_text_resources(s32 language) {
 void TLanguage::load_fonts(s32 language) {
     GvplPalette palette;
     palette.data = tmp_buf_use_req(class_name);
-    load_palette_tlut(f256_alphabet_gvp, &palette, 72);
+    load_palette_tlut("f256_alphabet.gvp", &palette, 72);
     tmp_buf_release(class_name);
 
     switch (language) {
     case LANGUAGE_JAPANESE:
-        load_palette_tlut(f256_symbolsetumei_jpn_gvp, &palette, 73);
-        load_palette_tlut(f128_keyjpn_gvp, &palette, 2);
-        load_palette_tlut(f064_wordmojitex_jpn_gvp, &palette, 3);
-        decode_font_data(b256_menutext01_j_gvp, &palette, 0x4B, 0x4C);
-        localized_alphabet_list = LoadPvmFileTls(TextureJapanese_gvm);
+        load_palette_tlut("f256_symbolsetumei_jpn.gvp", &palette, 73);
+        load_palette_tlut("f128_keyjpn.gvp", &palette, 2);
+        load_palette_tlut("f064_wordmojitex_jpn.gvp", &palette, 3);
+        decode_font_data("b256_menutext01_j.gvp", &palette, 0x4B, 0x4C);
+        localized_alphabet_list = LoadPvmFileTls("TextureJapanese.gvm");
         break;
 
     case LANGUAGE_GERMAN:
-        load_palette_tlut(f256_symbolsetumei_ger_gvp, &palette, 73);
-        load_palette_tlut(f128_keyeng_gvp, &palette, 2);
-        load_palette_tlut(f064_wordmojitex_ger_gvp, &palette, 3);
-        decode_font_data(b256_menutext01_e_gvp, &palette, 0x4B, 0x4C);
-        localized_alphabet_list = LoadPvmFileTls(TextureGerman_gvm);
+        load_palette_tlut("f256_symbolsetumei_ger.gvp", &palette, 73);
+        load_palette_tlut("f128_keyeng.gvp", &palette, 2);
+        load_palette_tlut("f064_wordmojitex_ger.gvp", &palette, 3);
+        decode_font_data("b256_menutext01_e.gvp", &palette, 0x4B, 0x4C);
+        localized_alphabet_list = LoadPvmFileTls("TextureGerman.gvm");
         break;
 
     case LANGUAGE_FRENCH:
-        load_palette_tlut(f256_symbolsetumei_fre_gvp, &palette, 73);
-        load_palette_tlut(f128_keyeng_gvp, &palette, 2);
-        load_palette_tlut(f064_wordmojitex_fre_gvp, &palette, 3);
-        decode_font_data(b256_menutext01_e_gvp, &palette, 0x4B, 0x4C);
-        localized_alphabet_list = LoadPvmFileTls(TextureFrench_gvm);
+        load_palette_tlut("f256_symbolsetumei_fre.gvp", &palette, 73);
+        load_palette_tlut("f128_keyeng.gvp", &palette, 2);
+        load_palette_tlut("f064_wordmojitex_fre.gvp", &palette, 3);
+        decode_font_data("b256_menutext01_e.gvp", &palette, 0x4B, 0x4C);
+        localized_alphabet_list = LoadPvmFileTls("TextureFrench.gvm");
         break;
 
     case LANGUAGE_SPANISH:
-        load_palette_tlut(f256_symbolsetumei_spa_gvp, &palette, 73);
-        load_palette_tlut(f128_keyeng_gvp, &palette, 2);
-        load_palette_tlut(f064_wordmojitex_spa_gvp, &palette, 3);
-        decode_font_data(b256_menutext01_e_gvp, &palette, 0x4B, 0x4C);
-        localized_alphabet_list = LoadPvmFileTls(TextureSpanish_gvm);
+        load_palette_tlut("f256_symbolsetumei_spa.gvp", &palette, 73);
+        load_palette_tlut("f128_keyeng.gvp", &palette, 2);
+        load_palette_tlut("f064_wordmojitex_spa.gvp", &palette, 3);
+        decode_font_data("b256_menutext01_e.gvp", &palette, 0x4B, 0x4C);
+        localized_alphabet_list = LoadPvmFileTls("TextureSpanish.gvm");
         break;
 
     default:
-        load_palette_tlut(f256_symbolsetumei_eng_gvp, &palette, 73);
-        load_palette_tlut(f128_keyeng_gvp, &palette, 2);
-        load_palette_tlut(f064_wordmojitex_eng_gvp, &palette, 3);
-        decode_font_data(b256_menutext01_e_gvp, &palette, 0x4B, 0x4C);
-        localized_alphabet_list = LoadPvmFileTls(TextureEnglish_gvm);
+        load_palette_tlut("f256_symbolsetumei_eng.gvp", &palette, 73);
+        load_palette_tlut("f128_keyeng.gvp", &palette, 2);
+        load_palette_tlut("f064_wordmojitex_eng.gvp", &palette, 3);
+        decode_font_data("b256_menutext01_e.gvp", &palette, 0x4B, 0x4C);
+        localized_alphabet_list = LoadPvmFileTls("TextureEnglish.gvm");
         break;
     }
 
@@ -179,31 +154,6 @@ void TLanguage::load_fonts(s32 language) {
 }
 
 const char TLanguage::class_name[] = "TLanguage";
-extern const char f256_alphabet_gvp[] = "f256_alphabet.gvp";
-extern const char f256_symbolsetumei_jpn_gvp[] = "f256_symbolsetumei_jpn.gvp";
-extern const char f128_keyjpn_gvp[] = "f128_keyjpn.gvp";
-extern const char f064_wordmojitex_jpn_gvp[] = "f064_wordmojitex_jpn.gvp";
-extern const char b256_menutext01_j_gvp[] = "b256_menutext01_j.gvp";
-extern const char TextureJapanese_gvm[] = "TextureJapanese.gvm";
-extern const char f256_symbolsetumei_ger_gvp[] = "f256_symbolsetumei_ger.gvp";
-extern const char f128_keyeng_gvp[] = "f128_keyeng.gvp";
-extern const char f064_wordmojitex_ger_gvp[] = "f064_wordmojitex_ger.gvp";
-extern const char b256_menutext01_e_gvp[] = "b256_menutext01_e.gvp";
-extern const char TextureGerman_gvm[] = "TextureGerman.gvm";
-extern const char f256_symbolsetumei_fre_gvp[] = "f256_symbolsetumei_fre.gvp";
-extern const char f064_wordmojitex_fre_gvp[] = "f064_wordmojitex_fre.gvp";
-extern const char TextureFrench_gvm[] = "TextureFrench.gvm";
-extern const char f256_symbolsetumei_spa_gvp[] = "f256_symbolsetumei_spa.gvp";
-extern const char f064_wordmojitex_spa_gvp[] = "f064_wordmojitex_spa.gvp";
-extern const char TextureSpanish_gvm[] = "TextureSpanish.gvm";
-extern const char f256_symbolsetumei_eng_gvp[] = "f256_symbolsetumei_eng.gvp";
-extern const char f064_wordmojitex_eng_gvp[] = "f064_wordmojitex_eng.gvp";
-extern const char TextureEnglish_gvm[] = "TextureEnglish.gvm";
-extern const char TextJapanese[] = "TextJapanese";
-extern const char TextGerman[] = "TextGerman";
-extern const char TextFrench[] = "TextFrench";
-extern const char TextSpanish[] = "TextSpanish";
-extern const char TextEnglish[] = "TextEnglish";
 
 void TLanguage::free_text_resources() {
     free_resource_files_with_root(text_resource);

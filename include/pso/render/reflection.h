@@ -15,9 +15,9 @@ void reset_reflection_tev_stages();
 void play_reflection_particles(s16 effect_id);
 void destroy_reflection_target();
 void create_reflection_target();
-// Forces the next reflection pass even when the player's floor ray missed.
 extern u8 scene_sora_recon_active_flag;
 
+// Forces the next reflection pass even when the player's floor ray missed.
 inline void request_reflection_render() {
     scene_sora_recon_active_flag = 1;
 }

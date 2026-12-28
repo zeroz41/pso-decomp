@@ -173,9 +173,7 @@ const s32 quest_sound_effect_ids[29] = {
     0x5250A, 0x5230B,    0x5250C, 0x5280D, 0x5250E, 0x5640F, 0x53C10, 0x5B211, 0x52812,    0x52813,
     0x52E14, 0x40052D15, 0x52F16, 0x52D17, 0x3D20C, 0x5051A, 0x5251B, 0x52B1C, 0x4005191D,
 };
-const char quest_bgm_clear_filename[] = "clear.adx";
-const char quest_bgm_miniclear_filename[] = "miniclear.adx";
-const char *qst_bgm_filename_table[2] = { quest_bgm_clear_filename, quest_bgm_miniclear_filename };
+const char *qst_bgm_filename_table[2] = { "clear.adx", "miniclear.adx" };
 
 __declspec(section ".rodata") NJS_POINT2 qb_message_window_size[1] = { { 394.0f, 80.0f } };
 

@@ -42,6 +42,9 @@ void handle_6x09_legacy_kill_enemy(game_subcommand *subcommand) {
     }
 }
 
+// What init_override_params resets the second parameter to.
+extern const f32 default_override_param_1;
+
 void reset_camera_override() {
     camera_override_active = 0;
     init_override_params();
@@ -51,15 +54,8 @@ void init_override_params() {
     unused_param_0 = 50.0f;
     unused_param_2 = 0;
     unused_param_3 = 0;
-    unused_param_1 = 0.0f;
+    unused_param_1 = default_override_param_1;
     unused_param_4 = 15.0f;
-}
-
-// dead-stripped: only its literals survive. This unit's .sdata2 pool holds 0.0f, 50.0f, 15.0f in
-// that order, but init_override_params, the only live user, loads 50.0f first: a stripped function
-// before it made 0.0f. Minimal body after init_override_params' store; name inferred.
-static void clear_override_param_1() {
-    unused_param_1 = 0.0f;
 }
 
 void restore_cameras_if_overridden() {
@@ -67,3 +63,5 @@ void restore_cameras_if_overridden() {
         restore_player_cameras();
     }
 }
+
+extern const f32 default_override_param_1 = 0.0f;

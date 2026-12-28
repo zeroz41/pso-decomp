@@ -263,6 +263,37 @@ s16 PlayerTechniqueState::get_section_clamped() {
     return this->target_count;
 }
 
+// Highest technique level per class (12 classes x 19 techniques, 0xFF = not learnable).
+static const u8 humar_technique_caps[20] = { 14,   14, 14, 14,   14, 14, 14, 14,   14,   0xFF,
+                                             0xFF, 14, 14, 0xFF, 14, 14, 4,  0xFF, 0xFF, 0 };
+static const u8 hunewearl_technique_caps[20] = { 19, 19, 19, 19, 19, 19, 19, 19,   19,   0xFF,
+                                                 19, 19, 19, 19, 19, 19, 6,  0xFF, 0xFF, 0 };
+static const u8 hucast_technique_caps[20] = { 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
+                                              0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 };
+static const u8 ramar_technique_caps[20] = { 14, 14,   14,   14, 14, 14, 14, 14,   14,   0xFF,
+                                             14, 0xFF, 0xFF, 14, 14, 14, 4,  0xFF, 0xFF, 0 };
+static const u8 racast_technique_caps[20] = { 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
+                                              0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 };
+static const u8 racaseal_technique_caps[20] = { 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
+                                                0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 };
+static const u8 fomarl_technique_caps[20] = { 29, 29, 29, 29, 29, 29, 29, 29, 29, 29,
+                                              29, 29, 29, 29, 29, 29, 6,  29, 29, 0 };
+static const u8 fonewm_technique_caps[20] = { 29, 29, 29, 29, 29, 29, 29, 29, 29, 29,
+                                              29, 29, 29, 29, 29, 29, 6,  29, 29, 0 };
+static const u8 fonewearl_technique_caps[20] = { 29, 29, 29, 29, 29, 29, 29, 29, 29, 29,
+                                                 29, 29, 29, 29, 29, 29, 6,  29, 29, 0 };
+static const u8 hucaseal_technique_caps[20] = { 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
+                                                0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 };
+static const u8 fomar_technique_caps[20] = { 29, 29, 29, 29, 29, 29, 29, 29, 29, 29,
+                                             29, 29, 29, 29, 29, 29, 6,  29, 29, 0 };
+static const u8 ramarl_technique_caps[20] = { 19, 19, 19, 19, 19, 19, 19, 19,   19,   0xFF,
+                                              19, 19, 19, 19, 19, 19, 6,  0xFF, 0xFF, 0 };
+const u8 *class_technique_cap_table[CHAR_CLASS_COUNT] = {
+    humar_technique_caps,     hunewearl_technique_caps, hucast_technique_caps, ramar_technique_caps,
+    racast_technique_caps,    racaseal_technique_caps,  fomarl_technique_caps, fonewm_technique_caps,
+    fonewearl_technique_caps, hucaseal_technique_caps,  fomar_technique_caps,  ramarl_technique_caps,
+};
+
 // Technique power boost per class (19 techniques).
 static const f32 no_technique_boosts[TECHNIQUE_COUNT] = {
     0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
@@ -297,7 +328,7 @@ void init_class_technique_caps(PlayerTechniqueState *techs, s8 cls) {
 }
 
 u8 get_class_technique_cap(s8 cls, s16 technique) {
-    return class_technique_cap_table[clamp_class_index(cls)][technique];
+    return const_cast<u8 **>(class_technique_cap_table)[clamp_class_index(cls)][technique];
 }
 
 f32 get_class_technique_boost(s8 cls, s16 technique) {

@@ -671,11 +671,6 @@ struct TObjPlayer : public TObjAction {
     // Refills HP and TP after a revive; some field revives give half HP and leave TP.
     void restore_hp_tp();
     void load_action_motions(u16 entity_id);
-    s16 get_dfp();
-    // Fire, dark and light resistance (element_resist 0, 3 and 4).
-    s16 get_efr();
-    s16 get_edk();
-    s16 get_elt();
     void update_body_parts(disp_data_part2 *visual);
     void update_body_parts();
     void free_loaded_buffers();

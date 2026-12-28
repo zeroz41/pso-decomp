@@ -25,7 +25,7 @@
 #include "pso/object/TObjChip.h"
 #include <ginja/MatrixStack.h>
 #include "pso/system/vector.h"
-#include "pso/object/container/TObjContainerBase.h"
+#include "pso/object/container/TObjContainerBaseInline.h"
 #include "pso/object/container/TObjContainerItem.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC_CardSequence.h"
 #include "pso/object/container/TObjContainerNoItem.h"
@@ -164,7 +164,6 @@ TObjChipParams *forest_box_debris_primary;
 TObjChipParams *forest_box_debris_secondary;
 BmlResource *TContainerAbe::model_archive;
 NJS_TEXLIST *TContainerAbe::texture_list;
-extern const f32 container_item_one;
 
 void TFadeInOut::set_fade_distance(f32 distance) {
     fade_distance = distance;
@@ -286,7 +285,7 @@ f32 TObjContainerBase::receive_direct_attack(TObjBase *attacker, DirectAttackPay
     kind = payload.kind;
     if ((kind == ATTACK_KIND_PHYSICAL) || ((kind - ATTACK_KIND_FIRE) <= (u32)(ATTACK_KIND_LIGHT - ATTACK_KIND_FIRE)) ||
         (kind == ATTACK_KIND_ICE_NO_FREEZE)) {
-        receive_physical_attack(NULL, container_item_one);
+        receive_physical_attack(NULL, 1.0f);
     }
     return 0.0f;
 }
@@ -899,5 +898,3 @@ void TObjContainerAbeEnemy::apply_saved_state(QuestObjectEntry *state, s32 live)
         this->mode = MODE_BROKEN;
     }
 }
-
-extern const f32 container_item_one = 1.0f;

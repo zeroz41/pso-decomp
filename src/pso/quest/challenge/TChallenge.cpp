@@ -43,8 +43,7 @@
 #include "pso/ui/city/THunterGuildWarning.h"
 #include "ArrayCount.h"
 
-extern const char TChallenge_name_text[] = "TChallenge";
-const char *TChallenge::class_name = TChallenge_name_text;
+const char *TChallenge::class_name = "TChallenge";
 static const char ellipsis[] = "... ";
 static const s32 challenge_record_rank_slots[3] = { 0, 1, 2 };
 static const s32 challenge_record_time_offsets[3] = { 0, CHALLENGE_EP1_STAGE_COUNT,

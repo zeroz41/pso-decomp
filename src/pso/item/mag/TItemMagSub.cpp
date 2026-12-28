@@ -30,9 +30,6 @@
 #include "AngleUnits.h"
 #include "ArrayCount.h"
 #include "fused.h"
-// The mag data files TItemMag::load_data_files reads.
-extern const char item_mag_motion_path[20] = "itemmagmotion.dat";
-extern const char item_mag_edit_path[20] = "ItemMagEdit.prs";
 // MagStats::photon_blasts holds slot 0 in bits 0-2, slot 1 in bits 3-5 and
 // slot 2's rank in bits 6-7; photon_blast_flags has one bit per slot.
 extern const u8 photon_blast_masks[3] = { 0x07, 0x38, 0xC0 };

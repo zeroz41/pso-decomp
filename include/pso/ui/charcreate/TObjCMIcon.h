@@ -16,7 +16,7 @@ struct CreationIconGroup {
 };
 
 extern CreationIconState creation_icon_states[7];
-extern CreationIconState creation_initial_icon_state;
+extern const CreationIconState creation_initial_icon_state;
 
 __declspec(section ".data") extern vec2f cm_icon_screen_position;
 

@@ -175,45 +175,6 @@ WindowDescriptor window_help_item_layout = {
     3,
 };
 
-void TWindowHelpItem::unlock_page_flip() {
-    u8 flags = this->help_flags;
-    if (flags & 2) {
-        this->help_flags = flags & ~0x4;
-    }
-}
-
-void TWindowHelpItem::lock_page_flip() {
-    this->help_flags |= 0x4;
-}
-
-s16 TObjPlayer::get_dfp() {
-    return dfp;
-}
-
-s16 TObjPlayer::get_efr() {
-    return element_resist[ELEMENT_FIRE];
-}
-
-s16 TObjPlayer::get_edk() {
-    return element_resist[ELEMENT_DARK];
-}
-
-s16 TObjPlayer::get_elt() {
-    return element_resist[ELEMENT_LIGHT];
-}
-
-void TWindowItemParamItem::set_flag0_bit20() {
-    flags |= 0x20;
-}
-
-s32 TWindowItemParamItem::get_value() {
-    return value;
-}
-
-const char *get_help_text_string(s32 id) {
-    return text_language_group_table[TEXT_GROUP_HELP][id];
-}
-
 TWindowHelpItem::TWindowHelpItem(const NJS_POINT2 *pos, s32 idx)
     : TWindowBase(&window_help_item_layout, (s16)idx, pos) {
     this->m_name = class_name;

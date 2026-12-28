@@ -12,7 +12,7 @@ class TWindowSubTradeMessage;
 
 // [0] is the local player's side, [1] the trade partner's.
 extern TradeSide trade_window_state[2];
-// The trade session state (.sbss), defined in TradeSession.cpp.
+// The trade session state (.sbss), defined in TradeItemList.cpp.
 extern u16 trade_protocol_flags;
 extern s8 trade_partner_client_id;
 
