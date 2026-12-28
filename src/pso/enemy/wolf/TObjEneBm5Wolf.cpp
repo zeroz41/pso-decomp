@@ -97,10 +97,14 @@ const char *bm5_wolf_class_name = "TObjEneBm5Wolf";
 
 static const NpcAnimationBinding bm5_wolf_spawn_descriptor = { NULL, wolf_action_table, 0, 1, 19 };
 
-__declspec(section ".data") player_stats *wolf_stats_params[2];
-__declspec(section ".data") AttackParams *wolf_attack_params[2];
-__declspec(section ".data") ActorParamBlock *wolf_resistance_params[2];
-__declspec(section ".data") BattleMovementParams *wolf_movement_params[2];
+extern player_stats *wolf_stats_params[];
+player_stats *wolf_stats_params[2];
+extern AttackParams *wolf_attack_params[];
+AttackParams *wolf_attack_params[2];
+extern ActorParamBlock *wolf_resistance_params[];
+ActorParamBlock *wolf_resistance_params[2];
+extern BattleMovementParams *wolf_movement_params[];
+BattleMovementParams *wolf_movement_params[2];
 s32 bm5_wolf_render_node_index;
 s32 bm5_wolf_render_joint_y_rotation;
 }
@@ -115,8 +119,8 @@ extern "C" {
 Vec bm5_wolf_zero_vector; // zeroed by the resource loader, never read
 }
 
-__declspec(section ".data") TObjEneBm5WolfList bm5_wolf_pack_member_list;
-__declspec(section ".data") TObjEneBm5WolfList bm5_wolf_instance_list;
+TObjEneBm5WolfList bm5_wolf_pack_member_list;
+TObjEneBm5WolfList bm5_wolf_instance_list;
 
 TObjEneBm5WolfNode::TObjEneBm5WolfNode() {
     prev = NULL;

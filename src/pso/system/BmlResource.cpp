@@ -48,53 +48,20 @@ u8 *lobby_bml_read_buffer;
 s32 LoadBinMotionSub(BmlResource *resource, s32 index, u8 *bytes);
 s32 LoadBinModelSub(BmlResource *resource, u32 size, s32 index, u8 *bytes);
 
-// TBinModel helpers (inferred names): the original inlines one loop per list here; the inline copies of the
-// list parameter are what give the constructor its register assignment.
-static inline void load_models(BmlResource *resource, const char *const *list) {
-    s32 i;
-    const char *const *p;
-    for (p = list, i = 0; *p != 0; p++, i++) {
-        resource->LoadBinModel(*p, i);
-    }
-}
-
-static inline void load_motions(BmlResource *resource, const char *const *list) {
-    s32 i;
-    const char *const *p;
-    for (p = list, i = 0; *p != 0; p++, i++) {
-        resource->LoadBinMotion(*p, i);
-    }
-}
-
-// Named file requests store one callback ABI and pass back the copied request.
-static inline void request_motions(BmlResource *resource, const char **list) {
-    BmlMotionLoadRequest req;
-    void *handle;
-    s32 i;
-    for (i = 0; *list != 0; list++, i++) {
-        req.motion = &resource->motions[i].motion;
-        req.resource = resource;
-        create_named_entry(*list, lobby_download_buffer, LoadBinMotionCallBack, &req, &handle);
-        resource->add_resource_handle(handle);
-    }
-}
-
 // TBinModel constructor (inferred: strings "TBinModel_NORMAL" / "TBinModel_REQ", operator new(1088) at each caller).
 BmlResource *init_bin_model_request(BmlResource *resource, s32 kind, const char **models, const char **motions,
                                     BmlLoadCallback on_loaded, void *context, void *arena) {
-    BmlModelLoadRequest req;
-    void *handle;
-    const char **p;
-    s32 i;
+    const char **name;
+    s32 index;
     resource->reset();
     resource->flags = kind;
-    for (i = 0; i < ARRAY_COUNT(resource->handles); i++) {
+    for (s32 i = 0; i < ARRAY_COUNT(resource->handles); i++) {
         resource->handles[i] = 0;
     }
     resource->callback = on_loaded;
     resource->callback_context = context;
     resource->arena = arena;
-    for (p = models; *p != 0; p++) {
+    for (name = models; *name != 0; name++) {
         resource->model_count++;
     }
     if (resource->model_count > 0) {
@@ -105,7 +72,7 @@ BmlResource *init_bin_model_request(BmlResource *resource, s32 kind, const char 
             resource->models[i].texlist = NULL;
         }
     }
-    for (p = motions; *p != 0; p++) {
+    for (name = motions; *name != 0; name++) {
         resource->motion_count++;
     }
     if (resource->motion_count > 0) {
@@ -117,26 +84,42 @@ BmlResource *init_bin_model_request(BmlResource *resource, s32 kind, const char 
     }
     if (resource->flags & 1) {
         tmp_buf_use_req("TBinModel_NORMAL");
-        load_models(resource, models);
-        load_motions(resource, motions);
+        for (name = models, index = 0; *name != 0; name++, index++) {
+            resource->LoadBinModel(*name, index);
+        }
+        for (name = motions, index = 0; *name != 0; name++, index++) {
+            resource->LoadBinMotion(*name, index);
+        }
         tmp_buf_release("TBinModel_NORMAL");
         resource->set_flag_and_notify();
     } else if (resource->flags & 2) {
+        BmlModelLoadRequest model_request;
+        void *model_handle;
+        BmlMotionLoadRequest motion_request;
+        void *motion_handle;
+        const char **request_name;
         tmp_buf_use_req("TBinModel_REQ");
         if (resource->model_count * 2 + resource->motion_count >= 256) {
             file_debug_printf("TBinModel:Too Many Files.");
         }
-        for (p = models, i = 0; *p != 0; p++, i++) {
-            req.name = *p;
-            req.model = &resource->models[i].model;
-            req.texture = &resource->models[i].texlist;
-            req.resource = resource;
-            req.entry = &resource->models[i];
-            req.size = TGStream::get_resource_file_size(*p);
-            create_named_entry(*p, lobby_download_buffer, LoadBinModelCallBack, &req, &handle);
-            resource->add_resource_handle(handle);
+        for (request_name = models, index = 0; *request_name != 0; request_name++, index++) {
+            model_request.name = *request_name;
+            model_request.model = &resource->models[index].model;
+            model_request.texture = &resource->models[index].texlist;
+            model_request.resource = resource;
+            model_request.entry = &resource->models[index];
+            model_request.size = TGStream::get_resource_file_size(*request_name);
+            create_named_entry(*request_name, lobby_download_buffer, LoadBinModelCallBack, &model_request,
+                               &model_handle);
+            resource->add_resource_handle(model_handle);
         }
-        request_motions(resource, motions);
+        for (request_name = motions, index = 0; *request_name != 0; request_name++, index++) {
+            motion_request.motion = &resource->motions[index].motion;
+            motion_request.resource = resource;
+            create_named_entry(*request_name, lobby_download_buffer, LoadBinMotionCallBack, &motion_request,
+                               &motion_handle);
+            resource->add_resource_handle(motion_handle);
+        }
     }
     return resource;
 }

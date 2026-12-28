@@ -907,14 +907,12 @@ force_active:
   - __ct__16TObjCityAreaWarpFP7TObjectP13ObjectSetData
   - __ct__18TObjCityDoor_GuildFP7TObjectP13ObjectSetData
   - class_name__18TObjCityDoor_Guild
-  - city_door_guild_params
   - __ct__18TObjCityDoor_LobbyFP7TObjectP13ObjectSetData
   - class_name__18TObjCityDoor_Lobby
   - __ct__16TObjCityDoor_MedFP7TObjectP13ObjectSetData
   - class_name__16TObjCityDoor_Med
   - __ct__17TObjCityDoor_ShopFP7TObjectP13ObjectSetData
   - class_name__17TObjCityDoor_Shop
-  - city_door_shop_params
   - __ct__17TObjCityDoor_WarpFP7TObjectP13ObjectSetData
   - class_name__17TObjCityDoor_Warp
   - __ct__16TObjCityMainWarpFP7TObjectP13ObjectSetData
@@ -4290,7 +4288,6 @@ force_active:
   - boss7_common_resource_descriptor
   - boss7_dermt_slot_table
   - boss8_collision_segment_desc
-  - boss_area_id_table
   - episode2_floor_area_ids
   - boss_warp_destination_table
   - challenge_boss_warp_destination_table
@@ -4651,10 +4648,7 @@ force_active:
   - circle_destination__13TObjEneBm3FlyFl
   - circling_state__14TObjEneBm5WolfFl
   - __vt__16TObjCityDoorBase
-  - city_door_init_params
-  - city_door_lobby_collision_vertices
   - city_door_lobby_quad_triangle_indices
-  - city_door_med_params
   - city_door_play_close_sound__16TObjCityDoorBaseFv
   - city_door_play_close_sound__17TObjCityDoor_WarpFv
   - city_door_play_open_sound__16TObjCityDoorBaseFv
@@ -4662,7 +4656,6 @@ force_active:
   - city_door_tick_closing__16TObjCityDoorBaseFv
   - city_door_tick_opening__16TObjCityDoorBaseFv
   - city_door_tick_opening__17TObjCityDoor_WarpFv
-  - city_door_warp_params
   - __vt__16TObjCityElevator
   - select_subtype__16TObjEneMerillLiaFv
   - clamp_pad_axes
@@ -5106,7 +5099,6 @@ force_active:
   - damage_players_in_radius__15TBoss6SwordShotFv
   - damage_players_in_range__15TBoss6RockChaseFv
   - damage_players_near_point__11TObjDFJisinFP3Vec
-  - dark_falz_player_ring_center
   - dark_falz_push_zone_table
   - dark_falz_zako_ring_origin_vec
   - darkfalz_dat_model_names
@@ -6223,7 +6215,6 @@ force_active:
   - grass_origin_vec
   - grass_render_vec
   - gray_out_unusable_entries__18TWindowSubItemListFv
-  - group_selection_area_id_table
   - TBoss5GryphonColli_sphere_chain_desc
   - gryphon_particle_enable_pos
   - gryphon_particle_position_vec
@@ -6799,7 +6790,6 @@ force_active:
   - item_bml_resource_descriptor
   - item_box_primary_colors
   - item_box_secondary_colors
-  - item_disabled_area_table
   - item_eff_armor_particle_class_name
   - item_effect_object_table
   - item_equip_base_class_name
@@ -6877,12 +6867,7 @@ force_active:
   - lazer_fence_sw_ginja_model_table
   - boss1_dragon_death_impact_point_a
   - boss1_dragon_death_impact_point_b
-  - dark_falz_player_ring_center_origin
   - df_demo1_strip_specs
-  - df_demo2_zero_camera_angles
-  - df_demo3_zero_camera_angles
-  - follow_camera_init_eye_offset
-  - follow_camera_reset_eye_offset
   - flower_bomb_attack
   - re2_flower_eff_curse3_class_name_string
   - nano_drago_beam_forward
@@ -6927,11 +6912,6 @@ force_active:
   - lobby_window_title_taisen_team
   - container_break_debris_desc
   - container_break_debris_desc_b
-  - indirect_sampler_table
-  - indirect_scale_table
-  - map_radius_cull_view_axis
-  - section_cull_view_axis
-  - room_visibility_view_axis
   - rabarta_band_emitters_0
   - rabarta_band_emitters_1
   - rabarta_band_emitters_2
@@ -8219,7 +8199,6 @@ force_active:
   - play_walk_sound__12TObjEneLappyFv
   - game_action_motion_buffer
   - player_anim_table_pointers
-  - player_auxiliary_surface_flag_table
   - player_cast_motion_record_table
   - player_clamped_index_table_pointers
   - player_class_base_stats_00
@@ -10556,7 +10535,6 @@ force_active:
   - spawn_wave_ring_particles__15TBoss6SwordWaveFv
   - split_bit_index__16Boss6WaveArcMaskFlPlPl
   - standing_state__14TObjEneBm5WolfFl
-  - star_light_2d_base_color
   - start_action__8TItemMagFl
   - start_action_if_idle__11TBoss6Type1Fv
   - start_attack__11TBoss6Type1Fv

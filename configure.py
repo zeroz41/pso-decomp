@@ -457,18 +457,7 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     # stride shifts and leaves invariant hoisting to the backend. The frame-buffer
     # functions after it (flush_cache..flush_framebuffer, same TU) match under these too.
     "pso/system/movie/MovieFramePack.cpp": {"cflags": _switch(cflags_pso, "-opt nolifetimes,nocse,noprop,noloop")},
-    "pso/ui/window/TWindowDD_WordSelect.cpp": {"cflags": _switch(cflags_pso, "-inline on")},
     "pso/system/GameUtil.cpp": {"cflags": _switch(cflags_pso, "-opt nopropagation")},
-    # -inline on: these units inline their own small helpers and the compiler-made copies (operator=) into
-    # their copy functions; TObject's flag helpers stay calls, since they are defined out of line
-    # (TOBJECT_OUT_OF_LINE_HELPERS). TWindowDD_WordSelect is not
-    # deferred, and neither are TQuestListChallenge, TUdpSocket and TAdPlayerLoadGC_MemCard, which inline nothing
-    # (see the files built without deferred code generation below).
-    "pso/ui/window/TWindowDD.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
-    "pso/network/TUdpSocket.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
-    # -inline on, not deferred: copy_player_visual_record inlines the compiler-made disp_data_part2 operator=, while
-    # ~TPlyDispConfig calls ~ActionPalette, which the file defines out of line after it.
-    "pso/ui/window/TWindowDD_WS_ScrollBar.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
     "pso/enemy/flower/TObjEneRe2Flower_Render.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     # -opt noloop: receive_physical_attack.
     "pso/object/base/TObjAction.cpp": {"cflags": _switch(cflags_pso, "-opt noloop")},
@@ -482,8 +471,6 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     "pso/object/container/TOContainerAncientEnemy.cpp": {"mw_version": "GC/1.3", "cflags": _switch(cflags_pso)},
     # send_subordinate_actions loads its two flag bytes from .sdata2 ahead of its float literals: constant references
     # break_rocks_in_wave loads the bitmap length from .sdata2 ahead of run_task's float literals: a constant reference
-    # The TBinModel ctor (0x8002058C) inlines its list helpers.
-    "pso/system/BmlResource.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
     # -sdata 8: these units keep an 8-byte variable in small data, in the order below: lbl_805D5DD8 and
     # shared_state_flags in .sbss; biri_ball_motion_names, particle_texture_lists, ad_game_start_name_ptr and
     # game_start_sub_class_name in .sdata.
@@ -508,7 +495,6 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     "pso/system/MallocLoadFilePrc.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/technique/TTecRaBarta.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/ui/charcreate/TObjCMProportion.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
-    "pso/ui/frontend/TAdMultiSelGameModeGC.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/ui/window/TWindowSubCustomSelect.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/weapon/TItemWpnDevilCane.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     # Optimizer switches for the whole unit: each file compiles identically with the switch on its command

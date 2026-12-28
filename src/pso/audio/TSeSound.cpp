@@ -77,44 +77,44 @@ u16 sound_bank_file_crc16[152] = {
     0x3FB9, 0x5819, 0xD53F, 0x6407, 0x35D4, 0xF385, 0xBE91, 0x6616, 0xF128, 0xE8D4, 0x044A, 0xDC83,
 };
 
-__declspec(section ".data") SoundEffectRange sound_effect_range_player = { 0x0, 0x21 };
-__declspec(section ".data") SoundEffectRange sound_effect_range_weapon = { 0x22, 0x66 };
-__declspec(section ".data") SoundEffectRange sound_effect_range_technic = { 0x67, 0x98 };
-__declspec(section ".data") SoundEffectRange sound_effect_range_system = { 0xE7, 0x107 };
-__declspec(section ".data") SoundEffectRange sound_effect_range_a_enemy = { 0x20E, 0x24F };
-__declspec(section ".data") SoundEffectRange sound_effect_range_a_env = { 0x250, 0x26C };
-__declspec(section ".data") SoundEffectRange sound_effect_range_b1_enemy = { 0x108, 0x11A };
-__declspec(section ".data") SoundEffectRange sound_effect_range_b2_enemy = { 0x195, 0x1A7 };
-__declspec(section ".data") SoundEffectRange sound_effect_range_b3_enemy = { 0x1EB, 0x20D };
-__declspec(section ".data") SoundEffectRange sound_effect_range_b4_enemy = { 0x26D, 0x2A9 };
-__declspec(section ".data") SoundEffectRange sound_effect_range_b7_enemy = { 0x39C, 0x3B5 };
-__declspec(section ".data") SoundEffectRange sound_effect_range_c_enemy = { 0x13F, 0x176 };
-__declspec(section ".data") SoundEffectRange sound_effect_range_c_env = { 0x177, 0x194 };
-__declspec(section ".data") SoundEffectRange sound_effect_range_city = { 0x1A8, 0x1B1 };
-__declspec(section ".data") SoundEffectRange sound_effect_range_d1_enemy = { 0x2AA, 0x2ED };
-__declspec(section ".data") SoundEffectRange sound_effect_range_d1_env = { 0x2EE, 0x2FE };
-__declspec(section ".data") SoundEffectRange sound_effect_range_d2_enemy = { 0x310, 0x353 };
-__declspec(section ".data") SoundEffectRange sound_effect_range_d2_env = { 0x2FF, 0x30F };
-__declspec(section ".data") SoundEffectRange sound_effect_range_f_enemy = { 0x99, 0xCC };
-__declspec(section ".data") SoundEffectRange sound_effect_range_f_env = { 0xCD, 0xE6 };
-__declspec(section ".data") SoundEffectRange sound_effect_range_j_enemy = { 0x354, 0x39B };
-__declspec(section ".data") SoundEffectRange sound_effect_range_j_env = { 0x11B, 0x13E };
-__declspec(section ".data") SoundEffectRange sound_effect_range_m_enemy = { 0x1B2, 0x1D2 };
-__declspec(section ".data") SoundEffectRange sound_effect_range_m_env = { 0x1D3, 0x1EA };
-__declspec(section ".data") SoundEffectRange sound_effect_range_v1_enemy = { 0x3B6, 0x3FA };
-__declspec(section ".data") SoundEffectRange sound_effect_range_v1_env = { 0x3FB, 0x411 };
-__declspec(section ".data") SoundEffectRange sound_effect_range_v2_enemy = { 0x412, 0x451 };
-__declspec(section ".data") SoundEffectRange sound_effect_range_v2_env = { 0x452, 0x468 };
-__declspec(section ".data") SoundEffectRange sound_effect_range_w_enemy = { 0x469, 0x49E };
-__declspec(section ".data") SoundEffectRange sound_effect_range_w_env = { 0x49F, 0x4C3 };
-__declspec(section ".data") SoundEffectRange sound_effect_range_b81_enemy = { 0x5C0, 0x5F2 };
-__declspec(section ".data") SoundEffectRange sound_effect_range_b82_enemy = { 0x5F3, 0x622 };
-__declspec(section ".data") SoundEffectRange sound_effect_range_b5_enemy = { 0x4C4, 0x4D8 };
-__declspec(section ".data") SoundEffectRange sound_effect_range_b6_enemy = { 0x558, 0x56D };
-__declspec(section ".data") SoundEffectRange sound_effect_range_nb_enemy = { 0x592, 0x5BF };
-__declspec(section ".data") SoundEffectRange sound_effect_range_nb_env = { 0x56E, 0x591 };
-__declspec(section ".data") SoundEffectRange sound_effect_range_t_enemy = { 0x4FD, 0x557 };
-__declspec(section ".data") SoundEffectRange sound_effect_range_t_env = { 0x4D9, 0x4FC };
+SoundEffectRange sound_effect_range_player = { 0x0, 0x21 };
+SoundEffectRange sound_effect_range_weapon = { 0x22, 0x66 };
+SoundEffectRange sound_effect_range_technic = { 0x67, 0x98 };
+SoundEffectRange sound_effect_range_system = { 0xE7, 0x107 };
+SoundEffectRange sound_effect_range_a_enemy = { 0x20E, 0x24F };
+SoundEffectRange sound_effect_range_a_env = { 0x250, 0x26C };
+SoundEffectRange sound_effect_range_b1_enemy = { 0x108, 0x11A };
+SoundEffectRange sound_effect_range_b2_enemy = { 0x195, 0x1A7 };
+SoundEffectRange sound_effect_range_b3_enemy = { 0x1EB, 0x20D };
+SoundEffectRange sound_effect_range_b4_enemy = { 0x26D, 0x2A9 };
+SoundEffectRange sound_effect_range_b7_enemy = { 0x39C, 0x3B5 };
+SoundEffectRange sound_effect_range_c_enemy = { 0x13F, 0x176 };
+SoundEffectRange sound_effect_range_c_env = { 0x177, 0x194 };
+SoundEffectRange sound_effect_range_city = { 0x1A8, 0x1B1 };
+SoundEffectRange sound_effect_range_d1_enemy = { 0x2AA, 0x2ED };
+SoundEffectRange sound_effect_range_d1_env = { 0x2EE, 0x2FE };
+SoundEffectRange sound_effect_range_d2_enemy = { 0x310, 0x353 };
+SoundEffectRange sound_effect_range_d2_env = { 0x2FF, 0x30F };
+SoundEffectRange sound_effect_range_f_enemy = { 0x99, 0xCC };
+SoundEffectRange sound_effect_range_f_env = { 0xCD, 0xE6 };
+SoundEffectRange sound_effect_range_j_enemy = { 0x354, 0x39B };
+SoundEffectRange sound_effect_range_j_env = { 0x11B, 0x13E };
+SoundEffectRange sound_effect_range_m_enemy = { 0x1B2, 0x1D2 };
+SoundEffectRange sound_effect_range_m_env = { 0x1D3, 0x1EA };
+SoundEffectRange sound_effect_range_v1_enemy = { 0x3B6, 0x3FA };
+SoundEffectRange sound_effect_range_v1_env = { 0x3FB, 0x411 };
+SoundEffectRange sound_effect_range_v2_enemy = { 0x412, 0x451 };
+SoundEffectRange sound_effect_range_v2_env = { 0x452, 0x468 };
+SoundEffectRange sound_effect_range_w_enemy = { 0x469, 0x49E };
+SoundEffectRange sound_effect_range_w_env = { 0x49F, 0x4C3 };
+SoundEffectRange sound_effect_range_b81_enemy = { 0x5C0, 0x5F2 };
+SoundEffectRange sound_effect_range_b82_enemy = { 0x5F3, 0x622 };
+SoundEffectRange sound_effect_range_b5_enemy = { 0x4C4, 0x4D8 };
+SoundEffectRange sound_effect_range_b6_enemy = { 0x558, 0x56D };
+SoundEffectRange sound_effect_range_nb_enemy = { 0x592, 0x5BF };
+SoundEffectRange sound_effect_range_nb_env = { 0x56E, 0x591 };
+SoundEffectRange sound_effect_range_t_enemy = { 0x4FD, 0x557 };
+SoundEffectRange sound_effect_range_t_env = { 0x4D9, 0x4FC };
 
 SoundEffectRange *sound_effect_group_ranges[SOUND_EFFECT_GROUP_COUNT] = {
     &sound_effect_range_player,
@@ -190,23 +190,22 @@ u16 sound_bank_file_indices[SOUND_BANK_COUNT][4] = {
     { 144, 145, 146, 147 }, { 148, 149, 150, 151 },
 };
 
-__declspec(section ".data") s16 sound_bank_load_list_common[] = {
+s16 sound_bank_load_list_common[] = {
     SOUND_BANK_PLAYER, SOUND_BANK_WEAPON, SOUND_BANK_TECHNIC, SOUND_BANK_SYSTEM, -1,
 };
-__declspec(section ".data") s16 sound_bank_load_list_f_enemy_f_env[] = { SOUND_BANK_F_ENEMY, SOUND_BANK_F_ENV, -1 };
-__declspec(section ".data") s16 sound_bank_load_list_c_enemy_c_env[] = { SOUND_BANK_C_ENEMY, SOUND_BANK_C_ENV, -1 };
-__declspec(section ".data") s16 sound_bank_load_list_m_enemy_m_env[] = { SOUND_BANK_M_ENEMY, SOUND_BANK_M_ENV, -1 };
-__declspec(section ".data") s16 sound_bank_load_list_a_enemy_a_env[] = { SOUND_BANK_A_ENEMY, SOUND_BANK_A_ENV, -1 };
-__declspec(section ".data") s16 sound_bank_load_list_d1_enemy_d1_env[] = { SOUND_BANK_D1_ENEMY, SOUND_BANK_D1_ENV, -1 };
-__declspec(section ".data") s16 sound_bank_load_list_d2_enemy_d2_env[] = { SOUND_BANK_D2_ENEMY, SOUND_BANK_D2_ENV, -1 };
-__declspec(section ".data") s16 sound_bank_load_list_j_enemy_j_env[] = { SOUND_BANK_J_ENEMY, SOUND_BANK_J_ENV, -1 };
-__declspec(section ".data") s16 sound_bank_load_list_v1_enemy_v1_env[] = { SOUND_BANK_V1_ENEMY, SOUND_BANK_V1_ENV, -1 };
-__declspec(section ".data") s16 sound_bank_load_list_v2_enemy_v2_env[] = { SOUND_BANK_V2_ENEMY, SOUND_BANK_V2_ENV, -1 };
-__declspec(section ".data") s16 sound_bank_load_list_w_enemy_w_env[] = { SOUND_BANK_W_ENEMY, SOUND_BANK_W_ENV, -1 };
-__declspec(section ".data") s16 sound_bank_load_list_b81_enemy_b82_enemy[] = { SOUND_BANK_B81_ENEMY,
-                                                                               SOUND_BANK_B82_ENEMY, -1 };
-__declspec(section ".data") s16 sound_bank_load_list_nb_enemy_nb_env[] = { SOUND_BANK_NB_ENEMY, SOUND_BANK_NB_ENV, -1 };
-__declspec(section ".data") s16 sound_bank_load_list_t_enemy_t_env[] = { SOUND_BANK_T_ENEMY, SOUND_BANK_T_ENV, -1 };
+s16 sound_bank_load_list_f_enemy_f_env[] = { SOUND_BANK_F_ENEMY, SOUND_BANK_F_ENV, -1 };
+s16 sound_bank_load_list_c_enemy_c_env[] = { SOUND_BANK_C_ENEMY, SOUND_BANK_C_ENV, -1 };
+s16 sound_bank_load_list_m_enemy_m_env[] = { SOUND_BANK_M_ENEMY, SOUND_BANK_M_ENV, -1 };
+s16 sound_bank_load_list_a_enemy_a_env[] = { SOUND_BANK_A_ENEMY, SOUND_BANK_A_ENV, -1 };
+s16 sound_bank_load_list_d1_enemy_d1_env[] = { SOUND_BANK_D1_ENEMY, SOUND_BANK_D1_ENV, -1 };
+s16 sound_bank_load_list_d2_enemy_d2_env[] = { SOUND_BANK_D2_ENEMY, SOUND_BANK_D2_ENV, -1 };
+s16 sound_bank_load_list_j_enemy_j_env[] = { SOUND_BANK_J_ENEMY, SOUND_BANK_J_ENV, -1 };
+s16 sound_bank_load_list_v1_enemy_v1_env[] = { SOUND_BANK_V1_ENEMY, SOUND_BANK_V1_ENV, -1 };
+s16 sound_bank_load_list_v2_enemy_v2_env[] = { SOUND_BANK_V2_ENEMY, SOUND_BANK_V2_ENV, -1 };
+s16 sound_bank_load_list_w_enemy_w_env[] = { SOUND_BANK_W_ENEMY, SOUND_BANK_W_ENV, -1 };
+s16 sound_bank_load_list_b81_enemy_b82_enemy[] = { SOUND_BANK_B81_ENEMY, SOUND_BANK_B82_ENEMY, -1 };
+s16 sound_bank_load_list_nb_enemy_nb_env[] = { SOUND_BANK_NB_ENEMY, SOUND_BANK_NB_ENV, -1 };
+s16 sound_bank_load_list_t_enemy_t_env[] = { SOUND_BANK_T_ENEMY, SOUND_BANK_T_ENV, -1 };
 
 s16 *sound_bank_load_routes[SOUND_ROUTE_COUNT] = {
     sound_bank_load_list_common,          sound_bank_load_list_city,

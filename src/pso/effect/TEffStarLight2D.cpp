@@ -15,8 +15,6 @@
 const char *TEffStarLightChild::class_name = "TEffStarLightChild";
 const char *TEffStarLight2D::class_name = "TEffStarLight2D";
 
-__declspec(section ".rodata") NJS_ARGB star_light_2d_base_color = { 0.5f, 1.0f, 1.0f, 1.0f };
-
 TEffStarLightChild::TEffStarLightChild(NJS_POINT2 *from, NJS_POINT2 *to, TObject *parent, f32 width, f32 speed)
     : TObject(parent) {
     Vec direction;
@@ -249,7 +247,7 @@ void TEffStarLight2D_Base::run_task() {
 }
 
 void TEffStarLight2D_Base::render() {
-    NJS_ARGB color = star_light_2d_base_color;
+    NJS_ARGB color = { 0.5f, 1.0f, 1.0f, 1.0f };
     debug_draw_sphere(&position, &color, 2.0f);
 }
 

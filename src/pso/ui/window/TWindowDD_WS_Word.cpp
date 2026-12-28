@@ -27,7 +27,7 @@ TWindowDD_WS_WordLayout word_select_page_layout = {
     1,
     { LAYOUT_RECORD_TEXT, { 0.0f, 0.0f }, 0.2f, window_dd_color_white, 0x40, NULL },
 };
-__declspec(section ".data") NJS_POINT2 word_page_position = { word_page_x, word_page_y };
+NJS_POINT2 word_page_position = { word_page_x, word_page_y };
 WindowDescriptor word_select_page_descriptor = {
     { word_page_width, word_page_height },
     word_page_depth,

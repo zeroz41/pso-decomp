@@ -17,10 +17,6 @@ const SRankModelIds srank_weapon_model_ids = {
     { 0xAA, 0xAB, 0xAC, 0xAD, 0xAE, 0xAF, 0xB0, 0xB1, 0xB2, 0xB3, 0xB4, 0xB5, 0xB6, 0xB7, 0xB8 },
 };
 
-__declspec(section ".rodata") Vec weapon_light_direction = { 0.0f, 0.0f, 1.0f };
-
-__declspec(section ".rodata") NJS_ARGB weapon_light_color = { 1.0f, 0.8f, 0.8f, 1.0f };
-
 struct NJS_OBJECT;
 #include <string.h>
 #include "pso/item/WeaponAttribute.h"
@@ -1306,8 +1302,8 @@ void TItemWeapon::restore_action_type() {
 }
 
 void TItemWeapon::spawn_light_task() {
-    Vec direction = weapon_light_direction;
-    NJS_ARGB color = weapon_light_color;
+    Vec direction = { 0.0f, 0.0f, 1.0f };
+    NJS_ARGB color = { 1.0f, 0.8f, 0.8f, 1.0f };
     new TTecLight(0.2f, &color, &direction, 1, owner, tl_07);
 }
 

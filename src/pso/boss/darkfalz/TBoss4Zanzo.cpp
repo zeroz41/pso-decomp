@@ -99,7 +99,7 @@ static CollisionBody boss4_type2_collision_body_parts[1] = {
     { { 0.0f, 60.0f, 0.0f }, 40.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
 // clang-format on
-__declspec(section ".data") s32 boss4_zanzo_bml_index_table[2] = {
+s32 boss4_zanzo_bml_index_table[] = {
     0xb,
     0xa,
 };
@@ -124,7 +124,7 @@ static f32 boss4_type2_next_action_weights_b[3] = { 0.4f, 0.3f, 0.3f };
 static s32 boss4_type2_next_actions_b[3] = { TBoss4Type2::ACTION_JISIN, TBoss4Type2::ACTION_BEAM_L,
                                              TBoss4Type2::ACTION_BEAM_R };
 BishiSpawnOffset bishi_spawn_offset_table[3] = { { 0.0f, -12.5f }, { -10.75f, 6.25f }, { 10.75f, 6.25f } };
-__declspec(section ".data") s32 boss4_type2_attack_pattern_table[2] = { 6, 7 };
+s32 boss4_type2_attack_pattern_table[] = { 6, 7 };
 
 static const s32 boss4_type2_emitter_ids[2] = { 324, 325 };
 static const ModelNodeSpec boss4_type2_model_node_table[6] = {

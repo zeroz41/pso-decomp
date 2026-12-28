@@ -20,8 +20,5 @@ extern const Vec ending_player_positions_force[12];
 extern const EndingPlayerAngle ending_player_angles_force[12];
 extern const EndingLightColor player_light_color_argb_table[21];
 extern const Vec player_light_direction_color_table[12];
-extern Vec ending_player_start_position;
-extern Vec ending_camera_position;
-extern Vec ending_camera_direction;
 
 #endif

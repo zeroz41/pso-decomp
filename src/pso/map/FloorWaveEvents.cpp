@@ -34,8 +34,7 @@
 #include "pso/system/Difficulty.h"
 
 extern "C" {
-__declspec(section
-           ".data") FloorSceneFiles floor_map_set_city00[1] = { { floor_map_name_city00, floor_map_name_city00_00 } };
+FloorSceneFiles floor_map_set_city00[] = { { floor_map_name_city00, floor_map_name_city00_00 } };
 FloorSceneFiles floor_map_set_forest01[1] = { { floor_map_name_forest01, floor_map_name_forest01 } };
 FloorSceneFiles floor_map_set_forest02[1] = { { floor_map_name_forest02, floor_map_name_forest02 } };
 FloorSceneFiles floor_map_set_cave01[6] = {
@@ -80,12 +79,9 @@ FloorSceneFiles floor_map_set_ancient03[5] = { { floor_map_name_ancient03, floor
                                                { floor_map_name_ancient03, floor_map_name_ancient03_02 },
                                                { floor_map_name_ancient03, floor_map_name_ancient03_03 },
                                                { floor_map_name_ancient03, floor_map_name_ancient03_04 } };
-__declspec(section
-           ".data") FloorSceneFiles floor_map_set_boss01[1] = { { floor_map_name_boss01, floor_map_name_boss01 } };
-__declspec(section
-           ".data") FloorSceneFiles floor_map_set_boss02[1] = { { floor_map_name_boss02, floor_map_name_boss02 } };
-__declspec(section
-           ".data") FloorSceneFiles floor_map_set_boss03[1] = { { floor_map_name_boss03, floor_map_name_boss03 } };
+FloorSceneFiles floor_map_set_boss01[] = { { floor_map_name_boss01, floor_map_name_boss01 } };
+FloorSceneFiles floor_map_set_boss02[] = { { floor_map_name_boss02, floor_map_name_boss02 } };
+FloorSceneFiles floor_map_set_boss03[] = { { floor_map_name_boss03, floor_map_name_boss03 } };
 FloorSceneFiles floor_map_set_darkfalz00[1] = { { floor_map_name_darkfalz00, floor_map_name_darkfalz00 } };
 FloorSceneFiles floor_map_set_lobby_01[15] = { { floor_map_name_lobby_01, floor_map_name_lobby_01 },
                                                { floor_map_name_lobby_02, floor_map_name_lobby_02 },
@@ -108,8 +104,7 @@ FloorSceneFiles floor_map_set_vs01[3] = { { floor_map_name_vs01, floor_map_name_
 FloorSceneFiles floor_map_set_vs02[3] = { { floor_map_name_vs02, floor_map_name_vs02_00 },
                                           { floor_map_name_vs02, floor_map_name_vs02_01 },
                                           { floor_map_name_vs02, floor_map_name_vs02_02 } };
-__declspec(section
-           ".data") FloorSceneFiles floor_map_set_labo00[1] = { { floor_map_name_labo00, floor_map_name_labo00_00 } };
+FloorSceneFiles floor_map_set_labo00[] = { { floor_map_name_labo00, floor_map_name_labo00_00 } };
 FloorSceneFiles floor_map_set_space01[3] = { { floor_map_name_space01, floor_map_name_space01_00 },
                                              { floor_map_name_space01, floor_map_name_space01_01 },
                                              { floor_map_name_space01, floor_map_name_space01_02 } };
@@ -141,14 +136,10 @@ FloorSceneFiles floor_map_set_seabed01[3] = { { floor_map_name_seabed01, floor_m
 FloorSceneFiles floor_map_set_seabed02[3] = { { floor_map_name_seabed02, floor_map_name_seabed02_00 },
                                               { floor_map_name_seabed02, floor_map_name_seabed02_01 },
                                               { floor_map_name_seabed02, floor_map_name_seabed02_02 } };
-__declspec(section
-           ".data") FloorSceneFiles floor_map_set_boss05[1] = { { floor_map_name_boss05, floor_map_name_boss05 } };
-__declspec(section
-           ".data") FloorSceneFiles floor_map_set_boss06[1] = { { floor_map_name_boss06, floor_map_name_boss06 } };
-__declspec(section
-           ".data") FloorSceneFiles floor_map_set_boss07[1] = { { floor_map_name_boss07, floor_map_name_boss07 } };
-__declspec(section
-           ".data") FloorSceneFiles floor_map_set_boss08[1] = { { floor_map_name_boss08, floor_map_name_boss08 } };
+FloorSceneFiles floor_map_set_boss05[] = { { floor_map_name_boss05, floor_map_name_boss05 } };
+FloorSceneFiles floor_map_set_boss06[] = { { floor_map_name_boss06, floor_map_name_boss06 } };
+FloorSceneFiles floor_map_set_boss07[] = { { floor_map_name_boss07, floor_map_name_boss07 } };
+FloorSceneFiles floor_map_set_boss08[] = { { floor_map_name_boss08, floor_map_name_boss08 } };
 // {variant list, variant count} per area id: the normal maps.
 FloorSceneEntry normal_floor_scene_table[AREA_COUNT] = {
     { floor_map_set_city00, ARRAY_COUNT(floor_map_set_city00) },
@@ -233,12 +224,9 @@ FloorSceneFiles floor_map_set_aancient03[5] = { { floor_map_name_aancient03, flo
                                                 { floor_map_name_aancient03, floor_map_name_aancient03_02 },
                                                 { floor_map_name_aancient03, floor_map_name_aancient03_03 },
                                                 { floor_map_name_aancient03, floor_map_name_aancient03_04 } };
-__declspec(section
-           ".data") FloorSceneFiles floor_map_set_aboss01[1] = { { floor_map_name_aboss01, floor_map_name_aboss01 } };
-__declspec(section
-           ".data") FloorSceneFiles floor_map_set_aboss02[1] = { { floor_map_name_aboss02, floor_map_name_aboss02 } };
-__declspec(section
-           ".data") FloorSceneFiles floor_map_set_aboss03[1] = { { floor_map_name_aboss03, floor_map_name_aboss03 } };
+FloorSceneFiles floor_map_set_aboss01[] = { { floor_map_name_aboss01, floor_map_name_aboss01 } };
+FloorSceneFiles floor_map_set_aboss02[] = { { floor_map_name_aboss02, floor_map_name_aboss02 } };
+FloorSceneFiles floor_map_set_aboss03[] = { { floor_map_name_aboss03, floor_map_name_aboss03 } };
 }
 // The same per area id with the Ultimate maps (is_ult_map).
 FloorSceneEntry ult_floor_scene_table[AREA_COUNT] = {

@@ -228,8 +228,5 @@ struct SRankModelIds {
 };
 
 extern const SRankModelIds srank_weapon_model_ids;
-// The direction and colour of the light a weapon casts.
-extern Vec weapon_light_direction;
-extern NJS_ARGB weapon_light_color;
 
 #endif

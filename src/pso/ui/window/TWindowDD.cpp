@@ -349,10 +349,6 @@ TWindowDD::~TWindowDD() {
     close_all_windows();
 }
 
-void TWindowDD::copy_chat_entry(WordSelectMessage *body, WordSelectMessage *src) {
-    *body = *src;
-}
-
 void TWindowDD::run_task() {
     TWindowDD_WS_Word *cur;
     s32 done;
@@ -381,7 +377,7 @@ void TWindowDD::run_task() {
                 case 0:
                     play_sound();
                     finish_word_select();
-                    copy_chat_entry(output, &final_message);
+                    *output = final_message;
                     break;
                 case 1:
                     play_se();
@@ -419,7 +415,7 @@ void TWindowDD::run_task() {
                 dialog_state = WORD_SELECT_CONFIRMING;
                 mode_window->set_clamped_selection(word_windows[depth]->get_selected_row());
                 cur->disable_input();
-                copy_chat_entry(&final_message, &message);
+                final_message = message;
                 if (final_message.count > 0) {
                     final_message.count--;
                     refresh_word_select_message(&final_message);

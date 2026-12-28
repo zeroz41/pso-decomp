@@ -27,64 +27,25 @@ const char *sock_status_names[17] = {
     "API_NOBUF",     "API_BADOPT",      "API_dummy1",   "API_dummy2",      "API_GENERAL",
 };
 
-TUdpSocket::~TUdpSocket() {
-    close();
-}
-
-void TUdpSocket::recv() {
-    memset(m_packet_buffer, 0, sizeof(m_packet_buffer));
-    m_buffer_cleared = true;
-}
-
-short TUdpSocket::send(void *data, size_t size) {
-    NetworkAddress src;
-    NetworkAddress dst;
-    UdpSendOptions options;
-    send_buffs buffer;
-    u16 port;
-    dst.family = 4;
-    dst.ipv4 = m_dst_addr.addr;
-    get_local_ip_address((s32 *)&m_src_addr);
-    src.family = 4;
-    src.ipv4 = m_src_addr.addr;
-    options.family = 4;
-    options.ipv4[0] = 120;
-    options.ipv4[1] = 0;
-    options.ipv4[2] = 0;
-    buffer.buff = data;
-    buffer.len = size;
-    port = m_dst_port;
-    bswap_16(&port);
-    return udp_send(m_sock_fd, &src, &dst, port, &options, 1, &buffer);
-}
-
-short TUdpSocket::send(u8 *data) {
-    NetworkAddress src;
-    NetworkAddress dst;
-    UdpSendOptions options;
-    send_buffs buffer;
-    u16 port;
-    dst.family = 4;
-    dst.ipv4 = m_dst_addr.addr;
-    get_local_ip_address((s32 *)&m_src_addr);
-    src.family = 4;
-    src.ipv4 = m_src_addr.addr;
-    options.family = 4;
-    options.ipv4[0] = 120;
-    options.ipv4[1] = 0;
-    options.ipv4[2] = 0;
-    buffer.buff = data;
-    buffer.len = strlen((const char *)data);
-    port = m_dst_port;
-    bswap_16(&port);
-    return udp_send(m_sock_fd, &src, &dst, port, &options, 1, &buffer);
-}
-
-void TUdpSocket::close() {
-    if (m_sock_fd >= 1024) {
-        udp_close(m_sock_fd);
-        udp_socket_slots[m_sock_fd - 1024] = NULL;
+s16 TUdpSocket::handle_socket_event(s16 received, NetworkReceivePrefix *event) {
+    int slot = event->socket - 1024;
+    TUdpSocket *socket = udp_socket_slots[slot];
+    if (socket == NULL) {
+        return 1;
     }
+    if (received == 0) {
+        event->buf = socket->m_packet_buffer;
+        socket->m_event = *(UdpSocketEventRecord *)event;
+        event->len = 2048;
+    } else {
+        socket->m_buffer_cleared = false;
+        socket->m_buffer_offset = 0;
+        socket->m_size = event->len;
+        if (socket->m_callback != NULL) {
+            socket->m_callback(socket);
+        }
+    }
+    return 0;
 }
 
 int TUdpSocket::open() {
@@ -111,23 +72,62 @@ int TUdpSocket::open() {
     return m_sock_fd;
 }
 
-s16 TUdpSocket::handle_socket_event(s16 received, NetworkReceivePrefix *event) {
-    int slot = event->socket - 1024;
-    TUdpSocket *socket = udp_socket_slots[slot];
-    if (socket == NULL) {
-        return 1;
+void TUdpSocket::close() {
+    if (m_sock_fd >= 1024) {
+        udp_close(m_sock_fd);
+        udp_socket_slots[m_sock_fd - 1024] = NULL;
     }
-    if (received == 0) {
-        event->buf = socket->m_packet_buffer;
-        socket->m_event = *(UdpSocketEventRecord *)event;
-        event->len = 2048;
-    } else {
-        socket->m_buffer_cleared = false;
-        socket->m_buffer_offset = 0;
-        socket->m_size = event->len;
-        if (socket->m_callback != NULL) {
-            socket->m_callback(socket);
-        }
-    }
-    return 0;
+}
+
+short TUdpSocket::send(u8 *data) {
+    NetworkAddress src;
+    NetworkAddress dst;
+    UdpSendOptions options;
+    send_buffs buffer;
+    u16 port;
+    dst.family = 4;
+    dst.ipv4 = m_dst_addr.addr;
+    get_local_ip_address((s32 *)&m_src_addr);
+    src.family = 4;
+    src.ipv4 = m_src_addr.addr;
+    options.family = 4;
+    options.ipv4[0] = 120;
+    options.ipv4[1] = 0;
+    options.ipv4[2] = 0;
+    buffer.buff = data;
+    buffer.len = strlen((const char *)data);
+    port = m_dst_port;
+    bswap_16(&port);
+    return udp_send(m_sock_fd, &src, &dst, port, &options, 1, &buffer);
+}
+
+short TUdpSocket::send(void *data, size_t size) {
+    NetworkAddress src;
+    NetworkAddress dst;
+    UdpSendOptions options;
+    send_buffs buffer;
+    u16 port;
+    dst.family = 4;
+    dst.ipv4 = m_dst_addr.addr;
+    get_local_ip_address((s32 *)&m_src_addr);
+    src.family = 4;
+    src.ipv4 = m_src_addr.addr;
+    options.family = 4;
+    options.ipv4[0] = 120;
+    options.ipv4[1] = 0;
+    options.ipv4[2] = 0;
+    buffer.buff = data;
+    buffer.len = size;
+    port = m_dst_port;
+    bswap_16(&port);
+    return udp_send(m_sock_fd, &src, &dst, port, &options, 1, &buffer);
+}
+
+void TUdpSocket::recv() {
+    memset(m_packet_buffer, 0, sizeof(m_packet_buffer));
+    m_buffer_cleared = true;
+}
+
+TUdpSocket::~TUdpSocket() {
+    close();
 }

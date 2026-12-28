@@ -49,7 +49,6 @@ struct game_subcommand {
     void send();
     // Byte-swaps entity_id; a packet's own bswap calls it before it swaps its fields.
     void bswap_header();
-    game_subcommand &operator=(const game_subcommand &src);
 };
 
 // Sends a 6x subcommand to every client and runs it here too (TGameProtocol.cpp).
@@ -63,7 +62,6 @@ struct G_ClientIDHeader : game_subcommand {
     s32 is_local(u16 client);
     // The swap of a packet that has no fields of its own.
     void bswap();
-    G_ClientIDHeader &operator=(const G_ClientIDHeader &src);
 };
 
 // 6x05: a floor switch was set or cleared (TOKey's TU sends and handles it).

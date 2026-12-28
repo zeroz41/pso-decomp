@@ -6,6 +6,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/ui/window/TWindowItemString.h"
+#include "pso/ui/window/MessageTextWidth.h"
 #include "pso/ui/window/TextBuilder.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/ui/window/TWindowDD.h"
@@ -38,10 +39,6 @@ const char *challenge_result_labels[3] = {
     "Clear Time : ",
     "Death : ",
 };
-
-void measure_message_text_width_default(TWindowItemString *entry) {
-    entry->measure_text(1000000.0f);
-}
 
 TWindowChallengeResult::TWindowChallengeResult(const char *team_name, s32 clear_seconds, s32 death_count)
     : TWindowBase(&challenge_result_window_descriptor, 4, get_window_layout_position(63)) {

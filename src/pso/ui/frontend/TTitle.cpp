@@ -51,7 +51,7 @@ NJS_TEXNAME title_texture_entries[21] = {
     { (char *)"s256_1st_title06", 0, 0 },  { (char *)"s256_1st_title07", 0, 0 },  { (char *)"s256_1st_title08", 0, 0 },
 };
 
-__declspec(section ".data") NJS_TEXLIST title_texture_list = { title_texture_entries, 21 };
+NJS_TEXLIST title_texture_list = { title_texture_entries, 21 };
 
 FloorResourceCallbacks lobby_load_callback_table[4] = {
     { load_title_menu_resources, free_title_menu_resources },

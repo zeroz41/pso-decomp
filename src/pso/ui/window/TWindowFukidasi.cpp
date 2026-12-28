@@ -40,6 +40,7 @@
 #include <ginja/MatrixVector.h>
 #include <ginja/MatrixOps.h>
 #include "pso/ui/window/TWindowItemString.h"
+#include "pso/ui/window/MessageTextWidth.h"
 #include <ginja/MatrixReflect.h>
 #include "pso/math/Vec2Constants.h"
 #include "pso/system/StringHelpers.h"
@@ -479,14 +480,6 @@ void TWindowFukidasi::init_flags(s32 flags) {
         return;
     }
     this->balloon_flags &= ~0x2;
-}
-
-// Dead-stripped from the DOL: no code of it survives, only its literal (1e6,
-// pooled between set_text's 200 and init_flags's 60000). It measures a text entry
-// the way set_text does but without its 200 wrap width, using the
-// 1e6 "no limit" width draw_name_plate clips names with.
-void TWindowFukidasi::measure_text_unbounded(TWindowItemString *entry) {
-    entry->measure_text(1000000.0f);
 }
 
 void TWindowFukidasi::set_text(const char *str, s32 flags) {

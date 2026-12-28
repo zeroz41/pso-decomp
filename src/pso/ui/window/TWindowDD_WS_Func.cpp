@@ -10,7 +10,7 @@
 #include <ginja/ScreenQuadDraw.h>
 #include "pso/ui/window/TWindowDD_WordSelect.h"
 
-__declspec(section ".data") NJS_POINT2 dd_ws_func_window_position = { mode_window_x, mode_window_y };
+NJS_POINT2 dd_ws_func_window_position = { mode_window_x, mode_window_y };
 WindowDescriptor dd_ws_func_window_placement = {
     { mode_window_placement_x, mode_window_placement_y }, mode_window_depth, NULL, 3
 };

@@ -292,9 +292,8 @@ void TBoss6Demo20_TYPE2_APPEAR::draw_model_12() {
 }
 
 // The particle origin, 50 above the appearance origin.
-__declspec(section ".data") Vec boss6_type2_appear_offset_particle_origin = { boss6_type2_appear_origin.x,
-                                                                              50.0f + boss6_type2_appear_origin.y,
-                                                                              boss6_type2_appear_origin.z };
+Vec boss6_type2_appear_offset_particle_origin = { boss6_type2_appear_origin.x, 50.0f + boss6_type2_appear_origin.y,
+                                                  boss6_type2_appear_origin.z };
 extern "C" {
 __declspec(section ".data") s32 boss6_type2_appear_motion_indices[2] = { 31, 33 };
 __declspec(section ".sdata") AppearanceClassTag boss6_type2_appear_name_tag = { TBoss6Demo20_TYPE2_APPEAR::class_name,

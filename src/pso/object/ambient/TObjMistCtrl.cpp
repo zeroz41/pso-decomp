@@ -14,9 +14,6 @@
 #include <ginja/MatrixVector.h>
 #include <ginja/MatrixOps.h>
 
-// Where the mist sits relative to the camera: straight ahead along its view axis.
-extern Vec mist_camera_forward;
-
 const char *TObjMistCtrl::class_name = "TObjMistCtrl";
 
 TObjMistCtrl::TObjMistCtrl(TObject *parent, ObjectSetData *set_data) : TObjBase(parent) {
@@ -40,7 +37,7 @@ void TObjMistCtrl::run_task() {
 
 // Keeps the mist particles 60 units in front of the camera.
 void TObjMistCtrl::follow_camera() {
-    Vec v = mist_camera_forward;
+    Vec v = { 0, 0, -1.0f };
     push_matrix_from(identity_matrix);
     rotate_matrix_zyx(0, camera_ctrl_instance->pitch, camera_ctrl_instance->yaw, camera_ctrl_instance->roll);
     rotate_vector_by_matrix(0, &v, &v);
@@ -59,5 +56,3 @@ void TObjMistCtrl::follow_camera() {
 TObjMistCtrl *TObjMistCtrl::create(TObject *parent, ObjectSetData *set_data) {
     return new TObjMistCtrl(parent, set_data);
 }
-
-__declspec(section ".rodata") Vec mist_camera_forward = { 0, 0, -1.0f };

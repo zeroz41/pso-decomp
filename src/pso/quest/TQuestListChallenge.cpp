@@ -24,11 +24,11 @@ s32 lbl_805D64A8;
 s32 lbl_805D64AC;
 TQuestListChallenge *quest_list_challenge_active_instance;
 
-extern __declspec(section ".rodata") const QuestListStageEntry quest_list_challenge2_stage_table[5];
-extern __declspec(section ".rodata") const QuestListStageEntry quest_list_challenge_stage_table[9];
-extern __declspec(section ".rodata") const QuestListStageEntry quest_list_battle_stage_table[8];
+extern const QuestListStageEntry quest_list_challenge2_stage_table[5];
+extern const QuestListStageEntry quest_list_challenge_stage_table[9];
+extern const QuestListStageEntry quest_list_battle_stage_table[8];
 extern const char *quest_list_challenge_name;
-extern __declspec(section ".rodata") const ChallengeWindowExtentResource quest_list_challenge_window_extent[1];
+extern const ChallengeWindowExtentResource quest_list_challenge_window_extent[1];
 }
 
 void reset_globals2(void) {

@@ -154,15 +154,20 @@ TObjMotionAction gibon_u_action_table[17] = {
 };
 const char *bm5_gibon_u_class_name = "TObjEneBm5GibonU";
 const NpcAnimationBinding bm5_gibon_u_spawn_params = { NULL, gibon_u_action_table, 0, 1, 17 };
-__declspec(section ".data") player_stats *gibon_stats_params[2];
-__declspec(section ".data") AttackParams *gibon_attack_params[2];
-__declspec(section ".data") ActorParamBlock *gibon_resistance_params[2];
-__declspec(section ".data") u8 *gibon_battle_movement_params[2];
-__declspec(section ".data") f32 bm5_gibon_u_zero_vector[3]; // zeroed by the resource loader, never read
+extern player_stats *gibon_stats_params[];
+player_stats *gibon_stats_params[2];
+extern AttackParams *gibon_attack_params[];
+AttackParams *gibon_attack_params[2];
+extern ActorParamBlock *gibon_resistance_params[];
+ActorParamBlock *gibon_resistance_params[2];
+extern u8 *gibon_battle_movement_params[];
+u8 *gibon_battle_movement_params[2];
+extern f32 bm5_gibon_u_zero_vector[];
+f32 bm5_gibon_u_zero_vector[3]; // zeroed by the resource loader, never read
 }
 
-__declspec(section ".data") TObjEneBm5GibonUList bm5_gibon_u_pack_member_list;
-__declspec(section ".data") TObjEneBm5GibonUList bm5_gibon_u_instance_list;
+TObjEneBm5GibonUList bm5_gibon_u_pack_member_list;
+TObjEneBm5GibonUList bm5_gibon_u_instance_list;
 
 extern "C" {
 s32 bm5_gibon_u_render_node_index;

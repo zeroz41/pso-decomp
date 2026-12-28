@@ -194,8 +194,6 @@ const char *TBoss4DarkFalz::name = "TBoss4DarkFalz";
 
 // Read-only start positions (.rodata) of the two functions that copy them. Declared const, the visible
 // definition lets CodeWarrior hoist the copy above the stmw in both users, so they are placed explicitly.
-__declspec(section ".rodata") Vec dark_falz_player_ring_center_origin = { 0.0f, 10.0f, 0.0f };
-__declspec(section ".rodata") Vec dark_falz_player_ring_center = { 10000.0f, 10.0f, 0.0f };
 
 Vec dark_falz_zako_ring_origin_vec = { 0.0f, -13.0f, 0.0f };
 
@@ -436,7 +434,7 @@ void TBoss4DarkFalz::end_player_camera_pans() {
 }
 
 void TBoss4DarkFalz::place_players_for_demo() {
-    Vec base = dark_falz_player_ring_center_origin;
+    Vec base = { 0.0f, 10.0f, 0.0f };
     s32 rate = calc_rate_from_field();
     s32 ang = rate / 2;
     s32 i;
@@ -460,7 +458,7 @@ void TBoss4DarkFalz::place_players_for_demo() {
 }
 
 void TBoss4DarkFalz::place_players_on_ring() {
-    Vec base = dark_falz_player_ring_center;
+    Vec base = { 10000.0f, 10.0f, 0.0f };
     s32 rate = calc_rate_from_field();
     s32 ang = 0;
     s32 i;

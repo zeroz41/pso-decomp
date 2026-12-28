@@ -36,18 +36,6 @@ inline void G_ClientIDHeader::bswap() {
     bswap_header();
 }
 
-inline G_ClientIDHeader &G_ClientIDHeader::operator=(const G_ClientIDHeader &src) {
-    game_subcommand::operator=(src);
-    return *this;
-}
-
-inline game_subcommand &game_subcommand::operator=(const game_subcommand &src) {
-    subcommand = src.subcommand;
-    size = src.size;
-    entity_id = src.entity_id;
-    return *this;
-}
-
 inline void G_LevelUpAllTechniques_6x9B::init() {
     num_levels = 0;
     unused[0] = 0;

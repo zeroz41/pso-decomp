@@ -228,10 +228,8 @@ TAdSystemFileCheckGCState system_file_check_state_table[TAdSystemFileCheckGC::ST
     { &TAdSystemFileCheckGC::enter_open_time_set, &TAdSystemFileCheckGC::update_open_time_set },
     { &TAdSystemFileCheckGC::enter_switch_language, &TAdSystemFileCheckGC::update_switch_language },
 };
-__declspec(section
-           ".data") f32 system_file_check_window_extent[2] = { 0.5f * (640.0f - system_file_check_window_size[0]),
-                                                               70.0f };
-__declspec(section ".data") NJS_POINT2 system_file_check_menu_pos = {
+f32 system_file_check_window_extent[] = { 0.5f * (640.0f - system_file_check_window_size[0]), 70.0f };
+NJS_POINT2 system_file_check_menu_pos = {
     20.0f + system_file_check_window_extent[0],
     10.0f + (system_file_check_window_extent[1] + system_file_check_window_size[1]),
 };

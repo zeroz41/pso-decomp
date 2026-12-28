@@ -61,19 +61,19 @@ SceneNameIndex scene_format_dispatch_tables[] = {
     { "fmt2", 1 },
     { NULL, -1 },
 };
-__declspec(section ".rodata") u32 indirect_sampler_table[3] = { 0, 1, 2 };
-__declspec(section ".rodata") u8 indirect_scale_table[8] = { 0, 1, 2, 3, 4, 0, 0, 0 };
-__declspec(section ".rodata") s32 boss_area_id_table[] = {
+static const u32 indirect_sampler_table[3] = { 0, 1, 2 };
+static const u8 indirect_scale_table[8] = { 0, 1, 2, 3, 4, 0, 0, 0 };
+static const s32 boss_area_id_table[] = {
     AREA_DRAGON,    AREA_DE_ROL_LE,  AREA_VOL_OPT, AREA_DARK_FALZ, AREA_GAL_GRYPHON, AREA_OLGA_FLOW,
     AREA_BARBA_RAY, AREA_GOL_DRAGON, -1,
 };
 const char *TScene::class_name = "TScene";
 // The unrotated view axis of each culling pass; the camera yaw turns it into the view direction.
-__declspec(section ".rodata") Vec map_radius_cull_view_axis = { 0.0f, 0.0f, -1.0f };
-__declspec(section ".rodata") Vec section_cull_view_axis = { 0.0f, 0.0f, -1.0f };
-__declspec(section ".rodata") Vec room_visibility_view_axis = { 0.0f, 0.0f, -1.0f };
-__declspec(section ".rodata") s32 item_disabled_area_table[] = { AREA_PIONEER2_EP1, AREA_LOBBY, AREA_PIONEER2_EP2, -1 };
-__declspec(section ".rodata") GroupSelectionAreaList group_selection_area_id_table = { {
+static const Vec map_radius_cull_view_axis = { 0.0f, 0.0f, -1.0f };
+static const Vec section_cull_view_axis = { 0.0f, 0.0f, -1.0f };
+static const Vec room_visibility_view_axis = { 0.0f, 0.0f, -1.0f };
+static const s32 item_disabled_area_table[] = { AREA_PIONEER2_EP1, AREA_LOBBY, AREA_PIONEER2_EP2, -1 };
+static const GroupSelectionAreaList group_selection_area_id_table = { {
     AREA_CENTRAL_CONTROL_AREA,
     AREA_JUNGLE_NORTH,
     AREA_JUNGLE_EAST,
@@ -83,7 +83,7 @@ __declspec(section ".rodata") GroupSelectionAreaList group_selection_area_id_tab
     AREA_TOWER,
     -1,
 } };
-__declspec(section ".rodata") SurfaceAreaTable player_auxiliary_surface_flag_table = { {
+static const SurfaceAreaTable player_auxiliary_surface_flag_table = { {
     0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 1, 1, 0, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
 } };
 

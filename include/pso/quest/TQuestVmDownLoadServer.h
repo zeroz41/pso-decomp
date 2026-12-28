@@ -129,7 +129,7 @@ void *alloc(u32 size);
 
 // The two seeds of the download cipher; a quest saved to a memory card is
 // encrypted with the console's serial number in both.
-extern __declspec(section ".data") u32 download_rng_seed_pair[2];
+extern u32 download_rng_seed_pair[];
 
 void seed_download_rng(s32 seed);
 

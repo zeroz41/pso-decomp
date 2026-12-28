@@ -129,7 +129,7 @@ const ModelNodePositionEntry *boss4_type3_effect_desc_ptr_table[3] = {
     boss4_type3_wing_node_captures,
     boss4_type3_wing_node_captures,
 };
-__declspec(section ".data") s32 boss4_type3_run_task_params[2] = { 0x34, 0x35 };
+s32 boss4_type3_run_task_params[] = { 0x34, 0x35 };
 Vec boss4_type3_zero_vec = { 0.0f, 0.0f, 0.0f };
 Vec boss4_type3_default_position = { 10000.0f, -10.0f, 0.0f };
 Vec boss4_type3_interp_origin_vec = { 10000.0f, 300.0f, 0.0f };

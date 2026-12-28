@@ -78,11 +78,16 @@ extern char music_slot_entries[2][32];
 void *bgm_stream_buffers[32];
 extern const char *bgm_stream_files[];
 
-__declspec(section ".data") s32 music_slot_cues[2];
-__declspec(section ".data") s32 music_slot_progress[2];
-__declspec(section ".data") s32 music_slot_sample_counts[2];
-__declspec(section ".data") f32 music_fade_volumes[2];
-__declspec(section ".data") char music_slot_entries[2][32];
+extern s32 music_slot_cues[];
+s32 music_slot_cues[2];
+extern s32 music_slot_progress[];
+s32 music_slot_progress[2];
+extern s32 music_slot_sample_counts[];
+s32 music_slot_sample_counts[2];
+extern f32 music_fade_volumes[];
+f32 music_fade_volumes[2];
+extern char music_slot_entries[][32];
+char music_slot_entries[2][32];
 u8 music_afs_work_buffer[536];
 
 extern TLoadCtrlProgram *music_programs[];

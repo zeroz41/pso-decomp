@@ -90,11 +90,11 @@ BmlResourceDescriptor slime_pair_resource_descriptor = {
     "bm4_ps_ma_body.bml", slime_model_name_ptr_table, bm4_ps_ma_body_motion_names, 6, 14,
 };
 const char *slime_name = "TObjEneSlime";
-__declspec(section ".data") const char *slime_debug_label_table[2] = {
+const char *slime_debug_label_table[] = {
     "BLUE",
     "RED",
 };
-__declspec(section ".data") s32 slime_model_index_by_type[2] = {
+s32 slime_model_index_by_type[] = {
     0x4,
     0x5,
 };
@@ -132,23 +132,23 @@ static SlimeOneState slime_one_state_table[TObjEneSlimeOne::STATE_COUNT] = {
     { &TObjEneSlimeOne::enter_death, &TObjEneSlimeOne::update_death },
     { &TObjEneSlimeOne::enter_launched, &TObjEneSlimeOne::update_launched },
 };
-__declspec(section ".data") s32 slime_one_model_by_variant[2] = {
+s32 slime_one_model_by_variant[] = {
     0x0,
     0x2,
 };
-__declspec(section ".data") s32 slime_tail_attack_id_pair[2] = {
+s32 slime_tail_attack_id_pair[] = {
     0x4,
     0x5,
 };
-__declspec(section ".data") s32 slime_attack_param_by_variant[2] = {
+s32 slime_attack_param_by_variant[] = {
     48,
     52,
 };
-__declspec(section ".data") s32 slime_tail_model_by_variant[2] = {
+s32 slime_tail_model_by_variant[] = {
     1,
     3,
 };
-__declspec(section ".data") s32 slime_tail_attack_param_ids[2] = {
+s32 slime_tail_attack_param_ids[] = {
     48,
     52,
 };

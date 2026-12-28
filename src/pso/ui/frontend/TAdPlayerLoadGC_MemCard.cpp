@@ -28,8 +28,6 @@ void *banner_file_buf;
 s32 memcard_file_size;
 s32 card_result_code;
 int card_wait_state;
-const CardBannerFileNames memory_card_banner_filenames = { { "vms_sys.tp", "vms_icon1.tp", "vms_icon2.tp",
-                                                             "vms_down.tp", "vms_capt.tp", "vms_net.tp" } };
 extern u8 *memcard_work_areas[];
 extern CARDFileInfo memcard_file_info;
 extern CARDStat memcard_file_status;
@@ -285,7 +283,7 @@ void free_banner_buffers(void) {
 }
 
 void TAdPlayerLoadGC::load_banner_files() {
-    CardBannerFileNames names = memory_card_banner_filenames;
+    const char *names[6] = { "vms_sys.tp", "vms_icon1.tp", "vms_icon2.tp", "vms_down.tp", "vms_capt.tp", "vms_net.tp" };
     const char *path = "pso_bana_f.tp";
     s32 i;
     for (i = 0; i < ARRAY_COUNT(banner_buffers); i++) {
@@ -306,7 +304,7 @@ void TAdPlayerLoadGC::load_banner_files() {
         return;
     }
     for (i = 0; i < ARRAY_COUNT(banner_buffers); i++) {
-        if (read_disc_file(names.p[i], banner_buffers[i]) <= 0) {
+        if (read_disc_file(names[i], banner_buffers[i]) <= 0) {
             return;
         }
     }

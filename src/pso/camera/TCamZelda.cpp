@@ -28,8 +28,6 @@
 #include "pso/object/base/EntityId.h"
 
 // Eye offsets behind the actor that init_pose and reset_to_actor turn by its facing.
-__declspec(section ".rodata") Vec follow_camera_init_eye_offset = { 0.0f, 0.0f, 45.42f };
-__declspec(section ".rodata") Vec follow_camera_reset_eye_offset = { 0.0f, 0.0f, 45.42f };
 
 #include <stddef.h>
 #include "pso/ui/window/TWindowCtrl.h"
@@ -251,7 +249,7 @@ TCamera *TCamZelda::create() {
 }
 
 void TCamZelda::init_pose() {
-    Vec v = follow_camera_init_eye_offset;
+    Vec v = { 0.0f, 0.0f, 45.42f };
     TObjPlayer *player = get_player_by_client_id(local_client_id);
     s32 area = get_current_floor_area();
     if (player != NULL) {
@@ -298,7 +296,7 @@ void TCamZelda::init_pose() {
 void TCamZelda::apply_camera_params(s32) {}
 
 void TCamZelda::reset_to_actor(TObjPlayer *actor) {
-    Vec v = follow_camera_reset_eye_offset;
+    Vec v = { 0.0f, 0.0f, 45.42f };
     Vec d;
     CsnHit *hit;
     if (actor != NULL) {

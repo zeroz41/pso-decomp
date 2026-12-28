@@ -147,7 +147,7 @@ const TObjMotionAction *lobby_female_action_tables[19] = {
     lobby_female_actions, lobby_female_actions, lobby_female_actions, lobby_female_actions, lobby_female_actions,
     lobby_female_actions, lobby_female_actions, lobby_female_actions, lobby_female_actions,
 };
-__declspec(section ".data") const TObjMotionAction **lobby_action_tables[2] = {
+const TObjMotionAction **lobby_action_tables[] = {
     lobby_male_action_tables,
     lobby_female_action_tables,
 };
@@ -165,7 +165,7 @@ const s32 *lobby_female_motion_file_tables[19] = {
     lobby_female_motion_files, lobby_female_motion_files, lobby_female_motion_files, lobby_female_motion_files,
     lobby_female_motion_files, lobby_female_motion_files, lobby_female_motion_files,
 };
-__declspec(section ".data") const s32 **town_player_motion_clip_index_tables[2] = {
+const s32 **town_player_motion_clip_index_tables[] = {
     lobby_male_motion_file_tables,
     lobby_female_motion_file_tables,
 };

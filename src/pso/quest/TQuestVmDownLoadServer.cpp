@@ -67,7 +67,7 @@ QuestDownloadRecord quest_download_file_slot;
 QuestDownloadRecord quest_download_file_info;
 QuestDownloadRecord quest_download_file_header;
 SubtractiveRng quest_download_cipher_state;
-__declspec(section ".data") u32 download_rng_seed_pair[2];
+u32 download_rng_seed_pair[2];
 s32 calc_download_crc32(void *data, s32 size);
 
 void TQuestVmDownLoadServer::reset_download_state() {

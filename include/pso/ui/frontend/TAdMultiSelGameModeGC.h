@@ -81,14 +81,6 @@ struct Float2 {
     f32 v[2];
 };
 
-typedef struct Point3 {
-    NJS_POINT2 p[3];
-} Point3;
-
-typedef struct Int3 {
-    s32 v[3];
-} Int3;
-
 inline s32 max_difficulty_level_stub(void) {
     return S32_MAX;
 }

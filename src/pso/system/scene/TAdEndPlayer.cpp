@@ -59,10 +59,6 @@ const Vec player_light_direction_color_table[12] = {
     { -0.235111f, 0.493468f, 0.837384f }, { -0.029589f, 0.125681f, 0.991629f }, { -0.033862f, 0.483642f, 0.874611f },
 };
 
-__declspec(section ".rodata") Vec ending_player_start_position = { -2000.0f, 0.0f, 0.0f };
-__declspec(section ".rodata") Vec ending_camera_position = { 0.0f, 0.0f, 71.593f };
-__declspec(section ".rodata") Vec ending_camera_direction = { 0.0f, 0.0f, -1.0f };
-
 TObjEndingPlayer *ending_player;
 s8 player_light_index;
 player_class_type ending_player_class_type;
@@ -71,7 +67,7 @@ TAdEndPlayer::TAdEndPlayer(TObject *parent) : TObject(parent) {
     TItemData item;
 
     player_light_index = 0;
-    Vec position = ending_player_start_position;
+    Vec position = { -2000.0f, 0.0f, 0.0f };
     ending_player = TObjEndingPlayer::create(TAdSinglePlyChrSelectGC::get_char_index(0xFFFF));
     ending_player->set_position_from(&position);
     item.init();
@@ -101,8 +97,8 @@ void TAdEndPlayer::set_picture(s32 picture) {
 
 void TAdEndPlayer::set_camera() {
     CameraParams camera;
-    Vec position = ending_camera_position;
-    Vec direction = ending_camera_direction;
+    Vec position = { 0.0f, 0.0f, 71.593f };
+    Vec direction = { 0.0f, 0.0f, -1.0f };
 
     activate_camera_mode(CAMERA_MODE_FIXED);
     VecCopy(&camera.position, &position);

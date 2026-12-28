@@ -78,7 +78,7 @@ s32 creation_menu_modes_1[6] = { CM_MAIN_MENU_ENTRY_HEAD,       CM_MAIN_MENU_ENT
                                  CM_MAIN_MENU_ENTRY_PROPORTION, CM_MAIN_MENU_ENTRY_NAME,
                                  CM_MAIN_MENU_ENTRY_AUTO,       CM_MAIN_MENU_ENTRY_CONFIRM };
 
-__declspec(section ".data") s32 creation_menu_modes_2[2] = { CM_MAIN_MENU_ENTRY_NAME, CM_MAIN_MENU_ENTRY_CONFIRM };
+s32 creation_menu_modes_2[] = { CM_MAIN_MENU_ENTRY_NAME, CM_MAIN_MENU_ENTRY_CONFIRM };
 
 s32 creation_menu_modes_3[3] = { CM_MAIN_MENU_ENTRY_HAIR, CM_MAIN_MENU_ENTRY_COSTUME, CM_MAIN_MENU_ENTRY_CONFIRM };
 
@@ -987,7 +987,7 @@ void TObjCMAssignMenu::calc_grid_layout() {
     }
 }
 
-__declspec(section ".data") vec2f char_creation_assign_title_position[1] = { { 56.0f, 146.0f } };
+vec2f char_creation_assign_title_position[] = { { 56.0f, 146.0f } };
 
 const f32 char_creation_assign_menu_tab_positions[10] = {
     206.0f, 219.0f, 243.0f, 271.0f, 271.0f, 284.0f, 297.0f, 323.0f, 347.0f, 347.0f,
@@ -1842,7 +1842,7 @@ void TObjCMName::run_task() {
     }
 }
 
-__declspec(section ".data") vec2f creation_name_panel_position[1] = { { 95.0f, 124.0f } };
+vec2f creation_name_panel_position[] = { { 95.0f, 124.0f } };
 
 #pragma fp_contract on
 

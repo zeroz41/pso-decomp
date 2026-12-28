@@ -153,4 +153,4 @@ void TAdLoadQuestLineGC::draw_color_quad(f32 *coords, s32 color) {
     draw_polygon_2d(poly, 4, 3, -1.0f);
 }
 
-TAdLoadQuestLineGC *ad_load_quest_line_instances[2] = { NULL, NULL };
+TAdLoadQuestLineGC *ad_load_quest_line_instances[] = { NULL, NULL };

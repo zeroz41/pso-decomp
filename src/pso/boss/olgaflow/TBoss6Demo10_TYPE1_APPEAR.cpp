@@ -23,11 +23,11 @@
 #include "AngleUnits.h"
 
 extern "C" {
-extern Vec boss6_type1_appear_origin;
-extern ModelNodePositionEntry boss6_type1_appear_node_desc[];
-extern Boss6StripDesc boss6_type1_appear_model_node_descriptors[];
-extern Angle3 boss6_type1_appear_camera_angles;
-extern CameraPlayback boss6_type1_appear_camera_script;
+extern const Vec boss6_type1_appear_origin;
+extern const ModelNodePositionEntry boss6_type1_appear_node_desc[];
+extern const Boss6StripDesc boss6_type1_appear_model_node_descriptors[];
+extern const Angle3 boss6_type1_appear_camera_angles;
+extern const CameraPlayback boss6_type1_appear_camera_script;
 extern s32 boss6_type1_appear_motion_indices[];
 extern AppearanceClassTag boss6_type1_appear_name_tag;
 }
@@ -161,9 +161,9 @@ void TBoss6Demo10_TYPE1_APPEAR::draw_parts() {
 }
 
 __declspec(section ".sdata") AppearanceClassTag boss6_type1_appear_name_tag = { "TBoss6Demo10_TYPE1_APPEAR", 0 };
-__declspec(section ".rodata") Vec boss6_type1_appear_origin = { 0.0f, 25.0f, 75.0f };
-__declspec(section ".rodata") ModelNodePositionEntry boss6_type1_appear_node_desc[] = { { 0 }, { -1 } };
-__declspec(section ".rodata") Boss6StripDesc boss6_type1_appear_model_node_descriptors[] = { { 3, 1, 0 }, { 6, 1, 0 } };
-__declspec(section ".rodata") Angle3 boss6_type1_appear_camera_angles = { 0, 0, 0 };
-__declspec(section ".rodata") CameraPlayback boss6_type1_appear_camera_script = { 1, 2, 0, 0.0f, 0.7f };
+const Vec boss6_type1_appear_origin = { 0.0f, 25.0f, 75.0f };
+const ModelNodePositionEntry boss6_type1_appear_node_desc[] = { { 0 }, { -1 } };
+const Boss6StripDesc boss6_type1_appear_model_node_descriptors[] = { { 3, 1, 0 }, { 6, 1, 0 } };
+const Angle3 boss6_type1_appear_camera_angles = { 0, 0, 0 };
+const CameraPlayback boss6_type1_appear_camera_script = { 1, 2, 0, 0.0f, 0.7f };
 s32 boss6_type1_appear_motion_indices[] = { 35, 36 };

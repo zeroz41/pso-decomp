@@ -49,7 +49,7 @@ BmlResourceDescriptor wreck_ancient_resource_descriptor = {
 const char *wreck_ancient_name = "TOWreckAncient";
 
 // One sphere per wreck model: the subclass passes its model's entry (TOWreckAncient02/03 use it too).
-__declspec(section ".data") const CollisionBody TOWreckAncient::collision_body_templates[7] = {
+CollisionBody TOWreckAncient::collision_body_templates[7] = {
     { { 0.0f, 0.0f, 0.0f }, 20.0f, 0.0f, 0, 0x10003 }, { { 0.0f, 0.0f, 0.0f }, 12.0f, 0.0f, 0, 0x10003 },
     { { 0.0f, 0.0f, 0.0f }, 30.0f, 0.0f, 0, 0x10003 }, { { 0.0f, 0.0f, 0.0f }, 17.0f, 0.0f, 0, 0x10003 },
     { { 0.0f, 0.0f, 0.0f }, 23.0f, 0.0f, 0, 0x10003 }, { { 0.0f, 0.0f, 0.0f }, 18.0f, 0.0f, 0, 0x10003 },
