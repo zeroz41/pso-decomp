@@ -38,6 +38,7 @@
 #include "pso/player/TPlyItem.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/system/GameModeQueries.h"
+#include "pso/item/TItemInline.h"
 
 int get_shop_value() {
     return item_appraisal_score;

@@ -1,9 +1,14 @@
 #ifndef PSO_SYSTEM_DATA_FLAGWORDINLINE_H
 #define PSO_SYSTEM_DATA_FLAGWORDINLINE_H
 
-// FlagWord's and PacketVelocityXZ's members, defined inline for the player files that include this header.
+// FlagWord's and PacketVelocityXZ's members, defined inline for the files that include this header.
 
-SHARED_INLINE s32 FlagWord::get_bits() {
+#include "pso/system/byteswap.h"
+#include "pso/system/data/FlagWord.h"
+#include "pso/network/protocol/subcmd_6x.h"
+#include "pso/network/protocol/protocol_types.h"
+
+inline s32 FlagWord::get_bits() {
     return bits;
 }
 
@@ -23,7 +28,7 @@ SHARED_INLINE s32 FlagWord::test_flags_any(u32 mask) {
     return (bits & mask) != 0;
 }
 
-SHARED_INLINE void FlagWord::clear(u32 mask) {
+inline void FlagWord::clear(u32 mask) {
     bits &= ~mask;
 }
 
@@ -36,7 +41,7 @@ inline void PacketVelocityXZ::bswap() {
     bswap_32((u32 *)&xz[1]);
 }
 
-SHARED_INLINE void VectorXZF::bswap() {
+inline void VectorXZF::bswap() {
     bswap_32((u32 *)&x);
     bswap_32((u32 *)&z);
 }

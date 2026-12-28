@@ -81,4 +81,6 @@ void split_capped_value(u8 level, u8 *capped, u8 *overflow);
 
 s32 is_invalid_slot(u8 level);
 
+#include "pso/player/PlayerTechniqueStateInline.h"
+
 #endif

@@ -3,6 +3,7 @@
 #include "pso/item/TItemObjRecovery.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/item/TItem.h"
+#include "pso/item/TItemInline.h"
 
 TItem *TItemObjRecovery::create(TItemData *item) {
     if (item != NULL) {

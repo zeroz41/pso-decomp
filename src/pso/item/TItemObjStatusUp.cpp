@@ -7,6 +7,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/item/TItem.h"
 #include "pso/item/ItemType.h"
+#include "pso/item/TItemInline.h"
 
 TItem *TItemObjStatusUp::create(TItemData *item) {
     if (item != NULL) {

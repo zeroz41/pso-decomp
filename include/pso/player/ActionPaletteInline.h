@@ -1,9 +1,12 @@
 #ifndef PSO_PLAYER_ACTIONPALETTEINLINE_H
 #define PSO_PLAYER_ACTIONPALETTEINLINE_H
 
-// ActionPalette's, TPlyDispConfig's and CapturedTargetList's members, defined inline for the player files that include this header.
+// ActionPalette's, TPlyDispConfig's and CapturedTargetList's inline members, included at the end of TPlyDispConfig.h.
 
-SHARED_INLINE int TPlyDispConfig::is_primary_first_bank() {
+#include "pso/player/TPlyDispConfig.h"
+#include "pso/player/CapturedTargetList.h"
+
+inline int TPlyDispConfig::is_primary_first_bank() {
     return m_primary_palette.is_first_bank();
 }
 
@@ -15,7 +18,7 @@ inline s32 ActionPalette::is_channel_active_at(s32 row, s32 index) {
     return get_row(row)[index].is_channel_active();
 }
 
-SHARED_INLINE gc_tag *ActionPalette::get_row(s32 row) {
+inline gc_tag *ActionPalette::get_row(s32 row) {
     if (row == 0) {
         return m_tags;
     }
@@ -26,7 +29,7 @@ inline s32 ActionPalette::is_channel_active(s32 index) {
     return is_channel_active_at(bank, index);
 }
 
-SHARED_INLINE void ActionPalette::set_tag(s32 row, s32 index, action_palette_mode mode, u16 slot) {
+inline void ActionPalette::set_tag(s32 row, s32 index, action_palette_mode mode, u16 slot) {
     gc_tag *tag = get_row(row) + index;
     tag->set_action_palette_tag_mode(static_cast<u8>(mode));
     tag->set_action_palette_tag_slot(static_cast<u8>(slot));
@@ -36,23 +39,23 @@ inline void ActionPalette::set_tag_slot(s32 row, s32 index, u16 slot) {
     get_row(row)[index].set_action_palette_tag_slot(static_cast<u8>(slot));
 }
 
-SHARED_INLINE void ActionPalette::set_tag_mode(s32 row, s32 index, action_palette_mode mode) {
+inline void ActionPalette::set_tag_mode(s32 row, s32 index, action_palette_mode mode) {
     get_row(row)[index].set_action_palette_tag_mode(static_cast<u8>(mode));
 }
 
-SHARED_INLINE u16 ActionPalette::get_tag_slot(s32 row, s32 index) {
+inline u16 ActionPalette::get_tag_slot(s32 row, s32 index) {
     return get_row(row)[index].get_action_palette_tag_slot();
 }
 
-SHARED_INLINE u16 ActionPalette::get_current_tag_slot(s32 index) {
+inline u16 ActionPalette::get_current_tag_slot(s32 index) {
     return get_tag_slot(bank, index);
 }
 
-SHARED_INLINE u16 ActionPalette::get_tag_mode(s32 row, s32 index) {
+inline u16 ActionPalette::get_tag_mode(s32 row, s32 index) {
     return get_row(row)[index].get_action_palette_tag_mode();
 }
 
-SHARED_INLINE u16 ActionPalette::get_current_tag_mode(s32 index) {
+inline u16 ActionPalette::get_current_tag_mode(s32 index) {
     return get_tag_mode(bank, index);
 }
 

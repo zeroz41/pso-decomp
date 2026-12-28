@@ -20,6 +20,7 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
+#include "pso/system/data/FlagWordInline.h"
 
 PhotonBlastGauge::PhotonBlastGauge() {
     donation.init_reset_fields();

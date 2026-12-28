@@ -7,6 +7,7 @@
 #include "pso/item/TItemData.h"
 #include "pso/item/item_pmt.h"
 #include <stdlib.h>
+#include "pso/item/TItemInline.h"
 
 TItem *TItemToolRandomItem::create(TItemData *item) {
     if (item != NULL) {

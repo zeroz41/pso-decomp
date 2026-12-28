@@ -57,9 +57,9 @@
 #include "pso/system/Difficulty.h"
 #include "pso/item/ItemType.h"
 #include "pso/object/base/ActorStatusFlags.h"
-#include "pso/player/PlayerTechniqueStateInline.h"
 #include "pso/npc/TNpcPlayerInline.h"
 #include "pso/network/protocol/subcmd_6x_player.h"
+#include "pso/system/data/FlagWordInline.h"
 
 disp_data_part2 *npc_player_char_data_buffer;
 s32 quest_npc_visual_pending;

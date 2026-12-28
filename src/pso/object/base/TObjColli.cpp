@@ -37,6 +37,7 @@
 #include "pso/map/TSetManager.h"
 #include "ArrayCount.h"
 #include "pso/object/base/TObjColli.h"
+#include "pso/system/data/FlagWordInline.h"
 
 s32 entity_table_count;
 s32 registered_player_count;

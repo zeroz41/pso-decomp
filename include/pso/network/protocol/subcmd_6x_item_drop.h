@@ -10,7 +10,7 @@ inline void G_StandardDropItemRequest_PC_V3_BB_6x60::send() {
     send_subcommand_to_leader(this);
 }
 
-SHARED_INLINE void G_StandardDropItemRequest_DC_6x60::bswap() {
+inline void G_StandardDropItemRequest_DC_6x60::bswap() {
     bswap_header();
     bswap_16(reinterpret_cast<u16 *>(&entity_index));
     bswap_16(reinterpret_cast<u16 *>(&room));
@@ -42,7 +42,7 @@ inline void G_SpecializableItemDropRequest_6xA2::send() {
     send_subcommand_to_leader(this);
 }
 
-SHARED_INLINE void G_SpecializableItemDropRequest_6xA2::bswap() {
+inline void G_SpecializableItemDropRequest_6xA2::bswap() {
     G_StandardDropItemRequest_DC_6x60::bswap();
     bswap_32(reinterpret_cast<u32 *>(&scale_z));
     bswap_32(reinterpret_cast<u32 *>(&set_params[0]));

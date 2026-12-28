@@ -21,6 +21,7 @@
 #include "pso/ui/window/WindowLayoutEntries.h"
 #include "pso/system/task/TObject.h"
 #include "pso/item/ItemType.h"
+#include "pso/item/TItemInline.h"
 
 const char *TWindowSubEquipKind::class_name = "TWindowSubEquipKind";
 

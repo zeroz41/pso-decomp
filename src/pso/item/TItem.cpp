@@ -129,8 +129,6 @@ void init_item_system() {
 }
 
 #include "pso/item/TItemInline.h"
-#include "pso/player/TObjPlayerItemInline.h"
-#include "pso/player/RenderMaterialStateInline.h"
 #include "pso/system/data/FlagWordInline.h"
 #include "pso/item/TItemHelpers.h"
 #include "pso/item/TItemBuff.h"

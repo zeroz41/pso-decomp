@@ -2,6 +2,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/item/TItemObjSolAtomizer.h"
 #include "pso/player/TObjPlayer.h"
+#include "pso/item/TItemInline.h"
 
 TItem *TItemObjSolAtomizer::create(TItemData *item) {
     if (item != NULL) {

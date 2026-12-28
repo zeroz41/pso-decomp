@@ -39,4 +39,6 @@ void release_photon_blast_requests(PhotonBlastRegistry *registry);
 
 void append_photon_blast_request(PhotonBlastRegistry *registry, u16 client_id, s16 kind);
 
+#include "pso/player/PhotonBlastRegistryInline.h"
+
 #endif

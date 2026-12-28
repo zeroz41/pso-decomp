@@ -38,6 +38,9 @@
 #include "pso/system/vector.h"
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/player/PlayerAttackControllerInline.h"
+#include "pso/system/data/FlagWordInline.h"
+#include "pso/ui/hud/TMainCursorHelpers.h"
 
 f32 attack_damage_scale_table[PLAYER_ATTACK_KIND_COUNT] = { 0.9f, 1.7f, 0.5f };
 f32 attack_type_accuracy_scales[PLAYER_ATTACK_KIND_COUNT] = { 1.0f, 0.7f, 0.5f };

@@ -1,7 +1,11 @@
 #ifndef PSO_PLAYER_PHOTONBLASTGAUGEINLINE_H
 #define PSO_PLAYER_PHOTONBLASTGAUGEINLINE_H
 
-// PhotonBlastGauge's members and PlayerAttackController's constructor and destructor, defined inline for the player files that include this header.
+// PhotonBlastGauge's inline members and PlayerAttackController's constructor and destructor, included at the end of
+// PhotonBlastGauge.h.
+
+#include "pso/player/PhotonBlastGauge.h"
+#include "pso/player/PlayerAttackController.h"
 
 inline void PhotonBlastGauge::set_blast(s16 v) {
     blast = v;
@@ -15,7 +19,7 @@ inline void PhotonBlastDonation::decrement_state() {
     state -= 1;
 }
 
-SHARED_INLINE int PhotonBlastGauge::has_ready_flag() {
+inline int PhotonBlastGauge::has_ready_flag() {
     return flags.test_flags_any(2);
 }
 
@@ -25,15 +29,15 @@ inline void PhotonBlastGauge::set_client_id(u16 id) {
 
 inline PhotonBlastGauge::~PhotonBlastGauge() {}
 
-SHARED_INLINE void PhotonBlastGauge::clear_photon_blast_state() {
+inline void PhotonBlastGauge::clear_photon_blast_state() {
     ((FlagWord *)&flags)->clear(0x3E);
 }
 
-SHARED_INLINE void PhotonBlastGauge::trigger_photon_blast() {
+inline void PhotonBlastGauge::trigger_photon_blast() {
     ((FlagWord *)&flags)->clear(4);
 }
 
-SHARED_INLINE void PhotonBlastGauge::check_photon_blast_flag() {
+inline void PhotonBlastGauge::check_photon_blast_flag() {
     ((FlagWord *)&flags)->set(8);
 }
 

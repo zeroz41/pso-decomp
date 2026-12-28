@@ -11,6 +11,7 @@
 #include "pso/item/item_pmt.h"
 #include "pso/system/data/FlagWord.h"
 #include "pso/system/task/TMainTask.h"
+#include "pso/item/TItemInline.h"
 
 const char *item_pro_unit_class_name = "TItemProUnit";
 

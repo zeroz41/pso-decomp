@@ -2,6 +2,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/item/TItemObjTecBook.h"
 #include "pso/item/TItem.h"
+#include "pso/item/TItemInline.h"
 
 TItem *TItemObjTecBook::create(TItemData *item) {
     if (item != NULL) {

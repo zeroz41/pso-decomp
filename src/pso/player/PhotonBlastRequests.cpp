@@ -6,6 +6,7 @@
 #include "pso/ui/window/TWindowCtrl.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/data/FlagWordInline.h"
 
 int PhotonBlastRequest::get_slot_count() {
     return 4;

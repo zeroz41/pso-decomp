@@ -149,11 +149,9 @@ extern const char *player_motion_data_filename_ptr;
 // game provider when its allocation fails); the release hook frees it and selects 0.
 // New-game setup also selects the game provider (select_game_player_actions).
 extern int ply_motion_ctrl_selector;
-int get_ply_motion_ctrl_selector();
 void set_ply_motion_ctrl_selector(int selector);
 void select_game_player_actions();
 s32 get_player_action_motion_count();
-s32 is_action_id_none(s32 animation_number);
 void alloc_game_action_motion_buffer();
 void free_game_action_motion_buffer();
 void init_game_player_actions();
@@ -162,5 +160,7 @@ u8 *alloc_lobby_action_motion_buffer();
 void free_lobby_action_motion_buffer();
 void init_lobby_player_actions();
 void release_lobby_player_actions();
+
+#include "pso/player/TPlyMotionCtrlInline.h"
 
 #endif

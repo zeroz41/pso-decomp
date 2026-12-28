@@ -1086,7 +1086,7 @@ inline u8 G_AttackFinished_6x46::get_size() {
     return sizeof(G_AttackFinished_6x46) - (10 - targets.get_captured_target_count()) * sizeof(CapturedTarget);
 }
 
-SHARED_INLINE void G_WalkToPosition_6x40::init() {
+inline void G_WalkToPosition_6x40::init() {
     pos.z = 0.0f;
     pos.x = 0.0f;
     flags = 0;
@@ -1100,12 +1100,12 @@ inline void G_WalkToPosition_6x40::bswap() {
     bswap_32(&flags);
 }
 
-SHARED_INLINE void G_WalkToPosition_6x40::send() {
+inline void G_WalkToPosition_6x40::send() {
     bswap();
     broadcast_subcommand(this);
 }
 
-SHARED_INLINE void G_MoveToPosition_6x41_6x42::init() {
+inline void G_MoveToPosition_6x41_6x42::init() {
     pos.z = 0.0f;
     pos.x = 0.0f;
     subcommand = SUBCMD_6x42_RUN_TO_POSITION;
@@ -1117,7 +1117,7 @@ inline void G_MoveToPosition_6x41_6x42::bswap() {
     pos.bswap();
 }
 
-SHARED_INLINE void G_MoveToPosition_6x41_6x42::send() {
+inline void G_MoveToPosition_6x41_6x42::send() {
     bswap();
     broadcast_subcommand(this);
 }
@@ -1206,7 +1206,7 @@ inline void G_Attack_6x45::send() {
     broadcast_subcommand(this);
 }
 
-SHARED_INLINE void G_StopAtPosition_6x3E::init() {
+inline void G_StopAtPosition_6x3E::init() {
     is_near_enemy = 0;
     angle = 0;
     floor = -1;
@@ -1229,7 +1229,7 @@ inline void G_StopAtPosition_6x3E::bswap() {
     bswap_32((u32 *)&pos.z);
 }
 
-SHARED_INLINE void G_StopAtPosition_6x3E::send() {
+inline void G_StopAtPosition_6x3E::send() {
     bswap();
     send_subcommand(this);
 }

@@ -1,12 +1,14 @@
 #ifndef PSO_UI_HUD_TMAINCURSORHELPERS_H
 #define PSO_UI_HUD_TMAINCURSORHELPERS_H
 
-#ifndef TMAINCURSOR_CPP
-#error "TMainCursorHelpers.h holds definitions of TMainCursor.cpp; include it only there"
-#endif
+// The inline lock-on task, target and cursor accessors. TMainCursor.cpp, which holds the game's copies, includes this
+// before TLockOnCursor's constructor.
 
-// The inline lock-on task, target and cursor accessors of TMainCursor.cpp, which includes this before
-// TLockOnCursor's constructor.
+#include "pso/ui/hud/LockOnTask.h"
+#include "pso/ui/hud/TLockOnCursor.h"
+#include "pso/ui/hud/TMainCursor.h"
+#include "pso/player/TPlyGuildCardTag.h"
+#include "pso/ui/hud/LockOnPaletteOverride.h"
 
 inline LockOnTask::~LockOnTask() {}
 
@@ -108,7 +110,7 @@ inline void LockOnActionSlot::set_max_targets(s32 v) {
     max_targets = v;
 }
 
-SHARED_INLINE NJS_OBJECT *TMainCursor::get_cursor_model() {
+inline NJS_OBJECT *TMainCursor::get_cursor_model() {
     return main_cursor_model;
 }
 
@@ -298,7 +300,7 @@ inline u8 LockOnActionSlot::get_palette_slot() {
     return palette_tag.get_action_palette_tag_slot();
 }
 
-SHARED_INLINE u8 LockOnActionSlot::get_cursor_palette_mode() {
+inline u8 LockOnActionSlot::get_cursor_palette_mode() {
     return palette_tag.get_action_palette_tag_mode();
 }
 
@@ -400,7 +402,7 @@ inline int LockOnTargetRecord::is_primary() {
     return flags.test_flags_any(1);
 }
 
-SHARED_INLINE s32 LockOnTargetRecordList::get_count() {
+inline s32 LockOnTargetRecordList::get_count() {
     return count;
 }
 

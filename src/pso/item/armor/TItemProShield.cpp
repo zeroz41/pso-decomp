@@ -25,6 +25,7 @@
 #include "pso/item/item_pmt.h"
 #include "ArrayCount.h"
 #include "pso/player/PlayerClassFlags.h"
+#include "pso/item/TItemInline.h"
 
 // The item file helpers (MallocLoadFilePrc.cpp).
 // The class name and the effect table's file name.

@@ -25,4 +25,6 @@ inline s32 PlayerPkState::is_enabled() {
     return enabled;
 }
 
+#include "pso/player/PlayerPkStateInline.h"
+
 #endif

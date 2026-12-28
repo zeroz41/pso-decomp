@@ -10,6 +10,7 @@
 #include "pso/system/Difficulty.h"
 #include "pso/object/base/TObjAction.h"
 #include "pso/system/scene/TScene.h"
+#include "pso/player/TObjPlayerFloorInline.h"
 
 int get_ult_map_flag() {
     return ult_map_flag;

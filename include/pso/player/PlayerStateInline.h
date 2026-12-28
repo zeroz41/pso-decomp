@@ -1,9 +1,17 @@
 #ifndef PSO_PLAYER_PLAYERSTATEINLINE_H
 #define PSO_PLAYER_PLAYERSTATEINLINE_H
 
-// The members of the player's small state classes, defined inline for the player files that include this header.
+// The inline members of the player's small state classes, included at the end of TObjPlayer.h.
 
-SHARED_INLINE int ContactSurfaceState::has_water_ground_flag() {
+#include "pso/player/TObjPlayer.h"
+#include "pso/player/TPlayerLobbyMarker.h"
+#include "pso/player/TPlayerReadyCallback.h"
+#include "pso/player/MovementHold.h"
+#include "pso/player/PlayerRequirementStats.h"
+#include "pso/player/PlayerTaskEffects.h"
+#include "pso/player/PlayerTrapCounts.h"
+
+inline int ContactSurfaceState::has_water_ground_flag() {
     return word.test_flags_any(CONTACT_SURFACE_WATER);
 }
 
@@ -36,7 +44,7 @@ inline void PlayerActionPaletteState::set_slot(u8 slot) {
     tag.set_action_palette_tag_slot(slot);
 }
 
-SHARED_INLINE void PlayerActionPaletteState::set_mode(u8 mode) {
+inline void PlayerActionPaletteState::set_mode(u8 mode) {
     tag.set_action_palette_tag_mode(mode);
 }
 
@@ -132,7 +140,7 @@ inline u8 PlayerActionPaletteState::get_mode() const {
     return tag.get_action_palette_tag_mode();
 }
 
-SHARED_INLINE PlayerLevelStats::PlayerLevelStats() {
+inline PlayerLevelStats::PlayerLevelStats() {
     clear_fields();
     hp_max = tp_max = 0;
 }
@@ -198,7 +206,7 @@ inline void ContactSurfaceState::reset_flags() {
     word.reset();
 }
 
-SHARED_INLINE void set_equip_slot_entry(TItem **slots, s32 slot, TItem *item) {
+inline void set_equip_slot_entry(TItem **slots, s32 slot, TItem *item) {
     slots[slot] = item;
 }
 
@@ -210,7 +218,7 @@ inline void EquippedItems::clear() {
     }
 }
 
-SHARED_INLINE Vec *get_marker_position(Vec *position) {
+inline Vec *get_marker_position(Vec *position) {
     return position;
 }
 
@@ -230,11 +238,11 @@ inline void PlayerScaleState::set_actor_id(u16 id) {
     actor_id = id;
 }
 
-SHARED_INLINE Vec *ArrivalOverride::get_pos() {
+inline Vec *ArrivalOverride::get_pos() {
     return &pos;
 }
 
-SHARED_INLINE s32 ArrivalOverride::get_heading() {
+inline s32 ArrivalOverride::get_heading() {
     return heading;
 }
 
@@ -363,7 +371,7 @@ inline void PlayerScaleState::init() {
     set_scalar(0.4f);
 }
 
-SHARED_INLINE void PlayerScaleState::set_scalar(f32 scalar) {
+inline void PlayerScaleState::set_scalar(f32 scalar) {
     this->scalar = scalar;
     set_scale(scalar);
 }
@@ -402,7 +410,7 @@ inline PlayerActionPaletteState::PlayerActionPaletteState() {
     disabled_slots = 0;
 }
 
-SHARED_INLINE ArrivalOverride::ArrivalOverride() {
+inline ArrivalOverride::ArrivalOverride() {
     active = 0;
     heading = 0;
     pos.z = 0.0f;

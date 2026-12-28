@@ -37,6 +37,7 @@
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/system/byteswap.h"
 #include "pso/network/protocol/packet_classes.h"
+#include "pso/item/TItemInline.h"
 extern "C" void handle_trade_member_out_of_range(G_ModifyTradeProposal_6xA6 *proposal);
 
 // The trade session state (.sbss).

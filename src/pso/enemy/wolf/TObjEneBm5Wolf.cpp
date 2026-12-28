@@ -1,4 +1,3 @@
-#define TOBJENEBM5WOLF_CPP
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/system/EnemyBmlResource.h"
 #include "pso/effect/particle/ParticleFactory.h"
@@ -17,7 +16,6 @@
 #include "pso/object/base/TObjAction.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/enemy/wolf/TObjEneBm5Wolf.h"
-#include "pso/enemy/wolf/TObjEneBm5WolfHelpers.h"
 #include <ginja/MatrixReflect.h>
 #include <ginja/MatrixTransforms.h>
 #include <ginja/AngleLookup.h>

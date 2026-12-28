@@ -8,6 +8,7 @@
 #include "pso/object/TItemQuestBgmTask.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/item/TItem.h"
+#include "pso/item/TItemInline.h"
 
 static char *event_music_adx_table[] = {
     "WEDDING.adx", "Event.adx", "hearts.adx", "open.adx", "Live.adx", "DreamS_KIDS.adx", "ED_PIANO.adx",

@@ -167,9 +167,6 @@ struct EquippedItemSlot {
     TItem *item;
 };
 
-void set_equip_slot_entry(TItem **slots, s32 slot, TItem *item);
-
-Vec *get_marker_position(Vec *position);
 s32 is_count_positive(s32 *count);
 
 // TObjPlayer + 0x6AC: a ring of the player's last 16 ground positions. update_position_history
@@ -1614,8 +1611,6 @@ bool is_slot_within_limit(s8 cls, s16 tech, u8 level);
 
 s32 check_demo_mode();
 
-u8 get_item_count_max();
-
 void start_freeze_self(TObjPlayer *player);
 
 void clear_flag_4000_callback(TObjPlayer *player);
@@ -1719,5 +1714,10 @@ inline s32 get_player_status_color(TObjPlayer *player) {
 inline s32 TObjPlayer::get_control_role() {
     return control_role;
 }
+
+#include "pso/player/TObjPlayerInline.h"
+#include "pso/player/TObjPlayerItemInline.h"
+#include "pso/player/PlayerStateInline.h"
+#include "pso/player/RenderMaterialStateInline.h"
 
 #endif

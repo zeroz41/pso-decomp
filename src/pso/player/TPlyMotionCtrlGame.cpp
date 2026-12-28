@@ -7,6 +7,7 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
+#include "pso/player/PlayerTelepipeInline.h"
 
 const TObjMotionAction male_motion_type0_actions[16] = {
     { MOTION_MODE_LOOP, -1, 0, 1.4f, ACTION_INTERPOLATE | 0x2 },

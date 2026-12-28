@@ -26,6 +26,7 @@
 #include "ArrayCount.h"
 #include "pso/object/base/ActorStatusFlags.h"
 #include "pso/object/base/AttackKind.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
 
 // One TU: apply_player_slot_status (jumptable after the TNpcPartnerSpawner vtable in .data),
 // TNpcPartnerSpawner, TObjBase::is_active, the 4-player notifiers and the

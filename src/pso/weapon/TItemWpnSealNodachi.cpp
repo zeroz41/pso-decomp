@@ -13,6 +13,7 @@
 #include "pso/item/TItemHeapObject.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/item/ItemType.h"
+#include "pso/item/TItemInline.h"
 
 // This object's copy of the slow curse timer's constructor (on_equipped calls
 // it first).

@@ -7,6 +7,7 @@
 #include "ArrayCount.h"
 #include "pso/item/TItem.h"
 #include "pso/player/PlayerGuildCardTag.h"
+#include "pso/player/TPlyCharDataInlines.h"
 
 void PlayerGuildCardTag::clear() {
     tag0 = 0;

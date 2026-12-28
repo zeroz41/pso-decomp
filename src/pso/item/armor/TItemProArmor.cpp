@@ -14,6 +14,7 @@
 #include "pso/system/data/FlagWord.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/object/base/TObjBase.h"
+#include "pso/item/TItemInline.h"
 
 // Defined in TItemData.cpp, which has no header yet.
 

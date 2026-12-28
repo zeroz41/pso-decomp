@@ -36,6 +36,7 @@
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
 #include "fused.h"
+#include "pso/player/TObjPlayerFloorInline.h"
 
 void WordSelectMessage::init() {
     s32 i;

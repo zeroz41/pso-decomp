@@ -30,4 +30,6 @@ struct PlayerCharDataEntry {
 
 LAYOUT_ASSERT(PlayerCharDataEntrySize, sizeof(PlayerCharDataEntry) == 0x42C);
 
+#include "pso/player/PlayerCharDataEntryInline.h"
+
 #endif

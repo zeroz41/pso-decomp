@@ -1,9 +1,12 @@
 #ifndef PSO_OBJECT_BASE_TOBJMOTIONINLINE_H
 #define PSO_OBJECT_BASE_TOBJMOTIONINLINE_H
 
-// TObjMotion's accessors, defined inline for the player files that include this header.
+// TObjMotion's and TObjPlayer's motion accessors, defined inline for the files that include this header.
 
-SHARED_INLINE s16 TObjMotion::get_requested_action() {
+#include "pso/object/base/TObjMotion.h"
+#include "pso/player/TObjPlayer.h"
+
+inline s16 TObjMotion::get_requested_action() {
     return requested_action;
 }
 
@@ -11,7 +14,7 @@ inline void TObjMotion::set_frame(f32 frame) {
     this->frame = frame;
 }
 
-SHARED_INLINE void TObjMotion::pause_motion() {
+inline void TObjMotion::pause_motion() {
     this->motion_flags |= MOTION_PAUSED;
 }
 

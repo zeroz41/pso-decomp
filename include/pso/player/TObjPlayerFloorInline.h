@@ -4,12 +4,13 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/player/PlayerSlots.h"
 
-// Defined inline for TObjAction.cpp, which holds the game's copies, and the player files; the other files call them.
+// Defined inline for TObjAction.cpp, which holds the game's copies, and the files that include this header; the other
+// callers of the two SHARED_INLINE ones call them.
 SHARED_INLINE s32 TObjPlayer::get_floor() {
     return current_floor;
 }
 
-SHARED_INLINE s32 TObjPlayer::get_player_count() {
+inline s32 TObjPlayer::get_player_count() {
     return lobby_player_count;
 }
 

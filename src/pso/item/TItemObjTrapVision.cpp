@@ -8,6 +8,7 @@
 #include "pso/player/PlayerCommands.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"
+#include "pso/item/TItemInline.h"
 
 TItem *TItemObjTrapVision::create(TItemData *item) {
     if (item != NULL) {

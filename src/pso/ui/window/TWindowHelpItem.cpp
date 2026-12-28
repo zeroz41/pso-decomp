@@ -49,6 +49,7 @@
 #include "fused.h"
 #include "pso/system/TextGroup.h"
 #include "pso/player/PlayerClassFlags.h"
+#include "pso/item/TItemInline.h"
 
 const char *TWindowHelpItem::class_name = "TWindowHelpItem";
 

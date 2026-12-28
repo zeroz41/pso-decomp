@@ -52,6 +52,7 @@
 #include "AngleUnits.h"
 #include "ArrayCount.h"
 #include "pso/object/base/AttackKind.h"
+#include "pso/system/data/FlagWordInline.h"
 
 // The collision body every telepipe field collider starts from: a 0.01 sphere.
 CollisionBody telepipe_field_collision_body_template = {

@@ -25,6 +25,7 @@
 #include "pso/item/TItem.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/ControllerInputState.h"
+#include "pso/item/TItemInline.h"
 
 const char *TWindowSubEquip::class_name = "TWindowSubEquip";
 

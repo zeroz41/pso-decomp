@@ -6,7 +6,6 @@
 #include "pso/network/client_id.h"
 #include "pso/item/TItemIdCounters.h"
 #include "pso/network/protocol/subcmd_6x_item_drop.h"
-#include "pso/player/TObjPlayerItemInline.h"
 #include "pso/network/TGameProtocol.h"
 #include "types.h"
 #include "pso/weapon/TItemWeapon.h"

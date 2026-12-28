@@ -15,13 +15,13 @@ SHARED_INLINE TPlyCharData::~TPlyCharData() {}
 
 SHARED_INLINE TPlyDispConfig::~TPlyDispConfig() {}
 
-SHARED_INLINE ActionPalette::~ActionPalette() {}
+inline ActionPalette::~ActionPalette() {}
 
 SHARED_INLINE gc_tag::~gc_tag() {}
 
 SHARED_INLINE TPlyDispConfig::TPlyDispConfig() {}
 
-SHARED_INLINE ActionPalette::ActionPalette() {
+inline ActionPalette::ActionPalette() {
     bank = 0;
 }
 
@@ -39,7 +39,7 @@ SHARED_INLINE TPlyCharData::TPlyCharData() {
     init_inventory_items();
 }
 
-SHARED_INLINE void TPlyCharData::init_inventory_items() {
+inline void TPlyCharData::init_inventory_items() {
     int i;
     for (i = 0; i < ARRAY_COUNT(m_inventory.m_items); i++) {
         m_inventory.m_items[i].init();

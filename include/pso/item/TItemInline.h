@@ -1,9 +1,9 @@
 #ifndef PSO_ITEM_TITEMINLINE_H
 #define PSO_ITEM_TITEMINLINE_H
 
-#include "pso/item/TItem.h"
+// TItem accessors, defined inline for the files that include this header.
 
-// TItem accessors, defined inline for TItem.cpp, TObjAction.cpp and the player files.
+#include "pso/item/TItem.h"
 
 SHARED_INLINE u8 TItem::get_item_group() {
     return this->item_group;
@@ -13,17 +13,17 @@ SHARED_INLINE s32 TItem::is_equipped() {
     return test_item_flags(ITEM_FLAG_EQUIPPABLE) != 0 && test_item_flags(ITEM_FLAG_EQUIPPED) != 0;
 }
 
-SHARED_INLINE s32 TItem::is_stackable() {
+inline s32 TItem::is_stackable() {
     return is_item_stackable(get_item_type(), get_item_group());
 }
 
 inline void on_inventory_item_added(TItem *item) {}
 
-SHARED_INLINE void TItem::show() {
+inline void TItem::show() {
     item_flags &= ~ITEM_FLAG_HIDDEN;
 }
 
-SHARED_INLINE void TItem::hide() {
+inline void TItem::hide() {
     item_flags |= ITEM_FLAG_HIDDEN;
 }
 
@@ -47,23 +47,23 @@ SHARED_INLINE int TItem::is_at_tekker() {
     return test_item_flags(ITEM_FLAG_AT_TEKKER);
 }
 
-SHARED_INLINE void TItem::add_item_flags(u32 mask) {
+inline void TItem::add_item_flags(u32 mask) {
     item_flags |= mask;
 }
 
-SHARED_INLINE void TItem::clear_item_flags(u32 mask) {
+inline void TItem::clear_item_flags(u32 mask) {
     item_flags &= ~mask;
 }
 
-SHARED_INLINE u32 TItem::test_item_flags(u32 mask) {
+inline u32 TItem::test_item_flags(u32 mask) {
     return item_flags & mask;
 }
 
-SHARED_INLINE u8 TItem::get_motion_type() {
+inline u8 TItem::get_motion_type() {
     return 0;
 }
 
-SHARED_INLINE s8 TItem::get_attach_slot() {
+inline s8 TItem::get_attach_slot() {
     return 0;
 }
 

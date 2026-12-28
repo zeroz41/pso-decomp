@@ -33,7 +33,6 @@
 #include "pso/player/PhotonBlastGauge.h"
 #include "pso/object/base/TObjAction.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/player/TObjPlayerItemInline.h"
 #include "pso/item/item_pmt.h"
 #include "pso/player/TargetCursorList.h"
 #include <ginja/MatrixStack.h>
@@ -45,6 +44,7 @@
 #include "ArrayCount.h"
 #include "pso/item/ItemType.h"
 #include "pso/technique/TechniqueId.h"
+#include "pso/item/TItemInline.h"
 
 const char *item_mag_class_name = "TItemMag";
 

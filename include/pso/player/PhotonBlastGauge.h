@@ -210,4 +210,6 @@ inline void PhotonBlastGauge::clear_charge() {
     charge = 0.0f;
 }
 
+#include "pso/player/PhotonBlastGaugeInline.h"
+
 #endif

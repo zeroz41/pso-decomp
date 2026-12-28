@@ -2,6 +2,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/item/TItemObjTeleport.h"
 #include "pso/technique/TTecCtrl.h"
+#include "pso/item/TItemInline.h"
 
 TItem *TItemObjTeleport::create(TItemData *item) {
     if (item != NULL) {

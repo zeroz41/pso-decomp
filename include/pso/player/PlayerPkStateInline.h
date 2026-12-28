@@ -1,25 +1,29 @@
 #ifndef PSO_PLAYER_PLAYERPKSTATEINLINE_H
 #define PSO_PLAYER_PLAYERPKSTATEINLINE_H
 
-// PlayerPkState's and the battle score's members, defined inline for the player files that include this header.
+// PlayerPkState's and the battle score's inline members, included at the end of PlayerPkState.h.
 
-SHARED_INLINE f32 DamageStatSlot::get_bonus_weight() {
+#include "pso/player/PlayerBattleScore.h"
+#include "pso/player/PlayerPkState.h"
+#include "pso/network/LobbyRuleSettings.h"
+
+inline f32 DamageStatSlot::get_bonus_weight() {
     return bonus_weight;
 }
 
-SHARED_INLINE s32 DamageStatSlot::get_total() {
+inline s32 DamageStatSlot::get_total() {
     return (s32)total;
 }
 
-SHARED_INLINE void DamageStatSlot::set_total(f32 v) {
+inline void DamageStatSlot::set_total(f32 v) {
     total = v;
 }
 
-SHARED_INLINE s32 PlayerPkState::get_team() {
+inline s32 PlayerPkState::get_team() {
     return team;
 }
 
-SHARED_INLINE void PlayerPkState::set_team(s32 id) {
+inline void PlayerPkState::set_team(s32 id) {
     team = id;
 }
 

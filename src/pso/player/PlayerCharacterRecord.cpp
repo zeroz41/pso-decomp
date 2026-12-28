@@ -26,6 +26,7 @@
 #include "ArrayCount.h"
 #include "pso/player/PlayerClassFlags.h"
 #include "pso/technique/TechniqueId.h"
+#include "pso/system/data/FlagWordInline.h"
 
 void TObjPlayer::set_flag_80000() {
     set_state_flags(0x80000);

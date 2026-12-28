@@ -20,11 +20,11 @@ inline const char *TObjPlayer::get_name() {
     return appearance.name;
 }
 
-SHARED_INLINE void TObjPlayer::show_items() {
+inline void TObjPlayer::show_items() {
     clear_state_flags(0x20000);
 }
 
-SHARED_INLINE void TObjPlayer::hide_items() {
+inline void TObjPlayer::hide_items() {
     set_state_flags(0x20000);
 }
 
@@ -45,19 +45,19 @@ inline void TObjPlayer::set_action_flag_2() {
     this->state_flags |= 0x2;
 }
 
-SHARED_INLINE void set_flag_400000(TObjPlayer *player) {
+inline void set_flag_400000(TObjPlayer *player) {
     player->set_state_flags(0x400000);
 }
 
-SHARED_INLINE int TObjPlayer::check_flag_48() {
+inline int TObjPlayer::check_flag_48() {
     return check_flag(48);
 }
 
-SHARED_INLINE int TObjPlayer::is_status_locked() {
+inline int TObjPlayer::is_status_locked() {
     return this->actorFlags & 0x10000;
 }
 
-SHARED_INLINE int TObjPlayer::has_hit_flag() {
+inline int TObjPlayer::has_hit_flag() {
     return this->actorFlags & ACTOR_FLAG_HIT;
 }
 
@@ -69,11 +69,11 @@ inline void start_freeze_self(TObjPlayer *player) {
     player->start_freeze();
 }
 
-SHARED_INLINE void TObjPlayer::set_floor(s32 v) {
+inline void TObjPlayer::set_floor(s32 v) {
     this->current_floor = v;
 }
 
-SHARED_INLINE void TObjPlayer::set_floor_index(s32 v) {
+inline void TObjPlayer::set_floor_index(s32 v) {
     current_area = v;
 }
 

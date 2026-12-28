@@ -29,6 +29,7 @@
 #include "pso/player/PhotonChairSeat.h"
 #include "pso/player/TObjPlayerActions.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/player/TPlyMotionCtrl.h"
 
 extern const char *bm_ply_photon_chair_model_names[3];
 extern const char *bm_ply_photon_chair_motion_names[3];

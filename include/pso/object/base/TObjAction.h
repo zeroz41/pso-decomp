@@ -401,6 +401,10 @@ SHARED_INLINE Vec *VecCopy(Vec *dst, const Vec *src) {
     return dst;
 }
 
+inline s32 TObjAction::actor_rand_int(s32 range) {
+    return (s32)((f32)range * random_ratio());
+}
+
 inline s32 TObjAction::is_locally_controlled() {
     return (u8)(this->control_state == CONTROL_STATE_LOCAL);
 }
@@ -627,15 +631,15 @@ inline void TObjAction::set_hp_bonus(s16 v) {
     this->hp_bonus = v;
 }
 
-SHARED_INLINE void TObjAction::set_tp(s16 value) {
+inline void TObjAction::set_tp(s16 value) {
     tp = value;
 }
 
-SHARED_INLINE s32 TObjAction::get_tp_bonus() {
+inline s32 TObjAction::get_tp_bonus() {
     return tp_bonus;
 }
 
-SHARED_INLINE s32 TObjAction::get_hp_bonus() {
+inline s32 TObjAction::get_hp_bonus() {
     return hp_bonus;
 }
 

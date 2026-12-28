@@ -3,6 +3,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/item/TItemObjStarAtomizer.h"
 #include "pso/player/TObjPlayer.h"
+#include "pso/item/TItemInline.h"
 
 TItem *TItemObjStarAtomizer::create(TItemData *item) {
     if (item != NULL) {

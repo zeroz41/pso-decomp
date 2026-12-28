@@ -1909,7 +1909,7 @@ inline void G_UpdateObjectState_6x0B::send() {
     send_subcommand(this);
 }
 
-SHARED_INLINE void G_UpdateObjectState_6x0B::bswap() {
+inline void G_UpdateObjectState_6x0B::bswap() {
     bswap_header();
     bswap_32(&flags);
     bswap_32(&object_index);

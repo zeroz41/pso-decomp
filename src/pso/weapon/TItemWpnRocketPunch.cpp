@@ -24,6 +24,7 @@
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/object/base/TObjColli.h"
 #include "AngleUnits.h"
+#include "pso/system/data/FlagWordInline.h"
 
 NJS_OBJECT *TItemWpnRocketPunch::get_shot_model() {
     if (punch_flags.test_flags_any(4)) {

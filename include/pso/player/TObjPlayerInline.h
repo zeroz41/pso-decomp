@@ -1,8 +1,8 @@
 #ifndef PSO_PLAYER_TOBJPLAYERINLINE_H
 #define PSO_PLAYER_TOBJPLAYERINLINE_H
 
-// TObjPlayer's inline functions: TObjPlayer.cpp includes this file and holds the one copy of each that the game links;
-// every other file calls them out of line.
+// TObjPlayer's inline functions, included at the end of TObjPlayer.h. TObjPlayer.cpp holds the copy of each that the
+// game links.
 
 #include "pso/player/TObjPlayer.h"
 #include "pso/network/client_id.h"
@@ -11,6 +11,7 @@
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/player/PlayerSlots.h"
 #include "ArrayCount.h"
+#include "pso/player/InventoryItemList.h"
 
 inline void TObjPlayer::get_pos(Vec *out) {
     this->get_anim_node_position(58, out);
@@ -28,7 +29,7 @@ inline s32 TObjPlayer::vfunc_79() {
     return 0;
 }
 
-SHARED_INLINE s32 TObjPlayer::is_in_quest() {
+inline s32 TObjPlayer::is_in_quest() {
     return (u8)(is_quest_active() == 1);
 }
 
@@ -40,11 +41,11 @@ inline s32 TObjPlayer::get_regen_timer() {
     return this->regen_timer;
 }
 
-SHARED_INLINE int TObjPlayer::is_newman() {
+inline int TObjPlayer::is_newman() {
     return (this->appearance.classFlags & CLASS_FLAG_NEWMAN) != 0;
 }
 
-SHARED_INLINE int TObjPlayer::is_android() {
+inline int TObjPlayer::is_android() {
     return (this->appearance.classFlags & CLASS_FLAG_ANDROID) != 0;
 }
 
@@ -72,55 +73,55 @@ inline void TObjPlayer::clear_flag_400000() {
     clear_state_flags(0x400000);
 }
 
-SHARED_INLINE short TObjPlayer::get_model_field_m25() {
+inline short TObjPlayer::get_model_field_m25() {
     return action_provider->get_death_action();
 }
 
-SHARED_INLINE short TObjPlayer::get_action_animation() {
+inline short TObjPlayer::get_action_animation() {
     return action_provider->get_knockdown_action();
 }
 
-SHARED_INLINE short TObjPlayer::call_model_m24() {
+inline short TObjPlayer::call_model_m24() {
     return action_provider->get_hurt_action();
 }
 
-SHARED_INLINE short TObjPlayer::get_weapon_stat_c() {
+inline short TObjPlayer::get_weapon_stat_c() {
     return action_provider->get_interact_action();
 }
 
-SHARED_INLINE short TObjPlayer::call_obj_vt26() {
+inline short TObjPlayer::call_obj_vt26() {
     return action_provider->get_interact_action();
 }
 
-SHARED_INLINE short TObjPlayer::query_child_state() {
+inline short TObjPlayer::query_child_state() {
     return action_provider->get_use_item_action();
 }
 
-SHARED_INLINE short TObjPlayer::query_equip() {
+inline short TObjPlayer::query_equip() {
     return action_provider->get_photon_blast_action();
 }
 
-SHARED_INLINE short TObjPlayer::get_status() {
+inline short TObjPlayer::get_status() {
     return action_provider->get_technique_action();
 }
 
-SHARED_INLINE short TObjPlayer::get_model_state() {
+inline short TObjPlayer::get_model_state() {
     return action_provider->get_attack3_action();
 }
 
-SHARED_INLINE short TObjPlayer::get_state() {
+inline short TObjPlayer::get_state() {
     return action_provider->get_attack2_action();
 }
 
-SHARED_INLINE short TObjPlayer::get_attack1_action() {
+inline short TObjPlayer::get_attack1_action() {
     return action_provider->get_attack1_action();
 }
 
-SHARED_INLINE short TObjPlayer::get_run_action() {
+inline short TObjPlayer::get_run_action() {
     return action_provider->get_run_action();
 }
 
-SHARED_INLINE TObjPlayer *get_local_player() {
+inline TObjPlayer *get_local_player() {
     return get_player_by_client_id(local_client_id);
 }
 
@@ -128,7 +129,7 @@ inline void TObjPlayer::clear_flag_200000() {
     clear_state_flags(0x200000);
 }
 
-SHARED_INLINE int TObjPlayer::check_flag_4() {
+inline int TObjPlayer::check_flag_4() {
     return check_flag(4);
 }
 
@@ -136,11 +137,11 @@ inline void clear_flag_4000_callback(TObjPlayer *player) {
     player->clear_flag_4000();
 }
 
-SHARED_INLINE void TObjPlayer::clear_flag_4000() {
+inline void TObjPlayer::clear_flag_4000() {
     clear_state_flags(0x4000);
 }
 
-SHARED_INLINE void TObjPlayer::set_flag_4000() {
+inline void TObjPlayer::set_flag_4000() {
     this->set_state_flags(0x4000);
 }
 
@@ -152,7 +153,7 @@ inline player_return_destination TObjPlayer::get_return_destination() {
     return this->return_destination;
 }
 
-SHARED_INLINE int TObjPlayer::is_hold_flag_set() {
+inline int TObjPlayer::is_hold_flag_set() {
     return (this->state_flags & 0x40000000) != 0;
 }
 
@@ -160,7 +161,7 @@ inline void TObjPlayer::clear_action_active_flag() {
     this->state_flags &= ~0x2;
 }
 
-SHARED_INLINE u32 TObjPlayer::is_action_active() {
+inline u32 TObjPlayer::is_action_active() {
     return (this->state_flags & 0x2) != 0;
 }
 
@@ -168,7 +169,7 @@ inline void PlayerSyncRecord::set_class_flag_2(u8 v) {
     inventory.items[15].m_present[3] = v;
 }
 
-SHARED_INLINE u8 TObjPlayer::get_battle_mode() {
+inline u8 TObjPlayer::get_battle_mode() {
     return battle_mode;
 }
 
@@ -176,7 +177,7 @@ inline void PlayerSyncRecord::set_class_flag_1(u8 v) {
     inventory.items[14].m_present[3] = v;
 }
 
-SHARED_INLINE u8 TObjPlayer::get_class_flag_1() {
+inline u8 TObjPlayer::get_class_flag_1() {
     return this->class_flag_1;
 }
 
@@ -184,7 +185,7 @@ inline void PlayerSyncRecord::set_class_flag_0(u8 v) {
     inventory.items[13].m_present[3] = v;
 }
 
-SHARED_INLINE u8 TObjPlayer::get_mag_level() {
+inline u8 TObjPlayer::get_mag_level() {
     return mag_level;
 }
 
@@ -192,7 +193,7 @@ inline void PlayerSyncRecord::set_luck_materials_used(u8 v) {
     inventory.items[12].m_present[3] = v;
 }
 
-SHARED_INLINE u8 TObjPlayer::get_luck_materials_used() {
+inline u8 TObjPlayer::get_luck_materials_used() {
     return materials.get_luck_used();
 }
 
@@ -200,7 +201,7 @@ inline void PlayerSyncRecord::set_def_materials_used(u8 v) {
     inventory.items[11].m_present[3] = v;
 }
 
-SHARED_INLINE u8 TObjPlayer::get_def_materials_used() {
+inline u8 TObjPlayer::get_def_materials_used() {
     return materials.get_def_used();
 }
 
@@ -208,7 +209,7 @@ inline void PlayerSyncRecord::set_evade_materials_used(u8 v) {
     inventory.items[10].m_present[3] = v;
 }
 
-SHARED_INLINE u8 TObjPlayer::get_evade_materials_used() {
+inline u8 TObjPlayer::get_evade_materials_used() {
     return materials.get_evade_used();
 }
 
@@ -216,7 +217,7 @@ inline void PlayerSyncRecord::set_mind_materials_used(u8 v) {
     inventory.items[9].m_present[3] = v;
 }
 
-SHARED_INLINE u8 TObjPlayer::get_mind_materials_used() {
+inline u8 TObjPlayer::get_mind_materials_used() {
     return materials.get_mind_used();
 }
 
@@ -224,7 +225,7 @@ inline void PlayerSyncRecord::set_power_materials_used(u8 v) {
     inventory.items[8].m_present[3] = v;
 }
 
-SHARED_INLINE u8 TObjPlayer::get_power_materials_used() {
+inline u8 TObjPlayer::get_power_materials_used() {
     return materials.get_power_used();
 }
 
@@ -253,7 +254,7 @@ inline void TObjPlayer::get_position_history_entry(int index, f32 *x, f32 *z) {
     *z = movement_history.entries[index].z;
 }
 
-SHARED_INLINE s32 TObjPlayer::clamp_index_to_max(s32 level) {
+inline s32 TObjPlayer::clamp_index_to_max(s32 level) {
     s32 max_level;
 
     max_level = level;
@@ -265,7 +266,7 @@ SHARED_INLINE s32 TObjPlayer::clamp_index_to_max(s32 level) {
     return max_level;
 }
 
-SHARED_INLINE s32 TObjPlayer::clamp_nested_index() {
+inline s32 TObjPlayer::clamp_nested_index() {
     return clamp_index_to_max(this->stat_block->level);
 }
 

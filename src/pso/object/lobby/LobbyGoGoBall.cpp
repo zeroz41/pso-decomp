@@ -64,6 +64,8 @@
 #include "AngleUnits.h"
 #include "ArrayCount.h"
 #include "fused.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
+#include "pso/system/data/FlagWordInline.h"
 BmlResource *gogo_ball_bml_resource;
 // The ten ball setups TGoGoBallGame picks from by the internet beat.
 // clang-format off

@@ -1,7 +1,9 @@
 #ifndef PSO_PLAYER_PLAYERCHARDATAENTRYINLINE_H
 #define PSO_PLAYER_PLAYERCHARDATAENTRYINLINE_H
 
-// PlayerCharDataEntry's members, defined inline for the player files that include this header.
+// PlayerCharDataEntry's inline members, included at the end of PlayerCharDataEntry.h.
+
+#include "pso/player/PlayerCharDataEntry.h"
 
 inline int PlayerCharDataEntry::has_character() {
     return flags.test_flags_any(1);
@@ -19,7 +21,7 @@ inline s32 PlayerCharDataEntry::get_role() {
     return role;
 }
 
-SHARED_INLINE PlayerCharDataEntry::PlayerCharDataEntry() {
+inline PlayerCharDataEntry::PlayerCharDataEntry() {
     role = 0;
 }
 

@@ -1,17 +1,20 @@
 #ifndef PSO_PLAYER_PLAYERATTACKCONTROLLERINLINE_H
 #define PSO_PLAYER_PLAYERATTACKCONTROLLERINLINE_H
 
-// PlayerAttackController's accessors, defined inline for the player files that include this header.
+// PlayerAttackController's accessors, defined inline for the files that include this header.
+
+#include "pso/player/PlayerAttackController.h"
+#include "pso/weapon/TItemWpnOriginalShot.h"
 
 inline f32 PlayerAttackController::get_attack_speed() {
     return attack_speed;
 }
 
-SHARED_INLINE void PlayerAttackController::set_queued_kind(s16 kind) {
+inline void PlayerAttackController::set_queued_kind(s16 kind) {
     queued_kind = kind;
 }
 
-SHARED_INLINE FlagWord *PlayerAttackController::get_flags() {
+inline FlagWord *PlayerAttackController::get_flags() {
     return &flags;
 }
 

@@ -336,4 +336,6 @@ inline void *TAdSinglePlyChrSelectGC::init_guild_card_tag() {
 }
 #endif
 
+#include "pso/ui/frontend/TAdSinglePlyChrSelectGC_Accessors.h"
+
 #endif

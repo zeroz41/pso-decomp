@@ -166,6 +166,9 @@
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
 #include "pso/system/Difficulty.h"
+#include "pso/item/TItemInline.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
+#include "pso/system/data/FlagWordInline.h"
 
 const s32 quest_sound_effect_ids[29] = {
     0x54100, 0x52D01,    0x52802, 0x53703, 0x53704, 0x53705, 0x53F06, 0x53507, 0x52608,    0x52A09,
