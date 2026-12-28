@@ -16,8 +16,6 @@ const char *trial_modem_check_urls[] = { "file:/sonic/index.html", "file:/sonic/
 // NULL-ended.
 const char *dial_image_urls[] = { "file:/sonic/config.htm", "file:/sonic/license.htm", NULL };
 
-const char disc_error_message_text[] = "An error has occurred. \nTurn the power off and refer to \nthe Nintendo "
-                                       "GameCube Instruction Booklet \nfor more information.";
 s32 lbl_805D4EB8;
 s16 lbl_805D4EBC;
 s16 disc_error_code;
@@ -68,7 +66,8 @@ void init_disc_error_messages(void) {
     relocated_disc_messages.card_slot_select = z;
     init_shared_memory();
     set_disc_messages_byte0(0);
-    set_disc_error_message(4, disc_error_message_text);
+    set_disc_error_message(4, "An error has occurred. \nTurn the power off and refer to \nthe Nintendo "
+                              "GameCube Instruction Booklet \nfor more information.");
     set_disc_error_message(1, "Please insert the PSO Episode 1 & 2 Plus Game Disc.");
     set_disc_error_message(0,
                            "The Disc Cover is Open. \nIf you want to continue the game,\nplease close the Disc Cover.");

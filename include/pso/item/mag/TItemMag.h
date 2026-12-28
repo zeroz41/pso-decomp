@@ -226,4 +226,11 @@ inline int TItemMag::is_local() {
     return state & MAG_LOCAL;
 }
 
+inline int is_mag_full(TItemMag *mag) {
+    if (mag->feeds_while_full < 2.0f) {
+        return 0;
+    }
+    return 1;
+}
+
 #endif

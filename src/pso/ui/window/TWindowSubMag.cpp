@@ -61,25 +61,6 @@ extern const f32 mag_message_window_size[2] = { 214.0f, 184.0f };
 
 extern "C" const char mag_empty_line[] = "";
 
-TItemData *TWindowHelpItem::get_mag_state() {
-    return active_item;
-}
-
-void TWindowHelpItem::enable_help_toggle() {
-    help_flags &= ~8;
-}
-
-void TWindowHelpItem::disable_help_toggle() {
-    help_flags |= 8;
-}
-
-int is_mag_full(TItemMag *mag) {
-    if (mag->feeds_while_full < 2.0f) {
-        return 0;
-    }
-    return 1;
-}
-
 int TWindowSubMagPhoton::is_cancelled() {
     return result_flags & 2;
 }
@@ -353,17 +334,6 @@ TWindowSubEquipKind *TWindowSubMag::create_list() {
     equip_kind_window->set_flag70_bit10();
     equip_kind_window->refresh_usable_item_list();
     return equip_kind_window;
-}
-
-extern "C" {
-
-// dead-stripped: only its literals survive. 2.0f is pooled after create_action_menu's
-// 172.0f and ahead of run_task's literals, but its one live user is_mag_full is generated last (deferred
-// codegen runs this file bottom-up), so a function generated between create_action_menu and create_list
-// used it first. Minimal body after is_mag_full's check.
-static int is_mag_fed_full(TItemMag *mag) {
-    return mag->feeds_while_full >= 2.0f;
-}
 }
 
 void *TWindowSubMag::create_action_menu(s32 id) {

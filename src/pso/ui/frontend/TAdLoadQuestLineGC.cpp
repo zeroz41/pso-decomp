@@ -24,7 +24,7 @@ static const NJS_POINT2 quest_line_rect8_origins[2] = { { 0.0f, 456.0f }, { 426.
 static const NJS_POINT2 quest_line_rect8_sizes[2] = { { 410.0f, 1.0f }, { 214.0f, 1.0f } };
 static const f32 quest_line_color_quad_coordinates[8] = { 212.0f, 55.0f, 212.0f, 56.0f, 229.0f, 25.0f, 229.0f, 24.0f };
 static const f32 quest_line_quad_vertices[8] = { 409.0f, 456.0f, 409.0f, 457.0f, 426.0f, 426.0f, 426.0f, 425.0f };
-extern const char load_quest_line_class_name_string[] = "TAdLoadQuestLineGC";
+const char *TAdLoadQuestLineGC::name = "TAdLoadQuestLineGC";
 
 static const QuestLineRects6 load_quest_line_rectangle_groups = { {
     { 3, 0x777777FF, quest_line_rect1_origins, quest_line_rect1_sizes },
@@ -38,8 +38,6 @@ static const QuestLineRects2 quest_line_color_entry_table = { {
     { 2, 0x777777FF, quest_line_rect7_origins, quest_line_rect7_sizes },
     { 2, 0x777777FF, quest_line_rect8_origins, quest_line_rect8_sizes },
 } };
-
-const char *TAdLoadQuestLineGC::name = load_quest_line_class_name_string;
 
 TAdLoadQuestLineGC *TAdLoadQuestGC::get_or_create_line(int slot) {
     if (ad_load_quest_line_instances[slot] == NULL) {

@@ -47,9 +47,7 @@
 #include "pso/object/base/EntityId.h"
 #include "fused.h"
 
-extern "C" {
-extern const char window_fukidasi_class_name_string[] = "TWindowFukidasi";
-}
+const char *TWindowFukidasi::class_name = "TWindowFukidasi";
 
 extern const u32 balloon_color_table[16] = {
     0xFFFFC8C8, 0xFFA2FF9D, 0xFFFBFFB5, 0xFFB0F8FF, 0xFFD1ADFF, 0xFFFFBF7C, 0xFFA5B6FB, 0xFFFFB99C,
@@ -63,7 +61,6 @@ WindowFukidasiLayoutEntries window_fukidasi_layout_entries = {
     { LAYOUT_RECORD_TEXT, { 0.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
 };
 WindowDescriptor window_fukidasi_addition_params = { { 0.0f, 0.0f }, 60000.0f, NULL, 0x7023 };
-const char *TWindowFukidasi::class_name = window_fukidasi_class_name_string;
 
 int TWindowItemString::is_fully_shown() {
     return flags & 0x10;

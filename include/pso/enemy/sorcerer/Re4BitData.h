@@ -11,7 +11,6 @@ extern const s32 re4_bit_stats_param_ids[2];
 extern const s32 re4_bit_attack_param_ids[2];
 extern const s32 re4_bit_resistance_param_ids[2];
 extern const s32 re4_bit_movement_param_ids[2];
-extern const char re4_bit_class_name_string[];
 
 struct Re4BitShadowScale {
     Vec scale;

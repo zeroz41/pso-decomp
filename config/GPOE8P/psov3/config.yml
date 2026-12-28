@@ -383,7 +383,6 @@ force_active:
   - effect_table__18TBoss5GryphonSnarl
   - __ct__15TBoss6CrushPtclFP7TObjectP3Vec
   - name__15TBoss6CrushRock
-  - boss6_type1_appear_class_name
   - boss6_type1_appear_name_tag
   - __ct__25TBoss6Demo20_TYPE2_APPEARFP14TBoss6PlotFalz
   - boss6_type2_appear_name_tag
@@ -563,7 +562,6 @@ force_active:
   - TItemMagSub_name
   - name__10TItemMoney
   - TItemObject_name
-  - TItemTexLoad_class_name
   - TItemTexLoad_name
   - set__18TItemTimerCallbackFP7TObjectPFP7TObject_v
   - __ct__16TItemWpnPartisanFP7TObjectP9TItemData
@@ -5406,10 +5404,8 @@ force_active:
   - draw_laser_beam__13TLazerFenceSwFv
   - draw_light__12TODoorCave02FP10NJS_OBJECT
   - draw_lights__20TODoorFourLightSpaceFv
-  - draw_line_ctrl_name
   - draw_line_strip__11TObjPathObjFP10NJS_OBJECTP10NJS_MOTIONf
   - draw_line_task_data
-  - draw_line_task_name
   - draw_line_task_resource
   - draw_line_task_resource_path
   - draw_locked__8TObjDoorFv
@@ -11107,7 +11103,6 @@ force_active:
   - action_table__12TObjNpcForce
   - town_player_motion_clip_index_tables
   - trace_from_owner__11TItemWeaponFP3Vec
-  - trade_message_class_name
   - trade_message_window_dimensions
   - trade_proposal_state_handlers
   - transfer_to_town__9TObjLukerFv

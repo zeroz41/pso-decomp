@@ -40,7 +40,7 @@ ChallengeModeState challenge_default_settings = {
     -1, 1.0f, -1, 0, 0x39383814, -10, -1, 0, 0, -1,
 };
 ChallengeModeState challenge4p_mode_state = challenge_default_settings;
-__declspec(section ".data") char the_best_text[] = "theBest";
+char the_best_text[] = "theBest";
 
 TChallenge4P *challenge_retry_object;
 s32 split_screen_challenge_created; // setup_split_screen sets it once it has created the TChallenge4P

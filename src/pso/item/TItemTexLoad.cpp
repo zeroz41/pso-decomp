@@ -12,8 +12,7 @@
 #include "pso/item/ItemType.h"
 
 const char item_kt_archive_filename[] = "ItemKT.afs";
-const char TItemTexLoad_class_name[] = "TItemTexLoad";
-const char *TItemTexLoad_name = TItemTexLoad_class_name;
+const char *TItemTexLoad_name = "TItemTexLoad";
 void *item_texture_afs_work_buffer;
 
 // A copy of the archive's name.

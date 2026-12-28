@@ -472,9 +472,6 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     "pso/enemy/flower/TObjEneRe2Flower_Render.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     # -opt noloop: receive_physical_attack.
     "pso/object/base/TObjAction.cpp": {"cflags": _switch(cflags_pso, "-opt noloop")},
-    # Not deferred, like the files built without deferred code generation below.
-    # One file for both container classes: both constructors read their vtables from the pooled .data base.
-    "pso/map/FloorTransition.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     # Not deferred by default (it turns deferral on with `#pragma defer_codegen on` for one stretch): with the
     # default on, the compiler-made gc_tag::operator= would be inlined into ActionPalette::operator= even
     # inside the file's `#pragma defer_codegen off` stretch.

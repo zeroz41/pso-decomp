@@ -657,6 +657,7 @@ pso/ui/TLevelSelect.cpp
 pso/system/TLoadCtrl.cpp
 pso/ui/frontend/TAdSinglePlyChrSelectGC_SelectState.cpp
 pso/audio/SoundPlayback.cpp
+pso/render/ScreenSprite.cpp
 pso/map/FloorTransition.cpp
 pso/system/TTokenListParse.cpp
 pso/ui/hud/TLoadingCur.cpp

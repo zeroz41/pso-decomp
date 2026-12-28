@@ -41,7 +41,7 @@ extern const s32 re4_bit_resistance_param_ids[2] = { 11, 12 };
 
 extern const s32 re4_bit_movement_param_ids[2] = { 11, 12 };
 
-extern const char re4_bit_class_name_string[14] ATTRIBUTE_ALIGN(4) = "TObjEneRe4Bit";
+const char *re4_bit_name = "TObjEneRe4Bit";
 
 extern const Re4BitShadowScale re4_bit_render_vec = {
     { 0.5f, 1.0f, 0.5f },
@@ -50,7 +50,6 @@ extern const Re4BitShadowScale re4_bit_render_vec = {
 
 NJS_OBJECT *re4_bit_model;
 NJS_TEXLIST *re4_bit_texture_list;
-const char *re4_bit_name = re4_bit_class_name_string;
 
 EnemyMoveParams re4_bit_init_params = { 225.0f, 0.0f, 0x600 };
 CollisionBody re4_bit_model_node_desc = { { 0.0f, 0.0f, 0.0f },

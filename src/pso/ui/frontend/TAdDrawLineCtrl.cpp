@@ -9,10 +9,8 @@
 #include "ArrayCount.h"
 
 extern const char draw_line_task_resource_path[] = "AdDrawLineTask.prs";
-extern const char draw_line_task_name[] = "TAdDrawLineTask";
-extern const char draw_line_ctrl_name[] = "TAdDrawLineCtrl";
-const char *TAdDrawLineTask::class_name = draw_line_task_name;
-const char *TAdDrawLineCtrl::class_name = draw_line_ctrl_name;
+const char *TAdDrawLineTask::class_name = "TAdDrawLineTask";
+const char *TAdDrawLineCtrl::class_name = "TAdDrawLineCtrl";
 DrawLineGroup *draw_line_task_data;
 RelocatedFile *draw_line_task_resource;
 
