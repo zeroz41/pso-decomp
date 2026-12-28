@@ -2,7 +2,6 @@
 #include "pso/player/MaterialUsage.h"
 #include "ArrayCount.h"
 #include "pso/player/PlayerClassFlags.h"
-#include "pso/player/MaterialUsageInline.h"
 
 u8 MaterialUsage::get_count(s32 index) {
     return counts[index];

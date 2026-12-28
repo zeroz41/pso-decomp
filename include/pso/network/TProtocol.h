@@ -501,7 +501,6 @@ public:
     void RcvBurstLobby(packet &pkt);
     void RcvExitLobby(packet &pkt);
     void RcvPsoRegistConnect(packet &pkt);
-    void recv_pso_regist_check(packet &pkt);
     void recv_trade_result(packet &pkt);
     void recv_advance_trade_state(packet &pkt);
 
@@ -557,6 +556,7 @@ public:
     void SndPsoData2(u32 flags, game_command_header &packet, u32 size);
     void SndPsoDataLong2(u32 flags, long_game_command &packet, size_t size);
     void SndRoomChange(int idx);
+    void SndGenerateID(TRecvGenerateID &packet);
     void SndFindUser(TPlyGuildCardTag tag, u32 gc_num);
     void SndCreateGame(const char *name, const char *password, u8 difficulty, u8 battle_mode, u8 challenge_mode,
                        s32 episode);

@@ -6,8 +6,7 @@
 #include "pso/player/PlayerGuildCardTag.h"
 #include "ArrayCount.h"
 
-// The character record's constructors, destructors and small initialisers. ChallengeStagePlayers.cpp keeps the
-// game's out-of-line copies: they follow its own code, in the order its code first needs them.
+// The character record's constructors, destructors and small initialisers.
 inline TPlyCharData::~TPlyCharData() {}
 
 inline TPlyDispConfig::~TPlyDispConfig() {}
@@ -38,8 +37,8 @@ inline TPlyCharData::TPlyCharData() {
 
 inline void TPlyCharData::init_inventory_items() {
     int i;
-    for (i = 0; i < ARRAY_COUNT(m_inventory.m_items); i++) {
-        m_inventory.m_items[i].init();
+    for (i = 0; i < ARRAY_COUNT(m_items); i++) {
+        m_items[i].init();
     }
 }
 

@@ -4138,7 +4138,3 @@ void TBoss7DeRolLeC::update_attached_orientation() {
         aimed_emitter->set_direction(&ang);
     }
 }
-
-f32 get_zero_scale(void) {
-    return 0.0f;
-}

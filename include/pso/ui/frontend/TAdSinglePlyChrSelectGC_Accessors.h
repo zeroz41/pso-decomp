@@ -2,15 +2,14 @@
 #define PSO_UI_FRONTEND_TADSINGLEPLYCHRSELECTGC_ACCESSORS_H
 
 #include "types.h"
-#include "pso/player/TPlyInventory.h"
+#include "pso/player/TPlyCharData.h"
 #include "pso/system/CharacterSaveRecordLookup.h"
 #include "pso/system/save/CharacterFile.h"
 #include "pso/system/save/Pso3CharacterFile.h"
 #include "pso/ui/frontend/CharacterSelectionRequest.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 
-// Small accessors TAdSinglePlyChrSelectGC_CardSequence.cpp keeps the game's out-of-line copies of: they follow its
-// own code, in the order its functions first need them.
+// The small inline accessors of the character selection classes.
 inline void CharacterSelectionRequest::reset_slot_lists() {
     s32 i;
     count = 0;
@@ -72,19 +71,19 @@ inline int TAdSinglePlyChrSelectGC::get_selection() {
     return selection_index;
 }
 
-inline void TPlyInventory::clear_item(s32 index) {
+inline void TPlyCharData::clear_item(s32 index) {
     m_items[index].clear();
 }
 
-inline TItemData *TPlyInventory::get_item_data(s32 index) {
+inline TItemData *TPlyCharData::get_item_data(s32 index) {
     return &m_items[index].m_data;
 }
 
-inline u8 TPlyInventory::get_item_count() {
+inline u8 TPlyCharData::get_item_count() {
     return m_num_items;
 }
 
-inline TPlyInventoryItem *TPlyInventory::get_item(s32 index) {
+inline TPlyInventoryItem *TPlyCharData::get_item(s32 index) {
     return &m_items[index];
 }
 

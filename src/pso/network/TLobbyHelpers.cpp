@@ -133,11 +133,11 @@ inline TPlyDispConfig *TPlyDispConfig::copy_full(TPlyDispConfig *src) {
 }
 
 inline TPlyCharData *copy_char_data(TPlyCharData *dst, TPlyCharData *src) {
-    dst->m_inventory.m_num_items = src->m_inventory.m_num_items;
-    dst->m_inventory.m_hp_materials_used = src->m_inventory.m_hp_materials_used;
-    dst->m_inventory.m_tp_materials_used = src->m_inventory.m_tp_materials_used;
-    dst->m_inventory.m_language = src->m_inventory.m_language;
-    __memcpy(dst->m_inventory.m_items, src->m_inventory.m_items, sizeof(dst->m_inventory.m_items));
+    dst->m_num_items = src->m_num_items;
+    dst->m_hp_materials_used = src->m_hp_materials_used;
+    dst->m_tp_materials_used = src->m_tp_materials_used;
+    dst->m_language = src->m_language;
+    __memcpy(dst->m_items, src->m_items, sizeof(dst->m_items));
     __memcpy(&dst->m_stats, &src->m_stats, sizeof(dst->m_stats));
     __memcpy(&dst->m_disp_part2, &src->m_disp_part2, sizeof(dst->m_disp_part2));
     dst->m_config.copy_full(&src->m_config);
@@ -208,19 +208,6 @@ void PlayerGuildCardTag::bswap() {
 void TPlyInventoryItem::bswap() {
     bswap_32(&m_flags);
     m_data.bswap();
-}
-
-TPlyCharData &TPlyCharData::operator=(TPlyCharData &src) {
-    m_inventory.m_num_items = src.m_inventory.m_num_items;
-    m_inventory.m_hp_materials_used = src.m_inventory.m_hp_materials_used;
-    m_inventory.m_tp_materials_used = src.m_inventory.m_tp_materials_used;
-    m_inventory.m_language = src.m_inventory.m_language;
-    __memcpy(m_inventory.m_items, src.m_inventory.m_items, sizeof(m_inventory.m_items));
-    __memcpy(&m_stats, &src.m_stats, sizeof(m_stats));
-    __memcpy(&m_disp_part2, &src.m_disp_part2, sizeof(m_disp_part2));
-    m_config = src.m_config;
-    __memcpy(m_tech_levels, src.m_tech_levels, sizeof(m_tech_levels));
-    return *this;
 }
 
 TPlyJoinLobbyEntry &TPlyJoinLobbyEntry::operator=(TPlyJoinLobbyEntry &src) {

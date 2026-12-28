@@ -90,7 +90,7 @@ s32 set_exp_multiplier(f32 multiplier) {
 s32 count_free_inventory_slots() {
     s32 free;
 
-    free = 30 - TAdSinglePlyChrSelectGC::get_char_index(0xFFFF)->m_inventory.m_num_items;
+    free = 30 - TAdSinglePlyChrSelectGC::get_char_index(0xFFFF)->m_num_items;
     if (free < 0) {
         free = 0;
     }

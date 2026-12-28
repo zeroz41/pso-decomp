@@ -699,7 +699,7 @@ void *reset(TPlyInventoryItem *item) {
 s32 selected_character_has_item(s32 id) {
     s32 i;
     TPlyInventoryItem *p;
-    TPlyInventory *list = reinterpret_cast<TPlyInventory *>(TAdSinglePlyChrSelectGC::get_char_index(0xFFFF));
+    TPlyCharData *list = TAdSinglePlyChrSelectGC::get_char_index(0xFFFF);
     if (list == NULL) {
         return 0;
     }
@@ -713,7 +713,7 @@ s32 selected_character_has_item(s32 id) {
 }
 
 void remove_list_entry_by_id(s32 id) {
-    TPlyInventory *selected = reinterpret_cast<TPlyInventory *>(TAdSinglePlyChrSelectGC::get_char_index(0xFFFF));
+    TPlyCharData *selected = TAdSinglePlyChrSelectGC::get_char_index(0xFFFF);
     s32 i;
     s32 n;
     TPlyInventoryItem *p;

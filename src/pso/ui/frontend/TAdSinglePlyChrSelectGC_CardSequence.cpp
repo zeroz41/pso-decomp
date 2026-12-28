@@ -963,8 +963,7 @@ s32 TAdSinglePlyChrSelectGC::save_online_character(void) {
             if (get_game_mode() == 0) {
                 s32 i;
                 TPlyInventoryItem *p;
-                p = reinterpret_cast<TPlyCharData *>(card_character_save_buffer->get_selected_slot())
-                        ->m_inventory.get_items();
+                p = reinterpret_cast<TPlyCharData *>(card_character_save_buffer->get_selected_slot())->get_items();
                 for (i = 0; i < 30; i++) {
                     p->clear();
                     p++;
@@ -998,14 +997,14 @@ void TAdSinglePlyChrSelectGC::reset_character_data(void) {
     TPlyInventoryItem *result;
 
     if (selected_character_data != NULL) {
-        result = card_character_save_buffer->get_selected_slot()->chardata.m_inventory.get_items();
+        result = card_character_save_buffer->get_selected_slot()->chardata.get_items();
         i = 0;
         do {
             result->clear();
             i += 1;
             result++;
         } while (i < 30);
-        selected_character_data->m_inventory.m_num_items = 0;
+        selected_character_data->m_num_items = 0;
         init_class_starting_inventory(selected_character_data);
         TPlyCharData *character = selected_character_data;
         init_character_stats_for_level(character->m_disp_part2.char_class, character, character->m_stats.level);
@@ -1188,13 +1187,13 @@ s32 TAdSinglePlyChrSelectGC::apply_loaded_character(int verify_only) {
             reset_character_data();
         } else {
             TPlyCharData *chr = selected_character_data;
-            if (chr->m_inventory.m_num_items == 0 && chr->m_stats.meseta == 0 &&
+            if (chr->m_num_items == 0 && chr->m_stats.meseta == 0 &&
                 active_character_save_record->bank_item_count == 0 && active_character_save_record->bank_meseta == 0) {
                 init_class_starting_inventory(chr);
             }
         }
     }
-    selected_character_data->m_inventory.m_language = current_language;
+    selected_character_data->m_language = current_language;
     set_state(0);
     return 1;
 }
@@ -1209,13 +1208,13 @@ void game_state_load(void) {
             TAdSinglePlyChrSelectGC::reset_character_data();
         } else {
             TPlyCharData *chr = selected_character_data;
-            if (chr->m_inventory.m_num_items == 0 && chr->m_stats.meseta == 0 &&
+            if (chr->m_num_items == 0 && chr->m_stats.meseta == 0 &&
                 active_character_save_record->bank_item_count == 0 && active_character_save_record->bank_meseta == 0) {
                 init_class_starting_inventory(chr);
             }
         }
     }
-    selected_character_data->m_inventory.m_language = current_language;
+    selected_character_data->m_language = current_language;
 }
 
 void encrypt_guild_card_payload(GuildCardSaveData *data, void *) {
@@ -1467,8 +1466,7 @@ s32 TAdSinglePlyChrSelectGC::load_character_from_card(int card_file) {
                 memcpy(card_character_save_buffer->get_selected_record(), active_character_save_record,
                        sizeof(*active_character_save_record));
                 if (get_game_mode() == 0) {
-                    p = reinterpret_cast<TPlyCharData *>(card_character_save_buffer->get_selected_slot())
-                            ->m_inventory.get_items();
+                    p = reinterpret_cast<TPlyCharData *>(card_character_save_buffer->get_selected_slot())->get_items();
                     for (i = 0; i < 30; i++) {
                         p->clear();
                         p++;
@@ -2161,7 +2159,7 @@ s32 TAdSinglePlyChrSelectGC::copy_character_to_slot(CharacterFile *src_file, int
     slot = &dst_file->slots[dst_slot];
     src_file->slots[src_slot] = *slot;
     for (i = 0; i < 30; i++) {
-        slot->chardata.m_inventory.get_item(i)->clear();
+        slot->chardata.get_item(i)->clear();
     }
     dst_file->slots[dst_slot].chardata.m_stats.meseta = 0;
     dst_file->slots[dst_slot].record.bank_item_count = 0;
@@ -2713,7 +2711,7 @@ s32 save_active_character_to_card(void) {
 
 s32 TAdSinglePlyChrSelectGC::forward_to_global_instance(TItemData *item) {
     if (selected_character_data != NULL) {
-        selected_character_data->m_inventory.append_item(item);
+        selected_character_data->append_item(item);
         return 1;
     }
     return 0;
@@ -2963,7 +2961,7 @@ s32 TAdSinglePlyChrSelectGC::load_player_by_slot(s32 chan) {
     return card_file;
 }
 
-s32 TPlyInventory::append_item(TItemData *item) {
+s32 TPlyCharData::append_item(TItemData *item) {
     u8 n = m_num_items;
 
     if (n < 30) {
@@ -3113,7 +3111,7 @@ s32 CharacterSaveRecord::is_bank_full() {
     return (u8)(bank_item_count >= 200);
 }
 
-void TPlyInventory::unequip_units() {
+void TPlyCharData::unequip_units() {
     s32 i;
     s32 n;
     TPlyInventoryItem *e;

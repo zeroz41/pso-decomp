@@ -2021,11 +2021,21 @@ inline s32 TObjPlayer::clamp_nested_index() {
     return clamp_index_to_max(this->stat_block->level);
 }
 
+inline s32 TObjPlayer::get_floor() {
+    return current_floor;
+}
+
+inline s32 TObjPlayer::get_player_count() {
+    return lobby_player_count;
+}
+
+inline TItem *TObjPlayer::get_equipped_weapon() {
+    return get_slot_value(equipped_items.items, EQUIP_SLOT_WEAPON);
+}
+
 // More inline members. The files that emit them keep each header's functions together as a group of its own.
 #include "pso/player/TObjPlayerItemInline.h"
 #include "pso/player/PlayerStateInline.h"
-#include "pso/player/RenderMaterialStateInline.h"
-#include "pso/player/TObjPlayerFloorInline.h"
 #include "pso/player/TObjPlayerInline2.h"
 
 inline s32 TObjPlayer::has_movement_hold() {

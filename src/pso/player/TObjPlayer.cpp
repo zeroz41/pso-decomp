@@ -164,7 +164,6 @@
 #include "pso/object/collision/TObjBgmColCtrl.h"
 #include "pso/object/base/AttackKind.h"
 #include "pso/object/base/ActorStatusFlags.h"
-#include "pso/player/MaterialUsageInline.h"
 #include "pso/system/CxxRuntime.h"
 #include "pso/player/PhotonBlastResults.h"
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
@@ -200,7 +199,6 @@
 #include "pso/player/TObjPlayerInline3.h"
 #include "pso/object/base/TObjMotionInline.h"
 #include "pso/network/protocol/subcmd_6x_player.h"
-#include "pso/player/PlayerFollowParticlesInline.h"
 #include "pso/player/PlayerTelepipeInline.h"
 #include "pso/ui/hud/TMainCursorHelpers.h"
 
@@ -385,8 +383,8 @@ TObjPlayer::TObjPlayer(TObject *parent, s32 slot, s32 role, TPlyCharData *record
     this->entity_id = slot;
     this->setup_control_role(role);
     update_body_parts(&record->m_disp_part2);
-    set_hp_bonus(record->m_inventory.m_hp_materials_used);
-    set_tp_bonus(record->m_inventory.m_tp_materials_used);
+    set_hp_bonus(record->m_hp_materials_used);
+    set_tp_bonus(record->m_tp_materials_used);
     this->set_power_materials_used(record->get_power_materials_used());
     this->set_mind_materials_used(record->get_mind_materials_used());
     this->set_evade_materials_used(record->get_evade_materials_used());
@@ -553,8 +551,8 @@ void TObjPlayer::load_character_state(TPlyCharData *record) {
     u8 count;
     TPlyInventoryItem *records;
 
-    count = record->m_inventory.m_num_items;
-    records = record->m_inventory.get_items();
+    count = record->m_num_items;
+    records = record->get_items();
     create_inventory();
     set_action_provider_variant((s16)default_action_provider_variant());
     if (!is_remotely_controlled() || !TFontSmallLobby::is_current_area_lobby()) {
@@ -1083,7 +1081,7 @@ void TObjPlayer::setup_fresh_player_state(TPlyCharData *char_data) {
     if (is_alive_and_ready()) {
         refill_traps();
     }
-    this->set_language(char_data->m_inventory.m_language);
+    this->set_language(char_data->m_language);
     scale_state.set_actor_id(this->get_entity_id());
     this->disable_drop_weapon_on_death();
     this->mag_level = char_data->get_mag_level();

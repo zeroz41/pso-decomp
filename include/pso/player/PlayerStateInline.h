@@ -342,6 +342,10 @@ inline RenderMaterialState::RenderMaterialState() {
     reset_fade_color();
 }
 
+inline f32 RenderMaterialState::get_alpha() {
+    return fade_color.a;
+}
+
 inline PlayerDeathSink::PlayerDeathSink() {
     reset();
 }

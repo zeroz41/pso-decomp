@@ -194,7 +194,6 @@ const f64 player_radians_to_angle_scale = RADIANS_TO_ANGLE;
 #include "pso/item/ItemType.h"
 #include "pso/object/collision/TObjBgmColCtrl.h"
 #include "pso/object/base/AttackKind.h"
-#include "pso/player/MaterialUsageInline.h"
 #include "pso/system/CxxRuntime.h"
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"
@@ -210,7 +209,6 @@ const f64 player_radians_to_angle_scale = RADIANS_TO_ANGLE;
 #include "pso/player/TObjPlayerInline3.h"
 #include "pso/object/base/TObjMotionInline.h"
 #include "pso/network/protocol/subcmd_6x_player.h"
-#include "pso/player/PlayerFollowParticlesInline.h"
 #include "pso/player/PlayerTelepipeInline.h"
 
 void TObjPlayer::run_action_state_phase(s16 state, s16 phase) {

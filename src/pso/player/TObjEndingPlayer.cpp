@@ -113,7 +113,7 @@ TObjEndingPlayer *TObjEndingPlayer::create(TPlyCharData *data) {
     EndingPlayerRecord record;
     record.visual = data->m_disp_part2;
     record.stats = data->m_stats;
-    copy_equipped_weapon_and_mag(data->m_inventory.m_num_items, data->m_inventory.get_items(), record.equipment.items);
+    copy_equipped_weapon_and_mag(data->m_num_items, data->get_items(), record.equipment.items);
     return new TObjEndingPlayer(tl_03, &record);
 }
 

@@ -3666,7 +3666,7 @@ force_active:
   - append_char__16KeyboardKeyStateFSc
   - append_color_code__Fl
   - append_file_number__12TShopMessageFv
-  - append_item__13TPlyInventoryFP9TItemData
+  - append_item__12TPlyCharDataFP9TItemData
   - append_next_char__16KeyboardKeyStateFv
   - append_next_char_global__16KeyboardKeyStateFv
   - append_quest_name__12TShopMessageFv
