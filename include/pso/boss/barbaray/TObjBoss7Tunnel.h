@@ -47,7 +47,6 @@ public:
     // spawns table[spawn_index] each 800 units of scroll; at count it wraps to 0, or holds
     // the last entry when hold_last is set
     void update_spawn_timer(const s32 *table, s32 count, s32 hold_last);
-    void double_scroll_speed();
     void advance_effect_timer();
     // Helpers at the end of the tunnel file, called by its segments (TObjBoss7TunnelSegment).
     void copy_position(const Vec *position);

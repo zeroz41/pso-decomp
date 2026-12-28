@@ -40,7 +40,6 @@
 #include <ginja/MatrixVector.h>
 #include <ginja/MatrixOps.h>
 #include "pso/ui/window/TWindowItemString.h"
-#include "pso/ui/window/MessageTextWidth.h"
 #include <ginja/MatrixReflect.h>
 #include "pso/math/Vec2Constants.h"
 #include "pso/system/StringHelpers.h"
@@ -780,14 +779,6 @@ s32 TWindowFukidasi::project_anchor(Vec *pos, f32 *out) {
     out[0] += TCameraCtrl::view_params.screen.projection.center_x - 320.0f;
     out[1] += TCameraCtrl::view_params.screen.projection.center_y - 240.0f;
     return 1;
-}
-
-// Dead-stripped from the DOL: no code of it survives, only its literal (0.0,
-// pooled between rest_balloon's 65536 and project_anchor's 320). It clears
-// the width init_balloon zeroes when it sets the balloon up.
-// from that role.
-void TWindowFukidasi::clear_width() {
-    frame_size[0] = 0.0f;
 }
 
 void TWindowFukidasi::refresh_rect_placement() {

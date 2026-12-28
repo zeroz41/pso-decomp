@@ -17,7 +17,7 @@
 #include "pso/map/FloorArea.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/object/base/TObjAction.h"
-#include "pso/object/container/TObjContainerBaseInline.h"
+#include "pso/object/container/TObjContainerBase.h"
 #include "pso/object/container/TOContainerAncientItem.h"
 #include "pso/object/container/TOContainerAncientEnemy.h"
 #include "pso/object/container/TOContainerAncientEnemyCommon.h"

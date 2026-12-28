@@ -70,10 +70,6 @@ s16 dragon_trail_grid_u[11];
 
 s16 dragon_trail_grid_v[11];
 
-f32 rand_signed_unit(void) {
-    return 2.0f * __fmsubs(1.0f / 32768.0f, (f32)rand(), 0.5f);
-}
-
 f32 random_range(f32 lo, f32 hi) {
     return __fmadds(hi - lo, (1.0f / 32768.0f) * (f32)rand(), lo);
 }

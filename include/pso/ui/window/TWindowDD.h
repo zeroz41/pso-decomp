@@ -315,7 +315,6 @@ LAYOUT_ASSERT(WindowListSize, sizeof(TWindowDDValueList) == 8);
 LAYOUT_ASSERT(WindowListCountOffset, offsetof(TWindowDDValueList, count) == 4);
 
 s32 TWindowDD_check_input_mask(void *input_context, s32 mask);
-void measure_message_text_width_default(TWindowItemString *entry);
 void load_word_select_data(void);
 void clear_window_dd_nodes(void);
 void ws_data_load(void);

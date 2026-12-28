@@ -40,4 +40,9 @@ inline char *TWindowItemString::get_text() {
     return text;
 }
 
+// Measures a text entry on one line: no wrap width.
+inline void measure_message_text_width_default(TWindowItemString *entry) {
+    entry->measure_text(1000000.0f);
+}
+
 #endif

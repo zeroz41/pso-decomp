@@ -25,7 +25,7 @@
 #include "pso/object/TObjChip.h"
 #include <ginja/MatrixStack.h>
 #include "pso/system/vector.h"
-#include "pso/object/container/TObjContainerBaseInline.h"
+#include "pso/object/container/TObjContainerBase.h"
 #include "pso/object/container/TObjContainerItem.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC_CardSequence.h"
 #include "pso/object/container/TObjContainerNoItem.h"

@@ -210,14 +210,6 @@ void TObjBoss7Tunnel::advance_effect_timer() {
     }
 }
 
-// Dead-stripped from the DOL: no code of it survives, only its literal 2.0f
-// (pooled between update_dust_spawn's 600.0f and
-// advance_effect_timer's 0.05f). It sits between the two scroll-speed helpers
-// (update_spawn_timer, advance_effect_timer); body and name inferred from that role.
-void TObjBoss7Tunnel::double_scroll_speed() {
-    scroll_speed *= 2.0f;
-}
-
 void TObjBoss7Tunnel::update_spawn_timer(const s32 *table, s32 count, s32 hold_last) {
     Vec position;
     scroll_offset += scroll_speed;

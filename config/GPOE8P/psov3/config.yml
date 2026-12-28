@@ -4891,7 +4891,7 @@ force_active:
   - convert_serial_hex_to_decimal__22TAdEnterSerialAccessGCFPCc
   - copySavedX__12TBoss1DragonFPi
   - copy_4word_struct
-  - copy__15BreakUpParamRowFP15BreakUpParamRow
+  - __as__15BreakUpParamRowFRC15BreakUpParamRow
   - __as__24CharacterPreviewLoadArgsFRC24CharacterPreviewLoadArgs
   - __as__14QuestVmContextFRC14QuestVmContext
   - __as__15DepthAlphaStateFRC15DepthAlphaState

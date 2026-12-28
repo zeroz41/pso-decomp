@@ -38,4 +38,9 @@ struct SubtractiveRng {
 
 LAYOUT_ASSERT(SubtractiveRng_size, sizeof(SubtractiveRng) == 0xE8);
 
+inline f32 SubtractiveRng::next_ratio() {
+    const u32 sample = static_cast<u32>(next());
+    return (f32)(sample >> 16) / 65536.0f;
+}
+
 #endif

@@ -3,9 +3,7 @@
 
 #include "types.h"
 #include <math.h>
-
-f64 fabs_double(f64 x);
-f32 newton_sqrtf(f32 x);
+#include "pso/system/newton_sqrt.h"
 
 inline f32 fabs_float(f32 x) {
     return (f32)fabs_double((f64)x);

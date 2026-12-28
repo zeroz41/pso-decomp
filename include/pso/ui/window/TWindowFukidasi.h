@@ -54,7 +54,6 @@ public:
     void request_balloon_hide();
     void calc_text_size(f32 *);
     s32 calc_name_plate_angle(Vec *world, f32 *scr, f32 *rect, f32 *size); // dead-stripped
-    void clear_width();                                                    // dead-stripped
     virtual void render();
     void clear_flag();
     u16 get_speaker_id();

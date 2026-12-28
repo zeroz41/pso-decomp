@@ -212,11 +212,6 @@ void TObjEneBm5Wolf::load_resources() {
     }
 }
 
-// A random float below range. Dead-stripped from the game: only its literal remains.
-static f32 actor_rand_float(TObjAction *actor, s32 range) {
-    return (f32)range * actor->random_ratio();
-}
-
 TObjEnemy *TObjEneBm5Wolf::create(EnemyPlacement *set_data) {
     return new TObjEneBm5Wolf(tl_04, set_data);
 }

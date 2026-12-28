@@ -4,12 +4,12 @@
 #include "types.h"
 #include <math.h>
 
-// Defined inline for TObjAction.cpp, which holds the game's copies; the other files call them.
-SHARED_INLINE f64 fabs_double(f64 x) {
+// TObjAction.cpp, the first file to use them, holds the game's copies.
+inline f64 fabs_double(f64 x) {
     return __fabs(x);
 }
 
-SHARED_INLINE f32 newton_sqrtf(f32 x) {
+inline f32 newton_sqrtf(f32 x) {
     volatile f32 y;
     if (x > 0.0f) {
         f64 guess = __frsqrte(x);

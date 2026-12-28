@@ -6,7 +6,6 @@
 #include "pso/system/task/TObject.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/ui/window/TWindowItemString.h"
-#include "pso/ui/window/MessageTextWidth.h"
 #include "pso/ui/window/TextBuilder.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/ui/window/TWindowDD.h"

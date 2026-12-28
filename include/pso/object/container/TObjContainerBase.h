@@ -26,13 +26,31 @@ public:
     virtual f32 receive_direct_attack(TObjBase *, DirectAttackPayload, CollisionBody *, s32, s32);
     virtual f32 receive_physical_attack(TObjAction *, f32);
     void request_configured_item_drop(TObjContainerBase *container);
-    virtual int calc_distance_accuracy_penalty(TObjAction *, CollisionBody *, const Vec *, float);
-    virtual f32 receive_weapon_special_attack(TObjAction *, CollisionBody *);
-    virtual void apply_knockback_from_attacker(TObjBase *, f32);
-    virtual s32 try_start_action(TObjAction *, s32, f32);
-    virtual s32 roll_physical_accuracy(TObjAction *, s32, f32);
-    virtual ~TObjContainerBase();
-    virtual void apply_saved_state(QuestObjectEntry *, s32);
+
+    virtual int calc_distance_accuracy_penalty(TObjAction *, CollisionBody *, const Vec *, float) {
+        return 1;
+    }
+
+    // Any special attack breaks the container like a plain hit at full strength.
+    virtual f32 receive_weapon_special_attack(TObjAction *, CollisionBody *) {
+        receive_physical_attack(NULL, 1.0f);
+        return 0.0f;
+    }
+
+    virtual void apply_knockback_from_attacker(TObjBase *, f32) {}
+
+    virtual s32 try_start_action(TObjAction *, s32, f32) {
+        return 1;
+    }
+
+    virtual s32 roll_physical_accuracy(TObjAction *, s32, f32) {
+        return 1;
+    }
+
+    virtual ~TObjContainerBase() {}
+
+    virtual void apply_saved_state(QuestObjectEntry *, s32) {}
+
     virtual s32 select_melee_contact_body(TObjAction *target, f32 range);
     f32 view_range;     // 0x334: render() passes it to update_object_view_visibility (inferred name, as TOBoss4)
     f32 model_radius;   // 0x338: the radius argument of that test (inferred name)
