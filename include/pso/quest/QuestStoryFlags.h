@@ -74,7 +74,7 @@ void set_story_flag_or_send_quest_flag(s32 flag);
 // In split screen, loads the story flags of the client the first view follows.
 void load_view_player_story_flags(void);
 // The boss thanks flags, -1 ends the list.
-extern const s32 lobby_story_flag_clear_list[6];
+extern const s32 lobby_story_flag_clear_list[5];
 // Clears the flags of lobby_story_flag_clear_list.
 void clear_story_flag_list(void);
 void clear_story_flag_list_and_reload(void);

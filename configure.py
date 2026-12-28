@@ -467,8 +467,6 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     "pso/object/container/TOContainerAncientEnemy.cpp": {"mw_version": "GC/1.3", "cflags": _switch(cflags_pso)},
     # send_subordinate_actions loads its two flag bytes from .sdata2 ahead of its float literals: constant references
     # break_rocks_in_wave loads the bitmap length from .sdata2 ahead of run_task's float literals: a constant reference
-    # -sdata 8: this unit keeps an 8-byte variable in small data: shared_state_flags in .sbss.
-    "pso/player/TObjPlayer.cpp": {"cflags": _switch(cflags_pso, "-sdata 8")},
     # Not deferred (-inline off): the original lays out these files' functions in the order the files define
     # them, first to last (deferred, the same source comes out last to first). TPlyItem
     # turns deferral on (`#pragma defer_codegen on`) for the functions it defines last.

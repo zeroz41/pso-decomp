@@ -42,7 +42,7 @@
 
 f32 attack_damage_scale_table[PLAYER_ATTACK_KIND_COUNT] = { 0.9f, 1.7f, 0.5f };
 f32 attack_type_accuracy_scales[PLAYER_ATTACK_KIND_COUNT] = { 1.0f, 0.7f, 0.5f };
-f32 attack_combo_accuracy_multipliers[4] = { 1.0f, 1.3f, 1.69f, 0.0f };
+f32 attack_combo_accuracy_multipliers[3] = { 1.0f, 1.3f, 1.69f };
 
 void handle_6x64(game_subcommand *) {}
 

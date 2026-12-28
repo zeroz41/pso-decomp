@@ -16,7 +16,7 @@
 // Section ID names, indexed by a character's section id (TObjCMName, TAdPlyStatusGC).
 const char *luker_stat_entry_ptr_table[] = {
     "VIRIDIA", "GREENILL", "SKYLY",      "BLUEFULL", "PURPLENUM", "PINKAL",
-    "REDRIA",  "ORAN",     "YELLOWBOZE", "WHITILL",  "???????",   0,
+    "REDRIA",  "ORAN",     "YELLOWBOZE", "WHITILL",  "???????",
 };
 
 // Text ids (TEXT_GROUP_FLOOR_NAMES) of the floor destination names, by floor area.

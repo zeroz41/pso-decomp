@@ -228,7 +228,7 @@ int item_name_selection_index;
 ItemNameEntry *item_name_selection_table;
 QuestBoardHandler quest_board_handlers[6];
 s32 quest_thread_floor_handler_ids[FLOOR_COUNT];
-char entered_item_name[16];
+char entered_item_name[ITEM_NAME_ENTRY_LENGTH + 1];
 
 char *get_offline_quest_filename() {
     return offline_quest_filename_buffer_a;

@@ -539,7 +539,7 @@ class TPlyCharData;
 typedef GC_Mtx PlayerJointMatrixSet[32];
 // One player's 64 model joint matrices (0xC00 bytes).
 typedef GC_Mtx PlayerModelJointMatrices[64];
-extern u32 shared_state_flags[2];
+extern u32 shared_state_flags;
 extern int shared_count;
 extern int shared_flag;
 

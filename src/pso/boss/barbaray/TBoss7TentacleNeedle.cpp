@@ -49,7 +49,7 @@ const char *boss7_tentacle_needle_name_ptr = "TBoss7TentacleNeedle";
 NJS_OBJECT boss7_tentacle_model_nodes[14];
 Vec TBoss7Tentacle::segment_offsets[14];
 u32 TBoss7Tentacle::needle_offsets[14];
-NJS_MOTION *boss7_tentacle_needle_motions[4];
+NJS_MOTION *boss7_tentacle_needle_motions[3];
 NJS_OBJECT *boss7_tentacle_needle_model;
 
 void TBoss7Tentacle::load_static_resource() {

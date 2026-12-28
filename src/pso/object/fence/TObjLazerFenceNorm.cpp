@@ -75,11 +75,6 @@ CollisionBody laser_fence_collision_body_parts[2][3] = {
 NJS_TEXLIST *TObjLazerFence::texture_list;
 BmlResource *TObjLazerFence::model_archive;
 
-extern "C" {
-
-static const f32 lazer_fence_norm_zero[1] = { 0.0f };
-}
-
 void TObjLazerFence::load_resources() {
     BmlResource *obj;
     switch (get_current_floor_area()) {
@@ -124,7 +119,7 @@ TObjLazerFenceNorm::TObjLazerFenceNorm(TObject *parent, ObjectSetData *set_data)
     m_name = obj_lazer_fence_norm_class_name;
     apply_object_set_data(set_data);
     state = LAZER_FENCE_CLOSED;
-    frame = lazer_fence_norm_zero[0];
+    frame = first_frame;
     scale_level = (s32)scale.x;
     if ((s32)scale_level < 0) {
         scale_level = 0;
@@ -166,7 +161,7 @@ void TObjLazerFenceNorm::reset_by_door() {
 void TObjLazerFenceNorm::update_closed() {
     this->frame += 0.9f;
     if ((f32)(beam_motion->nbFrame - 1) < frame) {
-        this->frame = lazer_fence_norm_zero[0];
+        this->frame = first_frame;
     }
     if (is_current_floor_switch_set((u16)switch_id) == 1) {
         clear_collision_body_flags(0, COLLISION_BODY_ENABLED);
@@ -249,7 +244,7 @@ TObjLazerFenceExtra::TObjLazerFenceExtra(TObject *parent, ObjectSetData *set_dat
     m_name = lazer_fence_extra_class_name;
     apply_object_set_data(set_data);
     state = LAZER_FENCE_CLOSED;
-    frame = lazer_fence_norm_zero[0];
+    frame = first_frame;
     scale_level = (s32)scale.x;
     if (scale_level < 0) {
         scale_level = 0;
@@ -304,7 +299,7 @@ void TObjLazerFenceExtra::reset_by_door() {
 void TObjLazerFenceExtra::update_wait_switch() {
     this->frame += 0.9f;
     if ((f32)(beam_motion->nbFrame - 1) < frame) {
-        this->frame = lazer_fence_norm_zero[0];
+        this->frame = first_frame;
     }
     if (is_current_floor_switch_set((u16)switch_id) == 1) {
         clear_collision_body_flags(0, COLLISION_BODY_ENABLED);
@@ -377,3 +372,5 @@ void TObjLazerFenceExtra::init_models() {
         }
     }
 }
+
+const f32 TObjLazerFence::first_frame = 0.0f;

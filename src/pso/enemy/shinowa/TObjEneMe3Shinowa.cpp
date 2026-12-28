@@ -96,7 +96,7 @@ TObjEneMe3ShinowaParams *TObjEneMe3ShinowaMirage::battle_movement_params[2];
 // Copy of the model's texture list (the mirage swaps the first three texture addresses).
 NJS_TEXLIST TObjEneMe3ShinowaMirage::alternate_texture_list;
 Vec TObjEneMe3ShinowaMirage::body_node_position;
-s32 *TObjEneMe3ShinowaMirage::material_color_pointers[4];
+s32 *TObjEneMe3ShinowaMirage::material_color_pointers[3];
 
 EnemyMoveParams TObjEneMe3ShinowaMirage::init_params = {
     225.0f,

@@ -116,7 +116,7 @@ TObjEneMe3SinowZoaParams *sinow_zoa_movement_params[2];
 // installs it for the alternate form (named after the Stelth twin, load_shared_resources).
 NJS_TEXLIST me3_sinow_zoa_alternate_texture_list;
 Vec me3_sinow_zoa_body_node_position;
-u32 *me3_sinow_zoa_material_color_pointers[4];
+u32 *me3_sinow_zoa_material_color_pointers[3];
 
 BmlResource *me3_sinow_zoa_bml_resource;
 s32 me3_sinow_zoa_render_node_index;

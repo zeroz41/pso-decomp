@@ -33,7 +33,7 @@ NJS_POINT2 TWindowGetComCard::window_rect = { 152.0f, 370.0f };
 TWindowGetComCard::TWindowGetComCard(TObject *parent) : TObject(parent) {
     TObjPlayer *player;
     static const f32 pos[2] = { 10.0f, 277.0f };
-    static const f32 size[3] = { 264.0f, 104.0f, 0.0f };
+    static const f32 size[2] = { 264.0f, 104.0f };
     m_name = class_name;
     message = TWindowMessage::create((const NJS_POINT2 *)pos, size, 1);
     confirmation = NULL;

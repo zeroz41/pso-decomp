@@ -4,8 +4,7 @@
 #include "types.h"
 #include <stddef.h>
 
-// A 0x28-byte .bss global (no symbol, string or vtable names its class). Its methods were
-// spelled as TLobby members, but TLobby is a 0x1C-byte TObject and init_range writes 0x00-0x20 of this object.
+// A 0x24-byte global (no symbol, string or vtable names its class).
 // Field names are inferred from the area code: promote_area_floor copies current -> previous and next -> current,
 // load_area_scene_and_init hands current_floor to set_current_floor_area and current_map to TScene::set_scene, and
 // set_area stores next_floor and get_floor_map_terrain(next_floor) into next_map.
@@ -30,10 +29,9 @@ public:
     s32 next_map;
     s32 f1C;
     s32 state_flags;
-    u8 pad_24[4];
 };
 
-LAYOUT_ASSERT(FloorTransitionState_size, sizeof(FloorTransition) == 0x28);
+LAYOUT_ASSERT(FloorTransitionState_size, sizeof(FloorTransition) == 0x24);
 LAYOUT_ASSERT(FloorTransitionState_next_floor_offset, offsetof(FloorTransition, next_floor) == 0xC);
 LAYOUT_ASSERT(FloorTransitionState_flags_offset, offsetof(FloorTransition, state_flags) == 0x20);
 extern FloorTransition floor_transition_state;
@@ -44,11 +42,8 @@ s32 select_area_entrance(FloorTransition *transition);
 void run_area_scene_cleanup(FloorTransition *transition);
 void promote_area_floor(FloorTransition *transition);
 
-// --- Free functions defined in FloorTransition.cpp ---
 // Returns the area initializer's result.
 s32 load_area_scene_and_init(FloorTransition *transition);
-
-// --- end of free functions
 
 // inferred: the area's name, the function that loads and sets it up, and the one that tears it down
 // (load_area_scene_and_init calls init; run_area_scene_cleanup and promote_area_floor call cleanup).

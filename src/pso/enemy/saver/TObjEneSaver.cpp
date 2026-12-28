@@ -76,7 +76,8 @@ f32 enemy_move_toward(TObjEnemy *enemy, s32 turn_speed, Vec dest, s32 flags, f32
 extern const char *bm_ene_df1_saver_model_names[2];
 extern const char *bm_ene_df1_saver_motion_names[12];
 }
-SaverNodePoint saver_particle_node_position;
+// Where render's node callback last placed the particle node (node 0x1A), in world space.
+Vec saver_particle_node_position;
 extern "C" {
 player_stats *saver_stats_params;
 AttackParams **saver_attack_params;
@@ -215,9 +216,9 @@ void initialize_saver_resources(void) {
     saver_scroll_tick = 0;
     saver_render_node_index = 0;
     saver_render_rotation_x = 0;
-    saver_particle_node_position.pos.z = 0.0f;
-    saver_particle_node_position.pos.y = 0.0f;
-    saver_particle_node_position.pos.x = 0.0f;
+    saver_particle_node_position.z = 0.0f;
+    saver_particle_node_position.y = 0.0f;
+    saver_particle_node_position.x = 0.0f;
     saver_attack_trail_points = new SampledMotionPoints(2, 15.0f, 60.0f, 1.0f);
     saver_jump_trail_points = new SampledMotionPoints(2, 11.0f, 27.0f, 1.0f);
     saver_nail_trail_points = new SampledMotionPoints(2, 0.0f, 7.0f, 1.0f);
@@ -388,7 +389,7 @@ void TObjEneSaver::render() {
         }
         end_effect_render();
         set_chunk_model_node_callback(NULL);
-        VecCopy(&particle_position, &saver_particle_node_position.pos);
+        VecCopy(&particle_position, &saver_particle_node_position);
         pop_matrix();
         restore_scene_lighting();
         if (!(state_flags & 1)) {
@@ -416,10 +417,10 @@ void step_cutscene_frame(NJS_OBJECT *) {
         rotate_matrix_x(NULL, saver_render_rotation_x);
     }
     if (saver_render_node_index == 26) {
-        saver_particle_node_position.pos.x = 0.0f;
-        saver_particle_node_position.pos.y = 0.0f;
-        saver_particle_node_position.pos.z = 0.0f;
-        transform_vec_by_camera(&ninja_camera, &saver_particle_node_position.pos, &saver_particle_node_position.pos);
+        saver_particle_node_position.x = 0.0f;
+        saver_particle_node_position.y = 0.0f;
+        saver_particle_node_position.z = 0.0f;
+        transform_vec_by_camera(&ninja_camera, &saver_particle_node_position, &saver_particle_node_position);
     }
     saver_render_node_index += 1;
 }

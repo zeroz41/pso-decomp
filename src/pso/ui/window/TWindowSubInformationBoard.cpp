@@ -240,7 +240,7 @@ TKeyBoardControl *TWindowSubInformationBoard::open_keyboard() {
 }
 
 void TWindowSubInformationBoard::set_message_index(s32 index) {
-    static const s32 message_ids[3] = { TEXT_MENU_BOARD_VIEW_HELP, TEXT_MENU_BOARD_WRITE_HELP, 0 };
+    static const s32 message_ids[2] = { TEXT_MENU_BOARD_VIEW_HELP, TEXT_MENU_BOARD_WRITE_HELP };
     if ((s32)this->shown_index != index) {
         this->shown_index = index;
         this->message_window->append_line(TWindowSubStatusDisp::get_message_10(message_ids[index]), 0x80);

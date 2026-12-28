@@ -9,8 +9,8 @@
 #include "pso/player/SectionId.h"
 #include "pso/system/scene/OfflineGameScene.h"
 
-const char *text_shop_rel_name_table[6] = { "TextShopJapanese.rel", "TextShopEnglish.rel", "TextShopGerman.rel",
-                                            "TextShopFrench.rel",   "TextShopSpanish.rel", NULL };
+const char *text_shop_rel_name_table[5] = { "TextShopJapanese.rel", "TextShopEnglish.rel", "TextShopGerman.rel",
+                                            "TextShopFrench.rel", "TextShopSpanish.rel" };
 const char *quest_and_shop_error_text = "Error";
 // Text groups of the loaded TextShop*.rel: (*shop_text_groups)[group][index] is a string.
 const char ****shop_text_groups;
@@ -20,9 +20,10 @@ static const s32 appraisal_text_group_table[SECTION_ID_COUNT] = {
     SHOP_TEXT_GROUP_TEKKER + 4, SHOP_TEXT_GROUP_TEKKER + 5, SHOP_TEXT_GROUP_TEKKER + 6, SHOP_TEXT_GROUP_TEKKER + 7,
     SHOP_TEXT_GROUP_TEKKER + 8, SHOP_TEXT_GROUP_TEKKER + 9,
 };
-static const s32 guild_text_play_mode_table[4] = {
-    SHOP_TEXT_GROUP_HUNTERS_GUILD, SHOP_TEXT_GROUP_CHALLENGE_COUNTER, SHOP_TEXT_GROUP_DUEL_COUNTER,
-    0, // unused: get_game_play_mode returns at most GAME_PLAY_MODE_BATTLE
+static const s32 guild_text_play_mode_table[3] = {
+    SHOP_TEXT_GROUP_HUNTERS_GUILD,
+    SHOP_TEXT_GROUP_CHALLENGE_COUNTER,
+    SHOP_TEXT_GROUP_DUEL_COUNTER,
 };
 
 u16 get_client_split_screen_slot(u16 client) {

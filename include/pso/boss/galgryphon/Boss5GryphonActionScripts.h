@@ -45,6 +45,6 @@ struct Boss5GryphonActionStep {
 
 LAYOUT_ASSERT(Boss5GryphonActionStep_size, sizeof(Boss5GryphonActionStep) == 0x48);
 
-extern "C" Boss5GryphonActionStep *boss5_gryphon_action_scripts[30];
+extern "C" Boss5GryphonActionStep *boss5_gryphon_action_scripts[29];
 
 #endif

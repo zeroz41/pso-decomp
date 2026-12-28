@@ -112,7 +112,7 @@ ActorParamBlock *stelth_resistance_params[2];
 StelthBehaviorParams *stelth_movement_params[2];
 NJS_TEXLIST me3_stelth_alternate_texture_list;
 f32 me3_stelth_body_node_position[3];
-u32 *me3_stelth_material_color_pointers[4];
+u32 *me3_stelth_material_color_pointers[3];
 
 EnemyMoveParams me3_stelth_shared_params = { 225.0f, 0.0f, 0x600, { 0, 0, 0, 0 } };
 CollisionBody me3_stelth_collision_body_template = {

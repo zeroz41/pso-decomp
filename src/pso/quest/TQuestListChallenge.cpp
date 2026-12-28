@@ -28,7 +28,7 @@ extern const QuestListStageEntry quest_list_challenge2_stage_table[5];
 extern const QuestListStageEntry quest_list_challenge_stage_table[9];
 extern const QuestListStageEntry quest_list_battle_stage_table[8];
 extern const char *quest_list_challenge_name;
-extern const ChallengeWindowExtentResource quest_list_challenge_window_extent[1];
+extern const ChallengeWindowExtent quest_list_challenge_window_extent;
 }
 
 void reset_globals2(void) {
@@ -153,7 +153,7 @@ void TQuestListChallenge::update_selection() {
     if (list_window != NULL && list_window->is_decided() == 1) {
         sel = list_window->get_cursor_value();
         if (info_window == NULL) {
-            ChallengeWindowExtent p = quest_list_challenge_window_extent[0].extent;
+            ChallengeWindowExtent p = quest_list_challenge_window_extent;
             id = (u16)player->get_entity_id();
             info_window = TWindowMessage::create(get_window_layout_position(46), p.dimensions, 1, (u16)id);
             text2 = get_quest_list_text(text_group, entries[sel].confirm_text);
@@ -297,5 +297,4 @@ extern "C" const QuestListStageEntry quest_list_battle_stage_table[8] = {
 extern "C" const char quest_list_challenge_class_name_string[] = "TQuestListChallenge";
 extern "C" const char *quest_list_challenge_name = quest_list_challenge_class_name_string;
 
-extern "C" const ChallengeWindowExtentResource quest_list_challenge_window_extent[1] = { { { { 332.0f, 210.0f } },
-                                                                                           0 } };
+extern "C" const ChallengeWindowExtent quest_list_challenge_window_extent = { { 332.0f, 210.0f } };

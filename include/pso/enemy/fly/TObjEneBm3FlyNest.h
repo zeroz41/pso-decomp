@@ -144,7 +144,6 @@ struct Bm3FlyNestVertexList {
     s32 *indices;
     s32 pad_08;
     s32 count;
-    s32 pad_10;
 };
 
 #endif

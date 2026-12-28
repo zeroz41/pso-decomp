@@ -10,7 +10,6 @@ struct TechniqueContactList {
     TObjColli *actors[16];
     CollisionBody *bodies[16];
     s32 count;
-    u32 reserved84;
 };
 
 // The contacts the last technique contact query found (TTecSE.cpp).
@@ -39,6 +38,6 @@ struct TechniqueContactPlayerSource {
     s32 targetMode;
 };
 
-LAYOUT_ASSERT(TechniqueContactList_size, sizeof(TechniqueContactList) == 0x88);
+LAYOUT_ASSERT(TechniqueContactList_size, sizeof(TechniqueContactList) == 0x84);
 LAYOUT_ASSERT(TechniqueContactProjectile_size, sizeof(TechniqueContactProjectile) == 0x12c);
 #endif

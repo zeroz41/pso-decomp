@@ -65,7 +65,7 @@ extern "C" {
 extern s32 slime_model_index_by_type[2];
 extern TObjMotionAction slime_motion_action_table[7];
 }
-SlimeTailNodeCapture slime_tail_node_capture;
+SlimeTailPose slime_tail_node_capture;
 BmlResource *slime_bml_resource;
 extern "C" {
 int slime_tail_node_index; // capture_slime_tail_node's count of the nodes drawn
@@ -1617,15 +1617,15 @@ void reset_slime_tail_node_index(void) {
 
 void capture_slime_tail_node(NJS_OBJECT *) {
     if (slime_tail_node_index == 7) {
-        TCameraCtrl::transform_to_view(&slime_tail_attack_zero_vec, &slime_tail_node_capture.pose.attachment);
+        TCameraCtrl::transform_to_view(&slime_tail_attack_zero_vec, &slime_tail_node_capture.attachment);
     }
     if (slime_tail_node_index >= 4 && slime_tail_node_index < 8) {
         TCameraCtrl::transform_to_view(&slime_tail_attack_transform,
-                                       &slime_tail_node_capture.pose.shadows[slime_tail_node_index - 4]);
+                                       &slime_tail_node_capture.shadows[slime_tail_node_index - 4]);
     }
     slime_tail_node_index += 1;
 }
 
 void get_slime_tail_pose(SlimeTailPose *dst) {
-    *dst = slime_tail_node_capture.pose;
+    *dst = slime_tail_node_capture;
 }

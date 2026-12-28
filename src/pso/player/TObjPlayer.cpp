@@ -230,7 +230,7 @@ u32 town_npc_shared_resource;
 s32 lbl_805D5D7C;
 PlayerModelJointMatrices *TObjPlayer::shared_model_buffer;
 PlayerJointMatrixSet *TObjPlayer::player_shared_buffer_base;
-u32 shared_state_flags[2];
+u32 shared_state_flags;
 ArrivalOverride player_arrival_overrides[CLIENT_SLOT_COUNT];
 TObjPlayer *player_slot_table[CLIENT_SLOT_COUNT];
 LobbyRuleSettings lobby_rule_settings;
@@ -250,7 +250,7 @@ void init_player_shared() {
     load_target_cursor_models();
     load_player_footstamp();
     reset_client_quest_slot_table();
-    shared_state_flags[0] = 0;
+    shared_state_flags = 0;
 }
 
 void finalize_player_shared() {
@@ -259,7 +259,7 @@ void finalize_player_shared() {
     TObjPlayer::set_shared_flag(0);
     lbl_805D5D7C = 0;
     lobby_rule_settings.reset_settings_to_default();
-    shared_state_flags[0] = 0;
+    shared_state_flags = 0;
     TLockOnCursor::free_cursor_resources();
     free_player_motion_directory();
     TPlayerFootStamp::free_instance();
@@ -558,7 +558,7 @@ void TObjPlayer::load_character_state(TPlyCharData *record) {
     create_inventory();
     set_action_provider_variant((s16)default_action_provider_variant());
     if (!is_remotely_controlled() || !TFontSmallLobby::is_current_area_lobby()) {
-        if (!(shared_state_flags[0] & 1)) {
+        if (!(shared_state_flags & 1)) {
             assign_inventory_item_ids(records, count);
         }
         bind_saved_inventory_equipment(this, records, count);
@@ -5693,7 +5693,7 @@ void recreate_all_players(void) {
     TObjPlayer *players[CLIENT_SLOT_COUNT];
     s32 i;
     TObjPlayer *p;
-    shared_state_flags[0] |= 1;
+    shared_state_flags |= 1;
     for (i = 0; i < CLIENT_SLOT_COUNT; i++) {
         players[i] = NULL;
     }
@@ -5710,7 +5710,7 @@ void recreate_all_players(void) {
             TWindowCtrl::enable_client_main_menu(i);
         }
     }
-    shared_state_flags[0] &= ~1;
+    shared_state_flags &= ~1;
 }
 
 s32 count_members() {

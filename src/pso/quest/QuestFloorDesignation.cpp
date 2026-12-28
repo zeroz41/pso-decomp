@@ -22,7 +22,7 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/quest/QuestFlagCommand.h"
 
-s16 quest_floor_designations[20];
+s16 quest_floor_designations[FLOOR_COUNT];
 u8 *quest_dat_buffer;
 
 char *get_offline_quest_filename_buffer_b(void) {

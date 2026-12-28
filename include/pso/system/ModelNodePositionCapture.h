@@ -34,7 +34,6 @@ struct ModelNodePositionCaptureState {
     s32 node_index;
     const ModelNodePositionEntry *entries;
     Vec *positions;
-    s32 pad_0C;
 };
 
 #endif

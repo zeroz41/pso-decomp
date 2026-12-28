@@ -31,7 +31,7 @@
 #include "pso/enemy/EnemyStateEvent.h"
 #include "pso/enemy/EnemyRtIndex.h"
 
-// The Bit enemy's read-only data (Re4BitData.h says why it is a unit of its own).
+// The Bit enemy's constant tables.
 
 extern const s32 re4_bit_stats_param_ids[2] = { 11, 12 };
 
@@ -43,10 +43,7 @@ extern const s32 re4_bit_movement_param_ids[2] = { 11, 12 };
 
 const char *re4_bit_name = "TObjEneRe4Bit";
 
-extern const Re4BitShadowScale re4_bit_render_vec = {
-    { 0.5f, 1.0f, 0.5f },
-    0,
-};
+extern const Vec re4_bit_render_vec = { 0.5f, 1.0f, 0.5f };
 
 NJS_OBJECT *re4_bit_model;
 NJS_TEXLIST *re4_bit_texture_list;
@@ -548,7 +545,7 @@ void TObjEneRe4Bit::render() {
         return;
     }
     if (behavior_flags & 0x800) {
-        Vec v = re4_bit_render_vec.scale;
+        Vec v = re4_bit_render_vec;
         TObjEnemy::draw_ground_shadow(&v, 0);
     }
     update_secondary_light();

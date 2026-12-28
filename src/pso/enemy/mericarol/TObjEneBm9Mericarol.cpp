@@ -66,7 +66,7 @@
 #include "pso/object/base/AttackKind.h"
 #include "pso/system/scene/OfflineGameScene.h"
 
-// The mericarol enemy's constant tables; TObjEneBm9Mericarol.h declares them.
+// The battle-parameter ids of the three species, one table per getter.
 
 static const u32 mericarol_species_stats_param_ids[3] = {
     58,
@@ -156,7 +156,7 @@ player_stats *mericarol_species_stats_params[TObjEneBm9Mericarol::SPECIES_COUNT]
 AttackParams *mericarol_species_attack_params[TObjEneBm9Mericarol::SPECIES_COUNT];
 ActorParamBlock *mericarol_species_resistance_params[TObjEneBm9Mericarol::SPECIES_COUNT];
 TObjEneBm9MericarolParams *mericarol_species_movement_params[TObjEneBm9Mericarol::SPECIES_COUNT];
-f32 mericarol_zero_vector[4]; // zeroed by the resource loader, never read
+f32 mericarol_zero_vector[3]; // zeroed by the resource loader, never read
 SampledMotionPoints *mericarol_trail0_points;
 SampledMotionPoints *mericarol_trail1_points;
 BmlResource *mericarol_bml;

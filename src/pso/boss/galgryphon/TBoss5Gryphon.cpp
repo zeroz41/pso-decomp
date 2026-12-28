@@ -198,7 +198,7 @@ AttackParams *boss5_gryphon_attack_params[5];
 Boss5GryphonParams *boss5_gryphon_battle_movement_params[3];
 Vec boss5_gryphon_bone_capture_origin;
 Vec boss5_gryphon_camera_pos_vec;
-u8 boss5_gryphon_direction_vec[16]; // a Vec; the split end counts the 4 bytes of .bss alignment after it
+Vec boss5_gryphon_direction_vec;
 // Set up by this file's static initializer (the last function in the object): 3x and 2x the enemies'
 // per-frame gravity (TObjEneDD's -0.1f), the pair TBoss1Dragon names lift and gravity accel.
 f32 boss5_gryphon_lift_accel = 3.0f * enemy_gravity_accel;
@@ -3590,7 +3590,7 @@ s32 TBoss5Gryphon::is_sphere_in_camera_cone(Vec *point, f32 radius) {
     dist = normalize_vector_xz(&dir);
     if (dist + radius < boss5_gryphon_camera_player_distance) {
         cos_limit = dist * (1.0f / newton_sqrtf(__fmadds(dist, dist, radius * radius)));
-        if (vec3_dot(&dir, (Vec *)boss5_gryphon_direction_vec) >= cos_limit) {
+        if (vec3_dot(&dir, &boss5_gryphon_direction_vec) >= cos_limit) {
             return 1;
         }
     }
@@ -3746,7 +3746,7 @@ s32 TBoss5Gryphon::blocks_camera_view() {
     dir.y = 0.0f;
     len = normalize_vector_xz(&dir);
     VecCopy(&boss5_gryphon_camera_pos_vec, &cam);
-    VecCopy((Vec *)boss5_gryphon_direction_vec, &dir);
+    VecCopy(&boss5_gryphon_direction_vec, &dir);
     boss5_gryphon_camera_player_distance = len;
     for (i = 0; i < 4; i++) {
         if (is_sphere_in_camera_cone(&bone_positions[boss5_gryphon_point_index_table[i]], 12.0f)) {

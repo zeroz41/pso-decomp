@@ -12,6 +12,8 @@ class TObjLazerFence {
 public:
     static NJS_TEXLIST *texture_list;
     static BmlResource *model_archive;
+    // The beam animation's start frame.
+    static const f32 first_frame;
     static void load_resources();
     static void free_resources();
 };

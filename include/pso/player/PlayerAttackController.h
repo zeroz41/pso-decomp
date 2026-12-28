@@ -98,7 +98,7 @@ LAYOUT_ASSERT(AttackControllerSize, sizeof(PlayerAttackController) == 0x5C);
 extern f32 attack_damage_scale_table[PLAYER_ATTACK_KIND_COUNT];
 extern f32 attack_type_accuracy_scales[PLAYER_ATTACK_KIND_COUNT];
 // Indexed by the validated attack stage.
-extern f32 attack_combo_accuracy_multipliers[4];
+extern f32 attack_combo_accuracy_multipliers[3];
 
 s32 is_valid_attack_stage(s16 stage);
 s32 is_valid_attack_kind(s16 kind);

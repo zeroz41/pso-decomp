@@ -77,11 +77,11 @@ void handle_6x77_sync_quest_register(game_subcommand *subcommand);
 char *get_offline_quest_filename();
 void load_area_dialogue_script();
 
-// The name typed into the item-name entry window, read back by the quest VM.
-extern char entered_item_name[16];
-
 // The most characters the item-name entry keyboard takes.
 enum { ITEM_NAME_ENTRY_LENGTH = 8 };
+
+// The name typed into the item-name entry window, read back by the quest VM.
+extern char entered_item_name[ITEM_NAME_ENTRY_LENGTH + 1];
 
 void clear_quest_floor_handlers(void);
 

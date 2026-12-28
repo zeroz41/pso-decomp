@@ -241,8 +241,8 @@ u16 sound_bank_group_ids[SOUND_BANK_COUNT] = {
 #include "ArrayCount.h"
 
 SoundRequestVoice sound_request_voices[40];
-u8 sound_bin_data[600];       // contents of SOUND.BIN (read by init_sound_aux_effects)
-void *musyx_sdir_buffers[39]; // MusyX sdir buffers per sound bank (inferred)
+u8 sound_bin_data[600];                     // contents of SOUND.BIN (read by init_sound_aux_effects)
+void *musyx_sdir_buffers[SOUND_BANK_COUNT]; // MusyX sdir buffers per sound bank (inferred)
 u16 calculate_crc16_ccitt(const u8 *bytes, s32 count);
 
 u16 update_crc16_ccitt(u16 crc, u8 c) {

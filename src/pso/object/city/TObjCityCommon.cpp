@@ -8,7 +8,7 @@ BmlResource *TObjCityCommon::model_archive;
 NJS_TEXLIST *TObjCityCommon::texture_list;
 
 void TObjCityCommon::load_resources() {
-    BmlResource *resource = new BmlResource(5, &bm_obj_city_common_resource_descriptor.archive, 0, 0, NULL);
+    BmlResource *resource = new BmlResource(5, &bm_obj_city_common_resource_descriptor, 0, 0, NULL);
     model_archive = resource;
     texture_list = LoadPvmFileTls("bm_obj_city_common.GVM");
 }
@@ -68,6 +68,6 @@ const char *bm_obj_city_common_motion_names[] = { "aircar_path1.njm",
                                                   "fe_obj_o_medical_door01l.njm",
                                                   "hunter_door.njm",
                                                   0 };
-BmObjCityCommonResourceDescriptor bm_obj_city_common_resource_descriptor = {
-    { "bm_obj_city_common.bml", bm_obj_city_common_model_names, bm_obj_city_common_motion_names, 22, 13 }, 0
-};
+BmlResourceDescriptor bm_obj_city_common_resource_descriptor = { "bm_obj_city_common.bml",
+                                                                 bm_obj_city_common_model_names,
+                                                                 bm_obj_city_common_motion_names, 22, 13 };

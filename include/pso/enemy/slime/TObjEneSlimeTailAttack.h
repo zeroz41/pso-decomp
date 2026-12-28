@@ -51,12 +51,7 @@ void reset_slime_tail_node_index(void);
 void get_slime_tail_pose(SlimeTailPose *dst);
 
 // The node callback's scratch pose; draw_body copies it into pose (get_slime_tail_pose).
-struct SlimeTailNodeCapture {
-    SlimeTailPose pose;
-    u8 pad_3C[0x4];
-};
-
-extern SlimeTailNodeCapture slime_tail_node_capture;
+extern SlimeTailPose slime_tail_node_capture;
 
 extern BmlResource *slime_bml_resource;
 
