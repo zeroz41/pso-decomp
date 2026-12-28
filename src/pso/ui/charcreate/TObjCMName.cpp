@@ -135,7 +135,7 @@ TObjCMMainMenu::TObjCMMainMenu(TObject *parent) : TObject(parent) {
     m_name = class_name;
     character = creation_player_character;
     if (!(character->flags & 0xA) && character->classId == get_creation_visual_record()->classId) {
-        copy_player_visual_record((disp_data_part2 *)character, (disp_data_part2 *)get_creation_visual_record());
+        *(disp_data_part2 *)character = *(disp_data_part2 *)get_creation_visual_record();
     }
     strncpy(character->name, (const char *)get_name_buffer(), CHARACTER_NAME_LENGTH);
     character->name[CHARACTER_NAME_LENGTH] = 0;

@@ -791,14 +791,8 @@ pso/ui/window/ChallengeRank.cpp:
 	.sdata      start:0x805D2858 end:0x805D2860
 
 pso/quest/challenge/ChallengeStagePlayers.cpp:
-	.text       start:0x80071B30 end:0x80071DF4
-
-pso/ui/window/TObjCHTimeWinTimer.cpp:
-	.text       start:0x80071DF4 end:0x80071DFC
+	.text       start:0x80071B30 end:0x80072230
 	.sbss       start:0x805D4E40 end:0x805D4E44
-
-pso/player/TPlyCharData.cpp:
-	.text       start:0x80071DFC end:0x80072230
 
 pso/network/ChallengePackets.cpp:
 	.text       start:0x80072230 end:0x800726F0

@@ -556,7 +556,6 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     "pso/ui/window/TObjResultWin.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     # -inline on, not deferred: copy_player_visual_record inlines the compiler-made disp_data_part2 operator=, while
     # ~TPlyDispConfig calls ~ActionPalette, which the file defines out of line after it.
-    "pso/player/TPlyCharData.cpp": {"cflags": _switch(cflags_pso, "-inline on")},
     "pso/ui/window/TWindowDD_WS_ScrollBar.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
     "pso/boss/derolle/TObjBoss2CeilJunk.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
     # Each string is reached by its own lis/addi: -pool off.

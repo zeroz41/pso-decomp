@@ -14,6 +14,14 @@
 #include "pso/quest/challenge/ChallengeModeState.h"
 #include "pso/network/client_id.h"
 #include "ArrayCount.h"
+#include "pso/player/TPlyCharDataInlines.h"
+#include "pso/ui/window/TObjCHTimeWin.h"
+
+int TObjCHTimeWin::timer_value;
+
+void set_challenge_time_window_timer(int a0) {
+    TObjCHTimeWin::timer_value = a0;
+}
 
 void TObjPlayer::rebuild_players_for_stage(s32 stage) {
     Vec pos;
@@ -33,7 +41,7 @@ void TObjPlayer::rebuild_players_for_stage(s32 stage) {
                 continue;
             }
             VecCopy(&pos, &p->position);
-            copy_player_visual_record(&chr, (disp_data_part2 *)&p->appearance);
+            chr = *(disp_data_part2 *)&p->appearance;
             hdr.copy_from(&p->guild_card_tag);
             delete p;
             switch (chr.v1_flags & CLASS_FLAG_TYPE_MASK) {
@@ -52,7 +60,7 @@ void TObjPlayer::rebuild_players_for_stage(s32 stage) {
             }
             {
                 TPlyCharData cd;
-                copy_player_visual_record(&cd.m_disp_part2, &chr);
+                cd.m_disp_part2 = chr;
                 begin_action_state(&cd);
                 TNpcPlayer::send_command(chr.char_class, t->item_count, t->items, t->level, &cd);
                 if (i == local_client_id) {
@@ -77,6 +85,18 @@ void TObjPlayer::rebuild_players_for_stage(s32 stage) {
             p->base_stats.meseta = 0;
         }
     }
+}
+
+// Dead-stripped: all that is left of it is the order of the record functions after this file's code. TPlyCharData's
+// destructor, TPlyDispConfig's constructor, the guild card tag copy and the visual record copy come ahead of
+// TPlyCharData's and PlayerGuildCardTag's constructors there, so a function later in this file than
+// rebuild_players_for_stage first needed those four, in the reverse of that order. Minimal body, our name.
+void release_stage_player_record(TObjPlayer *player, TPlyCharData *record, disp_data_part2 *visual,
+                                 PlayerGuildCardTag *tag) {
+    *visual = record->m_disp_part2;
+    tag->copy_from(&player->guild_card_tag);
+    TPlyDispConfig config;
+    delete record;
 }
 
 s32 client_cleared_stages(s32 client, s32 slot) {

@@ -83,6 +83,5 @@ LAYOUT_ASSERT(PlyCharDataStatsOffset, offsetof(TPlyCharData, m_stats) == 0x34C);
 LAYOUT_ASSERT(PlyCharDataAppearanceOffset, offsetof(TPlyCharData, m_disp_part2) == 0x370);
 
 // Copies one 0x50-byte player visual record over another; returns dst.
-disp_data_part2 *copy_player_visual_record(disp_data_part2 *dst, disp_data_part2 *src);
 
 #endif

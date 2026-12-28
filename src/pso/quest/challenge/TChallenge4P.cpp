@@ -340,7 +340,7 @@ void rebuild_players_for_stage(s32 stage) {
         PlayerGuildCardTag hdr;
         if (p != NULL) {
             VecCopy(&pos, &p->position);
-            copy_player_visual_record(&info, (disp_data_part2 *)&p->appearance);
+            info = *(disp_data_part2 *)&p->appearance;
             hdr.copy_from(&p->guild_card_tag);
             map = (p)->get_controller_port();
             delete p;
@@ -360,7 +360,7 @@ void rebuild_players_for_stage(s32 stage) {
             }
             {
                 TPlyCharData cd;
-                copy_player_visual_record(&cd.m_disp_part2, &info);
+                cd.m_disp_part2 = info;
                 TObjPlayer::begin_action_state(&cd);
                 TNpcPlayer::send_command(info.char_class, tbl->item_count, tbl->items, tbl->level, &cd);
                 p = create_player_object(i, map, &cd);

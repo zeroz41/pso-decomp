@@ -403,7 +403,7 @@ TObjPlayer::~TObjPlayer() {
 }
 
 void TObjPlayer::update_body_parts(disp_data_part2 *visual) {
-    copy_player_visual_record((disp_data_part2 *)&appearance, visual);
+    *(disp_data_part2 *)&appearance = *visual;
     this->model_load_flags = 255;
     update_body_parts();
     create_hair_move_sim(this);
@@ -3853,7 +3853,7 @@ void TObjPlayer::fill_player_record(PlayerSyncRecord *record) {
     record->floor = get_floor();
     record->player_flags = state_flags;
     record->language = get_language();
-    copy_player_visual_record(&record->visual, (disp_data_part2 *)&appearance);
+    record->visual = *(disp_data_part2 *)&appearance;
     record->inventory.count = inventory_objects->run_state_query(record->inventory.items);
     saved_hp = get_actor_hp();
     saved_tp = get_actor_tp();

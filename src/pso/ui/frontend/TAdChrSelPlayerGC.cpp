@@ -193,22 +193,19 @@ void TAdChrSelPlayerGC::run_task() {
         }
         switch (layout_mode) {
         case CHR_SEL_PLAYER_LAYOUT_LOADED_SIDE:
-            copy_player_visual_record((disp_data_part2 *)&visual_record,
-                                      &TAdSinglePlyChrSelectGC::get_char_index(0xFFFF)->m_disp_part2);
+            *(disp_data_part2 *)&visual_record = TAdSinglePlyChrSelectGC::get_char_index(0xFFFF)->m_disp_part2;
             p = new CharacterPreview(this, &visual_record, 0);
             preview_data = p;
             rotation.y = 0xF3D5;
             break;
         case CHR_SEL_PLAYER_LAYOUT_ENTRY_CENTER:
-            copy_player_visual_record((disp_data_part2 *)&visual_record,
-                                      &TAdSinglePlyChrSelectGC::get_entry(status_index)->m_disp_part2);
+            *(disp_data_part2 *)&visual_record = TAdSinglePlyChrSelectGC::get_entry(status_index)->m_disp_part2;
             p = new CharacterPreview(this, &visual_record, 0);
             preview_data = p;
             rotation.y = 0xF3D5;
             break;
         case CHR_SEL_PLAYER_LAYOUT_LOADED_CENTER:
-            copy_player_visual_record((disp_data_part2 *)&visual_record,
-                                      &TAdSinglePlyChrSelectGC::get_char_index(0xFFFF)->m_disp_part2);
+            *(disp_data_part2 *)&visual_record = TAdSinglePlyChrSelectGC::get_char_index(0xFFFF)->m_disp_part2;
             p = new CharacterPreview(this, &visual_record, 0);
             preview_data = p;
             rotation.y = 0xF3D5;
@@ -216,8 +213,7 @@ void TAdChrSelPlayerGC::run_task() {
         case CHR_SEL_PLAYER_LAYOUT_FORMATION_OF_2:
         case CHR_SEL_PLAYER_LAYOUT_FORMATION_OF_3:
         case CHR_SEL_PLAYER_LAYOUT_FORMATION_OF_4:
-            copy_player_visual_record((disp_data_part2 *)&visual_record,
-                                      &TAdSinglePlyChrSelectGC::get_char_table_entry(slot)->m_disp_part2);
+            *(disp_data_part2 *)&visual_record = TAdSinglePlyChrSelectGC::get_char_table_entry(slot)->m_disp_part2;
             p = new CharacterPreview(this, &visual_record, slot);
             preview_data = p;
             break;

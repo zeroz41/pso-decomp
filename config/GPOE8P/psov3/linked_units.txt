@@ -924,7 +924,6 @@ pso/effect/photon/TPhotonRainbow.cpp
 pso/effect/photon/TPhotonYoulla.cpp
 pso/player/TPlayerBattleCtrl4P.cpp
 pso/player/TPlayerFootStamp.cpp
-pso/player/TPlyCharData.cpp
 pso/player/ActionPalette.cpp
 pso/effect/particle/TPlyFollowParticleCtrl.cpp
 pso/player/TPlyGuildCardTag.cpp
@@ -1214,7 +1213,6 @@ pso/object/collision/TObjBgmColCtrl.cpp
 pso/object/TObjBigTuitate.cpp
 pso/object/lobby/TObjButterflyLobby.cpp
 pso/object/ambient/TObjCGrass.cpp
-pso/ui/window/TObjCHTimeWinTimer.cpp
 pso/ui/window/TObjCHTimeWin.cpp
 pso/ui/charcreate/TObjCMIcon.cpp
 pso/ui/charcreate/CreationMenuScene.cpp

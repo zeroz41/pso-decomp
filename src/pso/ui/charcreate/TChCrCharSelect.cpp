@@ -149,8 +149,7 @@ void TChCrCharSelect::tick_and_apply_selection() {
     apply_delay = delay;
     if (delay <= 0) {
         record = &TAdSinglePlyChrSelectGC::get_char_index(0xFFFF)->m_disp_part2;
-        copy_player_visual_record(
-            record, (disp_data_part2 *)get_class_appearance_preset(get_char_select_class_id(selected_slot_index)));
+        *record = *(disp_data_part2 *)get_class_appearance_preset(get_char_select_class_id(selected_slot_index));
         record->section_id = -1;
         record->name[0] = 0;
         TCharaMaking::create(tl_03, record);

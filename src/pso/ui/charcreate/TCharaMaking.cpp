@@ -53,7 +53,7 @@ void load_creation_visual_record(CharacterAppearanceFields *record) {
         invalidate_creation_visual_record();
         return;
     }
-    copy_player_visual_record((disp_data_part2 *)&character_creation_visual_record, (disp_data_part2 *)record);
+    *(disp_data_part2 *)&character_creation_visual_record = *(disp_data_part2 *)record;
 }
 
 void invalidate_creation_visual_record(void) {
@@ -118,7 +118,7 @@ s32 get_current_char_flag() {
 
 void reset_current_char_appearance(void) {
     disp_data_part2 *record = &TAdSinglePlyChrSelectGC::get_char_index(0xFFFF)->m_disp_part2;
-    copy_player_visual_record(record, (disp_data_part2 *)get_class_appearance_preset(0));
+    *record = *(disp_data_part2 *)get_class_appearance_preset(0);
     record->section_id = -1;
 }
 
