@@ -1055,7 +1055,7 @@ void TWindowKeyBoardBase::flush_if_flagged() {
 }
 
 s32 TWindowKeyBoardBase::has_text() {
-    if ((u32)this->m_text.length != 0U) {
+    if (this->m_text.length != 0) {
         return 1;
     }
     return this->m_text2.length != 0 ? 1 : 0;
@@ -1237,7 +1237,7 @@ void TWindowKeyBoardBase::insert_party_member_name(s32 slot) {
     if (name != NULL) {
         text_builder_reset();
         cursor = m_text.cursor;
-        if (cursor != 0U) {
+        if (cursor != 0) {
             if (cursor == m_text.length) {
                 text_builder_append(" > ");
                 text_builder_append(name);
@@ -1248,7 +1248,7 @@ void TWindowKeyBoardBase::insert_party_member_name(s32 slot) {
             }
         } else {
             text_builder_append(name);
-            if (m_text.length != 0U) {
+            if (m_text.length != 0) {
                 text_builder_append(" ");
             }
         }
@@ -1321,7 +1321,7 @@ void TWindowKeyBoardBase::key_escape() {
         init();
         return;
     }
-    if ((u32)m_text.length != 0U) {
+    if (m_text.length != 0) {
         this->m_text.reset_state();
         return;
     }
@@ -1341,7 +1341,7 @@ void TWindowKeyBoardBase::key_backspace() {
     if (active_text->cursor != 0) {
         active_text->cursor--;
         active_text->delete_char();
-        if ((state_flags & 2) && active_text->length == 0U) {
+        if ((state_flags & 2) && active_text->length == 0) {
             init();
         }
     }
@@ -1363,7 +1363,7 @@ void TWindowKeyBoardBase::handle_backspace() {
     }
     active_text->cursor--;
     active_text->delete_char();
-    if ((state_flags & 2) && active_text->length == 0U) {
+    if ((state_flags & 2) && active_text->length == 0) {
         init();
     }
 }
@@ -1375,7 +1375,7 @@ void TWindowKeyBoardBase::key_delete() {
         return;
     }
     active_text->delete_char();
-    if ((state_flags & 2) && active_text->length == 0U) {
+    if ((state_flags & 2) && active_text->length == 0) {
         init();
     }
 }
@@ -1709,7 +1709,7 @@ void TWindowKeyBoardBase::key_clear() {
     if (state_flags & 2) {
         init();
     }
-    if ((u32)m_text.length != 0U) {
+    if (m_text.length != 0) {
         this->m_text.reset_state();
     }
     state_flags = (u16)(state_flags | 0x20);

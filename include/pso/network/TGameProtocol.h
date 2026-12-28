@@ -33,7 +33,7 @@ void recv_pso_data_buf(u8 *cursor, size_t size);
 // Sends a 6x subcommand to the leader (or runs it here offline).
 void send_subcommand_to_leader(game_subcommand *cmd);
 // Sends a 6x subcommand to every client (queued per client in a game) and runs it here too.
-void broadcast_subcommand(void *cmd);
+void broadcast_subcommand(game_subcommand *subcommand);
 
 void handle_6x02(game_subcommand *subcommand);
 void handle_6x03(game_subcommand *subcommand);

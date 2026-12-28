@@ -880,7 +880,7 @@ void TObjEneBm5GibonU::sleeping_state(s32 msg) {
             this->transition_enemy_state(STATE_ALERTED);
             return;
         }
-        if ((this->current_target) != 0U) {
+        if (this->current_target != NULL) {
             this->enemy_copy_target_destination();
             this->set_anim_by_state();
             entity = (u8 *)find_entity_by_id(this->leader_id);

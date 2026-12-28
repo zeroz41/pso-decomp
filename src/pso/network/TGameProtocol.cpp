@@ -257,9 +257,8 @@ void G_LegacyActivateSwitchByToken_6x04::bswap() {
     bswap_16(&unused);
 }
 
-void broadcast_subcommand(void *cmd) {
+void broadcast_subcommand(game_subcommand *subcommand) {
     TObject *client;
-    game_subcommand *subcommand = static_cast<game_subcommand *>(cmd);
 
     if ((s32)TLobby::udp_disabled == 1) {
         send_subcommand(subcommand);
@@ -268,7 +267,7 @@ void broadcast_subcommand(void *cmd) {
     if (game_protocol_instance != NULL) {
         client = game_protocol_instance->m_down;
         while (client != NULL) {
-            ((TPacket *)client)->append_command_to_batch_buffer(cmd);
+            ((TPacket *)client)->append_command_to_batch_buffer(subcommand);
             client = client->m_next;
         }
     }
@@ -397,18 +396,18 @@ void dispatch_pso_data_commands(TPacket *packet) {
 void recv_pso_data_buf(u8 *cursor, size_t size) {
     char message[128];
     s32 remaining = size;
-    game_subcommand *command;
+    G_ClientIDHeader *command;
 
     while (remaining > 0) {
-        command = (game_subcommand *)cursor;
-        bswap_client_id_header((G_ClientIDHeader *)command);
+        command = (G_ClientIDHeader *)cursor;
+        bswap_client_id_header(command);
         if (command->size != 0) {
             u32 command_size = command->size * 4;
             cursor += command_size;
             remaining -= command_size;
-            bswap_client_id_header((G_ClientIDHeader *)command);
+            bswap_client_id_header(command);
         } else {
-            bswap_client_id_header((G_ClientIDHeader *)command);
+            bswap_client_id_header(command);
             extended_game_command_header *extended = (extended_game_command_header *)cursor;
             bswap_extended_subcommand_header(extended);
             cursor += extended->size;

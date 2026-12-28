@@ -50,27 +50,27 @@ void TDuelEffectCtrl::render() {}
 void TDuelEffectCtrl::update_duel_start_countdown() {
     switch (m_frameCount) {
     case 0:
-        new TDuelEffectNumber(m_effect, (f32 *)duel_countdown_pos, 5);
+        new TDuelEffectNumber(m_effect, duel_countdown_pos, 5);
         play_sound_effect(0x4B210, 0, 0, 0);
         break;
     case 30:
-        new TDuelEffectNumber(m_effect, (f32 *)duel_countdown_pos, 4);
+        new TDuelEffectNumber(m_effect, duel_countdown_pos, 4);
         play_sound_effect(0x4B210, 0, 0, 0);
         break;
     case 60:
-        new TDuelEffectNumber(m_effect, (f32 *)duel_countdown_pos, 3);
+        new TDuelEffectNumber(m_effect, duel_countdown_pos, 3);
         play_sound_effect(0x4B210, 0, 0, 0);
         break;
     case 90:
-        new TDuelEffectNumber(m_effect, (f32 *)duel_countdown_pos, 2);
+        new TDuelEffectNumber(m_effect, duel_countdown_pos, 2);
         play_sound_effect(0x4B210, 0, 0, 0);
         break;
     case 120:
-        new TDuelEffectNumber(m_effect, (f32 *)duel_countdown_pos, 1);
+        new TDuelEffectNumber(m_effect, duel_countdown_pos, 1);
         play_sound_effect(0x4B210, 0, 0, 0);
         break;
     case 150:
-        new TDuelEffectString(m_effect, (f32 *)duel_countdown_pos, DUEL_BANNER_START);
+        new TDuelEffectString(m_effect, duel_countdown_pos, DUEL_BANNER_START);
         break;
     case 160:
         spawn_particle_effect_with_flags(&duel_start_countdown_effect_pos, 497, 0x48C0);
@@ -85,7 +85,7 @@ void TDuelEffectCtrl::update_duel_start_countdown() {
 void TDuelEffectCtrl::update_duel_end_effect() {
     switch (m_frameCount) {
     case 0:
-        new TDuelEffectString(m_effect, (f32 *)duel_end_banner_pos, DUEL_BANNER_END);
+        new TDuelEffectString(m_effect, duel_end_banner_pos, DUEL_BANNER_END);
         play_duel_result_stream("end.adx", 150);
         break;
     case 30:

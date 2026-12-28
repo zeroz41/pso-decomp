@@ -128,7 +128,7 @@ s32 TWindowMessage::append_line_colored(const char *text, s32 flags, s32 color) 
     }
     e = (TWindowItemString *)get_array_entry(next_line);
     rec = &lines[next_line];
-    if (e->get_text() != 0U) {
+    if (e->get_text() != NULL) {
         scroll_up_line(e);
     }
     if (flags & 0x80) {

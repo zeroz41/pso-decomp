@@ -69,15 +69,15 @@ s32 TWindowMakeTeam::get_kind() {
 }
 
 int TWindowMakeTeam::is_closed() {
-    return (flags >> 1) & 1;
+    return (flags & 2) != 0;
 }
 
 int TWindowMenuIconLine::is_cancelled() {
-    return (this->state_flags >> 2) & 0x1;
+    return (this->state_flags & 4) != 0;
 }
 
 int TWindowMenuIconLine::is_decided() {
-    return (this->state_flags >> 1) & 0x1;
+    return (this->state_flags & 2) != 0;
 }
 
 void TWindowMenu::set_ready_flag() {

@@ -942,7 +942,7 @@ void TObjPlayer::send_selected_spawn_position(u16 id) {
             break;
         }
     }
-    if (found != 0 && (this == NULL || !this->is_remotely_controlled())) {
+    if (found != 0 && IS_NOT_REMOTE_PLAYER(this)) {
         m.init();
         m.entity_id = get_entity_id();
         m.angle = o->rotation.y;
@@ -1003,7 +1003,7 @@ void TObjPlayer::send_respawn_position() {
         area = pick->rotation.y;
         VecCopy(&pos, &pick->position);
     }
-    if (this == NULL || !is_remotely_controlled()) {
+    if (IS_NOT_REMOTE_PLAYER(this)) {
         cmd.entity_id = this->get_entity_id();
         cmd.angle_y = area;
         VecCopy((Vec *)&cmd.pos, &pos);
@@ -1507,7 +1507,7 @@ void TObjPlayer::draw_projected_shadow(Vec *scale, s32 force_draw) {
 }
 
 void send_6x21_inter_level_warp(TObjPlayer *player, s32 floor) {
-    if (player == 0 || !player->is_remotely_controlled()) {
+    if (IS_NOT_REMOTE_PLAYER(player)) {
         G_InterLevelWarp_6x21 m;
         m.init();
         m.entity_id = player->get_entity_id();
@@ -1540,7 +1540,7 @@ void TObjPlayer::apply_state_transform() {
     G_SetPlayerFloor_6x1F pkt;
 
     ::set_flag_400000(this);
-    if ((this == NULL) || !this->is_remotely_controlled()) {
+    if (IS_NOT_REMOTE_PLAYER(this)) {
         pkt.init();
         pkt.entity_id = get_entity_id();
         pkt.floor = this->get_floor();
@@ -1565,7 +1565,7 @@ void handle_6x1F_set_player_floor(game_subcommand *subcommand) {
             p->set_floor(m.floor);
         }
         local = get_local_player();
-        if (local != NULL && (local == NULL || !local->is_remotely_controlled())) {
+        if (local != NULL && IS_NOT_REMOTE_PLAYER(local)) {
             position.init();
             position.entity_id = local->get_entity_id();
             position.floor = local->get_floor();
@@ -1784,7 +1784,7 @@ void TObjPlayer::run_control_state_phases() {
 
 void send_6x25_equip_item(TObjPlayer *player, s32 item_id, s32 slot) {
     G_EquipItem_6x25 packet;
-    if (player->check_switch_available(item_id) != 0 && (player == NULL || !player->is_remotely_controlled())) {
+    if (player->check_switch_available(item_id) != 0 && IS_NOT_REMOTE_PLAYER(player)) {
         packet.init();
         packet.entity_id = player->get_entity_id();
         packet.item_id = item_id;
@@ -1837,7 +1837,7 @@ void TObjPlayer::equip_item_to_slot(TItem *item, s32 slot) {
 }
 
 void TObjPlayer::send_6x26_unequip_item(u32 item_id) {
-    if (this == NULL || !is_remotely_controlled()) {
+    if (IS_NOT_REMOTE_PLAYER(this)) {
         G_UnequipItem_6x26 packet;
         packet.init();
         packet.entity_id = this->get_entity_id();
@@ -2380,7 +2380,7 @@ void handle_6x83_place_trap(game_subcommand *subcommand) {
 
 void TObjPlayer::send_6x2A_drop_item(TObjPlayer *player, s32 item_id, Vec *pos, s32 amount) {
     G_DropItem_6x2A cmd;
-    if (!player->is_in_lobby() && (player == NULL || !player->is_remotely_controlled())) {
+    if (!player->is_in_lobby() && IS_NOT_REMOTE_PLAYER(player)) {
         cmd.init();
         cmd.entity_id = player->get_entity_id();
         cmd.item_id = item_id;
@@ -2651,7 +2651,7 @@ void TWindowSubMag::feed_mag(TObjPlayer *player, s32 mag_id, s32 fed_item_id) {
 
 void send_6x28_feed_mag(TObjAction *chara, s32 mag_id, s32 fed_item_id) {
     G_FeedMag_6x28 cmd;
-    if (chara == 0 || !chara->is_remotely_controlled()) {
+    if (IS_NOT_REMOTE_PLAYER(chara)) {
         cmd.init();
         cmd.entity_id = chara->get_entity_id();
         cmd.mag_item_id = mag_id;
@@ -3108,7 +3108,7 @@ s32 TObjPlayer::apply_exp_level_growth() {
 void TObjPlayer::send_6x30_change_player_level() {
     G_ChangePlayerLevel_6x30 m;
     player_stats *stats;
-    if (this->is_item_area_enabled_here() && ((this == NULL) || !this->is_remotely_controlled())) {
+    if (this->is_item_area_enabled_here() && IS_NOT_REMOTE_PLAYER(this)) {
         m.init();
         m.entity_id = this->get_entity_id();
         stats = this->stat_block;
@@ -3169,7 +3169,7 @@ void handle_6x30_change_player_level(game_subcommand *subcommand) {
 void TObjPlayer::send_6x30_level_down() {
     G_ChangePlayerLevel_6x30 m;
     player_stats *stats;
-    if (this->is_item_area_enabled_here() && ((this == NULL) || !this->is_remotely_controlled())) {
+    if (this->is_item_area_enabled_here() && IS_NOT_REMOTE_PLAYER(this)) {
         m.init();
         m.entity_id = this->get_entity_id();
         stats = this->stat_block;
@@ -3780,7 +3780,7 @@ void TObjPlayer::play_effect(TObjPlayer *player, s32 effect_id, s32 mode) {
 
 void send_6x2C_impose_hold(f32 radius, TObjPlayer *player, Vec *pos, s32 frames, s32 mode) {
     G_ImposeHold_6x2C pkt;
-    if (player == NULL || !player->is_remotely_controlled()) {
+    if (IS_NOT_REMOTE_PLAYER(player)) {
         pkt.init();
         pkt.entity_id = player->get_entity_id();
         pkt.effect_type = mode;
@@ -3819,7 +3819,7 @@ void handle_6x2C_impose_hold(game_subcommand *subcommand) {
 void send_release_hold(TObjPlayer *player) {
     G_ReleaseHold_6x2D pkt;
 
-    if ((player == NULL) || !player->is_remotely_controlled()) {
+    if (IS_NOT_REMOTE_PLAYER(player)) {
         pkt.init();
         pkt.entity_id = player->get_entity_id();
         pkt.send();
@@ -4124,7 +4124,7 @@ u32 TObjPlayer::get_recovery_need_flags() {
 void TObjPlayer::send_use_medical_center() {
     G_UseMedicalCenter_6x31 pkt;
 
-    if (this == NULL || !is_remotely_controlled()) {
+    if (IS_NOT_REMOTE_PLAYER(this)) {
         pkt.init();
         pkt.entity_id = get_entity_id();
         pkt.send();
@@ -4155,7 +4155,7 @@ void TObjPlayer::recover_full() {
 void TObjPlayer::send_medical_center_revive_all_players() {
     G_MedicalCenterReviveAllPlayers_6x32 pkt;
 
-    if (this == NULL || !is_remotely_controlled()) {
+    if (IS_NOT_REMOTE_PLAYER(this)) {
         pkt.init();
         pkt.entity_id = get_entity_id();
         pkt.send();
@@ -4177,7 +4177,7 @@ void handle_6x32_medical_center_revive_all_players(game_subcommand *) {
 void TObjPlayer::send_6xA1_player_id() {
     G_RevivePlayer_V3_BB_6xA1 pkt;
 
-    if ((this == NULL) || !this->is_remotely_controlled()) {
+    if (IS_NOT_REMOTE_PLAYER(this)) {
         pkt.init();
         pkt.entity_id = get_entity_id();
         pkt.send();
@@ -4754,7 +4754,7 @@ s32 TObjPlayer::get_next_level_exp() {
 void TObjPlayer::send_status_effect_add(DirectAttackPayload effect) {
     G_AddStatusEffect_6x0C pkt;
 
-    if ((this == 0) || !is_remotely_controlled()) {
+    if (IS_NOT_REMOTE_PLAYER(this)) {
         pkt.init();
         pkt.entity_id = this->get_entity_id();
         pkt.effect = effect;
@@ -4793,7 +4793,7 @@ void handle_6x0E_clear_negative_status_effects(game_subcommand *subcommand) {
 void TObjPlayer::send_status_effect_remove(DirectAttackPayload effect) {
     G_RemoveStatusEffect_6x0D pkt;
 
-    if ((this == 0) || !is_remotely_controlled()) {
+    if (IS_NOT_REMOTE_PLAYER(this)) {
         pkt.init();
         pkt.entity_id = this->get_entity_id();
         pkt.effect = effect;
@@ -5120,7 +5120,7 @@ void send_6x2F_change_player_hp(u16 sender, u16 client, s16 hp) {
 
     TObjAction *chara = (TObjAction *)get_player_by_client_id(sender);
     TObjPlayer *target;
-    if (((chara == NULL) || !chara->is_remotely_controlled()) &&
+    if (IS_NOT_REMOTE_PLAYER(chara) &&
         (((target = get_player_by_client_id(client)) == NULL) || target->is_locally_controlled())) {
         m.init();
         m.entity_id = sender;
@@ -5182,7 +5182,7 @@ void TObjPlayer::send_local_player_invisible() {
     TObjPlayer *p;
     cmd.init();
     p = get_local_player();
-    if (p != NULL && (p == NULL || !p->is_remotely_controlled())) {
+    if (p != NULL && IS_NOT_REMOTE_PLAYER(p)) {
         cmd.entity_id = p->get_entity_id();
         cmd.send();
     }
@@ -5209,7 +5209,7 @@ void TObjPlayer::send_local_player_visible() {
     TObjPlayer *p;
     cmd.init();
     p = get_local_player();
-    if (p != NULL && (p == NULL || !p->is_remotely_controlled())) {
+    if (p != NULL && IS_NOT_REMOTE_PLAYER(p)) {
         cmd.entity_id = p->get_entity_id();
         cmd.send();
     }
@@ -5322,7 +5322,7 @@ int TObjPlayer::is_pk_enabled() {
 void TObjPlayer::send_enable_pk_mode(TObjPlayer *player) {
     G_EnablePKModeForPlayer_6x1B pkt;
 
-    if ((player == NULL) || !player->is_remotely_controlled()) {
+    if (IS_NOT_REMOTE_PLAYER(player)) {
         pkt.init();
         pkt.entity_id = player->get_entity_id();
         pkt.send();
@@ -5356,7 +5356,7 @@ void TObjPlayer::enable_pk_mode() {
 void TObjPlayer::send_disable_pk_mode(TObjPlayer *player) {
     G_DisablePKModeForPlayer_6x1C pkt;
 
-    if ((player == NULL) || !player->is_remotely_controlled()) {
+    if (IS_NOT_REMOTE_PLAYER(player)) {
         pkt.init();
         pkt.entity_id = player->get_entity_id();
         pkt.send();
@@ -5474,7 +5474,7 @@ s32 TObjPlayer::is_hidden() {
 void TObjPlayer::send_enable_stealth_suit_effect() {
     G_EnableStealthSuitEffect_6x7A pkt;
 
-    if (this == NULL || !is_remotely_controlled()) {
+    if (IS_NOT_REMOTE_PLAYER(this)) {
         pkt.init();
         pkt.entity_id = get_entity_id();
         pkt.send();
@@ -5503,7 +5503,7 @@ void TObjPlayer::set_stealth_suit_flags() {
 void TObjPlayer::send_disable_stealth_suit_effect() {
     G_DisableStealthSuitEffect_6x7B pkt;
 
-    if (this == NULL || !is_remotely_controlled()) {
+    if (IS_NOT_REMOTE_PLAYER(this)) {
         pkt.init();
         pkt.entity_id = get_entity_id();
         pkt.send();
@@ -5747,7 +5747,7 @@ s32 count_members() {
 void TObjPlayer::send_disable_drop_weapon_on_death() {
     G_DisableDropWeaponOnDeath_6x81 pkt;
 
-    if (this == NULL || !is_remotely_controlled()) {
+    if (IS_NOT_REMOTE_PLAYER(this)) {
         pkt.init();
         pkt.entity_id = get_entity_id();
         pkt.send();
@@ -5775,7 +5775,7 @@ void TObjPlayer::disable_drop_weapon_on_death() {
 void TObjPlayer::send_enable_drop_weapon_on_death() {
     G_EnableDropWeaponOnDeath_6x82 pkt;
 
-    if (this == NULL || !is_remotely_controlled()) {
+    if (IS_NOT_REMOTE_PLAYER(this)) {
         pkt.init();
         pkt.entity_id = get_entity_id();
         pkt.send();
@@ -5892,7 +5892,7 @@ void record_damage_stats(TObjAction *victim, TObjBase *attacker, s32 damage) {
             if (victim->is_locally_controlled()) {
                 accumulate_damage_stats(&victim_player->battle_score.damage_taken, source, damage);
             }
-        } else if (victim->is_locally_controlled() && (victim == NULL || !victim->is_remotely_controlled())) {
+        } else if (victim->is_locally_controlled() && IS_NOT_REMOTE_PLAYER(victim)) {
             accumulate_damage_stats(&victim_player->battle_score.damage_taken, source, damage);
             if (source->get_entity_id() != victim->get_entity_id()) {
                 player = get_player_by_client_id(source->get_entity_id());
@@ -6296,7 +6296,7 @@ void TObjPlayer::restore_hp_and_tp() {
 
 void TObjPlayer::send_level_up_all_techniques(u8 num_levels) {
     G_LevelUpAllTechniques_6x9B pkt;
-    if (this == NULL || !is_remotely_controlled()) {
+    if (IS_NOT_REMOTE_PLAYER(this)) {
         pkt.init();
         pkt.entity_id = get_entity_id();
         pkt.num_levels = num_levels;

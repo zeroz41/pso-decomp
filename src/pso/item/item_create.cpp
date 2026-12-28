@@ -678,7 +678,7 @@ s32 check_equip_requirements(TObjAction *chara, TItemData *item, s32 *out) {
     case ITEM_TYPE_WEAPON: {
         WeaponParams *weapon;
         if ((weapon = (WeaponParams *)lookup_item_pmt_record(item->data1.data_u8)) != NULL) {
-            if (!check_class_equip_permission(static_cast<TObjPlayer *>(chara), (s16)weapon->class_flags)) {
+            if (!check_class_equip_permission(player, (s16)weapon->class_flags)) {
                 flags |= 1;
             }
             st.clear_fields();
@@ -712,7 +712,7 @@ s32 check_equip_requirements(TObjAction *chara, TItemData *item, s32 *out) {
             } else {
                 flags |= 0x20;
             }
-        } else if (check_class_equip_permission(static_cast<TObjPlayer *>(chara), EQUIP_CLASS_ANY_ANDROID)) {
+        } else if (check_class_equip_permission(player, EQUIP_CLASS_ANY_ANDROID)) {
             UnitPmtEntry *unit;
             if ((unit = (UnitPmtEntry *)lookup_item_pmt_record(item->data1.data_u8)) != 0) {
                 switch (unit->stat) {
@@ -763,7 +763,7 @@ s32 check_equip_requirements(TObjAction *chara, TItemData *item, s32 *out) {
             break;
 
         case TOOL_GROUP_TRAP_VISION:
-            if (check_class_equip_permission(static_cast<TObjPlayer *>(chara), EQUIP_CLASS_ANY_ANDROID)) {
+            if (check_class_equip_permission(player, EQUIP_CLASS_ANY_ANDROID)) {
                 flags |= 1;
             }
             break;

@@ -37,6 +37,9 @@ class TFontPlayerStatusHelp;
 #include "pso/system/NinjaTypes.h"
 #include <stddef.h>
 
+// True for a player this console drives, and for no player at all.
+#define IS_NOT_REMOTE_PLAYER(p) ((p) == NULL || !(p)->is_remotely_controlled())
+
 // The player's action palette selection (TObjPlayer::action_palette_state):
 // the tag's mode/slot pick the palette entry the player last used.
 struct PlayerActionPaletteState {

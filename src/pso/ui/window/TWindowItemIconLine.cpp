@@ -537,7 +537,7 @@ void TWindowItemIconLine::update_item_colors(TItemData *item) {
                 this->style = 0xFF61E853;
                 return;
             }
-            if (item->calc_action_flags(0x10000, player) != 0U) {
+            if (item->calc_action_flags(0x10000, player) != 0) {
                 this->style = 0xFF909090;
                 return;
             }

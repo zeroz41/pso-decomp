@@ -25,7 +25,7 @@ enum duel_banner_kind {
 class TDuelEffectString : public TObject {
 public:
     static const char *class_name;
-    TDuelEffectString(TObject *parent, f32 *pos, s32 kind);
+    TDuelEffectString(TObject *parent, const f32 *pos, s32 kind);
     virtual ~TDuelEffectString();
     void draw_layout_quad(const DuelEffectQuad *quad, f32 scale);
     void render_end_banner(f32 scale);

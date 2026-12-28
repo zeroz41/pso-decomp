@@ -144,7 +144,7 @@ struct TItemData {
     void set_packed_value(u16 kill_count);
     void unpack_from_item(ObjectSetData *set);
     void pack_three_colors(const char *in);
-    s32 calc_action_flags(s32 mask, TObjPlayer *player);
+    u32 calc_action_flags(s32 mask, TObjPlayer *player);
     s32 calc_price();
     // calc_price, or 0 without an item.
     u16 get_packed_value();

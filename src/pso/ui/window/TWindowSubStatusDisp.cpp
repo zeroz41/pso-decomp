@@ -250,7 +250,7 @@ void TWindowSubStatusDisp::run_task() {
 void TWindowSubStatusDisp::render() {
     WindowDrawContext *context;
 
-    if (get_player_by_client_id(this->client_index) != 0U) {
+    if (get_player_by_client_id(this->client_index) != NULL) {
         context = this->setup_window_draw_context(&this->scale_x);
         draw_window_frame(context);
         draw_visible_window_entries(this, &this->entry_list, context);

@@ -1715,8 +1715,8 @@ void TBoss5Gryphon::wait_for_players(s32 event) {
     case 1:
         return;
     case ENEMY_STATE_UPDATE:
-        if ((get_player_by_client_id(0) != 0U) || (get_player_by_client_id(1) != 0U) ||
-            (get_player_by_client_id(2) != 0U) || (get_player_by_client_id(3) != 0U)) {
+        if ((get_player_by_client_id(0) != NULL) || (get_player_by_client_id(1) != NULL) ||
+            (get_player_by_client_id(2) != NULL) || (get_player_by_client_id(3) != NULL)) {
             this->work.step = (s32)(this->work.step + 1);
         }
         break;

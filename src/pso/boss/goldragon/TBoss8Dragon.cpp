@@ -885,7 +885,7 @@ void TBoss8Dragon::update_body_colliders() {
 }
 
 s32 TBoss8Dragon::update_long_range_target_acquisition() {
-    return TObjEneDD_ST::update_target_acquisition(1000.0f);
+    return update_target_acquisition(1000.0f);
 }
 
 void TBoss8Dragon::calc_target_vector() {
@@ -4445,8 +4445,8 @@ void TBoss8Dragon::wait_for_players(s32 event) {
         }
         break;
     case ENEMY_STATE_UPDATE:
-        if ((get_player_by_client_id(0) != 0U) || (get_player_by_client_id(1) != 0U) ||
-            (get_player_by_client_id(2) != 0U) || (get_player_by_client_id(3) != 0U)) {
+        if ((get_player_by_client_id(0) != NULL) || (get_player_by_client_id(1) != NULL) ||
+            (get_player_by_client_id(2) != NULL) || (get_player_by_client_id(3) != NULL)) {
             this->stateStep = (s32)(this->stateStep + 1);
         }
         break;

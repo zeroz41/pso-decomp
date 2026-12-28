@@ -770,7 +770,7 @@ void TItemData::serialize_mag(const MagStats *mag) {
     copy_from(&copy);
 }
 
-s32 TItemData::calc_action_flags(s32 mask, TObjPlayer *player) {
+u32 TItemData::calc_action_flags(s32 mask, TObjPlayer *player) {
     s32 result;
     u16 id;
     s32 hit;
@@ -1066,7 +1066,7 @@ u8 TItemData::get_max_grind() {
     if (weapon != NULL) {
         return weapon->max_grind;
     }
-    return 0U;
+    return 0;
 }
 
 void TItemData::encode_for_network() {}
@@ -1156,7 +1156,7 @@ void TItemData::init_srank_weapon_item(const char *name, u8 group) {
 int TItemData::isValidGroundDrop() {
     u8 category;
     u8 group;
-    if (find_item_by_id(id) == 0U) {
+    if (find_item_by_id(id) == NULL) {
         category = data1.data_u8[0];
         switch ((s32)category) {
         case ITEM_TYPE_TOOL:
@@ -1270,7 +1270,7 @@ u16 TItemData::get_packed_value() {
     if (is_usable()) {
         return (u16)(((this->data1.data_u8[10] << 8) & 0x7F00) | this->data1.data_u8[11]);
     }
-    return 0U;
+    return 0;
 }
 
 void TItemData::set_packed_value(u16 kill_count) {

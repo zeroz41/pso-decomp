@@ -360,7 +360,7 @@ void TObjPlayer::idle_phase8_nop() {}
 void TObjPlayer::send_6x3E_stop_at_position() {
     G_StopAtPosition_6x3E m;
     s32 near_enemy;
-    if ((this == NULL) || !is_remotely_controlled()) {
+    if (IS_NOT_REMOTE_PLAYER(this)) {
         near_enemy = test_actor_flags(ACTOR_FLAG_TARGET_NEAR) ? 1 : 0;
         m.init();
         m.entity_id = get_entity_id();
@@ -378,7 +378,7 @@ void TObjPlayer::send_6x3E_stop_at_position() {
 void TObjPlayer::send_6x3F_set_position(const Vec *pos, s32 angle) {
     G_SetPosition_6x3F m;
     s32 near_enemy;
-    if ((this == NULL) || !is_remotely_controlled()) {
+    if (IS_NOT_REMOTE_PLAYER(this)) {
         near_enemy = test_actor_flags(ACTOR_FLAG_TARGET_NEAR) ? 1 : 0;
         m.init();
         m.entity_id = get_entity_id();
@@ -475,7 +475,7 @@ void TObjPlayer::update_action() {
     u32 collision;
 
     collision = resolve_move_collision();
-    if (collision == 0U) {
+    if (collision == 0) {
         apply_velocity();
     } else if (collision == 1U) {
         rewind_position_history();
@@ -607,7 +607,7 @@ void TObjPlayer::send_6x40_walk_to_position() {
         if (test_actor_flags(ACTOR_FLAG_TARGET_NEAR)) {
             move_speed.flags.set(8);
         }
-        if ((this == NULL) || !is_remotely_controlled()) {
+        if (IS_NOT_REMOTE_PLAYER(this)) {
             m.init();
             m.entity_id = get_entity_id();
             m.pos.x = move_target.x;
@@ -668,7 +668,7 @@ void TObjPlayer::update_walk_movement() {
     if ((2.0f * move_speed.get_speed()) * (2.0f * move_speed.get_speed()) > dist) {
         move_speed.flags.set(4);
     }
-    if (this->resolve_move_collision() == 0U) {
+    if (this->resolve_move_collision() == 0) {
         apply_velocity();
     } else {
         move_speed.flags.set(4);
@@ -853,7 +853,7 @@ void TObjPlayer::send_6x42_run_to_position() {
     G_MoveToPosition_6x41_6x42 m;
     if (update_aim_target() != 0) {
         calc_movement_target(target_heading, &move_target.x, &move_target.z);
-        if ((this == NULL) || !is_remotely_controlled()) {
+        if (IS_NOT_REMOTE_PLAYER(this)) {
             m.init();
             m.entity_id = get_entity_id();
             m.pos.x = move_target.x;
@@ -913,7 +913,7 @@ void TObjPlayer::update_run_movement() {
     if ((2.0f * move_speed.get_speed()) * (2.0f * move_speed.get_speed()) > dist) {
         move_speed.flags.set(4);
     }
-    if (this->resolve_move_collision() == 0U) {
+    if (this->resolve_move_collision() == 0) {
         apply_velocity();
     } else {
         move_speed.flags.set(4);
@@ -1028,7 +1028,7 @@ void TObjPlayer::request_normal_attack_stage1() {
             angle = this->rotation.y;
         }
         heading = calc_scaled_value(angle);
-        if ((this == NULL) || !is_remotely_controlled()) {
+        if (IS_NOT_REMOTE_PLAYER(this)) {
             cmd.init();
             cmd.entity_id = get_entity_id();
             cmd.angle_y = heading;
@@ -1168,7 +1168,7 @@ void TObjPlayer::apply_movement_if_ready() {
     if (this->check_actor_blocking_move() != 0) {
         clear_velocity();
     }
-    if (this->resolve_move_collision() == 0U) {
+    if (this->resolve_move_collision() == 0) {
         this->apply_velocity();
     }
 }
@@ -1514,7 +1514,7 @@ void TObjPlayer::send_attack_stage2_request() {
             angle = this->rotation.y;
         }
         heading = calc_scaled_value(angle);
-        if ((this == NULL) || !this->is_remotely_controlled()) {
+        if (IS_NOT_REMOTE_PLAYER(this)) {
             cmd.init();
             cmd.entity_id = this->get_entity_id();
             cmd.angle_y = heading;
@@ -1641,7 +1641,7 @@ void TObjPlayer::send_attack_stage3_request() {
             angle = this->rotation.y;
         }
         heading = calc_scaled_value(angle);
-        if ((this == NULL) || !this->is_remotely_controlled()) {
+        if (IS_NOT_REMOTE_PLAYER(this)) {
             cmd.init();
             cmd.entity_id = this->get_entity_id();
             cmd.angle_y = heading;
@@ -1766,7 +1766,7 @@ void TObjPlayer::request_technique_cast() {
     }
     tech = technique_state.get_technique_id();
     split_capped_value(technique_state.get_cast_technique_level(tech), &hi, &lo);
-    if (this == NULL || !is_remotely_controlled()) {
+    if (IS_NOT_REMOTE_PLAYER(this)) {
         m1.init();
         m1.entity_id = get_entity_id();
         m1.level_upgrade = lo;
@@ -1939,7 +1939,7 @@ void TObjPlayer::update_technique_cast() {
         }
         break;
     }
-    if (this->resolve_move_collision() == 0U) {
+    if (this->resolve_move_collision() == 0) {
         this->apply_velocity();
     }
 }
@@ -1989,7 +1989,7 @@ void TObjPlayer::pay_tp_and_send_6x48_cast() {
     u8 hi;
     u8 lo;
     if (this->is_item_area_enabled_here()) {
-        if (this == 0 || !this->is_remotely_controlled()) {
+        if (IS_NOT_REMOTE_PLAYER(this)) {
             G_CastTechniqueComplete_6x48 pkt;
             this->phase = TECHNIQUE_CAST_PHASE_LAUNCHED;
             tech = this->technique_state.get_technique_id();
@@ -2095,7 +2095,7 @@ void TObjPlayer::set_technique_level_clamped(TObjPlayer *player, u8 level, s16 t
 void send_6x33_revive_player(u16 client_id, u16 target_id) {
     G_RevivePlayer_6x33 pkt;
     TObjAction *chara = (TObjAction *)get_player_by_client_id(client_id);
-    if (chara == NULL || !chara->is_remotely_controlled()) {
+    if (IS_NOT_REMOTE_PLAYER(chara)) {
         pkt.init();
         pkt.entity_id = client_id;
         pkt.client_id2 = target_id;
@@ -2197,7 +2197,7 @@ void TObjPlayer::prepare_photon_blast_action() {
             PhotonBlastTarget *e = this->photon_blast_gauge.get_target(0);
             this->lock_on_cursor->set_cursor_pos(e->entity_id, e->index);
         }
-        if (this == NULL || !this->is_remotely_controlled()) {
+        if (IS_NOT_REMOTE_PLAYER(this)) {
             G_ExecutePhotonBlast_6x49 cmd;
             cmd.entity_id = this->get_entity_id();
             cmd.params.photon_blast = this->photon_blast_gauge.get_valid_index();
@@ -2320,7 +2320,7 @@ void TObjPlayer::update_photon_blast_action() {
         }
         break;
     }
-    if (this->resolve_move_collision() == 0U) {
+    if (this->resolve_move_collision() == 0) {
         this->apply_velocity();
     }
 }
@@ -2358,7 +2358,7 @@ s32 TObjPlayer::check_conditions(s16 blast) {
 
 void TObjPlayer::send_6x37_photon_blast() {
     G_PhotonBlast_6x37 packet;
-    if (this == NULL || !is_remotely_controlled()) {
+    if (IS_NOT_REMOTE_PLAYER(this)) {
         packet.init();
         packet.entity_id = this->get_entity_id();
         packet.amount = get_photon_blast_charge();
@@ -2562,7 +2562,7 @@ void TObjPlayer::guard_reaction_phase8_nop() {}
 void TObjPlayer::send_6x4A_shield_attack() {
     G_ShieldAttack_6x4A msg;
 
-    if ((this == NULL) || !this->is_remotely_controlled()) {
+    if (IS_NOT_REMOTE_PLAYER(this)) {
         msg.init();
         msg.entity_id = this->get_entity_id();
         msg.send();
@@ -2603,7 +2603,7 @@ void TObjPlayer::start_guard_reaction() {
 
 void TObjPlayer::apply_damped_velocity_if_free() {
     damp_planar_velocity();
-    if (resolve_move_collision() == 0U) {
+    if (resolve_move_collision() == 0) {
         apply_velocity();
     }
 }
@@ -2665,7 +2665,7 @@ void TObjPlayer::switch_interaction_phase8_nop() {}
 
 void TObjPlayer::send_6x50_switch_interaction() {
     G_SwitchInteraction_6x50 pkt;
-    if (this == NULL || !this->is_remotely_controlled()) {
+    if (IS_NOT_REMOTE_PLAYER(this)) {
         pkt.init();
         pkt.entity_id = get_entity_id();
         pkt.angle_y = this->rotation.y;
@@ -2699,7 +2699,7 @@ void TObjPlayer::start_action_c() {
 }
 
 void TObjPlayer::apply_velocity_if_ready() {
-    if (resolve_move_collision() == 0U) {
+    if (resolve_move_collision() == 0) {
         apply_velocity();
     }
 }
@@ -2751,7 +2751,7 @@ void TObjPlayer::action11_phase8_nop() {}
 
 void TObjPlayer::send_6x51_set_player_angle() {
     G_SetPlayerAngle_6x51 pkt;
-    if (this == NULL || !this->is_remotely_controlled()) {
+    if (IS_NOT_REMOTE_PLAYER(this)) {
         pkt.init();
         pkt.entity_id = this->get_entity_id();
         pkt.angle_y = this->rotation.y;
@@ -2783,7 +2783,7 @@ void TObjPlayer::begin_action11() {
 }
 
 void TObjPlayer::update_action11_movement() {
-    if (this->resolve_move_collision() == 0U) {
+    if (this->resolve_move_collision() == 0) {
         this->apply_velocity();
     }
 }
@@ -2842,7 +2842,7 @@ void TObjPlayer::hurt_phase8_nop() {}
 
 void TObjPlayer::send_6x4B_hurt_reaction() {
     G_HitByEnemy_6x4B pkt;
-    if (this == NULL || !this->is_remotely_controlled()) {
+    if (IS_NOT_REMOTE_PLAYER(this)) {
         pkt.init();
         pkt.entity_id = this->get_entity_id();
         pkt.angle = this->rotation.y;
@@ -2900,7 +2900,7 @@ void TObjPlayer::update_move_state() {
     if (this->check_actor_blocking_move() != 0) {
         clear_velocity();
     }
-    if (this->resolve_move_collision() == 0U) {
+    if (this->resolve_move_collision() == 0) {
         this->apply_velocity();
     }
 }
@@ -2980,7 +2980,7 @@ void TObjPlayer::begin_fall_reaction() {
         drop_items_on_death();
     }
     start_fall_rumble();
-    if ((this == NULL) || !is_remotely_controlled()) {
+    if (IS_NOT_REMOTE_PLAYER(this)) {
         pkt.init();
         pkt.entity_id = this->get_entity_id();
         pkt.angle = (s16)this->rotation.y;
@@ -3061,7 +3061,7 @@ void TObjPlayer::update_fall_reaction() {
     if (check_actor_blocking_move() != 0) {
         clear_velocity();
     }
-    if (resolve_move_collision() == 0U) {
+    if (resolve_move_collision() == 0) {
         apply_velocity();
     }
 }
@@ -3148,7 +3148,7 @@ void TObjPlayer::prepare_death() {
     if (this->lock_on_cursor != NULL && !this->lock_on_cursor->is_cursor_clear()) {
         this->lock_on_cursor->clear_flag_1_at_1c();
     }
-    if (this == NULL || !this->is_remotely_controlled()) {
+    if (IS_NOT_REMOTE_PLAYER(this)) {
         c1.init();
         c1.entity_id = this->get_entity_id();
         c1.killer_entity_id = this->get_attacker_id();
@@ -3247,7 +3247,7 @@ void TObjPlayer::update_death_pose() {
     }
     death_sink.add_progress(0.002f);
     death_sink.update_offset();
-    if (this->resolve_move_collision() == 0U) {
+    if (this->resolve_move_collision() == 0) {
         this->apply_velocity();
     }
 }
@@ -3295,7 +3295,7 @@ void TObjPlayer::update_action_render() {
 void TObjPlayer::send_6x4E_player_revivable() {
     G_PlayerRevivable_6x4E msg;
 
-    if ((this == NULL) || !this->is_remotely_controlled()) {
+    if (IS_NOT_REMOTE_PLAYER(this)) {
         msg.init();
         msg.entity_id = this->get_entity_id();
         msg.send();
@@ -3462,7 +3462,7 @@ void TObjPlayer::send_6x4F_revived() {
         this->send_6xA1_player_id();
     }
     this->photon_blast_gauge.update_if_ready();
-    if ((this == NULL) || !this->is_remotely_controlled()) {
+    if (IS_NOT_REMOTE_PLAYER(this)) {
         msg.init();
         msg.entity_id = this->get_entity_id();
         msg.send();
@@ -3579,7 +3579,7 @@ void TObjPlayer::service_hold_phase8_nop() {}
 
 void TObjPlayer::send_6x52_animation_state() {
     G_SetAnimationState_6x52 pkt;
-    if (this == NULL || !this->is_remotely_controlled()) {
+    if (IS_NOT_REMOTE_PLAYER(this)) {
         pkt.init();
         pkt.entity_id = get_entity_id();
         pkt.animation = anim_state.get_animation();
@@ -3726,7 +3726,7 @@ void TObjPlayer::send_name_and_state() {
     if (!this->is_frozen()) {
         init_stick_escape_detector(&stick_escape_detector, pad_binding.get_controller());
     }
-    if ((this == NULL) || !this->is_remotely_controlled()) {
+    if (IS_NOT_REMOTE_PLAYER(this)) {
         a.init();
         a.entity_id = this->get_entity_id();
         a.send();
@@ -3836,7 +3836,7 @@ void TObjPlayer::warp_phase8_nop() {}
 
 void TObjPlayer::send_warp_position() {
     G_IntraMapWarp_6x55 packet;
-    if (this == NULL || !is_remotely_controlled()) {
+    if (IS_NOT_REMOTE_PLAYER(this)) {
         packet.init();
         packet.entity_id = this->get_entity_id();
         packet.angle_y = rotation.y;
@@ -3942,7 +3942,7 @@ void TObjPlayer::restore_after_warp() {
 void send_6x55_intra_map_warp(u16 id, const Vec *destination, s32 yaw) {
     G_IntraMapWarp_6x55 packet;
     TObjPlayer *player = get_player_by_client_id(id);
-    if (player != NULL && (player == NULL || !player->is_remotely_controlled())) {
+    if (player != NULL && IS_NOT_REMOTE_PLAYER(player)) {
         packet.init();
         packet.entity_id = id;
         packet.angle_y = yaw;
@@ -3983,7 +3983,7 @@ void TObjPlayer::run_set_position_action_phase(s16 phase) {
 
 void TObjPlayer::send_position_update() {
     G_SetPlayerPositionAndAngle_6x56 pkt;
-    if (this == NULL || !this->is_remotely_controlled()) {
+    if (IS_NOT_REMOTE_PLAYER(this)) {
         pkt.init();
         pkt.entity_id = get_entity_id();
         pkt.angle_y = rotation.y;
@@ -4108,7 +4108,7 @@ void TObjPlayer::update_off_floor_state() {
 void TObjPlayer::send_6x57() {
     G_EnterOffFloorState_6x57 pkt;
 
-    if ((this == NULL) || !is_remotely_controlled()) {
+    if (IS_NOT_REMOTE_PLAYER(this)) {
         pkt.init();
         pkt.entity_id = get_entity_id();
         pkt.send();
@@ -4199,7 +4199,7 @@ void TObjPlayer::lobby_animation_phase8_nop() {}
 
 void TObjPlayer::send_6x58_lobby_animation() {
     G_LobbyAnimation_6x58 pkt;
-    if (this == NULL || !is_remotely_controlled()) {
+    if (IS_NOT_REMOTE_PLAYER(this)) {
         pkt.init();
         pkt.entity_id = get_entity_id();
         pkt.animation_number = lobby_animation;
@@ -4467,7 +4467,7 @@ void TObjPlayer::update_lobby_chair_controls() {
         return;
     }
     if (!this->is_controls_locked() && this->pad_binding.is_button_pressed(BUTTON_A)) {
-        if (this == NULL || !this->is_remotely_controlled()) {
+        if (IS_NOT_REMOTE_PLAYER(this)) {
             this->chair_seat.start_delay_6xB0();
             a.init();
             a.entity_id = this->get_entity_id();
@@ -4479,7 +4479,7 @@ void TObjPlayer::update_lobby_chair_controls() {
             this->chair_seat.tick_delay_6xAF();
             return;
         }
-        if (amount >= 0.1f && (this == NULL || !this->is_remotely_controlled())) {
+        if (amount >= 0.1f && IS_NOT_REMOTE_PLAYER(this)) {
             this->chair_seat.start_delay_6xAF();
             b.init();
             b.entity_id = this->get_entity_id();
@@ -4500,7 +4500,7 @@ void TObjPlayer::lobby_chair_phase8_nop() {}
 void TObjPlayer::send_state_sync() {
     G_CreateLobbyChair_6xAB pkt;
 
-    if (this == NULL || !is_remotely_controlled()) {
+    if (IS_NOT_REMOTE_PLAYER(this)) {
         pkt.init();
         pkt.entity_id = get_entity_id();
         if (lobby_animation == action_provider->get_alt_chair_sit_action()) {
@@ -4568,7 +4568,7 @@ void TObjPlayer::turn_toward_chair_seat() {
     } else {
         calc_direction_vector(this->rotation.y, &this->velocity, length);
     }
-    if (this->resolve_move_collision() == 0U) {
+    if (this->resolve_move_collision() == 0) {
         this->apply_velocity();
     }
 }

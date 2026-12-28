@@ -142,7 +142,7 @@ void TBoss6Tube::reset_state() {
 }
 
 void TBoss6Tube::update_scroll_delta() {
-    if ((0.0f == scroll_delta) && ((s32)previous_scroll_phase == 0)) {
+    if ((scroll_delta == 0.0f) && ((s32)previous_scroll_phase == 0)) {
         previous_scroll_phase = this->scroll_phase;
         return;
     }

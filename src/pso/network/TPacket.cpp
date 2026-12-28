@@ -91,7 +91,7 @@ void buffer_reset(void) {
 void copy_packet(packet *pkt) {
     s32 len;
 
-    len = (u16)to_be_uint16_t(pkt->pkt.header.size);
+    len = to_be_uint16_t(pkt->pkt.header.size);
     if (deferred_packet_buffer_used + len <= DEFERRED_PACKET_BUFFER_SIZE) {
         memcpy(deferred_packet_buffer + deferred_packet_buffer_used, pkt, len);
         deferred_packet_buffer_used += len;

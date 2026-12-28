@@ -67,7 +67,7 @@ int TWindowItemString::is_fully_shown() {
 }
 
 int TWindowFukidasi::is_balloon_visible() {
-    return (this->balloon_flags >> 5) & 0x1;
+    return (this->balloon_flags & 0x20) != 0;
 }
 
 void TWindowFukidasi::clear_flag() {
@@ -75,7 +75,7 @@ void TWindowFukidasi::clear_flag() {
 }
 
 int TWindowFukidasi::is_active() {
-    return (this->balloon_flags >> 2) & 0x1;
+    return (this->balloon_flags & 4) != 0;
 }
 
 void TWindowFukidasi::clear_flag_20() {
