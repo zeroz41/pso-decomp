@@ -354,7 +354,7 @@ void TObjEneRecon::set_orbit_destination(s32 angle) {
     destination.z = __fmadds(rotate_rad, cos_table_lookup(angle), destination.z);
 }
 
-void TObjEneRecon::update_flag2_from_ground_contact() {
+void TObjEneRecon::update_ground_contact_flag() {
     if (update_ground_contact() != NULL) {
         recon_flags |= 2;
         return;
@@ -610,7 +610,7 @@ void TObjEneRecon::state_launch(s32 reason) {
             }
             break;
         }
-        update_flag2_from_ground_contact();
+        update_ground_contact_flag();
         prev_position.x = body_center.x;
         prev_position.z = body_center.z;
         clamp_min_height();
@@ -714,7 +714,7 @@ void TObjEneRecon::state_attack(s32 reason) {
                 requested_action = 2;
                 play_sound_effect(TObjEneRecobox::remap_area_sound_id(0x4003A808), &position, 0, 0);
             }
-            update_flag2_from_ground_contact();
+            update_ground_contact_flag();
             break;
         case ATTACK_STEP_STRIKE:
             if (is_passing_frame(3.0f) || is_passing_frame(4.0f)) {
@@ -745,7 +745,7 @@ void TObjEneRecon::state_attack(s32 reason) {
             if (test_motion_held()) {
                 state_step = ATTACK_STEP_DONE;
             }
-            update_flag2_from_ground_contact();
+            update_ground_contact_flag();
             break;
         }
         check_collisions();

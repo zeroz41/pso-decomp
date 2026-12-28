@@ -44,13 +44,13 @@ struct TWindowMenu : public TWindowAddition {
     int is_cancelled();
     void clear_flag_and_release();
     s32 get_selected_value();
-    void set_flag70_bit10();
+    void set_cursor_ignores_main_stick();
     void disable_input();
     void enable_input();
     // Clears menu flag 0x80, which hides the selected entry's highlight.
     void show_selection_highlight();
     // Sets menu flag 0x80, the inverse of show_selection_highlight.
-    void set_status_flag_80();
+    void hide_selection_highlight();
     s32 add_text_entry(const char *text, s32 flags, s32 id, s32 color);
     s32 add_text_entry(const char *text, s32 flags, s32 id);
     virtual void render();

@@ -454,7 +454,7 @@ TCheckRoomSequence::~TCheckRoomSequence() {
 
 void TCheckRoomSequence::update_state() {
     static StateHandler fns[CHECK_ROOM_STATE_COUNT] = {
-        (StateHandler)&TCheckRoomSequence::restore_player_state,
+        (StateHandler)&TCheckRoomSequence::hold_player_for_service,
         (StateHandler)&TCheckRoomSequence::open_bank,
         (StateHandler)&TCheckRoomSequence::handle_root_choice,
         (StateHandler)&TCheckRoomSequence::handle_deposit_choice,
@@ -480,8 +480,8 @@ void TCheckRoomSequence::update_state() {
     }
 }
 
-void TCheckRoomSequence::restore_player_state() {
-    TShopSequence::restore_player_state();
+void TCheckRoomSequence::hold_player_for_service() {
+    TShopSequence::hold_player_for_service();
     copy_bank_from_card_window(get_split_screen_slot());
     set_state(CHECK_ROOM_OPEN_BANK);
 }

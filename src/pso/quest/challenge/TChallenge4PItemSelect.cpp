@@ -283,7 +283,7 @@ s32 update_challenge_result_player_locks() {
     if (active) {
         for (s32 i = 0; i < 4; ++i) {
             TObjPlayer *player = get_player_by_client_id(i);
-            if (player && !(player)->check_player_flag1()) {
+            if (player && !(player)->has_movement_hold()) {
                 send_impose_hold(player, -1);
                 disable_actions(player);
                 player->disable_palette_slot(ACTION_PALETTE_SLOT_TARGET);
@@ -300,7 +300,7 @@ s32 update_challenge_result_player_locks() {
     } else {
         for (s32 i = 0; i < 4; ++i) {
             TObjPlayer *player = get_player_by_client_id(i);
-            if (player && (player)->check_player_flag1()) {
+            if (player && (player)->has_movement_hold()) {
                 send_release_hold(player);
                 enable_actions(player);
                 player->enable_all_palette_slots();

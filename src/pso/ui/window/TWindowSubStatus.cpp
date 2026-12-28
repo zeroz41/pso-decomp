@@ -60,7 +60,7 @@ TWindowMenu *TWindowSubStatus::create_status_category_menu() {
                          TWindowSubStatusDisp::PAGE_ONLINE_SCORE);
     menu->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_OFFLINE_SCORE), 0x36,
                          TWindowSubStatusDisp::PAGE_OFFLINE_SCORE);
-    (menu)->set_flag70_bit10();
+    (menu)->set_cursor_ignores_main_stick();
     (menu)->update_layout_height(202.0f);
     menu->align_menu_entry_positions();
     return menu;

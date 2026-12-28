@@ -436,7 +436,7 @@ public:
     s32 is_near_target();
     void calc_forward_point(f32 *x, f32 *z);
     void update_position_history(); // as TBoss1Dragon::update_position_history
-    void set_state_22();
+    void request_fade_mode();
     // Nonzero once the dragon has left MODE_APPEARANCE (update_appearance_state).
     s32 has_appeared();
     void check_death();

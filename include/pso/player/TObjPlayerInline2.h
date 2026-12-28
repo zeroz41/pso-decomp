@@ -28,11 +28,11 @@ inline void TObjPlayer::hide_items() {
     set_state_flags(0x20000);
 }
 
-inline void TObjPlayer::clear_flag_2000000() {
+inline void TObjPlayer::clear_room_control_flag() {
     clear_state_flags(0x02000000);
 }
 
-inline int TObjPlayer::check_flag_02000000() {
+inline int TObjPlayer::check_room_control_flag() {
     return check_flag(0x02000000);
 }
 
@@ -45,7 +45,7 @@ inline void TObjPlayer::set_action_flag_2() {
     this->state_flags |= 0x2;
 }
 
-inline void set_flag_400000(TObjPlayer *player) {
+inline void set_position_known_flag(TObjPlayer *player) {
     player->set_state_flags(0x400000);
 }
 

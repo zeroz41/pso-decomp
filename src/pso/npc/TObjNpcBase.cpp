@@ -443,7 +443,7 @@ void TObjNpcBase::update_conversation() {
             }
             if (target != 0 && local_client_id == target->get_entity_id()) {
                 player = get_player_by_client_id(local_client_id);
-                if (player != NULL && player->check_player_flag1()) {
+                if (player != NULL && player->has_movement_hold()) {
                     send_release_hold(player);
                 }
             }

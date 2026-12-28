@@ -124,11 +124,11 @@ void TWindowMenuMainMenu::handle_navigation_input() {
         play_cursor_sound(1);
     }
     if (test_pressed_buttons_packed(window_choice_setting, BUTTON_A) ||
-        test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_A)) {
+        test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_A)) {
         this->handle_confirm();
     }
     if ((this->get_menu_flag() == 0) && (test_pressed_buttons_packed(window_choice_setting, BUTTON_B) ||
-                                         test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B))) {
+                                         test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_B))) {
         this->handle_cancel();
     }
 }

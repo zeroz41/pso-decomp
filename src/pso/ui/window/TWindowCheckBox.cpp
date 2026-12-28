@@ -71,11 +71,11 @@ void TWindowCheckBox::run_task() {
         }
         context = &controller_input_state.controllers[controller_index];
         if (test_pressed_buttons_packed(context, BUTTON_A) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_A)) {
+            test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_A)) {
             this->sync_level_field();
         }
         if (test_pressed_buttons_packed(context, BUTTON_B) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
+            test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_B)) {
             this->set_flag4();
         }
     }

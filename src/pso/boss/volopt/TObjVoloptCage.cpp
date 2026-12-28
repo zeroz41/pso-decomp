@@ -51,7 +51,7 @@ s32 TObjPlayer::check_flag(s32 flag) {
     return (state_flags & flag) != 0;
 }
 
-s32 TObjPlayer::check_player_flag1() {
+s32 TObjPlayer::has_movement_hold() {
     return check_flag(1);
 }
 
@@ -99,7 +99,7 @@ TObjVoloptCage::TObjVoloptCage(TObjEnemy *boss, u16 target, u16 id, s32 group) :
 TObjVoloptCage::~TObjVoloptCage() {
     TObjPlayer *player = get_player_by_client_id(targetId);
     if (player != NULL && player->is_locally_controlled()) {
-        if (player->check_player_flag1()) {
+        if (player->has_movement_hold()) {
             send_release_hold(player);
         }
         enable_actions(player);

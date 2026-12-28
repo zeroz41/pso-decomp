@@ -15,7 +15,7 @@ struct TWindowMessagePage;
 struct TShopSequence : public TShopWindowBase {
     TShopSequence(TObject *parent);
     virtual ~TShopSequence();
-    virtual void restore_player_state();
+    virtual void hold_player_for_service();
     virtual void close_window();
     TWindowMessagePage *create_message_window(const NJS_POINT2 *position, const NJS_POINT2 *extent);
     void close_message_window();

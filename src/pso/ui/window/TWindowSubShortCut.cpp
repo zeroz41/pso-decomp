@@ -223,7 +223,7 @@ TWindowMenu *TWindowSubShortCut::open_menu() {
     } else {
         list->add_gray_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_DELETE), 6, STATE_DELETE);
     }
-    list->set_flag70_bit10();
+    list->set_cursor_ignores_main_stick();
     list->update_layout_height(205.0f);
     list->align_menu_entry_positions();
     return list;

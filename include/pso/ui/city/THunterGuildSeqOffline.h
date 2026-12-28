@@ -40,7 +40,7 @@ struct THunterGuildSeqOffline : public TShopSequence {
     THunterGuildSeqOffline(TObject *parent, TObjPlayer *player);
     virtual ~THunterGuildSeqOffline();
     virtual void close_window();
-    virtual void restore_player_state();
+    virtual void hold_player_for_service();
     void update_state();
     void handle_quest_success_ack();
     void open_cancel_choice();

@@ -75,7 +75,7 @@ TShopEquipmentSequence::~TShopEquipmentSequence() {
 void TShopEquipmentSequence::update_state() {
     switch (state) {
     case ARMS_SHOP_RESTORE_PLAYER_STATE:
-        TShopSequence::restore_player_state();
+        TShopSequence::hold_player_for_service();
         set_state(ARMS_SHOP_OPEN_GREETING);
         return;
     case ARMS_SHOP_OPEN_GREETING:

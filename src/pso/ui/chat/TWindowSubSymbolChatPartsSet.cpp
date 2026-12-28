@@ -57,11 +57,11 @@ void TWindowSubSymbolChatPartsSet::run_task() {
     if (!this->is_active()) {
         handle_cursor_input();
         if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_A) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_A)) {
+            test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_A)) {
             handle_decide();
         }
         if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
+            test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_B)) {
             handle_cancel();
         }
     }

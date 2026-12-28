@@ -258,7 +258,7 @@ void TShopJudgmentItemWindow::create_result_windows() {
             this->judged_item.id = advance_item_id_counter((u16)local_client_id);
             this->result_item = construct_item(&judged_item);
             this->item_list->add_list_entry(this->result_item, 0);
-            this->item_list->set_flag70_bit10();
+            this->item_list->set_cursor_ignores_main_stick();
             this->item_list->disable_input();
             this->item_list->set_close_flag();
             this->item_list->calc_content_extent();

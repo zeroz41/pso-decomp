@@ -84,11 +84,11 @@ void TWindowMenuInfomation::run_task() {
         }
         context = &controller_input_state.controllers[0];
         if (test_pressed_buttons_packed(context, BUTTON_A) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_A)) {
+            test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_A)) {
             this->draw();
         }
         if (test_pressed_buttons_packed(context, BUTTON_B) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
+            test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_B)) {
             this->request_close();
         }
     }

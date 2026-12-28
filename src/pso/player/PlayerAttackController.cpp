@@ -56,7 +56,7 @@ void handle_6x8C(game_subcommand *) {}
 
 void handle_6x54(game_subcommand *) {}
 
-void TObjPlayer::clear_flag_128() {
+void TObjPlayer::clear_charging_flag() {
     this->clear_state_flags(128);
 }
 
@@ -158,7 +158,7 @@ void PlayerAttackController::begin(TObjPlayer *player, s32 stage, s32 begun) {
 void PlayerAttackController::register_strike(TObjPlayer *player) {
     flags.set(2);
     recovery_timer = (s32)player->get_attack_recovery_count();
-    player->clear_flag_128();
+    player->clear_charging_flag();
 }
 
 s32 PlayerAttackController::tick_recovery_timer() {

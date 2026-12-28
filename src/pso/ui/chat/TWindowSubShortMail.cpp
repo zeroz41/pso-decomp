@@ -450,7 +450,7 @@ TWindowMenuIconLine *TWindowSubShortMail::create_list_item() {
     const NJS_POINT2 *position = get_window_layout_position(155);
     TWindowMenuIconLine *list = create_menu_icon_line(position, &short_mail_item_size, 8, static_cast<s16>(client_id));
     list->ensure_status_display(TWindowSubStatusDisp::get_message_10(TEXT_MENU_MESSAGE_LIST_TITLE));
-    list->set_flag70_bit10();
+    list->set_cursor_ignores_main_stick();
     return list;
 }
 
@@ -516,7 +516,7 @@ TWindowMenu *TWindowSubShortMail::create_menu(void) {
         list->add_gray_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_ANSWER_SERVICE), 6,
                                   SHORT_MAIL_ANSWER_SERVICE);
     }
-    list->set_flag70_bit10();
+    list->set_cursor_ignores_main_stick();
     list->update_layout_height(179.0f);
     list->align_menu_entry_positions();
     return list;
@@ -535,7 +535,7 @@ TWindowMenu *TWindowSubShortMail::build_menu(void) {
         list->add_gray_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_SEARCH), 6, SHORT_MAIL_SEARCH);
     }
     list->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_DELETE), 6, SHORT_MAIL_OPEN_DELETE_CONFIRM);
-    list->set_flag70_bit10();
+    list->set_cursor_ignores_main_stick();
     list->update_layout_height(206.0f);
     list->align_menu_entry_positions();
     return list;
@@ -566,7 +566,7 @@ TWindowMenu *TWindowSubShortMail::create_answer_menu(void) {
                          SHORT_MAIL_OPEN_ANSWER_ON_OFF);
     menu->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_CHANGE_RESPONSE), 6,
                          SHORT_MAIL_OPEN_RESPONSE_KEYBOARD);
-    menu->set_flag70_bit10();
+    menu->set_cursor_ignores_main_stick();
     menu->update_layout_height(206.0f);
     return menu;
 }
@@ -585,7 +585,7 @@ TWindowMenu *TWindowSubShortMail::create_answer_status_window(void) {
         list->add_gray_text_entry(get_card_window_area(), 0, 0);
     }
     list->disable_input();
-    list->set_status_flag_80();
+    list->hide_selection_highlight();
     list->set_scroll_target(206.0f, 140.0f);
     return list;
 }
@@ -601,7 +601,7 @@ TWindowMenu *TWindowSubShortMail::create_answer_on_off_menu(void) {
     if (get_flag_bit0() == 0) {
         menu->set_selected_index(1);
     }
-    menu->set_flag70_bit10();
+    menu->set_cursor_ignores_main_stick();
     menu->update_layout_height(206.0f);
     return menu;
 }

@@ -41,7 +41,7 @@ TWindowSubEquip::TWindowSubEquip(TWindowMainMenu *parent, s32 client) : TObject(
     this->equip_list =
         create_equip_list_window(get_window_layout_position(0), &equip_list_window_size, this->client_id);
     this->equip_list->set_depth(get_main_menu_layer_depth(this->parent, 0));
-    this->equip_list->set_flag70_bit10();
+    this->equip_list->set_cursor_ignores_main_stick();
     this->window_help_item = new TWindowHelpItem(get_window_layout_position(2), this->client_id);
     this->window_help_item->set_depth(get_main_menu_layer_depth(this->parent, 2));
     this->equip_kind_list = 0;
@@ -113,7 +113,7 @@ void TWindowSubEquip::run_task() {
         break;
     case STATE_APPLY_SLOT_SELECTION:
         if (test_pressed_buttons_packed(&controller_input_state.controllers[controller_index], BUTTON_B) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
+            test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_B)) {
             play_sound_effect(0x52F16, 0, 0, 0);
             this->state = STATE_OPEN_EQUIP_KIND_LIST;
             return;
@@ -138,7 +138,7 @@ TWindowMenuIconLine *TWindowSubEquip::open_equip_kind_list(u32 slot) {
         create_equip_kind_window(get_window_layout_position(1), &equip_kind_window_size, this->client_id);
     equip_kind_window->set_depth(get_main_menu_layer_depth(this->parent, 1));
     equip_kind_window->ensure_status_display(TWindowSubStatusDisp::get_message_10(TEXT_MENU_ITEM_LIST_TITLE));
-    equip_kind_window->set_flag70_bit10();
+    equip_kind_window->set_cursor_ignores_main_stick();
     switch (slot) {
     case EQUIP_SLOT_WEAPON:
         equip_kind_window->refresh_equip_list_by_type(0);

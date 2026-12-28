@@ -664,7 +664,7 @@ s32 TObjEneIllGill::is_target_in_attack_range() {
         if (id < FIRST_ENEMY_ID) {
             s32 i;
             pl = this->target;
-            if (((TObjPlayer *)pl)->check_player_flag1() == 1 ||
+            if (((TObjPlayer *)pl)->has_movement_hold() == 1 ||
                 (enable_v2_features == 1 && pl->test_actor_flags(ACTOR_STATUS_FREEZE))) {
                 this->attack_params = ill_gill_attack_params[0];
                 if (dist <= (rad + this->attack_params->get_attack_range()) *

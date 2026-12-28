@@ -202,7 +202,7 @@ void TBoss8Dragon::update_all_parts() {
         for (i = 1; i < 6; i++) {
             TBoss8Dragon *part = (TBoss8Dragon *)get_enemy_entity(boss8_dragon_leader_part->get_part_entity_id(i));
             if (part != NULL) {
-                part->set_state_22();
+                part->request_fade_mode();
             }
         }
     }

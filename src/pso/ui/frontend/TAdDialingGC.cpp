@@ -376,7 +376,7 @@ void TAdDialingGC::poll_link_state() {
 s32 TAdDialingGC::is_dial_cancel_pressed() {
     if (test_pressed_buttons_packed(&controller_input_state.controllers[0],
                                     BUTTON_B | BUTTON_A | BUTTON_Z | BUTTON_Y | BUTTON_X) ||
-        test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B | BUTTON_A | BUTTON_Y | BUTTON_X)) {
+        test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_B | BUTTON_A | BUTTON_Y | BUTTON_X)) {
         return 1;
     }
     return 0;

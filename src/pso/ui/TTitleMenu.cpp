@@ -129,7 +129,7 @@ void TTitleMenu::handle_cursor_input() {
         play_sound_effect(0x54100, 0, 0, 0);
     }
     if (test_pressed_buttons_packed(input, BUTTON_A) ||
-        test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_A)) {
+        test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_A)) {
         state = TITLE_MENU_CONFIRMED;
         play_sound_effect(0x40042309, 0, 0, 0);
     }
@@ -138,7 +138,7 @@ void TTitleMenu::handle_cursor_input() {
 void TTitleMenu::update_title_prompt() {
     float wave;
     if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_START) ||
-        test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_A)) {
+        test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_A)) {
         play_sound_effect(0x52D01, 0, 0, 0);
         state = TITLE_MENU_CURSOR;
     }

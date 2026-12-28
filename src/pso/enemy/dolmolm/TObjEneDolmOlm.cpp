@@ -583,7 +583,7 @@ void TObjEneDolmOlm::update_special_attack() {
             requested_action = 2;
         } else {
             TObjPlayer *p = (TObjPlayer *)target;
-            if (p->check_player_flag1()) {
+            if (p->has_movement_hold()) {
                 if (fabs_float(p->position.y - position.y) < 20.0f) {
                     mode = MODE_ATTACK;
                     phase = ATTACK_PHASE_STRIKE;
@@ -640,7 +640,7 @@ void TObjEneDolmOlm::update_special_attack() {
                 if (!((TObjColli *)target)->test_actor_flags(ACTOR_FLAG_INVULNERABLE)) {
                     TObjPlayer *pl = get_player_by_client_id(id);
                     if (pl != 0 && pl->is_locally_controlled() && pl->all_parents_unqueued_for_destruction() &&
-                        !pl->test_actor_flags(ACTOR_FLAG_DEAD) && !pl->check_player_flag1()) {
+                        !pl->test_actor_flags(ACTOR_FLAG_DEAD) && !pl->has_movement_hold()) {
                         TObjPlayer::play_effect(
                             pl, (s32)(30.0f * (f32)dolm_olm_battle_movement_params[variant]->special_power), 2);
                     }

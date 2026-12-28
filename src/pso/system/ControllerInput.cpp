@@ -123,11 +123,11 @@ s32 test_pressed_buttons_packed(ControllerInputContext *pad, s32 mask) {
     return (pad->pressed_with_sticks & pack_button_mask(pad, mask)) != 0;
 }
 
-s32 test_controller_flag_4c_color(ControllerInputContext *pad, s32 mask) {
+s32 test_pressed_buttons_color(ControllerInputContext *pad, s32 mask) {
     return (pad->pressed_with_sticks & all_direction_mask(pad, mask)) != 0;
 }
 
-s32 test_flags_04_packed(ControllerInputContext *pad, s32 mask) {
+s32 test_not_held_buttons_packed(ControllerInputContext *pad, s32 mask) {
     return (pad->not_held & pack_button_mask(pad, mask)) != 0;
 }
 

@@ -125,8 +125,8 @@ s32 TMovie::check_skip_input() {
                 test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_RIGHT) ||
                 test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_L) ||
                 test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_R) ||
-                test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_A) ||
-                test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B) ||
+                test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_A) ||
+                test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_B) ||
                 (run_disk_error_check() == 0) || (check_reset_button() != 0) || this->player->is_playback_finished()) {
                 set_queued_main_phase(MAIN_PHASE_TIME_SET);
                 return 1;
@@ -139,8 +139,8 @@ s32 TMovie::check_skip_input() {
             }
             if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_B) ||
                 test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_START) ||
-                test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_A) ||
-                test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B) ||
+                test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_A) ||
+                test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_B) ||
                 (run_disk_error_check() == 0) || (reset_pressed != 0) || this->player->is_playback_finished()) {
                 if ((static_cast<s8>(poll_reset_request()) != 0) || (reset_pressed != 0)) {
                     set_movie_reset_requested();

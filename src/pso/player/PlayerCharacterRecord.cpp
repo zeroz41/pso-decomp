@@ -28,11 +28,11 @@
 #include "pso/technique/TechniqueId.h"
 #include "pso/system/data/FlagWordInline.h"
 
-void TObjPlayer::set_flag_80000() {
+void TObjPlayer::set_record_export_flag() {
     set_state_flags(0x80000);
 }
 
-void TObjPlayer::clear_flag_80000() {
+void TObjPlayer::clear_record_export_flag() {
     clear_state_flags(0x80000);
 }
 
@@ -135,7 +135,7 @@ void TPlyCharData::set_mag_level(u8 level) {
 void TPlyCharData::copy_from_player(TObjPlayer *player) {
     u8 *overflow;
     s32 i;
-    player->set_flag_80000();
+    player->set_record_export_flag();
     m_disp_part2 = *(disp_data_part2 *)&player->appearance;
     m_inventory.m_num_items = player->query_state_if_present(m_inventory.get_items());
     player->inventory_objects->set_flag_and_update(player);
@@ -160,7 +160,7 @@ void TPlyCharData::copy_from_player(TObjPlayer *player) {
     player->copy_mag_level_to_record(this);
     player->copy_byte_339_to_record(this);
     player->copy_battle_mode(this);
-    player->clear_flag_80000();
+    player->clear_record_export_flag();
 }
 
 void init_battle_selection() {
@@ -213,7 +213,7 @@ void TObjPlayer::export_state_to_record(TPlyCharData *record) {
     TPlyInventoryItem *entry;
     u8 *overflow;
     s32 m;
-    set_flag_80000();
+    set_record_export_flag();
     record->m_inventory.m_num_items = query_state_if_present(record->m_inventory.get_items());
     hp = get_actor_hp();
     tp = get_actor_tp();
@@ -273,7 +273,7 @@ void TObjPlayer::export_state_to_record(TPlyCharData *record) {
     copy_mag_level_to_record(record);
     copy_byte_339_to_record(record);
     copy_battle_mode(record);
-    clear_flag_80000();
+    clear_record_export_flag();
 }
 
 void TObjPlayer::export_character_data(TPlyCharData *character) {
@@ -284,7 +284,7 @@ void TObjPlayer::export_character_data(TPlyCharData *character) {
     u8 *overflow;
     s32 j;
     s32 k;
-    set_flag_80000();
+    set_record_export_flag();
     character->m_inventory.m_num_items = query_state_if_present(character->m_inventory.get_items());
     hp = get_actor_hp();
     tp = get_actor_tp();
@@ -322,7 +322,7 @@ void TObjPlayer::export_character_data(TPlyCharData *character) {
     copy_mag_level_to_record(character);
     copy_byte_339_to_record(character);
     copy_battle_mode(character);
-    clear_flag_80000();
+    clear_record_export_flag();
 }
 
 s32 init_character_items_and_stats(s8 cls, s32 count, TPlyInventoryItem *source, s32 level, TPlyCharData *character) {

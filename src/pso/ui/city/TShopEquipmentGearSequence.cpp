@@ -80,7 +80,7 @@ TShopEquipmentGearSequence::~TShopEquipmentGearSequence() {
 void TShopEquipmentGearSequence::update_state() {
     switch (state) {
     case GUARDS_SHOP_RESTORE_PLAYER_STATE:
-        TShopSequence::restore_player_state();
+        TShopSequence::hold_player_for_service();
         set_state(GUARDS_SHOP_OPEN_GREETING);
         return;
     case GUARDS_SHOP_OPEN_GREETING:

@@ -93,7 +93,7 @@ void TWindowGetComCard::run_task() {
         }
         if (confirmation == 0) {
             confirmation = init_shop_judgment_window(&window_rect);
-            confirmation->set_flag70_bit10();
+            confirmation->set_cursor_ignores_main_stick();
         }
         confirmation->clear_flag_and_release();
         state = STATE_CONFIRMATION;
@@ -121,7 +121,7 @@ void TWindowGetComCard::run_task() {
             queue_destruction();
             state = STATE_DONE;
         } else if (test_pressed_buttons_packed(&controller_input_state.controllers[port], BUTTON_B) ||
-                   test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
+                   test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_B)) {
             play_sound_effect(0x52F16, 0, 0, 0);
             state = STATE_OPEN_CONFIRMATION;
         }

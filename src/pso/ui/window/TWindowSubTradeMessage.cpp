@@ -35,7 +35,7 @@ void TWindowSubTradeMessage::run_task() {
         state = STATE_MESSAGE;
     case STATE_MESSAGE:
         if (test_pressed_buttons_packed(&controller_input_state.controllers[idx], BUTTON_B) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
+            test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_B)) {
             play_sound_effect(0x52F16, 0, 0, 0);
             parentWindow->on_submenu_closed();
             state = STATE_CLOSED;

@@ -139,7 +139,7 @@ void TObjWarpLobby::open_lobby_menu() {
     }
     this->menu_window->calc_window_size();
     this->menu_window->align_menu_entry_positions();
-    this->menu_window->set_flag70_bit10();
+    this->menu_window->set_cursor_ignores_main_stick();
     request_active_window_close();
 }
 

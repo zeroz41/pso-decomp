@@ -760,7 +760,7 @@ s32 TObjGrass::is_target_in_attack_range() {
         target_id = t->get_entity_id();
         if (target_id < FIRST_ENEMY_ID) {
             t = this->target;
-            if (((TObjPlayer *)t)->check_player_flag1() == 1 ||
+            if (((TObjPlayer *)t)->has_movement_hold() == 1 ||
                 (enable_v2_features == 1 && t->test_actor_flags(ACTOR_STATUS_FREEZE))) {
                 T318 = TBL[ATTACK_SWING];
                 if (IN_RANGE()) {

@@ -1432,14 +1432,14 @@ void TBoss6Type1::spawn_mines() {
     }
 }
 
-void TBoss6Type1::increase_field_clamped_max() {
+void TBoss6Type1::grow_laser_scale() {
     this->laser_scale += 0.033333335f;
     if (this->laser_scale > 1.0f) {
         this->laser_scale = 1.0f;
     }
 }
 
-void TBoss6Type1::decrease_field_clamped_min() {
+void TBoss6Type1::shrink_laser_scale() {
     this->laser_scale += -0.13333334f;
     if (this->laser_scale < 0.0f) {
         this->laser_scale = 0.0f;

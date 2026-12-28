@@ -556,7 +556,7 @@ void TObjPlayer::update_action_animation() {
         if (this->test_actor_flags(ACTOR_FLAG_DEAD)) {
             run_action_state_phase(PLAYER_ACTION_DEATH, PLAYER_ACTION_PHASE_ENTER);
             if (death_flags.test_flags_any(1)) {
-                this->requested_action = this->get_action_animation();
+                this->requested_action = this->get_knockdown_action();
             } else {
                 this->restart_death_pose();
             }
@@ -682,7 +682,7 @@ void TObjPlayer::release_area_sync() {}
 
 void TObjPlayer::update_state() {
     if (is_remotely_controlled()) {
-        clear_flag_400000();
+        clear_position_known_flag();
     } else {
         sync_current_area();
         sync_current_floor();
@@ -750,7 +750,7 @@ void TObjPlayer::reset_area_entry_state() {
 
 void TObjPlayer::init_battle(void *record) {
     assign_owner_ids();
-    ::set_flag_400000(this);
+    ::set_position_known_flag(this);
     appear_fade.begin();
 }
 
@@ -788,7 +788,7 @@ void TObjPlayer::init_action_provider() {
     record_flags_hi = 0;
     controller_port = 0;
     reset_state();
-    ::set_flag_400000(this);
+    ::set_position_known_flag(this);
     if (get_player_count() == 1) {
         pk_state.enable();
     }
@@ -1100,7 +1100,7 @@ void TObjPlayer::setup_fresh_player_state(TPlyCharData *char_data) {
         set_hidden();
     }
     if (this->is_android()) {
-        this->set_flag_10000();
+        this->set_trap_vision_flag();
     }
     if (is_alive_and_ready()) {
         refill_traps();
@@ -1322,7 +1322,7 @@ void TObjPlayer::render_shadows() {
         set_shadow_flag();
         begin_effect_render();
         if (!test_actor_flags(ACTOR_FLAG_HIDDEN) && is_inactive() &&
-            (!check_flag_4() || (check_flag_4() && phase == 0))) {
+            (!check_off_floor_flag() || (check_off_floor_flag() && phase == 0))) {
             f = classify_actor_view_detail(player_view_detail_near, player_view_detail_far, 20.0f);
             clear_actor_flags((u32)0x08000000);
             draw_body((s32)f);
@@ -1358,7 +1358,8 @@ void TObjPlayer::render_body_pass(f32 f) {
 void TObjPlayer::render() {
     f32 detail;
 
-    if (!test_actor_flags(ACTOR_FLAG_HIDDEN) && is_inactive() && (!check_flag_4() || (check_flag_4() && phase == 0))) {
+    if (!test_actor_flags(ACTOR_FLAG_HIDDEN) && is_inactive() &&
+        (!check_off_floor_flag() || (check_off_floor_flag() && phase == 0))) {
         detail = classify_actor_view_detail(player_view_detail_near, player_view_detail_far, 20.0f);
         if (detail != 0.0f) {
             if (((s32)main_task.get_task_flags() & 0x20) && is_central_control_area()) {
@@ -1539,7 +1540,7 @@ void handle_6x21_inter_level_warp(game_subcommand *subcommand) {
 void TObjPlayer::apply_state_transform() {
     G_SetPlayerFloor_6x1F pkt;
 
-    ::set_flag_400000(this);
+    ::set_position_known_flag(this);
     if (IS_NOT_REMOTE_PLAYER(this)) {
         pkt.init();
         pkt.entity_id = get_entity_id();
@@ -1598,7 +1599,7 @@ void handle_6x20_set_position(game_subcommand *subcommand) {
             p->set_floor_index(get_floor_area(m.floor));
             p->set_floor(m.floor);
             p->rotation.y = m.angle_y;
-            ::set_flag_400000(p);
+            ::set_position_known_flag(p);
         }
     }
 }
@@ -1712,7 +1713,7 @@ void release_players_from_cutscene(void) {
 }
 
 s32 TObjPlayer::try_status_action() {
-    if (check_flag30_bit20()) {
+    if (has_freeze_status()) {
         run_action_state_phase(PLAYER_ACTION_FREEZE, PLAYER_ACTION_PHASE_REQUEST);
         return 1;
     }
@@ -1762,12 +1763,12 @@ void TObjPlayer::run_control_state_phases() {
         run_action_state_phase(this->mode, PLAYER_ACTION_PHASE_LOCAL);
         break;
     case CONTROL_STATE_REMOTE:
-        if (!is_on_current_floor() && !this->check_flag_4()) {
+        if (!is_on_current_floor() && !this->check_off_floor_flag()) {
             run_action_state_phase(PLAYER_ACTION_OFF_FLOOR, PLAYER_ACTION_PHASE_ENTER);
             return;
         }
         if (this->appear_fade.is_shown() && this->is_hidden() && this->test_action_mask(PLAYER_ACTION_MASK_WALK)) {
-            ::set_flag_400000(this);
+            ::set_position_known_flag(this);
             appear_fade.begin();
         }
         run_action_state_phase(this->mode, PLAYER_ACTION_PHASE_REMOTE);
@@ -2719,7 +2720,7 @@ s32 TObjPlayer::find_inventory_item_id(s8 kind, s8 group) {
 
 s32 TWindowSubItem::is_usable(TObjPlayer *player) {
     if ((player->is_action_active() != 0) || !player->test_action_mask(0x43001E) ||
-        player->test_actor_flags(ACTOR_STATUS_FREEZE) || player->check_player_flag1()) {
+        player->test_actor_flags(ACTOR_STATUS_FREEZE) || player->has_movement_hold()) {
         return 0;
     }
     return 1;
@@ -2976,7 +2977,7 @@ void TObjPlayer::get_hand_joint_position(Vec *out_pos) {
     this->get_anim_node_position(get_cast_motion_record()->hand_joint, out_pos);
 }
 
-void TObjPlayer::init_effect_5f0() {
+void TObjPlayer::begin_service_hold() {
     this->actorFlags |= 0x10000;
     anim_state.set_action_id(PLAYER_ACTION_SERVICE_HOLD);
     anim_state.set_animation(this->get_idle_animation());
@@ -2984,7 +2985,7 @@ void TObjPlayer::init_effect_5f0() {
     anim_state.set_angle(this->rotation.y);
 }
 
-void TObjPlayer::clear_lobby_flag() {
+void TObjPlayer::end_service_hold() {
     if (TLobby::connection_lost == 0) {
         clear_actor_flags((u32)0x10000);
     }
@@ -3009,12 +3010,12 @@ void TObjPlayer::update_status_effects() {
     appear_fade.update();
     update_target_lock();
     if (this->is_actor_cadence_frame(3)) {
-        if (!this->check_flag_02000000()) {
+        if (!this->check_room_control_flag()) {
             get_current_floor_area();
             this->room = TScene::find_player_section(this->get_entity_id());
         }
     }
-    this->clear_flag_2000000();
+    this->clear_room_control_flag();
     (this->update_evp_status());
     (this->update_poison_status());
     (this->update_action_hold_status());
@@ -3156,7 +3157,7 @@ void handle_6x30_change_player_level(game_subcommand *subcommand) {
     if (pl->is_alive_and_ready()) {
         pl->refill_traps();
     }
-    if (!pl->check_flag_4()) {
+    if (!pl->check_off_floor_flag()) {
         if (pkt.is_level_down == 1) {
             pl->spawn_level_change_feedback("Level Down");
         } else {
@@ -3811,7 +3812,7 @@ void handle_6x2C_impose_hold(game_subcommand *subcommand) {
     player->movement_hold.set_center(pkt.pos.x, pkt.pos.z);
     player->movement_hold.set_radius_sq(pkt.trigger_radius2);
     player->set_state_flags(1);
-    if (!player->check_flag_4() && player->is_on_current_floor()) {
+    if (!player->check_off_floor_flag() && player->is_on_current_floor()) {
         TObjEneHoldEffect::create(player, pkt.effect_type, pkt.frames);
     }
 }
@@ -3844,7 +3845,7 @@ s32 TObjPlayer::is_outside_movement_hold(f32 *pos) {
     f32 *center;
     f32 x, y, z;
     f32 dx, dz;
-    if (!check_player_flag1()) {
+    if (!has_movement_hold()) {
         return 0;
     }
     center = movement_hold.get_center();
@@ -4043,7 +4044,7 @@ void TObjPlayer::update_subsystems() {
         sync_status_effect_flags();
         clear_action_flag();
         this->update_target();
-        if (this->check_player_flag1() && (this->movement_hold.get_frames() >= 0) &&
+        if (this->has_movement_hold() && (this->movement_hold.get_frames() >= 0) &&
             (this->movement_hold.count_down() == 0)) {
             send_release_hold(this);
         }
@@ -4934,7 +4935,7 @@ s32 TObjPlayer::is_flag30_10_set() {
     return 0;
 }
 
-s32 TObjPlayer::check_flag30_bit20() {
+s32 TObjPlayer::has_freeze_status() {
     if (this->is_item_area_enabled_here()) {
         return test_actor_flags(ACTOR_STATUS_FREEZE);
     }
@@ -5107,9 +5108,9 @@ void handle_6x24_teleport_player(game_subcommand *subcommand) {
     player->set_position_from(&pkt.pos);
     player->rotation.y = player->target_heading = pkt.angle_y;
     player->calc_attach_pos();
-    player->set_flag_4000();
+    player->set_teleported_flag();
     player->refresh_equipment_slot();
-    TPlyOnCountOver::create(player->get_entity_id(), 2, clear_flag_4000_callback);
+    TPlyOnCountOver::create(player->get_entity_id(), 2, clear_teleported_flag_callback);
     if (player->is_locally_controlled()) {
         reset_cameras_to_actor(player, 0);
     }
@@ -5165,7 +5166,7 @@ s32 TObjPlayer::is_in_tl03_state() {
     int result;
 
     result = 0;
-    if (!check_flag_4() && (m_up == tl_03)) {
+    if (!check_off_floor_flag() && (m_up == tl_03)) {
         result = 1;
     }
     return (u8)((u8)result);
@@ -5196,10 +5197,10 @@ void handle_6x22_set_player_invisible(game_subcommand *subcommand) {
     pkt.bswap();
     if (validate_6x22_set_player_invisible(&pkt)) {
         TObjPlayer *p = get_player_by_client_id(pkt.entity_id);
-        if (p != NULL && !p->check_flag_4()) {
+        if (p != NULL && !p->check_off_floor_flag()) {
             p->set_state_flags(0x40000);
             p->set_hidden();
-            p->clear_flag_200000();
+            p->clear_visible_flag();
         }
     }
 }
@@ -5293,25 +5294,25 @@ s16 TObjPlayer::get_mode_animation(u32 mode) {
     case PLAYER_ACTION_ATTACK1:
         return this->get_attack1_action();
     case PLAYER_ACTION_ATTACK2:
-        return this->get_state();
+        return this->get_attack2_action();
     case PLAYER_ACTION_ATTACK3:
-        return this->get_model_state();
+        return this->get_attack3_action();
     case PLAYER_ACTION_TECHNIQUE:
-        return this->get_status();
+        return this->get_technique_action();
     case PLAYER_ACTION_PHOTON_BLAST:
-        return this->query_equip();
+        return this->get_photon_blast_action();
     case PLAYER_ACTION_GUARD:
-        return this->query_child_state();
+        return this->get_use_item_action();
     case 11:
         return this->call_obj_vt26();
     case PLAYER_ACTION_SWITCH_INTERACTION:
-        return this->get_weapon_stat_c();
+        return this->get_interact_action();
     case PLAYER_ACTION_HURT:
-        return this->call_model_m24();
+        return this->get_hurt_action();
     case PLAYER_ACTION_KNOCKED_DOWN:
-        return this->get_action_animation();
+        return this->get_knockdown_action();
     case PLAYER_ACTION_DEATH:
-        return this->get_model_field_m25();
+        return this->get_death_action();
     }
 }
 
@@ -5543,7 +5544,7 @@ void TObjPlayer::refresh_equipment_slot() {
 void TObjPlayer::update_photon_chair(TObjPlayer *player) {
     player->appear_fade.begin();
     if (player->is_remotely_controlled()) {
-        player->clear_flag_400000();
+        player->clear_position_known_flag();
     }
 }
 

@@ -100,7 +100,7 @@ void TWindowSubTechnique::run_task() {
             technique_menu = create_title_window(category_menu->get_selected_value());
         }
         technique_menu->disable_input();
-        technique_menu->set_status_flag_80();
+        technique_menu->hide_selection_highlight();
         get_current_selection(&shown_tp, &shown_hold_status, playerIndex);
         category_menu->clear_flag_and_release();
         state = STATE_CATEGORY_MENU;
@@ -147,7 +147,7 @@ void TWindowSubTechnique::run_task() {
         player->update_cursor((s16)technique_menu->get_selected_value());
         if (is_technique_available(technique_menu->get_selected_value(), playerIndex) == 0 ||
             test_pressed_buttons_packed(&controller_input_state.controllers[port], BUTTON_B) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
+            test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_B)) {
             play_sound_effect(0x52F16, 0, 0, 0);
             rebuildTechniqueList(technique_menu, category_menu->get_selected_value());
             state = STATE_OPEN_CATEGORY_MENU;
@@ -208,7 +208,7 @@ TWindowMenu *TWindowSubTechnique::open_menu() {
                                        2);
     titled_window_menu->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_TECHNIQUE_TYPE_HEAL), 6, 3);
     titled_window_menu->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_TECHNIQUE_TYPE_SUPPORT), 6, 4);
-    titled_window_menu->set_flag70_bit10();
+    titled_window_menu->set_cursor_ignores_main_stick();
     titled_window_menu->update_layout_height(179.0f);
     titled_window_menu->align_menu_entry_positions();
     return titled_window_menu;
@@ -221,7 +221,7 @@ TWindowMenu *TWindowSubTechnique::create_title_window(s32 category) {
                                   TWindowSubStatusDisp::get_message_10(TEXT_MENU_TECHNIQUES_TITLE), playerIndex);
     titled_window_menu->set_depth(get_main_menu_layer_depth(parent_menu, 1));
     titled_window_menu->set_reveal_all_entries();
-    titled_window_menu->set_flag70_bit10();
+    titled_window_menu->set_cursor_ignores_main_stick();
     return titled_window_menu;
 }
 

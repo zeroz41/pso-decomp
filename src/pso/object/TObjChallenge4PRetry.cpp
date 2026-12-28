@@ -229,7 +229,7 @@ void TObjChallenge4PRetry::play_effect_all_players() {
     do {
         player = get_player_by_client_id(i);
         if (player != NULL) {
-            if (!player->check_player_flag1()) {
+            if (!player->has_movement_hold()) {
                 send_impose_hold(player, -1);
             }
         }
@@ -252,7 +252,7 @@ void TObjChallenge4PRetry::send_giveup_to_all_players() {
 
     for (client = 0; client < 4; client++) {
         TObjPlayer *player = get_player_by_client_id(client);
-        if ((player != NULL) && player->check_player_flag1()) {
+        if ((player != NULL) && player->has_movement_hold()) {
             send_release_hold(player);
         }
         TWindowCtrl::unsuppress_slot(client);

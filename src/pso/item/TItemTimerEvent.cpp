@@ -32,7 +32,7 @@ void TObjPlayer::set_state_flags(u32 v) {
     state_flags |= v;
 }
 
-void TObjPlayer::set_flag_10000() {
+void TObjPlayer::set_trap_vision_flag() {
     set_state_flags(0x10000);
 }
 
@@ -61,7 +61,7 @@ void TItemTimerEvent::clear_active() {
 void TItemTimerEvent::notify_if_active(int client) {
     TObjPlayer *player;
     if ((player = get_player_by_client_id((u16)client)) != NULL) {
-        player->set_flag_10000();
+        player->set_trap_vision_flag();
     }
 }
 

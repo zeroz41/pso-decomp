@@ -47,7 +47,7 @@ public:
     int is_cancelled();
     void clear_decided();
     void reset_list();
-    void set_flag70_bit10();
+    void set_cursor_ignores_main_stick();
     void start_scroll(f32 height);
     // Grows the window to fit the row under the cursor, once.
     void shrink_to_selected_entry();
@@ -130,7 +130,7 @@ void set_menu_icon_line_flags(s32 flags);
 TWindowMenuIconLine *create_menu_icon_line(const NJS_POINT2 *position, const NJS_POINT2 *size, u32 count, s16 client);
 void get_shortcut_entry_codes(s32 index, u8 *first, u8 *second, s32 player);
 
-inline void TWindowMenuIconLine::set_flag70_bit10() {
+inline void TWindowMenuIconLine::set_cursor_ignores_main_stick() {
     this->state_flags |= 0x10;
 }
 

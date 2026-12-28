@@ -988,7 +988,7 @@ void TBoss6Type2::copy_anim_state() {
     latched_hp = hp;
 }
 
-s32 TBoss6Type2::calc_field4f0_delta() {
+s32 TBoss6Type2::get_latched_hp_loss() {
     return this->latched_hp - this->hp;
 }
 
@@ -1874,7 +1874,7 @@ s32 TBoss6Type2::is_phase_complete() {
     if (this->berserk == 0) {
         return 0;
     }
-    if (calc_field4f0_delta() >= release_damage) {
+    if (get_latched_hp_loss() >= release_damage) {
         return 1;
     }
     if ((TBoss6PlotFalz::get_phase() == 0) && ((s32)this->berserk_wait_count >= 8)) {
@@ -1891,7 +1891,7 @@ s32 TBoss6Type2::is_ready_to_attack() {
     if (is_normal_difficulty()) {
         return 0;
     }
-    temp = calc_field4f0_delta();
+    temp = get_latched_hp_loss();
     return berserk_damage <= temp ? 1 : 0;
 }
 

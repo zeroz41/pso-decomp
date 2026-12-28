@@ -814,7 +814,7 @@ struct TObjPlayer : public TObjAction {
     s32 get_area();
     static s32 get_player_count();
     static TObjAction *get_hit_actor(int index);
-    s32 check_player_flag1();
+    s32 has_movement_hold();
     s32 check_flag(s32 flag);
     // Set while a menu window holds the player's input, with the action buttons masked.
     s32 is_controls_locked();
@@ -854,7 +854,7 @@ struct TObjPlayer : public TObjAction {
     TItem *get_equipped_armor();
     TItem *get_equipped_shield();
     static s32 count_nearby_players_with_shield(u16 idx, const TItemData *item);
-    void set_flag_10000();
+    void set_trap_vision_flag();
     void set_state_flags(u32 v);
     s16 get_attack_kind();
     CapturedTargetList *get_lockon_targets();
@@ -899,26 +899,26 @@ struct TObjPlayer : public TObjAction {
     void mark_exp_clamped();
     void mark_level_clamped();
     void mark_stat_clamped();
-    void clear_flag_400000();
-    short get_model_field_m25();
-    short get_action_animation();
-    short call_model_m24();
-    short get_weapon_stat_c();
+    void clear_position_known_flag();
+    short get_death_action();
+    short get_knockdown_action();
+    short get_hurt_action();
+    short get_interact_action();
     short call_obj_vt26();
-    short query_child_state();
-    short query_equip();
-    short get_status();
-    short get_model_state();
-    short get_state();
+    short get_use_item_action();
+    short get_photon_blast_action();
+    short get_technique_action();
+    short get_attack3_action();
+    short get_attack2_action();
     short get_attack1_action();
     short get_run_action();
     // The slow walk while the move speed is slowed (PlayerMoveSpeed flag 8), else the walk.
     s16 get_walk_action();
-    void clear_flag_200000();
-    int check_flag_4();
-    void clear_flag_4000();
-    void set_flag_4000();
-    s32 is_flag_4000_set();
+    void clear_visible_flag();
+    int check_off_floor_flag();
+    void clear_teleported_flag();
+    void set_teleported_flag();
+    s32 is_teleported_flag_set();
     void set_return_destination(player_return_destination destination);
     // Quest opcode set_returnhunter: sets PLAYER_RETURN_HUNTERS_GUILD.
     void set_return_hunter();
@@ -936,14 +936,14 @@ struct TObjPlayer : public TObjAction {
     void set_power_materials_used(u8 v);
     static s32 decrement_clamp(s32 *value, s32 amount);
     void set_visible_flag();
-    s32 check_flag_400000();
+    s32 check_position_known_flag();
     void clear_quest_control_flag();
     s32 check_quest_control_flag();
     s32 interpolate_angle(s32 from_angle, s32 to_angle, s32 *step);
     // Turns the player toward its chair seat and moves it along its velocity.
     void turn_toward_chair_seat();
     void update_state_group();
-    void start_action_18();
+    void enter_lobby_chair_state();
     void start_action();
     void set_attack_state();
     void send_state_sync();
@@ -1001,12 +1001,12 @@ struct TObjPlayer : public TObjAction {
     void update_move_state();
     void send_6x4B_hurt_reaction();
     void complete_hurt_reaction();
-    void do_action_19_5_if_flag30();
+    void request_freeze_if_frozen();
     void begin_action11();
     void send_action11_position();
     int try_apply_status_action();
     s32 try_status_action();
-    s32 check_flag30_bit20();
+    s32 has_freeze_status();
     // Action state machine: run_action_state_phase dispatches a state's phase to its handler.
     void run_action_state_phase(s16 state, s16 phase);
     void run_idle_state_phase(s16 phase);
@@ -1105,23 +1105,23 @@ struct TObjPlayer : public TObjAction {
     int try_apply_status_action_2();
     void update_lobby_chair(s32 value);
     void get_chair_state(s32 value);
-    void clear_state_flag();
-    short start_action18_sub();
+    void clear_alt_chair();
+    short get_chair_seat_animation();
     s32 get_chair_target_angle();
     int uses_opposite_gender_motions();
     void set_chair_seat_animation(s16 value);
-    int is_action_flag_28();
+    int uses_alt_chair();
     void set_opposite_gender_motions();
-    void set_action_flag_28();
-    void clear_flag_200();
-    void set_flag_200();
+    void set_alt_chair();
+    void clear_frozen_flag();
+    void set_frozen_flag();
     void set_float_param(s16 value);
     // The speed of the requested action in the action table.
     f32 get_action_rate_entry();
     void set_override_blend_speed(f32 value);
     void set_action_flag();
     void set_action_palette_state_mode(u8 mode);
-    void clear_flag_128();
+    void clear_charging_flag();
     s32 get_getup_protection_ticks();
     s32 get_hurt_protection_ticks();
     const Vec *get_offline_city_arrival_position();
@@ -1152,8 +1152,8 @@ struct TObjPlayer : public TObjAction {
     void copy_mag_level_to_record(TPlyCharData *record);
     void apply_pending_action(TPlyCharData *record);
     void set_action_state(s16 state, s16 value);
-    void clear_flag_80000();
-    void set_flag_80000();
+    void clear_record_export_flag();
+    void set_record_export_flag();
     static void enable_foot_stamp(PlayerFollowParticles *particles, TObjPlayer *player);
     static void clear_foot_stamp(PlayerFollowParticles *particles, TObjPlayer *player);
     static void draw_player_model_by_client(u16 client_id, NJS_MOTION *motion, f32 frame, f32 alpha);
@@ -1313,8 +1313,8 @@ struct TObjPlayer : public TObjAction {
     s32 apply_exp_level_growth();
     void update_status_effects();
     void update_position_history();
-    void clear_lobby_flag();
-    void init_effect_5f0();
+    void end_service_hold();
+    void begin_service_hold();
     void get_hand_joint_position(Vec *out_pos);
     void close_sub_window();
     s32 find_inventory_item_id(s8 kind, s8 group);
@@ -1389,8 +1389,8 @@ struct TObjPlayer : public TObjAction {
     // Clear / set state flag 0x20000 (see are_items_hidden).
     void show_items();
     void hide_items();
-    void clear_flag_2000000();
-    int check_flag_02000000();
+    void clear_room_control_flag();
+    int check_room_control_flag();
     void set_position_history_entry(s32 index, f32 x, f32 z);
     void set_action_flag_2();
     int check_flag_48();
@@ -1616,7 +1616,7 @@ s32 check_demo_mode();
 
 void start_freeze_self(TObjPlayer *player);
 
-void clear_flag_4000_callback(TObjPlayer *player);
+void clear_teleported_flag_callback(TObjPlayer *player);
 
 LAYOUT_ASSERT(PlayerPaletteModifierOffset, offsetof(TObjPlayer, photon_blast_gauge) == 0x4AC);
 LAYOUT_ASSERT(PlayerActionPalettesOffset, offsetof(TObjPlayer, action_palettes) == 0x500);
@@ -1648,7 +1648,7 @@ LAYOUT_ASSERT(TObjPlayer_pk_state_offset, offsetof(TObjPlayer, pk_state) == 0x82
 LAYOUT_ASSERT(PlayerItemNodeMatricesOffset, offsetof(TObjPlayer, item_node_matrices) == 0xDB4);
 LAYOUT_ASSERT(TObjPlayer_size, sizeof(TObjPlayer) == 0xDB8);
 
-void set_flag_400000(TObjPlayer *player);
+void set_position_known_flag(TObjPlayer *player);
 
 class TFadeRed;
 // Runs when a dying player's tint fade reaches full: the player of the fade's viewport goes down.

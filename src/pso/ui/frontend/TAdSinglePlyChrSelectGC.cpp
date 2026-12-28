@@ -209,7 +209,7 @@ void TAdSinglePlyChrSelectGC::cleanup() {
         this->fade_task = NULL;
     }
     if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B) ||
-        test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
+        test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_B)) {
         play_sound_effect(0x52F16, 0, 0, 0);
         this->state = STATE_BACK;
         return;
@@ -225,7 +225,7 @@ void TAdSinglePlyChrSelectGC::cleanup() {
 void TAdSinglePlyChrSelectGC::run_state_1() {
     s32 frames;
     if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B) ||
-        test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
+        test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_B)) {
         play_sound_effect(0x52F16, 0, 0, 0);
         this->state = STATE_BACK;
         return;
@@ -260,7 +260,7 @@ void TAdSinglePlyChrSelectGC::run_state_1() {
 void TAdSinglePlyChrSelectGC::run_state_2() {
     s32 frames;
     if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B) ||
-        test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
+        test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_B)) {
         play_sound_effect(0x52F16, 0, 0, 0);
         this->state = STATE_BACK;
         return;
@@ -294,7 +294,7 @@ void TAdSinglePlyChrSelectGC::run_state_2() {
 
 void TAdSinglePlyChrSelectGC::run_state_3() {
     if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B) ||
-        test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
+        test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_B)) {
         play_sound_effect(0x52F16, 0, 0, 0);
         this->state = STATE_BACK;
         return;
@@ -314,7 +314,7 @@ void TAdSinglePlyChrSelectGC::run_state_3() {
 
 void TAdSinglePlyChrSelectGC::run_state_4() {
     if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B) ||
-        test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
+        test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_B)) {
         play_sound_effect(0x52F16, 0, 0, 0);
         this->state = STATE_BACK;
         return;
@@ -357,7 +357,7 @@ void TAdSinglePlyChrSelectGC::handle_slot_selection() {
         this->fade_task = NULL;
     }
     if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_B) ||
-        test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
+        test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_B)) {
         play_sound_effect(0x52F16, 0, 0, 0);
         this->state = STATE_BACK;
         return;

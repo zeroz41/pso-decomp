@@ -104,7 +104,7 @@ void TOInfo::run_task() {
             end_conversation_camera();
             if (interactor == local_client_id) {
                 player = get_player_by_client_id(local_client_id);
-                if (player != NULL && player->check_player_flag1()) {
+                if (player != NULL && player->has_movement_hold()) {
                     send_release_hold(player);
                 }
             }

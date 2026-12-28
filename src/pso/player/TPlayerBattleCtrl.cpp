@@ -433,7 +433,7 @@ void TPlayerBattleCtrl::update_duel_result() {
         window_54 = new TWindowDuelResult(local_client_id);
         q = get_local_player();
         if (q != NULL) {
-            if (!q->check_player_flag1()) {
+            if (!q->has_movement_hold()) {
                 impose_battle_player_hold((u16)local_client_id, 1);
             }
             q->release_attached_resource();
@@ -493,10 +493,10 @@ void TPlayerBattleCtrl::update_duel_result() {
                         state_20 = RESULT_CLOSE_REMATCH_MENU;
                     }
                 }
-                if (q != NULL && !q->check_player_flag1()) {
+                if (q != NULL && !q->has_movement_hold()) {
                     impose_battle_player_hold((u16)local_client_id, 1);
                 }
-            } else if (q != NULL && q->check_player_flag1()) {
+            } else if (q != NULL && q->has_movement_hold()) {
                 release_battle_player_hold((u16)local_client_id, 1);
             }
         }
@@ -511,7 +511,7 @@ void TPlayerBattleCtrl::update_duel_result() {
             window_50 = NULL;
         }
         p = get_local_player();
-        if (p != NULL && p->check_player_flag1()) {
+        if (p != NULL && p->has_movement_hold()) {
             release_battle_player_hold((u16)local_client_id, 1);
         }
         state_20 = RESULT_WAIT_FOR_REMATCH_MENU_BUTTON;

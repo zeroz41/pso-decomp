@@ -1945,7 +1945,7 @@ TWindowMenu *TAdMultiPlyChrSelectGC::create_moving_notice(const NJS_POINT2 *desc
         get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, TEXT_MULTI_CHARACTER_SELECT_TRANSFERRING_DATA),
         0x21, 0);
     menu->disable_input();
-    menu->set_status_flag_80();
+    menu->hide_selection_highlight();
     menu->calc_layout_height(190.0f);
     return menu;
 }
@@ -1956,7 +1956,7 @@ TWindowMenu *TAdMultiPlyChrSelectGC::create_original_missing_notice(const NJS_PO
         get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, TEXT_MULTI_CHARACTER_SELECT_ORIGINAL_NOT_IN_SLOT_B),
         0x21, 0);
     menu->disable_input();
-    menu->set_status_flag_80();
+    menu->hide_selection_highlight();
     menu->calc_layout_height(190.0f);
     return menu;
 }

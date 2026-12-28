@@ -126,7 +126,7 @@ char *get_area_title() {
     return area_title;
 }
 
-void TWindowMenu::set_flag70_bit10() {
+void TWindowMenu::set_cursor_ignores_main_stick() {
     this->menu_flags |= 0x10;
 }
 
@@ -412,7 +412,7 @@ void TObjCityMainWarp::open_confirm_window(s32 client_id) {
                     }
                 }
             }
-            menu_window->set_flag70_bit10();
+            menu_window->set_cursor_ignores_main_stick();
             menu_window->set_loss_flag();
             menu_window->update_layout_height(288.0f);
             if (((TWindowSubComCardList *)menu_window)->target_size[1] > 160.0f) {
@@ -517,7 +517,7 @@ void TObjCityAreaWarp::open_confirm_window(s32 client_id) {
         menu_window = create_window_menu(get_window_layout_position(51), 1, client_id);
         menu_window->add_text_entry(get_localized_text_entry(TEXT_GROUP_FLOOR_NAMES, TEXT_FLOOR_NAMES_LOBBY), 0xA, 0,
                                     -1);
-        menu_window->set_flag70_bit10();
+        menu_window->set_cursor_ignores_main_stick();
         menu_window->disable_input();
         menu_window->calc_window_size();
         menu_window->align_menu_entry_positions();
@@ -584,7 +584,7 @@ void TObjCityMapWarp::open_confirm_window(s32 client_id) {
         clamp_destination_index();
         playerPopups[client_id]->add_text_entry(
             get_localized_text_entry(TEXT_GROUP_FLOOR_NAMES, map_warp_dest_text_ids[set_params[2]]), 0xA, 0, -1);
-        playerPopups[client_id]->set_flag70_bit10();
+        playerPopups[client_id]->set_cursor_ignores_main_stick();
         playerPopups[client_id]->disable_input();
         playerPopups[client_id]->calc_window_size();
         playerPopups[client_id]->align_menu_entry_positions();
@@ -686,7 +686,7 @@ void TObjLaboMapWarp::open_confirm_window(s32 client_id) {
         clamp_index();
         playerPopups[client_id]->add_text_entry(
             get_localized_text_entry(TEXT_GROUP_FLOOR_NAMES, map_warp_dest_text_ids[set_params[2]]), 0xA, 0, -1);
-        playerPopups[client_id]->set_flag70_bit10();
+        playerPopups[client_id]->set_cursor_ignores_main_stick();
         playerPopups[client_id]->disable_input();
         playerPopups[client_id]->calc_window_size();
         playerPopups[client_id]->align_menu_entry_positions();

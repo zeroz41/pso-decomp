@@ -94,7 +94,7 @@ void TObjPlayer::clear_quest_control_flag() {
     clear_state_flags(0x8000);
 }
 
-s32 TObjPlayer::check_flag_400000() {
+s32 TObjPlayer::check_position_known_flag() {
     return check_flag(0x400000);
 }
 
@@ -682,7 +682,7 @@ void PlayerAppearFade::update() {
         default:
             break;
         case WAITING:
-            if (player->is_inactive() && !player->is_invisible() && player->check_flag_400000() &&
+            if (player->is_inactive() && !player->is_invisible() && player->check_position_known_flag() &&
                 player->is_on_current_floor()) {
                 if (--delay < 0) {
                     if (TCameraCtrl::get_mode() != 0) {

@@ -35,7 +35,7 @@ TWindowSubShortCutList::TWindowSubShortCutList(const NJS_POINT2 *position, s32 i
     col = index % 4;
     ensure_status_display(TWindowSubStatusDisp::get_message_10(TEXT_MENU_LIST_TITLE));
     storage = new PageIndicator((s8)row, 5, local_client_id);
-    set_flag70_bit10();
+    set_cursor_ignores_main_stick();
     refresh_entries();
     set_cursor_index(col);
 }

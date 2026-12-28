@@ -63,7 +63,7 @@ s32 TWindowMenu::test_menu_flag(s32 buttons) {
     if (this->menu_flags & 0x200) {
         return 0;
     }
-    return test_controller_flag_4c_color(&controller_input_state.keyboard, buttons);
+    return test_pressed_buttons_color(&controller_input_state.keyboard, buttons);
 }
 
 s32 TWindowAddition::is_entry_selectable(s32 index) {

@@ -49,7 +49,7 @@ Vec follow_camera_default_eye_offsets[2] = {
     { 0.0f, 0.0f, 0.0f },
 };
 
-s32 TObjPlayer::is_flag_4000_set() {
+s32 TObjPlayer::is_teleported_flag_set() {
     return check_flag(0x4000);
 }
 
@@ -135,7 +135,7 @@ void TCamZelda::run_task() {
                 }
                 return;
             }
-            if (actor_id != local_client_id && this->actor != NULL && this->actor->is_flag_4000_set()) {
+            if (actor_id != local_client_id && this->actor != NULL && this->actor->is_teleported_flag_set()) {
                 reset_cameras_to_actor(get_player_by_client_id(local_client_id), 0);
                 for (i = 0; i < 4; i++) {
                     local = get_player_by_client_id(i);

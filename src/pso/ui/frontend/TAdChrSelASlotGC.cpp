@@ -664,7 +664,7 @@ TWindowBase *TAdChrSelASlotGC::create_slot_message_window(s32 kind, s32 text) {
     w = create_window_menu_default(&pos, 1);
     w->add_text_entry(get_localized_text_entry(TEXT_GROUP_CHARACTER_CARD_ERRORS, text), 0x21, 0);
     w->disable_input();
-    w->set_status_flag_80();
+    w->hide_selection_highlight();
     w->calc_layout_height(190.0f);
     return w;
 }
@@ -771,7 +771,7 @@ TWindowBase *TAdChrSelASlotGC::create_formatted_window(s32 kind) {
         get_localized_text_entry(TEXT_GROUP_CHARACTER_CARD_ERRORS, kind + TEXT_CHARACTER_CARD_ERRORS_FORMATTED_SLOT_A),
         0x20, 0);
     w->disable_input();
-    w->set_status_flag_80();
+    w->hide_selection_highlight();
     w->calc_layout_height(190.0f);
     return w;
 }
@@ -794,7 +794,7 @@ TWindowBase *TAdChrSelASlotGC::create_not_formatted_window(s32 kind) {
                                                kind + TEXT_CHARACTER_CARD_ERRORS_NOT_FORMATTED_SLOT_A),
                       0x20, 0);
     w->disable_input();
-    w->set_status_flag_80();
+    w->hide_selection_highlight();
     w->calc_layout_height(190.0f);
     return w;
 }
@@ -817,7 +817,7 @@ TWindowBase *TAdChrSelASlotGC::create_format_failed_window(s32 kind) {
                                                kind + TEXT_CHARACTER_CARD_ERRORS_INITIALIZE_FAILED_SLOT_A),
                       0x20, 0);
     w->disable_input();
-    w->set_status_flag_80();
+    w->hide_selection_highlight();
     w->calc_layout_height(190.0f);
     return w;
 }

@@ -265,7 +265,7 @@ void TObjItemNameSelect::set_selection_index(int index) {
     item_name_selection_index = index;
 }
 
-void TWindowMenu::set_status_flag_80() {
+void TWindowMenu::hide_selection_highlight() {
     menu_flags |= 0x80;
 }
 
@@ -844,7 +844,7 @@ TObjItemNameEntry::TObjItemNameEntry(TObject *parent) : TObject(parent) {
     }
     prompt_menu->set_scroll_target(442.0f, 64.0f);
     prompt_menu->align_menu_entry_positions();
-    prompt_menu->set_status_flag_80();
+    prompt_menu->hide_selection_highlight();
 }
 
 TObjItemNameEntry::~TObjItemNameEntry() {
@@ -971,7 +971,7 @@ TObjItemOKWindow::TObjItemOKWindow(TObject *parent) : TObject(parent) {
     }
     name_menu->set_scroll_target(442.0f, 64.0f);
     name_menu->align_menu_entry_positions();
-    name_menu->set_status_flag_80();
+    name_menu->hide_selection_highlight();
     pos.x = 332.0f;
     pos.y = 80.0f;
     message_window = create_message_window_for_size(get_window_layout_position(85), &pos);

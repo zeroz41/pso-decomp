@@ -364,7 +364,7 @@ void TObjWarpBoss::update_warp_dialogs() {
             color = 0xF0F0F0FF;
             TObjPlayer *player;
             if (state == BOSS_WARP_STATE_ACTIVATED && (player = get_player_by_client_id(j)) != NULL &&
-                player->check_player_flag1()) {
+                player->has_movement_hold()) {
                 color = 0xFFFF00FF;
             }
             player_list_window->set_item_color(color, j);

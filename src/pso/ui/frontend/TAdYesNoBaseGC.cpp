@@ -74,7 +74,7 @@ void TAdYesNoBaseGC::run_dialog() {
                 break;
             }
         } else if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_B) ||
-                   test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
+                   test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_B)) {
             this->state = STATE_CLOSING;
             this->exit_state = STATE_CANCEL;
         }

@@ -444,7 +444,7 @@ void TOTrapSeabed01::release_trapped_player() {
         if (target != NULL) {
             held = get_player_by_client_id(target->get_entity_id());
             if (held != NULL) {
-                if (held->check_player_flag1()) {
+                if (held->has_movement_hold()) {
                     send_release_hold(held);
                 }
                 enable_actions(held);
@@ -452,7 +452,7 @@ void TOTrapSeabed01::release_trapped_player() {
         }
     } else if (target != NULL && local_client_id == target->get_entity_id()) {
         held = get_player_by_client_id(local_client_id);
-        if (held != NULL && held->check_player_flag1()) {
+        if (held != NULL && held->has_movement_hold()) {
             send_release_hold(held);
         }
     }

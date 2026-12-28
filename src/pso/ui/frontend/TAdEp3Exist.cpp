@@ -106,7 +106,7 @@ void TAdEp3Exist::run_task() {
                 break;
             }
         } else if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_B) ||
-                   test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
+                   test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_B)) {
             state = STATE_CLOSING;
             next_state = STATE_OPEN_LIC_AGREEMENT_SCENE;
         }

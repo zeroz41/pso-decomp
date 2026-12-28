@@ -100,7 +100,7 @@ f32 TOTrap::receive_physical_attack(TObjAction *source, f32) {
             id = ((TObjBase *)source)->get_entity_id();
             if (id < FIRST_ENEMY_ID) {
                 pl = get_player_by_client_id(id);
-                if (pl != NULL && pl->is_locally_controlled() && pl->check_player_flag1()) {
+                if (pl != NULL && pl->is_locally_controlled() && pl->has_movement_hold()) {
                     send_release_hold(pl);
                 }
             }
@@ -183,7 +183,7 @@ void TOTrap::update_holding() {
             u32 v = p->get_entity_id();
             if (v < FIRST_ENEMY_ID) {
                 pl = get_player_by_client_id(v);
-                if (pl->is_locally_controlled() && pl->check_player_flag1()) {
+                if (pl->is_locally_controlled() && pl->has_movement_hold()) {
                     send_release_hold(pl);
                 }
             }

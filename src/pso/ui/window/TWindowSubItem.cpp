@@ -46,7 +46,7 @@
 
 #define BACK_PRESSED(idx)                                                                                              \
     (test_pressed_buttons_packed(&controller_input_state.controllers[idx], BUTTON_B) ||                                \
-     test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B))
+     test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_B))
 const char *TWindowSubItem::class_name = "TWindowSubItem";
 
 // Item list window position (x, y).
@@ -159,7 +159,7 @@ TWindowSubItem::TWindowSubItem(TWindowMainMenu *parent, s32 client) : TObject(pa
     client_id = client;
     item_list = create_sub_item_list_window(get_window_layout_position(3), &sub_item_list_window_position, client_id);
     item_list->set_depth(get_main_menu_layer_depth(parent_menu, 0));
-    item_list->set_flag70_bit10();
+    item_list->set_cursor_ignores_main_stick();
     help_window = 0;
     purpose_menu = 0;
     confirm_menu = 0;
@@ -462,7 +462,7 @@ TWindowMenu *TWindowSubItem::open_purpose_window(s32 item_id) {
         add_item_purpose_actions(titled_window_menu, item_id);
     }
     titled_window_menu->set_depth(get_main_menu_layer_depth(this->parent_menu, 1));
-    titled_window_menu->set_flag70_bit10();
+    titled_window_menu->set_cursor_ignores_main_stick();
     titled_window_menu->update_layout_height(224.0f);
     titled_window_menu->align_menu_entry_positions();
     return titled_window_menu;
@@ -477,7 +477,7 @@ TWindowMenu *TWindowSubItem::create_menu_window() {
     titled_window_menu->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_SORT_MANUALLY), 6,
                                        ITEM_SORT_MANUALLY);
     titled_window_menu->set_depth(get_main_menu_layer_depth(this->parent_menu, 2));
-    titled_window_menu->set_flag70_bit10();
+    titled_window_menu->set_cursor_ignores_main_stick();
     titled_window_menu->update_layout_height(224.0f);
     titled_window_menu->align_menu_entry_positions();
     return titled_window_menu;

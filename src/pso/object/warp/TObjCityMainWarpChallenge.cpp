@@ -255,7 +255,7 @@ void TObjCityMainWarpChallenge::update_warp_dialogs() {
             this->player_list_window->advance_matching_entries(this->player_in_range[j] != 0, j);
             color = 0xF0F0F0FF;
             if (this->state == BOSS_WARP_STATE_ACTIVATED && (player = get_player_by_client_id(j)) != NULL &&
-                (player)->check_player_flag1()) {
+                (player)->has_movement_hold()) {
                 color = 0xFFFF00FF;
             }
             this->player_list_window->set_item_color(color, j);

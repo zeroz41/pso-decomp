@@ -87,11 +87,11 @@ void TWindowSubQuestBoardSelect::run_task() {
         this->select_next();
         handle_page_input();
         if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_A) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_A)) {
+            test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_A)) {
             this->handle_decide();
         }
         if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
+            test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_B)) {
             this->handle_cancel();
         }
     }

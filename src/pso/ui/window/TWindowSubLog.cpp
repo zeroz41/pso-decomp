@@ -91,7 +91,7 @@ void TWindowSubLog::run_task() {
     }
     if ((log_window->target_size[1] == log_window->frame_size[1]) &&
         (test_pressed_buttons_packed(context, BUTTON_B) ||
-         test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B))) {
+         test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_B))) {
         play_sound_effect(0x52F16, 0, 0, 0);
         parent_menu->on_submenu_closed();
         parent_menu->clear_log_active();

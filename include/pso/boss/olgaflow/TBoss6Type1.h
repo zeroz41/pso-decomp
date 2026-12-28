@@ -241,8 +241,8 @@ struct TBoss6Type1 : public TObjEnemy {
     void set_part_default_value(Vec *point);
     void init_parts();
     void reset_param();
-    void decrease_field_clamped_min();
-    void increase_field_clamped_max();
+    void shrink_laser_scale();
+    void grow_laser_scale();
     void enable_parts();
     void set_child_flags();
     void clear_part_flag_bit0();

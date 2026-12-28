@@ -81,11 +81,11 @@ void TWindowSoundBalance::run_task() {
         handle_gain_input();
         input = &controller_input_state.controllers[0];
         if (test_pressed_buttons_packed(input, BUTTON_A) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_A)) {
+            test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_A)) {
             play_open_sound();
         }
         if (test_pressed_buttons_packed(input, BUTTON_B) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
+            test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_B)) {
             handle_cancel();
         }
     }

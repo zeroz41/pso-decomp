@@ -69,23 +69,23 @@ inline s8 TObjPlayer::get_rules_active() {
     return lobby_rule_settings.get_rules_active();
 }
 
-inline void TObjPlayer::clear_flag_400000() {
+inline void TObjPlayer::clear_position_known_flag() {
     clear_state_flags(0x400000);
 }
 
-inline short TObjPlayer::get_model_field_m25() {
+inline short TObjPlayer::get_death_action() {
     return action_provider->get_death_action();
 }
 
-inline short TObjPlayer::get_action_animation() {
+inline short TObjPlayer::get_knockdown_action() {
     return action_provider->get_knockdown_action();
 }
 
-inline short TObjPlayer::call_model_m24() {
+inline short TObjPlayer::get_hurt_action() {
     return action_provider->get_hurt_action();
 }
 
-inline short TObjPlayer::get_weapon_stat_c() {
+inline short TObjPlayer::get_interact_action() {
     return action_provider->get_interact_action();
 }
 
@@ -93,23 +93,23 @@ inline short TObjPlayer::call_obj_vt26() {
     return action_provider->get_interact_action();
 }
 
-inline short TObjPlayer::query_child_state() {
+inline short TObjPlayer::get_use_item_action() {
     return action_provider->get_use_item_action();
 }
 
-inline short TObjPlayer::query_equip() {
+inline short TObjPlayer::get_photon_blast_action() {
     return action_provider->get_photon_blast_action();
 }
 
-inline short TObjPlayer::get_status() {
+inline short TObjPlayer::get_technique_action() {
     return action_provider->get_technique_action();
 }
 
-inline short TObjPlayer::get_model_state() {
+inline short TObjPlayer::get_attack3_action() {
     return action_provider->get_attack3_action();
 }
 
-inline short TObjPlayer::get_state() {
+inline short TObjPlayer::get_attack2_action() {
     return action_provider->get_attack2_action();
 }
 
@@ -125,23 +125,23 @@ inline TObjPlayer *get_local_player() {
     return get_player_by_client_id(local_client_id);
 }
 
-inline void TObjPlayer::clear_flag_200000() {
+inline void TObjPlayer::clear_visible_flag() {
     clear_state_flags(0x200000);
 }
 
-inline int TObjPlayer::check_flag_4() {
+inline int TObjPlayer::check_off_floor_flag() {
     return check_flag(4);
 }
 
-inline void clear_flag_4000_callback(TObjPlayer *player) {
-    player->clear_flag_4000();
+inline void clear_teleported_flag_callback(TObjPlayer *player) {
+    player->clear_teleported_flag();
 }
 
-inline void TObjPlayer::clear_flag_4000() {
+inline void TObjPlayer::clear_teleported_flag() {
     clear_state_flags(0x4000);
 }
 
-inline void TObjPlayer::set_flag_4000() {
+inline void TObjPlayer::set_teleported_flag() {
     this->set_state_flags(0x4000);
 }
 

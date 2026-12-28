@@ -945,7 +945,7 @@ void TLobby::close_all_windows() {
         lobby_scroll_text_window->queue_destruction();
         lobby_scroll_text_window = NULL;
     }
-    update_player_window();
+    release_local_player();
     lobby_state = LOBBY_STATE_IDLE;
 }
 
@@ -1034,7 +1034,7 @@ void TLobby::open_lobby_warp_menu() {
     TLobby_warp_menu_window->calc_window_size();
     TLobby_warp_menu_window->align_menu_entry_positions();
     TLobby_warp_menu_window->set_ready_flag();
-    init_player_window_effect();
+    hold_local_player();
     lobby_state = LOBBY_STATE_WARP_MENU;
 }
 
@@ -1046,7 +1046,7 @@ void update_state_with_location(void) {
                         lobby_room_title);
                 show_dialog_value_line(lobby_join_message_buffer);
                 TLobby::current_dialog_window->reparent_to_main_ctrl();
-                init_player_window_effect();
+                hold_local_player();
                 TLobby::connection_lost_timer = 0;
                 TLobby::lobby_state = LOBBY_STATE_CONNECTION_LOST;
                 if (TLobby::protocol_instance != NULL) {
@@ -1067,7 +1067,7 @@ void TLobby::on_connection_lost() {
             if (lobby_state != LOBBY_STATE_CONNECTION_LOST) {
                 show_online_message(TEXT_ONLINE_MESSAGES_DHCP_LEASE_LOST);
                 current_dialog_window->reparent_to_main_ctrl();
-                init_player_window_effect();
+                hold_local_player();
                 connection_lost_timer = 0;
                 lobby_state = LOBBY_STATE_CONNECTION_LOST;
                 if (protocol_instance != NULL) {
@@ -1084,7 +1084,7 @@ void TLobby::on_connection_lost() {
 
 void TLobby::disconnect_with_message(int msg) {
     show_join_entry_message(msg);
-    init_player_window_effect();
+    hold_local_player();
     connection_lost_timer = 0;
     lobby_state = LOBBY_STATE_CONNECTION_LOST;
     connection_lost = 1;
@@ -1092,7 +1092,7 @@ void TLobby::disconnect_with_message(int msg) {
 
 void TLobby::show_lobby_message(int msg) {
     show_join_entry_message(msg);
-    init_player_window_effect();
+    hold_local_player();
     lobby_state = LOBBY_STATE_MESSAGE;
 }
 
@@ -1211,7 +1211,7 @@ void TLobby::request_block_list() {
 
 void TLobby::request_text_list() {
     close_all_windows();
-    init_player_window_effect();
+    hold_local_player();
     protocol_instance->SndTextList();
 }
 
@@ -1240,13 +1240,13 @@ void TLobby::open_keyboard_window() {
 
 void TLobby::wait_for_action_reply() {
     close_all_windows();
-    init_player_window_effect();
+    hold_local_player();
     lobby_state = LOBBY_STATE_ACTION_SENT;
 }
 
 void TLobby::send_room_change(int idx) {
     room_change_pending = 1;
-    init_player_window_effect();
+    hold_local_player();
     protocol_instance->SndRoomChange(idx);
     lobby_state = LOBBY_STATE_ROOM_CHANGE;
 }
@@ -1285,18 +1285,18 @@ void TLobby::handle_marker_menu() {
     }
 }
 
-void init_player_window_effect() {
+void hold_local_player() {
     TObjPlayer *player = get_player_by_client_id(local_client_id);
     if (player != 0) {
-        player->init_effect_5f0();
+        player->begin_service_hold();
     }
     TWindowCtrl::suppress_slot(local_client_id);
 }
 
-void update_player_window() {
+void release_local_player() {
     TObjPlayer *player = get_player_by_client_id(local_client_id);
     if (player != NULL) {
-        player->clear_lobby_flag();
+        player->end_service_hold();
     }
     TWindowCtrl::unsuppress_slot(local_client_id);
 }

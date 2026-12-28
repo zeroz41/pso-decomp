@@ -215,7 +215,7 @@ s32 TObjChallengeRetry::is_designated_client() {
 
 void TObjChallengeRetry::play_player_default_effect() {
     TObjPlayer *player = get_player_by_client_id(local_client_id);
-    if ((player != NULL) && !player->check_player_flag1()) {
+    if ((player != NULL) && !player->has_movement_hold()) {
         send_impose_hold(player, -1);
     }
 }
@@ -232,7 +232,7 @@ void TObjChallengeRetry::show_ctrl_and_play_effect() {
 
 void TObjChallengeRetry::send_45_and_close_windows() {
     TObjPlayer *player = get_player_by_client_id(local_client_id);
-    if ((player != NULL) && player->check_player_flag1()) {
+    if ((player != NULL) && player->has_movement_hold()) {
         send_release_hold(player);
     }
     TWindowCtrl::unsuppress_slot(local_client_id);

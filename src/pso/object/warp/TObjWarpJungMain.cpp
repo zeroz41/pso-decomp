@@ -140,7 +140,7 @@ void TObjWarpJung::set_global_render_param() {
     set_texture_list(TObjWarpJungModel::texture_list);
 }
 
-f32 TObjWarpJung::get_static_field4_as_float() {
+f32 TObjWarpJung::get_beam_motion_frame_count() {
     return (f32)TObjWarpJungModel::beam_motion->nbFrame;
 }
 
@@ -240,7 +240,7 @@ void TObjWarpJungMain::open_confirm_window(s32 client_id) {
         }
         menu_window->calc_window_size();
         menu_window->align_menu_entry_positions();
-        menu_window->set_flag70_bit10();
+        menu_window->set_cursor_ignores_main_stick();
         menu_window->set_loss_flag();
         request_active_window_close();
         user_client_id = client_id;

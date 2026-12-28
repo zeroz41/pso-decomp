@@ -59,7 +59,7 @@ TJudgmentSequence::~TJudgmentSequence() {
 void TJudgmentSequence::update_state() {
     switch (state) {
     case JUDGMENT_RESTORE_PLAYER_STATE:
-        restore_player_state();
+        hold_player_for_service();
         break;
     case JUDGMENT_OPEN_GREETING:
         setup_counter_camera();
@@ -78,8 +78,8 @@ void TJudgmentSequence::update_state() {
     }
 }
 
-void TJudgmentSequence::restore_player_state() {
-    TShopSequence::restore_player_state();
+void TJudgmentSequence::hold_player_for_service() {
+    TShopSequence::hold_player_for_service();
     set_state(JUDGMENT_OPEN_GREETING);
 }
 

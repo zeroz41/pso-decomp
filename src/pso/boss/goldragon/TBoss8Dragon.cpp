@@ -832,7 +832,7 @@ void TBoss8Dragon::run_hit_reaction() {}
 
 void TBoss8Dragon::run_miss_reaction() {}
 
-void TBoss8Dragon::set_state_22() {
+void TBoss8Dragon::request_fade_mode() {
     if (this->mode != MODE_FADE) {
         send_action_packet(MODE_FADE);
     }

@@ -84,7 +84,7 @@ void TObjDeadListWin::update_countdown() {
         queue_destruction();
         return;
     }
-    if (!player->check_player_flag1() && (m_countdown > 90))
+    if (!player->has_movement_hold() && (m_countdown > 90))
         m_countdown = 90;
     countdown = m_countdown - 1;
     m_countdown = countdown;

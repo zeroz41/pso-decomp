@@ -312,10 +312,10 @@ void TBoss6Type1::update_fllsr_mv() {
     }
     rotate_around_center(action_timer, action_duration);
     if ((action_timer <= laser_fire_time) && (action_timer >= 30)) {
-        increase_field_clamped_max();
+        grow_laser_scale();
         check_laser_hits();
     } else {
-        decrease_field_clamped_min();
+        shrink_laser_scale();
     }
     if (action_timer >= 30) {
         sound = 0x4003B50C;

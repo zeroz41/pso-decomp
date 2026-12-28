@@ -104,7 +104,7 @@ THunterGuildSeqOffline::~THunterGuildSeqOffline() {
 void THunterGuildSeqOffline::update_state() {
     switch (state) {
     case HUNTER_GUILD_OFFLINE_RESTORE_PLAYER_STATE:
-        restore_player_state();
+        hold_player_for_service();
         break;
     case HUNTER_GUILD_OFFLINE_OPEN_GREETING:
         open_greeting();
@@ -138,8 +138,8 @@ void THunterGuildSeqOffline::update_state() {
     }
 }
 
-void THunterGuildSeqOffline::restore_player_state() {
-    TShopSequence::restore_player_state();
+void THunterGuildSeqOffline::hold_player_for_service() {
+    TShopSequence::hold_player_for_service();
     impose_other_players_hold(this);
     THunterGuildWarning::create_instance(HUNTER_GUILD_WARNING_LEADER_SELECTING);
     set_state(HUNTER_GUILD_OFFLINE_OPEN_GREETING);

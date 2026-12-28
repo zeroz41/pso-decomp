@@ -227,7 +227,7 @@ struct TBoss6Type2 : public TObjEnemy {
     f32 low_hp_turn_speed;
     f32 berserk_damage_scale; // scales rock_damage while berserk
     s32 info_stat_duration;   // INFO_STAT's state_timer
-    s32 latched_hp;           // copy_anim_state stores hp; calc_field4f0_delta returns the damage since
+    s32 latched_hp;           // copy_anim_state stores hp; get_latched_hp_loss returns the damage since
     s32 damage_total;         // add_damage sums it (doubled in some states)
     u32 prev_hp;              // last update's hp
     f32 hit_flash;            // run_hit_reaction sets 1, it fades out over 15 updates
@@ -257,7 +257,7 @@ struct TBoss6Type2 : public TObjEnemy {
 
     void update_lower_contact_delta();
     void set_screen_pos();
-    s32 calc_field4f0_delta();
+    s32 get_latched_hp_loss();
     s32 snap_to_ground();
     void request_player_camera_offsets(f32 a, f32 b);
     void init_parts();

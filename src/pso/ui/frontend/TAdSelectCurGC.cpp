@@ -112,7 +112,7 @@ void TAdSelectCurGC::run_task() {
         }
         if (confirmation_disabled == 0 &&
             (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_A) ||
-             test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_A))) {
+             test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_A))) {
             play_sound_effect(0x52D01, 0, 0, 0);
             confirmation = 1;
         }

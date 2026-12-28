@@ -769,7 +769,7 @@ TWindowMenu *TWindowSubSymbolChat::create_symbol_list_card() {
             card->add_text_entry(data, 0x46, i);
         }
     }
-    card->set_flag70_bit10();
+    card->set_cursor_ignores_main_stick();
     card->set_scroll_target(220.0f, 188.0f);
     card->align_menu_entry_positions();
     card->set_selected_index(selected_list_index);
@@ -793,7 +793,7 @@ TWindowMenu *TWindowSubSymbolChat::open_main_menu() {
     menu->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_CAPTURE), 6, SYMBOL_CHAT_OPEN_CAPTURE_OPTION);
     menu->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_REGISTER_SYMBOLS), 6,
                          SYMBOL_CHAT_OPEN_NAME_KEYBOARD);
-    menu->set_flag70_bit10();
+    menu->set_cursor_ignores_main_stick();
     menu->update_layout_height(193.0f);
     menu->align_menu_entry_positions();
     return menu;
@@ -817,7 +817,7 @@ TWindowMenu *TWindowSubSymbolChat::open_edit_menu() {
         list->add_gray_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_CAPTURED_SYMBOL_NAME), 6,
                                   SYMBOL_CHAT_USE_CAPTURE);
     }
-    list->set_flag70_bit10();
+    list->set_cursor_ignores_main_stick();
     list->set_scroll_target(193.0f, 128.0f);
     list->align_menu_entry_positions();
     return list;
@@ -842,7 +842,7 @@ void TWindowSubSymbolChat::open_menu(TWindowMenu *menu) {
     }
     list->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_OBJECT_PARTS), 6,
                          SYMBOL_CHAT_OPEN_OBJECT_PARTS_LIST);
-    list->set_flag70_bit10();
+    list->set_cursor_ignores_main_stick();
     list->set_scroll_target(193.0f, 127.0f);
     list->align_menu_entry_positions();
 }
@@ -879,7 +879,7 @@ TWindowMenu *TWindowSubSymbolChat::create_parts_edit_menu() {
         list->add_gray_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_DELETE_ALL), 6,
                                   SYMBOL_CHAT_DELETE_ALL_PARTS);
     }
-    list->set_flag70_bit10();
+    list->set_cursor_ignores_main_stick();
     list->set_scroll_target(193.0f, 128.0f);
     list->align_menu_entry_positions();
     return list;
@@ -899,7 +899,7 @@ TWindowMenu *TWindowSubSymbolChat::create_menu() {
     menu->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_SE_DOUBT), 0x26, 6);
     menu->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_SE_HELP), 0x26, 7);
     menu->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_SE_WHISTLE), 0x26, 8);
-    menu->set_flag70_bit10();
+    menu->set_cursor_ignores_main_stick();
     menu->set_scroll_target(193.0f, 128.0f);
     menu->align_menu_entry_positions();
     return menu;
@@ -927,7 +927,7 @@ TWindowCheckBox *TWindowSubSymbolChat::create_confirm_window() {
     } else {
         check_box_window->set_selected_index(1);
     }
-    check_box_window->set_flag70_bit10();
+    check_box_window->set_cursor_ignores_main_stick();
     return check_box_window;
 }
 

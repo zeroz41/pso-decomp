@@ -63,7 +63,7 @@ void TWindowMessageYesNo::open_yes_no_prompt(const char *title, const char *text
     }
     message_menu->add_text_entry(text, 0x21, 0);
     reinterpret_cast<TWindowMenu *>(message_menu)->disable_input();
-    message_menu->set_status_flag_80();
+    message_menu->hide_selection_highlight();
     message_menu->calc_layout_height(width);
     get_choice_menu_position(&position);
     choice_menu = create_yes_no_window(&position, client_id, yes_text, no_text);
@@ -73,7 +73,7 @@ void TWindowMessageYesNo::initialize_option_dialog(const char *message, const NJ
     message_menu = create_window_menu(position, 1, client_id);
     message_menu->add_text_entry(message, 0x21, 0);
     message_menu->disable_input();
-    message_menu->set_status_flag_80();
+    message_menu->hide_selection_highlight();
     message_menu->calc_layout_height(width);
 }
 
@@ -110,7 +110,7 @@ void TWindowMessageYesNo::close() {
 void TWindowMessageYesNo::set_choice_menu_flag70_bit10() {
     TWindowMenu *menu = choice_menu;
     if (menu != NULL) {
-        menu->set_flag70_bit10();
+        menu->set_cursor_ignores_main_stick();
     }
 }
 

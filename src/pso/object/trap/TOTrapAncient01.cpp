@@ -429,7 +429,7 @@ void TOTrapAncient01::release_trapped_player() {
         if (target != NULL) {
             player = get_player_by_client_id(target->get_entity_id());
             if (player != NULL) {
-                if (player->check_player_flag1()) {
+                if (player->has_movement_hold()) {
                     send_release_hold(player);
                 }
                 enable_actions(player);
@@ -438,7 +438,7 @@ void TOTrapAncient01::release_trapped_player() {
     } else if (target != NULL && local_client_id == target->get_entity_id()) {
         player = get_player_by_client_id(local_client_id);
         if (player != NULL) {
-            if (player->check_player_flag1()) {
+            if (player->has_movement_hold()) {
                 send_release_hold(player);
             }
             enable_actions(player);

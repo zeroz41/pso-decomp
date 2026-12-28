@@ -318,7 +318,7 @@ void handle_quest_ready() {
     for (i = 0; i < 4; i++) {
         p = get_player_by_client_id(i);
         if (p != NULL) {
-            p->clear_lobby_flag();
+            p->end_service_hold();
             p->clear_hidden();
         }
     }
@@ -451,7 +451,7 @@ void clear_slot_flags() {
 void THunterGuildSeqOnline_Server::update_state() {
     switch (state) {
     case HUNTER_GUILD_ONLINE_RESTORE_PLAYER_STATE:
-        restore_player_state();
+        hold_player_for_service();
         break;
     case HUNTER_GUILD_ONLINE_OPEN_GREETING:
         init_window();
@@ -491,8 +491,8 @@ void THunterGuildSeqOnline_Server::update_state() {
     }
 }
 
-void THunterGuildSeqOnline_Server::restore_player_state() {
-    TShopSequence::restore_player_state();
+void THunterGuildSeqOnline_Server::hold_player_for_service() {
+    TShopSequence::hold_player_for_service();
     counter_camera = set_service_counter_camera(this, 1);
     set_state(HUNTER_GUILD_ONLINE_OPEN_GREETING);
 }
@@ -791,7 +791,7 @@ void clear_slots() {
 void THunterGuildSeqOnline_Client::update_state() {
     switch (state) {
     case HUNTER_GUILD_ONLINE_RESTORE_PLAYER_STATE:
-        restore_player_state();
+        hold_player_for_service();
         break;
     case HUNTER_GUILD_ONLINE_OPEN_GREETING:
         open_greeting();
@@ -822,8 +822,8 @@ void THunterGuildSeqOnline_Client::update_state() {
     }
 }
 
-void THunterGuildSeqOnline_Client::restore_player_state() {
-    TShopSequence::restore_player_state();
+void THunterGuildSeqOnline_Client::hold_player_for_service() {
+    TShopSequence::hold_player_for_service();
     counter_camera = set_service_counter_camera(this, 1);
     set_state(HUNTER_GUILD_ONLINE_OPEN_GREETING);
 }

@@ -23,7 +23,7 @@ inline void TObjPlayer::clear_opposite_gender_motions() {
     this->state_flags &= 0xf7ffffff;
 }
 
-inline void TObjPlayer::clear_state_flag() {
+inline void TObjPlayer::clear_alt_chair() {
     this->state_flags &= 0xefffffff;
 }
 
@@ -31,7 +31,7 @@ inline s32 TObjPlayer::get_chair_target_angle() {
     return chair_seat.get_target_angle();
 }
 
-inline short TObjPlayer::start_action18_sub() {
+inline short TObjPlayer::get_chair_seat_animation() {
     return chair_seat.get_animation();
 }
 
@@ -51,7 +51,7 @@ inline void TObjPlayer::set_chair_seat_animation(s16 value) {
     chair_seat.set_animation(value);
 }
 
-inline int TObjPlayer::is_action_flag_28() {
+inline int TObjPlayer::uses_alt_chair() {
     return (this->state_flags & 0x10000000) != 0;
 }
 
@@ -59,7 +59,7 @@ inline void TObjPlayer::set_opposite_gender_motions() {
     this->state_flags |= 0x8000000;
 }
 
-inline void TObjPlayer::set_action_flag_28() {
+inline void TObjPlayer::set_alt_chair() {
     this->state_flags |= 0x10000000;
 }
 
@@ -84,14 +84,14 @@ inline short TObjPlayer::get_stand_up_action() {
 }
 
 inline void release_control_lock(TObjPlayer *player) {
-    player->clear_flag_200();
+    player->clear_frozen_flag();
 }
 
-inline void TObjPlayer::clear_flag_200() {
+inline void TObjPlayer::clear_frozen_flag() {
     this->state_flags &= ~0x200;
 }
 
-inline void TObjPlayer::set_flag_200() {
+inline void TObjPlayer::set_frozen_flag() {
     this->state_flags |= 0x200;
 }
 

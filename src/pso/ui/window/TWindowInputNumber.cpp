@@ -51,7 +51,7 @@ s32 TWindowInputNumber::test_input_flag(s32 buttons) {
     if (this->inputFlags & 0x20) {
         return 0;
     }
-    return test_controller_flag_4c_color(&controller_input_state.keyboard, buttons);
+    return test_pressed_buttons_color(&controller_input_state.keyboard, buttons);
 }
 
 TWindowInputNumber::TWindowInputNumber(const NJS_POINT2 *position, s32 low, s32 high, s32 initial, s16 client)

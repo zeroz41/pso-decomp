@@ -22,7 +22,7 @@ struct TJudgmentSequence : public TShopSequence {
     static s32 slot_flags[4];
     TJudgmentSequence(TObject *parent, TObjPlayer *player);
     virtual ~TJudgmentSequence();
-    virtual void restore_player_state();
+    virtual void hold_player_for_service();
     void update_state();
     void handle_close_input();
     void handle_confirm();

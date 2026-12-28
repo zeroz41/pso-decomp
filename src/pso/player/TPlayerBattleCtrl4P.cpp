@@ -380,7 +380,7 @@ void TPlayerBattleCtrl4P::open_result_windows() {
     for (i = 0; i < 4; i++) {
         player = get_player_by_client_id(i);
         if (player != NULL) {
-            if (!player->check_player_flag1()) {
+            if (!player->has_movement_hold()) {
                 hold_player(i, 1);
             }
             player->release_attached_resource();
@@ -447,7 +447,7 @@ void TPlayerBattleCtrl4P::close_rematch_menu() {
     }
     for (i = 0; i < 4; i++) {
         player = get_player_by_client_id(i);
-        if (player != NULL && player->check_player_flag1()) {
+        if (player != NULL && player->has_movement_hold()) {
             release_player(i, 1);
         }
     }

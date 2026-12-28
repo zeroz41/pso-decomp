@@ -447,7 +447,7 @@ void TRaderMapCore::update_pan_zoom_input() {
         p = get_player_by_client_id(k);
         if (p != NULL &&
             test_pressed_buttons_packed(&controller_input_state.controllers[p->get_controller_port()], BUTTON_Y) &&
-            test_flags_04_packed(&controller_input_state.controllers[p->get_controller_port()], BUTTON_R)) {
+            test_not_held_buttons_packed(&controller_input_state.controllers[p->get_controller_port()], BUTTON_R)) {
             target_player = p;
             NJS_CAMERA *camera = &radar_map_view_state[1];
             camera->px = target_player->position.x;

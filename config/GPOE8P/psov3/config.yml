@@ -4380,7 +4380,7 @@ force_active:
   - calc_dominant_axis__12TTecZondeEffFv
   - calc_drop_offset__9TItemDropFl
   - calc_digit_uv__17TDuelEffectNumberFP14QuadSpriteRectl
-  - calc_field4f0_delta__11TBoss6Type2Fv
+  - get_latched_hp_loss__11TBoss6Type2Fv
   - calc_follow_camera_offsets__12TBoss1DragonFP3VecP3Vec
   - calc_follow_goal__10TNpcPlayerFv
   - calc_forward_point__12TBoss1DragonFPfPf
@@ -6572,7 +6572,7 @@ force_active:
   - __ct__14TDrawableModelFv
   - init_plate_rects__20TAdChrSelMovePlateGCFv
   - init__16PlayerScaleStateFv
-  - init_player_window_effect__Fv
+  - hold_local_player__Fv
   - __ct__14TItemWpnTessenFP7TObjectP9TItemData
   - init_positions__10TEndingPicFv
   - init_proto1_adx__14TBoss6PlotFalzFv
@@ -11552,7 +11552,7 @@ force_active:
   - update_play_time__23TAdSinglePlyChrSelectGCFv
   - update_state__17TPlayerBattleCtrlFv
   - update_player_hp_ratios__13TObjWarnChimeFv
-  - update_player_window__Fv
+  - release_local_player__Fv
   - update_plot_timer__14TBoss6PlotFalzFv
   - update_pose_smoothing__11TCameraCtrlFv
   - update_position__11TAdRicoRingFv

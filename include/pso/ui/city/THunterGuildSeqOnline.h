@@ -54,7 +54,7 @@ struct THunterGuildSeqOnline_Client : public TShopSequence {
     virtual ~THunterGuildSeqOnline_Client();
     static TShopSequence *create(TObjPlayer *player);
     void update_state();
-    void restore_player_state();
+    void hold_player_for_service();
     void close_window();
     void handle_cancel_choice();
     void open_cancel_choice();
@@ -77,7 +77,7 @@ struct THunterGuildSeqOnline_Server : public TShopSequence {
     virtual ~THunterGuildSeqOnline_Server();
     static TShopSequence *create(TObjPlayer *player);
     void update_state();
-    void restore_player_state();
+    void hold_player_for_service();
     void close_window();
     void init_window();
     void handle_party_check();

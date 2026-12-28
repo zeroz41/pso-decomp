@@ -67,11 +67,11 @@ void TWindowSubSymbolChatFaceType::run_task() {
         window_sub_symbol_chat_face_type->handle_input();
         context = &controller_input_state.controllers[0];
         if (test_pressed_buttons_packed(context, BUTTON_A) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_A)) {
+            test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_A)) {
             window_sub_symbol_chat_face_type->confirm_selection();
         }
         if (test_pressed_buttons_packed(context, BUTTON_B) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
+            test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_B)) {
             window_sub_symbol_chat_face_type->close_when_chat_closed();
         }
     }

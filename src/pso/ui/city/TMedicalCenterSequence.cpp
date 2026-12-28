@@ -82,7 +82,7 @@ TMedicalCenterSequence::~TMedicalCenterSequence() {
 void TMedicalCenterSequence::update_state() {
     switch (state) {
     case MEDICAL_CENTER_RESTORE_PLAYER_STATE:
-        restore_player_state();
+        hold_player_for_service();
         return;
     case MEDICAL_CENTER_OPEN_GREETING:
         open_greeting_window();
@@ -115,8 +115,8 @@ void TMedicalCenterSequence::update_state() {
     }
 }
 
-void TMedicalCenterSequence::restore_player_state() {
-    TShopSequence::restore_player_state();
+void TMedicalCenterSequence::hold_player_for_service() {
+    TShopSequence::hold_player_for_service();
     set_state(MEDICAL_CENTER_OPEN_GREETING);
 }
 
@@ -261,7 +261,7 @@ void TMedicalCenterMes::run_task() {
         create_message_window(get_window_layout_position(44), &pos, id);
         format_shop_message(SHOP_TEXT_MEDICAL_CENTER_ROUGH_TIME, 1);
         if (player != NULL) {
-            player->init_effect_5f0();
+            player->begin_service_hold();
         }
         state = MEDICAL_CENTER_MES_WAIT_CONFIRM;
         break;
@@ -276,7 +276,7 @@ void TMedicalCenterMes::run_task() {
         break;
     case MEDICAL_CENTER_MES_CLOSE:
         if (player != NULL) {
-            player->clear_lobby_flag();
+            player->end_service_hold();
         }
         close();
         if (player != NULL) {

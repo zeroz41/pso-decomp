@@ -480,7 +480,7 @@ void TWindowSubTradeMain::run_task() {
         if (!are_both_trade_offers_confirmed() ||
             (!(this->flags & 1) &&
              (test_pressed_buttons_packed(&controller_input_state.controllers[player], BUTTON_B) ||
-              test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)))) {
+              test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_B)))) {
             play_sound_effect(0x52F16, 0, 0, 0);
             clear_local_trade_final_confirmation();
             this->state = STATE_CLOSE_FINAL_CONFIRMATION_DIALOG;
@@ -506,7 +506,7 @@ void TWindowSubTradeMain::run_task() {
             this->timer--;
         } else if (!(this->flags & 1) &&
                    (test_pressed_buttons_packed(&controller_input_state.controllers[player], BUTTON_B) ||
-                    test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B))) {
+                    test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_B))) {
             play_sound_effect(0x52F16, 0, 0, 0);
             cancel_trade_list_send();
             this->timer = 900;

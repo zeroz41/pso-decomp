@@ -216,7 +216,7 @@ void TWindowSubMag::run_task() {
         break;
     case STATE_FEED_MAG:
         if (test_pressed_buttons_packed(&controller_input_state.controllers[port], BUTTON_B) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
+            test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_B)) {
             play_sound_effect(0x52F16, 0, 0, 0);
             state = STATE_OPEN_FEED_LIST;
         } else if (TWindowSubItem::is_usable(player)) {
@@ -317,7 +317,7 @@ TWindowSubEquipKind *TWindowSubMag::setup_list() {
     equip_kind_window = create_equip_kind_window(window_layout_position, &mag_equip_kind_window_size, this->client_id);
     equip_kind_window->ensure_status_display(TWindowSubStatusDisp::get_message_10(TEXT_MENU_MAG_TITLE));
     equip_kind_window->set_depth(get_main_menu_layer_depth(parent, 0));
-    equip_kind_window->set_flag70_bit10();
+    equip_kind_window->set_cursor_ignores_main_stick();
     equip_kind_window->refresh_equip_list_by_type(2);
     return equip_kind_window;
 }
@@ -330,7 +330,7 @@ TWindowSubEquipKind *TWindowSubMag::create_list() {
         create_equip_kind_window(window_layout_position, &mag_feed_equip_kind_window_size, this->client_id);
     equip_kind_window->ensure_status_display(TWindowSubStatusDisp::get_message_10(TEXT_MENU_ITEM_LIST_TITLE));
     equip_kind_window->set_depth(get_main_menu_layer_depth(parent, 2));
-    equip_kind_window->set_flag70_bit10();
+    equip_kind_window->set_cursor_ignores_main_stick();
     equip_kind_window->refresh_usable_item_list();
     return equip_kind_window;
 }
@@ -359,7 +359,7 @@ void *TWindowSubMag::create_action_menu(s32 id) {
         window->add_gray_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_PHOTON_BLAST), 6,
                                     MAG_MENU_ACTION_PHOTON_BLAST);
     }
-    window->set_flag70_bit10();
+    window->set_cursor_ignores_main_stick();
     window->update_layout_height(172.0f);
     window->align_menu_entry_positions();
     return window;

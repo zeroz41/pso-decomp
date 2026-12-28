@@ -82,7 +82,7 @@ extern const f32 mode_window_depth = 50040.0f;
 
 s32 TWindowDD_check_input_mask(void *input_context, s32 mask) {
     return test_pressed_buttons_packed(&controller_input_state.controllers[0], mask) |
-           test_controller_flag_4c_color(&controller_input_state.keyboard, mask);
+           test_pressed_buttons_color(&controller_input_state.keyboard, mask);
 }
 
 s32 TWindowDD::apply_both_choices(void *unused, s32 buttons) {

@@ -109,7 +109,7 @@ void TAdEnterPPPPassGC::update_password_input() {
     char *buf = password_entry_keyboard_control->realloc_buffer();
     s32 cur;
     if ((text_length == 0 && test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_B)) ||
-        (text_length == 0 && test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B))) {
+        (text_length == 0 && test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_B))) {
         delete[] buf;
         set_password("");
         pending_dispatch_state = PASSWORD_ENTRY_STATE_BACK;
@@ -120,7 +120,7 @@ void TAdEnterPPPPassGC::update_password_input() {
     if (password_entry_keyboard_control != NULL) {
         if (password_entry_keyboard_control->is_confirmed()) {
             if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_B) ||
-                test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
+                test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_B)) {
                 password_entry_keyboard_control->clear_keyboard_flag60_bit1();
                 input_valid = 0;
                 if (select_cursor != NULL) {

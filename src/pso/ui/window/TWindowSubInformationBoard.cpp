@@ -99,7 +99,7 @@ void TWindowSubInformationBoard::run_task() {
         this->state = STATE_WAIT_FOR_BOARD;
     case STATE_WAIT_FOR_BOARD:
         if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
+            test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_B)) {
             play_sound_effect(0x52F16, 0, 0, 0);
             this->state = STATE_RELEASE_BOARD;
         }
@@ -181,7 +181,7 @@ TWindowMenu *TWindowSubInformationBoard::create_info_board_menu() {
         list->add_gray_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_VIEW_THE_BOARD), 6, STATE_VIEW_BOARD);
     }
     list->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_BOARD_WRITE), 6, STATE_WRITE);
-    list->set_flag70_bit10();
+    list->set_cursor_ignores_main_stick();
     list->update_layout_height(179.0f);
     list->align_menu_entry_positions();
     return list;
@@ -211,7 +211,7 @@ TWindowMenu *TWindowSubInformationBoard::create_board_menu() {
     if (w->get_entry_count() <= 0) {
         w->add_gray_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_NO_PLAYER), 6, -1);
     }
-    w->set_flag70_bit10();
+    w->set_cursor_ignores_main_stick();
     w->set_scroll_target(223.0f, 184.0f);
     return w;
 }
