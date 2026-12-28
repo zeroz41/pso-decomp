@@ -453,7 +453,7 @@ s32 TObjEneMe3Shinowa::check_body_collision_at(s32 angle, f32 length) {
     check_enemy_body_collisions();
     res = (body->flags &
            (COLLISION_BODY_TOUCHES_PLAYER | COLLISION_BODY_TOUCHES_ENEMY | COLLISION_BODY_TOUCHES_OBJECT)) != 0;
-    copy_collision_body(body, shinowa_mirage_model_init_data);
+    *body = *shinowa_mirage_model_init_data;
     body->flags = b;
     rotation.y = a;
     return res;

@@ -567,8 +567,7 @@ TItem *spawn_dropped_item_from_msg(FloorItem *drop, s32 quiet) {
             }
         }
         if (quiet == 0) {
-            ((void (*)(s32, s32, TItemData *, f32, f32))add_item_condition)(drop->floor, drop->room_id, &drop->item,
-                                                                            drop->x, drop->z);
+            add_item_condition(drop->floor, drop->x, drop->z, (s16)drop->room_id, &drop->item);
         }
     }
     return item;

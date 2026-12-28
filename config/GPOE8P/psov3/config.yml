@@ -1415,9 +1415,9 @@ force_active:
   - reset_slime_tail_node_index__Fv
   - begin_alt_model_draw__Fv
   - prepend_alt_model__FP10NJS_OBJECTl
-  - copy_ezrope_collider__FP18TObjEZRopeColliderP18TObjEZRopeCollider
-  - copy_ezrope_end__FP13TObjEZRopeEndP13TObjEZRopeEnd
-  - copy_ezrope_segment__FP17TObjEZRopeSegmentP17TObjEZRopeSegment
+  - __as__18TObjEZRopeColliderFRC18TObjEZRopeCollider
+  - __as__13TObjEZRopeEndFRC13TObjEZRopeEnd
+  - __as__17TObjEZRopeSegmentFRC17TObjEZRopeSegment
   - __ct__22TItemWpnChineseFlypan2FP7TObjectP9TItemData
   - __dt__17TItemEffDevilCaneFv
   - __ct__17TItemWpnDevilCaneFP7TObjectP9TItemData
@@ -1429,8 +1429,8 @@ force_active:
   - __as__13ActionPaletteFRC13ActionPalette
   - collect_body_contacts__FP16CollisionBodySetll
   - set_hit_actor_slot__FiP9TObjColli
-  - copy_collision_box__FP12CollisionBoxPC12CollisionBox
-  - copy_collision_sphere__FP15CollisionSphereP15CollisionSphere
+  - __as__12CollisionBoxFRC12CollisionBox
+  - __as__15CollisionSphereFRC15CollisionSphere
   - __dt__16TObjCityDoorBaseFv
   - draw_shadow_quads__10TObjSoccerFP3VecP3VeclP3Vecf
   - __ct__22PhotonBlastRequestSlotFv
@@ -5997,7 +5997,7 @@ force_active:
   - get_float_param__14TObjVoloptCageFl
   - clear_cage_shot_in_flight__FP15TObjEnemyCustom
   - render__11TObjDFDemo0Fv
-  - copy_zanzo_params__FP17TBoss4ZanzoParamsP17TBoss4ZanzoParams
+  - __as__17TBoss4ZanzoParamsFRC17TBoss4ZanzoParams
   - count_minion_spawned__14TBoss4DarkFalzFv
   - calc_move_params__13TBoss5GryphonFP23Boss5GryphonMotionEntryP22Boss5GryphonActionStep
   - run_action_script_step__13TBoss5GryphonFP23Boss5GryphonMotionEntryP22Boss5GryphonActionStep

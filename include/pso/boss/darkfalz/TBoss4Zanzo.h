@@ -10,7 +10,7 @@ struct NJS_TEXLIST;
 struct NJS_OBJECT;
 
 // The block TBoss4Type2::spawn_afterimages fills for each afterimage it spawns; TBoss4Zanzo
-// keeps a copy (copy_zanzo_params) and draws model/motion at pos until lifetime frames have passed.
+// keeps a copy and draws model/motion at pos until lifetime frames have passed.
 struct TBoss4ZanzoParams {
     Vec pos;
     s32 rotation_y;
@@ -36,8 +36,6 @@ public:
 };
 
 LAYOUT_ASSERT(TBoss4Zanzo_size, sizeof(TBoss4Zanzo) == 0x4C);
-
-void copy_zanzo_params(TBoss4ZanzoParams *dst, TBoss4ZanzoParams *src);
 
 // The two model indices in the Dark Falz BML the after-images draw.
 extern s32 boss4_zanzo_bml_index_table[];

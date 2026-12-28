@@ -477,7 +477,7 @@ s32 TObjEneMe3SinowZoa::check_body_collision_at(s32 angle, f32 distance) {
     check_enemy_body_collisions();
     res = (body->flags &
            (COLLISION_BODY_TOUCHES_PLAYER | COLLISION_BODY_TOUCHES_ENEMY | COLLISION_BODY_TOUCHES_OBJECT)) != 0;
-    copy_collision_body(body, &sinow_zoa_collision_parts);
+    *body = sinow_zoa_collision_parts;
     body->flags = flags;
     rotation.y = rot;
     return res;
@@ -2101,7 +2101,7 @@ s32 TObjEneMe3SinowZoa::check_move_collision(const Vec *pos) {
     r = (body->flags & COLLISION_BODY_TOUCHES_OBJECT) != 0;
     VecCopy(&this->position, &saved_position);
     clear_hit_actors();
-    copy_collision_body(body, &sinow_zoa_collision_parts);
+    *body = sinow_zoa_collision_parts;
     body->flags = saved;
     return r;
 }

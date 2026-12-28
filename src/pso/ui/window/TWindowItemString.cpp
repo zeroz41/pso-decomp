@@ -141,7 +141,7 @@ void TWindowItemString::measure_text(f32 max_width) {
     f32 limit;
     char *p;
     s32 small;
-    s32 c;
+    u16 c;
     char ch;
     u8 w;
     if (this->text == NULL || *this->text == 0) {
@@ -176,7 +176,7 @@ void TWindowItemString::measure_text(f32 max_width) {
         }
         c = ch & 0xFF;
         p++;
-        if (c == 0xA) {
+        if (c == '\n') {
             if (this->flags & 0x80) {
                 x = __fmadds(adv, TEXT_ENTRY_HALF, x);
             } else {
@@ -186,17 +186,18 @@ void TWindowItemString::measure_text(f32 max_width) {
                 y += lineh;
                 x = TEXT_ENTRY_ZERO;
             }
-        } else if (c == 0x20) {
+        } else if (c == ' ') {
             x = __fmadds(adv, TEXT_ENTRY_HALF, x);
         } else {
             if (sjis != 0 && ((c & 0xE0) == 0x80 || (c & 0xE0) == 0xE0)) {
-                c = ((c << 8) & 0xFF00) | *(u8 *)p;
+                c <<= 8;
+                c |= *(u8 *)p;
                 p++;
             }
             if (small) {
                 w = get_small_font_glyph_width((u8)get_small_font_glyph_id((u8)c));
             } else {
-                w = get_font_char_advance(((u16(*)(s32))map_char_to_font_code)(c));
+                w = get_font_char_advance(map_char_to_font_code(c));
             }
             if (x + (f32)w > limit) {
                 if (x > maxx) {

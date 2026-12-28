@@ -468,7 +468,7 @@ s32 TObjEneMe3Stelth::test_body_collision(s32 angle, f32 distance) {
     rotation.y = angle;
     check_enemy_body_collisions();
     res = (s->flags & 0x380000) != 0;
-    copy_collision_body(s, &me3_stelth_collision_body_template);
+    *s = me3_stelth_collision_body_template;
     s->flags = b;
     rotation.y = a;
     return res;
@@ -2088,7 +2088,7 @@ s32 TObjEneMe3Stelth::check_move_collision(Vec *pos) {
     result = (body->flags & COLLISION_BODY_TOUCHES_OBJECT) != 0;
     VecCopy(&this->position, &sp);
     clear_hit_actors();
-    copy_collision_body(body, &me3_stelth_collision_body_template);
+    *body = me3_stelth_collision_body_template;
     body->flags = saved;
     return result;
 }

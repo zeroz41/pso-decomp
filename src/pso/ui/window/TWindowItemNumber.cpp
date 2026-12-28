@@ -111,8 +111,9 @@ void TWindowItemNumber::calc_size() {
     }
     this->width = 0.0f;
     while (n > 0) {
-        u16 glyph = ((u16(*)(s32))map_char_to_font_code)((u16)(n % 10) + 0x30);
-        this->width += get_font_char_advance(glyph);
+        u16 c = n % 10;
+        c += 0x30;
+        this->width += get_font_char_advance(map_char_to_font_code(c));
         n /= 10;
     }
 }

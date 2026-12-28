@@ -74,7 +74,6 @@ struct CollisionBody {
 };
 
 // *dst = *src, the copy CodeWarrior 1.3.2 generates (TBoss1DragonColli's TU).
-void copy_collision_body(CollisionBody *dst, const CollisionBody *src);
 
 class TObjColli : public TObjBase {
 public:

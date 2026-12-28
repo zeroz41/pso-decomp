@@ -142,7 +142,7 @@ CollisionBody *TObjColli::init_collision_body_parts(const CollisionBody *bodies,
         body_count = count;
         this->bodies = new CollisionBody[body_count];
         for (i = 0; i < body_count; i++) {
-            copy_collision_body(&this->bodies[i], bodies++);
+            this->bodies[i] = *(bodies++);
         }
         refresh_collision_body_centers(this);
     }
@@ -474,7 +474,7 @@ s32 test_player_overlap_with_players(TObjColli *, TObjColli *source, Vec *pos, C
                 hit = refresh_actor_body_spheres(a, b);
                 if (hit != NULL) {
                     if (out != NULL) {
-                        copy_collision_body(out, hit);
+                        *out = *hit;
                     }
                     return 1;
                 }
@@ -703,25 +703,16 @@ s32 TObjColli::resolve_actor_sphere_contact(TObjColli *, CollisionBody *contact)
     return 0;
 }
 
-void copy_collision_sphere(CollisionSphere *dst, CollisionSphere *src) {
-    *dst = *src;
-}
-
 s32 test_collider_sphere_overlap_xz(Vec, CollisionBody *body, CollisionSphere *out) {
     CollisionSphere sphere;
     VecCopy(&sphere.center, &body->center);
     sphere.center.y = 0.0f;
     sphere.radius = body->radius;
     if (out != NULL) {
-        copy_collision_sphere(out, &sphere);
+        *out = sphere;
         return 1;
     }
     return 0;
-}
-
-CollisionBox *copy_collision_box(CollisionBox *dst, const CollisionBox *src) {
-    *dst = *src;
-    return dst;
 }
 
 s32 build_collision_box_corners(Vec origin, s32 facing, CollisionBody *body, CollisionBox *out) {
@@ -769,7 +760,7 @@ s32 build_collision_box_corners(Vec origin, s32 facing, CollisionBody *body, Col
     }
     pop_matrix();
     if (out != NULL) {
-        copy_collision_box(out, &box);
+        *out = box;
         return 1;
     }
     return 0;

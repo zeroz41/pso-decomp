@@ -120,7 +120,7 @@ TBoss7Crawfish::TBoss7Crawfish(TObject *parent, EnemyPlacement *set) : TObjEnemy
     Vec still;
     m_name = class_name;
     texlist = get_bml_texlist(shared_resource, 0);
-    copy_collision_body(&collision_body, &crawfish_collision_body_desc);
+    collision_body = crawfish_collision_body_desc;
     set_collision_body(&collision_body);
     set_action_table(crawfish_action_table);
     set_motion_list(shared_resource->motions);

@@ -45,7 +45,7 @@ TBoss5GryphonColli_C::TBoss5GryphonColli_C(TObject *parent, s32 count, const Vec
     i = 0;
     z = len * (body_count - 1);
     for (; i < body_count; i++) {
-        copy_collision_body(body, &TBoss5GryphonColli_sphere_chain_desc);
+        *body = TBoss5GryphonColli_sphere_chain_desc;
         body->offset.x = zero;
         body->offset.y = zero;
         body->offset.z = z;

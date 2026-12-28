@@ -70,7 +70,7 @@ TBoss7Joint::TBoss7Joint(TObject *parent, u16 id, s16 set_index, Vec *position, 
 
 s32 TBoss7Joint::init_params() {
     init_position_vectors();
-    copy_collision_body(&collision_body, &boss7_joint_collision_body_desc);
+    collision_body = boss7_joint_collision_body_desc;
     set_collision_body(&collision_body);
     transform_part_positions();
     reset_hp(get_battle_stats_params(16), get_battle_attack_params(15), get_battle_resistance_params(16));

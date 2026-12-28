@@ -1054,13 +1054,9 @@ TBoss4Zanzo *TBoss4Type2::create_zanzo(TObject *parent, TBoss4ZanzoParams *param
     return new TBoss4Zanzo(parent, params);
 }
 
-void copy_zanzo_params(TBoss4ZanzoParams *dst, TBoss4ZanzoParams *src) {
-    *dst = *src;
-}
-
 TBoss4Zanzo::TBoss4Zanzo(TObject *parent, TBoss4ZanzoParams *params) : TObject(parent) {
     m_name = name;
-    copy_zanzo_params(&this->params, params);
+    this->params = *params;
     age = 0;
 }
 

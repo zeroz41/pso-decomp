@@ -248,18 +248,6 @@ TObjHMS_EZRope_Player *TObjHMS_EZRope_Player::create_hairmove(TObjPlayer *player
     return new TObjHMS_EZRope_Player(player, rope_spec, collider_spec);
 }
 
-void copy_ezrope_segment(TObjEZRopeSegment *dst, TObjEZRopeSegment *src) {
-    *dst = *src;
-}
-
-void copy_ezrope_end(TObjEZRopeEnd *dst, TObjEZRopeEnd *src) {
-    *dst = *src;
-}
-
-void copy_ezrope_collider(TObjEZRopeCollider *dst, TObjEZRopeCollider *src) {
-    *dst = *src;
-}
-
 TObjHMS_EZRope_Player::TObjHMS_EZRope_Player(TObjMotion *parent, TObjHMSRopeSpec *ropes, TObjHMSColliderSpec *colliders)
     : TObjEZRopeBase(parent) {
     s32 rope_count = 0;
@@ -290,8 +278,8 @@ TObjHMS_EZRope_Player::TObjHMS_EZRope_Player(TObjMotion *parent, TObjHMSRopeSpec
         spec = rope_specs;
         end = end_buffer;
         for (; spec->bone >= 0; spec++, segment++, end++) {
-            copy_ezrope_segment(segment, spec->segment);
-            copy_ezrope_end(end, &ezrope_default_end);
+            *segment = *spec->segment;
+            *end = ezrope_default_end;
         }
         segment->count = -1;
     }
@@ -299,9 +287,9 @@ TObjHMS_EZRope_Player::TObjHMS_EZRope_Player(TObjMotion *parent, TObjHMSRopeSpec
         TObjHMSColliderSpec *spec = collider_specs;
         TObjEZRopeCollider *dst = collider_buffer;
         for (; spec->bone >= 0; spec++, dst++) {
-            copy_ezrope_collider(dst, &ezrope_default_collider);
+            *dst = ezrope_default_collider;
         }
-        copy_ezrope_collider(dst, &ezrope_default_collider);
+        *dst = ezrope_default_collider;
     }
     init_ropes(segment_buffer, end_buffer, collider_buffer);
 }

@@ -168,7 +168,7 @@ void TItem::operator delete(void *p) {
 TItem::TItem(TObject *parent, TItemData *item) : TObjColli(parent) {
     m_name = name;
     set_actor_flags(ACTOR_FLAG_ITEM);
-    copy_collision_body(&collision_body, &item_collider_body);
+    collision_body = item_collider_body;
     cursor_action.set_pick_up();
     set_collision_body(&collision_body);
     owner_client_id = NO_ENTITY_ID;

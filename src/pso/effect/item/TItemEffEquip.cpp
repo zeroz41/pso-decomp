@@ -29,7 +29,7 @@ const char *TItemEffEquip::class_name = "TItemEffEquip";
 TItemEffActionPart::TItemEffActionPart(TObject *parent, u16 client_id, s32 node) : TObjColli(parent) {
     this->client_id = client_id;
     this->node = node;
-    copy_collision_body(&body, &equip_anchor_body);
+    body = equip_anchor_body;
     if (this->get_entity_id() == NO_ENTITY_ID) {
         set_entity_id(pop_free_entity_id());
     }

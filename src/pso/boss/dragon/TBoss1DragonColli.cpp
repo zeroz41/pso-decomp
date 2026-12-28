@@ -43,9 +43,6 @@ CollisionBody TBoss1DragonColli_sphere_chain_desc = {
 };
 
 // Copies one collision body.
-void copy_collision_body(CollisionBody *dst, const CollisionBody *src) {
-    *dst = *src;
-}
 
 TBoss1DragonColli_C::TBoss1DragonColli_C(TObject *parent, s32 count, Vec *pos, f32 scale) : TObjColli(parent) {
     CollisionBody *e;
@@ -63,7 +60,7 @@ TBoss1DragonColli_C::TBoss1DragonColli_C(TObject *parent, s32 count, Vec *pos, f
     zero = 0.0f;
     z = scale * (this->body_count - 1);
     for (i = 0; i < this->body_count; i++) {
-        copy_collision_body(e, &TBoss1DragonColli_sphere_chain_desc);
+        *e = TBoss1DragonColli_sphere_chain_desc;
         e->offset.x = zero;
         e->offset.y = zero;
         e->offset.z = z;

@@ -2217,7 +2217,7 @@ s32 NpcPlayerView::probe_obstacles() {
             if (contact != NULL) {
                 if (actor->actorFlags & ACTOR_FLAG_OBJECT) {
                     if (!(contact->flags & 8) && !(contact->flags & 0x100) && !(contact->flags & 0x200)) {
-                        copy_collision_body(&obstacle_body, contact);
+                        obstacle_body = *contact;
                         obstacle_angle = actor->rotation.y;
                         status |= NPC_STATUS_OBSTACLE_AHEAD;
                         return 1;
@@ -2348,7 +2348,7 @@ s32 TNpcPlayer::route_around_object(Vec *out) {
     Vec to;
     Vec toSelf;
     f32 r;
-    copy_collision_body(&info, &self_view->obstacle_body);
+    info = self_view->obstacle_body;
     if (info.shape == COLLISION_SHAPE_SPHERE || info.shape == COLLISION_SHAPE_SPHERE ||
         (info.half_width <= 12.0f && info.shape == COLLISION_SHAPE_BOX && info.half_width == info.radius)) {
         TObjPlayer *t = self_view->player;

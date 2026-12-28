@@ -2328,9 +2328,9 @@ s32 TObjEneBm5GibonU::check_hit_sphere(int angle, f32 scale) {
     hit = (body->flags &
            (COLLISION_BODY_TOUCHES_PLAYER | COLLISION_BODY_TOUCHES_ENEMY | COLLISION_BODY_TOUCHES_OBJECT)) != 0;
     if (is_leader == 1) {
-        copy_collision_body(body, &gibon_collision_body_templates[1]);
+        *body = gibon_collision_body_templates[1];
     } else {
-        copy_collision_body(body, &gibon_collision_body_templates[0]);
+        *body = gibon_collision_body_templates[0];
     }
     body->flags = saved_flags;
     rotation.y = saved_rotation;

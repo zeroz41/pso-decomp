@@ -842,7 +842,7 @@ TBoss7DeRolLeC::TBoss7DeRolLeC(TObject *parent, EnemyPlacement *set_data) : TObj
     model = get_bml_model(boss7_derolle_c_bml_resource, 0);
     texlist = get_bml_texlist(boss7_derolle_c_bml_resource, 0);
     save_joint_polygons();
-    copy_collision_body(&collision_body, &boss7_derolle_c_collision_body);
+    collision_body = boss7_derolle_c_collision_body;
     set_collision_body(&collision_body);
     transform_part_positions();
     motion_flags = 0;

@@ -66,12 +66,7 @@ struct NJS_OBJECT;
 #include <ginja/GinjaDrawUtil.h>
 #include "fused.h"
 #include "pso/weapon/WeaponSpecialId.h"
-
-// The weapon attack code calls this with an s32 uid at one site (clrlwi at the call) and
-// as ActorCollision.h's (u16, s16) at three; no single prototype gives both.
-extern "C" {
-TObjAction *resolve_hittable_target(s32, s32);
-}
+#include "pso/object/base/ActorCollision.h"
 
 void TItemWeapon::set_weapon_category_flags() {
     s32 r = this->get_attack_flags();
@@ -352,8 +347,7 @@ void TItemWeapon::launch_rare_weapon_special(Vec *origin, s32 enable, f32 scale)
     found = 0;
     if (lockon_targets->get_captured_target_count() != 0) {
         CapturedTarget *e = lockon_targets->get_captured_target_entry(lockon_targets->get_captured_target_count() - 1);
-        TObjAction *t = ((TObjAction * (*)(u16, s16)) resolve_hittable_target)(e->get_uid(),
-                                                                               e->get_captured_target_collider_index());
+        TObjAction *t = resolve_hittable_target(e->get_uid(), e->get_captured_target_collider_index());
         if (t != NULL) {
             CollisionBody *part = &t->bodies[e->get_captured_target_collider_index()];
             VecCopy(&pos, &part->center);
@@ -383,8 +377,7 @@ void TItemWeapon::launch_rare_weapon_special(Vec *origin, s32 enable, f32 scale)
     if (enable != 0) {
         for (s32 i = 0; i != lockon_targets->get_captured_target_count(); i++) {
             CapturedTarget *e = lockon_targets->get_captured_target_entry(i);
-            TObjAction *t = ((TObjAction * (*)(u16, s16))
-                                 resolve_hittable_target)(e->get_uid(), e->get_captured_target_collider_index());
+            TObjAction *t = resolve_hittable_target(e->get_uid(), e->get_captured_target_collider_index());
             if (t != NULL) {
                 CollisionBody *part = &t->bodies[e->get_captured_target_collider_index()];
                 CapturedTarget *e2 = lockon_targets->get_captured_target_entry(i);
@@ -432,8 +425,8 @@ s32 TItemWeapon::launch_shot(Vec *origin, s32 target, s32 angle, s32 apply) {
             Vec endpoint = *origin;
             if (target < targets->get_captured_target_count()) {
                 aim_entry = targets->get_captured_target_entry(target);
-                aim_target = ((TObjAction * (*)(u16, s16)) resolve_hittable_target)(
-                    aim_entry->get_uid(), aim_entry->get_captured_target_collider_index());
+                aim_target =
+                    resolve_hittable_target(aim_entry->get_uid(), aim_entry->get_captured_target_collider_index());
                 if (aim_target != NULL) {
                     target_body = &aim_target->bodies[aim_entry->get_captured_target_collider_index()];
                     VecCopy(&endpoint, &target_body->center);
@@ -514,7 +507,7 @@ void TItemWpnWindCane::for_each_target_in_range(f32 range) {
                 entry = lockon_targets->get_captured_target_entry(i);
                 uid = entry->get_uid();
                 body = entry->get_captured_target_collider_index();
-                target = resolve_hittable_target(uid, body);
+                target = resolve_hittable_target((u16)uid, body);
                 if (target != NULL && horizontal_distance_squared(&owner->position, &target->position) < range) {
                     attack_kind = (player_attack_kind)owner->get_attack_kind();
                     deliver_hit(owner, target, attack_kind, owner->get_attack_damage_scale(), body);

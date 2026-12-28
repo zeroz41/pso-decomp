@@ -29,7 +29,7 @@ TBoss1DragonEffTail::TBoss1DragonEffTail(TBoss1Dragon *dragon, Vec *nodes)
     s32 i;
     m_name = name;
     for (i = 1; i < 17; i++) {
-        copy_collision_body(&bodies[i], data);
+        bodies[i] = *data;
     }
     this->dragon = dragon;
     this->nodes = nodes;
