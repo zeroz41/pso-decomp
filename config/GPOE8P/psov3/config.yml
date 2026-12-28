@@ -234,7 +234,6 @@ force_active:
   - ray_texture_list__8TAdRayGC
   - TAdRayGC_ray_quad_table
   - set_draw_depth__14TAdSelectCurGCFf
-  - __as__16ChatShortcutKindFRC16ChatShortcutKind
   - copy_light_range__FPfPf
   - decrypt_character_save__FP17Pso3CharacterFile
   - __dt__17CharacterFileSlotFv
@@ -250,7 +249,6 @@ force_active:
   - decrypt_guild_card_payload__FP17GuildCardSaveData
   - encrypt_guild_card_payload__FP17GuildCardSaveDataPv
   - decrypt_secondary_card_buffer__Fv
-  - copy_character_file_slot__FP21Pso3CharacterFileSlotP21Pso3CharacterFileSlot
   - __ct__21Pso3CharacterFileSlotFv
   - __ct__23Pso3CharacterSaveRecordFv
   - item_type_greater__FP14BankItemRecordP14BankItemRecord
@@ -5109,7 +5107,6 @@ force_active:
   - copy_pos_with_height_offset__18TObjEneMe3SinowZoaFv
   - copy_position__15TObjEneSlimeOneFv
   - copy_positions_to_parts__11TBoss4Type3Fv
-  - copy_character_selection_request__FP25CharacterSelectionRequestPC25CharacterSelectionRequest
   - copy_from__21BmlResourceDescriptorFRC21BmlResourceDescriptor
   - copy_ring_buffer_window__15TObjBoss2TunnelFv
   - copy_rotation_to_current_matrix
@@ -5119,7 +5116,6 @@ force_active:
   - __as__20TBoss6MagMotionTrackFRC20TBoss6MagMotionTrack
   - __as__14GoGoBallConfigFRC14GoGoBallConfig
   - __as__22ControllerInputContextFRC22ControllerInputContext
-  - copy_choice_search_block__FP22ChoiceSearchSelectionsPC22ChoiceSearchSelections
   - __as__14GuildCardEntryFRC14GuildCardEntry
   - copy_tombstone_spot__FP17TObjTombstoneSpotPC17TObjTombstoneSpot
   - __as__13TradeItemListFRC13TradeItemList
@@ -14854,7 +14850,7 @@ force_active:
   - spawn_ground_splash__13TBoss5GryphonFv
   - spawn_hamon_effects__17TObjEneDarkGunnerFllf
   - spawn_hit_effects__11TBoss6Type2Fv
-  - spawn_hit_particle_trio__FP3Vec
+  - spawn_hit_particle_trio__FPC3Vec
   - spawn_hit_particles__24TItemWeaponSectionIdCardFP3VecPC3Vec
   - spawn_impact_crater__12TBoss1DragonFP3Vec
   - spawn_item_follow_effect__FP7TObjectP11TItemWeaponll

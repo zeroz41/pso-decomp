@@ -236,11 +236,6 @@ TObjEneDubchik::~TObjEneDubchik() {
     delete saver;
 }
 
-// The model and texture files the loader opens (defined at the end of the file).
-inline const char *dubchik_bml_filename();
-inline const char *dubchik_v2_gvm_filename();
-inline const char *dubchik_gvm_filename();
-
 void TObjEneDubchik::load_resources() {
     SampledMotionPoints **t;
     NJS_OBJECT *nodes[3];
@@ -250,15 +245,15 @@ void TObjEneDubchik::load_resources() {
     NJS_OBJECT *mdl;
     NJS_OBJECT *n;
     if (TObjEneDD::check_v2_mode()) {
-        dubchik_resource = load_enemy_bml_resource_named(&bm_ene_dubchik_resource_descriptor, dubchik_bml_filename());
+        dubchik_resource = load_enemy_bml_resource_named(&bm_ene_dubchik_resource_descriptor, "bm_ene_dubchik_a.bml");
     } else {
         dubchik_resource = new BmlResource(5, &bm_ene_dubchik_resource_descriptor, 0, 0, NULL);
     }
     dubchik_texlist = dubchik_resource->models[1].texlist;
     if (TObjEneDD::check_v2_mode()) {
-        dubchik_variant_texlist = LoadPvmFileTls(dubchik_v2_gvm_filename());
+        dubchik_variant_texlist = LoadPvmFileTls("me2_y_me2_z_a.gvm");
     } else {
-        dubchik_variant_texlist = LoadPvmFileTls(dubchik_gvm_filename());
+        dubchik_variant_texlist = LoadPvmFileTls("me2_y_me2_z.gvm");
     }
     n = find_model_node(dubchik_resource->models[1].model, 23);
     n->sibling = NULL;
@@ -1155,21 +1150,4 @@ void TObjEneDubchik::update_dying() {
         set_actor_flags(ACTOR_FLAG_DEAD);
         queue_destruction();
     }
-}
-
-// The loader's file names are local statics of inline accessors, so the loader addresses each by its own
-// symbol (not through the unit's .rodata base). They follow the unit's other .rodata, so they are defined last.
-inline const char *dubchik_bml_filename() {
-    static const char bm_ene_dubchik_a_bml_filename[] = "bm_ene_dubchik_a.bml";
-    return bm_ene_dubchik_a_bml_filename;
-}
-
-inline const char *dubchik_v2_gvm_filename() {
-    static const char me2_y_me2_z_a_gvm_filename[] = "me2_y_me2_z_a.gvm";
-    return me2_y_me2_z_a_gvm_filename;
-}
-
-inline const char *dubchik_gvm_filename() {
-    static const char me2_y_me2_z_gvm_filename[] = "me2_y_me2_z.gvm";
-    return me2_y_me2_z_gvm_filename;
 }

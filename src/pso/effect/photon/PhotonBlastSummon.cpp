@@ -139,9 +139,6 @@ void TPhotonBase::begin_photon_summon_camera(s8 script) {
     camera_state = PHOTON_BLAST_SUMMON_CAMERA_SCRIPT;
 }
 
-#pragma push
-#pragma inline_depth(1)
-
 void TPhotonBase::update_camera_pose(f32 speed) {
     CameraParams parameters;
     approach_vector_fixed_distance(&camera_position, &camera_position_goal, &camera_position, 0.48f);
@@ -170,7 +167,7 @@ void spawn_photon_blast_opening_effects(s32 kind, s32 owner_id) {
     }
     effects = set->opening_effects;
     for (i = 0; i < count; i++) {
-        copy_effect_params(&effect, &effects[i]);
+        effect = effects[i];
         push_matrix_from(identity_matrix);
         rotate_matrix_y(0, owner->rotation.y);
         matrix_mult_vec(0, &effect.offset, &pos);
@@ -180,10 +177,6 @@ void spawn_photon_blast_opening_effects(s32 kind, s32 owner_id) {
         pos.z += owner->position.z;
         create_timed_particle_emitter(&pos, effect.effect_id, effect.delay, effect.duration);
     }
-}
-
-void copy_effect_params(PhotonOpeningEffect *dst, PhotonOpeningEffect *src) {
-    *dst = *src;
 }
 
 void publish_photon_blast_joint_origins(NJS_OBJECT *) {
@@ -197,8 +190,6 @@ void publish_photon_blast_joint_origins(NJS_OBJECT *) {
     }
     photon_blast_joint_index += 1;
 }
-
-#pragma pop
 
 void TPhotonBase::clear_photon_blast_joint_callback() {
     set_chunk_model_node_callback(0);

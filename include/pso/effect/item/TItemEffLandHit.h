@@ -7,18 +7,6 @@
 
 struct TItemEquipBase;
 
-// A Vec copied as three words.
-struct HitPositionWords {
-    s32 x;
-    s32 y;
-    s32 z;
-};
-
-union HitPosition {
-    HitPositionWords w;
-    Vec f;
-};
-
 class TItem;
 class TItemWeapon;
 
@@ -42,7 +30,7 @@ public:
 
 void spawn_land_hit_effect(TObject *parent, TItem *item, Vec *start, Vec *end, s32 frames);
 // Three hit particles at pos, the last one 15 units lower.
-void spawn_hit_particle_trio(Vec *pos);
+void spawn_hit_particle_trio(const Vec *pos);
 // A weapon effect's wall-hit callback.
 void spawn_wall_hit_particles(s32 item_id, const Vec *pos, Vec *velocity);
 // The weapons' impact callback: hit particles where the shot ended.

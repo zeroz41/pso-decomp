@@ -78,23 +78,13 @@ void find_and_load_com_card(u32 serial) {
             break;
     }
     if (i < n) {
-        selected_guild_card_record.copy_com_card_entry(TLobby::get_com_card_entry(i));
+        selected_guild_card_record = *TLobby::get_com_card_entry(i);
     }
-}
-
-#pragma push
-#pragma inline_depth(1)
-
-GuildCardRecord *GuildCardRecord::copy_com_card_entry(GuildCardRecord *src) {
-    *this = *src;
-    return this;
 }
 
 GuildCardRecord *TLobby::get_com_card_entry(int a0) {
     return &com_card_entries[a0];
 }
-
-#pragma pop
 
 char *parse_csv_token(char *src, char *dst) {
     s32 i;

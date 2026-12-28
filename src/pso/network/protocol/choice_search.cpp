@@ -10,8 +10,6 @@
 #include "pso/ui/chat/TWindowSubSymbolChat.h"
 #include "pso/ui/window/TWindowSubComCard.h"
 
-#pragma push
-#pragma inline_depth(1)
 TRecvChoiceSearchOptions *choice_search_options;
 ChoiceSearchResultList *choice_search_results;
 
@@ -98,7 +96,7 @@ void rebuild_choice_search_selections(ChoiceSearchSelections *selections, TRecvC
     ChoiceSearchSelection *dst;
     ChoiceSearchOption *e;
     ChoiceSearchSelections tmp;
-    copy_choice_search_block(&tmp, selections);
+    tmp = *selections;
     clear_choice_search_selections(selections->entries);
     n = chr_select->header.flags;
     dst = selections->entries;
@@ -116,11 +114,6 @@ void rebuild_choice_search_selections(ChoiceSearchSelections *selections, TRecvC
     }
 }
 
-ChoiceSearchSelections *copy_choice_search_block(ChoiceSearchSelections *dest, const ChoiceSearchSelections *src) {
-    *dest = *src;
-    return dest;
-}
-
 void clear_choice_search_selections(ChoiceSearchSelection *arr) {
     s32 i;
     for (i = 0; i < 5; i++) {
@@ -129,8 +122,6 @@ void clear_choice_search_selections(ChoiceSearchSelection *arr) {
         arr++;
     }
 }
-
-#pragma pop
 
 void store_choice_search_results(ChoiceSearchResultList *results) {
     if (choice_search_results == NULL) {

@@ -464,21 +464,18 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     "pso/ui/frontend/TAdDialingSelectGC.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     # -inline on: these units inline their own small helpers and the compiler-made copies (operator=) into
     # their copy functions; TObject's flag helpers stay calls, since they are defined out of line
-    # (TOBJECT_OUT_OF_LINE_HELPERS). ChatShortcuts, TObjPlayerActions, TObjPlayerAccessors and
-    # TWindowDD_WordSelect are not deferred, and neither are TQuestListChallenge, TUdpSocket and
-    # TAdPlayerLoadGC_MemCard, which inline nothing
+    # (TOBJECT_OUT_OF_LINE_HELPERS). TObjPlayerAccessors and TWindowDD_WordSelect are not
+    # deferred, and neither are TQuestListChallenge, TUdpSocket and TAdPlayerLoadGC_MemCard, which inline nothing
     # (see the files built without deferred code generation below).
     "pso/map/TSetManager.cpp": {"cflags": _switch(cflags_pso, "-inline on")},
     "pso/quest/TQuestListChallenge.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
-    "pso/player/TObjPlayerActions.cpp": {"cflags": _switch(cflags_pso, "-inline on")},
+    # TObjPlayerActions: only for the PacketVelocityXZ copy inside the 6x4B and 6x4C packets' operator=.
+    "pso/player/TObjPlayerActions.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
     # Not deferred, except for the stretch the file turns on with `#pragma defer_codegen on`.
     "pso/player/TObjPlayerAccessors.cpp": {"cflags": _switch(cflags_pso, "-inline on")},
     "pso/ui/window/TWindowDD.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
-    "pso/ui/frontend/TAdSinglePlyChrSelectGC_Accessors.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
-    "pso/enemy/dubchik/TObjEneDubchik.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
     "pso/item/RelocatedFileRoot.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
     "pso/network/TUdpSocket.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
-    "pso/ui/chat/ChatShortcuts.cpp": {"cflags": _switch(cflags_pso, "-inline on")},
     "pso/ui/window/TObjResultWin.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     # -inline on, not deferred: copy_player_visual_record inlines the compiler-made disp_data_part2 operator=, while
     # ~TPlyDispConfig calls ~ActionPalette, which the file defines out of line after it.
@@ -486,10 +483,6 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     # -opt nolifetimes: TOTrapAncient01::render.
     "pso/object/trap/TOTrapAncient01.cpp": {"cflags": _switch(cflags_pso, "-opt nolifetimes")},
     "pso/enemy/flower/TObjEneRe2Flower_Render.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
-    "pso/boss/darkfalz/TObjDFDemo4.cpp": {"cflags": _switch(cflags_pso, "-inline deferred")},
-    # Inlining on: the ctor's three .rodata tables are local statics of inline helpers, addressed by symbol, not
-    # pooled.
-    "pso/boss/olgaflow/TBoss6Demo11_TYPE1_DEAD.cpp": {"cflags": _switch(cflags_pso, "-inline deferred")},
     # -opt noloop: receive_physical_attack.
     "pso/object/base/TObjAction.cpp": {"cflags": _switch(cflags_pso, "-opt noloop")},
     # Not deferred, like the files built without deferred code generation below.
@@ -582,8 +575,6 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     "pso/ui/charcreate/TObjCMHexTile.cpp": {"cflags": _switch(cflags_pso, "-opt nolifetimes")},
     # -opt nolifetimes: start_part_move.
     "pso/ui/chat/TWindowSubSymbolChatPartsSet.cpp": {"cflags": _switch(cflags_pso, "-opt nolifetimes")},
-    # -opt nopropagation: spawn_hit_particle_trio.
-    "pso/effect/item/TItemEffLandHit.cpp": {"cflags": _switch(cflags_pso, "-opt nopropagation")},
     # -opt nopropagation: TObjSeabedSuisoBrakable::load_resources.
     "pso/object/seabed/TObjSeabedSuisoBrakable.cpp": {"cflags": _switch(cflags_pso, "-opt nopropagation")},
     # -opt nopropagation: TEF_LensFlare::render.

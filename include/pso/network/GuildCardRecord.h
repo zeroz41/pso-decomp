@@ -24,7 +24,6 @@ struct GuildCardRecord {
     char *get_ship_name();
     char *get_team_name();
     char *get_sub_disp_ptr();
-    GuildCardRecord *copy_com_card_entry(GuildCardRecord *src);
 };
 
 // The com-card record picked in the com-card or choice-search windows (load_selected_guild_card_record).

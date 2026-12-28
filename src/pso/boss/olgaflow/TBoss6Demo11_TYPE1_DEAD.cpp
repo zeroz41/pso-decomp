@@ -29,23 +29,14 @@ TBoss6Demo11_TYPE1_DEAD *TBoss6Demo11_TYPE1_DEAD::create(TBoss6PlotFalz *plot, c
     return new TBoss6Demo11_TYPE1_DEAD(plot, target);
 }
 
-inline const ModelNodePositionEntry *dead_effect_nodes() {
-    static const ModelNodePositionEntry boss6_demo11_dead_effect_nodes[] = {
-        { 0, { 0.0f, 0.0f, 0.0f } },  { 4, { 0.0f, 0.0f, 0.0f } },  { 6, { 0.0f, 0.0f, 0.0f } },
-        { 25, { 0.0f, 0.0f, 0.0f } }, { 49, { 0.0f, 0.0f, 0.0f } }, { -1, { 0.0f, 0.0f, 0.0f } },
-    };
-    return boss6_demo11_dead_effect_nodes;
-}
+static const ModelNodePositionEntry boss6_demo11_dead_effect_nodes[] = {
+    { 0, { 0.0f, 0.0f, 0.0f } },  { 4, { 0.0f, 0.0f, 0.0f } },  { 6, { 0.0f, 0.0f, 0.0f } },
+    { 25, { 0.0f, 0.0f, 0.0f } }, { 49, { 0.0f, 0.0f, 0.0f } }, { -1, { 0.0f, 0.0f, 0.0f } },
+};
 
-inline const Angle3 *dead_camera_angles() {
-    static const Angle3 boss6_demo11_dead_camera_angles = { 0, 0, 0 };
-    return &boss6_demo11_dead_camera_angles;
-}
+static const Angle3 boss6_demo11_dead_camera_angles = { 0, 0, 0 };
 
-inline const CameraPlayback *dead_camera_playback() {
-    static const CameraPlayback boss6_demo11_dead_camera_playback = { 1, 0, 0, 0.0f, 0.7f };
-    return &boss6_demo11_dead_camera_playback;
-}
+static const CameraPlayback boss6_demo11_dead_camera_playback = { 1, 0, 0, 0.0f, 0.7f };
 
 TBoss6Demo11_TYPE1_DEAD::TBoss6Demo11_TYPE1_DEAD(TBoss6PlotFalz *plot, const Vec *) : TObject(plot) {
     u32 model_id;
@@ -61,11 +52,11 @@ TBoss6Demo11_TYPE1_DEAD::TBoss6Demo11_TYPE1_DEAD(TBoss6PlotFalz *plot, const Vec
         parts[i].texture = get_bml_texlist(resource, model_id);
         parts[i].motion = get_bml_motion(resource, death_motion_indices[i]);
     }
-    node_effect = ModelNodePositionCapture::create(dead_effect_nodes(), effect_points);
+    node_effect = ModelNodePositionCapture::create(boss6_demo11_dead_effect_nodes, effect_points);
     emitter = NULL;
     activate_camera_mode(CAMERA_MODE_SCRIPTED);
-    set_scripted_camera_origin(&position, &position, dead_camera_angles());
-    dead_camera_playback()->play(ANGLE_DEGREES(92));
+    set_scripted_camera_origin(&position, &position, &boss6_demo11_dead_camera_angles);
+    boss6_demo11_dead_camera_playback.play(ANGLE_DEGREES(92));
     frame = 0.0f;
     timer = 0;
 }

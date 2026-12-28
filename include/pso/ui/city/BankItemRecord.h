@@ -30,4 +30,11 @@ s32 item_code_greater(BankItemRecord *a, BankItemRecord *b);
 s32 item_type_greater(BankItemRecord *a, BankItemRecord *b);
 s32 item_class_greater(BankItemRecord *a, BankItemRecord *b);
 
+inline BankItemRecord &BankItemRecord::operator=(BankItemRecord &src) {
+    item.copy_from(&src.item);
+    amount = src.amount;
+    used = src.used;
+    return *this;
+}
+
 #endif

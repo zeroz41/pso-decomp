@@ -309,4 +309,26 @@ inline GuildCardSaveData *TAdSinglePlyChrSelectGC::get_state() {
     return guild_card_save_payload;
 }
 
+// CodeWarrior: the original calls GuildCardEntry's generated constructor, which placement new reaches only past a null check.
+#ifdef __MWERKS__
+extern "C" {
+
+// The generated GuildCardEntry constructor (emitted in TWindowSubComCard_CardSlots.cpp).
+void *__ct__14GuildCardEntryFv(void *card);
+}
+
+inline void *TAdSinglePlyChrSelectGC::init_guild_card_tag() {
+    __ct__14GuildCardEntryFv(this);
+    return this;
+}
+#else
+#include <new>
+#include "pso/player/GuildCardEntry.h"
+
+inline void *TAdSinglePlyChrSelectGC::init_guild_card_tag() {
+    new (this) GuildCardEntry;
+    return this;
+}
+#endif
+
 #endif

@@ -2,6 +2,7 @@
 #define PSO_ITEM_TITEMDATA_H
 
 #include "types.h"
+#include "pso/item/ItemType.h"
 #include "pso/item/WeaponAttribute.h"
 #include "pso/item/item_pmt.h"
 #include "pso/player/PlayerStats.h"
@@ -170,5 +171,9 @@ LAYOUT_ASSERT(ItemDataExtensionOffset, offsetof(TItemData, data2) == 0x10);
 struct ItemIconIndexTable {
     s32 w[19];
 };
+
+inline s32 TItemData::is_unit() {
+    return data1.data_u8[0] == ITEM_TYPE_ARMOR && data1.data_u8[1] == ARMOR_GROUP_UNIT;
+}
 
 #endif

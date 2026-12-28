@@ -5,6 +5,7 @@
 #include "pso/macros.h"
 #include "pso/network/protocol/protocol.h"
 
+#include "pso/item/ItemFlags.h"
 #include "pso/item/TItemData.h"
 
 class TPlyInventoryItem {
@@ -40,5 +41,16 @@ public:
     u8 m_language;
     TPlyInventoryItem m_items[30];
 };
+
+inline void TPlyInventoryItem::clear() {
+    m_present[0] = 0;
+    m_present[1] = -1;
+    m_flags = 0;
+    m_data.init();
+}
+
+inline void TPlyInventoryItem::clear_equipped() {
+    m_flags &= ~ITEM_FLAG_EQUIPPED;
+}
 
 #endif

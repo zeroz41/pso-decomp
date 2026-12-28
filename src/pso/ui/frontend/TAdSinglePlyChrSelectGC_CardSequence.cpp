@@ -15,6 +15,7 @@
 #include "pso/system/save/CharacterFile.h"
 #include "pso/player/PlayerCharacterRecord.h"
 #include "pso/player/TPlyCharData.h"
+#include "pso/player/TPlyCharDataInlines.h"
 #include "types.h"
 #include "pso/system/ControllerInput.h"
 #include <ginja/gjSystem.h>
@@ -189,8 +190,8 @@ s32 load_and_verify_character_save(char *serial_number, char *access_key) {
     saved = data->checksum;
     data->checksum = 0;
     res = calc_crc32_bitwise(data, sizeof(Pso3CharacterFile));
-    strncpy(serial_number, data->tail.serial_number, sizeof(data->tail.serial_number));
-    strncpy(access_key, data->tail.access_key, sizeof(data->tail.access_key));
+    strncpy(serial_number, data->serial_number, sizeof(data->serial_number));
+    strncpy(access_key, data->access_key, sizeof(data->access_key));
     safe_free(data);
     safe_free(buf);
     return (u8)(saved == res);
@@ -1371,8 +1372,6 @@ CardSlotSummary *get_secondary_slot_summary(u32 i) {
     return &card_slot_summary;
 }
 
-#pragma inline_depth(1)
-
 TPlyCharData *TAdSinglePlyChrSelectGC::get_entry(int i) {
     if (secondary_card_character_save_buffer->is_entry_valid(i)) {
         return &secondary_card_character_save_buffer->slots[i].chardata;
@@ -1413,7 +1412,7 @@ void TAdSinglePlyChrSelectGC::copy_chr_slots_from_request() {
 void copy_selected_characters(const CharacterSelectionRequest *request) {
     s32 i;
     if (request->count <= ARRAY_COUNT(request->card_slots)) {
-        copy_character_selection_request(&chr_select_request_buffer, request);
+        chr_select_request_buffer = *request;
         for (i = 0; i < ARRAY_COUNT(chr_select_buffer_ptr_table.char_data); i++) {
             memset(chr_select_buffer_ptr_table.char_data[i], 0, sizeof(*chr_select_buffer_ptr_table.char_data[i]));
             memset(chr_select_buffer_ptr_table.records[i], 0, sizeof(*chr_select_buffer_ptr_table.records[i]));
@@ -1430,10 +1429,6 @@ void copy_selected_characters(const CharacterSelectionRequest *request) {
             }
         }
     }
-}
-
-void copy_character_selection_request(CharacterSelectionRequest *destination, const CharacterSelectionRequest *source) {
-    *destination = *source;
 }
 
 s32 TAdSinglePlyChrSelectGC::load_chr_select_slot() {

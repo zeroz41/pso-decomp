@@ -4502,11 +4502,12 @@ pso/player/TPlyOnCountOver.cpp:
 pso/player/TObjPlayerActions.cpp:
 	.text       start:0x801C73EC end:0x801D2E20
 	.rodata     start:0x80447128 end:0x80447150
-	.data       start:0x804C4020 end:0x804C43E8
+	.data       start:0x804C4020 end:0x804C43C0
 	.sdata2     start:0x805DC360 end:0x805DC3B8
 
 pso/player/PlayerAttackController.cpp:
 	.text       start:0x801D2E20 end:0x801D34E0
+	.data       start:0x804C43C0 end:0x804C43E8
 	.sdata2     start:0x805DC3B8 end:0x805DC3C8
 
 pso/player/ZeroedGlobalObject.cpp:
@@ -4729,16 +4730,13 @@ pso/ui/hud/TRaderMapCore.cpp:
 	.sdata2     start:0x805DC528 end:0x805DC5B8
 
 pso/ui/frontend/TAdSinglePlyChrSelectGC_CardSequence.cpp:
-	.text       start:0x801FBA48 end:0x80202A68
+	.text       start:0x801FBA48 end:0x80203284
 	.ctors      start:0x80433F9C end:0x80433FA0
 	.rodata     start:0x8044A7D0 end:0x8044A7E8
 	.data       start:0x804C88C0 end:0x804C8B08
 	.bss        start:0x805137C8 end:0x80513920
 	.sbss       start:0x805D5F58 end:0x805D5FC0
 	.sdata2     start:0x805DC5B8 end:0x805DC5CC
-
-pso/ui/frontend/TAdSinglePlyChrSelectGC_Accessors.cpp:
-	.text       start:0x80202A68 end:0x80203284
 
 pso/quest/challenge/ChallengeTaskQuery.cpp:
 	.text       start:0x80203284 end:0x802032AC

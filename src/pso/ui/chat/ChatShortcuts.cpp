@@ -15,8 +15,54 @@
 #include "pso/network/client_id.h"
 #include "pso/ui/chat/ChatShortcuts.h"
 
-char *get_chat_shortcut_text(s32 *text) {
-    return (char *)text;
+ChatShortcut *get_chat_shortcut(s32 index) {
+    CharacterSaveRecord *record = get_character_save_record(0xFFFF);
+    ChatShortcut *shortcuts = record->chat_shortcuts;
+    return &shortcuts[index];
+}
+
+s32 is_chat_shortcut_set(s32 index) {
+    if (get_chat_shortcut(index)->value != CHAT_SHORTCUT_KIND_NONE) {
+        return 1;
+    }
+    return 0;
+}
+
+ChatShortcut *store_chat_shortcut(s32 index, const ChatShortcut *src) {
+    return &(*get_chat_shortcut(index) = *src);
+}
+
+void clear_chat_shortcut(s32 i) {
+    void **p = ((void **)get_chat_shortcut(i));
+    *p = 0;
+}
+
+void send_chat_shortcut(s32 index) {
+    chat_accept_submission(get_chat_shortcut(index));
+}
+
+s32 chat_accept_submission(ChatShortcut *submission) {
+    if (!TWindowCtrl::is_submit_cooldown_clear()) {
+        return 0;
+    }
+    TWindowCtrl::start_submit_cooldown();
+    chat_dispatch_accepted_result(submission);
+    return 1;
+}
+
+void chat_dispatch_accepted_result(ChatShortcut *submission) {
+    switch (submission->value) {
+    case CHAT_SHORTCUT_KIND_TEXT:
+        submit_chat_text(submission->body.text);
+        return;
+    case CHAT_SHORTCUT_KIND_WORD_SELECT:
+        G_WordSelect_6x74::send_message(&submission->body.message);
+        return;
+    case CHAT_SHORTCUT_KIND_SYMBOL_CHAT:
+        send_selected_symbol_chat(&submission->body.symbol_chat_preset);
+    case CHAT_SHORTCUT_KIND_NONE:
+        return;
+    }
 }
 
 void submit_chat_text(char *text) {
@@ -33,63 +79,6 @@ void submit_chat_text(char *text) {
     }
 }
 
-void chat_dispatch_accepted_result(ChatShortcut *submission) {
-    switch (submission->kind.value) {
-    case CHAT_SHORTCUT_KIND_TEXT:
-        submit_chat_text(submission->body.text);
-        return;
-    case CHAT_SHORTCUT_KIND_WORD_SELECT:
-        G_WordSelect_6x74::send_message(&submission->body.message);
-        return;
-    case CHAT_SHORTCUT_KIND_SYMBOL_CHAT:
-        send_selected_symbol_chat(&submission->body.symbol_chat_preset);
-    case CHAT_SHORTCUT_KIND_NONE:
-        return;
-    }
-}
-
-s32 chat_accept_submission(ChatShortcut *submission) {
-    if (!TWindowCtrl::is_submit_cooldown_clear()) {
-        return 0;
-    }
-    TWindowCtrl::start_submit_cooldown();
-    chat_dispatch_accepted_result(submission);
-    return 1;
-}
-
-void send_chat_shortcut(s32 index) {
-    chat_accept_submission(get_chat_shortcut(index));
-}
-
-void clear_chat_shortcut(s32 i) {
-    void **p = ((void **)get_chat_shortcut(i));
-    *p = 0;
-}
-
-ChatShortcut *store_chat_shortcut(s32 index, const ChatShortcut *src) {
-    return &(*get_chat_shortcut(index) = *src);
-}
-
-ChatShortcut &ChatShortcut::operator=(const ChatShortcut &src) {
-    kind = src.kind;
-    body = src.body;
-    return *this;
-}
-
-ChatShortcutKind &ChatShortcutKind::operator=(const ChatShortcutKind &src) {
-    value = src.value;
-    return *this;
-}
-
-s32 is_chat_shortcut_set(s32 index) {
-    if (get_chat_shortcut(index)->kind.value != CHAT_SHORTCUT_KIND_NONE) {
-        return 1;
-    }
-    return 0;
-}
-
-ChatShortcut *get_chat_shortcut(s32 index) {
-    CharacterSaveRecord *record = get_character_save_record(0xFFFF);
-    ChatShortcut *shortcuts = record->chat_shortcuts;
-    return &shortcuts[index];
+char *get_chat_shortcut_text(s32 *text) {
+    return (char *)text;
 }

@@ -182,14 +182,14 @@ void TWindowChat::render() {}
 
 void TWindowChat::open_next_input_window() {
     if (flags & 2) {
-        result->kind.value = CHAT_SHORTCUT_KIND_TEXT;
+        result->value = CHAT_SHORTCUT_KIND_TEXT;
         copy_vec2(composer->target_position, get_window_layout_position(183));
         composer->tween_ticks = 3;
         return;
     }
     switch (static_cast<s8>(inputMode)) {
     case INPUT_MODE_KEYBOARD:
-        result->kind.value = CHAT_SHORTCUT_KIND_TEXT;
+        result->value = CHAT_SHORTCUT_KIND_TEXT;
         softKeyboard = new TWindowKeyBoardSoft(composer, local_client_id);
         softKeyboard->set_flag60_bit1();
         copy_vec2(composer->target_position, get_window_layout_position(184));
@@ -198,14 +198,14 @@ void TWindowChat::open_next_input_window() {
         return;
     case INPUT_MODE_WORD_SELECT: {
         composer->reset_input();
-        result->kind.value = CHAT_SHORTCUT_KIND_WORD_SELECT;
+        result->value = CHAT_SHORTCUT_KIND_WORD_SELECT;
         wordSelectWindow = new TWindowDD(this, &result->body.message);
         hardKeyboard->reset_status_text();
         return;
     }
     case INPUT_MODE_SYMBOL_CHAT:
         composer->reset_input();
-        result->kind.value = CHAT_SHORTCUT_KIND_SYMBOL_CHAT;
+        result->value = CHAT_SHORTCUT_KIND_SYMBOL_CHAT;
         symbolChatWindow = new TWindowChatSymbolCtrl(this);
         hardKeyboard->reset_status_text();
         return;
@@ -414,7 +414,7 @@ s32 TWindowChat::submit_keyboard_input() {
     this->set_active_flag();
     if (composer->get_flag() != 0) {
         *this->result = *get_chat_shortcut((s8)composer->get_active_chat_shortcut());
-        if ((this->result->kind.value == CHAT_SHORTCUT_KIND_SYMBOL_CHAT) && !this->is_mode_bit6()) {
+        if ((this->result->value == CHAT_SHORTCUT_KIND_SYMBOL_CHAT) && !this->is_mode_bit6()) {
             open_symbol_chat(&this->result->body.symbol_chat_preset)->update_selected_symbol();
         }
     } else {

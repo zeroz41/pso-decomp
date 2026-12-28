@@ -627,7 +627,8 @@ void TBoss6Type1::advance_animations() {
                 a->blend = 0.0f;
         }
     }
-    a = &motion_state.part_motions[*(const s32 *)&boss6_type1_main_anim_index];
+    const s32 &main = boss6_type1_main_anim_index;
+    a = &motion_state.part_motions[main];
     len = a->motion->nbFrame;
     a->frame += a->speed;
     switch (this->motion_state.motion_mode) {

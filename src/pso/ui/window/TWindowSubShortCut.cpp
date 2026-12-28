@@ -218,7 +218,7 @@ TWindowMenu *TWindowSubShortCut::open_menu() {
     list = create_titled_window_menu_default(get_window_layout_position(116), 2,
                                              TWindowSubStatusDisp::get_message_10(TEXT_MENU_REGISTER_TITLE));
     list->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_REGISTER), 6, STATE_REGISTER);
-    if (chat_shortcut->kind.value != CHAT_SHORTCUT_KIND_NONE) {
+    if (chat_shortcut->value != CHAT_SHORTCUT_KIND_NONE) {
         list->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_DELETE), 6, STATE_DELETE);
     } else {
         list->add_gray_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_DELETE), 6, STATE_DELETE);

@@ -465,7 +465,7 @@ TechniqueParams *calc_technique_parameters(int technique, s32 level, u16 client)
 
 void TTecCtrl::render() {}
 
-void launch_technique(s32 tech, s32 level, TObjPlayer *pl) {
+void launch_technique(int tech, s32 level, TObjPlayer *pl) {
     Vec aim;
     Vec hand;
     Vec ofs;

@@ -1468,7 +1468,6 @@ pso/ui/frontend/TAdSinglePlyChrSelectGC.cpp
 pso/ui/frontend/TAdSinglePlyChrSelectGC_GlobalState.cpp
 pso/player/TPlayerSonar.cpp
 pso/ui/frontend/TAdSinglePlyChrSelectGC_CardSequence.cpp
-pso/ui/frontend/TAdSinglePlyChrSelectGC_Accessors.cpp
 pso/ui/city/BankItemRecord.cpp
 pso/ui/frontend/CardFileAccess.cpp
 pso/ui/charcreate/CharacterLoadBuffer.cpp

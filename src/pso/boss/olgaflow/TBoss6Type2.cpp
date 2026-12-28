@@ -770,7 +770,8 @@ void TBoss6Type2::update_motion_tracks() {
     f32 lim;
 
     for (i = 0; i < *(const s32 *)&motion_track_count; i++) {
-        if (i != *(const s32 *)&main_motion_track) {
+        const s32 &main = main_motion_track;
+        if (i != main) {
             e = &motion_state.motion_tracks[i];
             n = (f32)e->motion->nbFrame;
             e->frame += e->speed;
@@ -784,7 +785,8 @@ void TBoss6Type2::update_motion_tracks() {
             }
         }
     }
-    e = &motion_state.motion_tracks[*(const s32 *)&main_motion_track];
+    const s32 &main = main_motion_track;
+    e = &motion_state.motion_tracks[main];
     n = (f32)e->motion->nbFrame;
     e->frame += e->speed;
     switch (motion_state.motion_mode) {

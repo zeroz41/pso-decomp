@@ -4046,27 +4046,20 @@ void TBoss7DeRolLeC::save_joint_polygons() {
     }
 }
 
-#pragma push
-#pragma opt_propagation off
-#pragma opt_lifetimes off
-
 void TBoss7DeRolLeC::spawn_crawfish_child(s16 slot, const Vec *position, Angle3 *angle, s32 flags) {
     EnemyPlacement set;
     u16 id;
     TObject *child;
     if (crawfish_parent != NULL && slot > 0) {
         u16 base_id = this->get_entity_id();
-        CrawfishSlotOffset offset;
-        offset.value = slot;
-        offset.value += 11;
-        offset.value = (s16)offset.value;
-        id = offset.value + base_id;
+        slot += 11;
+        id = slot + base_id;
         for (child = crawfish_parent->m_down; child != NULL; child = child->m_next) {
             if (id == ((TObjBase *)child)->get_entity_id()) {
                 return;
             }
         }
-        set.enemy_index = set_index + offset.value;
+        set.enemy_index = set_index + slot;
         set.child_count = 1;
         set.floor = 0;
         set.id = id;
@@ -4090,8 +4083,6 @@ void TBoss7DeRolLeC::spawn_crawfish_child(s16 slot, const Vec *position, Angle3 
         new TBoss7Crawfish(crawfish_parent, &set);
     }
 }
-
-#pragma pop
 
 s16 TBoss7DeRolLeC::find_free_crawfish_slot() {
     u8 used[36];
