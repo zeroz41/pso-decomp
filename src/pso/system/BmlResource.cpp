@@ -838,3 +838,7 @@ NJS_MOTION *get_bml_motion(BmlResource *resource, s32 index) {
 s32 is_bml_loaded(BmlResource *resource) {
     return (resource->flags & 0x400) != 0;
 }
+
+s32 BmlResource::get_arena_offset() {
+    return arena_offset;
+}

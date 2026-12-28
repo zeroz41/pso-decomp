@@ -21,4 +21,8 @@ public:
     static const char *name;
 };
 
+inline TBoss1DragonColli_C *TBoss1DragonColli::get_object(s32 index) {
+    return this->objects[index];
+}
+
 #endif

@@ -106,7 +106,3 @@ void TChCrTagInformation::draw_char_info_sprites() {
     vec2f k = { 599.0f, 280.0f };
     draw_ui_sprite_scaled(0x40, &k, &js, -1.8125f, alpha);
 }
-
-char_select_input_mode_id TChCrCharSelect::get_input_mode() {
-    return input_mode;
-}

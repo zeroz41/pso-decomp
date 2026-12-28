@@ -42,7 +42,6 @@
 #include "pso/ui/font/MenuFontGlyphs.h"
 #include "pso/ui/charcreate/TObjCMHexTile.h"
 #include "pso/ui/charcreate/TCMCharacter.h"
-#include "pso/ui/charcreate/FigureRotationReset.h"
 #include "ArrayCount.h"
 #include "fused.h"
 #include "pso/player/SectionId.h"

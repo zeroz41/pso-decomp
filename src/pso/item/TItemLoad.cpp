@@ -20,6 +20,7 @@
 #include "pso/weapon/TItemAttacker.h"
 #include "pso/render/ScreenSpriteDraw.h"
 #include "ArrayCount.h"
+#include "pso/item/TItemBuff.h"
 
 const char *item_model_names[15] = { "gun_bullet.gj",       "armor_scan.gj",       "ixm_box01.gj",
                                      "ixm_box02.gj",        "ixm_box03.gj",        "ixm_box04.gj",

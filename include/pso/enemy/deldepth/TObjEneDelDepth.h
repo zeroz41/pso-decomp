@@ -191,4 +191,17 @@ struct TObjEneDelDepth : public TObjEnemy {
 };
 
 LAYOUT_ASSERT(TObjEneDelDepth_size, sizeof(TObjEneDelDepth) == 0x434);
+
+inline int TObjEneDelDepth::get_flag_bit4() {
+    return (this->actorFlags & 0x10) != 0;
+}
+
+inline f32 TObjEneDelDepth::get_bomb_speed() {
+    return bombSpeed;
+}
+
+inline BmlResource *TObjEneDelDepth::get_data() {
+    return shared_resource;
+}
+
 #endif

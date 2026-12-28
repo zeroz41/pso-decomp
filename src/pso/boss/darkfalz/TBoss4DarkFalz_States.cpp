@@ -517,18 +517,6 @@ int TBoss4DarkFalz::is_floor_leader() {
     return this->not_floor_leader == 0;
 }
 
-TBoss4Type1 *TBoss4DarkFalz::get_instance() {
-    return type1_instance;
-}
-
-TBoss4Type2 *TBoss4DarkFalz::get_type2_instance() {
-    return type2_instance;
-}
-
-TBoss4Type3 *TBoss4DarkFalz::get_type3_instance() {
-    return type3_instance;
-}
-
 // clang-format off
 TBoss4DarkFalzState dark_falz_state_table[16] = {
     { "EDITOR", 0, 0, &TBoss4DarkFalz::update_leader_editor, 0 },

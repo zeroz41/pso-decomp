@@ -1,4 +1,3 @@
-#include "pso/enemy/berura/BeruraData.h"
 #include "pso/system/memory.h"
 #include "pso/render/StripBufferPair.h"
 #include "pso/system/EnemyBmlResource.h"
@@ -60,6 +59,29 @@
 #include "ArrayCount.h"
 #include "pso/enemy/EnemyStateEvent.h"
 #include "pso/enemy/EnemyRtIndex.h"
+
+// The berura enemy's constant tables.
+
+static const s32 berura_attack_param_ids[2] = {
+    14,
+    19,
+};
+
+static const s32 re7_berura_stats_param_rows[2] = {
+    0,
+    0,
+};
+
+static const s32 re7_berura_attack_param_rows[2] = {
+    0,
+    1,
+};
+
+static const s32 re7_berura_resistance_param_rows[2] = {
+    0,
+    0,
+};
+
 extern "C" {
 player_stats *re7_berura_stats_params[1];
 ActorParamBlock *re7_berura_resistance_params[1];

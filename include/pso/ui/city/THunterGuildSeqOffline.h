@@ -93,8 +93,6 @@ void set_quest_exit_callback(s32 quest_exit_callback);
 void set_quest_success_callback(s32 quest_success_callback);
 
 // Nonzero while a THunterGuildSeqOnline (client or server side) or a THunterGuildSeqOffline runs for the client.
-s32 get_online_client_instance(s32 client_id);
-s32 get_online_server_instance(s32 client_id);
 s32 get_offline_instance(s32 client_id);
 s32 is_near_designated_player(void);
 

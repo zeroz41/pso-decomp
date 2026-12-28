@@ -41,7 +41,7 @@
 #include "pso/ui/window/TWindowSubComCard.h"
 #include "pso/ui/chat/TWindowSubSymbolChat.h"
 #include "pso/ui/chat/SymbolChatPreset.h"
-#include "pso/quest/challenge/ChallengeTaskQuery.h"
+#include "pso/quest/challenge/TChallenge.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/TLanguage.h"
 #include "pso/ui/Language.h"
@@ -70,10 +70,6 @@
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
 #include "pso/system/TextGroup.h"
-
-s32 get_map_direction_option(s32 client_id) {
-    return test_card_flag(client_id, 1);
-}
 
 void draw_ginja_box_tree(NJS_OBJECT *node) {
     u32 flags;

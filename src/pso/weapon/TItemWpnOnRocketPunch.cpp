@@ -186,5 +186,3 @@ void s_rank_punch_hit_effect(TObject *layer, TItemEquipBase *weapon, u16 target_
     }
     spawn_particle_effect(&o->bodies[body].center, 69);
 }
-
-void debug_weapon_attack_hook(void) {}

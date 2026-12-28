@@ -128,7 +128,6 @@
 #include "pso/weapon/TItemWeaponNeisClaw.h"
 #include "pso/weapon/TItemWeaponRikasClaw.h"
 #include "pso/weapon/TItemWeaponSRankKnuckle.h"
-#include "pso/item/ItemChunkBuffers.h"
 #include "pso/item/LoadUnloadSet.h"
 #include "pso/item/TItemBuff.h"
 #include "pso/item/item_pmt.h"
@@ -1240,12 +1239,4 @@ s32 get_item_data(const TItemData *item) {
         return get_item_icon_index(item);
     }
     return 0;
-}
-
-int get_sync_counter(u16 index) {
-    return item_sync_counter_table[index];
-}
-
-void set_boss_buf_entry(int value, u16 index) {
-    item_sync_counter_table[index] = value;
 }

@@ -99,6 +99,11 @@ struct MultiChgGameModePositions {
 };
 
 extern s32 multi_chr_select_state;
+
+inline void reset_multi_chr_select_state() {
+    multi_chr_select_state = 0;
+}
+
 // The scene before the current one: TAdMultiChgGameModeGC::save_previous_scene copies it from current_game_mode_scene.
 extern game_mode_scene_id previous_game_mode_scene;
 

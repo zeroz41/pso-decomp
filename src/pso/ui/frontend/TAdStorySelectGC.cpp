@@ -7,7 +7,7 @@
 #include "pso/ui/frontend/TAdStorySelectGC.h"
 #include "pso/ui/frontend/TAdDrawLineCtrl.h"
 #include "pso/ui/keyboard/KeyBoardMenu.h"
-#include "pso/ui/frontend/MultiChrSelectSlot.h"
+#include "pso/ui/frontend/TAdMultiPlyChrSelectGC.h"
 #include "pso/object/lobby/TObjPathObj.h"
 
 #include "types.h"

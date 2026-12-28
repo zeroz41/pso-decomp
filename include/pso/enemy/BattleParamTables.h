@@ -37,7 +37,6 @@ void clock_bar_on_floor_free_stub(void);
 void reset_clock_bar_pulse(void);
 void alloc_battle_param_tables(void);
 s32 default_clock_offset_frames(void);
-char *get_shared_text_buffer(void);
 void load_battle_param_entry(void);
 
 // The one-argument getters read the current difficulty's tables (get_battle_param_* with battle_parameter_difficulty).

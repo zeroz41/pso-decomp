@@ -36,4 +36,8 @@ public:
 
 LAYOUT_ASSERT(TWindowItemString_size, sizeof(TWindowItemString) == 0x2C);
 
+inline char *TWindowItemString::get_text() {
+    return text;
+}
+
 #endif

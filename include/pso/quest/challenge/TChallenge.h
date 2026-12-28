@@ -60,5 +60,11 @@ struct ChallengeModeLabels {
 };
 
 extern TChallenge *challenge_task;
+
+// 1 while the challenge task is in its running state (2).
+inline s32 is_challenge_task_running(void) {
+    return challenge_task != NULL && challenge_task->state == 2;
+}
+
 extern ChallengeModeLabels challenge_mode_label_table;
 #endif

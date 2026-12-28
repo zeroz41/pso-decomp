@@ -17,6 +17,101 @@
 #include "ArrayCount.h"
 #include "pso/system/Difficulty.h"
 #include "pso/item/ItemType.h"
+#include "pso/player/SectionId.h"
+
+// inferred: a data-only unit. ShopWeaponStock reaches each table with its own lis/addi while it
+// reaches its own .bss off one shared base, so the tables were not defined in that file.
+
+const ShopWeaponCode shop_weapon_group_subtype_table[72] = {
+    { WEAPON_GROUP_SABER, 0 },
+    { WEAPON_GROUP_SABER, 1 },
+    { WEAPON_GROUP_SABER, 2 },
+    { WEAPON_GROUP_SABER, 3 },
+    { WEAPON_GROUP_SABER, 4 },
+    { WEAPON_GROUP_DAGGER, 0 },
+    { WEAPON_GROUP_DAGGER, 1 },
+    { WEAPON_GROUP_DAGGER, 2 },
+    { WEAPON_GROUP_DAGGER, 3 },
+    { WEAPON_GROUP_DAGGER, 4 },
+    { WEAPON_GROUP_SWORD, 0 },
+    { WEAPON_GROUP_SWORD, 1 },
+    { WEAPON_GROUP_SWORD, 2 },
+    { WEAPON_GROUP_SWORD, 3 },
+    { WEAPON_GROUP_SWORD, 4 },
+    { WEAPON_GROUP_SLICER, 0 },
+    { WEAPON_GROUP_SLICER, 1 },
+    { WEAPON_GROUP_SLICER, 2 },
+    { WEAPON_GROUP_SLICER, 3 },
+    { WEAPON_GROUP_SLICER, 4 },
+    { WEAPON_GROUP_PARTISAN, 0 },
+    { WEAPON_GROUP_PARTISAN, 1 },
+    { WEAPON_GROUP_PARTISAN, 2 },
+    { WEAPON_GROUP_PARTISAN, 3 },
+    { WEAPON_GROUP_PARTISAN, 4 },
+    { WEAPON_GROUP_HANDGUN, 0 },
+    { WEAPON_GROUP_HANDGUN, 1 },
+    { WEAPON_GROUP_HANDGUN, 2 },
+    { WEAPON_GROUP_HANDGUN, 3 },
+    { WEAPON_GROUP_HANDGUN, 4 },
+    { WEAPON_GROUP_RIFLE, 0 },
+    { WEAPON_GROUP_RIFLE, 1 },
+    { WEAPON_GROUP_RIFLE, 2 },
+    { WEAPON_GROUP_RIFLE, 3 },
+    { WEAPON_GROUP_RIFLE, 4 },
+    { WEAPON_GROUP_MECHGUN, 0 },
+    { WEAPON_GROUP_MECHGUN, 1 },
+    { WEAPON_GROUP_MECHGUN, 2 },
+    { WEAPON_GROUP_MECHGUN, 3 },
+    { WEAPON_GROUP_MECHGUN, 4 },
+    { WEAPON_GROUP_SHOT, 0 },
+    { WEAPON_GROUP_SHOT, 1 },
+    { WEAPON_GROUP_SHOT, 2 },
+    { WEAPON_GROUP_SHOT, 3 },
+    { WEAPON_GROUP_SHOT, 4 },
+    { WEAPON_GROUP_CANE, 0 },
+    { WEAPON_GROUP_CANE, 1 },
+    { WEAPON_GROUP_CANE, 2 },
+    { WEAPON_GROUP_CANE, 3 },
+    { WEAPON_GROUP_ROD, 0 },
+    { WEAPON_GROUP_ROD, 1 },
+    { WEAPON_GROUP_ROD, 2 },
+    { WEAPON_GROUP_ROD, 3 },
+    { WEAPON_GROUP_WAND, 0 },
+    { WEAPON_GROUP_WAND, 1 },
+    { WEAPON_GROUP_WAND, 2 },
+    { WEAPON_GROUP_WAND, 3 },
+    { -1, -1 },
+    { -1, -1 },
+    { WEAPON_GROUP_SABER, 5 },
+    { WEAPON_GROUP_SWORD, 5 },
+    { WEAPON_GROUP_HANDGUN, 5 },
+    { WEAPON_GROUP_MECHGUN, 5 },
+    { WEAPON_GROUP_CANE, 4 },
+    { WEAPON_GROUP_WAND, 4 },
+    { WEAPON_GROUP_ROD, 4 },
+    { WEAPON_GROUP_SABER, 6 },
+    { WEAPON_GROUP_DAGGER, 5 },
+    { WEAPON_GROUP_RIFLE, 5 },
+    { WEAPON_GROUP_CANE, 5 },
+    { WEAPON_GROUP_WAND, 5 },
+    { WEAPON_GROUP_ROD, 5 },
+};
+const ShopWeaponCode shop_section_id_weapon_table_a[SECTION_ID_COUNT] = {
+    { WEAPON_GROUP_HARISEN_BATTLE_FAN, 0 }, { WEAPON_GROUP_AKIKOS_WOK, 0 },  { WEAPON_GROUP_TOY_HAMMER, 0 },
+    { WEAPON_GROUP_CRAZY_TUNE, 0 },         { WEAPON_GROUP_FLOWER_CANE, 0 }, { WEAPON_GROUP_SAMBA_MARACAS, 0 },
+    { WEAPON_GROUP_CHAMELEON_SCYTHE, 0 },   { WEAPON_GROUP_BROOM, 0 },       { WEAPON_GROUP_SANGE, 0 },
+    { WEAPON_GROUP_ANGEL_HARP, 0 },
+};
+const ShopWeaponCode shop_section_id_weapon_table_b[SECTION_ID_COUNT] = {
+    { WEAPON_GROUP_ANGEL_HARP, 0 },    { WEAPON_GROUP_CHAMELEON_SCYTHE, 0 },
+    { WEAPON_GROUP_SANGE, 0 },         { WEAPON_GROUP_HARISEN_BATTLE_FAN, 0 },
+    { WEAPON_GROUP_BROOM, 0 },         { WEAPON_GROUP_TOY_HAMMER, 0 },
+    { WEAPON_GROUP_FLOWER_CANE, 0 },   { WEAPON_GROUP_AKIKOS_WOK, 0 },
+    { WEAPON_GROUP_SAMBA_MARACAS, 0 }, { WEAPON_GROUP_CRAZY_TUNE, 0 },
+};
+const s32 shop_weapon_bonus_table[20] = {
+    -50, -45, -40, -35, -30, -25, -20, -15, -10, -5, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50,
+};
 
 ShopWeaponRandomTables *lobby_weapon_random_tables_ptr;
 int shop_weapon_stock_level;

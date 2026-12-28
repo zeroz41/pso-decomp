@@ -1864,4 +1864,70 @@ LAYOUT_ASSERT(G_WalkToPosition_6x40Size, sizeof(G_WalkToPosition_6x40) == 0x10);
 #include "pso/system/byteswap.h"
 #include "pso/object/base/EntityId.h"
 
+inline void init_6x0A_enemy_state_packet(G_UpdateEnemyState_6x0A *packet) {
+    packet->subcommand = SUBCMD_6x0A_UPDATE_ENEMY_STATE;
+    packet->size = sizeof(G_UpdateEnemyState_6x0A) / 4;
+}
+
+inline void G_UpdateEnemyState_6x0A::bswap() {
+    bswap_header();
+    bswap_16(&enemy_index);
+    bswap_16((u16 *)&total_damage);
+}
+
+inline void init_6x9C_enemy_low_game_flags_packet(G_SetEnemyLowGameFlagsUltimate_6x9C *packet) {
+    packet->status_effect_flags = 0;
+    packet->subcommand = SUBCMD_6x9C_SET_ENEMY_LOW_GAME_FLAGS_ULTIMATE;
+    packet->size = 2;
+}
+
+inline void G_SetEnemyLowGameFlagsUltimate_6x9C::bswap() {
+    bswap_header();
+    bswap_32((u32 *)&status_effect_flags);
+}
+
+inline void G_UpdateEnemyState_6x0A::send() {
+    bswap();
+    send_subcommand(this);
+}
+
+inline void G_SetEnemyLowGameFlagsUltimate_6x9C::send() {
+    bswap();
+    send_subcommand(this);
+}
+
+// Byte-swaps a 6x0B object-state message in place.
+void bswap_object_state(G_UpdateObjectState_6x0B *packet);
+
+inline void G_UpdateObjectState_6x0B::init() {
+    subcommand = SUBCMD_6x0B_UPDATE_OBJECT_STATE;
+    size = 3;
+}
+
+inline void G_UpdateObjectState_6x0B::send() {
+    bswap_object_state(this);
+    send_subcommand(this);
+}
+
+SHARED_INLINE void G_UpdateObjectState_6x0B::bswap() {
+    bswap_header();
+    bswap_32(&flags);
+    bswap_32(&object_index);
+}
+
+inline void bswap_object_state(G_UpdateObjectState_6x0B *packet) {
+    packet->bswap();
+}
+
+// Byte-swaps a 6x0B object-state message and sends it.
+inline void send_object_state(G_UpdateObjectState_6x0B *packet) {
+    bswap_object_state(packet);
+    send_subcommand(packet);
+}
+
+inline G_UpdateObjectState_6x0B *init_collision_subcommand_header(G_UpdateObjectState_6x0B *packet) {
+    packet->init();
+    return packet;
+}
+
 #endif

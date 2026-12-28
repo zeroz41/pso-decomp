@@ -268,19 +268,3 @@ void TWindowSubQuestBoardSelect::update_slot_title() {
     entry_1->measure_text(100000.0f);
     entry_1->x = 385.0f - entry_1->width;
 }
-
-void TWindowCtrl::set_quest_board_open() {
-    if (instance != NULL) {
-        instance->flags |= 0x10;
-    }
-}
-
-void TWindowCtrl::clear_quest_board_open() {
-    if (instance != NULL) {
-        instance->flags &= ~0x10;
-    }
-}
-
-void TWindowSubQuestBoardSelect::clear_decided() {
-    state_flags &= ~1;
-}

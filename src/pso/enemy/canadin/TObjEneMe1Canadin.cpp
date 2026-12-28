@@ -69,6 +69,33 @@
 #include "pso/enemy/EnemyStateEvent.h"
 #include "pso/enemy/EnemyRtIndex.h"
 
+// Data-only unit split off the canadin enemy: the battle-param row ids of the three kinds, which
+// TObjEneMe1Canadin::load_resources reads through get_battle_*_params.
+
+static const u32 canadin_stats_param_ids[3] = {
+    7,
+    8,
+    9,
+};
+
+static const u32 canadin_attack_param_ids[3] = {
+    7,
+    8,
+    9,
+};
+
+static const u32 canadin_resistance_param_ids[3] = {
+    7,
+    8,
+    9,
+};
+
+static const u32 canadin_movement_param_ids[3] = {
+    7,
+    8,
+    9,
+};
+
 extern "C" {
 // inferred: the BML resource load_resources reads through bm_ene_me1_mb_resource_descriptor
 BmlResource *bm_ene_me1_mb_resource;

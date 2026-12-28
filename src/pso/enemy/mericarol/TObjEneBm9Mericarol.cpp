@@ -65,6 +65,32 @@
 #include "pso/enemy/EnemyRtIndex.h"
 #include "pso/object/base/AttackKind.h"
 
+// The mericarol enemy's constant tables; TObjEneBm9Mericarol.h declares them.
+
+static const u32 mericarol_species_stats_param_ids[3] = {
+    58,
+    69,
+    70,
+};
+
+static const u32 mericarol_species_attack_param_ids[3] = {
+    58,
+    69,
+    70,
+};
+
+static const u32 mericarol_species_resistance_param_ids[3] = {
+    58,
+    69,
+    70,
+};
+
+static const u32 mericarol_species_movement_param_ids[3] = {
+    58,
+    69,
+    70,
+};
+
 // inferred: the per-species colour the constructor gives its two TAttackTrace_Polygon effects.
 static const u32 mericarol_species_effect_colors[TObjEneBm9Mericarol::SPECIES_COUNT] = { 0xFFFD42E3, 0xFF39374B,
                                                                                          0xFFDEFB46 };

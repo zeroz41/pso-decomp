@@ -185,26 +185,6 @@ int new_game_setup_flags;
 connect_result online_connect_result;
 s32 online_lobby_frame_counter;
 
-void TAdDialingSelectGC::render() {}
-
-void TAdDialingSelectGC::update_dial_image() {
-    switch (this->selection) {
-    case TWindowOptionCtrl::DIAL_SELECTION_NETWORK_SETUP_UNUSED:
-        select_dial_image(1, 0);
-        return;
-    case TWindowOptionCtrl::DIAL_SELECTION_NETWORK_SETUP:
-        select_dial_image(0, 0);
-        return;
-    case TWindowOptionCtrl::DIAL_SELECTION_LICENSE_PURCHASE_UNUSED:
-        select_dial_image(1, 1);
-        return;
-    case TWindowOptionCtrl::DIAL_SELECTION_LICENSE_PURCHASE:
-        select_dial_image(0, 1);
-    case TWindowOptionCtrl::DIAL_SELECTION_NONE:
-        return;
-    }
-}
-
 TAdDialingGC *TAdDialingGC::get_instance(void) {
     return instance;
 }

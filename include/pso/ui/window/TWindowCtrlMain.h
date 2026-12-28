@@ -74,4 +74,8 @@ s16 get_function_key_menu(void *menu);
 
 char *build_status_text(s32 client_id);
 
+inline TObject *TWindowCtrlMain::get_instance() {
+    return instance;
+}
+
 #endif

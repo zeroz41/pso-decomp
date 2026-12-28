@@ -167,9 +167,4 @@ TObject *TAdMcCheckGC::create(s32 message) {
 
 void TAdMcCheckGC::render() {}
 
-void clear_draw_record(IndirectDrawRecord *record) {
-    record->texlist = NULL;
-    record->model = NULL;
-}
-
 TAdMcCheckGC *memcard_cursor_instance_table[2] = { NULL, NULL };

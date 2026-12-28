@@ -188,7 +188,7 @@ TTitle::TTitle(TObject *parent) : TObject(parent) {
     transition_flags = 0;
     set_fallback_main_phase(MAIN_PHASE_LOGO);
     TAdMultiPlyChrSelectGC::reset_slot_selections();
-    TObjEneDolmOlm::reset_count();
+    reset_multi_chr_select_state();
     clear_multi_chr_select_slot_chosen();
     lobby_game_mode_state = 0;
     if (get_video_standard() == VIDEO_STANDARD_NTSC) {

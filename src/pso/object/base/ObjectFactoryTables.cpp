@@ -1,3 +1,30 @@
+#include "types.h"
+#include "pso/object/container/TOContainerAncientEnemyRare.h"
+#include "pso/object/collision/TObjRaderHideCol.h"
+#include "pso/object/container/TOContainerAncientItemRare.h"
+#include "pso/object/container/TObjContainerAbeEnemy.h"
+#include "pso/system/task/TMainTask.h"
+#include "pso/item/TObjItemLight.h"
+#include "pso/object/collision/TObjBgmCol.h"
+#include "pso/object/collision/TObjRaderCol.h"
+#include "pso/object/warp/TObjCityMainWarpChallenge.h"
+#include "pso/system/task/TObject.h"
+#include "pso/object/warp/TObjWarpBoss03.h"
+#include "pso/object/door/TODoorFourLightRuins.h"
+#include "pso/object/door/TODoorFourLightSpace.h"
+#include "pso/object/door/TODoorFourLightSeabed.h"
+#include "pso/object/door/TODoorFourLightSeabedU.h"
+#include "pso/object/door/TODoorLabo.h"
+#include "pso/object/door/TODoorLaboNormal.h"
+#include "pso/object/base/TObjMotion.h"
+#include "pso/object/collision/TObjInfoCol.h"
+#include "pso/system/vector.h"
+#include "pso/object/warp/TObjWarpLobby.h"
+#include "pso/object/warp/TObjAreaWarpEnding.h"
+#include "pso/object/warp/TObjAreaWarpQuest.h"
+#include "pso/object/warp/TObjAreaWarpForest.h"
+#include "pso/object/warp/TObjMapWarpForest.h"
+#include "pso/object/warp/TObjMapForceWarp.h"
 #include "pso/object/switch/TOChatSensor.h"
 #include "pso/object/base/ObjectFactoryTables.h"
 #include "pso/map/TObjMapCsn.h"
@@ -20,15 +47,12 @@
 #include "pso/object/trap/TOTrapAncient01.h"
 #include "pso/object/trap/TOTrapChainSawDamage.h"
 #include "pso/object/trap/TOTrapChainSawKey.h"
-
 #include "pso/object/TObjHashi.h"
 #include "pso/object/TObjHashiVersus1.h"
 #include "pso/object/TObjHashiVersus2.h"
-#include "pso/object/warp/TObjAreaWarpForest.h"
 #include "pso/object/warp/TObjCityMainWarp.h"
 #include "pso/object/TObjComputer.h"
 #include "pso/object/TObjGbAdvance.h"
-
 #include "pso/object/fence/TObjLazerFence4.h"
 #include "pso/object/lobby/TObjSuisouLobby.h"
 #include "pso/object/container/TObjContainerIdo.h"
@@ -121,15 +145,11 @@
 #include "pso/object/seabed/TObjSeabedSuiso_CH.h"
 #include "pso/object/lobby/TObjStendGlassLobby.h"
 #include "pso/object/lobby/TObjTreeLobby.h"
-#include "pso/object/warp/TObjWarpBoss03.h"
 #include "pso/object/lobby/TObjWeddingLobby.h"
 #include "pso/player/TObjPlayerSet.h"
 #include "pso/camera/TObjLiveCamera.h"
 #include "pso/effect/TBGLightningCtrl.h"
 #include "pso/effect/particle/TEffSunShine.h"
-
-#include "pso/object/warp/TObjMapWarpForest.h"
-#include "pso/object/warp/TObjMapForceWarp.h"
 #include "pso/object/TObjSinBoard.h"
 #include "pso/item/shop/TShopGenerator.h"
 #include "pso/object/TObjLuker.h"
@@ -142,8 +162,6 @@
 #include "pso/object/quest/TObjQuestColA.h"
 #include "pso/object/quest/TObjQuestColALock2.h"
 #include "pso/object/quest/TObjQuestCol2.h"
-#include "pso/object/collision/TObjBgmCol.h"
-#include "pso/item/TObjItemLight.h"
 #include "pso/object/city/TObjCityDoor_Shop.h"
 #include "pso/object/city/TObjCityDoor_Guild.h"
 #include "pso/object/warp/TObjCityDoor_Warp.h"
@@ -158,9 +176,7 @@
 #include "pso/object/city/TObjCity_Season_Board.h"
 #include "pso/object/city/TObjCity_Season_FireWorkCtrl.h"
 #include "pso/object/lobby/TObjCityDoor_Lobby.h"
-#include "pso/object/warp/TObjCityMainWarpChallenge.h"
 #include "pso/object/collision/TObjTradeCollision.h"
-#include "pso/object/collision/TObjRaderCol.h"
 #include "pso/object/collision/TObjFogCollisionSwitch.h"
 #include "pso/object/door/TObjDoor.h"
 #include "pso/object/door/TObjDoorKey.h"
@@ -168,11 +184,8 @@
 #include "pso/object/fence/TObjLazerFenceExtra.h"
 #include "pso/object/ambient/TButterfly.h"
 #include "pso/object/container/TObjContainerBase.h"
-#include "pso/object/container/TObjContainerAbeEnemy.h"
 #include "pso/object/container/TObjContainerAbeItem.h"
 #include "pso/object/TObjTank.h"
-#include "pso/object/warp/TObjAreaWarpQuest.h"
-#include "pso/object/collision/TObjRaderHideCol.h"
 #include "pso/object/cave/TOHangceilingCave01.h"
 #include "pso/object/cave/TORockCaveS01.h"
 #include "pso/object/cave/TORockCaveM01.h"
@@ -202,13 +215,8 @@
 #include "pso/object/wreck/TOWreckAncient05.h"
 #include "pso/object/wreck/TOWreckAncient06.h"
 #include "pso/object/wreck/TOWreckAncient07.h"
-#include "pso/object/container/TOContainerAncientItemRare.h"
 #include "pso/object/container/TOContainerAncientEnemyCommon.h"
-#include "pso/object/container/TOContainerAncientEnemyRare.h"
 #include "pso/object/wreck/TOWreckAncientBrakable05.h"
-#include "pso/object/warp/TObjAreaWarpEnding.h"
-#include "pso/object/collision/TObjInfoCol.h"
-#include "pso/object/warp/TObjWarpLobby.h"
 #include "pso/object/ambient/TObjFish.h"
 #include "pso/object/lobby/TObjButterflyLobby.h"
 #include "pso/object/TObjTuitate.h"
@@ -220,13 +228,7 @@
 #include "pso/object/TOVS2Wreck04.h"
 #include "pso/object/TOVS2Wreck05.h"
 #include "pso/object/TOVS2Wreck06.h"
-#include "pso/object/door/TODoorFourLightSpace.h"
 #include "pso/ui/hud/TObjRaderIcon.h"
-#include "pso/object/door/TODoorFourLightRuins.h"
-#include "pso/object/door/TODoorFourLightSeabed.h"
-#include "pso/object/door/TODoorFourLightSeabedU.h"
-#include "pso/object/door/TODoorLabo.h"
-#include "pso/object/door/TODoorLaboNormal.h"
 #include "pso/object/warp/TObjWarpJung.h"
 #include "pso/object/door/TObjDoorJung.h"
 #include "pso/object/door/TODoorJungleMain.h"
@@ -235,7 +237,6 @@
 #include "pso/object/warp/TObjWarpJungMain.h"
 #include "pso/object/jungle/TOJungleDesign.h"
 #include "pso/object/warp/TObjAreaWarpEndingJung.h"
-
 #include "pso/object/collision/TObjFogCollisionPoison.h"
 #include "pso/object/warp/TObjWarpBoss.h"
 #include "pso/object/ambient/TObjLight.h"
@@ -248,6 +249,98 @@
 #include "pso/object/TObjLobbyPigeon.h"
 #include "pso/object/warp/Boss7TunnelAreaWarp.h"
 #include "pso/object/city/TObjCityElevator.h"
+
+TObjBase *TObjCityMainWarpChallenge::create(ObjectSetData *set_data) {
+    return new TObjCityMainWarpChallenge(tl_05, set_data);
+}
+
+TObjBase *TObjItemLight::create(ObjectSetData *set_data) {
+    return new TObjItemLight(tl_05, set_data);
+}
+
+TObjBase *TObjBgmCol::create(ObjectSetData *set) {
+    return new TObjBgmCol(tl_05, set);
+}
+
+TObjBase *TObjContainerAbeEnemy::create(ObjectSetData *set_data) {
+    return new TObjContainerAbeEnemy(tl_05, set_data);
+}
+
+TObjBase *TObjRaderHideCol::create(ObjectSetData *set_data) {
+    return new TObjRaderHideCol(tl_05, set_data);
+}
+
+TObjBase *TObjRaderCol::create(ObjectSetData *set_data) {
+    return new TObjRaderCol(tl_05, set_data);
+}
+
+TObjBase *TOContainerAncientEnemyRare::create(ObjectSetData *set_data) {
+    return new TOContainerAncientEnemyRare(set_data);
+}
+
+TObjBase *TOContainerAncientItemRare::create(ObjectSetData *set_data) {
+    return new TOContainerAncientItemRare(set_data);
+}
+
+TObjBase *TObjWarpBoss03::create(ObjectSetData *set_data) {
+    return new TObjWarpBoss03(tl_05, set_data);
+}
+
+TObjBase *TObjMapForceWarp::create(ObjectSetData *set_data) {
+    return new TObjMapForceWarp(tl_05, set_data);
+}
+
+TObjBase *TObjMapWarpForest::create(ObjectSetData *set_data) {
+    return new TObjMapWarpForest(tl_05, set_data);
+}
+
+TObjBase *TObjAreaWarpForest::create(ObjectSetData *set_data) {
+    return new TObjAreaWarpForest(tl_05, set_data);
+}
+
+TObjBase *TObjAreaWarpQuest::create(ObjectSetData *set_data) {
+    return new TObjAreaWarpQuest(tl_05, set_data);
+}
+
+TObjBase *TObjAreaWarpEnding::create(ObjectSetData *set_data) {
+    return new TObjAreaWarpEnding(tl_05, set_data);
+}
+
+TObjBase *TObjWarpLobby::create(ObjectSetData *set_data) {
+    return new TObjWarpLobby(tl_05, set_data);
+}
+
+TObjBase *TObjInfoCol::create(ObjectSetData *set_data) {
+    TObjBase *o = new TObjInfoCol(tl_05, set_data);
+    return o;
+}
+
+TObjBase *TODoorFourLightSpace::create(ObjectSetData *set_data) {
+    TObjBase *o = new TODoorFourLightSpace(tl_05, set_data);
+    return o;
+}
+
+TObjBase *TODoorFourLightRuins::create(ObjectSetData *set_data) {
+    TObjBase *o = new TODoorFourLightRuins(tl_05, set_data);
+    return o;
+}
+
+TObjBase *TODoorLaboNormal::create(ObjectSetData *set_data) {
+    return new TODoorLaboNormal(tl_05, set_data);
+}
+
+TObjBase *TODoorLabo::create(ObjectSetData *set_data) {
+    return new TODoorLabo(tl_05, set_data);
+}
+
+TObjBase *TODoorFourLightSeabedU::create(ObjectSetData *set_data) {
+    return new TODoorFourLightSeabedU(tl_05, set_data);
+}
+
+TObjBase *TODoorFourLightSeabed::create(ObjectSetData *set_data) {
+    return new TODoorFourLightSeabed(tl_05, set_data);
+}
+
 ObjectFactoryEntry object_factories_floor_00[50] = {
     { OBJECT_TYPE_PLAYER_SET, TObjPlayerSet::create, 250000.0f, 0 },
     { OBJECT_TYPE_PARTICLE, TObjParticle::create, 160000.0f, 0 },

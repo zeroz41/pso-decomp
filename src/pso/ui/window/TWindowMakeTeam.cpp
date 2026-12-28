@@ -21,6 +21,7 @@
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/system/GameModeQueries.h"
 #include "pso/system/Difficulty.h"
+#include "pso/ui/window/TextBuilder.h"
 
 const char *TWindowMakeTeam::class_name = "TWindowMakeTeam";
 const char *make_team_empty_text = "";

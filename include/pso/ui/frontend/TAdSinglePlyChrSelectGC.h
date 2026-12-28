@@ -268,6 +268,11 @@ extern TPlyCharData *selected_character_data;
 extern CharacterSaveRecord *active_character_save_record;
 extern GuildCardSaveData *guild_card_save_payload;
 extern SystemSaveData *system_save_payload;
+
+inline SystemSaveData *TAdSinglePlyChrSelectGC::get_global_state() {
+    return system_save_payload;
+}
+
 extern SystemSaveData *secondary_card_system_save_payload;
 extern card_load_sequence_state_id card_load_sequence_state;
 extern s32 character_save_card_slot;

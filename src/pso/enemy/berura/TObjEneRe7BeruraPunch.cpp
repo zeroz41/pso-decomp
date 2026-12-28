@@ -302,7 +302,3 @@ void TObjEneRe7BeruraPunch::apply_hit_if_active(TObjAction *target, const f32 *h
         }
     }
 }
-
-int TObjMotion::is_motion_blending() {
-    return (motion_flags & MOTION_BLENDING) != 0;
-}

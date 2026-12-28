@@ -63,6 +63,7 @@ LAYOUT_ASSERT(SyncItemHeaderFloorCounts,
               offsetof(G_SyncItemState_6x6D_Decompressed, floor_item_count_per_floor) == 0x50);
 
 #include "pso/item/FloorItemSyncHelpers.h"
+#include "pso/item/TItemIdCounters.h"
 
 void alloc_objects() {
     floor_item_entry_pool = new FloorItem[3456];

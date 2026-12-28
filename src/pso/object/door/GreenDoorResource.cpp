@@ -14,7 +14,7 @@
 #include "pso/system/NinjaTypes.h"
 #include "pso/boss/galgryphon/TObjBoss5Common.h"
 #include "pso/boss/goldragon/TBoss8Dragon.h"
-#include "pso/boss/goldragon/DragonAttackRange.h"
+#include "pso/boss/galgryphon/TObjBoss5Ctrl.h"
 
 BmlResource *green_door_bml_resource;
 NJS_TEXLIST *green_door_texture_handle;

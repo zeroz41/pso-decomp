@@ -623,4 +623,8 @@ inline s32 TObjAction::is_in_fixed_pose() {
     return control_state == CONTROL_STATE_FIXED_POSE;
 }
 
+inline player_stats *TObjAction::get_stats() {
+    return stat_block;
+}
+
 #endif

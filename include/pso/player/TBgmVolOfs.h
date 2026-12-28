@@ -24,6 +24,9 @@ void show_duel_result_window(s32 gain, s32 duration);
 
 // The battle music gain task show_duel_result_window runs; its dtor and clear_duel_result_window clear it.
 extern TBgmVolOfs *duel_result_window;
-void clear_duel_result_window();
+
+inline void clear_duel_result_window() {
+    duel_result_window = NULL;
+}
 
 #endif

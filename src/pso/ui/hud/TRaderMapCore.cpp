@@ -72,6 +72,7 @@
 #include "AngleUnits.h"
 #include "ArrayCount.h"
 #include "fused.h"
+#include "pso/network/TPacket.h"
 
 int TScene::get_status() {
     return scene_resource_index;

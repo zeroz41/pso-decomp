@@ -1,3 +1,11 @@
+
+#include "types.h"
+#include "pso/ui/hud/TMainCursor.h"
+
+static const f32 cursor_float_zero = 0.0f;
+
+static const f32 lock_on_max_target_dist = 640000.0f;
+
 #define TMAINCURSOR_CPP
 #include "pso/system/SoundEffect.h"
 #include <ginja/MatrixReflect.h>

@@ -3,7 +3,6 @@
 #include <ginja/ChunkMaterialState.h>
 #include <ginja/ScreenQuadDraw.h>
 #include <ginja/ModelDrawContext.h>
-#include "pso/ui/frontend/MultiChrSelectSlot.h"
 #include "pso/ui/frontend/TAdMultiPlyChrSelectGC.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"

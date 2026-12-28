@@ -256,4 +256,8 @@ TItem *create_item(TItemData *data);
 void free_item_system();
 void init_item_system();
 
+inline NJS_OBJECT *TItem::get_item_model() {
+    return item_model;
+}
+
 #endif

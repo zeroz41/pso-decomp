@@ -529,7 +529,3 @@ void load_battle_param_entry(void) {
         ;
     }
 }
-
-char *get_shared_text_buffer(void) {
-    return text_builder_buffer;
-}

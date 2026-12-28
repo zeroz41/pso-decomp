@@ -7,7 +7,7 @@
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/map/FloorArea.h"
 #include "pso/render/psoLoadTexture.h"
-#include "pso/network/UpdateObjectStateCmd.h"
+#include "pso/network/protocol/subcmd_6x.h"
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 #include "pso/system/SoundEffect.h"
 #include <ginja/TextureState.h>
@@ -180,8 +180,3 @@ void TOBarrierEnergy01::play_ambient_loop_sound() {
 }
 
 void TOBarrierEnergy01::update_demo() {}
-
-G_UpdateObjectState_6x0B *init_collision_subcommand_header(G_UpdateObjectState_6x0B *packet) {
-    packet->init();
-    return packet;
-}

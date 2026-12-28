@@ -2,7 +2,7 @@
 #include "pso/ui/charcreate/TChCrEffCtrlPl.h"
 #include "pso/ui/charcreate/CreationInput.h"
 #include "pso/system/ControllerInputState.h"
-#include "pso/ui/frontend/MultiChrSelectSlot.h"
+#include "pso/ui/frontend/TAdMultiPlyChrSelectGC.h"
 #include "pso/ui/charcreate/TObjCMProportion.h"
 #include <ginja/ChunkMaterialState.h>
 #include "pso/ui/charcreate/TChCrCharSelect.h"

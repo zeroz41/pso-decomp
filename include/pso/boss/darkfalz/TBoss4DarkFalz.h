@@ -192,4 +192,17 @@ LAYOUT_ASSERT(TBoss4DarkFalz_state_timer_offset, offsetof(TBoss4DarkFalz, state_
 LAYOUT_ASSERT(TBoss4DarkFalz_size, sizeof(TBoss4DarkFalz) == 0x3AC);
 LAYOUT_ASSERT(TBoss4DarkFalz_cinematic_position_offset, offsetof(TBoss4DarkFalz, cinematic_position) == 0x39C);
 LAYOUT_ASSERT(TBoss4DarkFalz_cinematic_angle_offset, offsetof(TBoss4DarkFalz, cinematic_angle) == 0x3A8);
+
+inline TBoss4Type1 *TBoss4DarkFalz::get_instance() {
+    return type1_instance;
+}
+
+inline TBoss4Type2 *TBoss4DarkFalz::get_type2_instance() {
+    return type2_instance;
+}
+
+inline TBoss4Type3 *TBoss4DarkFalz::get_type3_instance() {
+    return type3_instance;
+}
+
 #endif

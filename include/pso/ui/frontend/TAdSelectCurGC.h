@@ -74,4 +74,8 @@ extern NJS_TEXLIST *menu_selection_cursor_texture_list;
 void load_select_cursor_texture();
 void free_select_cursor_texture();
 
+inline void TAdSelectCurGC::set_selection_index(s32 index) {
+    selected_index = index;
+}
+
 #endif

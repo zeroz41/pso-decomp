@@ -152,4 +152,13 @@ public:
 };
 
 LAYOUT_ASSERT(TQuestListVM_size, sizeof(TQuestListVM) == 0x23C4);
+
+inline void TQuestListVM::reset() {
+    decrypted_quest_buffer = NULL;
+}
+
+inline u8 *TQuestListVM::get_quest_bin() {
+    return decrypted_quest_buffer;
+}
+
 #endif

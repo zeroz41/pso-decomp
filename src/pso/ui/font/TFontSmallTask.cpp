@@ -270,11 +270,3 @@ f32 TFontSmallTask::calc_font_scale() {
     }
     return 1.0f / view_scale;
 }
-
-s32 get_player_status_color(TObjPlayer *player) {
-    return player->appearance.nameColor;
-}
-
-void set_player_status_text_mode(s32 client_id, s32 mode) {
-    set_card_window_flags(client_id, mode << 13, (s32)0xFFFF1FFF);
-}

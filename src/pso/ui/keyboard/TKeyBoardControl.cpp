@@ -15,6 +15,9 @@
 #include "pso/ui/window/TWindowMakeTeam.h"
 #include "pso/ui/window/TWindowSubTradeMain.h"
 #include <keyboard/SiPolling.h>
+#include "pso/system/memory.h"
+#include "pso/system/NinjaTypes.h"
+#include "pso/network/TLobby.h"
 
 const char *keyboard_control_class_name = "TKeyBoardControl";
 
@@ -89,3 +92,85 @@ void TKeyBoardControl::run_task() {
 }
 
 void TKeyBoardControl::render() {}
+
+int TKeyBoardControl::is_confirmed() {
+    return m_base->is_confirmed();
+}
+
+int TKeyBoardControl::is_cancelled() {
+    return m_base->is_cancelled();
+}
+
+char *TKeyBoardControl::realloc_buffer() {
+    char *out;
+
+    out = new char[m_base->measure_text_overflow()];
+    m_base->export_text(out);
+    return out;
+}
+
+void TKeyBoardControl::set_text(const char *s) {
+    m_base->set_text(s);
+}
+
+void TKeyBoardControl::set_sub_position(NJS_POINT2 *point) {
+    m_base->target_position[0] = point->x - 4.0f;
+    m_base->target_position[1] = point->y - 10.0f;
+    m_base->save_position();
+}
+
+void TKeyBoardControl::set_hard_position(NJS_POINT2 *point) {
+    m_hard->target_position[0] = point->x;
+    m_hard->target_position[1] = point->y;
+    m_hard->save_position();
+}
+
+void TKeyBoardControl::set_soft_position(NJS_POINT2 *point) {
+    m_soft->target_position[0] = point->x;
+    m_soft->target_position[1] = point->y;
+    m_soft->save_position();
+}
+
+void TKeyBoardControl::set_position(NJS_POINT2 *point) {
+    m_base->target_position[0] = point->x - 4.0f;
+    m_base->target_position[1] = point->y - 10.0f;
+    m_base->tween_ticks = 3;
+}
+
+void TKeyBoardControl::set_depth(f32 depth) {
+    m_base->set_depth(depth);
+}
+
+void TKeyBoardControl::set_flag62_bit2() {
+    m_base->set_flag62_bit2();
+}
+
+void TKeyBoardControl::show() {
+    u16 cur_flags;
+
+    cur_flags = flags;
+    if (cur_flags & 4) {
+        flags = cur_flags & ~0x4;
+        if (m_hard != NULL) {
+            m_hard->resume_input();
+        }
+        if (!(flags & 1) && (m_soft != NULL)) {
+            m_soft->request_show();
+        }
+    }
+}
+
+void TKeyBoardControl::hide() {
+    u16 cur_flags;
+
+    cur_flags = flags;
+    if (!(cur_flags & 4)) {
+        flags = cur_flags | 4;
+        if (m_hard != NULL) {
+            m_hard->pause_input();
+        }
+        if (m_soft != NULL) {
+            m_soft->request_close();
+        }
+    }
+}

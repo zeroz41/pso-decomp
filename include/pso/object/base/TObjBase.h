@@ -115,4 +115,12 @@ inline void TObjBase::set_position(f32 a, f32 b, f32 c) {
     this->position.z = c;
 }
 
+inline Vec *TObjBase::get_position_ptr() {
+    return &this->position;
+}
+
+inline NJS_TEXLIST *TObjBase::get_texlist() {
+    return texlist;
+}
+
 #endif

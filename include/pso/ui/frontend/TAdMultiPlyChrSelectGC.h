@@ -277,6 +277,11 @@ LAYOUT_ASSERT(TAdMultiPlyChrSelectGC_b_slot_offset, offsetof(TAdMultiPlyChrSelec
 // Set when a player picks a slot in the multi-player character select; the story select goes back
 // to that scene while it is set (names inferred from those uses).
 extern s32 multi_chr_select_slot_chosen;
+
+inline int is_multi_chr_select_slot_chosen() {
+    return multi_chr_select_slot_chosen;
+}
+
 void clear_multi_chr_select_slot_chosen();
 
 #endif

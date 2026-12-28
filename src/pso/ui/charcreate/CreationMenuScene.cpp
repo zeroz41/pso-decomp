@@ -25,6 +25,7 @@
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/ui/window/SmallFontText.h"
 #include "pso/ui/keyboard/KeyBoardMenu.h"
+#include "pso/ui/charcreate/CreationResourceFree.h"
 
 CharacterCreationEffects character_creation_effects;
 char character_creation_name_buffer[24];
@@ -92,4 +93,21 @@ void init_creation_menu_scene(void) {
             create_fade_effect(15, 1);
         }
     }
+}
+
+void free_all_resources() {
+    free_creation_sprites();
+    stop_audio_streams();
+    delete creation_menu_main_obj;
+    creation_menu_main_obj = 0;
+    free_global();
+    free_texture_f256_backtext();
+    end_creation_view();
+    TCameraCtrl::reset();
+    TCameraCtrl::reset_default_view();
+    TWindowCtrlMain::free_all_windows();
+    free_keyboard_resources();
+    free_ending_callback();
+    free_keyboard_soft_resources();
+    refresh_render_state();
 }

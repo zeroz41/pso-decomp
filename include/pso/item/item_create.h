@@ -11,8 +11,6 @@ struct Vec;
 // Bit 0 is set on entering Pioneer 2; apply_sync_item_state then respawns floor 0's missing items.
 extern FlagWord floor_item_respawn_requested;
 
-void set_boss_buf_entry(int value, u16 index);
-int get_sync_counter(u16 index);
 s32 get_item_data(const TItemData *item);
 void forward_message(char *buf, TItemData *item);
 void mark_selected();

@@ -1723,4 +1723,8 @@ inline int PlayerScaleState::is_scaled() {
     return flags.test_flags_any(1);
 }
 
+inline s32 get_player_status_color(TObjPlayer *player) {
+    return player->appearance.nameColor;
+}
+
 #endif

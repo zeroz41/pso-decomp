@@ -125,7 +125,3 @@ void TTokenList::render() {
         debug_printf_at((x << 16) | (y + i), tokens[i]);
     }
 }
-
-FloorTransition::FloorTransition() {
-    init_range(0);
-}

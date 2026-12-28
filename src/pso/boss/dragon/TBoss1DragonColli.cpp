@@ -151,7 +151,3 @@ void TBoss1DragonColli::disable_blocking_bodies() {
         this->objects[i]->disable();
     }
 }
-
-TBoss1DragonColli_C *TBoss1DragonColli::get_object(s32 index) {
-    return this->objects[index];
-}

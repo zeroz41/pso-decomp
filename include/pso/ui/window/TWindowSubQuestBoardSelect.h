@@ -46,4 +46,8 @@ struct SubQuestBoardSelectWindowLayout {
     SpritePartLayoutRecord slot[6];
 };
 
+inline void TWindowSubQuestBoardSelect::clear_decided() {
+    state_flags &= ~1;
+}
+
 #endif

@@ -161,14 +161,6 @@ void TObjResultWin::build_result_text() {
     }
 }
 
-int get_current_lobby_id(void) {
-    return current_lobby_id;
-}
-
-void TWindowMenu::disable_input() {
-    menu_flags |= 0x40;
-}
-
 extern const char TObjResultWin_class_name[] = "TObjResultWin";
 extern const char challenge_result_time_format[] = "%s < %s%c >\n   %1d'%02d\"%02d\n";
 extern const char challenge_result_total_time_format[] = "%s\n  %02d'%02d\"%02d\n";

@@ -7,7 +7,6 @@
 #include "pso/system/EnemyBmlResource.h"
 #include "pso/system/BmlAccessors.h"
 #include "pso/boss/galgryphon/Boss5GryphonBehavior.h"
-#define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/boss/DragonAttackParams.h"
 #include "pso/enemy/AttackTargetHistory.h"
 #include "pso/effect/particle/ParticleFactory.h"
@@ -27,7 +26,6 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/object/base/TObjAction.h"
 #include "pso/boss/goldragon/TBoss8Dragon.h"
-#include "pso/boss/goldragon/DragonAttackRange.h"
 #include "pso/enemy/dd/TObjEneDD.h"
 #include "pso/system/GameModeQueries.h"
 #include "pso/boss/galgryphon/TBoss5Gryphon.h"
@@ -35,7 +33,6 @@
 #include "pso/boss/galgryphon/TBoss5GryphonDemo.h"
 #include "pso/system/PadRumble.h"
 #include <ginja/MatrixReflect.h>
-#include "pso/system/SoundEffect.h"
 #include "pso/player/PlayerCommands.h"
 #include <ginja/MatrixOps.h>
 #include <ginja/AngleLookup.h>
@@ -89,7 +86,6 @@
 #include "pso/object/base/ActorCollision.h"
 #include <ginja/DebugFont.h>
 #include <ginja/MatrixTransforms.h>
-#include <ginja/MatrixStack.h>
 #include "pso/render/model_render_state.h"
 #include <ginja/GinjaTextureMatrices.h>
 #include "pso/system/task/TMainTask.h"
@@ -98,6 +94,8 @@
 #include "pso/enemy/BattleParamTables.h"
 #include "AngleUnits.h"
 #include "ArrayCount.h"
+
+#define TOBJECT_OUT_OF_LINE_HELPERS
 const char *bm_modelparticle_gryphon_model_names[4] = {
     "boss_rock.gj",
     "fe_obj001_iwaware_01.gj",
@@ -3883,4 +3881,12 @@ void TBoss5Gryphon::render_demo() {
         current_scene_light->debug_scene_light_hook();
         pop_matrix();
     }
+}
+
+int get_boss_asset_variant(void) {
+    return 0;
+}
+
+int TBoss5Gryphon::has_dead_flag() {
+    return (this->flags & 0x40) != 0;
 }

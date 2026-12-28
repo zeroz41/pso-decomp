@@ -980,14 +980,6 @@ void TObjEneDolmOlm::spawn_ground_effects(Vec *pos) {
 
 void TObjEneDolmOlm::run_demo_task() {}
 
-s32 max_difficulty_level_stub(void) {
-    return S32_MAX;
-}
-
-void TObjEneDolmOlm::reset_count() {
-    multi_chr_select_state = 0;
-}
-
 const f64 dolmolm_radians_to_angle[] = { RADIANS_TO_ANGLE };
 const char *obj_ene_dolm_olm_class_name = dolm_olm_class_name_string;
 

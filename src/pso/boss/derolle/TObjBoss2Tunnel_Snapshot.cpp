@@ -64,6 +64,7 @@
 #include "pso/ui/frontend/CardFileAccess.h"
 #include "ArrayCount.h"
 #include "pso/system/TextGroup.h"
+#include "pso/quest/TQuestVmDownLoadServer.h"
 
 static s16 debug_chunk_a_strips[59] = {
 #include "assets/debug_chunk_a_strips.inc"

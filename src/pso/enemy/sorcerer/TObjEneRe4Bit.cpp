@@ -31,6 +31,23 @@
 #include "pso/enemy/EnemyStateEvent.h"
 #include "pso/enemy/EnemyRtIndex.h"
 
+// The Bit enemy's read-only data (Re4BitData.h says why it is a unit of its own).
+
+extern const s32 re4_bit_stats_param_ids[2] = { 11, 12 };
+
+extern const s32 re4_bit_attack_param_ids[2] = { 11, 12 };
+
+extern const s32 re4_bit_resistance_param_ids[2] = { 11, 12 };
+
+extern const s32 re4_bit_movement_param_ids[2] = { 11, 12 };
+
+extern const char re4_bit_class_name_string[14] ATTRIBUTE_ALIGN(4) = "TObjEneRe4Bit";
+
+extern const Re4BitShadowScale re4_bit_render_vec = {
+    { 0.5f, 1.0f, 0.5f },
+    0,
+};
+
 NJS_OBJECT *re4_bit_model;
 NJS_TEXLIST *re4_bit_texture_list;
 const char *re4_bit_name = re4_bit_class_name_string;

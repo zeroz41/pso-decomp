@@ -26,6 +26,7 @@
 #include "pso/ui/window/WindowLayoutRecord.h"
 #include "pso/network/client_id.h"
 #include "pso/ui/window/TWindowItemIconLine.h"
+#include "pso/ui/window/TextBuilder.h"
 
 const char *TWindowShortCut::class_name = "TWindowShortCut";
 

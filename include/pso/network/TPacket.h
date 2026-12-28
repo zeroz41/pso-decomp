@@ -27,7 +27,17 @@ union packet;
 
 // Test or rewrite a client's card window flags in its character save record.
 s32 test_card_flag(s32 client, s32 mask);
+
+inline s32 get_map_direction_option(s32 client_id) {
+    return test_card_flag(client_id, 1);
+}
+
 void set_card_window_flags(s32 client_id, s32 bits, s32 keep_mask);
+
+inline void set_player_status_text_mode(s32 client_id, s32 mode) {
+    set_card_window_flags(client_id, mode << 13, (s32)0xFFFF1FFF);
+}
+
 // The card window flags a new character starts with.
 void set_default_card_window_flags(CharacterSaveRecord *record);
 

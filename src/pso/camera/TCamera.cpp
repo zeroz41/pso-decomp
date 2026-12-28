@@ -230,9 +230,3 @@ s32 TCamera::predict_obstruction() {
     }
     return 0;
 }
-
-void TCamera::set_target_pos(Vec *pos) {
-    target.x = pos->x;
-    target.y = pos->y;
-    target.z = pos->z;
-}

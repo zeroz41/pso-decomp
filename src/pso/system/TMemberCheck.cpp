@@ -172,11 +172,3 @@ s32 get_offline_instance(s32 client_id) {
 THunterGuildSeqOffline *THunterGuildSeqOffline::create(TObjPlayer *player) {
     return new THunterGuildSeqOffline(tl_05, player);
 }
-
-s32 get_online_server_instance(s32 client_id) {
-    return hunter_guild_online_server_instance_table[client_id];
-}
-
-s32 get_online_client_instance(s32 client_id) {
-    return hunter_guild_online_client_instance_table[client_id];
-}

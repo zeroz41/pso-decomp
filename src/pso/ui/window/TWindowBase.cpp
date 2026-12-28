@@ -881,11 +881,3 @@ f32 TWindowBase::get_transition_progress() {
     }
     return get_normalized_progress();
 }
-
-char *TWindowItemString::get_text() {
-    return text;
-}
-
-int get_area_total(void) {
-    return area_total;
-}

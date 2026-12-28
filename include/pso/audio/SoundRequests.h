@@ -23,6 +23,10 @@ void update_music_stream_gain(s32 user);
 extern int music_muted;
 extern s32 music_stream_base_gain;
 
+inline int get_music_base_gain(void) {
+    return music_stream_base_gain;
+}
+
 struct SetSoundPitchRequestSndEnt {
     s32 flags;
     s32 id;

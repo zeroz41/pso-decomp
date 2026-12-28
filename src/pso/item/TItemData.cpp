@@ -50,6 +50,7 @@
 #include "pso/system/TextGroup.h"
 #include "pso/object/base/AttackKind.h"
 #include "pso/weapon/WeaponSpecialId.h"
+#include "pso/item/TItemBuff.h"
 
 static const ItemIconIndexTable item_icon_index_by_category_table = { { 1, 1, 1, 1, 1, 1, 3, 3, 3, 3, 2, 2, 2, 1, 1, 1,
                                                                         1, 3, 2 } };

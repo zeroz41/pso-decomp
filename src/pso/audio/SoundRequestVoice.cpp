@@ -940,7 +940,3 @@ void SoundRequestVoice::clamp_reverb(f32 scale) {
     }
     reverb = reverb_value;
 }
-
-void SoundRequestVoice::set_owner(TSeSound *owner) {
-    this->owner = owner;
-}

@@ -43,7 +43,6 @@ static const NJS_POINT2 trade_list_window_pos = { 326.0f, 104.0f };
 #include "pso/ui/window/TWindowOptionCtrl.h"
 #include "pso/ui/window/TWindowSubItem.h"
 #include "pso/player/PlayerSlots.h"
-#include "pso/network/TradeModeQuery.h"
 
 // Child-window flag helpers; their only callers are TWindowSubTradeMain's
 // set_child_windows_enabled and run_task, and they follow its dtor/ctor here.

@@ -40,22 +40,6 @@ void debug_printf(const char *format, ...) {}
 
 void debug_print(const char *text) {}
 
-TQuestVmDownLoadServer *get_quest_vm_download_server(void) {
-    return quest_vm_download_server_instance;
-}
-
-void TQuestListVM::reset() {
-    decrypted_quest_buffer = NULL;
-}
-
-u8 *TQuestListVM::get_quest_bin() {
-    return decrypted_quest_buffer;
-}
-
-player_stats *TObjAction::get_stats() {
-    return stat_block;
-}
-
 // The unit's global TMallocInfo: __sinit constructs it and registers its destructor.
 TMallocInfo malloc_info;
 u8 lbl_805005C0[16];

@@ -18,5 +18,10 @@ s32 capture_local_player(TPlyCharData *record);
 // Run on the character the select screen picked.
 void begin_action_from_char_select(void);
 s32 sync_char_select_state(void);
+
+inline int on_local_player_created(TObjPlayer *player) {
+    return sync_char_select_state();
+}
+
 void init_battle_selection(void);
 #endif

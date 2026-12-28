@@ -107,6 +107,14 @@ extern s32 quest_download_active;
 extern s32 hunter_guild_online_server_instance_table[4];
 extern s32 hunter_guild_online_client_instance_table[4];
 
+inline s32 get_online_server_instance(s32 client_id) {
+    return hunter_guild_online_server_instance_table[client_id];
+}
+
+inline s32 get_online_client_instance(s32 client_id) {
+    return hunter_guild_online_client_instance_table[client_id];
+}
+
 void start_online_quest(TObject *fade);
 void end_online_quest(TObject *fade);
 void clear_slots();

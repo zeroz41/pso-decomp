@@ -8,7 +8,7 @@
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 #include "pso/system/BmlResource.h"
 #include "pso/system/NinjaTypes.h"
-#include "pso/boss/goldragon/DragonAttackRange.h"
+#include "pso/boss/galgryphon/TObjBoss5Ctrl.h"
 
 const char *TObjBoss5PillarCtrl::name = "TObjBoss5PillarCtrl";
 

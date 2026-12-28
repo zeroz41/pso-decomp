@@ -46,6 +46,7 @@
 #include "pso/ui/hud/SplitScreenQuery.h"
 #include "pso/object/base/EntityId.h"
 #include "pso/map/FloorPopulation.h"
+#include "pso/network/protocol/subcmd_6x.h"
 
 const char *bm_o_vs2_motion_names[1] = { NULL };
 

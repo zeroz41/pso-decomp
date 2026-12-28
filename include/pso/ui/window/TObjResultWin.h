@@ -47,6 +47,4 @@ LAYOUT_ASSERT(ResultTimerField, offsetof(TObjResultWin, m_countdown) == 0x24);
 LAYOUT_ASSERT(ResultTextField, offsetof(TObjResultWin, m_text) == 0x28);
 LAYOUT_ASSERT(ResultRecordField, offsetof(TObjResultWin, m_result) == 0x128);
 
-int get_current_lobby_id(void);
-
 #endif

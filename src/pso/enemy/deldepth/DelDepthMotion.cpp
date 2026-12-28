@@ -131,15 +131,3 @@ int TObjEneDelDepth::find_nearest_enemy_with_flag(Vec *direction, f32 range) {
     this->actorFlags &= ~ACTOR_FLAG_HIDDEN;
     return static_cast<u16>(target_id);
 }
-
-int TObjEneDelDepth::get_flag_bit4() {
-    return (this->actorFlags & 0x10) != 0;
-}
-
-f32 TObjEneDelDepth::get_bomb_speed() {
-    return bombSpeed;
-}
-
-BmlResource *TObjEneDelDepth::get_data() {
-    return shared_resource;
-}

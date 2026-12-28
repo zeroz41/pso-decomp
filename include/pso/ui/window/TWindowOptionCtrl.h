@@ -111,4 +111,12 @@ struct TWindowOptionCtrl : public TObject {
 };
 
 LAYOUT_ASSERT(TWindowOptionCtrl_size, sizeof(TWindowOptionCtrl) == 0x50);
+
+inline s32 TWindowOptionCtrl::get_dial_selection() {
+    return dial_selection;
+}
+
+inline int TWindowOptionCtrl::is_finished() {
+    return flags & 0x1;
+}
 #endif

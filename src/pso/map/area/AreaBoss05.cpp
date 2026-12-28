@@ -12,7 +12,6 @@
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/object/ambient/TObjRainCtrl.h"
 #include "pso/map/FloorWaveEvents.h"
-#include "pso/boss/galgryphon/Boss5PillarCleanup.h"
 
 // Load and release hooks run by run_load_callback_table / call_funcs_reverse.
 FloorResourceCallbacks gryphon_area_scene_callbacks[1] = {

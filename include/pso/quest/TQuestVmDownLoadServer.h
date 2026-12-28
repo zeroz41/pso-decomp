@@ -4,6 +4,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/ui/window/TShopMessage.h"
 #include "types.h"
+#include "pso/render/TDLGraph.h"
 
 class TMCFormatSequence;
 class TRecvDownload;
@@ -120,6 +121,10 @@ LAYOUT_ASSERT(TQuestVmDownLoadServer_size_check, sizeof(TQuestVmDownLoadServer) 
 
 extern TQuestVmDownLoadServer *quest_vm_download_server_instance;
 
+inline TQuestVmDownLoadServer *get_quest_vm_download_server(void) {
+    return quest_vm_download_server_instance;
+}
+
 void *alloc(u32 size);
 
 // The two seeds of the download cipher; a quest saved to a memory card is
@@ -128,7 +133,13 @@ extern __declspec(section ".data") u32 download_rng_seed_pair[2];
 
 void seed_download_rng(s32 seed);
 
-void reset_download_graph(void);
+inline void reset_download_graph(void) {
+    TDLGraph::update_graph(1, 1);
+}
+
+inline void TQuestVmDownLoadServer::reset_download() {
+    reset_download_graph();
+}
 
 // One downloaded quest file (begin_file_download fills one per extension: .dat, .bin, .pvr, .gba);
 // the type name is inferred. size is the packet's file size, +8 for .dat/.bin whose buffer starts with a

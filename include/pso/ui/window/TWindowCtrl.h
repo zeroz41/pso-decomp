@@ -179,4 +179,16 @@ inline s32 TWindowCtrl::get_flag_bit0() {
     return instance->flags & 1;
 }
 
+inline void TWindowCtrl::set_quest_board_open() {
+    if (instance != NULL) {
+        instance->flags |= 0x10;
+    }
+}
+
+inline void TWindowCtrl::clear_quest_board_open() {
+    if (instance != NULL) {
+        instance->flags &= ~0x10;
+    }
+}
+
 #endif

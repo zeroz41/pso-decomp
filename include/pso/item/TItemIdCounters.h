@@ -16,6 +16,14 @@ struct TItemIdCounters {
 extern s32 *item_id_counter_table;
 extern s32 *item_sync_counter_table;
 
+inline int get_sync_counter(u16 index) {
+    return item_sync_counter_table[index];
+}
+
+inline void set_boss_buf_entry(int value, u16 index) {
+    item_sync_counter_table[index] = value;
+}
+
 u32 advance_item_id_counter(u16 client);
 // The floor item records ("ItemCondition"): one per item lying on a floor.
 void add_item_condition(s16 floor, f32 x, f32 z, s16 room, TItemData *item);

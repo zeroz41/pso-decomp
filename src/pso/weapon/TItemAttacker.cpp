@@ -19,42 +19,6 @@
 
 const char *TItemAttacker::name = "TItemAttacker";
 
-s32 item_buffer_temp_mode;
-void *item_buff_buffer;
-
-char *item_nj_chunk_buffer_table[2];
-
-void *create_item_buff(s32 size) {
-    s32 temp_available;
-
-    if (size != 0) {
-        free_item_buff();
-        temp_available = tmp_buf_is_free();
-        item_buffer_temp_mode = temp_available;
-        if ((temp_available != 0) && (size < 0x40000)) {
-            item_buff_buffer = tmp_buf_use_req("TItemBuff");
-        } else {
-            item_buff_buffer = ::operator new[](size);
-        }
-    }
-    return item_buff_buffer;
-}
-
-void free_item_buff() {
-    if (item_buff_buffer != NULL) {
-        if (item_buffer_temp_mode != 0) {
-            tmp_buf_release("TItemBuff");
-        } else {
-            ::operator delete[](item_buff_buffer);
-        }
-        item_buff_buffer = NULL;
-    }
-}
-
-char *get_item_chunk_buffer(int index) {
-    return item_nj_chunk_buffer_table[index];
-}
-
 void TItemAttacker::run_task() {
     if (done != 0) {
         queue_destruction();

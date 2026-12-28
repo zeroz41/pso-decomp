@@ -168,7 +168,3 @@ void format_challenge_stage_times(TChallenge *challenge, s32 challenge_id) {
         }
     }
 }
-
-int TWindowMenu::is_decided() {
-    return (this->menu_flags & 0x2) != 0;
-}

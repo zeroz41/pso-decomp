@@ -96,4 +96,44 @@ SHARED_INLINE s32 Pso3CharacterFile::get_cipher_seed() {
     return cipher_seed;
 }
 
+inline u16 get_active_first_place_count() {
+    return active_character_save_record->online_battle.place_counts[0];
+}
+
+inline void set_active_first_place_count(u16 count) {
+    active_character_save_record->online_battle.place_counts[0] = count;
+}
+
+inline u16 get_active_second_place_count() {
+    return active_character_save_record->online_battle.place_counts[1];
+}
+
+inline void set_active_second_place_count(u16 count) {
+    active_character_save_record->online_battle.place_counts[1] = count;
+}
+
+inline u16 get_active_third_place_count() {
+    return active_character_save_record->online_battle.place_counts[2];
+}
+
+inline void set_active_third_place_count(u16 count) {
+    active_character_save_record->online_battle.place_counts[2] = count;
+}
+
+inline u16 get_active_fourth_place_count() {
+    return active_character_save_record->online_battle.place_counts[3];
+}
+
+inline void set_active_fourth_place_count(u16 count) {
+    active_character_save_record->online_battle.place_counts[3] = count;
+}
+
+inline u16 get_active_disconnect_count() {
+    return active_character_save_record->online_battle.disconnect_count;
+}
+
+inline void set_active_disconnect_count(u16 count) {
+    active_character_save_record->online_battle.disconnect_count = count;
+}
+
 #endif

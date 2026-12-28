@@ -113,4 +113,12 @@ inline void TWindowMenu::set_loss_flag() {
     menu_flags |= 0x200;
 }
 
+inline int TWindowMenu::is_decided() {
+    return (this->menu_flags & 0x2) != 0;
+}
+
+inline void TWindowMenu::disable_input() {
+    menu_flags |= 0x40;
+}
+
 #endif

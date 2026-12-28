@@ -28,7 +28,8 @@ void s_rank_punch_hit_effect(TObject *layer, TItemEquipBase *weapon, u16 target_
 
 TItemShoot *spawn_shot_effect(TItemWeapon *owner, const Vec *origin, const Vec *end, f32 frames);
 
-void debug_weapon_attack_hook(void);
+inline void debug_weapon_attack_hook(void) {}
+
 // The weapon's wall impact callback (impact_callback).
 void notify_hit_target(TObject *layer, TItemEquipBase *weapon, const Vec *start, Vec *end);
 

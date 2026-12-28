@@ -67,5 +67,3 @@ f32 TShopWindowBase::get_scale() {
     }
     return 1.0f;
 }
-
-void TShopWindowBase::update_state() {}

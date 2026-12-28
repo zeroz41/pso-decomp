@@ -67,6 +67,28 @@
 #include "pso/enemy/EnemyStateEvent.h"
 #include "pso/enemy/EnemyRtIndex.h"
 
+// The morfos enemy's constant tables.
+
+const s32 morfos_attack_param_ids[2] = {
+    64,
+    80,
+};
+
+const s32 morfos_stats_params_index[2] = {
+    0,
+    0,
+};
+
+const s32 morfos_attack_params_index[2] = {
+    0,
+    1,
+};
+
+const s32 morfos_resistance_params_index[2] = {
+    0,
+    0,
+};
+
 // The battle-param row ids load_static_data reads, one each.
 static const s32 morfos_stats_param_ids[1] = { 64 };
 static const s32 morfos_resistance_param_ids[1] = { 64 };

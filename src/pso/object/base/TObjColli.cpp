@@ -28,7 +28,6 @@
 #include "pso/network/protocol/subcmd_6x.h"
 #include "pso/system/task/TObject.h"
 #include "pso/network/TLobby.h"
-#include "pso/network/UpdateObjectStateCmd.h"
 #include <ginja/MatrixReflect.h>
 #include "pso/player/PlayerSlots.h"
 #include "pso/quest/QuestFloorDesignation.h"

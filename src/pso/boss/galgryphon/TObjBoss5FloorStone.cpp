@@ -7,7 +7,7 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/render/ShadowedObjectDraw.h"
 #include "pso/boss/goldragon/TBoss8Dragon.h"
-#include "pso/boss/goldragon/DragonAttackRange.h"
+#include "pso/boss/galgryphon/TObjBoss5Ctrl.h"
 #include "pso/boss/galgryphon/TBoss5Gryphon.h"
 #include "pso/system/NinjaTypes.h"
 #include "pso/player/PhotonBlastResults.h"

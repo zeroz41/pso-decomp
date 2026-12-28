@@ -18,6 +18,7 @@
 #include "pso/ui/window/TWindowCtrlMain.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/ui/window/WindowLayout.h"
+#include "pso/system/scene/TScene.h"
 extern "C" {
 extern const char new_floor_window_class_name_string[16] = "TObjNewFloorWin";
 }

@@ -70,7 +70,6 @@ struct TObjEneDolmOlm : public TObjEneZako {
     static void toggle_effect_render(NJS_OBJECT *);
     void advance_position();
     void init_body_sub();
-    static void reset_count();
 };
 
 LAYOUT_ASSERT(TObjEneDolmOlm_size, sizeof(TObjEneDolmOlm) == 0x3E8);
@@ -87,8 +86,6 @@ struct DolmOlmBehaviorParams {
     s32 special_angle; // how far off its heading the target may be for TObjEneDolmOlm::MODE_SPECIAL_ATTACK's hit
     s32 special_power; // TObjEneDolmOlm::MODE_SPECIAL_ATTACK's hit passes 30 times this to TObjPlayer::play_effect
 };
-
-s32 max_difficulty_level_stub(void);
 
 extern BmlResource *dolm_olm_resource_bundle;
 extern SampledMotionPoints *dolm_olm_left_attack_samples;  // the left attack's (action 3) trail samples

@@ -133,6 +133,7 @@ void init_item_system() {
 #include "pso/player/RenderMaterialStateInline.h"
 #include "pso/system/data/FlagWordInline.h"
 #include "pso/item/TItemHelpers.h"
+#include "pso/item/TItemBuff.h"
 
 void free_item_system() {
     free_item_globals();

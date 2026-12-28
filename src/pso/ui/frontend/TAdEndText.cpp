@@ -327,10 +327,6 @@ s32 get_end_text_font_loaded_flag(void) {
     return TAdEndText::font_loaded_flag;
 }
 
-s32 is_secret_ending_active(void) {
-    return secret_ending_active;
-}
-
 s32 TAdEndText::font_loaded_flag;
 NJS_TEXLIST *TAdEndText::loaded_font_texture_list;
 char **TAdEndText::credit_script_lines;

@@ -20,7 +20,10 @@ struct IndirectDrawRecord {
 };
 
 // Empties a record: drops its texture list and model.
-void clear_draw_record(IndirectDrawRecord *record);
+inline void clear_draw_record(IndirectDrawRecord *record) {
+    record->texlist = NULL;
+    record->model = NULL;
+}
 
 // Draws the queued records with the indirect effect and the screen capture projected on them, then
 // empties the queue every frame.

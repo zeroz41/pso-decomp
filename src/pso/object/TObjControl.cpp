@@ -57,6 +57,7 @@
 #include "pso/item/item_create.h"
 #include "pso/map/TSetManager.h"
 #include "ArrayCount.h"
+#include "pso/quest/challenge/ChallengeModeState.h"
 
 s32 area_random_seed;
 

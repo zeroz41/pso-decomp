@@ -38,7 +38,6 @@
 #include "pso/map/FloorArea.h"
 #include "pso/map/FloorResourceCallbacks.h"
 #include "pso/ui/frontend/TAdMultiSelGameModeGC.h"
-#include "pso/ui/frontend/MultiSelRuleReset.h"
 #include "pso/quest/challenge/TChallenge4P.h"
 #include "pso/ui/window/TWindowCtrlMain.h"
 #include "pso/ui/window/TWindowCtrl.h"

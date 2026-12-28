@@ -305,10 +305,6 @@ void TBoss7BreakParts_Mask::render() {
     current_scene_light->debug_scene_light_hook();
 }
 
-NJS_TEXLIST *get_multiplay_texture_list() {
-    return multiplay_texture_f512_handle;
-}
-
 f32 boss7_breakup_sea_level_y = boss7_sea_level_y;
 
 const f32 boss7_breakup_one = 1.0f;

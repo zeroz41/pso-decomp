@@ -258,8 +258,4 @@ void update_voice_stream_mix(AdxtPlayer *tracks) {
     sound_control_state.set_stream_mix(tracks, get_sound_voice_volume_adjustment() + 85, 64, 64, 0);
 }
 
-int get_music_base_gain(void) {
-    return music_stream_base_gain;
-}
-
 TSeSound sound_control_state;

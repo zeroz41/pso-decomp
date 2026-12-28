@@ -13,6 +13,7 @@
 #include "pso/render/GinjaTexture.h"
 #include "pso/ui/TLevelSelect.h"
 #include "pso/system/Difficulty.h"
+#include "pso/system/scene/TEnding.h"
 
 extern "C" {
 void render_ending_ab_stub(TEndingAB *);

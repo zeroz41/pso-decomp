@@ -8,6 +8,8 @@
 #include "pso/system/task/TObject.h"
 #include "AngleUnits.h"
 #include "pso/system/TextGroup.h"
+#include "types.h"
+#include "pso/ui/charcreate/CharCreationTagSelect.h"
 
 const char *TChCrTagInformationStr::class_name = "TChCrTagInformationStr";
 s32 char_creation_tag_info_selected_index = -1;
@@ -109,4 +111,22 @@ void TChCrTagInformationStr::render() {
 
 TChCrTagInformationStr *TChCrTagInformationStr::create(TObject *parent, s32 index) {
     return new TChCrTagInformationStr(parent, index);
+}
+
+void clear_char_creation_tag_selection_2(void) {
+    char_creation_tag_info_selected_index = -1;
+}
+
+void clear_char_creation_tag_selection(void) {
+    char_creation_tag_info_selected_index = -1;
+}
+
+void select_char_creation_tag_info(TObject *o, s32 index) {
+    if (index == char_creation_tag_info_selected_index || index < -1 || index >= 15) {
+        return;
+    }
+    char_creation_tag_info_selected_index = index;
+    if (index != -1) {
+        TChCrTagInformationStr::create(o, index);
+    }
 }

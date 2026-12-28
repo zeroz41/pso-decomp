@@ -6,6 +6,7 @@
 #include "pso/ui/window/TWindowSubComCard.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/network/TLobbyAutoReply.h"
+#include "pso/ui/window/TextBuilder.h"
 
 s32 auto_reply_flags;
 

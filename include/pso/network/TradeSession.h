@@ -15,6 +15,11 @@ extern TradeSide trade_window_state[2];
 // The trade session state (.sbss), defined in TradeSession.cpp.
 extern u16 trade_protocol_flags;
 extern s8 trade_partner_client_id;
+
+inline unsigned char get_trade_mode() {
+    return trade_partner_client_id;
+}
+
 extern u8 trade_proposal_state;
 extern s32 trade_proposal_delay;
 extern TWindowSubTradeMain *trade_main_window;

@@ -26,6 +26,11 @@ class TCMCharacter;
 extern TCMCharacter *creation_figure_object;
 // Its turn about Y.
 extern u32 creation_figure_rotation_y;
+
+inline void reset_character_creation_figure_rotation(void) {
+    creation_figure_rotation_y = 0;
+}
+
 // 1 once the figure is drawn, 0 while its resources are loading.
 extern int char_creation_figure_draw_flag;
 

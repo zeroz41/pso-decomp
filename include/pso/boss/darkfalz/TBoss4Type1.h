@@ -169,4 +169,19 @@ class TObject;
 void apply_tenchu_hits(TObject *source);
 void spawn_tenchu_furu(TObject *parent);
 
+// Dark Falz's first form ignores every status ailment.
+inline void TBoss4Type1::clear_harmful_statuses() {}
+
+inline void TBoss4Type1::apply_shock_status() {}
+
+inline void TBoss4Type1::apply_movement_ailment(CollisionBody *) {}
+
+inline void TBoss4Type1::apply_confusion_status() {}
+
+inline void TBoss4Type1::apply_slow_status() {}
+
+inline void TBoss4Type1::apply_paralysis() {}
+
+inline void TBoss4Type1::apply_poison_status() {}
+
 #endif

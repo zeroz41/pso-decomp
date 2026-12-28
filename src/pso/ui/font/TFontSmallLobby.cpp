@@ -16,6 +16,7 @@
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/network/TLobby.h"
 #include "pso/ui/frontend/TAdDialingSelectGC.h"
+#include "pso/network/TPacket.h"
 
 const char *TFontSmallLobby_class_name = "TFontSmallLobby";
 
@@ -117,8 +118,4 @@ void advance_player_status_text_mode(s32 local_client_id) {
         status_text_mode = PLAYER_STATUS_TEXT_NAME;
     }
     set_player_status_text_mode(local_client_id, status_text_mode);
-}
-
-TObject *TWindowCtrlMain::get_instance() {
-    return instance;
 }

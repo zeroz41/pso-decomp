@@ -24,7 +24,6 @@
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 #include <ginja/MatrixStack.h>
 #include "pso/system/AsyncFileRead.h"
-#include "pso/ui/charcreate/FigureRotationReset.h"
 #include <ginja/MatrixReflect.h>
 #include <ginja/MatrixVector.h>
 #include "pso/ui/charcreate/TChCrLoadAfsTextureReq.h"

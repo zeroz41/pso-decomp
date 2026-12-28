@@ -200,7 +200,3 @@ void TShopItemTecSequence::select_and_advance(TShopWindowBase *window) {
         shop_tec_pending_state = TOOLS_SHOP_BUY_SELL_CHOICE;
     }
 }
-
-int get_shop_tool_stock_count(int slot) {
-    return shop_tool_stock_counts[slot];
-}

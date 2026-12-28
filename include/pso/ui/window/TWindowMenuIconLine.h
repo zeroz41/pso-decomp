@@ -2,7 +2,7 @@
 #define PSO_UI_WINDOW_TWINDOWMENUICONLINE_H
 #include "types.h"
 
-class WindowHeading;
+#include "pso/ui/window/HeadingEntry.h"
 #include "pso/ui/window/TWindowAddition.h"
 #include "pso/network/TradeItemEntry.h"
 
@@ -129,5 +129,20 @@ void set_menu_icon_line_params(const NJS_POINT2 *size, s32 count);
 void set_menu_icon_line_flags(s32 flags);
 TWindowMenuIconLine *create_menu_icon_line(const NJS_POINT2 *position, const NJS_POINT2 *size, u32 count, s16 client);
 void get_shortcut_entry_codes(s32 index, u8 *first, u8 *second, s32 player);
+
+inline void TWindowMenuIconLine::set_flag70_bit10() {
+    this->state_flags |= 0x10;
+}
+
+inline void TWindowMenuIconLine::clear_decided() {
+    this->state_flags &= ~0x2;
+    if (this->status_display != NULL) {
+        this->status_display->set_state(HEADING_STATE_ACTIVE);
+    }
+}
+
+inline void TWindowMenuIconLine::disable_decide_sound() {
+    state_flags |= 0x100;
+}
 
 #endif

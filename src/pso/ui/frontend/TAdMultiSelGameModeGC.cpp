@@ -33,6 +33,11 @@
 
 s32 multi_sel_rule;
 
+void reset_multi_sel_rule(void) {
+    clear_challenge_and_split_screen_flags();
+    TLobby::set_player_count(0);
+}
+
 void apply_multi_sel_rule(void) {
     if (is_split_screen()) {
         switch (multi_sel_rule) {
@@ -115,7 +120,7 @@ TWindowMenu *TAdMultiSelGameModeGC::build_mode_menu(s32 menu) {
 }
 
 void TAdMultiSelGameModeGC::exit_keyboard_mode() {
-    TObjEneDolmOlm::reset_count();
+    reset_multi_chr_select_state();
     request_main_phase(MAIN_PHASE_OFFLINE_GAME);
 }
 

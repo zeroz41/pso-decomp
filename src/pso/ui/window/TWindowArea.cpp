@@ -19,6 +19,7 @@
 #include "pso/system/vector.h"
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/ui/window/TWindowItemString.h"
+#include "pso/system/scene/TScene.h"
 
 s32 TWindowArea::count_ratio_value;
 const char *TWindowArea::class_name = "TWindowArea";

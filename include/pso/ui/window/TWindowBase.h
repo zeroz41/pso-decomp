@@ -90,7 +90,6 @@ LAYOUT_ASSERT(WindowOpenTickOffset, offsetof(TWindowBase, open_tick) == 0x5C);
 struct TWindowSubComCard;
 class TWindowFukidasi;
 BOOL scanline_crosses_window(void *ctx, f32 *position, f32 *size);
-int get_area_total(void);
 void draw_selection_bar(WindowDrawContext *context, TWindowItemCursor *entry, s32 active);
 // The highlight sweep drawn over a status window: begin sets the texture and blend, draw_window_sweep_strip draws it
 // over quad, end restores; begin and end do nothing while window_scanline_state is START_WAIT or WAIT.

@@ -11,7 +11,10 @@
 // set_area stores next_floor and get_floor_map_terrain(next_floor) into next_map.
 class FloorTransition {
 public:
-    FloorTransition();
+    FloorTransition() {
+        init_range(0);
+    }
+
     void init_range(s32 floor);
     s32 get_next_floor();
     void set_next_floor_index(s32 floor);

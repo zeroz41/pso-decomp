@@ -116,7 +116,3 @@ void TAdSelectGameModeGC::call_enable_camera() {
 }
 
 void TAdSelectGameModeGC::render() {}
-
-int on_local_player_created(TObjPlayer *player) {
-    return sync_char_select_state();
-}
