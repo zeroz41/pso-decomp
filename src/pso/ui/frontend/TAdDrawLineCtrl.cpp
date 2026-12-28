@@ -14,15 +14,9 @@ const char *TAdDrawLineCtrl::class_name = "TAdDrawLineCtrl";
 DrawLineGroup *draw_line_task_data;
 RelocatedFile *draw_line_task_resource;
 
-#ifdef __MWERKS__
-#define DRAW_LINE_CONST __declspec(section ".sdata2")
-#else
-#define DRAW_LINE_CONST
-#endif
-DRAW_LINE_CONST extern const f32 draw_line_one;
-DRAW_LINE_CONST extern const f32 draw_line_zero;
-DRAW_LINE_CONST extern const f32 draw_line_minus_one;
-DRAW_LINE_CONST extern const f32 draw_line_half;
+extern const f32 draw_line_one;
+extern const f32 draw_line_zero;
+extern const f32 draw_line_minus_one;
 
 TAdDrawLineTask *create_draw_line_task(TObject *parent, DrawLineRecord *record, TAdDrawLineCtrl *controller) {
     if (record != NULL && draw_line_zero != record->speed) {
@@ -55,7 +49,7 @@ TAdDrawLineTask::TAdDrawLineTask(TObject *parent, DrawLineRecord *record, TAdDra
     color.value = line.start.color.value;
     frame = draw_line_zero;
     f32 normal_x = draw_line_minus_one * dy;
-    f32 half_width = line.width * draw_line_half;
+    f32 half_width = line.width / 2.0f;
     half_width_x = normal_x * half_width / length;
     half_width_y = dx * half_width / length;
     vertices[0].x = line.start.x + half_width_x;
@@ -217,8 +211,6 @@ void copy_line_vertex(void *destination, void *source) {
     to->color.value = from->color.value;
 }
 
-DRAW_LINE_CONST extern const f32 draw_line_one = 1.0f;
-DRAW_LINE_CONST extern const f32 draw_line_zero = 0.0f;
-DRAW_LINE_CONST extern const f32 draw_line_minus_one = -1.0f;
-DRAW_LINE_CONST extern const f32 draw_line_half = 0.5f;
-#undef DRAW_LINE_CONST
+extern const f32 draw_line_one = 1.0f;
+extern const f32 draw_line_zero = 0.0f;
+extern const f32 draw_line_minus_one = -1.0f;

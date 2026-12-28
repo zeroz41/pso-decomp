@@ -108,14 +108,12 @@ extern NJS_ARGB player_feedback_light_color;
 
 void restore_saved_depth_alpha_state(void);
 
-// The 8-byte object __sinit_ZeroedGlobalObject_cpp constructs and registers for destruction; only its first word
-// is ever set.
+// The object __sinit_ZeroedGlobalObject_cpp constructs and registers for destruction.
 class ZeroedGlobalObject {
 public:
     ZeroedGlobalObject();
     ~ZeroedGlobalObject();
     s32 first_word;
-    u8 pad_4[4];
 };
 
 // Debug-draw entry points; their bodies are compiled out of the release game.

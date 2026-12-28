@@ -18,9 +18,7 @@
 #include "AngleUnits.h"
 #include "pso/object/base/AttackKind.h"
 
-extern "C" {
-extern const f64 party_marker_angle_scale;
-}
+extern "C" {}
 
 TWindowSimpleStatus *get_simple_status_window(s8 i) {
     if (TWindowCtrl::instance == 0)
@@ -167,10 +165,8 @@ s32 TWindowEffectParty::step_toward_target(f32 to_x, f32 to_y) {
         pos_y = to_y;
         return 1;
     }
-    angle = (s32)(party_marker_angle_scale * atan2_float((f64)y, (f64)scr));
+    angle = (s32)(RADIANS_TO_ANGLE * atan2_float((f64)y, (f64)scr));
     pos_x = __fmadds(5.0f, cos_table_lookup(angle), pos_x);
     pos_y = __fmadds(5.0f, sin_table_lookup(angle), pos_y);
     return 0;
 }
-
-extern const f64 party_marker_angle_scale = RADIANS_TO_ANGLE;

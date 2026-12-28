@@ -458,8 +458,6 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     # functions after it (flush_cache..flush_framebuffer, same TU) match under these too.
     "pso/system/movie/MovieFramePack.cpp": {"cflags": _switch(cflags_pso, "-opt nolifetimes,nocse,noprop,noloop")},
     "pso/system/GameUtil.cpp": {"cflags": _switch(cflags_pso, "-opt nopropagation")},
-    # -opt noloop: receive_physical_attack.
-    "pso/object/base/TObjAction.cpp": {"cflags": _switch(cflags_pso, "-opt noloop")},
     # Not deferred by default (it turns deferral on with `#pragma defer_codegen on` for one stretch): with the
     # default on, the compiler-made gc_tag::operator= would be inlined into ActionPalette::operator= even
     # inside the file's `#pragma defer_codegen off` stretch.
@@ -469,15 +467,8 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     "pso/object/container/TOContainerAncientEnemy.cpp": {"mw_version": "GC/1.3", "cflags": _switch(cflags_pso)},
     # send_subordinate_actions loads its two flag bytes from .sdata2 ahead of its float literals: constant references
     # break_rocks_in_wave loads the bitmap length from .sdata2 ahead of run_task's float literals: a constant reference
-    # -sdata 8: these units keep an 8-byte variable in small data, in the order below: lbl_805D5DD8 and
-    # shared_state_flags in .sbss; biri_ball_motion_names, particle_texture_lists, ad_game_start_name_ptr and
-    # game_start_sub_class_name in .sdata.
-    "pso/player/ZeroedGlobalObject.cpp": {"cflags": _switch(cflags_pso, "-sdata 8")},
+    # -sdata 8: this unit keeps an 8-byte variable in small data: shared_state_flags in .sbss.
     "pso/player/TObjPlayer.cpp": {"cflags": _switch(cflags_pso, "-sdata 8")},
-    "pso/object/lobby/LobbyGoGoBall.cpp": {"cflags": _switch(cflags_pso, "-sdata 8")},
-    "pso/effect/particle/ParticleDefinition.cpp": {"cflags": _switch(cflags_pso, "-sdata 8")},
-    "pso/ui/frontend/TAdGameStartGC.cpp": {"cflags": _switch(cflags_pso, "-sdata 8")},
-    "pso/ui/frontend/TAdGameStartSubGC.cpp": {"cflags": _switch(cflags_pso, "-sdata 8")},
     # Not deferred (-inline off): the original lays out these files' functions in the order the files define
     # them, first to last (deferred, the same source comes out last to first). TPlyItem
     # turns deferral on (`#pragma defer_codegen on`) for the functions it defines last.

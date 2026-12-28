@@ -84,16 +84,16 @@ TAdEndText::TAdEndText(TObject *parent) : TObject(parent) {
     m_adx_logo.y1 = zero;
     m_adx_logo.u0 = zero;
     m_adx_logo.v0 = zero;
-    m_adx_logo.u1 = one;
-    m_adx_logo.v1 = one;
+    m_adx_logo.u1 = 1.0f;
+    m_adx_logo.v1 = 1.0f;
     m_sofdec_logo.x0 = zero;
     m_sofdec_logo.y0 = zero;
     m_sofdec_logo.x1 = zero;
     m_sofdec_logo.y1 = zero;
     m_sofdec_logo.u0 = zero;
     m_sofdec_logo.v0 = zero;
-    m_sofdec_logo.u1 = one;
-    m_sofdec_logo.v1 = one;
+    m_sofdec_logo.u1 = 1.0f;
+    m_sofdec_logo.v1 = 1.0f;
     m_line_count = 0;
     m_height = zero;
     while (((char)(c = ((u8 **)credit_script_lines)[m_line_count][0])) != '*') {
@@ -102,19 +102,21 @@ TAdEndText::TAdEndText(TObject *parent) : TObject(parent) {
         case 0:
             m_height += glyph_size;
             break;
+        // The ADX and Sofdec logos are 256 pixels square.
         case '!':
-            m_height += logo_size;
+            m_height += 256.0f;
             break;
         case '@':
-            m_height += logo_size;
+            m_height += 256.0f;
             break;
         default:
-            m_height += line_height;
+            m_height += 15.0f;
             break;
         }
         m_line_count++;
     }
-    m_rate = (get_video_standard() == VIDEO_STANDARD_NTSC) ? (one) : (fast_rate);
+    // PAL scrolls 1.2 times as fast.
+    m_rate = (get_video_standard() == VIDEO_STANDARD_NTSC) ? 1.0f : 1.2f;
     m_speed = scroll_step * m_rate;
     m_size_index = is_ending_sequence_active() ? (1) : (0);
 }
@@ -127,38 +129,39 @@ void TAdEndText::run_task() {
     if (font_loaded_flag == 1) {
         count -= 9;
     }
-    m_line_pos[0].y = __fnmsubs(one / (font_heights[m_size_index] / font_heights[0]),
-                                (m_height / scroll_height_scale) * (m_scroll / scroll_time_scale), scroll_start_y);
+    m_line_pos[0].y = __fnmsubs(1.0f / (font_heights[m_size_index] / font_heights[0]),
+                                (m_height / 9917.0f) * (m_scroll / 1.85f), scroll_start_y);
     for (i = 0; i < count; i++) {
         switch ((s8)credit_script_lines[i][0]) {
         case '#':
-            m_line_pos[i].x = text_x;
+            m_line_pos[i].x = 50.0f;
             m_line_pos[i + 1].y = glyph_size + m_line_pos[i].y;
             break;
         case '!':
-            m_line_pos[i].x = logo_x;
-            m_line_pos[i + 1].y = logo_size + m_line_pos[i].y;
+            m_line_pos[i].x = 45.0f;
+            m_line_pos[i + 1].y = 256.0f + m_line_pos[i].y;
             m_adx_logo.x0 = m_line_pos[i].x;
             m_adx_logo.y0 = m_line_pos[i].y;
-            m_adx_logo.x1 = logo_size + m_adx_logo.x0;
-            m_adx_logo.y1 = logo_size + m_adx_logo.y0;
+            m_adx_logo.x1 = 256.0f + m_adx_logo.x0;
+            m_adx_logo.y1 = 256.0f + m_adx_logo.y0;
             break;
         case '@':
-            m_line_pos[i].x = logo_x;
-            m_line_pos[i + 1].y = logo_size + m_line_pos[i].y;
+            m_line_pos[i].x = 45.0f;
+            m_line_pos[i + 1].y = 256.0f + m_line_pos[i].y;
             m_sofdec_logo.x0 = m_line_pos[i].x;
             m_sofdec_logo.y0 = m_line_pos[i].y;
-            m_sofdec_logo.x1 = logo_size + m_sofdec_logo.x0;
-            m_sofdec_logo.y1 = logo_size + m_sofdec_logo.y0;
+            m_sofdec_logo.x1 = 256.0f + m_sofdec_logo.x0;
+            m_sofdec_logo.y1 = 256.0f + m_sofdec_logo.y0;
             break;
         default:
-            m_line_pos[i].x = text_x;
-            m_line_pos[i + 1].y = line_height + m_line_pos[i].y;
+            m_line_pos[i].x = 50.0f;
+            m_line_pos[i + 1].y = 15.0f + m_line_pos[i].y;
             break;
         }
     }
     m_scroll += m_speed;
-    if (m_line_pos[m_line_count].y < end_y) {
+    // The credits end once the last line scrolls above this.
+    if (m_line_pos[m_line_count].y < 250.0f) {
         font_loaded_flag = 1;
     }
 }
@@ -344,12 +347,3 @@ const f32 TAdEndText::alpha_max = 255.0f;
 const f32 TAdEndText::fade_out_start = 382.0f;
 const f32 TAdEndText::text_depth = 0.99999f;
 const f32 TAdEndText::scroll_start_y = 431.0f;
-const f32 TAdEndText::one = 1.0f;
-const f32 TAdEndText::scroll_height_scale = 9917.0f;
-const f32 TAdEndText::scroll_time_scale = 1.85f;
-const f32 TAdEndText::text_x = 50.0f;
-const f32 TAdEndText::logo_x = 45.0f;
-const f32 TAdEndText::logo_size = 256.0f;
-const f32 TAdEndText::line_height = 15.0f;
-const f32 TAdEndText::end_y = 250.0f;
-const f32 TAdEndText::fast_rate = 1.2f;

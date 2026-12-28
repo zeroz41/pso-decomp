@@ -751,8 +751,8 @@ void TObjEneDD::setup(TObjBase *owner, Vec *pos, DragonAttackParams *params) {
     setup_instance(owner, pos, params, NULL);
 }
 
-void TObjEneDD::setup_attack_at_owner(DragonAttackParams *params) {
-    setup_instance(this, &position, params, NULL);
+void TObjEneDD::setup_attack_at_owner(const DragonAttackParams *params) {
+    setup_instance(this, &position, const_cast<DragonAttackParams *>(params), NULL);
 }
 
 void TObjEneDD::emit_enemy_effect(const Vec *pos, DragonAttackParams *params, AreaAttackHistory *attack_history) {

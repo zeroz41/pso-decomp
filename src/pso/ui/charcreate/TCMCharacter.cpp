@@ -74,7 +74,7 @@ CreationTextureCacheEntry creation_texture_cache[CREATION_TEXTURE_CACHE_CAPACITY
 CreationModelPart creation_hair_model_parts[10];
 CreationModelPart creation_cap_model_parts[10];
 CreationModelPart creation_head_model_parts[5];
-__declspec(section ".data") u32 creation_models_ready;
+CreationModelPart creation_body_model_part;
 creation_resource_ready_state_id creation_resource_ready_state;
 
 // empty motion name lists of the character-making BmlResourceDescriptors (inferred)
@@ -313,7 +313,7 @@ void TCMCharacter::init_entry_tables() {
 void TCMCharacter::load_model_parts() {
     disp_data_part2 *appearance = creation_player_character;
     CharacterClassAppearance *entry = &class_appearance_table[character_display_index(creation_player_character)];
-    creation_models_ready = 1;
+    creation_body_model_part.present = 1;
     model = get_bml_model(chara_select_preview_resource, 0);
     s32 next = bind_model_parts(&chara_select_hair_node_b, entry->capModels, creation_cap_model_parts, 4, 1);
     next = bind_model_parts(&chara_select_hair_node_a, entry->hairModels, creation_hair_model_parts, 4, next);
@@ -356,7 +356,7 @@ void TCMCharacter::reset_model_parts() {
     for (s32 i = 0; i < ARRAY_COUNT(creation_head_model_parts); i++) {
         creation_head_model_parts[i].present = 0;
     }
-    creation_models_ready = 0;
+    creation_body_model_part.present = 0;
 }
 
 s32 is_char_select_active() {

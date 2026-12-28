@@ -12,7 +12,7 @@
 const DirectAttackPayload flower_curse_attack[1] = { { ATTACK_KIND_PARALYSIS, 0 } };
 
 // The normal and rare variants' self-destruct blast (state_self_destruct hands it to setup_attack_at_owner).
-__declspec(section ".rodata") DragonAttackParams enemy_dd_attack_param_block ATTRIBUTE_ALIGN(4) = {
+extern const DragonAttackParams enemy_dd_attack_param_block ATTRIBUTE_ALIGN(4) = {
     0x10,
     0.0f,
     30.0f,

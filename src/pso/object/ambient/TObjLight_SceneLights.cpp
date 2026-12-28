@@ -37,9 +37,6 @@ TObjLightSceneLightState scene_light_state;
 PointLight *light_slots[3];
 ActorLight actor_light_table[32];
 ActorLight light_table[8];
-extern "C" {
-__declspec(section ".data") u32 TObjLight__data_80506A5C;
-}
 const char light_entry_file_name[] = "lightentry.bin";
 
 void LightEntry::bswap_data() {

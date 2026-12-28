@@ -475,12 +475,10 @@ f32 vec_distance_squared(Vec *a, Vec *b) {
     return __fmadds(dz, dz, __fmadds(dx, dx, (b->y - a->y) * (b->y - a->y)));
 }
 
-// The original pools +1e-5f before -1e-5f although it loads -1e-5f first, which no source
-// order reproduces here; the two constants are read by address and defined at the end of this file.
-extern "C" const f32 near_zero_epsilon;     // 1e-5f
-extern "C" const f32 near_zero_neg_epsilon; // -1e-5f
-
+// 1 when value lies strictly between near_zero_neg_epsilon and near_zero_epsilon (defined at the end of this file).
 s32 is_near_zero(f32 value) {
+    extern const f32 near_zero_epsilon;
+    extern const f32 near_zero_neg_epsilon;
     if (near_zero_neg_epsilon < value && value < near_zero_epsilon) {
         return 1;
     }
@@ -526,5 +524,5 @@ void ConstantColorDraw::save_model_draw_state() {
     save_chunk_polygon_masks();
 }
 
-__declspec(section ".sdata2") extern const f32 near_zero_epsilon = 1e-05f;
-__declspec(section ".sdata2") extern const f32 near_zero_neg_epsilon = -1e-05f;
+extern const f32 near_zero_epsilon = 1e-05f;
+extern const f32 near_zero_neg_epsilon = -1e-05f;

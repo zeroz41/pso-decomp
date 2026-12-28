@@ -5,6 +5,6 @@
 #include "pso/boss/DragonAttackParams.h"
 
 // FlowerRe2Data.cpp
-extern DragonAttackParams enemy_dd_attack_param_block;
+extern const DragonAttackParams enemy_dd_attack_param_block;
 
 #endif

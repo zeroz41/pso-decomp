@@ -2619,7 +2619,7 @@ pso/object/ambient/TObjLight_SceneLights.cpp:
 	.text       start:0x801334E4 end:0x801349C8
 	.rodata     start:0x8043ED80 end:0x8043ED98
 	.data       start:0x804A6F28 end:0x804A6FD8
-	.bss        start:0x80506320 end:0x80506A60
+	.bss        start:0x80506320 end:0x80506A5C
 	.sbss       start:0x805D5558 end:0x805D557C
 	.sdata2     start:0x805DB088 end:0x805DB0A8
 
@@ -4095,7 +4095,7 @@ pso/object/lobby/LobbyGoGoBall.cpp:
 	.text       start:0x801982D4 end:0x8019A790
 	.rodata     start:0x80445FF0 end:0x80446158
 	.data       start:0x804B8A10 end:0x804B8F58
-	.sdata      start:0x805D3438 end:0x805D3440
+	.sdata      start:0x805D3438 end:0x805D343C
 	.sbss       start:0x805D5C60 end:0x805D5C64
 	.sdata2     start:0x805DBF40 end:0x805DBF9C
 
@@ -4387,7 +4387,7 @@ pso/player/ZeroedGlobalObject.cpp:
 	.text       start:0x801D34E0 end:0x801D3518
 	.ctors      start:0x80433F90 end:0x80433F94
 	.bss        start:0x80511DD8 end:0x80511DE8
-	.sbss       start:0x805D5DD8 end:0x805D5DE0
+	.sbss       start:0x805D5DD8 end:0x805D5DDC
 
 pso/player/PlayerMotionKey.cpp:
 	.text       start:0x801D3518 end:0x801D3554
@@ -4497,7 +4497,7 @@ pso/effect/particle/ParticleDefinition.cpp:
 	.text       start:0x801E5330 end:0x801E5598
 	.data       start:0x804C5820 end:0x804C6910
 	.bss        start:0x80511F70 end:0x80512220
-	.sdata      start:0x805D35A0 end:0x805D35A8
+	.sdata      start:0x805D35A0 end:0x805D35A4
 	.sdata2     start:0x805DC458 end:0x805DC460
 
 pso/effect/sprite/TQuadSpriteNormal.cpp:
@@ -6090,7 +6090,7 @@ pso/ui/charcreate/TCMCharacter.cpp:
 	.text       start:0x8028EC40 end:0x80290BEC
 	.rodata     start:0x804512A0 end:0x80451CE0
 	.data       start:0x804D3A08 end:0x804D408C
-	.bss        start:0x8051C0E8 end:0x80540954
+	.bss        start:0x8051C0E8 end:0x80540958
 	.sdata      start:0x805D3B70 end:0x805D3BC0
 	.sbss       start:0x805D6530 end:0x805D6560
 	.sdata2     start:0x805DD940 end:0x805DD958
@@ -6893,14 +6893,14 @@ pso/ui/frontend/TAdGameStartGC.cpp:
 	.text       start:0x802E637C end:0x802E6864
 	.rodata     start:0x80472C28 end:0x80472C48
 	.data       start:0x804E3B60 end:0x804E3B8C
-	.sdata      start:0x805D3FA8 end:0x805D3FB0
+	.sdata      start:0x805D3FA8 end:0x805D3FAC
 	.sdata2     start:0x805DE990 end:0x805DE998
 
 pso/ui/frontend/TAdGameStartSubGC.cpp:
 	.text       start:0x802E6864 end:0x802E6CB0
 	.rodata     start:0x80472C48 end:0x80472C68
 	.data       start:0x804E3B90 end:0x804E3BA8
-	.sdata      start:0x805D3FB0 end:0x805D3FB8
+	.sdata      start:0x805D3FB0 end:0x805D3FB4
 	.sbss       start:0x805D6908 end:0x805D690C
 	.sdata2     start:0x805DE998 end:0x805DE9C8
 

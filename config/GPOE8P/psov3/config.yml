@@ -1274,7 +1274,6 @@ force_active:
   - light_slots
   - actor_light_table
   - light_table
-  - TObjLight__data_80506A5C
   - init_stub__20TLightCnkSimpleMultiFv
   - update_stub__11TLightBasicFv
   - __ct__11TLightBasicFP7TObject
@@ -7592,7 +7591,6 @@ force_active:
   - draw_line_one
   - draw_line_zero
   - draw_line_minus_one
-  - draw_line_half
   - panarms_beam_down_speed
   - panarms_beam_up_speed
   - rabarta_top_effect_height

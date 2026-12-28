@@ -15,7 +15,7 @@ struct CreationModelPart {
 extern CreationModelPart creation_hair_model_parts[10];
 extern CreationModelPart creation_cap_model_parts[10];
 extern CreationModelPart creation_head_model_parts[5];
-extern u32 creation_models_ready;
+extern CreationModelPart creation_body_model_part;
 extern NJS_OBJECT *chara_select_hair_node_a;
 extern NJS_OBJECT *chara_select_hair_node_b;
 extern NJS_OBJECT *chara_select_head_node;

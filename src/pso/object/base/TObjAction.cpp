@@ -1600,6 +1600,7 @@ f32 TObjAction::receive_physical_attack(TObjAction *attacker, f32 scale) {
     f32 crit;
     f32 lck;
     f32 boss;
+    s32 min_damage = 0;
 
     if (attacker == NULL || attacker->get_entity_id() == NO_ENTITY_ID || this->test_actor_flags(ACTOR_FLAG_DEAD)) {
         return 0.0f;
@@ -1660,8 +1661,8 @@ f32 TObjAction::receive_physical_attack(TObjAction *attacker, f32 scale) {
             bodies[i].flags &= ~COLLISION_BODY_HIT;
             VecCopy(&hit, &bodies[i].center);
             d = FUSED_SUB_MUL(dmg, 0.2f, this->dfp) - bodies[i].defense;
-            if (d < 0.0f) {
-                d = 0.0f;
+            if (d < min_damage) {
+                d = min_damage;
                 this->try_apply_damage(&hit, (s32)d);
             } else {
                 d *= scale;

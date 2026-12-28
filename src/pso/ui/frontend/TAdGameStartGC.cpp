@@ -27,7 +27,7 @@
 #include "ArrayCount.h"
 #include "pso/system/ControllerInputState.h"
 
-extern const char *ad_game_start_name_ptr[2];
+extern const char *ad_game_start_name_ptr;
 extern NJS_TEXLIST texture_f512_multiplay_descriptor;
 
 void register_texture_f512_multiplay(void) {
@@ -44,7 +44,7 @@ void release_texture_f512_multiplay() {
 
 TAdGameStartGC::TAdGameStartGC(TObject *parent) : TObject(parent) {
     s32 i;
-    m_name = ad_game_start_name_ptr[0];
+    m_name = ad_game_start_name_ptr;
     m_frame = -1;
     m_active = 0;
     m_shadow = NULL;
@@ -153,5 +153,5 @@ void TAdGameStartGC::destroy_windows() {
 void TAdGameStartGC::render() {}
 
 NJS_TEXNAME texture_f512_multiplay_texnames[1] = { { (char *)"f512_multiplay", 0, { 0 } } };
-__declspec(section ".data") NJS_TEXLIST texture_f512_multiplay_descriptor = { texture_f512_multiplay_texnames, 1 };
-const char *ad_game_start_name_ptr[2] = { "TAdGameStartGC", 0 };
+NJS_TEXLIST texture_f512_multiplay_descriptor = { texture_f512_multiplay_texnames, 1 };
+const char *ad_game_start_name_ptr = "TAdGameStartGC";

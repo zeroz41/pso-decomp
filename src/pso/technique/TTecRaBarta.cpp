@@ -71,7 +71,6 @@ extern const TechniqueEmitterSet rabarta_band_emitter_table[TECHNIQUE_LEVEL_TIER
 // The extra effect band 5 spawns above the point, raised by rabarta_top_effect_height.
 extern const TechniqueEmitter rabarta_top_effect = { 470, TECHNIQUE_EMITTER_MODEL_NUMBER(1) | 0x828, 0.0f };
 const char *TTecRaBarta_class_name = "TTecRaBarta";
-__declspec(section ".sdata2") extern const f32 rabarta_top_effect_height;
 
 void TTecRaBarta::spawn_effects(Vec *pos) {
     u32 i;
@@ -99,6 +98,7 @@ void TTecRaBarta::spawn_effects(Vec *pos) {
     }
     if (band == 5) {
         Vec top;
+        extern const f32 rabarta_top_effect_height;
         const TechniqueEmitter *effect = &rabarta_top_effect;
         f32 height = rabarta_top_effect_height;
         u32 model;
