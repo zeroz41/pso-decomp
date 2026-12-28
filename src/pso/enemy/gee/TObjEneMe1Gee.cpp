@@ -727,7 +727,7 @@ void TObjEneMe1Gee::order_attack() {
     this->status_flags |= 0x4;
 }
 
-void TObjEneMe1Gee::set_flag3c8_bit8() {
+void TObjEneMe1Gee::report_wave_returned() {
     this->status_flags |= 0x8;
 }
 
@@ -735,7 +735,7 @@ void TObjEneMe1Gee::release_from_formation() {
     this->status_flags |= 0x100000 | 4;
 }
 
-void TObjEneMe1Gee::set_flag3c8_bit40() {
+void TObjEneMe1Gee::order_vanish() {
     this->status_flags |= 0x40;
 }
 
@@ -1515,7 +1515,7 @@ void TObjEneMe1Gee::state_regroup(s32 mode) {
         this->set_intangible();
         if (this->kind == 1) {
             this->leader = (TObjEneMe1Gee *)find_entity_by_id(this->leader_id);
-            (this->leader)->set_flag3c8_bit8();
+            (this->leader)->report_wave_returned();
         }
         this->attack_count = 0;
         return;
@@ -1966,7 +1966,7 @@ s32 TObjEneMe1GeeLeader::check_retreat_trigger() {
         this->status_flags &= ~0x40;
         this->transition_enemy_state(STATE_VANISH);
         for (i = 0; i < this->member_count; i++) {
-            this->members[i]->set_flag3c8_bit40();
+            this->members[i]->order_vanish();
         }
         return 1;
     }
@@ -1990,7 +1990,7 @@ void TObjEneMe1GeeLeader::remove_member(TObjEneMe1Gee *member) {
         s32 lim = (s32)ceil_to_float((f32)this->member_total / (f32)this->kind_params->group_size);
         if (this->member_count <= this->member_total - lim) {
             this->leader = (TObjEneMe1Gee *)find_entity_by_id(this->leader_id);
-            this->leader->set_flag3c8_bit8();
+            this->leader->report_wave_returned();
         }
     }
     if (!(this->status_flags & 0x100000) && this->member_count <= this->member_total / 2) {

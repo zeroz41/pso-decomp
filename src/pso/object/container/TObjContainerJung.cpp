@@ -188,13 +188,13 @@ void TObjContainerJung::apply_saved_state(QuestObjectEntry *state, s32 live) {
             this->spawn_break_effects();
             send_6xA2_box_drop_request(this, &position, 1);
             this->clear_collision_body_flags(0, COLLISION_BODY_ENABLED);
-            this->set_flag8();
+            this->finish_set_entry();
             this->queue_destruction();
             this->mode = MODE_BROKEN;
         }
     } else if (state->flags == MODE_BROKEN) {
         this->clear_collision_body_flags(0, COLLISION_BODY_ENABLED);
-        this->set_flag8();
+        this->finish_set_entry();
         this->queue_destruction();
         this->mode = MODE_BROKEN;
     }
@@ -302,12 +302,12 @@ void TObjContainerJungEx::apply_saved_state(QuestObjectEntry *state, s32 live) {
         if (state->flags == MODE_BROKEN) {
             this->spawn_break_effects();
             request_configured_item_drop(this);
-            this->set_flag8();
+            this->finish_set_entry();
             this->queue_destruction();
             this->mode = MODE_BROKEN;
         }
     } else if (state->flags == MODE_BROKEN) {
-        this->set_flag8();
+        this->finish_set_entry();
         this->queue_destruction();
         this->mode = MODE_BROKEN;
     }
@@ -474,13 +474,13 @@ void TObjContainerJungEnemy::apply_saved_state(QuestObjectEntry *state, s32 live
         if (state->flags == MODE_BROKEN) {
             this->spawn_break_effects();
             this->clear_collision_body_flags(0, COLLISION_BODY_ENABLED);
-            this->set_flag8();
+            this->finish_set_entry();
             this->queue_destruction();
             this->mode = MODE_BROKEN;
         }
     } else if (state->flags == MODE_BROKEN) {
         this->clear_collision_body_flags(0, COLLISION_BODY_ENABLED);
-        this->set_flag8();
+        this->finish_set_entry();
         this->queue_destruction();
         this->mode = MODE_BROKEN;
     }

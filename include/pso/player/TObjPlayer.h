@@ -636,7 +636,7 @@ struct TObjPlayer : public TObjAction {
     virtual f32 receive_physical_attack(TObjAction *attacker, f32 scale);
     virtual s32 update_poison_status();
     virtual s32 update_action_hold_status();
-    virtual s32 update_flag30_timer();
+    virtual s32 update_confuse_timer();
     virtual s32 update_movement_status();
     virtual s32 update_shock_clock();
     void gain_photon_blast_charge(f32);
@@ -688,6 +688,37 @@ struct TObjPlayer : public TObjAction {
     ActionPalette *select_action_palette(int secondary);
     s32 add_meseta(s32 amount);
     void request_normal_attack_stage1();
+
+    // Bits of state_flags.
+    enum state_flag_id {
+        STATE_FLAG_MOVEMENT_HOLD = 0x1,     // 6x2C impose hold sets it, 6x2D release hold clears it
+        STATE_FLAG_ITEM_DROP_PENDING = 0x2, // from a drop request until the drop list is empty
+        STATE_FLAG_OFF_FLOOR = 0x4,         // enter_off_floor_state: the player is on another floor
+        STATE_FLAG_ACTION_STATE_CHANGED =
+            0x10,                           // set_action_state; cleared at the start of each run_control_state_phases
+        STATE_FLAG_CHARGING = 0x80,         // an attack, technique or photon blast charge
+        STATE_FLAG_CONTROLS_LOCKED = 0x100, // is_controls_locked
+        STATE_FLAG_FROZEN = 0x200,          // set_frozen_flag
+        STATE_FLAG_ACTION_INPUT_DISABLED = 0x400,       // disable_action_input
+        STATE_FLAG_CITY_RETURN = 0x800,                 // a return to the medical center or the guild is under way
+        STATE_FLAG_WARP_DISABLED = 0x1000,              // disable_warp
+        STATE_FLAG_TELEPORTED = 0x4000,                 // set_teleported_flag
+        STATE_FLAG_QUEST_CONTROL = 0x8000,              // set_player_quest_control_flag
+        STATE_FLAG_TRAP_VISION = 0x10000,               // can_see_traps
+        STATE_FLAG_ITEMS_HIDDEN = 0x20000,              // hide_items
+        STATE_FLAG_INVISIBLE = 0x40000,                 // 6x22 set player invisible, 6x23 visible
+        STATE_FLAG_RECORD_EXPORT = 0x80000,             // while the player is copied to a record
+        STATE_FLAG_VISIBLE = 0x200000,                  // set_visible_flag
+        STATE_FLAG_POSITION_KNOWN = 0x400000,           // set by the set-position paths; the appear fade waits for it
+        STATE_FLAG_STEALTH_SUIT = 0x800000,             // set_stealth_suit_flags
+        STATE_FLAG_KEEPS_WEAPON_ON_DEATH = 0x1000000,   // disable_drop_weapon_on_death
+        STATE_FLAG_ROOM_CONTROL = 0x2000000,            // set_player_room_control_flag
+        STATE_FLAG_CHAIR_SEATED = 0x4000000,            // set_chair_seated
+        STATE_FLAG_OPPOSITE_GENDER_MOTIONS = 0x8000000, // set_opposite_gender_motions
+        STATE_FLAG_ALT_CHAIR = 0x10000000,              // set_alt_chair
+        STATE_FLAG_LOBBY_POSE_HOLD = 0x20000000,        // clear_lobby_pose_hold
+    };
+
     u32 state_flags;
     u8 mag_level; // class flag 0 of a character record (get_mag_level)
     s8 class_flag_1;
@@ -757,6 +788,14 @@ struct TObjPlayer : public TObjAction {
     PlayerPkState pk_state;
     PlayerTelepipe telepipe;              // TTecLuker::init_fields, PlayerTelepipe::send_telepipe_packet
     PlayerMarkerPosition marker_position; // above the head (calc_marker_position), where the lobby marker is drawn
+
+    // Bits of death_flags.
+    enum death_flag_id {
+        DEATH_FLAG_ALREADY_DOWN = 0x1,    // died while knocked down: the death state keeps the pose
+        DEATH_FLAG_NO_REVIVAL_ITEM = 0x2, // prepare_death found no revival item
+        DEATH_FLAG_REVIVED_BY_ITEM = 0x4, // a revival item was used up
+    };
+
     FlagWord death_flags;
     disp_data_part2 appearance;
     // The part models TChCrLoadReq loads after the body (TObjMotion::model):
@@ -866,7 +905,7 @@ struct TObjPlayer : public TObjAction {
     // Plays the music of a bgm_zone_category_id unless it is already the current zone.
     static void set_camera_mode(s32 zone);
     s16 get_evp();
-    int is_technique_charging();
+    int is_charging();
     static s32 is_online();
     static s32 is_camera_ready();
     static s32 is_camera_mode_active();
@@ -925,7 +964,7 @@ struct TObjPlayer : public TObjAction {
     void set_return_hunter();
     player_return_destination get_return_destination();
     int is_hold_flag_set();
-    void clear_action_active_flag();
+    void clear_item_drop_pending();
     int unregister_sub();
     void set_control_role(s32 v);
     s32 get_control_role();
@@ -972,7 +1011,7 @@ struct TObjPlayer : public TObjAction {
     void update_gated_action();
     void update_frozen_release();
     s32 try_change_action();
-    void clear_flag();
+    void clear_action_request();
     void enter_service_hold_action();
     void send_6x52_animation_state();
     static void service_hold_phase8_nop();
@@ -1067,7 +1106,7 @@ struct TObjPlayer : public TObjAction {
     void send_attack_stage3_request();
     void finish_attack_stage3();
     static void check_attack_stage3_input();
-    int try_apply_status_action_1();
+    int try_apply_status_action_attack3();
     void reset_target_link();
     void send_attack_stage2_request();
     void finish_attack_stage2();
@@ -1103,7 +1142,7 @@ struct TObjPlayer : public TObjAction {
     // 6x3F: tells the other clients the player is at pos, facing angle.
     void send_6x3F_set_position(const Vec *pos, s32 angle);
     static void complete_idle_state();
-    int try_apply_status_action_2();
+    int try_apply_status_action_idle();
     void update_lobby_chair(s32 value);
     void get_chair_state(s32 value);
     void clear_alt_chair();
@@ -1149,7 +1188,7 @@ struct TObjPlayer : public TObjAction {
     void export_character_data(TPlyCharData *character);
     void export_state_to_record(TPlyCharData *record);
     void copy_battle_mode(TPlyCharData *record);
-    void copy_byte_339_to_record(TPlyCharData *record);
+    void copy_class_flag_1_to_record(TPlyCharData *record);
     void copy_mag_level_to_record(TPlyCharData *record);
     void apply_pending_action(TPlyCharData *record);
     void set_action_state(s16 state, s16 value);
@@ -1271,7 +1310,7 @@ struct TObjPlayer : public TObjAction {
     s32 is_target_valid();
     void update_subsystems();
     static u16 get_battle_ctrl_id(u16 client);
-    void clear_action_flag();
+    void release_item_drop_hold();
     void apply_material_color_override();
     // The player of client id when it is on the current floor, else NULL.
     static TObjPlayer *get_battle_ctrl_flag(u16 id);
@@ -1283,8 +1322,8 @@ struct TObjPlayer : public TObjAction {
     int has_valid_handle();
     void reset_equip_slots();
     s32 get_camera_field();
-    void release_attached_resource();
-    void action_enable_if_present();
+    void disable_lock_on_cursor();
+    void enable_lock_on_cursor();
     // The lock-on cursor slot that matches the action palette mode and slot, NULL without one.
     LockOnActionSlot *find_palette_lockon_slot();
     s32 is_quest_interaction_blocked();
@@ -1336,12 +1375,12 @@ struct TObjPlayer : public TObjAction {
     static void bind_saved_inventory_equipment(TObjPlayer *player, TPlyInventoryItem *records, int count);
     static void equip_saved_item_if_slot_empty(TObjPlayer *player, TPlyInventoryItem *record);
     s32 check_switch_available(s32 item_id);
-    s32 end_camera_pan();
-    static void freeze_all_players();
+    s32 try_end_service_hold();
+    static void hold_all_players_for_service();
     // The callers pass the angle to the object as well; this does not use it.
-    s32 start_camera_pan(s16 action, s32 angle);
-    s32 init_photon_blast(s16 anim);
-    s32 start_freeze();
+    s32 try_request_action(s16 action, s32 angle);
+    s32 try_begin_service_hold_animation(s16 anim);
+    s32 try_begin_service_hold();
     s32 register_player_slot();
     void apply_state_transform();
     void draw_head_attachments();
@@ -1376,7 +1415,7 @@ struct TObjPlayer : public TObjAction {
     s32 can_use_camera_field();
     void init_parts();
     u16 get_action_palette_entry(s32 index);
-    u32 is_action_active();
+    u32 is_item_drop_pending();
     u8 get_battle_mode();
     u8 get_class_flag_1();
     u8 get_def_materials_used();
@@ -1393,9 +1432,9 @@ struct TObjPlayer : public TObjAction {
     void clear_room_control_flag();
     int check_room_control_flag();
     void set_position_history_entry(s32 index, f32 x, f32 z);
-    void set_action_flag_2();
-    int check_flag_48();
-    int is_status_locked();
+    void set_item_drop_pending();
+    int has_action_state_changed();
+    int has_action_request();
     int has_hit_flag(); // the non-virtual twin of TObjAction::was_hit (ACTOR_FLAG_HIT)
     void set_floor_index(s32 v);
     GC_Mtx *item_node_matrices;
@@ -1444,8 +1483,8 @@ struct TObjPlayer : public TObjAction {
     void send_6x4A_shield_attack();
     void update_action_state();
     s32 is_item_area_enabled_here();
-    s32 is_flag30_8_set();
-    s32 is_flag30_10_set();
+    s32 has_slow_status();
+    s32 has_confuse_status();
     void delete_multiple_inventory_items(s32 *item_ids, s32 count);
     static s32 is_in_city();
     void recover_full();
@@ -1483,7 +1522,7 @@ struct TObjPlayer : public TObjAction {
     void set_regen_timer(s32 v);
     void get_position_history_entry(int index, f32 *x, f32 *z);
     s32 get_state_flags();
-    int check_player_state_flag_2();
+    int has_died_without_revival_item();
     static int default_action_provider_variant();
     void lobby_chair_phase8_nop();
     void finish_chair_sit_down();
@@ -1564,7 +1603,7 @@ struct TObjPlayer : public TObjAction {
     s32 can_equip_item(s32 tech);
     void clear_links();
     void ensure_default();
-    int get_flag();
+    int has_lobby_pose_hold();
     s32 is_action_channel_available(s32 channel);
     void notify_lobby();
     short get_stand_up_action();
@@ -1610,7 +1649,7 @@ struct TObjPlayer : public TObjAction {
 
 s32 check_demo_mode();
 
-void start_freeze_self(TObjPlayer *player);
+void try_begin_service_hold_callback(TObjPlayer *player);
 
 void clear_teleported_flag_callback(TObjPlayer *player);
 
@@ -1779,7 +1818,7 @@ inline s8 TObjPlayer::get_rules_active() {
 }
 
 inline void TObjPlayer::clear_position_known_flag() {
-    clear_state_flags(0x400000);
+    clear_state_flags(STATE_FLAG_POSITION_KNOWN);
 }
 
 inline short TObjPlayer::get_death_action() {
@@ -1835,11 +1874,11 @@ inline TObjPlayer *get_local_player() {
 }
 
 inline void TObjPlayer::clear_visible_flag() {
-    clear_state_flags(0x200000);
+    clear_state_flags(STATE_FLAG_VISIBLE);
 }
 
 inline int TObjPlayer::check_off_floor_flag() {
-    return check_flag(4);
+    return check_flag(STATE_FLAG_OFF_FLOOR);
 }
 
 inline void clear_teleported_flag_callback(TObjPlayer *player) {
@@ -1847,11 +1886,11 @@ inline void clear_teleported_flag_callback(TObjPlayer *player) {
 }
 
 inline void TObjPlayer::clear_teleported_flag() {
-    clear_state_flags(0x4000);
+    clear_state_flags(STATE_FLAG_TELEPORTED);
 }
 
 inline void TObjPlayer::set_teleported_flag() {
-    this->set_state_flags(0x4000);
+    this->set_state_flags(STATE_FLAG_TELEPORTED);
 }
 
 inline void TObjPlayer::set_return_destination(player_return_destination destination) {
@@ -1866,15 +1905,15 @@ inline int TObjPlayer::is_hold_flag_set() {
     return (this->state_flags & 0x40000000) != 0;
 }
 
-inline void TObjPlayer::clear_action_active_flag() {
-    this->state_flags &= ~0x2;
+inline void TObjPlayer::clear_item_drop_pending() {
+    this->state_flags &= ~STATE_FLAG_ITEM_DROP_PENDING;
 }
 
-inline u32 TObjPlayer::is_action_active() {
-    return (this->state_flags & 0x2) != 0;
+inline u32 TObjPlayer::is_item_drop_pending() {
+    return (this->state_flags & STATE_FLAG_ITEM_DROP_PENDING) != 0;
 }
 
-inline void PlayerSyncRecord::set_class_flag_2(u8 v) {
+inline void PlayerSyncRecord::set_battle_mode(u8 v) {
     inventory.items[15].m_present[3] = v;
 }
 
@@ -1890,7 +1929,7 @@ inline u8 TObjPlayer::get_class_flag_1() {
     return this->class_flag_1;
 }
 
-inline void PlayerSyncRecord::set_class_flag_0(u8 v) {
+inline void PlayerSyncRecord::set_mag_level(u8 v) {
     inventory.items[13].m_present[3] = v;
 }
 

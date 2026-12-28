@@ -540,8 +540,8 @@ void toggle_help_window_on_button(TWindowBase *window, s32 client_index) {
     if (window == NULL) {
         return;
     }
-    if (!test_pressed_buttons_packed(&controller_input_state.controllers[is_player_input_active(client_index)],
-                                     BUTTON_X)) {
+    if (!test_pressed_buttons_with_cstick(&controller_input_state.controllers[is_player_input_active(client_index)],
+                                          BUTTON_X)) {
         return;
     }
     if (window->is_closed()) {

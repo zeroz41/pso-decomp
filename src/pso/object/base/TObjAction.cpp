@@ -855,7 +855,7 @@ s32 TObjAction::update_slow_status() {
     return 0;
 }
 
-s32 TObjAction::update_flag30_timer() {
+s32 TObjAction::update_confuse_timer() {
     s32 remaining;
 
     if (this->test_actor_flags(ACTOR_STATUS_CONFUSE)) {

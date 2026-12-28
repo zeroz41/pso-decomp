@@ -13,13 +13,13 @@ public:
     TObjEneDD_Damage(TObject *parent, TObjBase *owner, const CollisionBody *parts, s32 count);
     virtual ~TObjEneDD_Damage();
     void update_body_contact_flag(f32);
-    virtual s32 call_vt13_with_default(const AreaAttackContact *contact, DirectAttackPayload *attack,
-                                       AreaAttackHistory *history);
+    virtual s32 deliver_direct(const AreaAttackContact *contact, DirectAttackPayload *attack,
+                               AreaAttackHistory *history);
     virtual s32 area_attack_deliver_direct(const AreaAttackContact *contact, DirectAttackPayload *attack,
                                            AreaAttackHistory *history, f32 range);
     // Delivers attack to every eligible player in reach, with no hit history (inferred name).
     virtual s32 deliver_direct_no_history(const AreaAttackContact *contact, DirectAttackPayload *attack);
-    virtual void call_vt16_with_default(const AreaAttackContact *contact, AreaAttackHistory *history);
+    virtual void deliver_physical(const AreaAttackContact *contact, AreaAttackHistory *history);
     virtual s32 area_attack_deliver_physical(const AreaAttackContact *contact, AreaAttackHistory *history, f32 range);
     // Delivers a physical hit to every eligible player in reach, with no hit history (inferred name).
     virtual void deliver_physical_no_history(const AreaAttackContact *contact);

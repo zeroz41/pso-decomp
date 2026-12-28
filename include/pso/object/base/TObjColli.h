@@ -125,7 +125,7 @@ public:
     void send_object_state_update(QuestObjectEntry *saved_state);
     // A player (client id, NO_ENTITY_ID for none) uses the action button on it.
     virtual void interact(u16 client);
-    s32 set_flag8();
+    s32 finish_set_entry();
     s32 has_interactor();
     s32 get_cursor_action();
     void set_shadow_flag();

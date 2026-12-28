@@ -310,7 +310,7 @@ TKeyBoardControl *TAdEnterSerialAccessGC::create_keyboard_control(TObject *paren
         kb->set_text(get_serial_text(parent, field));
     }
     if (field != SERIAL_ENTRY_FIELD_PROVIDER_PASSWORD) {
-        kb->set_composer_flag62_bit4();
+        kb->reject_blank_composer_text();
     }
     return kb;
 }

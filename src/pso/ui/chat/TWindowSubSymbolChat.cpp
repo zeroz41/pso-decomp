@@ -29,7 +29,7 @@ s32 TWindowSubSymbolChatParts::is_confirmed() {
     return this->result_flags & 1;
 }
 
-void TWindowSubSymbolChatHelp::set_flag60_bit2() {
+void TWindowSubSymbolChatHelp::enable_color_change() {
     feature_flags |= 2;
 }
 
@@ -47,11 +47,11 @@ void TWindowSubSymbolChatHelp::set_flip_targets(s32 *flip_u_flag, s32 *flip_v_fl
     feature_flags |= 4;
 }
 
-void TWindowSubSymbolChatHelp::clear_flag60_bit4() {
+void TWindowSubSymbolChatHelp::disable_flip() {
     feature_flags &= ~4;
 }
 
-void TWindowSubSymbolChatHelp::clear_flag60_bit2() {
+void TWindowSubSymbolChatHelp::disable_color_change() {
     feature_flags &= ~2;
 }
 
@@ -381,7 +381,7 @@ void TWindowSubSymbolChat::run_task() {
         if (this->help_window == NULL) {
             this->help_window = new TWindowSubSymbolChatHelp(&symbol_chat_color, &symbol_chat_mirror_mode);
         }
-        help_window->set_flag60_bit2();
+        help_window->enable_color_change();
         this->selected_value = SYMBOL_CHAT_FACE_TYPE_CHANGE;
     case SYMBOL_CHAT_FACE_TYPE_CHANGE:
         if (this->face_type_window->is_cancelled()) {
@@ -498,7 +498,7 @@ void TWindowSubSymbolChat::run_task() {
         if (this->help_window == NULL) {
             this->help_window = new TWindowSubSymbolChatHelp(&symbol_chat_color, &symbol_chat_mirror_mode);
         }
-        help_window->set_flag60_bit2();
+        help_window->enable_color_change();
         help_window->set_flip_targets(&symbol_chat_flip_u, &symbol_chat_flip_v);
         this->selected_value = SYMBOL_CHAT_OBJECT_PARTS_LIST;
     case SYMBOL_CHAT_OBJECT_PARTS_LIST:
@@ -575,8 +575,8 @@ void TWindowSubSymbolChat::run_task() {
         if (this->help_window == NULL) {
             this->help_window = new TWindowSubSymbolChatHelp(&symbol_chat_color, &symbol_chat_mirror_mode);
         }
-        help_window->clear_flag60_bit4();
-        help_window->clear_flag60_bit2();
+        help_window->disable_flip();
+        help_window->disable_color_change();
         help_window->clear_help_feature_flag1();
         this->selected_value = SYMBOL_CHAT_PARTS_EDIT_LIST;
     case SYMBOL_CHAT_PARTS_EDIT_LIST:
@@ -600,7 +600,7 @@ void TWindowSubSymbolChat::run_task() {
             this->parts_set = this->create_parts_set();
         }
         if (parts_set->start_part_move(&symbol_chat_color, &symbol_chat_mirror_mode) != 0) {
-            help_window->set_flag60_bit2();
+            help_window->enable_color_change();
         } else if (count_instance_empty_slots() > 0) {
             help_window->set_flag60_bit1();
         }
@@ -910,7 +910,7 @@ TWindowMessageYesNo *TWindowSubSymbolChat::open_confirm_prompt() {
     r->open_yes_no_prompt(TWindowSubStatusDisp::get_message_10(TEXT_MENU_CONFIRM_TITLE),
                           TWindowSubStatusDisp::get_message_10(TEXT_MENU_SOUND_EFFECT_OK_PROMPT),
                           get_window_layout_position(122), 178.0f);
-    r->set_choice_menu_flag70_bit10();
+    r->set_choice_cursor_ignores_main_stick();
     return r;
 }
 
@@ -935,11 +935,11 @@ TKeyBoardControl *TWindowSubSymbolChat::create_keyboard_control() {
     TKeyBoardControl *keyboard;
 
     keyboard = new TKeyBoardControl(this, 144, 1, 4, local_client_id);
-    keyboard->set_composer_flag62_bit4();
+    keyboard->reject_blank_composer_text();
     keyboard->set_text(this->selected_preset->get_name());
     keyboard->set_sub_position(get_window_layout_position(187));
-    keyboard->set_flag62_bit2();
-    keyboard->set_soft_flag60_bit1();
+    keyboard->show_window_frame();
+    keyboard->set_soft_cursor_ignores_main_stick();
     return keyboard;
 }
 

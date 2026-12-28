@@ -712,7 +712,7 @@ void TObjEneMe1Canadin::order_attack() {
     status_flags |= 0x4;
 }
 
-void TObjEneMe1Canadin::set_flag3c8_bit8() {
+void TObjEneMe1Canadin::report_wave_returned() {
     status_flags |= 0x8;
 }
 
@@ -720,11 +720,11 @@ void TObjEneMe1Canadin::release_from_formation() {
     status_flags |= 0x100000 | 4;
 }
 
-void TObjEneMe1Canadin::set_flag3c8_bit20() {
+void TObjEneMe1Canadin::order_self_destruct() {
     status_flags |= 0x20;
 }
 
-void TObjEneMe1Canadin::set_flag3c8_bit40() {
+void TObjEneMe1Canadin::order_vanish() {
     status_flags |= 0x40;
 }
 
@@ -1476,7 +1476,7 @@ void TObjEneMe1Canadin::state_regroup(s32 msg) {
         actorFlags |= 0x01000000;
         if (kind == 1) {
             leader = (TObjEneMe1Canadin *)find_entity_by_id(leader_id);
-            leader->set_flag3c8_bit8();
+            leader->report_wave_returned();
         }
         attack_count = 0;
         return;
@@ -2006,7 +2006,7 @@ s32 TObjEneMe1CanadinLeader::check_retreat_trigger() {
         status_flags &= ~0x40;
         transition_enemy_state(STATE_VANISH);
         for (i = 0; i < member_count; i++) {
-            members[i]->set_flag3c8_bit40();
+            members[i]->order_vanish();
         }
         return 1;
     }
@@ -2028,7 +2028,7 @@ void TObjEneMe1CanadinLeader::remove_member(TObjEneMe1Canadin *member) {
         s32 k = ceil_to_float((f32)member_total / (f32)kind_params->group_size);
         if (member_count <= member_total - k) {
             leader = (TObjEneMe1Canadin *)find_entity_by_id(leader_id);
-            leader->set_flag3c8_bit8();
+            leader->report_wave_returned();
         }
     }
     if (!(status_flags & 0x100000) && member_count <= member_total / 2) {
@@ -2228,7 +2228,7 @@ void TObjEneMe1CanadinLeader::state_dead(s32 mode) {
     case ENEMY_STATE_ENTER:
         create_breakup_mdl(canadin_leader_breakup_model, NULL, texlist, &body_center, rotation.y);
         for (i = 0; i < member_count; i++) {
-            members[i]->set_flag3c8_bit20();
+            members[i]->order_self_destruct();
         }
         status_flags |= 0x400000;
         play_sound_effect(0x4003B71D, &body_center, 0, 0);

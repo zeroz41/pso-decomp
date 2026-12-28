@@ -75,8 +75,8 @@ struct TObjEneLappy : public TObjEnemy {
     virtual void run_miss_reaction();
     virtual void run_hit_reaction();
     virtual void run_death_reaction();
-    void set_flag_1();
-    void clear_flag_1();
+    void show_node();
+    void hide_node();
     void set_speed_params(s32);
     void update_miss();
     void update_dying();

@@ -125,7 +125,7 @@ void TOTrapSeabed01::apply_saved_state(QuestObjectEntry *state, s32 live) {
             sound_handle = -1;
         }
         release_trapped_player();
-        set_flag8();
+        finish_set_entry();
         queue_destruction();
     }
 }

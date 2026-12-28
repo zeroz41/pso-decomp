@@ -185,7 +185,7 @@ public:
     u16 unk_4;
 
     LockOnTargetPart();
-    void set_target_part(u16 part, s32 index, s32 flag);
+    void set_target_part(u16 actor_id, s32 collider, s32 flag);
     void reset_target_part_entry();
 };
 
@@ -240,7 +240,7 @@ struct TLockOnCursor : public TObject {
     void renderSecondaryCursor(CollisionBody *body, s16 mode, s32 tag_slot);
     virtual void run_task();
     static void free_cursor_resources();
-    int is_inactive();
+    int is_target_reticle_shown();
     LockOnActionSlot *get_action_slot(s32 i);
     // Copies the best of an action slot's sorted candidates into its target_records.
     void publish_target_list(s32 slot);
@@ -264,24 +264,24 @@ struct TLockOnCursor : public TObject {
     void init_slots();
     void init_slot(s32 i);
     void reset_slots();
-    void set_cursor_pos(u16 part, s32 index);
-    int is_cursor_clear();
-    void set_flags_bit2();
-    void set_flags_bit1();
-    void clear_flag_1_at_1c();
+    void set_cursor_pos(u16 actor_id, s32 collider);
+    int is_cursor_enabled();
+    void hide_target_reticle();
+    void disable_cursor();
+    void enable_cursor();
 };
 
 LAYOUT_ASSERT(TLockOnCursor_size, sizeof(TLockOnCursor) == 0x52C);
 
-inline void TLockOnCursor::set_flags_bit2() {
+inline void TLockOnCursor::hide_target_reticle() {
     flags.set(2);
 }
 
-inline void TLockOnCursor::set_flags_bit1() {
+inline void TLockOnCursor::disable_cursor() {
     flags.set(1);
 }
 
-inline void TLockOnCursor::clear_flag_1_at_1c() {
+inline void TLockOnCursor::enable_cursor() {
     flags.clear(1);
 }
 

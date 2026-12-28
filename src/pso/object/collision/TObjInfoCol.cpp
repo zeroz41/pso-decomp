@@ -33,7 +33,7 @@ void TObjInfoCol::run_task() {
     if (is_target_in_range(radius * radius) != 1) {
         return;
     }
-    if (!test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_A)) {
+    if (!test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_A)) {
         return;
     }
     player = get_player_by_client_id(local_client_id);

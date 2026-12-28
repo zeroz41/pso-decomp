@@ -715,7 +715,7 @@ s32 TAdPlayerLoadGC::get_card_file_info(s32 chan, const char *name, CardFileInfo
     case MEMCARD_RESULT_BUSY:
         card_result_code = MEMCARD_RESULT_BUSY;
         return MEMCARD_RESULT_BUSY;
-    case -128:
+    case CARD_RESULT_FATAL_ERROR:
     default:
         card_result_code = MEMCARD_RESULT_CORRUPT;
         return MEMCARD_RESULT_CORRUPT;

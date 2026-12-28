@@ -190,7 +190,7 @@ struct TObjEneBm5Wolf : public TObjEneDD_ST {
     s32 update_target_acquisition_by_rank();
     void play_footsteps();
     f32 calc_death_slide_speed(f32 speed);
-    int get_flag_bit0();
+    int has_odd_entity_id();
     s32 calc_lunge_aim();
     void schedule_pack_reaction(s32 delay, u16 attacker_id);
     void appearing_state(s32 event);

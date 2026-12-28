@@ -603,10 +603,10 @@ void TAdChrSelBSlotGC::update_formatting() {
 void TAdChrSelBSlotGC::update_formatted() {
     TWindowBase *window;
     s32 port = TAdMultiPlyChrSelectGC::get_instance()->get_slot_window_port();
-    if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[port], BUTTON_A) ||
-        test_pressed_buttons_packed(&controller_physical_port_bank.controllers[port], BUTTON_B) ||
-        test_pressed_buttons_packed(&controller_physical_port_bank.controllers[port], BUTTON_X) ||
-        test_pressed_buttons_packed(&controller_physical_port_bank.controllers[port], BUTTON_Y)) {
+    if (test_pressed_buttons_with_cstick(&controller_physical_port_bank.controllers[port], BUTTON_A) ||
+        test_pressed_buttons_with_cstick(&controller_physical_port_bank.controllers[port], BUTTON_B) ||
+        test_pressed_buttons_with_cstick(&controller_physical_port_bank.controllers[port], BUTTON_X) ||
+        test_pressed_buttons_with_cstick(&controller_physical_port_bank.controllers[port], BUTTON_Y)) {
         state = STATE_NO_CARD;
         return;
     }
@@ -630,8 +630,8 @@ void TAdChrSelBSlotGC::update_format_failed() {
     }
     context =
         &controller_physical_port_bank.controllers[TAdMultiPlyChrSelectGC::get_instance()->get_slot_window_port()];
-    if (test_pressed_buttons_packed(context, BUTTON_A) || test_pressed_buttons_packed(context, BUTTON_B) ||
-        test_pressed_buttons_packed(context, BUTTON_X) || test_pressed_buttons_packed(context, BUTTON_Y)) {
+    if (test_pressed_buttons_with_cstick(context, BUTTON_A) || test_pressed_buttons_with_cstick(context, BUTTON_B) ||
+        test_pressed_buttons_with_cstick(context, BUTTON_X) || test_pressed_buttons_with_cstick(context, BUTTON_Y)) {
         state = STATE_NO_CARD;
         return;
     }

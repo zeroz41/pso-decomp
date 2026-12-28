@@ -267,7 +267,7 @@ s32 challenge_check_all_players_dead(void) {
     i = 0;
     do {
         player = get_player_by_client_id(i);
-        if ((player != NULL) && !player->check_player_state_flag_2()) {
+        if ((player != NULL) && !player->has_died_without_revival_item()) {
             return 0;
         }
         i += 1;
@@ -287,7 +287,7 @@ s32 challenge_check_any_player_dead(void) {
     i = 0;
     do {
         player = get_player_by_client_id(i);
-        if ((player != NULL) && player->check_player_state_flag_2()) {
+        if ((player != NULL) && player->has_died_without_revival_item()) {
             save_challenge_tombstone_spot((s32)i);
             found = 1;
         }

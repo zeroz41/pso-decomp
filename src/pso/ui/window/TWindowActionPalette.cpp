@@ -163,7 +163,7 @@ void TWindowActionPalette::run_task() {
         open_tick = 0x01000000;
     }
     slot = is_player_input_active(client_index);
-    if (test_previous_buttons_packed(&controller_input_state.controllers[slot], get_palette_button(client_index))) {
+    if (test_held_buttons_with_cstick(&controller_input_state.controllers[slot], get_palette_button(client_index))) {
         help_highlight_frames = 3;
     }
     help = static_cast<TWindowItemTexture *>(get_array_entry(0));

@@ -61,7 +61,7 @@ struct TWindowKeyBoardHard : public TWindowBase {
 int test_keyboard_katakana_flag(s32 client);
 int test_keyboard_card_flag_64(s32 client);
 int test_keyboard_card_flag_32(s32 client);
-int test_keyboard_card_flag_16(s32 client);
+int test_keyboard_composition_flag(s32 client);
 // The map direction option (GAME_OPTION_MAP_DIRECTION): mask 1 of the same flags (TRaderMapCore::update_target,
 // TWindowSubOption).
 

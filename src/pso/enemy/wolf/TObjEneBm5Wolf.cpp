@@ -601,7 +601,7 @@ f32 TObjEneBm5Wolf::calc_death_slide_speed(f32 speed) {
     return 28.0f / ((this->motion_list[this->action_table[9].motion].motion->nbFrame - 1) / speed);
 }
 
-int TObjEneBm5Wolf::get_flag_bit0() {
+int TObjEneBm5Wolf::has_odd_entity_id() {
     return this->entity_id & 0x1;
 }
 
@@ -612,7 +612,7 @@ s32 TObjEneBm5Wolf::calc_lunge_aim() {
     if (is_target_unobstructed_from(this->current_target) != 0) {
         this->enemy_copy_target_destination();
         this->update_velocity();
-        if ((get_flag_bit0()) != 0) {
+        if ((has_odd_entity_id()) != 0) {
             side_offset = 7.0f;
         } else {
             side_offset = -7.0f;
@@ -1560,7 +1560,7 @@ void TObjEneBm5Wolf::repositioning_state(s32 event) {
             if (this->state_timer & 1) {
                 this->target_heading = -this->target_heading;
             }
-            if (get_flag_bit0() == 0) {
+            if (has_odd_entity_id() == 0) {
                 this->target_heading = -this->target_heading;
             }
             this->target_heading += this->rotation.y;

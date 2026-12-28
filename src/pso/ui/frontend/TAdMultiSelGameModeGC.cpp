@@ -157,8 +157,8 @@ void TAdMultiSelGameModeGC::run_state_1() {
         menu->queue_destruction();
         menu = NULL;
     }
-    if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B) ||
-        test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_B)) {
+    if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_B) ||
+        test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B)) {
         state = STATE_LEAVE;
     } else if (cursor->confirmation_result() == 1) {
         switch (cursor->selection_index()) {

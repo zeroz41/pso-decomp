@@ -139,7 +139,7 @@ void TObjChallenge4PRetry::update_challenge_4p_retry() {
     if (player->is_controls_locked()) {
         return;
     }
-    if (!test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_A)) {
+    if (!test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_A)) {
         return;
     }
     send_giveup_to_all_players();

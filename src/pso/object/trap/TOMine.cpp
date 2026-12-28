@@ -183,7 +183,7 @@ u16 TOMineTrap::get_owner_entity_id() {
 }
 
 s32 can_see_traps(TObjPlayer *player) {
-    return player->check_flag(0x10000);
+    return player->check_flag(TObjPlayer::STATE_FLAG_TRAP_VISION);
 }
 
 TOMine::TOMine(TObject *parent) : TObjAction(parent) {
@@ -480,7 +480,7 @@ void TOMine::apply_saved_state(QuestObjectEntry *state, s32 live) {
         if (live == 1) {
             play_trigger_effects();
         }
-        set_flag8();
+        finish_set_entry();
         queue_destruction();
         access_object_saved_state(state, 0);
         return;

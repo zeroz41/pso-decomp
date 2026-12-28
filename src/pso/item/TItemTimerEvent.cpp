@@ -33,7 +33,7 @@ void TObjPlayer::set_state_flags(u32 v) {
 }
 
 void TObjPlayer::set_trap_vision_flag() {
-    set_state_flags(0x10000);
+    set_state_flags(STATE_FLAG_TRAP_VISION);
 }
 
 TItemLockCountCtrl *item_timer_event_instance;
@@ -44,7 +44,7 @@ void TObjPlayer::clear_state_flags(s32 mask) {
 
 void clear_timer_flag_unless_android(TObjPlayer *player) {
     if (!(player->appearance.class_flags & CLASS_FLAG_ANDROID)) {
-        player->clear_state_flags(0x10000);
+        player->clear_state_flags(TObjPlayer::STATE_FLAG_TRAP_VISION);
     }
 }
 

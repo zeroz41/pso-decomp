@@ -29,7 +29,7 @@ void TTecOtherStoreEff::run_task() {
         for (int i = 0; i < 2; ++i)
             spawn_particle_effect(&position, support_charge_effect_ids[i]);
     }
-    if (!actor->is_technique_charging())
+    if (!actor->is_charging())
         queue_destruction();
     else if (age >= 180)
         queue_destruction();

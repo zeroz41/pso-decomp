@@ -349,7 +349,7 @@ void TOVS2Wall01::interact_player_neg1() {
 }
 
 void TOVS2Wall01::release() {
-    set_flag8();
+    finish_set_entry();
     queue_destruction();
 }
 

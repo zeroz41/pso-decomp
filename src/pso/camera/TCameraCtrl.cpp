@@ -614,8 +614,8 @@ void TCameraCtrl::cycle_spectate_target() {
         return;
     }
     pad = &controller_input_state.controllers[1];
-    if (!test_previous_buttons_packed(pad, BUTTON_L) || !test_pressed_buttons_packed(pad, BUTTON_UP) ||
-        !test_previous_buttons_packed(pad, BUTTON_R) || (local = get_player_by_client_id(local_client_id)) == 0 ||
+    if (!test_held_buttons_with_cstick(pad, BUTTON_L) || !test_pressed_buttons_with_cstick(pad, BUTTON_UP) ||
+        !test_held_buttons_with_cstick(pad, BUTTON_R) || (local = get_player_by_client_id(local_client_id)) == 0 ||
         (tries = 0, view_state.controller != CAMERA_MODE_FOLLOW) || get_current_floor_area() == AREA_DRAGON ||
         get_current_floor_area() == AREA_DE_ROL_LE || get_current_floor_area() == AREA_VOL_OPT ||
         get_current_floor_area() == AREA_DARK_FALZ || get_current_floor_area() == AREA_GAL_GRYPHON ||

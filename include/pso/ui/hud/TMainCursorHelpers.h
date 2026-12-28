@@ -320,13 +320,13 @@ inline u16 TLockOnCursor::get_target_id() {
     return target_id;
 }
 
-inline int TLockOnCursor::is_cursor_clear() {
+inline int TLockOnCursor::is_cursor_enabled() {
     return (flags.test_flags_any(1)) == 0;
 }
 
-inline void LockOnTargetPart::set_target_part(u16 part, s32 index, s32 flag) {
-    actor_id = part;
-    collider = index;
+inline void LockOnTargetPart::set_target_part(u16 actor_id, s32 collider, s32 flag) {
+    this->actor_id = actor_id;
+    this->collider = collider;
     unk_4 = flag;
 }
 
@@ -382,7 +382,7 @@ inline void LockOnTargetRecord::set_excluded() {
     flags.set(2);
 }
 
-inline int TLockOnCursor::is_inactive() {
+inline int TLockOnCursor::is_target_reticle_shown() {
     return (this->flags.test_flags_any(2)) == 0;
 }
 

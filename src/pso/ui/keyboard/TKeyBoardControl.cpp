@@ -31,7 +31,7 @@ TKeyBoardControl::TKeyBoardControl(TObject *parent, u32 width, u32 lines, u8 mod
     client_index = client;
     m_base = new TWindowKeyBoardBase();
     m_base->init_keyboard_text_field(width, lines);
-    m_base->set_flag62_bit8();
+    m_base->disable_chat_shortcuts();
     m_hard = new TWindowKeyBoardHard(m_base);
     m_hard->reset_status_text();
     m_soft = new TWindowKeyBoardSoft(m_base, client);
@@ -80,7 +80,7 @@ TKeyBoardControl::~TKeyBoardControl() {
 void TKeyBoardControl::run_task() {
     s32 port = is_player_input_active(client_index);
     if (flags & 1) {
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[port], BUTTON_Y)) {
+        if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[port], BUTTON_Y)) {
             flags &= 0xFFFE;
             m_hard->reset_status_text();
             if (m_soft != NULL) {
@@ -145,8 +145,8 @@ void TKeyBoardControl::set_depth(f32 depth) {
     m_base->set_depth(depth);
 }
 
-void TKeyBoardControl::set_flag62_bit2() {
-    m_base->set_flag62_bit2();
+void TKeyBoardControl::show_window_frame() {
+    m_base->show_window_frame();
 }
 
 void TKeyBoardControl::show() {

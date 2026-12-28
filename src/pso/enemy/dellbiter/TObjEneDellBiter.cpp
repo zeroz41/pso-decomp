@@ -428,8 +428,8 @@ void TObjEneDellBiter::update_contact_attacks() {
         if (is_confused()) {
             attack.contact_flags |= 2;
         }
-        attack_bodies[0]->call_vt16_with_default(&attack, attack_history);
-        attack_bodies[1]->call_vt16_with_default(&attack, attack_history);
+        attack_bodies[0]->deliver_physical(&attack, attack_history);
+        attack_bodies[1]->deliver_physical(&attack, attack_history);
     }
 }
 

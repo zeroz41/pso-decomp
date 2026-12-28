@@ -453,7 +453,7 @@ void TOTrapAncient01::apply_saved_state(QuestObjectEntry *state, s32 live) {
             this->play_sounds();
         }
         this->release_trapped_player();
-        set_flag8();
+        finish_set_entry();
         queue_destruction();
     }
 }

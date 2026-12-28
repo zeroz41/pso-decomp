@@ -495,7 +495,7 @@ void TAdMultiPlyChrSelectGC::update_wait_slot_a_window() {
     player_preview->request_state(TAdChrSelPlayerGC::STATE_NONE + 1);
     this->last_card_slot = -1;
     this->state_frames = (this->state_frames + 1);
-    if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_B) &&
+    if (test_pressed_buttons_with_cstick(&controller_physical_port_bank.controllers[0], BUTTON_B) &&
         (get_chr_select_state() == 0)) {
         if ((this->a_slot->get_state() != TAdChrSelASlotGC::STATE_READY) && (this->state_frames > 10)) {
             play_sound_effect(0x52F16, 0, 0, 0);
@@ -522,7 +522,7 @@ void TAdMultiPlyChrSelectGC::update_wait_slot_a_window() {
 void TAdMultiPlyChrSelectGC::update_add_slot_positions() {
     s32 slot_index;
     player_preview->set_layout_mode(CHR_SEL_PLAYER_LAYOUT_LOADED_SIDE);
-    if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_B) &&
+    if (test_pressed_buttons_with_cstick(&controller_physical_port_bank.controllers[0], BUTTON_B) &&
         (get_chr_select_state() == 0) && (count_selected_slots() < 1)) {
         play_sound_effect(0x52F16, 0, 0, 0);
         this->state = STATE_BACK;
@@ -556,7 +556,7 @@ void TAdMultiPlyChrSelectGC::update_add_slot_positions() {
 }
 
 void TAdMultiPlyChrSelectGC::update_wait_controllers() {
-    if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_B) &&
+    if (test_pressed_buttons_with_cstick(&controller_physical_port_bank.controllers[0], BUTTON_B) &&
         (get_chr_select_state() == 0) && (count_selected_slots() < 1)) {
         play_sound_effect(0x52F16, 0, 0, 0);
         this->state = STATE_BACK;
@@ -618,11 +618,11 @@ void TAdMultiPlyChrSelectGC::update_select_slot() {
         this->fade_task = NULL;
     }
     if (count_selected_slots() > 0) {
-        cancel_pressed = test_pressed_buttons_packed(
+        cancel_pressed = test_pressed_buttons_with_cstick(
             &controller_physical_port_bank.controllers[get_last_selected_player()], BUTTON_B);
     } else {
-        cancel_pressed =
-            test_pressed_buttons_packed(&controller_physical_port_bank.controllers[(get_clamped_cursor())], BUTTON_B);
+        cancel_pressed = test_pressed_buttons_with_cstick(
+            &controller_physical_port_bank.controllers[(get_clamped_cursor())], BUTTON_B);
     }
     if (cancel_pressed != 0) {
         play_sound_effect(0x52F16, 0, 0, 0);
@@ -1007,7 +1007,7 @@ void TAdMultiPlyChrSelectGC::update_wait_slot_b_window() {
     }
     this->last_card_slot = -1;
     if (!this->b_slot->is_in_format_dialog()) {
-        if (test_pressed_buttons_packed(
+        if (test_pressed_buttons_with_cstick(
                 &controller_physical_port_bank.controllers[player_plate->get_captured_active_player()], BUTTON_B)) {
             play_sound_effect(0x52F16, 0, 0, 0);
             if (this->a_slot != NULL) {
@@ -1048,7 +1048,7 @@ void TAdMultiPlyChrSelectGC::update_wait_slot_b_window() {
 }
 
 void TAdMultiPlyChrSelectGC::update_add_slot_b_positions() {
-    if (test_pressed_buttons_packed(
+    if (test_pressed_buttons_with_cstick(
             &controller_physical_port_bank.controllers[player_plate->get_captured_active_player()], BUTTON_B)) {
         play_sound_effect(0x52F16, 0, 0, 0);
         if (this->a_slot != NULL) {
@@ -1097,7 +1097,7 @@ void TAdMultiPlyChrSelectGC::update_select_slot_b() {
         this->fade_task = NULL;
     }
     port = player_plate->get_captured_active_player();
-    if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[port], BUTTON_B)) {
+    if (test_pressed_buttons_with_cstick(&controller_physical_port_bank.controllers[port], BUTTON_B)) {
         play_sound_effect(0x52F16, 0, 0, 0);
         if (this->a_slot != NULL) {
             this->a_slot->queue_destruction();
@@ -1297,7 +1297,7 @@ void TAdMultiPlyChrSelectGC::update_move_wait_slot_b_save() {
 
 void TAdMultiPlyChrSelectGC::update_move_slot_b_save_failed() {
     if (this->b_slot->get_state() <= TAdChrSelBSlotGC::STATE_NO_CARD ||
-        test_pressed_buttons_packed(
+        test_pressed_buttons_with_cstick(
             &controller_physical_port_bank.controllers[player_plate->get_captured_active_player()], BUTTON_B)) {
         if (this->a_slot->get_state() == TAdChrSelASlotGC::STATE_NO_CARD) {
             reset_slot_selections();
@@ -1367,7 +1367,7 @@ void TAdMultiPlyChrSelectGC::update_return_find_slot() {
         return;
     }
     port = player_plate->get_captured_active_player();
-    if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[port], BUTTON_B)) {
+    if (test_pressed_buttons_with_cstick(&controller_physical_port_bank.controllers[port], BUTTON_B)) {
         play_sound_effect(0x52F16, 0, 0, 0);
         if (this->a_slot != NULL) {
             this->a_slot->queue_destruction();
@@ -1440,7 +1440,7 @@ void TAdMultiPlyChrSelectGC::update_return_wait_slot_a_save() {
 
 void TAdMultiPlyChrSelectGC::update_return_slot_a_save_failed() {
     if (this->b_slot->get_state() > TAdChrSelBSlotGC::STATE_NO_CARD) {
-        if (!test_pressed_buttons_packed(
+        if (!test_pressed_buttons_with_cstick(
                 &controller_physical_port_bank.controllers[player_plate->get_captured_active_player()], BUTTON_B)) {
             return;
         }
@@ -1568,7 +1568,7 @@ void TAdMultiPlyChrSelectGC::update_save_wait_slot_windows() {
     guide->set_line(1, "");
     this->last_card_slot = -1;
     if (!this->b_slot->is_in_format_dialog() &&
-        test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_B)) {
+        test_pressed_buttons_with_cstick(&controller_physical_port_bank.controllers[0], BUTTON_B)) {
         play_sound_effect(0x52F16, 0, 0, 0);
         this->next_state = STATE_BACK;
         this->state = STATE_WAIT_PLATE_ANIMATION;
@@ -1582,7 +1582,7 @@ void TAdMultiPlyChrSelectGC::update_save_wait_slot_windows() {
 
 void TAdMultiPlyChrSelectGC::update_save_add_slot_positions() {
     player_preview->set_layout_mode(CHR_SEL_PLAYER_LAYOUT_LOADED_CENTER);
-    if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_B)) {
+    if (test_pressed_buttons_with_cstick(&controller_physical_port_bank.controllers[0], BUTTON_B)) {
         play_sound_effect(0x52F16, 0, 0, 0);
         this->next_state = STATE_BACK;
         this->state = STATE_WAIT_PLATE_ANIMATION;
@@ -1617,7 +1617,7 @@ void TAdMultiPlyChrSelectGC::update_save_find_character() {
         this->original_missing_notice->close();
         this->original_missing_notice = NULL;
     }
-    if (test_pressed_buttons_packed(
+    if (test_pressed_buttons_with_cstick(
             &controller_physical_port_bank.controllers[player_plate->get_captured_active_player()], BUTTON_B)) {
         play_sound_effect(0x52F16, 0, 0, 0);
         this->next_state = STATE_BACK;
@@ -1653,7 +1653,7 @@ void TAdMultiPlyChrSelectGC::update_save_find_character() {
 }
 
 void TAdMultiPlyChrSelectGC::update_save_return_prompt() {
-    if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_B)) {
+    if (test_pressed_buttons_with_cstick(&controller_physical_port_bank.controllers[0], BUTTON_B)) {
         play_sound_effect(0x52F16, 0, 0, 0);
         if (this->yes_no_dialog != NULL) {
             this->yes_no_dialog->close();
@@ -1700,7 +1700,7 @@ void TAdMultiPlyChrSelectGC::update_save_find_slot() {
         this->yes_no_dialog->close();
         this->yes_no_dialog = NULL;
     }
-    if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_B)) {
+    if (test_pressed_buttons_with_cstick(&controller_physical_port_bank.controllers[0], BUTTON_B)) {
         play_sound_effect(0x52F16, 0, 0, 0);
         this->next_state = STATE_BACK;
         this->state = STATE_WAIT_PLATE_ANIMATION;
@@ -1754,7 +1754,7 @@ void TAdMultiPlyChrSelectGC::update_save_original_missing_notice() {
         return;
     }
     context = &controller_physical_port_bank.controllers[0];
-    if (test_pressed_buttons_packed(context, BUTTON_A) || test_pressed_buttons_packed(context, BUTTON_B)) {
+    if (test_pressed_buttons_with_cstick(context, BUTTON_A) || test_pressed_buttons_with_cstick(context, BUTTON_B)) {
         this->state = STATE_SAVE_FIND_CHARACTER;
     }
 }
@@ -1796,7 +1796,7 @@ void TAdMultiPlyChrSelectGC::update_save_wait_slot_a_save() {
 
 void TAdMultiPlyChrSelectGC::update_save_slot_a_save_failed() {
     if ((this->b_slot->get_state() < TAdChrSelBSlotGC::STATE_READY) ||
-        test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_B)) {
+        test_pressed_buttons_with_cstick(&controller_physical_port_bank.controllers[0], BUTTON_B)) {
         TAdPlayerLoadGC::set_restart_requested(1);
         this->swap_search = 0;
         this->state = STATE_SAVE_WAIT_SLOT_WINDOWS;

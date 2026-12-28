@@ -6,7 +6,7 @@
 #include "pso/player/TObjPlayer.h"
 
 inline s32 TObjPlayer::are_items_hidden() {
-    return check_flag(0x20000);
+    return check_flag(STATE_FLAG_ITEMS_HIDDEN);
 }
 
 inline TItem *TObjPlayer::get_equipped_item(s32 slot) {
@@ -30,7 +30,7 @@ inline TItem *TObjPlayer::get_equipped_armor() {
 }
 
 inline int TObjPlayer::is_frozen() {
-    return (state_flags & 0x200) != 0;
+    return (state_flags & STATE_FLAG_FROZEN) != 0;
 }
 
 inline s32 TObjPlayer::get_photon_blast_charge() {

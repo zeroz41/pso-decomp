@@ -59,8 +59,8 @@ void TWindowSnapShot::run_task() {
     if (!(this->window_flags & 2)) {
         this->open_tick = 0x01000000;
     }
-    if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B) ||
-        test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_B)) {
+    if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_B) ||
+        test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B)) {
         play_open_sound();
     }
     update_window();

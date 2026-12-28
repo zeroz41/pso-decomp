@@ -70,14 +70,14 @@ s32 TObjPlayer::get_npc_type() {
 void apply_to_battle_player_slot(u16 client, s16 photon_blast) {
     TObjPlayer *player;
     if (photon_blast < 0x10 && (player = get_player_by_client_id(client)) != NULL) {
-        player->init_photon_blast(photon_blast);
+        player->try_begin_service_hold_animation(photon_blast);
     }
 }
 
-void end_camera_pan_for_client(u16 client) {
+void try_end_service_hold_for_client(u16 client) {
     TObjPlayer *player;
     if ((player = get_player_by_client_id(client)) != NULL) {
-        player->end_camera_pan();
+        player->try_end_service_hold();
     }
 }
 

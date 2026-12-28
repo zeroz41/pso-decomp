@@ -109,8 +109,8 @@ void TLevelSelect::run_task() {
         break;
     case 0:
     default:
-        if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_B) ||
-            test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_B)) {
+        if (test_pressed_buttons_with_cstick(&controller_physical_port_bank.controllers[0], BUTTON_B) ||
+            test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B)) {
             queue_destruction();
             TAdMultiChgGameModeGC::open_story_select_scene();
         }

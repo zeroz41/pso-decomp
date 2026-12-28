@@ -70,7 +70,7 @@ void TObjResultWin::run_task() {
                 m_window->close();
                 queue_destruction();
             }
-        } else if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_A)) {
+        } else if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_A)) {
             m_close_requested = 1;
         }
     }

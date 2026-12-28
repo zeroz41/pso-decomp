@@ -879,8 +879,8 @@ void TAdTimeSetGC::restart_main_phase() {
 }
 
 s32 TAdTimeSetGC::is_decide_pressed() {
-    if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_A) ||
-        test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_A)) {
+    if (test_pressed_buttons_with_cstick(&controller_physical_port_bank.controllers[0], BUTTON_A) ||
+        test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_A)) {
         return 1;
     }
     return 0;

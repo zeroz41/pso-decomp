@@ -767,7 +767,7 @@ s32 update_card_requests(void) {
     for (i = 0; i < 2; i++) {
         result = CARDProbeEx(i, &mem_size, &sector_size);
         switch (result) {
-        case -128:
+        case CARD_RESULT_FATAL_ERROR:
         default:
             if (result != card_slot_info[i].state) {
                 card_slot_info[i].state = result;

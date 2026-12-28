@@ -16,26 +16,26 @@ void TWindowSubAreaMapDisp::update_manual_scroll() {
     ControllerInputContext *pad;
     if (this->manual_scroll != 0) {
         pad = &controller_input_state.controllers[0];
-        if (test_previous_buttons_packed(pad, BUTTON_UP) ||
-            test_previous_buttons_color(&controller_input_state.keyboard, BUTTON_UP)) {
+        if (test_held_buttons_with_cstick(pad, BUTTON_UP) ||
+            test_held_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_UP)) {
             this->pan_y_speed += 6.0f;
         }
-        if (test_previous_buttons_packed(pad, BUTTON_DOWN) ||
-            test_previous_buttons_color(&controller_input_state.keyboard, BUTTON_DOWN)) {
+        if (test_held_buttons_with_cstick(pad, BUTTON_DOWN) ||
+            test_held_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_DOWN)) {
             this->pan_y_speed -= 6.0f;
         }
-        if (test_previous_buttons_packed(pad, BUTTON_LEFT) ||
-            test_previous_buttons_color(&controller_input_state.keyboard, BUTTON_LEFT)) {
+        if (test_held_buttons_with_cstick(pad, BUTTON_LEFT) ||
+            test_held_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_LEFT)) {
             this->pan_x_speed += 6.0f;
         }
-        if (test_previous_buttons_packed(pad, BUTTON_RIGHT) ||
-            test_previous_buttons_color(&controller_input_state.keyboard, BUTTON_RIGHT)) {
+        if (test_held_buttons_with_cstick(pad, BUTTON_RIGHT) ||
+            test_held_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_RIGHT)) {
             this->pan_x_speed -= 6.0f;
         }
-        if (test_previous_buttons_packed(pad, BUTTON_L)) {
+        if (test_held_buttons_with_cstick(pad, BUTTON_L)) {
             this->zoom_speed -= 6.0f;
         }
-        if (test_previous_buttons_packed(pad, BUTTON_R)) {
+        if (test_held_buttons_with_cstick(pad, BUTTON_R)) {
             this->zoom_speed += 6.0f;
         }
         TRaderMapCore::pan_horizontal(this->pan_x_speed);
@@ -62,8 +62,8 @@ TWindowSubAreaMap::~TWindowSubAreaMap() {
 }
 
 void TWindowSubAreaMap::run_task() {
-    if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B) ||
-        test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_B)) {
+    if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_B) ||
+        test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B)) {
         play_sound_effect(0x52F16, 0, 0, 0);
         parent_menu->on_submenu_closed();
     }

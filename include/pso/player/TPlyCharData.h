@@ -41,9 +41,9 @@ public:
     u8 get_luck_materials_used();
     s32 get_record_byte_at(s32 tech);
     // TObjPlayer's class flag bytes (init_class_flags), kept in the last m_present byte of items 13-15.
-    u8 get_class_flag_0();
+    u8 get_mag_level();
     u8 get_class_flag_1();
-    u8 get_class_flag_2();
+    u8 get_battle_mode();
     // The words fill_player_record packs into the last m_present byte of items 0-3 (lo) and 4-7 (hi).
     u32 unpack_u32_hi();
     u32 unpack_u32_lo();
@@ -107,7 +107,7 @@ inline u32 TPlyCharData::unpack_u32_lo() {
     return r;
 }
 
-inline u8 TPlyCharData::get_class_flag_2() {
+inline u8 TPlyCharData::get_battle_mode() {
     return m_inventory.m_items[15].m_present[3];
 }
 
@@ -115,7 +115,7 @@ inline u8 TPlyCharData::get_class_flag_1() {
     return m_inventory.m_items[14].m_present[3];
 }
 
-inline u8 TPlyCharData::get_class_flag_0() {
+inline u8 TPlyCharData::get_mag_level() {
     return m_inventory.m_items[13].m_present[3];
 }
 

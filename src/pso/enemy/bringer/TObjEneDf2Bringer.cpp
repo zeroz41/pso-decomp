@@ -396,7 +396,7 @@ void TObjEneDf2Bringer::update_attack_child() {
         if (is_confused()) {
             contact.contact_flags |= 2;
         }
-        collider->call_vt16_with_default(&contact, attack_history);
+        collider->deliver_physical(&contact, attack_history);
     }
 }
 

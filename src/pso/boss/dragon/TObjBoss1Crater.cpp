@@ -31,7 +31,7 @@
 s32 TObjBoss1Crater::instance_count;
 
 // The crater's hit: kind and power (run_task replaces both), the body radius the ctor gives it, and the
-// recoil pair run_task passes to call_vt13_with_default.
+// recoil pair run_task passes to deliver_direct.
 
 extern const DragonAttackParams boss1_crater_attack_params = { ATTACK_KIND_FIRE, 50.0f, 20.0f, { 0.0f, 1 } };
 const char *TObjBoss1Crater::name = "TObjBoss1Crater";
@@ -169,7 +169,7 @@ void TObjBoss1Crater::run_task() {
         params.attack.power = ((TBoss1Dragon *)owner)->get_crater_attack_power();
         params.attack.kind = attack_kind;
         n = attack_target_list_count(attack_history);
-        if (call_vt13_with_default(&boss1_crater_attack_params.contact, &params.attack, attack_history) != 0) {
+        if (deliver_direct(&boss1_crater_attack_params.contact, &params.attack, attack_history) != 0) {
             s32 m = attack_target_list_count(attack_history);
             for (s32 j = n; j < m; j++) {
                 hit_timers[j] = 60;

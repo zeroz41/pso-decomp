@@ -615,7 +615,7 @@ void TGoGoBallGame::run_task() {
     s32 idx;
 
     pad = &controller_input_state.controllers[0];
-    if (test_previous_buttons_packed(pad, BUTTON_R) && test_pressed_buttons_packed(pad, BUTTON_X)) {
+    if (test_held_buttons_with_cstick(pad, BUTTON_R) && test_pressed_buttons_with_cstick(pad, BUTTON_X)) {
         set_gogo_ball_score(1, 0);
         set_gogo_ball_score(0, 0);
     }
@@ -700,7 +700,7 @@ void throw_gogo_ball(Vec *position, s32 angle, s32 sequence) {
     cmd.angle = angle;
     cmd.x = position->x;
     cmd.z = position->z;
-    if (test_previous_buttons_packed(&controller_input_state.controllers[0], BUTTON_A)) {
+    if (test_held_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_A)) {
         play_sound_effect(0x4001A311, position, 0, 0);
         cmd.mode = GOGO_BALL_THROW_ALT;
     } else {

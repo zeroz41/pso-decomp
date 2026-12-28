@@ -130,7 +130,7 @@ void TObjChallengeRetry::handle_challenge_retry_confirm() {
     if (player->is_controls_locked()) {
         return;
     }
-    if (!test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_A)) {
+    if (!test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_A)) {
         return;
     }
     send_45_and_close_windows();
@@ -159,7 +159,7 @@ void TObjChallengeRetry::update_challenge_retry() {
             return;
         }
     }
-    if ((close_requested != 0) || test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B)) {
+    if ((close_requested != 0) || test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_B)) {
         close_window_2c();
         send_45_and_close_windows();
         play_default_effect();

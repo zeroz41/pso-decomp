@@ -262,7 +262,7 @@ connect_result connect_modem(s32 idx, s16 id) {
     countdown = 0;
     do {
         if (countdown == 0) {
-            if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B) ||
+            if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_B) ||
                 keyboard_read_key_checked(KEYBOARD_KEY_ESC) != 0) {
                 cancel = 1;
                 result = CONNECT_RESULT_CANCELLED;
@@ -808,7 +808,7 @@ connect_result connect_pppoe(s32 *out_value) {
     state = -1;
     do {
         cancel = 0;
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B) ||
+        if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_B) ||
             keyboard_read_key_checked(KEYBOARD_KEY_ESC) != 0) {
             cancel = 1;
             result = CONNECT_RESULT_CANCELLED;

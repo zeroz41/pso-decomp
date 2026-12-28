@@ -54,11 +54,11 @@ struct TWindowCtrl : public TObject {
     ChatShortcut submission;
     virtual void run_task();
     virtual void render();
-    static s32 get_flag_bit3();
-    static void clear_flag_2();
+    static s32 is_short_list_open();
+    static void clear_close_flag();
     static void set_close_flag();
     static s32 get_pulse_color();
-    static s32 get_flag_bit0();
+    static s32 is_area_map_open();
     static void clear_flag();
     static void start_client_countdown(s32 client);
     static s32 is_client_countdown_done(s32 client);
@@ -137,17 +137,17 @@ struct TWindowCtrl : public TObject {
     static void try_open_battle_menu(s32 client_id, s16 key);
     static s32 query_window(s32 client_id, PlayerWindowQuery query);
     static void call_window_method(s32 client_id, PlayerWindowCommand command);
-    static s32 get_flag_bit4();
-    static s32 get_flag_bit5();
+    static s32 is_quest_board_open();
+    static s32 is_return_city_open();
     static s32 get_display_flag();
     static TWindowMessageLog *get_message_log();
-    static void set_flag_active();
-    static void clear_flag_8();
-    static void set_flag_bit0();
-    static void clear_active_flag();
-    static void set_flag_bit2();
-    static void clear_flag_bit2();
-    s32 is_flag_bit2_set();
+    static void set_short_list_open();
+    static void clear_short_list_open();
+    static void set_area_map_open();
+    static void clear_area_map_open();
+    static void set_quest_window_open();
+    static void clear_quest_window_open();
+    s32 is_quest_window_open();
     static void set_window_id(u16 id);
     static u16 get_window_id();
     void update_party_status_rows();
@@ -172,7 +172,7 @@ void destroy_com_card_window(void);
 s32 is_player_input_active(s32 client);
 void send_card_window_state();
 
-inline s32 TWindowCtrl::get_flag_bit0() {
+inline s32 TWindowCtrl::is_area_map_open() {
     if (instance == NULL) {
         return 0;
     }

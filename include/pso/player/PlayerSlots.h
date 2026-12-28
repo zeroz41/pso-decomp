@@ -24,7 +24,7 @@ enum player_control_role {
 TObjPlayer *get_player_by_client_id(s32 client);
 // Allocates and constructs the player for client slot from a character record.
 TObjPlayer *create_player_object(s32 slot, s32 role, TPlyCharData *record);
-// foreach_player callback: ends the player's camera pan.
-void end_player_camera_pan(TObjPlayer *player);
+// foreach_player callback: ends the player's service hold, if one is running.
+void try_end_service_hold_callback(TObjPlayer *player);
 
 #endif

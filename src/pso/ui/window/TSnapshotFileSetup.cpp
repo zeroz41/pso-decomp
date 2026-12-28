@@ -131,8 +131,8 @@ void TSnapshotFileSetup::run_task() {
             this->flags &= ~0x2;
             this->state = STATE_CARD_CHECK;
         case STATE_CARD_CHECK:
-            if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B | BUTTON_A) ||
-                test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_B | BUTTON_A)) {
+            if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_B | BUTTON_A) ||
+                test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B | BUTTON_A)) {
                 play_sound_effect(0x52F16, 0, 0, 0);
                 this->flags &= ~0x2;
                 this->result = RESULT_CANCELLED;
@@ -240,8 +240,8 @@ void TSnapshotFileSetup::run_task() {
             }
             break;
         case STATE_FORMAT_FAILED:
-            if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B | BUTTON_A) ||
-                test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_B | BUTTON_A)) {
+            if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_B | BUTTON_A) ||
+                test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B | BUTTON_A)) {
                 play_sound_effect(0x52F16, 0, 0, 0);
                 this->state = STATE_BEGIN_CARD_CHECK;
             }

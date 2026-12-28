@@ -91,9 +91,9 @@ s16 TWindowMenu::get_entry_count() {
     return entry_count;
 }
 
-void TKeyBoardControl::set_soft_flag60_bit1() {
+void TKeyBoardControl::set_soft_cursor_ignores_main_stick() {
     if (m_soft != NULL) {
-        m_soft->set_flag60_bit1();
+        m_soft->set_cursor_ignores_main_stick();
     }
 }
 
@@ -315,8 +315,8 @@ void TWindowSubComCard::run_task() {
         }
         this->state = STATE_CARD_SENT_MESSAGE;
     case STATE_CARD_SENT_MESSAGE:
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B | BUTTON_A) ||
-            test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_B | BUTTON_A)) {
+        if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_B | BUTTON_A) ||
+            test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B | BUTTON_A)) {
             this->state = STATE_OPEN_MY_CARD_MENU;
             return;
         }
@@ -375,7 +375,7 @@ void TWindowSubComCard::run_task() {
     case STATE_CARD_LIST:
         update_display_value(this->card_list, this->com_card_window, &this->selected_card);
         this->set_card_index(this->card_list->get_selected_value());
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_X)) {
+        if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_X)) {
             if (this->message_window->is_open_and_unblocked()) {
                 this->message_window->request_close();
             } else {
@@ -442,8 +442,8 @@ void TWindowSubComCard::run_task() {
         this->set_card_index(this->card_list->get_selected_value());
         this->state = STATE_VIEW_COMMENT;
     case STATE_VIEW_COMMENT:
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B | BUTTON_A) ||
-            test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_B | BUTTON_A)) {
+        if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_B | BUTTON_A) ||
+            test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B | BUTTON_A)) {
             this->state = STATE_OPEN_CARD_LIST;
             return;
         }
@@ -616,7 +616,7 @@ void TWindowSubComCard::run_task() {
             this->keyboard = TWindowSubShortMail::create_keyboard();
         }
         this->keyboard->set_position(get_window_layout_position(187));
-        reinterpret_cast<TKeyBoardControl *>(keyboard)->clear_keyboard_flag60_bit1();
+        reinterpret_cast<TKeyBoardControl *>(keyboard)->clear_keyboard_confirmed();
         this->keyboard->show();
         this->state = STATE_MAIL_KEYBOARD;
     case STATE_MAIL_KEYBOARD:
@@ -676,8 +676,8 @@ void TWindowSubComCard::run_task() {
         }
     case STATE_WAIT_CHOICE_SEARCH_OPTIONS:
     case STATE_WAIT_CHOICE_SETTING_OPTIONS:
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B) ||
-            test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_B)) {
+        if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_B) ||
+            test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B)) {
             play_sound_effect(0x52F16, 0, 0, 0);
             this->state = STATE_OPEN_MENU;
         }
@@ -744,8 +744,8 @@ void TWindowSubComCard::run_task() {
         send_choice_search(choice_selections.entries);
         this->state = STATE_WAIT_CHOICE_SEARCH_RESULTS;
     case STATE_WAIT_CHOICE_SEARCH_RESULTS:
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B) ||
-            test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_B)) {
+        if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_B) ||
+            test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B)) {
             play_sound_effect(0x52F16, 0, 0, 0);
             this->state = STATE_OPEN_CHOICE_SEARCH_LIST;
         }
@@ -1227,7 +1227,7 @@ TWindowMessageYesNo *TWindowSubComCard::create_delete_card_prompt() {
                                TWindowSubStatusDisp::get_message_10(TEXT_MENU_DELETE_GUILD_CARD_PROMPT),
                                get_window_layout_position(136), 205.0f);
     dialog->set_menu_selected_index(1);
-    dialog->set_choice_menu_flag70_bit10();
+    dialog->set_choice_cursor_ignores_main_stick();
     return dialog;
 }
 
@@ -1236,7 +1236,7 @@ TWindowMessageYesNo *TWindowSubComCard::create_delete_entry_prompt() {
     window->open_yes_no_prompt_with_text(TWindowSubStatusDisp::get_message_10(TEXT_MENU_DELETE_ENTRY),
                                          get_window_layout_position(150), 213.0f);
     window->set_menu_selected_index(1);
-    window->set_choice_menu_flag70_bit10();
+    window->set_choice_cursor_ignores_main_stick();
     return window;
 }
 
@@ -1248,7 +1248,7 @@ TWindowMessageYesNo *TWindowSubComCard::create_add_card_prompt() {
                                TWindowSubStatusDisp::get_message_10(TEXT_MENU_ADD_TO_LIST_PROMPT),
                                get_window_layout_position(151), 213.0f);
     dialog->set_menu_selected_index(1);
-    dialog->set_choice_menu_flag70_bit10();
+    dialog->set_choice_cursor_ignores_main_stick();
     return dialog;
 }
 
@@ -1523,8 +1523,8 @@ TKeyBoardControl *TWindowSubComCard::create_keyboard() {
     control = new TKeyBoardControl(this, 198, 3, 4, local_client_id);
     control->set_text(own_card->get_text());
     control->set_sub_position(get_window_layout_position(187));
-    control->set_flag62_bit2();
-    control->set_soft_flag60_bit1();
+    control->show_window_frame();
+    control->set_soft_cursor_ignores_main_stick();
     return control;
 }
 
@@ -1535,8 +1535,8 @@ TKeyBoardControl *TWindowSubComCard::create_keyboard(s32 card_index) {
     control = new TKeyBoardControl(this, 198, 3, 4, local_client_id);
     control->set_text(get_card_note_text(card_index));
     control->set_sub_position(get_window_layout_position(187));
-    control->set_flag62_bit2();
-    control->set_soft_flag60_bit1();
+    control->show_window_frame();
+    control->set_soft_cursor_ignores_main_stick();
     return control;
 }
 

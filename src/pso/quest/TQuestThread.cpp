@@ -246,14 +246,14 @@ u32 TQuestListVM::get_quest_size() {
     return decompression_capacity;
 }
 
-void TWindowKeyBoardBase::clear_flag60_bit1() {
+void TWindowKeyBoardBase::clear_confirmed() {
     state_flags &= 0xfffe;
 }
 
-void TKeyBoardControl::clear_keyboard_flag60_bit1() {
+void TKeyBoardControl::clear_keyboard_confirmed() {
     TWindowKeyBoardBase *composer = m_base;
     if (composer != NULL) {
-        composer->clear_flag60_bit1();
+        composer->clear_confirmed();
     }
 }
 
@@ -579,7 +579,7 @@ void TQuestThread::run_task() {
     case QST_WAIT_MESSAGE: {
         TObjPlayer *player = get_player_by_client_id(local_client_id);
         if (player != NULL && !player->is_controls_locked() &&
-            test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_A)) {
+            test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_A)) {
             u16 id = TWindowCtrl::get_window_id();
             if (!is_actor_speech_balloon_done(id)) {
                 complete_actor_speech_balloons(id);
@@ -592,10 +592,10 @@ void TQuestThread::run_task() {
     case QST_WAIT_MESSAGE_QB:
         if (get_player_by_client_id(local_client_id) != NULL) {
             ControllerInputContext *pad = &controller_input_state.controllers[0];
-            if (test_pressed_buttons_packed(pad, BUTTON_A)) {
+            if (test_pressed_buttons_with_cstick(pad, BUTTON_A)) {
                 state = QST_RUNNING;
             }
-            if (test_pressed_buttons_packed(pad, BUTTON_START)) {
+            if (test_pressed_buttons_with_cstick(pad, BUTTON_START)) {
                 close_windows();
                 TObject::queue_destruction();
             }
@@ -609,7 +609,7 @@ void TQuestThread::run_task() {
             state = QST_RUNNING;
             TWindowCtrl::enable_client_main_menu(local_client_id);
             TWindowCtrl::clear_flag();
-            TWindowCtrl::clear_flag_2();
+            TWindowCtrl::clear_close_flag();
         }
         break;
     case QST_WAIT_FADE:
@@ -658,9 +658,9 @@ void TQuestThread::run_task() {
             ctx.pack_select_help_window = NULL;
             state = QST_RUNNING;
             TWindowCtrl::enable_client_main_menu(local_client_id);
-            TWindowCtrl::clear_flag_bit2();
+            TWindowCtrl::clear_quest_window_open();
             TWindowCtrl::clear_flag();
-            TWindowCtrl::clear_flag_2();
+            TWindowCtrl::clear_close_flag();
         }
         break;
     }
@@ -718,7 +718,7 @@ void TQuestThreadBoard::run_task() {
     case QST_WAIT_MESSAGE: {
         TObjPlayer *player = get_player_by_client_id(local_client_id);
         if (player != NULL && !player->is_controls_locked() &&
-            test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_A)) {
+            test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_A)) {
             u16 id = TWindowCtrl::get_window_id();
             if (!is_actor_speech_balloon_done(id)) {
                 complete_actor_speech_balloons(id);
@@ -730,13 +730,13 @@ void TQuestThreadBoard::run_task() {
     }
     case QST_WAIT_MESSAGE_QB:
         if (get_player_by_client_id(local_client_id) != NULL &&
-            test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_A)) {
+            test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_A)) {
             state = QST_RUNNING;
         }
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_START) ||
+        if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_START) ||
             !TWindowCtrl::has_player_active_menu(local_client_id)) {
             TWindowCtrl::clear_flag();
-            TWindowCtrl::clear_flag_2();
+            TWindowCtrl::clear_close_flag();
             close_windows();
             queue_destruction();
         }
@@ -751,9 +751,9 @@ void TQuestThreadBoard::run_task() {
             state = QST_RUNNING;
             TWindowCtrl::enable_client_main_menu(local_client_id);
             TWindowCtrl::clear_flag();
-            TWindowCtrl::clear_flag_2();
+            TWindowCtrl::clear_close_flag();
         }
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_START) ||
+        if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_START) ||
             !TWindowCtrl::has_player_active_menu(local_client_id)) {
             if (ctx.message_window != NULL) {
                 ((TWindowBase *)ctx.message_window)->close();
@@ -764,7 +764,7 @@ void TQuestThreadBoard::run_task() {
                 ctx.list_window = NULL;
             }
             TWindowCtrl::clear_flag();
-            TWindowCtrl::clear_flag_2();
+            TWindowCtrl::clear_close_flag();
             close_windows();
             queue_destruction();
         }
@@ -812,7 +812,7 @@ void TQuestThreadBoard::run_task() {
             ctx.pack_select_help_window = NULL;
             state = QST_RUNNING;
             TWindowCtrl::enable_client_main_menu(local_client_id);
-            TWindowCtrl::clear_flag_bit2();
+            TWindowCtrl::clear_quest_window_open();
         }
         break;
     }
@@ -869,11 +869,11 @@ s32 TObjItemNameEntry::process_keyboard_input() {
         text = keyboard->realloc_buffer();
         if (strcmp(text, "") == 0) {
             delete[] text;
-            keyboard->clear_keyboard_flag60_bit1();
+            keyboard->clear_keyboard_confirmed();
             return 0;
         }
         if (contains_profanity(text) != 0) {
-            keyboard->clear_keyboard_flag60_bit1();
+            keyboard->clear_keyboard_confirmed();
             delete[] text;
             return 0;
         }

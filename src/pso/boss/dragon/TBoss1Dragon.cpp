@@ -1894,7 +1894,7 @@ void TBoss1Dragon::emit_v2_enemy_effect(const Vec *position, const DragonAttackP
                                            COLLISION_BODY_NO_RESPONSE_PLAYER | COLLISION_BODY_NO_RESPONSE_ENEMY |
                                            COLLISION_BODY_NO_RESPONSE_OBJECT | COLLISION_BODY_NO_RESPONSE_ATTACK |
                                            COLLISION_BODY_ENEMY;
-    this->attack_collider->call_vt16_with_default(const_cast<AreaAttackContact *>(&params->contact), history);
+    this->attack_collider->deliver_physical(const_cast<AreaAttackContact *>(&params->contact), history);
 }
 
 void TBoss1Dragon::emit_v2_effect_at_position(const DragonAttackParams *params) {
@@ -1908,7 +1908,7 @@ void TBoss1Dragon::setup_v2_instance(const Vec *position, DragonAttackParams *pa
                                            COLLISION_BODY_NO_RESPONSE_PLAYER | COLLISION_BODY_NO_RESPONSE_ENEMY |
                                            COLLISION_BODY_NO_RESPONSE_OBJECT | COLLISION_BODY_NO_RESPONSE_ATTACK |
                                            COLLISION_BODY_ENEMY;
-    this->attack_collider->call_vt13_with_default(&params->contact, &params->attack, history);
+    this->attack_collider->deliver_direct(&params->contact, &params->attack, history);
 }
 
 void TBoss1Dragon::update_switch_attack() {
@@ -1968,7 +1968,7 @@ void TBoss1Dragon::init_control_mode() {
     {
         TObjPlayer *player = get_player_by_client_id(id);
         if (player != NULL) {
-            player->start_freeze();
+            player->try_begin_service_hold();
         }
     }
     this->target_client_id = id;
@@ -1983,7 +1983,7 @@ void TBoss1Dragon::hold_captured_player() {
         current_floor = get_current_floor();
         player_floor = player->get_floor();
         if (player_floor == current_floor) {
-            player->start_freeze();
+            player->try_begin_service_hold();
             player->protection.set_frames(20);
             player->actorFlags &= ~(ACTOR_STATUS_FREEZE | ACTOR_FLAG_TARGET_NEAR);
             VecCopy(&player->position, &this->position);
@@ -2001,7 +2001,7 @@ void TBoss1Dragon::release_held_player() {
     TObjPlayer *player;
     player = get_player_by_client_id((s32)this->target_client_id);
     if (player != NULL) {
-        player->end_camera_pan();
+        player->try_end_service_hold();
         player->actorFlags &= ~ACTOR_FLAG_HIDDEN;
         player->protection.reset();
         player->position.y = 0.0f;

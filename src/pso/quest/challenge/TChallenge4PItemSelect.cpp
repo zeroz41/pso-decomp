@@ -119,8 +119,8 @@ void TChallenge4PResult::update_input() {
         }
         player = get_player_by_client_id(this->slot_index);
         if (player != NULL) {
-            if (test_pressed_buttons_packed(&controller_input_state.controllers[player->get_controller_port()],
-                                            BUTTON_A)) {
+            if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[player->get_controller_port()],
+                                                 BUTTON_A)) {
                 this->state = STATE_HANDLE_RESULT_CODE;
             }
         } else {
@@ -163,7 +163,8 @@ void TChallenge4PResult::update_wait_input() {
     TObjPlayer *player;
     player = get_player_by_client_id(this->slot_index);
     if (player != NULL) {
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[player->get_controller_port()], BUTTON_A)) {
+        if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[player->get_controller_port()],
+                                             BUTTON_A)) {
             this->state = STATE_QUEUE_DESTRUCTION;
         }
     } else {
@@ -308,7 +309,7 @@ s32 update_challenge_result_player_locks() {
                     clear_player_hold_flag(player);
                 TWindowCtrl::enable_client_main_menu(player->get_entity_id());
                 TWindowCtrl::clear_flag();
-                TWindowCtrl::clear_flag_2();
+                TWindowCtrl::clear_close_flag();
             }
         }
     }

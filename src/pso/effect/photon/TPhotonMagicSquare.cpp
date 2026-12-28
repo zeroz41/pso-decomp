@@ -24,8 +24,8 @@ NJS_ARGB TPhotonMagicSquare::color_palette[6] = {
     { 0.0f, 0.85f, 0.4f, 1.0f }, { 0.0f, 0.0f, 1.0f, 0.4f },  { 0.0f, 0.0f, 1.0f, 0.75f },
 };
 
-int TObjPlayer::is_technique_charging() {
-    return check_flag(0x80);
+int TObjPlayer::is_charging() {
+    return check_flag(STATE_FLAG_CHARGING);
 }
 
 void create_magic_square_photon_blast_model(void) {}

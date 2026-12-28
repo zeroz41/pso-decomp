@@ -44,14 +44,14 @@ s32 TWindowInputNumber::is_locked(s32 buttons) {
     if (this->inputFlags & 0x20) {
         return 0;
     }
-    return test_buttons_press_or_repeat(&controller_input_state.keyboard, buttons, 6, 1);
+    return test_buttons_press_or_repeat_with_cstick(&controller_input_state.keyboard, buttons, 6, 1);
 }
 
 s32 TWindowInputNumber::test_input_flag(s32 buttons) {
     if (this->inputFlags & 0x20) {
         return 0;
     }
-    return test_pressed_buttons_color(&controller_input_state.keyboard, buttons);
+    return test_pressed_buttons_with_sticks(&controller_input_state.keyboard, buttons);
 }
 
 TWindowInputNumber::TWindowInputNumber(const NJS_POINT2 *position, s32 low, s32 high, s32 initial, s16 client)
@@ -91,38 +91,38 @@ void TWindowInputNumber::run_task() {
     if (!is_confirmed() && !(inputFlags & 0x40) && is_open_and_unblocked()) {
         if (inputFlags & 0x10) {
             input = &controller_input_state.controllers[port];
-            if (test_buttons_press_or_repeat(input, BUTTON_UP, 6, 1) || is_locked(BUTTON_UP)) {
+            if (test_buttons_press_or_repeat_with_cstick(input, BUTTON_UP, 6, 1) || is_locked(BUTTON_UP)) {
                 update_value();
             }
-            if (test_buttons_press_or_repeat(input, BUTTON_DOWN, 6, 1) || is_locked(BUTTON_DOWN)) {
+            if (test_buttons_press_or_repeat_with_cstick(input, BUTTON_DOWN, 6, 1) || is_locked(BUTTON_DOWN)) {
                 update();
             }
-            if (test_buttons_press_or_repeat(input, BUTTON_LEFT, 6, 1) || is_locked(BUTTON_LEFT)) {
+            if (test_buttons_press_or_repeat_with_cstick(input, BUTTON_LEFT, 6, 1) || is_locked(BUTTON_LEFT)) {
                 move_cursor_next();
             }
-            if (test_buttons_press_or_repeat(input, BUTTON_RIGHT, 6, 1) || is_locked(BUTTON_RIGHT)) {
+            if (test_buttons_press_or_repeat_with_cstick(input, BUTTON_RIGHT, 6, 1) || is_locked(BUTTON_RIGHT)) {
                 handle_decrement();
             }
         } else {
             pad = &controller_input_state.controllers[port];
-            if (test_buttons_press_or_repeat_color(pad, BUTTON_UP, 6, 1) || is_locked(BUTTON_UP)) {
+            if (test_buttons_press_or_repeat_with_sticks(pad, BUTTON_UP, 6, 1) || is_locked(BUTTON_UP)) {
                 update_value();
             }
-            if (test_buttons_press_or_repeat_color(pad, BUTTON_DOWN, 6, 1) || is_locked(BUTTON_DOWN)) {
+            if (test_buttons_press_or_repeat_with_sticks(pad, BUTTON_DOWN, 6, 1) || is_locked(BUTTON_DOWN)) {
                 update();
             }
-            if (test_buttons_press_or_repeat_color(pad, BUTTON_LEFT, 6, 1) || is_locked(BUTTON_LEFT)) {
+            if (test_buttons_press_or_repeat_with_sticks(pad, BUTTON_LEFT, 6, 1) || is_locked(BUTTON_LEFT)) {
                 move_cursor_next();
             }
-            if (test_buttons_press_or_repeat_color(pad, BUTTON_RIGHT, 6, 1) || is_locked(BUTTON_RIGHT)) {
+            if (test_buttons_press_or_repeat_with_sticks(pad, BUTTON_RIGHT, 6, 1) || is_locked(BUTTON_RIGHT)) {
                 handle_decrement();
             }
         }
         context = &controller_input_state.controllers[port];
-        if (test_pressed_buttons_packed(context, BUTTON_A) || test_input_flag(4)) {
+        if (test_pressed_buttons_with_cstick(context, BUTTON_A) || test_input_flag(4)) {
             confirm_input();
         }
-        if (test_pressed_buttons_packed(context, BUTTON_B) || test_input_flag(2)) {
+        if (test_pressed_buttons_with_cstick(context, BUTTON_B) || test_input_flag(2)) {
             mark_confirmed();
         }
     }

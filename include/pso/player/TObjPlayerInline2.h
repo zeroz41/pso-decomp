@@ -21,19 +21,19 @@ inline const char *TObjPlayer::get_name() {
 }
 
 inline void TObjPlayer::show_items() {
-    clear_state_flags(0x20000);
+    clear_state_flags(STATE_FLAG_ITEMS_HIDDEN);
 }
 
 inline void TObjPlayer::hide_items() {
-    set_state_flags(0x20000);
+    set_state_flags(STATE_FLAG_ITEMS_HIDDEN);
 }
 
 inline void TObjPlayer::clear_room_control_flag() {
-    clear_state_flags(0x02000000);
+    clear_state_flags(STATE_FLAG_ROOM_CONTROL);
 }
 
 inline int TObjPlayer::check_room_control_flag() {
-    return check_flag(0x02000000);
+    return check_flag(STATE_FLAG_ROOM_CONTROL);
 }
 
 inline void TObjPlayer::set_position_history_entry(s32 index, f32 x, f32 z) {
@@ -41,32 +41,32 @@ inline void TObjPlayer::set_position_history_entry(s32 index, f32 x, f32 z) {
     movement_history.entries[index].z = z;
 }
 
-inline void TObjPlayer::set_action_flag_2() {
-    this->state_flags |= 0x2;
+inline void TObjPlayer::set_item_drop_pending() {
+    this->state_flags |= STATE_FLAG_ITEM_DROP_PENDING;
 }
 
 inline void set_position_known_flag(TObjPlayer *player) {
-    player->set_state_flags(0x400000);
+    player->set_state_flags(TObjPlayer::STATE_FLAG_POSITION_KNOWN);
 }
 
-inline int TObjPlayer::check_flag_48() {
+inline int TObjPlayer::has_action_state_changed() {
     return check_flag(48);
 }
 
-inline int TObjPlayer::is_status_locked() {
-    return this->actorFlags & 0x10000;
+inline int TObjPlayer::has_action_request() {
+    return this->actorFlags & ACTOR_FLAG_ACTION_REQUEST;
 }
 
 inline int TObjPlayer::has_hit_flag() {
     return this->actorFlags & ACTOR_FLAG_HIT;
 }
 
-inline void end_player_camera_pan(TObjPlayer *player) {
-    player->end_camera_pan();
+inline void try_end_service_hold_callback(TObjPlayer *player) {
+    player->try_end_service_hold();
 }
 
-inline void start_freeze_self(TObjPlayer *player) {
-    player->start_freeze();
+inline void try_begin_service_hold_callback(TObjPlayer *player) {
+    player->try_begin_service_hold();
 }
 
 inline void TObjPlayer::set_floor(s32 v) {
@@ -89,7 +89,7 @@ inline void TObjPlayer::set_control_role(s32 v) {
     this->control_role = v;
 }
 
-inline u8 PlayerSyncRecord::get_class_flag_2() {
+inline u8 PlayerSyncRecord::get_battle_mode() {
     return inventory.items[15].m_present[3];
 }
 
@@ -97,7 +97,7 @@ inline u8 PlayerSyncRecord::get_class_flag_1() {
     return inventory.items[14].m_present[3];
 }
 
-inline u8 PlayerSyncRecord::get_class_flag_0() {
+inline u8 PlayerSyncRecord::get_mag_level() {
     return inventory.items[13].m_present[3];
 }
 
@@ -150,7 +150,7 @@ inline u8 PlayerSyncRecord::get_power_materials_used() {
 }
 
 inline int TObjPlayer::is_mounted() {
-    return (state_flags & 0x4000000) != 0;
+    return (state_flags & STATE_FLAG_CHAIR_SEATED) != 0;
 }
 
 inline PhotonBlastAim::PhotonBlastAim() {

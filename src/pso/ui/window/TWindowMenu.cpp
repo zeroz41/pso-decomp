@@ -56,14 +56,14 @@ s32 TWindowMenu::is_locked(s32 buttons) {
     if (this->menu_flags & 0x200) {
         return 0;
     }
-    return test_buttons_press_or_repeat(&controller_input_state.keyboard, buttons, 6, 1);
+    return test_buttons_press_or_repeat_with_cstick(&controller_input_state.keyboard, buttons, 6, 1);
 }
 
 s32 TWindowMenu::test_menu_flag(s32 buttons) {
     if (this->menu_flags & 0x200) {
         return 0;
     }
-    return test_pressed_buttons_color(&controller_input_state.keyboard, buttons);
+    return test_pressed_buttons_with_sticks(&controller_input_state.keyboard, buttons);
 }
 
 s32 TWindowAddition::is_entry_selectable(s32 index) {
@@ -119,26 +119,26 @@ void TWindowMenu::run_task() {
         player_idx = is_player_input_active(this->client_index);
         if (this->menu_flags & 0x10) {
             input = &controller_input_state.controllers[player_idx];
-            if (test_buttons_press_or_repeat(input, BUTTON_UP, 6, 1) || is_locked(BUTTON_UP)) {
+            if (test_buttons_press_or_repeat_with_cstick(input, BUTTON_UP, 6, 1) || is_locked(BUTTON_UP)) {
                 move_cursor_prev();
             }
-            if (test_buttons_press_or_repeat(input, BUTTON_DOWN, 6, 1) || is_locked(BUTTON_DOWN)) {
+            if (test_buttons_press_or_repeat_with_cstick(input, BUTTON_DOWN, 6, 1) || is_locked(BUTTON_DOWN)) {
                 select_next_item();
             }
         } else {
             pad = &controller_input_state.controllers[player_idx];
-            if (test_buttons_press_or_repeat_color(pad, BUTTON_UP, 6, 1) || is_locked(BUTTON_UP)) {
+            if (test_buttons_press_or_repeat_with_sticks(pad, BUTTON_UP, 6, 1) || is_locked(BUTTON_UP)) {
                 move_cursor_prev();
             }
-            if (test_buttons_press_or_repeat_color(pad, BUTTON_DOWN, 6, 1) || is_locked(BUTTON_DOWN)) {
+            if (test_buttons_press_or_repeat_with_sticks(pad, BUTTON_DOWN, 6, 1) || is_locked(BUTTON_DOWN)) {
                 select_next_item();
             }
         }
         context = &controller_input_state.controllers[player_idx];
-        if (test_pressed_buttons_packed(context, BUTTON_A) || this->test_menu_flag(4)) {
+        if (test_pressed_buttons_with_cstick(context, BUTTON_A) || this->test_menu_flag(4)) {
             confirm_selection();
         }
-        if (test_pressed_buttons_packed(context, BUTTON_B) || this->test_menu_flag(2)) {
+        if (test_pressed_buttons_with_cstick(context, BUTTON_B) || this->test_menu_flag(2)) {
             set_active_flag();
         }
     }

@@ -28,7 +28,7 @@ TBoss6EmptyWarp *TBoss6EmptyWarp::create() {
 
 TBoss6EmptyWarp::TBoss6EmptyWarp(TObject *parent) : TObject(parent) {
     m_name = name;
-    TBoss6PlotFalz::freeze_all_players();
+    TBoss6PlotFalz::hold_all_players_for_service();
     warp_delay = 0;
 }
 

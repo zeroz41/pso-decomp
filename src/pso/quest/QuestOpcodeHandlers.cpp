@@ -2007,7 +2007,7 @@ void qst_op_window(void) {
     qst_message_window = window;
     window->dispatch_message_window_text(text, 3);
     qst_suspend_reason = QST_WAIT_MESSAGE;
-    TWindowCtrl::set_flag_bit2();
+    TWindowCtrl::set_quest_window_open();
     close_window_if_active(local_client_id);
     request_active_window_close();
     TWindowCtrl::set_close_flag();
@@ -2060,7 +2060,7 @@ void qst_op_mend(void) {
     s32 v;
     TWindowCtrl::enable_client_main_menu(local_client_id);
     TWindowCtrl::clear_flag();
-    TWindowCtrl::clear_flag_2();
+    TWindowCtrl::clear_close_flag();
     id = qst_message_speaker;
     if (id < 100) {
         TWindowCtrl::close_windows_by_flags(id);
@@ -2090,10 +2090,10 @@ void qst_op_winend(void) {
         qst_message_window->close();
         qst_message_window = NULL;
     }
-    TWindowCtrl::clear_flag_bit2();
+    TWindowCtrl::clear_quest_window_open();
     TWindowCtrl::enable_client_main_menu(local_client_id);
     TWindowCtrl::clear_flag();
-    TWindowCtrl::clear_flag_2();
+    TWindowCtrl::clear_close_flag();
 }
 
 void qst_op_apc_crt(void) {
@@ -2553,7 +2553,7 @@ void qst_op_p_dead(void) {
                 qst_registers[dest_reg].i = 1;
                 return;
             }
-        } else if (player->check_player_state_flag_2()) {
+        } else if (player->has_died_without_revival_item()) {
             qst_registers[dest_reg].i = 1;
             return;
         }
@@ -2608,7 +2608,7 @@ void qst_op_npl_stop(void) {
     TObjPlayer *player = get_player_by_client_id(local_client_id);
     if (player != NULL) {
         player->disable_action_input();
-        player->release_attached_resource();
+        player->disable_lock_on_cursor();
     }
 }
 
@@ -2618,7 +2618,7 @@ void qst_op_npl_play(void) {
     player = get_player_by_client_id(local_client_id);
     if (player != NULL) {
         player->enable_action_input();
-        player->action_enable_if_present();
+        player->enable_lock_on_cursor();
     }
 }
 
@@ -2631,7 +2631,7 @@ void qst_op_if_zone_clear(u8 dst, u8 regs) {
 }
 
 void qst_op_chk_ene_num(u8 a0) {
-    qst_registers[a0].i = count_quest_enemies_flag8();
+    qst_registers[a0].i = count_finished_quest_enemies();
 }
 
 void qst_op_unhide_obj(u8 regs) {
@@ -5141,7 +5141,7 @@ void qst_op_use_animation(u8 slot_reg, u8 anim_reg) {
 }
 
 void qst_op_stop_animation(u8 reg) {
-    end_camera_pan_for_client(qst_registers[reg].i);
+    try_end_service_hold_for_client(qst_registers[reg].i);
 }
 
 void qst_op_run_to_coord(u8 regs, u8) {
@@ -5963,7 +5963,7 @@ void qst_op_get_chosen_item_id(u8 a0) {
     qst_registers[a0].i = -1;
     qst_result_register = a0;
     qst_suspend_reason = QST_WAIT_ITEM_CHOICE;
-    TWindowCtrl::set_flag_bit2();
+    TWindowCtrl::set_quest_window_open();
     close_window_if_active(local_client_id);
     request_active_window_close();
     TWindowCtrl::set_close_flag();
@@ -5999,7 +5999,7 @@ void qst_op_chat_box() {
     qst_message_window->set_frame_mode(frame_mode);
     qst_message_window->dispatch_message_window_text(text, 3);
     qst_suspend_reason = QST_WAIT_MESSAGE;
-    TWindowCtrl::set_flag_bit2();
+    TWindowCtrl::set_quest_window_open();
     close_window_if_active(local_client_id);
     request_active_window_close();
     TWindowCtrl::set_close_flag();

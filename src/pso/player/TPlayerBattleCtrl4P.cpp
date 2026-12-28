@@ -383,7 +383,7 @@ void TPlayerBattleCtrl4P::open_result_windows() {
             if (!player->has_movement_hold()) {
                 hold_player(i, 1);
             }
-            player->release_attached_resource();
+            player->disable_lock_on_cursor();
         }
     }
     set_phase_state(WAIT_FOR_RESULT_WINDOW_CLOSE);
@@ -462,7 +462,7 @@ void TPlayerBattleCtrl4P::wait_for_rematch_menu_button() {
     if (player->is_controls_locked()) {
         return;
     }
-    if (!test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B | BUTTON_A)) {
+    if (!test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_B | BUTTON_A)) {
         return;
     }
     set_phase_state(UPDATE_REMATCH_MENU);
@@ -718,7 +718,7 @@ void TPlayerBattleCtrl4P::update_all_players() {
     i = 0;
     do {
         if ((p = get_player_by_client_id(i)) != NULL) {
-            p->release_attached_resource();
+            p->disable_lock_on_cursor();
         }
         i += 1;
     } while (i < 4);
@@ -1206,8 +1206,8 @@ s32 TPlayerBattleCtrl4P::close_windows_on_button() {
     for (i = 0; i < ARRAY_COUNT(player_windows); i++) {
         if ((p = get_player_by_client_id(i)) != NULL) {
             if (player_windows[i] != NULL) {
-                if (test_pressed_buttons_packed(&controller_input_state.controllers[p->get_controller_port()],
-                                                BUTTON_B)) {
+                if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[p->get_controller_port()],
+                                                     BUTTON_B)) {
                     player_windows[i]->close();
                     player_windows[i] = 0;
                 } else {

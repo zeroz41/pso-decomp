@@ -49,7 +49,7 @@ u16 get_entity_id_kind(u16 entity_id) {
 }
 
 void set_player_room_control_flag(TObjPlayer *player) {
-    player->set_state_flags(0x02000000);
+    player->set_state_flags(TObjPlayer::STATE_FLAG_ROOM_CONTROL);
 }
 
 TObjBase *TObjRoomId::create(ObjectSetData *set_data) {

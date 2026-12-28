@@ -915,7 +915,7 @@ void TBoss3Volopt::update_intro_cutscene() {
     switch (state) {
     case STATE_ENTER:
         start_phase1();
-        TObjPlayer::freeze_all_players();
+        TObjPlayer::hold_all_players_for_service();
         TWindowCtrl::suppress_all_slots();
         {
             TBoss3VoloptHiraisin *hiraisin = (TBoss3VoloptHiraisin *)find_entity_by_id(volopt_hiraisin_id);
@@ -1048,7 +1048,7 @@ void TBoss3Volopt::update_phase2_intro() {
         start_phase2();
         activate_camera_mode(CAMERA_MODE_FIXED);
         set_active_camera_pose(&boss3_volopt_intro_camera_poses[0], &boss3_volopt_intro_camera_poses[1]);
-        TObjPlayer::freeze_all_players();
+        TObjPlayer::hold_all_players_for_service();
         TWindowCtrl::suppress_all_slots();
         {
             TBoss3VoloptP02 *p02 = (TBoss3VoloptP02 *)find_entity_by_id(volopt_p02_id);

@@ -3819,7 +3819,7 @@ void TBoss2DeRolLe::render_body() {
         idx = 16;
     }
     motion = motion_list[action_table[idx].motion].motion;
-    if (test_previous_buttons_packed(&controller_input_state.controllers[2], BUTTON_A)) {
+    if (test_held_buttons_with_cstick(&controller_input_state.controllers[2], BUTTON_A)) {
         max = motion->nbFrame - 1;
         this->frame += parameters[2];
         while (this->frame < 0.0f) {

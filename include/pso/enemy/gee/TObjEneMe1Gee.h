@@ -205,8 +205,8 @@ struct TObjEneMe1Gee : public TObjEneDD_ST {
     void state_formation(s32 msg);
     void state_hover(s32 mode);
     void state_appear(s32 msg);
-    void set_flag3c8_bit40();
-    void set_flag3c8_bit8();
+    void order_vanish();
+    void report_wave_returned();
     void wake_leader();
     s32 handle_message(s32 id);
     s32 check_death_trigger();

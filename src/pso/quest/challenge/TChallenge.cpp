@@ -336,7 +336,7 @@ void TChallenge::update_battle_cleanup_flag() {
         records_save_pending = 0;
         return;
     }
-    if (player->check_player_state_flag_2()) {
+    if (player->has_died_without_revival_item()) {
         if (records_save_pending != 0 && challenge_mode_state.retry_menu_disabled == 0) {
             update_card_save_info();
             send_challenge_dead_flag(local_client_id);

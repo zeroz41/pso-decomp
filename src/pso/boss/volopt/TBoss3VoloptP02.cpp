@@ -1076,7 +1076,7 @@ void TBoss3VoloptP02::update_death_sequence() {
         cam.play(0x160A);
         rotation.y = 0;
         set_scripted_camera_origin(&boss3_volopt_spawn_pos, &boss3_volopt_spawn_pos, &rotation);
-        TObjPlayer::freeze_all_players();
+        TObjPlayer::hold_all_players_for_service();
         TWindowCtrl::suppress_all_slots();
         state = DEATH_STEP_PLAY_CAMERA;
         break;

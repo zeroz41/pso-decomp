@@ -55,7 +55,7 @@ void TWindowSubSymbolChatHelp::render() {
 }
 
 void TWindowSubSymbolChatHelp::handle_color_input() {
-    if ((feature_flags & 2) && test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_Y)) {
+    if ((feature_flags & 2) && test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_Y)) {
         ++*color_selection;
         s8 *color = color_selection;
         if (*color >= 8) {
@@ -71,7 +71,7 @@ void TWindowSubSymbolChatHelp::handle_toggle_input() {
 
     if (this->feature_flags & 4) {
         context = &controller_input_state.controllers[0];
-        if (test_pressed_buttons_packed(context, BUTTON_R)) {
+        if (test_pressed_buttons_with_cstick(context, BUTTON_R)) {
             flip_u_flag = flip_u;
             if ((s32)*flip_u_flag != 0) {
                 *flip_u_flag = 0;
@@ -79,7 +79,7 @@ void TWindowSubSymbolChatHelp::handle_toggle_input() {
                 *flip_u_flag = 1;
             }
         }
-        if (test_pressed_buttons_packed(context, BUTTON_L)) {
+        if (test_pressed_buttons_with_cstick(context, BUTTON_L)) {
             flip_v_flag = flip_v;
             if ((s32)*flip_v_flag != 0) {
                 *flip_v_flag = 0;

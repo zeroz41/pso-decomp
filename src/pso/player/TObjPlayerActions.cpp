@@ -290,7 +290,7 @@ void TObjPlayer::run_action_state_phase(s16 state, s16 phase) {
 void TObjPlayer::run_idle_state_phase(s16 phase) {
     switch (phase) {
     case PLAYER_ACTION_PHASE_STATUS_ACTION:
-        this->try_apply_status_action_2();
+        this->try_apply_status_action_idle();
         return;
     case PLAYER_ACTION_PHASE_INPUT:
         check_idle_movement_request();
@@ -316,14 +316,14 @@ void TObjPlayer::run_idle_state_phase(s16 phase) {
     }
 }
 
-int TObjPlayer::try_apply_status_action_2() {
+int TObjPlayer::try_apply_status_action_idle() {
     return try_status_action();
 }
 
 void TObjPlayer::check_idle_movement_request() {
     f32 magnitude = pad_binding.get_stick_magnitude();
     s32 stick_angle = pad_binding.get_stick_angle();
-    if ((this->handle_palette_button_input() == 0) || !this->check_flag_48()) {
+    if ((this->handle_palette_button_input() == 0) || !this->has_action_state_changed()) {
         this->lobby_animation = this->select_idle_action();
         if (!is_action_id_none(this->lobby_animation)) {
             if (this->lobby_animation == action_provider->get_chair_sit_action() ||
@@ -487,7 +487,7 @@ void TObjPlayer::exit_idle_state() {}
 
 void TObjPlayer::cleanup_idle_entry() {
     clear_actor_flags(ACTOR_FLAG_ATTACK_MISSED | ACTOR_FLAG_HIT | ACTOR_FLAG_HEAVY_DAMAGE | ACTOR_FLAG_DEAD);
-    clear_state_flags(0x80);
+    clear_state_flags(STATE_FLAG_CHARGING);
     move_speed.set_run_counter(0);
     this->resume_motion();
     clear_velocity();
@@ -541,7 +541,7 @@ void TObjPlayer::select_walk_request() {
 
     stick_angle = pad_binding.get_stick_angle();
     magnitude = pad_binding.get_stick_magnitude();
-    if ((this->handle_palette_button_input() == 0) || !this->check_flag_48()) {
+    if ((this->handle_palette_button_input() == 0) || !this->has_action_state_changed()) {
         if (magnitude < 0.1f) {
             if (move_speed.flags.test_flags_any(4)) {
                 run_action_state_phase(PLAYER_ACTION_IDLE, PLAYER_ACTION_PHASE_REQUEST);
@@ -797,7 +797,7 @@ void TObjPlayer::select_run_request() {
     s32 stick_angle = pad_binding.get_stick_angle();
     s32 heading;
     magnitude = pad_binding.get_stick_magnitude();
-    if ((this->handle_palette_button_input() == 0) || !this->check_flag_48()) {
+    if ((this->handle_palette_button_input() == 0) || !this->has_action_state_changed()) {
         if (magnitude < 0.1f) {
             if (move_speed.flags.test_flags_any(4)) {
                 run_action_state_phase(PLAYER_ACTION_IDLE, PLAYER_ACTION_PHASE_REQUEST);
@@ -1181,7 +1181,7 @@ void TObjPlayer::update_by_state() {
 
 s32 TObjPlayer::can_perform_physical_action() {
     if (this->test_actor_flags(ACTOR_STATUS_PARALYSIS | ACTOR_STATUS_SHOCK | ACTOR_FLAG_ACTIONS_DISABLED) ||
-        this->test_actor_flags(ACTOR_FLAG_HIDDEN) || this->check_flag(2) ||
+        this->test_actor_flags(ACTOR_FLAG_HIDDEN) || this->check_flag(STATE_FLAG_ITEM_DROP_PENDING) ||
         this->test_action_mask(PLAYER_ACTION_MASK_DEATH | PLAYER_ACTION_MASK_REVIVAL | PLAYER_ACTION_MASK_WARP |
                                PLAYER_ACTION_MASK_OFF_FLOOR) ||
         (this->is_locally_controlled() && (is_controls_locked() || (this->get_camera_field() == 0))) ||
@@ -1397,7 +1397,7 @@ void TObjPlayer::start_attack_preparation() {
         break;
     case PLAYER_ATTACK_KIND_HEAVY:
         this->phase = ATTACK_PHASE_CHARGE;
-        this->set_state_flags(0x80);
+        this->set_state_flags(STATE_FLAG_CHARGING);
         this->follow_particles.request_heavy_attack_particles();
         scratch_vec.y = scratch_vec.x = 0.0f;
         player_feedback_light_color.a = scratch_vec.z = 1.0f;
@@ -1409,7 +1409,7 @@ void TObjPlayer::start_attack_preparation() {
         break;
     case PLAYER_ATTACK_KIND_SPECIAL:
         this->phase = ATTACK_PHASE_CHARGE;
-        this->set_state_flags(0x80);
+        this->set_state_flags(STATE_FLAG_CHARGING);
         dispatch_weapon_special_effect(this, NULL, NULL, 0);
         scratch_vec.y = scratch_vec.x = 0.0f;
         player_feedback_light_color.a = scratch_vec.z = 1.0f;
@@ -1565,7 +1565,7 @@ void TObjPlayer::reset_target_link() {
 void TObjPlayer::run_attack_stage3_phase(s16 phase) {
     switch (phase) {
     case PLAYER_ACTION_PHASE_STATUS_ACTION:
-        this->try_apply_status_action_1();
+        this->try_apply_status_action_attack3();
         return;
     case PLAYER_ACTION_PHASE_INPUT:
         check_attack_stage3_input();
@@ -1591,7 +1591,7 @@ void TObjPlayer::run_attack_stage3_phase(s16 phase) {
     }
 }
 
-int TObjPlayer::try_apply_status_action_1() {
+int TObjPlayer::try_apply_status_action_attack3() {
     return try_status_action();
 }
 
@@ -1882,7 +1882,7 @@ void TObjPlayer::update_technique_cast() {
         break;
     case TECHNIQUE_CAST_PHASE_START:
         this->phase = TECHNIQUE_CAST_PHASE_CHARGE;
-        this->set_state_flags(0x80);
+        this->set_state_flags(STATE_FLAG_CHARGING);
         create_technique_charge_light((s16)(technique_state.get_technique_id()), this);
         technique_state.set_technique_state(calc_technique_parameters(technique_state.get_technique_id(),
                                                                       technique_state.get_castable_technique_level(),
@@ -1911,7 +1911,7 @@ void TObjPlayer::update_technique_cast() {
     case TECHNIQUE_CAST_PHASE_RELEASE:
         if (this->is_passing_frame(cast_record->release_frame)) {
             this->phase = TECHNIQUE_CAST_PHASE_WAIT_LAUNCH;
-            this->clear_state_flags(0x80);
+            this->clear_state_flags(STATE_FLAG_CHARGING);
             pause_motion();
             if (!this->is_remotely_controlled()) {
                 pay_tp_and_send_6x48_cast();
@@ -1934,7 +1934,7 @@ void TObjPlayer::update_technique_cast() {
 
 void TObjPlayer::exit_technique_cast() {
     this->motion_flags &= ~MOTION_PAUSED;
-    clear_state_flags(0x80);
+    clear_state_flags(STATE_FLAG_CHARGING);
     clear_actor_flags(0x400000);
     resume_motion();
     if (lock_on_cursor != NULL) {
@@ -2262,7 +2262,7 @@ void TObjPlayer::enter_photon_blast_action() {
     }
     this->phase = PHOTON_BLAST_PHASE_WIND_UP;
     this->set_action_state(PLAYER_ACTION_PHOTON_BLAST, this->get_photon_blast_action());
-    this->set_state_flags(0x80);
+    this->set_state_flags(STATE_FLAG_CHARGING);
     start_photon_blast(this->photon_blast_gauge.get_valid_index(), (u16)this->get_entity_id());
 }
 
@@ -2302,7 +2302,7 @@ void TObjPlayer::update_photon_blast_action() {
     case PHOTON_BLAST_PHASE_WAIT_LAUNCH:
         if (this->photon_blast_gauge.is_blast_launched()) {
             this->phase = PHOTON_BLAST_PHASE_LAUNCHED;
-            this->clear_state_flags(0x80);
+            this->clear_state_flags(STATE_FLAG_CHARGING);
             this->resume_motion();
             this->update_active_instance(this->photon_blast_gauge.get_valid_index());
         }
@@ -2316,7 +2316,7 @@ void TObjPlayer::update_photon_blast_action() {
 void TObjPlayer::exit_photon_blast_action() {
     TLockOnCursor *lock_on_cursor;
     this->motion_flags &= ~MOTION_PAUSED;
-    this->clear_state_flags(0x80);
+    this->clear_state_flags(STATE_FLAG_CHARGING);
     this->clear_actor_flags(0x400000);
     lock_on_cursor = this->lock_on_cursor;
     if (lock_on_cursor != NULL) {
@@ -2537,7 +2537,7 @@ void TObjPlayer::guard_reaction_phase2_nop() {}
 void TObjPlayer::complete_guard_reaction() {
     if (this->motion_flags & MOTION_HELD) {
         if (this->test_actor_flags(ACTOR_FLAG_DEAD)) {
-            death_flags.clear(1);
+            death_flags.clear(DEATH_FLAG_ALREADY_DOWN);
             run_action_state_phase(PLAYER_ACTION_DEATH, PLAYER_ACTION_PHASE_REQUEST);
             return;
         }
@@ -2581,7 +2581,7 @@ void TObjPlayer::start_guard_reaction() {
     this->action_state = PLAYER_ACTION_GUARD;
     this->run_action_state_phase(this->mode, PLAYER_ACTION_PHASE_EXIT);
     VecCopy(&this->velocity, &saved_velocity);
-    this->clear_actor_flags(0x10000);
+    this->clear_actor_flags(ACTOR_FLAG_ACTION_REQUEST);
     this->perform_guard();
     if (this->is_remotely_controlled()) {
         this->current_action = (s16)get_no_action();
@@ -2818,7 +2818,7 @@ void TObjPlayer::hurt_phase2_nop() {}
 void TObjPlayer::complete_hurt_reaction() {
     if (this->motion_flags & MOTION_HELD) {
         if (this->test_actor_flags(ACTOR_FLAG_DEAD)) {
-            death_flags.clear(1);
+            death_flags.clear(DEATH_FLAG_ALREADY_DOWN);
             run_action_state_phase(PLAYER_ACTION_DEATH, PLAYER_ACTION_PHASE_REQUEST);
             return;
         }
@@ -2879,7 +2879,7 @@ void TObjPlayer::start_hurt_reaction() {
     if (this->is_remotely_controlled()) {
         this->TObjAction::trigger_switch_attack(this->get_center());
     }
-    this->clear_actor_flags(0x10000);
+    this->clear_actor_flags(ACTOR_FLAG_ACTION_REQUEST);
     this->set_action_state(PLAYER_ACTION_HURT, this->get_hurt_action());
 }
 
@@ -2940,7 +2940,7 @@ void TObjPlayer::complete_fall_reaction() {
     case KNOCKDOWN_PHASE_DOWN:
         if (((s16)this->requested_action == this->get_knockdown_action()) && (this->motion_flags & MOTION_HELD) &&
             this->test_actor_flags(ACTOR_FLAG_DEAD)) {
-            death_flags.set(1);
+            death_flags.set(DEATH_FLAG_ALREADY_DOWN);
             run_action_state_phase(PLAYER_ACTION_DEATH, PLAYER_ACTION_PHASE_REQUEST);
         }
         break;
@@ -3009,7 +3009,7 @@ void TObjPlayer::enter_fall_reaction() {
     this->run_action_state_phase(this->mode, PLAYER_ACTION_PHASE_EXIT);
     VecCopy(&this->velocity, &saved_velocity);
     this->protection.set_frames(300);
-    this->clear_actor_flags(0x10000);
+    this->clear_actor_flags(ACTOR_FLAG_ACTION_REQUEST);
     this->play_sound_if_on_floor(0x4000AD13);
     if (this->is_remotely_controlled()) {
         this->TObjAction::trigger_switch_attack(this->get_center());
@@ -3122,19 +3122,19 @@ void TObjPlayer::prepare_death() {
         TWindowCtrl::disable_client_main_menu((u16)this->get_entity_id());
         this->return_city_window = NULL;
         this->death_fade = NULL;
-        death_flags.clear(4);
+        death_flags.clear(DEATH_FLAG_REVIVED_BY_ITEM);
         if (this->find_revival_item() == 0) {
-            death_flags.set(2);
+            death_flags.set(DEATH_FLAG_NO_REVIVAL_ITEM);
         }
     }
-    if (!death_flags.test_flags_any(1)) {
+    if (!death_flags.test_flags_any(DEATH_FLAG_ALREADY_DOWN)) {
         this->drop_items_on_death();
     }
     if (is_action_input_disabled()) {
         enable_action_input();
     }
-    if (this->lock_on_cursor != NULL && !this->lock_on_cursor->is_cursor_clear()) {
-        this->lock_on_cursor->clear_flag_1_at_1c();
+    if (this->lock_on_cursor != NULL && !this->lock_on_cursor->is_cursor_enabled()) {
+        this->lock_on_cursor->enable_cursor();
     }
     if (IS_NOT_REMOTE_PLAYER(this)) {
         c1.init();
@@ -3179,7 +3179,7 @@ void TObjPlayer::enter_death_state() {
     reset_on_death();
     clear_velocity();
     this->phase = 0;
-    if (death_flags.test_flags_any(1)) {
+    if (death_flags.test_flags_any(DEATH_FLAG_ALREADY_DOWN)) {
         this->set_action_state(PLAYER_ACTION_DEATH, (s16)get_no_action());
         this->restart_death_pose();
     } else {
@@ -3268,7 +3268,7 @@ void TObjPlayer::restart_death_pose() {
 }
 
 void TObjPlayer::update_action_render() {
-    if (death_flags.test_flags_any(1)) {
+    if (death_flags.test_flags_any(DEATH_FLAG_ALREADY_DOWN)) {
         this->requested_action = this->get_knockdown_action();
     } else {
         this->requested_action = this->get_death_action();
@@ -3309,13 +3309,13 @@ void handle_6x4E_player_revivable(game_subcommand *subcommand) {
 
 void TObjPlayer::update_active_state() {
     if (is_on_current_floor()) {
-        this->clear_state_flags(4);
+        this->clear_state_flags(STATE_FLAG_OFF_FLOOR);
         if (!this->test_actor_flags(ACTOR_FLAG_DEAD)) {
             run_action_state_phase(PLAYER_ACTION_IDLE, PLAYER_ACTION_PHASE_ENTER);
             return;
         }
         run_action_state_phase(PLAYER_ACTION_DEATH, PLAYER_ACTION_PHASE_ENTER);
-        if (death_flags.test_flags_any(1)) {
+        if (death_flags.test_flags_any(DEATH_FLAG_ALREADY_DOWN)) {
             this->requested_action = this->get_knockdown_action();
         } else {
             this->restart_death_pose();
@@ -3441,7 +3441,7 @@ void TObjPlayer::update_timer_state() {
 void TObjPlayer::send_6x4F_revived() {
     G_PlayerRevived_6x4F msg;
 
-    if (death_flags.test_flags_any(4)) {
+    if (death_flags.test_flags_any(DEATH_FLAG_REVIVED_BY_ITEM)) {
         send_use_medical_center();
         if (this->is_alive_and_ready()) {
             this->refill_traps();
@@ -3527,7 +3527,7 @@ void TObjPlayer::run_service_hold_state_phase(s16 phase) {
         apply_velocity_if_free();
         return;
     case PLAYER_ACTION_PHASE_EXIT:
-        this->clear_flag();
+        this->clear_action_request();
         break;
     }
 }
@@ -3553,7 +3553,7 @@ void TObjPlayer::set_motion() {
 void TObjPlayer::service_hold_phase2_nop() {}
 
 void TObjPlayer::update_service_hold() {
-    if (!(this->actorFlags & 0x10000)) {
+    if (!(this->actorFlags & ACTOR_FLAG_ACTION_REQUEST)) {
         if (anim_state.get_action_id() == 0) {
             send_current_position();
             return;
@@ -3588,7 +3588,7 @@ void handle_6x52_set_animation_state(game_subcommand *subcommand) {
         player = get_player_by_client_id(pkt.entity_id);
         if ((player != NULL) && player->is_in_tl03_state() && !player->test_action_mask(PLAYER_ACTION_MASK_DEATH) &&
             (!TFontSmallLobby::is_current_area_lobby() || !player->is_remotely_controlled() ||
-             !player->check_flag(0x04000000))) {
+             !player->check_flag(TObjPlayer::STATE_FLAG_CHAIR_SEATED))) {
             player->anim_state.set_animation(pkt.animation);
             player->anim_state.set_angle(pkt.angle);
             player->anim_state.set_state(pkt.state);
@@ -3611,17 +3611,17 @@ void TObjPlayer::apply_velocity_if_free() {
     }
 }
 
-void TObjPlayer::clear_flag() {
-    clear_actor_flags(0x10000);
+void TObjPlayer::clear_action_request() {
+    clear_actor_flags(ACTOR_FLAG_ACTION_REQUEST);
     clear_velocity();
 }
 
 s32 TObjPlayer::try_change_action() {
-    if (this->is_status_locked()) {
+    if (this->has_action_request()) {
         if (anim_state.get_action_id() == PLAYER_ACTION_SERVICE_HOLD) {
             run_action_state_phase(PLAYER_ACTION_SERVICE_HOLD, PLAYER_ACTION_PHASE_REQUEST);
         } else {
-            this->clear_actor_flags(0x10000);
+            this->clear_actor_flags(ACTOR_FLAG_ACTION_REQUEST);
             run_action_state_phase(anim_state.get_action_id(), PLAYER_ACTION_PHASE_REQUEST);
             anim_state.set_action_id(0);
         }
@@ -3661,7 +3661,7 @@ void TObjPlayer::run_freeze_state_phase(s16 phase) {
 
 void TObjPlayer::update_frozen_release() {
     if (this->test_actor_flags(ACTOR_FLAG_DEAD)) {
-        death_flags.clear(1);
+        death_flags.clear(DEATH_FLAG_ALREADY_DOWN);
         run_action_state_phase(PLAYER_ACTION_DEATH, PLAYER_ACTION_PHASE_REQUEST);
         return;
     };
@@ -4049,7 +4049,7 @@ void TObjPlayer::off_floor_phase2_nop() {}
 void TObjPlayer::fade_out_off_floor() {
     f32 alpha;
     if (is_on_current_floor()) {
-        clear_state_flags(4);
+        clear_state_flags(STATE_FLAG_OFF_FLOOR);
         return;
     }
     switch (phase) {
@@ -4070,7 +4070,7 @@ void TObjPlayer::update_off_floor_state() {
     f32 alpha;
     s16 *phase_ptr;
     if (is_on_current_floor()) {
-        this->clear_state_flags(4);
+        this->clear_state_flags(STATE_FLAG_OFF_FLOOR);
         this->update_active_state();
         ::set_position_known_flag((TObjPlayer *)this);
         appear_fade.begin();
@@ -4123,7 +4123,7 @@ void TObjPlayer::enter_off_floor_state() {
     this->movement_hold.reset();
     death_sink.reset();
     this->protection.reset();
-    this->set_state_flags(4);
+    this->set_state_flags(STATE_FLAG_OFF_FLOOR);
     this->set_hidden();
     this->hide_items();
     this->phase = 0;
@@ -4136,7 +4136,7 @@ void TObjPlayer::keep_off_floor_hidden() {
 
 void TObjPlayer::exit_off_floor_state() {
     show_items();
-    clear_state_flags(5);
+    clear_state_flags(STATE_FLAG_MOVEMENT_HOLD | STATE_FLAG_OFF_FLOOR);
     clear_hidden();
     set_collision_body_flags(0, COLLISION_BODY_ENABLED);
     render_material_state.reset_opacity();
@@ -4178,7 +4178,7 @@ int TObjPlayer::try_lobby_animation_change_action() {
 void TObjPlayer::lobby_animation_phase2_nop() {}
 
 void TObjPlayer::update_if_flagged() {
-    if ((get_flag() == 0) && (this->motion_flags & MOTION_HELD)) {
+    if ((has_lobby_pose_hold() == 0) && (this->motion_flags & MOTION_HELD)) {
         send_current_position();
     }
 }
@@ -4227,7 +4227,7 @@ void TObjPlayer::do_action() {
         this->current_action = (s16)get_no_action();
     }
     this->set_action_state(PLAYER_ACTION_LOBBY_ANIMATION, this->lobby_animation);
-    if (get_flag() != 0) {
+    if (has_lobby_pose_hold() != 0) {
         pause_motion();
         set_frame(this->lobby_animation_frame);
     }

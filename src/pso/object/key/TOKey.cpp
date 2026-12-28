@@ -326,7 +326,8 @@ s32 TOKey::is_confirm_pressed() {
     if (m == KEY_MODE_ONCE && is_on == 1) {
         return 0;
     }
-    if (is_local_player_in_range() && test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_A)) {
+    if (is_local_player_in_range() &&
+        test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_A)) {
         return 1;
     }
     return 0;
@@ -378,7 +379,7 @@ void TOKey::interact(u16 client) {
     if (m != KEY_MODE_NONE && (m != KEY_MODE_ONCE || is_on != 1)) {
         player = get_player_by_client_id(client);
         if (player != NULL) {
-            player->start_camera_pan(0xC, calc_angle_to(&player->position, &position));
+            player->try_request_action(0xC, calc_angle_to(&player->position, &position));
             press_timer = press_delay;
             press_pending = 1;
         }

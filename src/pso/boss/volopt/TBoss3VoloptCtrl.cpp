@@ -39,7 +39,7 @@ void TBoss3VoloptCtrl::run_task() {
             if (volopt_resources_loaded == 0) {
                 TBoss3Volopt::move_to_arena(1);
                 activate_camera_mode(CAMERA_MODE_FIXED);
-                TObjPlayer::freeze_all_players();
+                TObjPlayer::hold_all_players_for_service();
                 play_area_music("vol_opt2.adx");
                 if (get_main_phase() != MAIN_PHASE_ONLINE) {
                     if (is_split_screen_active() == 1) {

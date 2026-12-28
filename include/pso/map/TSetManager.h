@@ -72,7 +72,7 @@ struct IsRoomFreeOfActiveEnemiesRow {
 
 s32 link_matching_objects(s16 room, s16 wave);
 s32 find_floor_object_factory(s32 area, s16 *object_type);
-s32 count_quest_enemies_flag8();
+s32 count_finished_quest_enemies();
 s32 spawn_matching_objects(s16 room, s16 wave, TEnemyTaskList *wave_members);
 
 enum challenge_buffer_size {

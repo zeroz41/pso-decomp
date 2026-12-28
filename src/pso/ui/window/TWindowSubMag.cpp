@@ -215,8 +215,8 @@ void TWindowSubMag::run_task() {
         }
         break;
     case STATE_FEED_MAG:
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[port], BUTTON_B) ||
-            test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_B)) {
+        if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[port], BUTTON_B) ||
+            test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B)) {
             play_sound_effect(0x52F16, 0, 0, 0);
             state = STATE_OPEN_FEED_LIST;
         } else if (TWindowSubItem::is_usable(player)) {
@@ -298,7 +298,7 @@ void TWindowSubMag::run_task() {
         }
         break;
     case STATE_WAIT_FOR_ACTION_UNUSED:
-        if (player->is_action_active() == 0) {
+        if (player->is_item_drop_pending() == 0) {
             state = STATE_OPEN_MAG_LIST;
         }
         break;

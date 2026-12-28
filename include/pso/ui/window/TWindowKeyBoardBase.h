@@ -19,12 +19,31 @@ struct TWindowKeyBoardBase : public TWindowBase {
     void draw_text_glyphs(WindowDrawContext *context, NJS_POINT2 *cursor);
     int is_state_flag_8_set();
     s32 has_text();
-    void clear_flag60_bit1();
-    void set_flag62_bit4();
+    void clear_confirmed();
+    void reject_blank_text();
     u8 get_active_chat_shortcut();
     void set_input_mode(s32 mode);
+
+    // Bits of state_flags.
+    enum state_flag_id {
+        STATE_FLAG_CONFIRMED = 0x1,         // enter was pressed on finished text (is_confirmed)
+        STATE_FLAG_COMPOSING = 0x2,         // the composition text takes the input
+        STATE_FLAG_CONVERTING = 0x4,        // a conversion candidate is shown
+        STATE_FLAG_CONVERSION_FIXED = 0x10, // the text has one candidate only, or the candidate buffer is full
+        STATE_FLAG_CANCELLED = 0x20,        // escape was pressed on empty text (is_cancelled)
+        STATE_FLAG_SHORTCUT_CHOSEN = 0x40,  // a chat shortcut key was pressed: active_chat_shortcut
+    };
+
     u16 state_flags;
-    u16 request_flags; // set_flag62_bit2 / bit8 mark confirmed / cancelled
+
+    // Bits of request_flags.
+    enum request_flag_id {
+        REQUEST_FLAG_WINDOW_FRAME = 0x2, // the window and its frame are drawn even without text (show_window_frame)
+        REQUEST_FLAG_REJECT_BLANK_TEXT = 0x4, // enter does not confirm blank text (reject_blank_text)
+        REQUEST_FLAG_NO_CHAT_SHORTCUTS = 0x8, // the function keys choose no chat shortcut (disable_chat_shortcuts)
+    };
+
+    u16 request_flags;
     u8 m_input_mode;
     s8 active_chat_shortcut; // the chat shortcut key pressed, or -1
     u8 _pad66[0x2];
@@ -48,9 +67,9 @@ struct TWindowKeyBoardBase : public TWindowBase {
     void set_alnum_only();
     void set_digits_only();
     int is_confirmed();
-    void set_flag62_bit2();
+    void show_window_frame();
     int is_cancelled();
-    void set_flag62_bit8();
+    void disable_chat_shortcuts();
     static int is_alnum(u16 code);
     void insert_string(char *src);
     void update_input(char *text);
@@ -96,7 +115,7 @@ struct TWindowKeyBoardBase : public TWindowBase {
     void init();
     void commit_composition_text();
     s32 measure_text_overflow();
-    int is_key_state_2();
+    int is_converting();
     // Symbols, user-defined and half-width katakana characters the IME is not asked to convert.
     s32 has_unconvertible_char(u8 *text);
     void skip_ime_candidates(int count);
@@ -118,9 +137,9 @@ struct TWindowKeyBoardBase : public TWindowBase {
     void update_close_mode();
     void reset_input();
     void flush_if_flagged();
-    int get_flag();
+    int has_chosen_chat_shortcut();
     void export_text(char *out);
-    int get_flag62_bit8();
+    int has_chat_shortcuts_disabled();
 };
 
 LAYOUT_ASSERT(TWindowKeyBoardBase_size, sizeof(TWindowKeyBoardBase) == 0xB8);
@@ -142,20 +161,20 @@ struct CandidateRecord {
     char str[1];
 };
 
-inline void TWindowKeyBoardBase::set_flag62_bit8() {
-    request_flags |= 0x8;
+inline void TWindowKeyBoardBase::disable_chat_shortcuts() {
+    request_flags |= REQUEST_FLAG_NO_CHAT_SHORTCUTS;
 }
 
 inline int TWindowKeyBoardBase::is_confirmed() {
-    return state_flags & 0x1;
+    return state_flags & STATE_FLAG_CONFIRMED;
 }
 
 inline int TWindowKeyBoardBase::is_cancelled() {
-    return (state_flags & 0x20) != 0;
+    return (state_flags & STATE_FLAG_CANCELLED) != 0;
 }
 
-inline void TWindowKeyBoardBase::set_flag62_bit2() {
-    request_flags |= 0x2;
+inline void TWindowKeyBoardBase::show_window_frame() {
+    request_flags |= REQUEST_FLAG_WINDOW_FRAME;
 }
 
 #endif

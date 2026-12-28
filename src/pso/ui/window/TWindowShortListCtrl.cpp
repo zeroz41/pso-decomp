@@ -42,13 +42,13 @@
 #include "pso/item/ItemType.h"
 #include "pso/player/PlayerClassFlags.h"
 
-void TWindowCtrl::clear_flag_8() {
+void TWindowCtrl::clear_short_list_open() {
     if (instance != NULL) {
         instance->flags &= ~8;
     }
 }
 
-void TWindowCtrl::set_flag_active() {
+void TWindowCtrl::set_short_list_open() {
     if (instance != NULL) {
         instance->flags |= 8;
     }
@@ -117,7 +117,7 @@ TWindowShortListCtrl::TWindowShortListCtrl(TObject *parent, s32 client_id) : TOb
     help_window = NULL;
     help_item_id = -1;
     TWindowCtrl::begin_client_keyboard_hold(this->client_id);
-    TWindowCtrl::set_flag_active();
+    TWindowCtrl::set_short_list_open();
     player->reset_equip_slots();
 }
 
@@ -127,7 +127,7 @@ TWindowShortListCtrl::~TWindowShortListCtrl() {
         player->init_parts();
     }
     TWindowCtrl::end_client_keyboard_hold(client_id);
-    TWindowCtrl::clear_flag_8();
+    TWindowCtrl::clear_short_list_open();
     if (help_window != NULL) {
         help_window->close();
         help_window = NULL;
@@ -146,7 +146,7 @@ void TWindowShortListCtrl::run_task() {
     s32 idx = is_player_input_active(client_id);
     TObjPlayer *player = get_player_by_client_id(client_id);
     s32 sel;
-    if ((timer > 2 && test_pressed_buttons_packed(&controller_input_state.controllers[idx], BUTTON_Y)) ||
+    if ((timer > 2 && test_pressed_buttons_with_cstick(&controller_input_state.controllers[idx], BUTTON_Y)) ||
         player == NULL) {
         queue_destruction();
         return;
@@ -162,15 +162,15 @@ void TWindowShortListCtrl::run_task() {
         }
         state = STATE_WEAPON_SHORTCUT_LIST;
     case STATE_WEAPON_SHORTCUT_LIST:
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[idx], BUTTON_X)) {
+        if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[idx], BUTTON_X)) {
             if (help_window == NULL) {
                 help_window = new TWindowHelpItem(get_window_layout_position(2), client_id);
                 help_item_id = -1;
-                TWindowCtrl::clear_flag_8();
+                TWindowCtrl::clear_short_list_open();
             } else {
                 help_window->close();
                 help_window = NULL;
-                TWindowCtrl::set_flag_active();
+                TWindowCtrl::set_short_list_open();
             }
         }
         set_displayed_item(list_window->get_cursor_value());
@@ -183,8 +183,8 @@ void TWindowShortListCtrl::run_task() {
         }
         break;
     case STATE_WEAPON_SHORTCUT_DECIDED:
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[idx], BUTTON_B) ||
-            test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_B)) {
+        if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[idx], BUTTON_B) ||
+            test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B)) {
             play_sound_effect(0x52F16, 0, 0, 0);
             queue_destruction();
             return;
@@ -215,8 +215,8 @@ void TWindowShortListCtrl::run_task() {
         break;
     case STATE_ITEM_SHORTCUT_DECIDED:
         assign_item_to_palette(list_window->get_cursor_value(), client_id);
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[idx], BUTTON_B) ||
-            test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_B)) {
+        if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[idx], BUTTON_B) ||
+            test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B)) {
             play_sound_effect(0x52F16, 0, 0, 0);
             queue_destruction();
             return;
@@ -250,8 +250,8 @@ void TWindowShortListCtrl::run_task() {
         }
         break;
     case STATE_BATTLE_STAT_DECIDED:
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[idx], BUTTON_B) ||
-            test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_B)) {
+        if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[idx], BUTTON_B) ||
+            test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B)) {
             play_sound_effect(0x52F16, 0, 0, 0);
             queue_destruction();
             return;
@@ -286,7 +286,7 @@ void TWindowShortListCtrl::run_task() {
         if (TWindowSubTechnique::update_selection(&shown_tp, &shown_hold_status, client_id) != 0) {
             refresh_technique_rows(tech_window, &short_list_window_pos);
         }
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[idx], BUTTON_X)) {
+        if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[idx], BUTTON_X)) {
             if (tech_window->get_selected_index() == -1) {
                 tech_window->update_cursor_pos();
             } else {
@@ -305,8 +305,8 @@ void TWindowShortListCtrl::run_task() {
         break;
     case STATE_TECHNIQUE_DECIDED:
         player->update_cursor((s16)tech_window->get_selected_value());
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[idx], BUTTON_B) ||
-            test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_B)) {
+        if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[idx], BUTTON_B) ||
+            test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B)) {
             play_sound_effect(0x52F16, 0, 0, 0);
             queue_destruction();
             return;
@@ -358,7 +358,7 @@ void TWindowShortListCtrl::refresh_technique_rows(TWindowMenu *tech_window, cons
 
 void TWindowShortListCtrl::cycle_list_page() {
     s32 port = is_player_input_active(client_id);
-    if (test_pressed_buttons_packed(&controller_input_state.controllers[port], get_palette_button(client_id))) {
+    if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[port], get_palette_button(client_id))) {
         s8 old_page = page;
         TObjPlayer *player = get_player_by_client_id(client_id);
         if (player != NULL) {

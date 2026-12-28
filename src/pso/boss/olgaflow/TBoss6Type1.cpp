@@ -892,7 +892,7 @@ void TBoss6Type1::update_part_positions() {
 }
 
 void TBoss6Type1::update_parts_flags() {
-    clear_part_flag_bit0();
+    disable_collision_bodies();
     if (this->active_parts & ACTIVE_PARTS_NODE_POINT_BODIES) {
         set_child_flags();
     }
@@ -901,7 +901,7 @@ void TBoss6Type1::update_parts_flags() {
     }
 }
 
-void TBoss6Type1::clear_part_flag_bit0() {
+void TBoss6Type1::disable_collision_bodies() {
     CollisionBody *p = bodies;
     if (p != NULL) {
         CollisionBody *end = p + ARRAY_COUNT(collision_body_parts);

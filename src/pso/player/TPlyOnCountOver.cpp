@@ -87,19 +87,19 @@ const char *TPlyOnCountOver::class_name = "TPlyOnCountOver";
 const char *TForceOperate::class_name = "TForceOperate";
 
 s32 TObjPlayer::check_quest_control_flag() {
-    return check_flag(0x8000);
+    return check_flag(STATE_FLAG_QUEST_CONTROL);
 }
 
 void TObjPlayer::clear_quest_control_flag() {
-    clear_state_flags(0x8000);
+    clear_state_flags(STATE_FLAG_QUEST_CONTROL);
 }
 
 s32 TObjPlayer::check_position_known_flag() {
-    return check_flag(0x400000);
+    return check_flag(STATE_FLAG_POSITION_KNOWN);
 }
 
 void TObjPlayer::set_visible_flag() {
-    set_state_flags(0x200000);
+    set_state_flags(STATE_FLAG_VISIBLE);
 }
 
 TPlayerLobbyMarker::~TPlayerLobbyMarker() {}
@@ -338,7 +338,7 @@ f32 PlayerMoveSpeed::calc_speed(TObjPlayer *player) {
 }
 
 f32 PlayerMoveSpeed::calc_speed(TObjPlayer *player, f32 speed) {
-    if (player->is_flag30_8_set()) {
+    if (player->has_slow_status()) {
         speed *= 0.5f;
     } else if (flags.test_flags_any(8)) {
         speed *= 0.75f;

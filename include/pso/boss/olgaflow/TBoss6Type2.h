@@ -345,7 +345,7 @@ struct TBoss6Type2 : public TObjEnemy {
     void drop_rocks_before_timer_end();
     void init_timer();
     void update_attack_sequence();
-    void update_state_34();
+    void update_dpb_rock_drop();
     void init_timers_and_copy_pos();
     void update_timer();
     void update_when_timer_zero();

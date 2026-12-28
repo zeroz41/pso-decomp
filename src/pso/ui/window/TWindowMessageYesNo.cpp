@@ -107,7 +107,7 @@ void TWindowMessageYesNo::close() {
     queue_destruction();
 }
 
-void TWindowMessageYesNo::set_choice_menu_flag70_bit10() {
+void TWindowMessageYesNo::set_choice_cursor_ignores_main_stick() {
     TWindowMenu *menu = choice_menu;
     if (menu != NULL) {
         menu->set_cursor_ignores_main_stick();

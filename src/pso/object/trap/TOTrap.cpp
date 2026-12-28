@@ -114,7 +114,7 @@ void TOTrap::apply_saved_state(QuestObjectEntry *state, s32 live) {
         if (live == 1) {
             play_sounds();
         }
-        set_flag8();
+        finish_set_entry();
         queue_destruction();
     }
 }

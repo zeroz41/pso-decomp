@@ -193,7 +193,7 @@ public:
     virtual s32 update_poison_status();
     virtual s32 update_action_hold_status();
     virtual s32 update_slow_status();
-    virtual s32 update_flag30_timer();
+    virtual s32 update_confuse_timer();
     virtual s32 update_movement_status();
     virtual s32 update_shock_clock();
     virtual s32 update_attack_stat_status();

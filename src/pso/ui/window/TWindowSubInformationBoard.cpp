@@ -98,8 +98,8 @@ void TWindowSubInformationBoard::run_task() {
         request_info_board(&this->board);
         this->state = STATE_WAIT_FOR_BOARD;
     case STATE_WAIT_FOR_BOARD:
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B) ||
-            test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_B)) {
+        if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_B) ||
+            test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B)) {
             play_sound_effect(0x52F16, 0, 0, 0);
             this->state = STATE_RELEASE_BOARD;
         }
@@ -234,8 +234,8 @@ TKeyBoardControl *TWindowSubInformationBoard::open_keyboard() {
     TKeyBoardControl *keyboard = new TKeyBoardControl(this, 198, 5, 4, local_client_id);
     keyboard->set_text(get_info_board_text());
     keyboard->set_sub_position(get_window_layout_position(187));
-    keyboard->set_flag62_bit2();
-    keyboard->set_soft_flag60_bit1();
+    keyboard->show_window_frame();
+    keyboard->set_soft_cursor_ignores_main_stick();
     return keyboard;
 }
 

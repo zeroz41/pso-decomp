@@ -35,25 +35,24 @@ s32 is_keyboard_control_held(void);
 // Either shift key held, the shift test keyboard_get_ascii_key uses.
 s32 is_keyboard_shift_held(void);
 s32 is_keyboard_key_pressed(u8 key);
-// Copies all of source into destination; returns destination.
 void set_stick_button_bits(ControllerInputContext *pad, u32 mask, u32 previous);
 void map_c_stick_to_buttons(ControllerInputContext *pad, s16 x, s16 y, s32 previous);
 void map_main_stick_to_buttons(ControllerInputContext *pad, s16 x, s16 y, s32 previous);
 void update_button_hold_counters(ControllerInputContext *pad);
 // Direction bits (0x10..0x80) mirrored onto the stick bits: the main stick (<< 16) and the C stick (<< 22).
-s32 all_direction_mask(ControllerInputContext *pad, s32 mask);
-s32 cstick_direction_mask(ControllerInputContext *pad, s32 mask);
-s32 pack_button_mask(ControllerInputContext *pad, s32 mask);
-s32 test_not_held_buttons_packed(ControllerInputContext *pad, s32 mask);
-s32 test_pressed_buttons_color(ControllerInputContext *pad, s32 mask);
-s32 test_pressed_buttons_packed(ControllerInputContext *pad, s32 mask);
-s32 test_previous_buttons_color(ControllerInputContext *pad, s32 mask);
-s32 test_previous_buttons_remapped(ControllerInputContext *pad, s32 mask);
-s32 test_previous_buttons_packed(ControllerInputContext *pad, s32 mask);
-s32 test_buttons_press_or_repeat_color(ControllerInputContext *input, s32 buttons, s32 delay, s32 period);
-s32 test_buttons_repeat_packed(ControllerInputContext *input, s32 buttons, s32 delay, s32 period);
-s32 test_buttons_press_or_repeat(ControllerInputContext *pad, s32 buttons, s32 delay, s32 period);
-s32 check_packed_flag_match(ControllerInputContext *pad, u32 mask, s32 delay, s32 period);
+s32 add_stick_directions(ControllerInputContext *pad, s32 mask);
+s32 move_directions_to_cstick(ControllerInputContext *pad, s32 mask);
+s32 add_cstick_directions(ControllerInputContext *pad, s32 mask);
+s32 test_not_held_buttons_with_cstick(ControllerInputContext *pad, s32 mask);
+s32 test_pressed_buttons_with_sticks(ControllerInputContext *pad, s32 mask);
+s32 test_pressed_buttons_with_cstick(ControllerInputContext *pad, s32 mask);
+s32 test_held_buttons_with_sticks(ControllerInputContext *pad, s32 mask);
+s32 test_held_buttons_on_cstick(ControllerInputContext *pad, s32 mask);
+s32 test_held_buttons_with_cstick(ControllerInputContext *pad, s32 mask);
+s32 test_buttons_press_or_repeat_with_sticks(ControllerInputContext *input, s32 buttons, s32 delay, s32 period);
+s32 test_buttons_repeat_with_cstick(ControllerInputContext *input, s32 buttons, s32 delay, s32 period);
+s32 test_buttons_press_or_repeat_with_cstick(ControllerInputContext *pad, s32 buttons, s32 delay, s32 period);
+s32 input_repeat(ControllerInputContext *pad, u32 mask, s32 delay, s32 period);
 s32 input_press_or_repeat(ControllerInputContext *pad, u32 mask, s32 delay, s32 period);
 
 s32 poll_reset_request(void);

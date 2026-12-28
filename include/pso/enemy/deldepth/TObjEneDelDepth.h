@@ -181,7 +181,7 @@ struct TObjEneDelDepth : public TObjEnemy {
     static BmlResource *get_data();
     static DelDepthParameters *tune_params;
     static BmlResource *shared_resource;
-    int get_flag_bit4();
+    int is_confused();
     int find_nearest_enemy_with_flag(Vec *direction, f32 range);
     void enter_damage();
     void enter_dive();
@@ -192,7 +192,7 @@ struct TObjEneDelDepth : public TObjEnemy {
 
 LAYOUT_ASSERT(TObjEneDelDepth_size, sizeof(TObjEneDelDepth) == 0x434);
 
-inline int TObjEneDelDepth::get_flag_bit4() {
+inline int TObjEneDelDepth::is_confused() {
     return (this->actorFlags & 0x10) != 0;
 }
 

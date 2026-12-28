@@ -136,7 +136,7 @@ void TWindowSubShortCut::run_task() {
         }
         if (this->chat_window == NULL) {
             this->chat_window = new TWindowChat(this, &this->chat_submission);
-            this->chat_window->set_keyboard_flag62_bit4();
+            this->chat_window->reject_blank_keyboard_text();
             this->chat_window->close_and_clear_flag();
             this->chat_window->set_flag1e_bit80();
         }
@@ -234,7 +234,7 @@ TWindowMessageYesNo *TWindowSubShortCut::open_register_confirm_prompt() {
     dialog->open_yes_no_prompt(TWindowSubStatusDisp::get_message_10(TEXT_MENU_CONFIRM_TITLE),
                                (TWindowSubStatusDisp::get_message_10(TEXT_MENU_SHORTCUT_REGISTER_PROMPT)),
                                get_window_layout_position(117), 205.0f);
-    dialog->set_choice_menu_flag70_bit10();
+    dialog->set_choice_cursor_ignores_main_stick();
     return dialog;
 }
 
@@ -246,6 +246,6 @@ TWindowMessageYesNo *TWindowSubShortCut::open_delete_confirm_prompt() {
                                (TWindowSubStatusDisp::get_message_10(TEXT_MENU_DELETE_PROMPT)),
                                get_window_layout_position(118), 205.0f);
     dialog->set_menu_selected_index(1);
-    dialog->set_choice_menu_flag70_bit10();
+    dialog->set_choice_cursor_ignores_main_stick();
     return dialog;
 }

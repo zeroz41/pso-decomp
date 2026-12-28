@@ -114,19 +114,19 @@ s32 TMovie::check_skip_input() {
     } else {
         switch (get_opening_movie_purpose()) {
         case OPENING_MOVIE_PURPOSE_ATTRACT:
-            if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_A) ||
-                test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_B) ||
-                test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_X) ||
-                test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_Y) ||
-                test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_START) ||
-                test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_UP) ||
-                test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_DOWN) ||
-                test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_LEFT) ||
-                test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_RIGHT) ||
-                test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_L) ||
-                test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_R) ||
-                test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_A) ||
-                test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_B) ||
+            if (test_pressed_buttons_with_cstick(&controller_physical_port_bank.controllers[0], BUTTON_A) ||
+                test_pressed_buttons_with_cstick(&controller_physical_port_bank.controllers[0], BUTTON_B) ||
+                test_pressed_buttons_with_cstick(&controller_physical_port_bank.controllers[0], BUTTON_X) ||
+                test_pressed_buttons_with_cstick(&controller_physical_port_bank.controllers[0], BUTTON_Y) ||
+                test_pressed_buttons_with_cstick(&controller_physical_port_bank.controllers[0], BUTTON_START) ||
+                test_pressed_buttons_with_cstick(&controller_physical_port_bank.controllers[0], BUTTON_UP) ||
+                test_pressed_buttons_with_cstick(&controller_physical_port_bank.controllers[0], BUTTON_DOWN) ||
+                test_pressed_buttons_with_cstick(&controller_physical_port_bank.controllers[0], BUTTON_LEFT) ||
+                test_pressed_buttons_with_cstick(&controller_physical_port_bank.controllers[0], BUTTON_RIGHT) ||
+                test_pressed_buttons_with_cstick(&controller_physical_port_bank.controllers[0], BUTTON_L) ||
+                test_pressed_buttons_with_cstick(&controller_physical_port_bank.controllers[0], BUTTON_R) ||
+                test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_A) ||
+                test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B) ||
                 (run_disk_error_check() == 0) || (check_reset_button() != 0) || this->player->is_playback_finished()) {
                 set_queued_main_phase(MAIN_PHASE_TIME_SET);
                 return 1;
@@ -137,10 +137,10 @@ s32 TMovie::check_skip_input() {
             if (check_reset_button() != 0) {
                 reset_pressed = 1;
             }
-            if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_B) ||
-                test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_START) ||
-                test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_A) ||
-                test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_B) ||
+            if (test_pressed_buttons_with_cstick(&controller_physical_port_bank.controllers[0], BUTTON_B) ||
+                test_pressed_buttons_with_cstick(&controller_physical_port_bank.controllers[0], BUTTON_START) ||
+                test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_A) ||
+                test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B) ||
                 (run_disk_error_check() == 0) || (reset_pressed != 0) || this->player->is_playback_finished()) {
                 if ((static_cast<s8>(poll_reset_request()) != 0) || (reset_pressed != 0)) {
                     set_movie_reset_requested();

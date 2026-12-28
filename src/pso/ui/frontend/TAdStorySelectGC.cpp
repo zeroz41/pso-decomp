@@ -95,8 +95,8 @@ void TAdStorySelectGC::run_task() {
         break;
     case 0:
     default:
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B) ||
-            test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_B)) {
+        if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_B) ||
+            test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B)) {
             play_sound_effect(0x52F16, 0, 0, 0);
             TAdMultiChgGameModeGC::open_single_ply_chr_select_scene();
         }

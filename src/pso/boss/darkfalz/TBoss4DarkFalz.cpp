@@ -409,14 +409,14 @@ void TBoss4DarkFalz::update_roar_sound_timer() {
     }
 }
 
-void TBoss4DarkFalz::freeze_all_players() {
+void TBoss4DarkFalz::hold_all_players_for_service() {
     s32 i;
     TObjPlayer *p;
     TWindowCtrl::suppress_all_slots();
     for (i = 0; i < registered_player_count; i++) {
         p = TObjPlayer::get_player_data(i);
         if (p != 0) {
-            p->start_freeze();
+            p->try_begin_service_hold();
         }
     }
 }
@@ -428,7 +428,7 @@ void TBoss4DarkFalz::end_player_camera_pans() {
     for (i = 0; i < registered_player_count; i++) {
         p = TObjPlayer::get_player_data(i);
         if (p != 0) {
-            p->end_camera_pan();
+            p->try_end_service_hold();
         }
     }
     release_all_players_control_lock();

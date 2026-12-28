@@ -22,7 +22,7 @@ struct TWindowMessageYesNo : public TObject {
     s32 client_id;
     TWindowMenu *message_menu;
     TWindowMenu *choice_menu;
-    void set_choice_menu_flag70_bit10();
+    void set_choice_cursor_ignores_main_stick();
     virtual void render();
     virtual void run_task();
     static TWindowMessageYesNo *create(TObject *parent, s32 client_id, const char *yes_label, const char *no_label);

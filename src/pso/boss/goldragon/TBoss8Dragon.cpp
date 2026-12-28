@@ -1597,7 +1597,7 @@ void TBoss8Dragon::select_freeze_target() {
     }
     TObjPlayer *player = get_player_by_client_id(client_id);
     if (player != NULL) {
-        player->start_freeze();
+        player->try_begin_service_hold();
     }
     this->target_client_id = client_id;
 }
@@ -1606,7 +1606,7 @@ void TBoss8Dragon::freeze_player_at_self() {
     TObjPlayer *player = get_player_by_client_id(this->target_client_id);
     if (player != NULL) {
         if (player->get_floor() == get_current_floor()) {
-            player->start_freeze();
+            player->try_begin_service_hold();
             player->protection.set_frames(20);
             player->actorFlags &= ~(ACTOR_STATUS_FREEZE | ACTOR_FLAG_TARGET_NEAR);
             VecCopy(&player->position, &this->position);
@@ -1623,7 +1623,7 @@ void TBoss8Dragon::release_grabbed_player() {
     u16 client_id;
     TObjPlayer *player = get_player_by_client_id(this->target_client_id);
     if (player != NULL) {
-        player->end_camera_pan();
+        player->try_end_service_hold();
         player->actorFlags = player->actorFlags & ~ACTOR_FLAG_HIDDEN;
         player->protection.reset();
         player->position.y = 0.0f;

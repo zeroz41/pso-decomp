@@ -206,7 +206,7 @@ void TWindowCtrlPlayer::update_main_menu_request() {
     {
         s32 idx = is_player_input_active(client_id);
         key = get_function_key_menu(this);
-        if (!test_pressed_buttons_packed(&controller_input_state.controllers[idx], BUTTON_START | BUTTON_Z) &&
+        if (!test_pressed_buttons_with_cstick(&controller_input_state.controllers[idx], BUTTON_START | BUTTON_Z) &&
             key == 0x1F) {
             return;
         }
@@ -226,7 +226,7 @@ void TWindowCtrlPlayer::update_main_menu_request() {
         TWindowCtrl::update_focused();
         return;
     }
-    if (player->is_action_active() != 0) {
+    if (player->is_item_drop_pending() != 0) {
         return;
     }
     if (key == 0x1F) {
@@ -274,9 +274,9 @@ void TWindowCtrlPlayer::update_short_list_request() {
                     short_list = NULL;
                 }
             } else if (short_list == NULL && !is_keyboard_held()) {
-                if (test_previous_buttons_packed(btn = &controller_input_state.controllers[idx],
-                                                 get_palette_button(client_id)) &&
-                    test_pressed_buttons_packed(btn, BUTTON_Y)) {
+                if (test_held_buttons_with_cstick(btn = &controller_input_state.controllers[idx],
+                                                  get_palette_button(client_id)) &&
+                    test_pressed_buttons_with_cstick(btn, BUTTON_Y)) {
                     short_list = new TWindowShortListCtrl(this, client_id);
                 }
             }

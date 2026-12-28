@@ -602,7 +602,7 @@ void TQuestVmDownLoadServer::update_mc_select() {
         if (this->mc_select != NULL) {
             TAdMcSelectGC::select_if_mc_present();
         }
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B)) {
+        if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_B)) {
             TAdMcSelectGC::select_if_mc_present();
             show_status_message(get_message_text(TEXT_GAME_MESSAGES_HOW_TO_PLAY_DOWNLOADED_QUEST), 1);
             this->state = STATE_CHECK_CANCEL_INPUT;
@@ -657,12 +657,12 @@ void TQuestVmDownLoadServer::open() {
 void TQuestVmDownLoadServer::handle_confirm_input() {
     ControllerInputContext *context;
     context = &controller_input_state.controllers[0];
-    if (test_pressed_buttons_packed(context, BUTTON_A)) {
+    if (test_pressed_buttons_with_cstick(context, BUTTON_A)) {
         TAdMcSelectGC::select_if_mc_present();
         this->state = STATE_CHECK_MEMCARD_SLOT;
         return;
     }
-    if (test_pressed_buttons_packed(context, BUTTON_B)) {
+    if (test_pressed_buttons_with_cstick(context, BUTTON_B)) {
         TAdMcSelectGC::select_if_mc_present();
         this->show_status_message(get_message_text(TEXT_GAME_MESSAGES_HOW_TO_PLAY_DOWNLOADED_QUEST), 1);
         this->state = STATE_CHECK_CANCEL_INPUT;
@@ -706,7 +706,7 @@ void TQuestVmDownLoadServer::check_memcard_slot() {
             this->state = STATE_HANDLE_CONFIRM_WINDOW;
             return;
         }
-    } else if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B)) {
+    } else if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_B)) {
         TAdMcSelectGC::update_state();
         show_status_message(
             get_localized_text_entry(TEXT_GROUP_QUEST_DOWNLOAD_CARD, TEXT_QUEST_DOWNLOAD_CARD_SELECT_MEMORY_CARD), 1);
@@ -1103,7 +1103,7 @@ void TQuestVmDownLoadServer::handle_status_message_input() {
     ControllerInputContext *p;
     if (this->message_window == 0 || is_ready()) {
         p = &controller_input_state.controllers[0];
-        if (test_pressed_buttons_packed(p, BUTTON_A) || test_pressed_buttons_packed(p, BUTTON_B)) {
+        if (test_pressed_buttons_with_cstick(p, BUTTON_A) || test_pressed_buttons_with_cstick(p, BUTTON_B)) {
             TAdMcSelectGC::update_state();
             this->show_status_message(
                 get_localized_text_entry(TEXT_GROUP_QUEST_DOWNLOAD_CARD, TEXT_QUEST_DOWNLOAD_CARD_SELECT_MEMORY_CARD),
@@ -1117,13 +1117,13 @@ void TQuestVmDownLoadServer::handle_download_done_input() {
     ControllerInputContext *context;
     context = &controller_input_state.controllers[0];
     quest_download_in_progress = 0;
-    if (test_pressed_buttons_packed(context, BUTTON_A)) {
+    if (test_pressed_buttons_with_cstick(context, BUTTON_A)) {
         TAdMcSelectGC::update_state();
         this->show_status_message(
             get_localized_text_entry(TEXT_GROUP_QUEST_DOWNLOAD_CARD, TEXT_QUEST_DOWNLOAD_CARD_SELECT_MEMORY_CARD), 1);
         this->state = STATE_HANDLE_CONFIRM_INPUT;
     }
-    if (test_pressed_buttons_packed(context, BUTTON_B)) {
+    if (test_pressed_buttons_with_cstick(context, BUTTON_B)) {
         TAdMcSelectGC::select_if_mc_present();
         this->show_status_message(get_message_text(TEXT_GAME_MESSAGES_HOW_TO_PLAY_DOWNLOADED_QUEST), 1);
         this->state = STATE_CHECK_CANCEL_INPUT;
@@ -1133,7 +1133,7 @@ void TQuestVmDownLoadServer::handle_download_done_input() {
 void TQuestVmDownLoadServer::check_cancel_input() {
     ControllerInputContext *context;
     context = &controller_input_state.controllers[0];
-    if (test_pressed_buttons_packed(context, BUTTON_A) || test_pressed_buttons_packed(context, BUTTON_B)) {
+    if (test_pressed_buttons_with_cstick(context, BUTTON_A) || test_pressed_buttons_with_cstick(context, BUTTON_B)) {
         TLobby::request_ship_list();
         this->state = STATE_DESTROY;
     }
@@ -1167,7 +1167,7 @@ void TQuestVmDownLoadServer::reset_state_on_format_error(TMCFormatSequence *) {
 void TQuestVmDownLoadServer::check_dismiss_to_close_input() {
     if (this->message_window == 0 || is_ready()) {
         ControllerInputContext *p = &controller_input_state.controllers[0];
-        if (test_pressed_buttons_packed(p, BUTTON_A) || test_pressed_buttons_packed(p, BUTTON_B)) {
+        if (test_pressed_buttons_with_cstick(p, BUTTON_A) || test_pressed_buttons_with_cstick(p, BUTTON_B)) {
             this->state = STATE_CLOSE;
         }
     }
@@ -1288,7 +1288,7 @@ void TMCFormatSequence::update_formatting() {
 void TMCFormatSequence::update_done_ack() {
     TWindowMessagePage *window = this->message_window;
     if (window == NULL || (window->is_message_window_ready() &&
-                           test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_A))) {
+                           test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_A))) {
         if (this->done_callback != NULL) {
             this->done_callback(this);
             queue_destruction();
@@ -1299,7 +1299,7 @@ void TMCFormatSequence::update_done_ack() {
 void TMCFormatSequence::update_error_ack() {
     TWindowMessagePage *window = this->message_window;
     if (window == NULL || (window->is_message_window_ready() &&
-                           test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_A))) {
+                           test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_A))) {
         if (this->error_callback != NULL) {
             this->error_callback(this);
             queue_destruction();

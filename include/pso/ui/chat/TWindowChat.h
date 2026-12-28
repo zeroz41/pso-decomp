@@ -35,7 +35,7 @@ public:
     void handle_dpad_shortcuts();
     void close_all_children();
     void close_and_clear_flag();
-    void set_keyboard_flag62_bit4();
+    void reject_blank_keyboard_text();
     void set_flag1e_bit80();
     void set_flag1e_bit40();
     void set_flag1e_bit8();

@@ -84,7 +84,7 @@ TWindowSubTradeMain::TWindowSubTradeMain(TWindowMainMenu *parent, s32 client) : 
     chat->set_close_after_send();
     player = get_player_by_client_id(client_id);
     if (player != NULL) {
-        player->start_freeze();
+        player->try_begin_service_hold();
     }
 }
 
@@ -94,7 +94,7 @@ TWindowSubTradeMain::~TWindowSubTradeMain() {
     release_trade_main_window(this);
     check_flags_and_proceed();
     if ((player = get_player_by_client_id(this->client_id)) != NULL) {
-        player->end_camera_pan();
+        player->try_end_service_hold();
     }
     if (chat != NULL) {
         chat->queue_destruction();
@@ -479,8 +479,8 @@ void TWindowSubTradeMain::run_task() {
     case STATE_WAIT_FOR_FINAL_CONFIRMATION:
         if (!are_both_trade_offers_confirmed() ||
             (!(this->flags & 1) &&
-             (test_pressed_buttons_packed(&controller_input_state.controllers[player], BUTTON_B) ||
-              test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_B)))) {
+             (test_pressed_buttons_with_cstick(&controller_input_state.controllers[player], BUTTON_B) ||
+              test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B)))) {
             play_sound_effect(0x52F16, 0, 0, 0);
             clear_local_trade_final_confirmation();
             this->state = STATE_CLOSE_FINAL_CONFIRMATION_DIALOG;
@@ -505,8 +505,8 @@ void TWindowSubTradeMain::run_task() {
         if (this->timer > 0) {
             this->timer--;
         } else if (!(this->flags & 1) &&
-                   (test_pressed_buttons_packed(&controller_input_state.controllers[player], BUTTON_B) ||
-                    test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_B))) {
+                   (test_pressed_buttons_with_cstick(&controller_input_state.controllers[player], BUTTON_B) ||
+                    test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B))) {
             play_sound_effect(0x52F16, 0, 0, 0);
             cancel_trade_list_send();
             this->timer = 900;

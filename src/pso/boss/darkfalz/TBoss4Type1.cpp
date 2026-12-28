@@ -72,9 +72,9 @@ s32 boss4_type1_tenchu_hit_effect_ids[2] = { 251, 252 };
 // clang-format off
 TBoss4Type1State boss4_type1_states[11] = {
     { "APPEAR", 0, &TBoss4Type1::init_appear_state, &TBoss4Type1::check_state_if_idle, &TBoss4Type1::update_appear },
-    { "WAITNEXT", 0, 0, &TBoss4Type1::update_flag800_state, 0 },
+    { "WAITNEXT", 0, 0, &TBoss4Type1::update_waitnext, 0 },
     { "MOVESTNDPOS", 0, &TBoss4Type1::init_movestndpos_state, &TBoss4Type1::update_state_transition, &TBoss4Type1::update_move_stnd_pos },
-    { "DEAD", 1, &TBoss4Type1::init_dead_state, &TBoss4Type1::update_dead_idle, &TBoss4Type1::tick_state_398_timer },
+    { "DEAD", 1, &TBoss4Type1::init_dead_state, &TBoss4Type1::update_dead_idle, &TBoss4Type1::tick_dead_timer },
     { "WAITKILL", -1, 0, 0, 0 },
     { "HAKILOOP", 2, &TBoss4Type1::start_motion_for_index, 0, &TBoss4Type1::update_spawn_uro },
     { "PAKULOOP", 2, &TBoss4Type1::start_motion_for_index, 0, &TBoss4Type1::tick_countdown_set_state7 },
@@ -969,7 +969,7 @@ void TBoss4Type1::update_appear() {
     }
 }
 
-void TBoss4Type1::update_flag800_state() {
+void TBoss4Type1::update_waitnext() {
     if (actorFlags & ACTOR_FLAG_DEAD) {
         send_state_to_target(STATE_WAITKILL);
         return;
@@ -1009,7 +1009,7 @@ void TBoss4Type1::init_dead_state() {
 
 void TBoss4Type1::update_dead_idle() {}
 
-void TBoss4Type1::tick_state_398_timer() {
+void TBoss4Type1::tick_dead_timer() {
     if (--state_timer < 0) {
         set_state(STATE_WAITKILL);
     }

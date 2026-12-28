@@ -386,13 +386,13 @@ void TPlayerBattleCtrl::update_duel_result() {
         state_20 = RESULT_WAIT_BEFORE_SENDING_SCORE;
         p = get_local_player();
         if (p != NULL) {
-            p->release_attached_resource();
+            p->disable_lock_on_cursor();
         }
         break;
     case RESULT_WAIT_BEFORE_SENDING_SCORE:
         p = get_local_player();
         if (p != NULL) {
-            p->release_attached_resource();
+            p->disable_lock_on_cursor();
         }
         if (--timer <= 0) {
             send_battle_mode_state();
@@ -403,7 +403,7 @@ void TPlayerBattleCtrl::update_duel_result() {
     case RESULT_WAIT_AFTER_SENDING_SCORE:
         p = get_local_player();
         if (p != NULL) {
-            p->release_attached_resource();
+            p->disable_lock_on_cursor();
         }
         if (--timer <= 0) {
             timeout = 450;
@@ -413,7 +413,7 @@ void TPlayerBattleCtrl::update_duel_result() {
     case RESULT_WAIT_FOR_SCORE_REPORTS:
         p = get_local_player();
         if (p != NULL) {
-            p->release_attached_resource();
+            p->disable_lock_on_cursor();
         }
         if (check_score_reports((timeout)--) != 0 || timeout <= 0) {
             reset_score_counters();
@@ -437,7 +437,7 @@ void TPlayerBattleCtrl::update_duel_result() {
             if (!q->has_movement_hold()) {
                 impose_battle_player_hold((u16)local_client_id, 1);
             }
-            q->release_attached_resource();
+            q->disable_lock_on_cursor();
         }
         state_20 = RESULT_WAIT_FOR_RESULT_WINDOW_CLOSE;
         break;

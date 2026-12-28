@@ -74,25 +74,25 @@ void TAdGameStartGC::run_task() {
             return;
         }
         pad = &controller_physical_port_bank.controllers[TAdMultiPlyChrSelectGC::get_clamped_cursor()];
-        if (test_pressed_buttons_packed(pad, BUTTON_A)) {
+        if (test_pressed_buttons_with_cstick(pad, BUTTON_A)) {
             destroy_windows();
         }
-        if (test_pressed_buttons_packed(pad, BUTTON_B)) {
+        if (test_pressed_buttons_with_cstick(pad, BUTTON_B)) {
             destroy_windows();
         }
-        if (test_pressed_buttons_packed(pad, BUTTON_START)) {
+        if (test_pressed_buttons_with_cstick(pad, BUTTON_START)) {
             destroy_windows();
         }
-        if (test_buttons_press_or_repeat_color(pad, BUTTON_UP, 6, 1)) {
+        if (test_buttons_press_or_repeat_with_sticks(pad, BUTTON_UP, 6, 1)) {
             destroy_windows();
         }
-        if (test_buttons_press_or_repeat_color(pad, BUTTON_DOWN, 6, 1)) {
+        if (test_buttons_press_or_repeat_with_sticks(pad, BUTTON_DOWN, 6, 1)) {
             destroy_windows();
         }
-        if (test_buttons_press_or_repeat_color(pad, BUTTON_LEFT, 6, 1)) {
+        if (test_buttons_press_or_repeat_with_sticks(pad, BUTTON_LEFT, 6, 1)) {
             destroy_windows();
         }
-        if (test_buttons_press_or_repeat_color(pad, BUTTON_RIGHT, 6, 1)) {
+        if (test_buttons_press_or_repeat_with_sticks(pad, BUTTON_RIGHT, 6, 1)) {
             destroy_windows();
         }
     }

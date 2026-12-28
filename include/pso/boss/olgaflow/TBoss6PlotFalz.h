@@ -116,7 +116,7 @@ struct TBoss6PlotFalz : public TObjEnemy {
     static int get_phase();
     s32 get_scene_state();
     static BmlResource *get_scene_archive();
-    static void freeze_all_players();
+    static void hold_all_players_for_service();
     void render();
     void run_task();
     void send_6xA3_action(s8 phase);
@@ -137,7 +137,7 @@ struct TBoss6PlotFalz : public TObjEnemy {
     s32 is_online_or_split_screen();
     int is_ready();
     void finish_and_dispatch_next_phase();
-    void check_action_7();
+    void request_demo_end_when_ready();
     void advance_timer();
     void advance_phase_if_ready();
     void update_cutscene_fade();

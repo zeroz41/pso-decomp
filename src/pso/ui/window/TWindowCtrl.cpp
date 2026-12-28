@@ -159,14 +159,14 @@ s32 TWindowCtrl::get_display_flag() {
     return (instance->flags >> 1U) & 1;
 }
 
-s32 TWindowCtrl::get_flag_bit5() {
+s32 TWindowCtrl::is_return_city_open() {
     if (instance == NULL) {
         return 0;
     }
     return (instance->flags >> 5U) & 1;
 }
 
-s32 TWindowCtrl::get_flag_bit4() {
+s32 TWindowCtrl::is_quest_board_open() {
     if (instance == NULL) {
         return 0;
     }
@@ -391,7 +391,7 @@ void TWindowCtrl::update_party_status_rows() {
         if (w != NULL && !w->is_update_suspended()) {
             pl = get_player_by_client_id(w->get_width());
             if (pl == NULL || has_player_active_menu(local_client_id) || is_slot_suppressed(local_client_id) ||
-                is_flag_bit2_set() || pl->is_script_controlled() ||
+                is_quest_window_open() || pl->is_script_controlled() ||
                 (pl->is_local_npc() && (pl->is_pk_enabled() || pl->get_npc_controller() == NO_ENTITY_ID))) {
                 w->request_close();
             } else {
@@ -444,7 +444,7 @@ void TWindowCtrl::update_com_card_window() {
         this->com_card_window = NULL;
     }
     if (!is_guild_card_receive_active() || has_player_active_menu(local_client_id) ||
-        is_slot_suppressed(local_client_id) || (get_flag_bit5() != 0) || (trade_request != NULL) ||
+        is_slot_suppressed(local_client_id) || (is_return_city_open() != 0) || (trade_request != NULL) ||
         ((chat = chat_window) != NULL && chat->is_chat_in_use())) {
         card = this->com_card_window;
         if (card != NULL) {
@@ -495,7 +495,8 @@ void TWindowCtrl::handle_controller() {
         return;
     }
     s32 palette_button = get_palette_button(local_client_id);
-    s32 palette_button_pressed = test_pressed_buttons_packed(&controller_input_state.controllers[0], palette_button);
+    s32 palette_button_pressed =
+        test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], palette_button);
     if (palette_button_pressed) {
         advance_player_status_text_mode(local_client_id);
     }
@@ -781,7 +782,7 @@ s32 TWindowCtrl::is_slot_suppressed(s32 client) {
     return query_window(client, callback);
 }
 
-s32 TWindowCtrl::is_flag_bit2_set() {
+s32 TWindowCtrl::is_quest_window_open() {
     return (flags & 0x4) != 0;
 }
 
@@ -847,13 +848,13 @@ void TWindowCtrl::hide_client_status_window(s32 client_id) {
     call_window_method(client_id, callback);
 }
 
-void TWindowCtrl::clear_flag_bit2() {
+void TWindowCtrl::clear_quest_window_open() {
     if (instance != NULL) {
         instance->flags &= ~4;
     }
 }
 
-void TWindowCtrl::set_flag_bit2() {
+void TWindowCtrl::set_quest_window_open() {
     if (instance != NULL) {
         instance->flags |= 4;
     }
@@ -892,7 +893,7 @@ void TWindowCtrl::lock_client_main_menu(s32 client_id) {
 }
 
 void close_window_if_active(s32 client) {
-    if (TWindowCtrl::get_flag_bit4() == 0) {
+    if (TWindowCtrl::is_quest_board_open() == 0) {
         TWindowCtrl::disable_client_main_menu(client);
     }
 }

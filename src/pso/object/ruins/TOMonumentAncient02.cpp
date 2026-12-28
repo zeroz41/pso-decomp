@@ -215,7 +215,7 @@ void TOMonumentAncient02::interact(u16 client) {
         player = get_player_by_client_id(client);
         if (player != NULL) {
             object_state = STATE_ACTIVATED;
-            player->start_camera_pan(0xC, calc_angle_to(&player->position, &position));
+            player->try_request_action(0xC, calc_angle_to(&player->position, &position));
             if (access_object_saved_state(&state, 1) != 0) {
                 state.flags = object_state;
                 access_object_saved_state(&state, 0);

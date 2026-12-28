@@ -43,13 +43,13 @@ void TRaderMapCore::clear() {
     view_mode = RADAR_VIEW_FOLLOW;
 }
 
-void TWindowCtrl::clear_active_flag() {
+void TWindowCtrl::clear_area_map_open() {
     if (instance != NULL) {
         instance->flags &= ~1;
     }
 }
 
-void TWindowCtrl::set_flag_bit0() {
+void TWindowCtrl::set_area_map_open() {
     if (instance != NULL) {
         instance->flags |= 1;
     }
@@ -85,7 +85,7 @@ TWindowSubAreaMapDisp::~TWindowSubAreaMapDisp() {
         title = NULL;
     }
     if (this->manual_scroll != 0) {
-        TWindowCtrl::clear_active_flag();
+        TWindowCtrl::clear_area_map_open();
         TRaderMapCore::clear();
     }
     delete heading;
@@ -188,14 +188,14 @@ void TWindowSubAreaMapDisp::update_visibility() {
     if (this->manual_scroll != 0) {
         if (this->is_closed()) {
             this->manual_scroll = 0;
-            TWindowCtrl::clear_active_flag();
+            TWindowCtrl::clear_area_map_open();
             TRaderMapCore::clear();
         }
     } else if (!(this->window_flags & 2) && !this->is_closed()) {
         this->manual_scroll = 1;
         TRaderMapCore::open_free_map_view();
         TRaderMapCore::show_radar();
-        TWindowCtrl::set_flag_bit0();
+        TWindowCtrl::set_area_map_open();
         {
             f32 c = 0.0f;
             this->pan_x_speed = c;

@@ -194,8 +194,9 @@ void TAdEnterSerialAccessGC::update_access_key_input() {
 
 void TAdEnterSerialAccessGC::update_text_input(serial_entry_field field) {
     char *text = keyboard_control->realloc_buffer();
-    if ((serial_length == 0 && test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_B)) ||
-        (serial_length == 0 && test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_B))) {
+    if ((serial_length == 0 &&
+         test_pressed_buttons_with_cstick(&controller_physical_port_bank.controllers[0], BUTTON_B)) ||
+        (serial_length == 0 && test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B))) {
         switch (input_state) {
         case INPUT_STATE_OPEN_ACCESS_KEY:
             break;
@@ -256,7 +257,7 @@ void TAdEnterSerialAccessGC::update_text_input(serial_entry_field field) {
             }
         }
         if (keyboard_control->is_confirmed() && forward_input(this, field, text) == 0) {
-            keyboard_control->clear_keyboard_flag60_bit1();
+            keyboard_control->clear_keyboard_confirmed();
             play_sound_effect(0x53F06, 0, 0, 0);
         }
     }

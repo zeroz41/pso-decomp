@@ -673,7 +673,7 @@ void TLobby::update_connection_lost() {
 
 void TLobby::update_message_window() {
     if (message_window != NULL) {
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_START)) {
+        if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_START)) {
             if (!message_window->is_message_window_ready()) {
                 message_window->complete_reveal();
             } else {
@@ -840,7 +840,7 @@ void TLobby::update_error_message_window() {
 
     if (description_window != NULL) {
         context = &controller_input_state.controllers[0];
-        if (test_pressed_buttons_packed(context, BUTTON_A)) {
+        if (test_pressed_buttons_with_cstick(context, BUTTON_A)) {
             if (!description_window->is_message_window_ready()) {
                 description_window->complete_reveal();
             } else {
@@ -848,7 +848,7 @@ void TLobby::update_error_message_window() {
                 description_window = NULL;
                 close_all_windows();
             }
-        } else if (test_pressed_buttons_packed(context, BUTTON_B)) {
+        } else if (test_pressed_buttons_with_cstick(context, BUTTON_B)) {
             description_window->close();
             description_window = NULL;
             close_all_windows();
@@ -864,7 +864,7 @@ void TLobby::update_lobby_text_window() {
 
     if (message_window != NULL) {
         context = &controller_input_state.controllers[0];
-        if (test_pressed_buttons_packed(context, BUTTON_A)) {
+        if (test_pressed_buttons_with_cstick(context, BUTTON_A)) {
             if (!message_window->is_message_window_ready()) {
                 message_window->complete_reveal();
             } else {
@@ -872,7 +872,7 @@ void TLobby::update_lobby_text_window() {
                 message_window = NULL;
                 close_all_windows();
             }
-        } else if (test_pressed_buttons_packed(context, BUTTON_B)) {
+        } else if (test_pressed_buttons_with_cstick(context, BUTTON_B)) {
             message_window->close();
             message_window = NULL;
             close_all_windows();
@@ -885,7 +885,8 @@ void TLobby::update_lobby_text_window() {
 
 void TLobby::update_scroll_text_window() {
     if (lobby_scroll_text_window != NULL) {
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B | BUTTON_A | BUTTON_START)) {
+        if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[0],
+                                             BUTTON_B | BUTTON_A | BUTTON_START)) {
             lobby_scroll_text_window->close();
             lobby_scroll_text_window = NULL;
             destroy_lobby_ui();
@@ -1596,7 +1597,7 @@ void TLobby::send_selected_character() {
     memset(&blocked_senders, 0, sizeof(blocked_senders));
     blocked_senders.collect_active_card_ids();
     memset(&auto_reply, 0, sizeof(auto_reply));
-    if (get_flag_bit0() != 0) {
+    if (is_auto_reply_enabled() != 0) {
         auto_reply.header.flags = 1;
         strncpy(auto_reply.text, get_card_window_area(), sizeof(auto_reply.text));
     }
@@ -2566,7 +2567,7 @@ void TLobby::send_game_character() {
     memset(&blocked_senders, 0, sizeof(blocked_senders));
     blocked_senders.collect_active_card_ids();
     memset(&auto_reply, 0, sizeof(auto_reply));
-    if (get_flag_bit0() != 0) {
+    if (is_auto_reply_enabled() != 0) {
         auto_reply.header.flags = 1;
         strncpy(auto_reply.text, get_card_window_area(), sizeof(auto_reply.text));
     }

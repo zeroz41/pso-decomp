@@ -113,7 +113,7 @@ void TBoss8DragonEffTail::run_task() {
     {
         AreaAttackContact params = boss8_dragon_tail_attack_params;
         this->dragon->reset_tail_hp();
-        call_vt16_with_default(&params, this->attack_history);
+        deliver_physical(&params, this->attack_history);
     }
     this->dragon->reload_boss_stats();
 }

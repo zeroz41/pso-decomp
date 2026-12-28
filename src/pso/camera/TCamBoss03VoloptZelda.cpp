@@ -34,7 +34,7 @@ TCamBoss03VoloptZelda::~TCamBoss03VoloptZelda() {}
 
 void TCamBoss03VoloptZelda::run_task() {
     flags = FLAG_CHECK_OBSTRUCTION | FLAG_SMOOTH_POSE | FLAG_SMOOTH_TARGET_HEIGHT;
-    if (test_previous_buttons_packed(&controller_input_state.controllers[0], BUTTON_R)) {
+    if (test_held_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_R)) {
         TCamZelda::run_task();
     } else {
         update_target_follow();

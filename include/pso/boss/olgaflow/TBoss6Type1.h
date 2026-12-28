@@ -245,7 +245,7 @@ struct TBoss6Type1 : public TObjEnemy {
     void grow_laser_scale();
     void enable_parts();
     void set_child_flags();
-    void clear_part_flag_bit0();
+    void disable_collision_bodies();
     void update_parts_flags();
     void update_part_positions();
     void update_position();
@@ -296,7 +296,7 @@ struct TBoss6Type1 : public TObjEnemy {
     void set_phase_timer_3E();
     void update_action_timer();
     void init_hp_state();
-    void init_state_90();
+    void init_kakusan();
     void update_attack_countdown_reset();
     void start_attack();
     void tick_countdown();

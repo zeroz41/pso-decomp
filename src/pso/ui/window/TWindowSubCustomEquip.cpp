@@ -137,12 +137,12 @@ void TWindowSubCustomEquip::run_task() {
     if (!this->is_selected()) {
         this->handle_cursor_input();
         context = &controller_input_state.controllers[controller_index];
-        if (test_pressed_buttons_packed(context, BUTTON_A) ||
-            test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_A)) {
+        if (test_pressed_buttons_with_cstick(context, BUTTON_A) ||
+            test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_A)) {
             handle_decide();
         }
-        if (test_pressed_buttons_packed(context, BUTTON_B) ||
-            test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_B)) {
+        if (test_pressed_buttons_with_cstick(context, BUTTON_B) ||
+            test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B)) {
             handle_cancel();
         }
     }
@@ -183,30 +183,30 @@ void TWindowSubCustomEquip::handle_cursor_input() {
         array_entry->color = 0xFF666666;
     }
     window_choice_setting = &controller_input_state.controllers[controller_index];
-    if (test_buttons_press_or_repeat(window_choice_setting, BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT, 6,
-                                     1) ||
-        test_pressed_buttons_packed(window_choice_setting, get_palette_button((int)this->client_index)) ||
-        test_buttons_press_or_repeat(&controller_input_state.keyboard,
-                                     BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT, 6, 1)) {
+    if (test_buttons_press_or_repeat_with_cstick(window_choice_setting,
+                                                 BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT, 6, 1) ||
+        test_pressed_buttons_with_cstick(window_choice_setting, get_palette_button((int)this->client_index)) ||
+        test_buttons_press_or_repeat_with_cstick(&controller_input_state.keyboard,
+                                                 BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT, 6, 1)) {
         play_sound_effect(0x54100, 0, 0, 0);
-        if (test_pressed_buttons_packed(window_choice_setting, get_palette_button((int)this->client_index))) {
+        if (test_pressed_buttons_with_cstick(window_choice_setting, get_palette_button((int)this->client_index))) {
             this->bank = 1 - this->bank;
             this->bank_swap_timer = 3U;
         }
-        if (test_buttons_press_or_repeat(window_choice_setting, BUTTON_UP, 6, 1) ||
-            test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_UP, 6, 1)) {
+        if (test_buttons_press_or_repeat_with_cstick(window_choice_setting, BUTTON_UP, 6, 1) ||
+            test_buttons_press_or_repeat_with_cstick(&controller_input_state.keyboard, BUTTON_UP, 6, 1)) {
             this->cursor_pos = (this->cursor_pos - 1);
         }
-        if (test_buttons_press_or_repeat(window_choice_setting, BUTTON_DOWN, 6, 1) ||
-            test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_DOWN, 6, 1)) {
+        if (test_buttons_press_or_repeat_with_cstick(window_choice_setting, BUTTON_DOWN, 6, 1) ||
+            test_buttons_press_or_repeat_with_cstick(&controller_input_state.keyboard, BUTTON_DOWN, 6, 1)) {
             this->cursor_pos = (this->cursor_pos + 1);
         }
-        if (test_buttons_press_or_repeat(window_choice_setting, BUTTON_RIGHT, 6, 1) ||
-            test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_RIGHT, 6, 1)) {
+        if (test_buttons_press_or_repeat_with_cstick(window_choice_setting, BUTTON_RIGHT, 6, 1) ||
+            test_buttons_press_or_repeat_with_cstick(&controller_input_state.keyboard, BUTTON_RIGHT, 6, 1)) {
             this->cursor_pos = (this->cursor_pos - 1);
         }
-        if (test_buttons_press_or_repeat(window_choice_setting, BUTTON_LEFT, 6, 1) ||
-            test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_LEFT, 6, 1)) {
+        if (test_buttons_press_or_repeat_with_cstick(window_choice_setting, BUTTON_LEFT, 6, 1) ||
+            test_buttons_press_or_repeat_with_cstick(&controller_input_state.keyboard, BUTTON_LEFT, 6, 1)) {
             this->cursor_pos = (this->cursor_pos + 1);
         }
         cursor_now = this->cursor_pos;

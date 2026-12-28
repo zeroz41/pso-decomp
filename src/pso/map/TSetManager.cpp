@@ -988,7 +988,7 @@ s32 spawn_matching_objects(s16 room, s16 wave, TEnemyTaskList *wave_members) {
     return spawned;
 }
 
-s32 TObjColli::set_flag8() {
+s32 TObjColli::finish_set_entry() {
     FloorObjectSetRow *set_entry;
 
     set_entry = (FloorObjectSetRow *)this->set_entry;
@@ -1137,7 +1137,7 @@ s32 is_room_enemy_set_cleared(s32 floor, s16 room) {
     }
 }
 
-s32 count_quest_enemies_flag8() {
+s32 count_finished_quest_enemies() {
     s32 n = 0;
     s32 i;
     s32 j;

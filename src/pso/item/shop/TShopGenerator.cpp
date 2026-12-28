@@ -211,7 +211,8 @@ void TShopGenerator::run_task() {
             get_slot_flag = service->get_slot_flag;
             if (get_slot_flag(get_client_split_screen_slot(p->get_entity_id())) == 1)
                 continue;
-            if (!test_pressed_buttons_packed(&controller_input_state.controllers[p->get_controller_port()], BUTTON_A))
+            if (!test_pressed_buttons_with_cstick(&controller_input_state.controllers[p->get_controller_port()],
+                                                  BUTTON_A))
                 continue;
             service->create(p);
         }
@@ -236,7 +237,7 @@ void TShopGenerator::run_task() {
             return;
         if (!is_player_in_service_range(q, 20.0f))
             return;
-        if (!test_pressed_buttons_packed(&controller_input_state.controllers[q->get_controller_port()], BUTTON_A))
+        if (!test_pressed_buttons_with_cstick(&controller_input_state.controllers[q->get_controller_port()], BUTTON_A))
             return;
         service->create(q);
     }

@@ -24,7 +24,7 @@ void TWindowCtrl::set_close_flag() {
     }
 }
 
-void TWindowCtrl::clear_flag_2() {
+void TWindowCtrl::clear_close_flag() {
     if (instance != NULL) {
         instance->flags &= ~2;
     }

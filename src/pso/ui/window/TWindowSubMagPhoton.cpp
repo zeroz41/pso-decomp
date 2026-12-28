@@ -77,12 +77,12 @@ void TWindowSubMagPhoton::run_task() {
     if (this->get_active_flag() == 0) {
         update_selection_input();
         context = &controller_input_state.controllers[controller_index];
-        if (test_pressed_buttons_packed(context, BUTTON_A) ||
-            test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_A)) {
+        if (test_pressed_buttons_with_cstick(context, BUTTON_A) ||
+            test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_A)) {
             play_open_sound();
         }
-        if (test_pressed_buttons_packed(context, BUTTON_B) ||
-            test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_B)) {
+        if (test_pressed_buttons_with_cstick(context, BUTTON_B) ||
+            test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B)) {
             handle_cancel();
         }
     }
@@ -109,25 +109,25 @@ void TWindowSubMagPhoton::update_selection_input() {
     u8 index_after;
     ControllerInputContext *window_choice_setting =
         &controller_input_state.controllers[is_player_input_active((s32)this->client_index)];
-    if (test_buttons_press_or_repeat(window_choice_setting, BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT, 6,
-                                     1) ||
-        test_buttons_press_or_repeat(&controller_input_state.keyboard,
-                                     BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT, 6, 1)) {
+    if (test_buttons_press_or_repeat_with_cstick(window_choice_setting,
+                                                 BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT, 6, 1) ||
+        test_buttons_press_or_repeat_with_cstick(&controller_input_state.keyboard,
+                                                 BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT, 6, 1)) {
         play_sound_effect(0x54100, NULL, 0, 0);
-        if (test_buttons_press_or_repeat(window_choice_setting, BUTTON_UP, 6, 1) ||
-            test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_UP, 6, 1)) {
+        if (test_buttons_press_or_repeat_with_cstick(window_choice_setting, BUTTON_UP, 6, 1) ||
+            test_buttons_press_or_repeat_with_cstick(&controller_input_state.keyboard, BUTTON_UP, 6, 1)) {
             this->selected_blast_index = (this->selected_blast_index + 1);
         }
-        if (test_buttons_press_or_repeat(window_choice_setting, BUTTON_DOWN, 6, 1) ||
-            test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_DOWN, 6, 1)) {
+        if (test_buttons_press_or_repeat_with_cstick(window_choice_setting, BUTTON_DOWN, 6, 1) ||
+            test_buttons_press_or_repeat_with_cstick(&controller_input_state.keyboard, BUTTON_DOWN, 6, 1)) {
             this->selected_blast_index = (this->selected_blast_index - 1);
         }
-        if (test_buttons_press_or_repeat(window_choice_setting, BUTTON_RIGHT, 6, 1) ||
-            test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_RIGHT, 6, 1)) {
+        if (test_buttons_press_or_repeat_with_cstick(window_choice_setting, BUTTON_RIGHT, 6, 1) ||
+            test_buttons_press_or_repeat_with_cstick(&controller_input_state.keyboard, BUTTON_RIGHT, 6, 1)) {
             this->selected_blast_index = (this->selected_blast_index + 1);
         }
-        if (test_buttons_press_or_repeat(window_choice_setting, BUTTON_LEFT, 6, 1) ||
-            test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_LEFT, 6, 1)) {
+        if (test_buttons_press_or_repeat_with_cstick(window_choice_setting, BUTTON_LEFT, 6, 1) ||
+            test_buttons_press_or_repeat_with_cstick(&controller_input_state.keyboard, BUTTON_LEFT, 6, 1)) {
             this->selected_blast_index = (this->selected_blast_index - 1);
         }
         index = this->selected_blast_index;

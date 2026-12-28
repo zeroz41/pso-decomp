@@ -31,7 +31,7 @@
 
 const char *TWindowChat::class_name = "TWindowChat";
 
-void TWindowKeyBoardSoft::set_flag60_bit1() {
+void TWindowKeyBoardSoft::set_cursor_ignores_main_stick() {
     state_flags |= 0x2;
 }
 
@@ -96,16 +96,16 @@ s32 TWindowKeyBoardHard::is_status_text_shown() {
     return mode_label_timer > 0;
 }
 
-int TWindowKeyBoardBase::get_flag() {
-    return (state_flags & 0x40) != 0;
+int TWindowKeyBoardBase::has_chosen_chat_shortcut() {
+    return (state_flags & STATE_FLAG_SHORTCUT_CHOSEN) != 0;
 }
 
 u8 TWindowKeyBoardBase::get_active_chat_shortcut() {
     return active_chat_shortcut;
 }
 
-void TWindowKeyBoardBase::set_flag62_bit4() {
-    request_flags |= 0x4;
+void TWindowKeyBoardBase::reject_blank_text() {
+    request_flags |= REQUEST_FLAG_REJECT_BLANK_TEXT;
 }
 
 TWindowChat::TWindowChat(TObject *object, ChatShortcut *result) : TObject(object) {
@@ -191,7 +191,7 @@ void TWindowChat::open_next_input_window() {
     case INPUT_MODE_KEYBOARD:
         result->value = CHAT_SHORTCUT_KIND_TEXT;
         softKeyboard = new TWindowKeyBoardSoft(composer, local_client_id);
-        softKeyboard->set_flag60_bit1();
+        softKeyboard->set_cursor_ignores_main_stick();
         copy_vec2(composer->target_position, get_window_layout_position(184));
         composer->tween_ticks = 3;
         hardKeyboard->reset_status_text();
@@ -219,8 +219,8 @@ void TWindowChat::handle_chat_input() {
     if (player != 0) {
         if (flags & 2) {
             context = &controller_input_state.controllers[0];
-            if (test_pressed_buttons_packed(context, BUTTON_Y) &&
-                !test_previous_buttons_packed(context, get_palette_button(local_client_id))) {
+            if (test_pressed_buttons_with_cstick(context, BUTTON_Y) &&
+                !test_held_buttons_with_cstick(context, get_palette_button(local_client_id))) {
                 flags &= ~0x2;
                 close_all_children();
                 open_next_input_window();
@@ -231,9 +231,9 @@ void TWindowChat::handle_chat_input() {
             }
         } else if (!hardKeyboard->is_key_held() ||
                    ((closes_after_send() != 0) &&
-                    test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_Y))) {
+                    test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_Y))) {
             if ((closes_after_send() != 0) &&
-                test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_Y)) {
+                test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_Y)) {
                 composer->reset_input();
             }
             close_all_children();
@@ -243,7 +243,7 @@ void TWindowChat::handle_chat_input() {
                 player->init_parts();
                 TWindowCtrl::end_client_keyboard_hold(local_client_id);
             }
-        } else if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_X) &&
+        } else if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_X) &&
                    !composer->has_text()) {
             close_all_children();
             inputMode = (inputMode + 1);
@@ -329,7 +329,7 @@ void TWindowChat::handle_dpad_shortcuts() {
         return;
     }
     pad = &controller_input_state.controllers[0];
-    if (!test_pressed_buttons_packed(pad, BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT)) {
+    if (!test_pressed_buttons_with_cstick(pad, BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT)) {
         return;
     }
     TObjPlayer *player = get_player_by_client_id(local_client_id);
@@ -339,30 +339,30 @@ void TWindowChat::handle_dpad_shortcuts() {
     if (player->is_controls_locked()) {
         return;
     }
-    if (!test_previous_buttons_packed(pad, get_palette_button(local_client_id))) {
-        if (test_pressed_buttons_packed(pad, BUTTON_UP)) {
+    if (!test_held_buttons_with_cstick(pad, get_palette_button(local_client_id))) {
+        if (test_pressed_buttons_with_cstick(pad, BUTTON_UP)) {
             send_chat_shortcut(CHAT_SHORTCUT_UP);
         }
-        if (test_pressed_buttons_packed(pad, BUTTON_DOWN)) {
+        if (test_pressed_buttons_with_cstick(pad, BUTTON_DOWN)) {
             send_chat_shortcut(CHAT_SHORTCUT_DOWN);
         }
-        if (test_pressed_buttons_packed(pad, BUTTON_RIGHT)) {
+        if (test_pressed_buttons_with_cstick(pad, BUTTON_RIGHT)) {
             send_chat_shortcut(CHAT_SHORTCUT_RIGHT);
         }
-        if (test_pressed_buttons_packed(pad, BUTTON_LEFT)) {
+        if (test_pressed_buttons_with_cstick(pad, BUTTON_LEFT)) {
             send_chat_shortcut(CHAT_SHORTCUT_LEFT);
         }
     } else {
-        if (test_pressed_buttons_packed(pad, BUTTON_UP)) {
+        if (test_pressed_buttons_with_cstick(pad, BUTTON_UP)) {
             send_chat_shortcut(CHAT_SHORTCUT_CONTROL_UP);
         }
-        if (test_pressed_buttons_packed(pad, BUTTON_DOWN)) {
+        if (test_pressed_buttons_with_cstick(pad, BUTTON_DOWN)) {
             send_chat_shortcut(CHAT_SHORTCUT_CONTROL_DOWN);
         }
-        if (test_pressed_buttons_packed(pad, BUTTON_RIGHT)) {
+        if (test_pressed_buttons_with_cstick(pad, BUTTON_RIGHT)) {
             send_chat_shortcut(CHAT_SHORTCUT_CONTROL_RIGHT);
         }
-        if (test_pressed_buttons_packed(pad, BUTTON_LEFT)) {
+        if (test_pressed_buttons_with_cstick(pad, BUTTON_LEFT)) {
             send_chat_shortcut(CHAT_SHORTCUT_CONTROL_LEFT);
         }
     }
@@ -412,7 +412,7 @@ s32 TWindowChat::submit_keyboard_input() {
         return 0;
     }
     this->set_active_flag();
-    if (composer->get_flag() != 0) {
+    if (composer->has_chosen_chat_shortcut() != 0) {
         *this->result = *get_chat_shortcut((s8)composer->get_active_chat_shortcut());
         if ((this->result->value == CHAT_SHORTCUT_KIND_SYMBOL_CHAT) && !this->is_mode_bit6()) {
             open_symbol_chat(&this->result->body.symbol_chat_preset)->update_selected_symbol();
@@ -476,10 +476,10 @@ s32 TWindowChat::is_chat_in_use() {
     return hardKeyboard->is_status_text_shown() ? 1 : 0;
 }
 
-void TWindowChat::set_keyboard_flag62_bit4() {
+void TWindowChat::reject_blank_keyboard_text() {
     TWindowKeyBoardBase *keyboard = static_cast<TWindowKeyBoardBase *>(composer);
     if (keyboard != NULL) {
-        keyboard->set_flag62_bit4();
+        keyboard->reject_blank_text();
     }
 }
 

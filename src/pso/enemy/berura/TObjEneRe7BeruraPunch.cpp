@@ -211,7 +211,7 @@ s32 TObjEneRe7BeruraPunch::update_attack_collision() {
     if (TObjEneDD::check_v2_mode()) {
         attack.contact_flags &= ~2;
     }
-    this->call_vt16_with_default(&attack, this->attack_history);
+    this->deliver_physical(&attack, this->attack_history);
     if (owner != 0) {
         owner->reload_base_stats();
     }

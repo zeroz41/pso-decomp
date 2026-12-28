@@ -30,7 +30,7 @@ TWindowTradeRequest::TWindowTradeRequest(TObject *parent) : TObject(parent) {
     dialog = TWindowMessageYesNo::create(this, local_client_id, NULL, NULL);
     const NJS_POINT2 *position = get_window_layout_position(178);
     dialog->open_yes_no_prompt_with_text(get_shared_text_buffer(), position, 260.0f);
-    dialog->set_choice_menu_flag70_bit10();
+    dialog->set_choice_cursor_ignores_main_stick();
     TObjPlayer *local = get_player_by_client_id(local_client_id);
     if (local != NULL) {
         local->reset_equip_slots();

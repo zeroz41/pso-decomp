@@ -405,34 +405,34 @@ void TRaderMapCore::update_pan_zoom_input() {
     if (target_player != NULL) {
         for (j = 0; j < 4; j++) {
             p = get_player_by_client_id(j);
-            if (p != NULL &&
-                test_pressed_buttons_packed(&controller_input_state.controllers[p->get_controller_port()], BUTTON_Y)) {
+            if (p != NULL && test_pressed_buttons_with_cstick(
+                                 &controller_input_state.controllers[p->get_controller_port()], BUTTON_Y)) {
                 target_player = NULL;
                 return;
             }
         }
-        if (test_previous_buttons_packed(&controller_input_state.controllers[target_player->get_controller_port()],
-                                         BUTTON_UP)) {
+        if (test_held_buttons_with_cstick(&controller_input_state.controllers[target_player->get_controller_port()],
+                                          BUTTON_UP)) {
             pan_z_speed += 6.0f;
         }
-        if (test_previous_buttons_packed(&controller_input_state.controllers[target_player->get_controller_port()],
-                                         BUTTON_DOWN)) {
+        if (test_held_buttons_with_cstick(&controller_input_state.controllers[target_player->get_controller_port()],
+                                          BUTTON_DOWN)) {
             pan_z_speed -= 6.0f;
         }
-        if (test_previous_buttons_packed(&controller_input_state.controllers[target_player->get_controller_port()],
-                                         BUTTON_LEFT)) {
+        if (test_held_buttons_with_cstick(&controller_input_state.controllers[target_player->get_controller_port()],
+                                          BUTTON_LEFT)) {
             pan_x_speed += 6.0f;
         }
-        if (test_previous_buttons_packed(&controller_input_state.controllers[target_player->get_controller_port()],
-                                         BUTTON_RIGHT)) {
+        if (test_held_buttons_with_cstick(&controller_input_state.controllers[target_player->get_controller_port()],
+                                          BUTTON_RIGHT)) {
             pan_x_speed -= 6.0f;
         }
-        if (test_buttons_repeat_packed(&controller_input_state.controllers[target_player->get_controller_port()],
-                                       BUTTON_L, 0x27, 1)) {
+        if (test_buttons_repeat_with_cstick(&controller_input_state.controllers[target_player->get_controller_port()],
+                                            BUTTON_L, 0x27, 1)) {
             zoom_speed -= 6.0f;
         }
-        if (test_buttons_repeat_packed(&controller_input_state.controllers[target_player->get_controller_port()],
-                                       BUTTON_R, 0x27, 1)) {
+        if (test_buttons_repeat_with_cstick(&controller_input_state.controllers[target_player->get_controller_port()],
+                                            BUTTON_R, 0x27, 1)) {
             zoom_speed += 6.0f;
         }
         pan_horizontal(pan_x_speed);
@@ -446,8 +446,9 @@ void TRaderMapCore::update_pan_zoom_input() {
     for (k = 0; k < 4; k++) {
         p = get_player_by_client_id(k);
         if (p != NULL &&
-            test_pressed_buttons_packed(&controller_input_state.controllers[p->get_controller_port()], BUTTON_Y) &&
-            test_not_held_buttons_packed(&controller_input_state.controllers[p->get_controller_port()], BUTTON_R)) {
+            test_pressed_buttons_with_cstick(&controller_input_state.controllers[p->get_controller_port()], BUTTON_Y) &&
+            test_not_held_buttons_with_cstick(&controller_input_state.controllers[p->get_controller_port()],
+                                              BUTTON_R)) {
             target_player = p;
             NJS_CAMERA *camera = &radar_map_view_state[1];
             camera->px = target_player->position.x;
@@ -485,7 +486,7 @@ s32 TRaderMapCore::is_render_admitted(radar_view_mode_id mode) {
     } else {
         return 0;
     }
-    if (TCameraCtrl::is_view_override_active() && TWindowCtrl::get_flag_bit0() == 0) {
+    if (TCameraCtrl::is_view_override_active() && TWindowCtrl::is_area_map_open() == 0) {
         return 0;
     }
     if (TCameraCtrl::view_state.controller == CAMERA_MODE_SCRIPTED ||

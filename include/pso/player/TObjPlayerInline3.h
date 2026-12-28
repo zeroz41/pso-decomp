@@ -16,15 +16,15 @@ inline void TObjPlayer::leave_chair_seat() {
 }
 
 inline void TObjPlayer::clear_chair_seated() {
-    this->state_flags &= 0xfbffffff;
+    this->state_flags &= ~STATE_FLAG_CHAIR_SEATED;
 }
 
 inline void TObjPlayer::clear_opposite_gender_motions() {
-    this->state_flags &= 0xf7ffffff;
+    this->state_flags &= ~STATE_FLAG_OPPOSITE_GENDER_MOTIONS;
 }
 
 inline void TObjPlayer::clear_alt_chair() {
-    this->state_flags &= 0xefffffff;
+    this->state_flags &= ~STATE_FLAG_ALT_CHAIR;
 }
 
 inline s32 TObjPlayer::get_chair_target_angle() {
@@ -40,11 +40,11 @@ inline int TObjPlayer::create_photon_chair() {
 }
 
 inline void TObjPlayer::set_chair_seated() {
-    this->state_flags |= 0x4000000;
+    this->state_flags |= STATE_FLAG_CHAIR_SEATED;
 }
 
 inline int TObjPlayer::uses_opposite_gender_motions() {
-    return (this->state_flags & 0x8000000) != 0;
+    return (this->state_flags & STATE_FLAG_OPPOSITE_GENDER_MOTIONS) != 0;
 }
 
 inline void TObjPlayer::set_chair_seat_animation(s16 value) {
@@ -52,23 +52,23 @@ inline void TObjPlayer::set_chair_seat_animation(s16 value) {
 }
 
 inline int TObjPlayer::uses_alt_chair() {
-    return (this->state_flags & 0x10000000) != 0;
+    return (this->state_flags & STATE_FLAG_ALT_CHAIR) != 0;
 }
 
 inline void TObjPlayer::set_opposite_gender_motions() {
-    this->state_flags |= 0x8000000;
+    this->state_flags |= STATE_FLAG_OPPOSITE_GENDER_MOTIONS;
 }
 
 inline void TObjPlayer::set_alt_chair() {
-    this->state_flags |= 0x10000000;
+    this->state_flags |= STATE_FLAG_ALT_CHAIR;
 }
 
 inline void TObjPlayer::clear_lobby_pose_hold() {
-    this->state_flags &= 0xdfffffff;
+    this->state_flags &= ~STATE_FLAG_LOBBY_POSE_HOLD;
 }
 
-inline int TObjPlayer::get_flag() {
-    return (this->state_flags & 0x20000000) != 0;
+inline int TObjPlayer::has_lobby_pose_hold() {
+    return (this->state_flags & STATE_FLAG_LOBBY_POSE_HOLD) != 0;
 }
 
 inline G_IntraMapWarp_6x55 &G_IntraMapWarp_6x55::operator=(G_IntraMapWarp_6x55 &src) {
@@ -88,11 +88,11 @@ inline void release_control_lock(TObjPlayer *player) {
 }
 
 inline void TObjPlayer::clear_frozen_flag() {
-    this->state_flags &= ~0x200;
+    this->state_flags &= ~STATE_FLAG_FROZEN;
 }
 
 inline void TObjPlayer::set_frozen_flag() {
-    this->state_flags |= 0x200;
+    this->state_flags |= STATE_FLAG_FROZEN;
 }
 
 inline Vec *PhotonBlastAim::get_position() {

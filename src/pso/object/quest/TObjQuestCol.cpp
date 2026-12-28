@@ -190,7 +190,7 @@ int TObjQuestColA::is_triggered() {
         }
         if (trigger == QUEST_COL_TRIGGER_INSIDE) {
             player->disable_primary_action_input();
-            if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_A)) {
+            if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_A)) {
                 return 1;
             }
         }
@@ -272,7 +272,7 @@ int TObjQuestColALock::is_triggered() {
         }
         if (trigger == QUEST_COL_TRIGGER_INSIDE) {
             player->disable_primary_action_input();
-            if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_A)) {
+            if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_A)) {
                 return 1;
             }
         }
@@ -568,7 +568,7 @@ int TObjQuestColALock2::is_triggered() {
         }
         if (trigger == QUEST_COL_TRIGGER_INSIDE) {
             player->disable_primary_action_input();
-            if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_A)) {
+            if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_A)) {
                 return 1;
             }
         }

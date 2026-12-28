@@ -235,7 +235,7 @@ void TLockOnCursor::renderSecondaryCursor(CollisionBody *body, s16 mode, s32 tag
     f32 y;
     s32 color_index;
     TObjPlayer *player;
-    if (is_inactive()) {
+    if (is_target_reticle_shown()) {
         player = get_player_by_client_id(get_target_id());
         if (player != NULL) {
             color_index = TMainCursor::find_action_slot_for_target(&player->action_palettes.m_primary_palette, player,
@@ -323,7 +323,7 @@ void TLockOnCursor::publish_target_list(s32 slot) {
         cur->set_value(item->value);
         cur->set_flag(item->flag);
         cur->clear_excluded();
-        if (!is_inactive() || ent->test_body_flag(item->flag, get_target_id()) ||
+        if (!is_target_reticle_shown() || ent->test_body_flag(item->flag, get_target_id()) ||
             (part->flags & COLLISION_BODY_NO_LOCK_ON)) {
             cur->set_excluded();
         }
@@ -591,9 +591,9 @@ s32 TLockOnCursor::get_action_cursor_priority(TObjPlayer *player, s32 index) {
     return 0;
 }
 
-void TLockOnCursor::set_cursor_pos(u16 part, s32 index) {
-    u32 eq = selection.target.get_entity_id() == part ? 1 : 0;
-    target_part.set_target_part(part, index, eq + 1);
+void TLockOnCursor::set_cursor_pos(u16 actor_id, s32 collider) {
+    u32 eq = selection.target.get_entity_id() == actor_id ? 1 : 0;
+    target_part.set_target_part(actor_id, collider, eq + 1);
 }
 
 void TLockOnCursor::bind_action_channels() {
@@ -605,7 +605,7 @@ void TLockOnCursor::bind_action_channels() {
     u8 tag_slot;
     ActionPriorityEntry *entry;
 
-    if (!is_cursor_clear()) {
+    if (!is_cursor_enabled()) {
         return;
     }
     if (TCameraCtrl::get_mode() != 0) {

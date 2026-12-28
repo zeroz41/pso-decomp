@@ -44,8 +44,8 @@
 #include "pso/system/TextGroup.h"
 
 #define BACK_PRESSED(idx)                                                                                              \
-    (test_pressed_buttons_packed(&controller_input_state.controllers[idx], BUTTON_B) ||                                \
-     test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_B))
+    (test_pressed_buttons_with_cstick(&controller_input_state.controllers[idx], BUTTON_B) ||                           \
+     test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B))
 const char *TWindowSubItem::class_name = "TWindowSubItem";
 
 // Item list window position (x, y).
@@ -434,7 +434,7 @@ void TWindowSubItem::run_task() {
             }
             break;
         case STATE_WAIT_FOR_ACTION:
-            if (p->is_action_active() == 0) {
+            if (p->is_item_drop_pending() == 0) {
                 this->state = STATE_OPEN_ITEM_LIST;
             }
             break;

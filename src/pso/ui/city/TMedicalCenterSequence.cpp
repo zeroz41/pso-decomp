@@ -268,8 +268,8 @@ void TMedicalCenterMes::run_task() {
     }
     case MEDICAL_CENTER_MES_WAIT_CONFIRM:
         if (is_ready() != 0 && player != NULL) {
-            if (test_pressed_buttons_packed(&controller_input_state.controllers[player->get_controller_port()],
-                                            BUTTON_A)) {
+            if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[player->get_controller_port()],
+                                                 BUTTON_A)) {
                 state = MEDICAL_CENTER_MES_CLOSE;
             }
         }

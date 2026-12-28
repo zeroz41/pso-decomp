@@ -46,7 +46,7 @@ void TBoss6PlotFalz::advance_intro_timer() {
 // --- DEMO_START ---
 void TBoss6PlotFalz::init_proto1_adx() {
     play_area_music("proto1.adx");
-    freeze_all_players();
+    hold_all_players_for_service();
     shake_active = 0;
     state_timer = 0;
     set_story_flag_or_send_quest_flag(STORY_FLAG_OLGA_FLOW_APPEARED);
@@ -89,7 +89,7 @@ void TBoss6PlotFalz::reset_and_recreate() {
     get_target_pos_b(&target);
     queue_instance_destruction();
     stop_audio_streams();
-    freeze_all_players();
+    hold_all_players_for_service();
     shake_active = 0;
     state_timer = 0;
     TBoss6Demo11_TYPE1_DEAD::create(this, &target);
@@ -152,7 +152,7 @@ void TBoss6PlotFalz::stop_adx_audio() {
         wait_demo->queue_destruction();
     }
     wait_demo = NULL;
-    freeze_all_players();
+    hold_all_players_for_service();
     stop_audio_streams();
     play_area_music("proto2.adx");
     state_timer = 0;
@@ -181,7 +181,7 @@ void TBoss6PlotFalz::enter_vs_type2() {
     spawn_type2();
 }
 
-void TBoss6PlotFalz::check_action_7() {
+void TBoss6PlotFalz::request_demo_end_when_ready() {
     if (!is_boss_active() || is_ready()) {
         send_6xA3_action(STATE_DEMO_END);
     }
@@ -206,7 +206,7 @@ void TBoss6PlotFalz::finish_and_dispatch_next_phase() {
     get_target_pos_a(&target);
     destroy_static_instance();
     stop_audio_streams();
-    freeze_all_players();
+    hold_all_players_for_service();
     shake_active = 0;
     state_timer = 0;
     set_story_flag_or_send_quest_flag(STORY_FLAG_OLGA_FLOW_DEFEATED);
@@ -231,7 +231,7 @@ void TBoss6PlotFalz::update_plot_timer() {
 
 // --- OL_ENDING ---
 void TBoss6PlotFalz::reset_ending_state() {
-    freeze_all_players();
+    hold_all_players_for_service();
     shake_active = 0;
     state_timer = 0;
     TObjOnlineEnding::create(this);
@@ -257,7 +257,7 @@ TBoss6PlotFalzScriptState boss6_plot_falz_script_states[TBoss6PlotFalz::STATE_CO
       &TBoss6PlotFalz::update_cutscene_fade },
     { "DEMO_APP_T2", &TBoss6PlotFalz::stop_adx_audio, 0, &TBoss6PlotFalz::advance_phase_if_ready,
       &TBoss6PlotFalz::advance_timer },
-    { "VS_TYPE2", &TBoss6PlotFalz::enter_vs_type2, 0, &TBoss6PlotFalz::check_action_7,
+    { "VS_TYPE2", &TBoss6PlotFalz::enter_vs_type2, 0, &TBoss6PlotFalz::request_demo_end_when_ready,
       &TBoss6PlotFalz::update_vs_type2 },
     { "DEMO_END", &TBoss6PlotFalz::finish_and_dispatch_next_phase, 0, 0, &TBoss6PlotFalz::update_plot_timer },
     { "OL_ENDING", &TBoss6PlotFalz::reset_ending_state, 0, 0, &TBoss6PlotFalz::update_ol_ending },

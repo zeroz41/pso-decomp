@@ -146,8 +146,8 @@ void TWindowSubTechnique::run_task() {
     case STATE_TECHNIQUE_DECIDED:
         player->update_cursor((s16)technique_menu->get_selected_value());
         if (is_technique_available(technique_menu->get_selected_value(), playerIndex) == 0 ||
-            test_pressed_buttons_packed(&controller_input_state.controllers[port], BUTTON_B) ||
-            test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_B)) {
+            test_pressed_buttons_with_cstick(&controller_input_state.controllers[port], BUTTON_B) ||
+            test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B)) {
             play_sound_effect(0x52F16, 0, 0, 0);
             rebuildTechniqueList(technique_menu, category_menu->get_selected_value());
             state = STATE_OPEN_CATEGORY_MENU;

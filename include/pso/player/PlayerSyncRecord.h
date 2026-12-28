@@ -60,12 +60,12 @@ struct PlayerSyncRecord {
     void set_power_materials_used(u8 v);
 
     // TObjPlayer's class flag bytes (init_class_flags), kept in the last m_present byte of items 13-15.
-    u8 get_class_flag_0();
+    u8 get_mag_level();
     u8 get_class_flag_1();
-    u8 get_class_flag_2();
-    void set_class_flag_0(u8 v);
+    u8 get_battle_mode();
+    void set_mag_level(u8 v);
     void set_class_flag_1(u8 v);
-    void set_class_flag_2(u8 v);
+    void set_battle_mode(u8 v);
 };
 
 LAYOUT_ASSERT(PlayerSyncRecordHpOffset, offsetof(PlayerSyncRecord, current_hp) == 0x22);

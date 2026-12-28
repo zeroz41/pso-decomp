@@ -327,7 +327,7 @@ void TObjWarpBoss::update_warp_dialogs() {
                     TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRANSPORTER_CONFIRM_PLAYERS),
                     get_window_layout_position(54), 368.0f);
                 yes_no_window->set_menu_selected_index(1);
-                yes_no_window->set_choice_menu_flag70_bit10();
+                yes_no_window->set_choice_cursor_ignores_main_stick();
                 TWindowCtrl::begin_client_keyboard_hold(local_client_id);
                 request_active_window_close();
                 TWindowCtrl::suppress_slot(local_client_id);

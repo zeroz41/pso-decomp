@@ -232,7 +232,7 @@ void TOWreckAncientBrakable::run_task() {
         }
         return;
     case STATE_BROKEN:
-        set_flag8();
+        finish_set_entry();
         queue_destruction();
         break;
     }

@@ -341,7 +341,7 @@ void TObjEneDarkGunner::run_task() {
         run_demo_task();
         return;
     }
-    update_flag30_timer();
+    update_confuse_timer();
     if (is_actor_dead()) {
         run_death_reaction();
     } else if (was_hit()) {

@@ -81,7 +81,7 @@ void TWindowGetComCard::run_task() {
         if (message->is_message_window_ready()) {
             state = STATE_OPEN_CONFIRMATION;
         }
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_A)) {
+        if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_A)) {
             message->complete_reveal();
             state = STATE_OPEN_CONFIRMATION;
         }
@@ -120,14 +120,14 @@ void TWindowGetComCard::run_task() {
             remove_first_received_card();
             queue_destruction();
             state = STATE_DONE;
-        } else if (test_pressed_buttons_packed(&controller_input_state.controllers[port], BUTTON_B) ||
-                   test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_B)) {
+        } else if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[port], BUTTON_B) ||
+                   test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B)) {
             play_sound_effect(0x52F16, 0, 0, 0);
             state = STATE_OPEN_CONFIRMATION;
         }
         break;
     case STATE_INVENTORY_FULL:
-        if (timer-- <= 0 || test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_A)) {
+        if (timer-- <= 0 || test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_A)) {
             remove_first_received_card();
             queue_destruction();
             state = STATE_DONE;

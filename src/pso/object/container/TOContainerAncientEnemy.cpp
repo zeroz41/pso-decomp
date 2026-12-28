@@ -59,8 +59,6 @@ static const f32 ancient_container_debug_radius = 40.0f;
 LAYOUT_ASSERT(AncientContainerBmlSize, sizeof(AncientContainerBml) == 0x20);
 LAYOUT_ASSERT(AncientContainerBmlDescriptorOffset, offsetof(AncientContainerBml, descriptor) == 0x10);
 
-// The 6x67 packet receive_physical_attack sends (its fields are not named yet).
-
 const char *bm_o_container_ancient_motion_names[1] = { NULL };
 const char *fe_obj_o_vs2container_motion_names[1] = { NULL };
 const char *fe_obj_ex_box1_motion_names[1] = { NULL };
@@ -270,7 +268,7 @@ void TOContainerAncientItemCommon::apply_saved_state(QuestObjectEntry *state, s3
             request_configured_item_drop(this);
         }
         this->mode = MODE_BROKEN;
-        set_flag8();
+        finish_set_entry();
         queue_destruction();
     }
 }
@@ -289,7 +287,7 @@ void TOContainerAncientItemRare::apply_saved_state(QuestObjectEntry *state, s32 
             send_6xA2_box_drop_request(this, &position, 1);
         }
         this->mode = MODE_BROKEN;
-        set_flag8();
+        finish_set_entry();
         queue_destruction();
     }
 }
@@ -310,7 +308,7 @@ void TOContainerAncientItemNone::apply_saved_state(QuestObjectEntry *state, s32 
             this->spawn_break_effects();
         }
         this->mode = MODE_BROKEN;
-        set_flag8();
+        finish_set_entry();
         queue_destruction();
     }
 }
@@ -435,7 +433,7 @@ void TOContainerAncientEnemy::apply_saved_state(QuestObjectEntry *state, s32 liv
             this->spawn_break_effects();
         }
         this->mode = MODE_BROKEN;
-        set_flag8();
+        finish_set_entry();
         queue_destruction();
     }
 }

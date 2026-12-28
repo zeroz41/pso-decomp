@@ -520,7 +520,7 @@ void TObjEneEpsilonBody::handle_guard_action_state(s32 reason) {
         break;
     case ENEMY_STATE_DECIDE:
         if (action_step == GUARD_ACTION_STEP_DONE) {
-            set_guards_flag_2();
+            request_guards_orbit();
             flags &= ~0x10;
             transition_enemy_state(STATE_REST);
         } else if (action_step == GUARD_ACTION_STEP_NO_TARGETS) {
@@ -584,7 +584,7 @@ void TObjEneEpsilonBody::action(s32 reason) {
                 action_step = REST_STEP_DONE;
                 guard_phase_timer = guard_phase_frames;
             } else {
-                update_flag_20();
+                update_guard_blocked_flag();
                 update_attack_pattern();
                 if (flags & 0x10) {
                     action_step = REST_STEP_PAUSE;
@@ -1250,12 +1250,13 @@ s32 TObjEneEpsilonBody::all_guards_active() {
     return 1;
 }
 
-void TObjEneEpsilonBody::update_flag_20() {
+void TObjEneEpsilonBody::update_guard_blocked_flag() {
     s32 i;
     TObjColli *guard;
     flags &= ~0x20;
     for (i = 0; i < ARRAY_COUNT(guard_ids); i++) {
-        if ((guard = find_entity_by_id(guard_ids[i])) != 0 && ((TObjEneEpsilonGuard *)guard)->test_flag_80() == 1) {
+        if ((guard = find_entity_by_id(guard_ids[i])) != 0 &&
+            ((TObjEneEpsilonGuard *)guard)->is_blocked_by_player() == 1) {
             flags |= 0x20;
         }
     }
@@ -1271,18 +1272,18 @@ s32 TObjEneEpsilonBody::notify_guards_if_ready() {
     }
     for (i = 0; i < ARRAY_COUNT(guard_ids); i++) {
         if ((guard = (TObjEneEpsilonGuard *)find_entity_by_id(guard_ids[i])) != 0) {
-            guard->set_flag_8_and_notify();
+            guard->request_fade_out();
         }
     }
     return 1;
 }
 
-void TObjEneEpsilonBody::set_guards_flag_2() {
+void TObjEneEpsilonBody::request_guards_orbit() {
     s32 i;
     TObjColli *guard;
     for (i = 0; i < ARRAY_COUNT(guard_ids); i++) {
         if ((guard = find_entity_by_id(guard_ids[i])) != 0) {
-            ((TObjEneEpsilonGuard *)guard)->set_flag_2_and_clear_status();
+            ((TObjEneEpsilonGuard *)guard)->request_orbit();
         }
     }
 }
@@ -1301,7 +1302,7 @@ s32 TObjEneEpsilonBody::assign_guard_targets() {
     for (i = 0; i < ARRAY_COUNT(guard_ids); i++) {
         guard = (TObjEneEpsilonGuard *)find_entity_by_id(guard_ids[i]);
         if (guard != 0) {
-            guard->set_target(&guard_position[i], guard_rotation_y[i], reverse);
+            guard->request_move_out(&guard_position[i], guard_rotation_y[i], reverse);
         }
     }
     return 1;
@@ -1311,7 +1312,7 @@ s32 TObjEneEpsilonBody::is_orbit_paused() {
     return 0;
 }
 
-s32 TObjEneEpsilonBody::test_flag_20() {
+s32 TObjEneEpsilonBody::is_guard_blocked() {
     return ((u32)flags >> 5) & 1;
 }
 
@@ -1345,7 +1346,7 @@ void TObjEneEpsilonBody::clear_guard_state_flag(s32 slot) {
     }
     guard = (TObjEneEpsilonGuard *)find_entity_by_id(guard_ids[slot]);
     if (guard != 0 && guard->is_state_flag_set() == 1) {
-        guard->clear_and_flag_state();
+        guard->start_attack_effect();
     }
 }
 

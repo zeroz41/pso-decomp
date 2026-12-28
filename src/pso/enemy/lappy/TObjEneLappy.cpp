@@ -287,11 +287,11 @@ f32 *lappy_variant_speed_ptr_table[2];
 
 #define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : ((x) < (hi) ? (x) : (hi)))
 
-void TObjEneLappy::set_flag_1() {
+void TObjEneLappy::show_node() {
     this->lappy_flags |= LAPPY_NODE_VISIBLE;
 }
 
-void TObjEneLappy::clear_flag_1() {
+void TObjEneLappy::hide_node() {
     this->lappy_flags &= ~LAPPY_NODE_VISIBLE;
 }
 
@@ -513,7 +513,7 @@ TObjEnemy *TObjEneLappy::create(EnemyPlacement *set) {
 }
 
 void TObjEneLappy::run_task() {
-    set_flag_1();
+    show_node();
     if (check_demo_mode() == 1) {
         apply_variant_speeds();
         run_task_stub();
@@ -1031,7 +1031,7 @@ void TObjEneLappy::run_death_reaction() {
 }
 
 void TObjEneLappy::update_dying() {
-    clear_flag_1();
+    hide_node();
     advance_animation();
     if (!(this->actorFlags & ACTOR_FLAG_ON_GROUND)) {
         apply_actor_gravity(0, 0.0f);

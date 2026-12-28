@@ -288,7 +288,7 @@ void TWindowSubShortMail::run_task() {
             keyboard = create_keyboard();
         }
         keyboard->set_position(get_window_layout_position(187));
-        keyboard->clear_keyboard_flag60_bit1();
+        keyboard->clear_keyboard_confirmed();
         keyboard->show();
         state = SHORT_MAIL_KEYBOARD;
     case SHORT_MAIL_KEYBOARD:
@@ -375,7 +375,7 @@ void TWindowSubShortMail::run_task() {
         if (answer_on_off_menu->is_cancelled()) {
             state = SHORT_MAIL_OPEN_ANSWER_MENU;
         } else if (answer_on_off_menu->is_decided()) {
-            if (set_flag_bit0(answer_on_off_menu->get_selected_value()) != 0) {
+            if (set_auto_reply_enabled(answer_on_off_menu->get_selected_value()) != 0) {
                 if (answer_status_window != NULL) {
                     answer_status_window->close();
                     answer_status_window = NULL;
@@ -406,7 +406,7 @@ void TWindowSubShortMail::run_task() {
             keyboard->set_text(get_card_window_area());
         }
         keyboard->set_position(get_window_layout_position(187));
-        keyboard->clear_keyboard_flag60_bit1();
+        keyboard->clear_keyboard_confirmed();
         keyboard->show();
         state = SHORT_MAIL_RESPONSE_KEYBOARD;
     case SHORT_MAIL_RESPONSE_KEYBOARD:
@@ -543,10 +543,10 @@ TWindowMenu *TWindowSubShortMail::build_menu(void) {
 
 TKeyBoardControl *TWindowSubShortMail::create_keyboard() {
     TKeyBoardControl *keyboard = new TKeyBoardControl(tl_00, 198, 5, 4, local_client_id);
-    keyboard->set_composer_flag62_bit4();
+    keyboard->reject_blank_composer_text();
     keyboard->set_sub_position(get_window_layout_position(187));
-    keyboard->set_flag62_bit2();
-    keyboard->set_soft_flag60_bit1();
+    keyboard->show_window_frame();
+    keyboard->set_soft_cursor_ignores_main_stick();
     return keyboard;
 }
 
@@ -556,7 +556,7 @@ TWindowMessageYesNo *TWindowSubShortMail::open_send_confirm_prompt(TObject *pare
                                (TWindowSubStatusDisp::get_message_10(TEXT_MENU_SEND_MAIL_PROMPT)),
                                get_window_layout_position(158), 205.0f);
     dialog->set_menu_selected_index(0);
-    dialog->set_choice_menu_flag70_bit10();
+    dialog->set_choice_cursor_ignores_main_stick();
     return dialog;
 }
 
@@ -577,7 +577,7 @@ TWindowMenu *TWindowSubShortMail::create_answer_status_window(void) {
 
     window_layout_position = get_window_layout_position(161);
     list = create_window_menu_default(window_layout_position, 2);
-    if (get_flag_bit0() != 0) {
+    if (is_auto_reply_enabled() != 0) {
         list->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_ANSWER_SERVICE_ON), 0, 0);
         list->add_text_entry(get_card_window_area(), 0, 0);
     } else {
@@ -598,7 +598,7 @@ TWindowMenu *TWindowSubShortMail::create_answer_on_off_menu(void) {
     menu = create_window_menu_default(window_layout_position, 2);
     menu->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_ANSWER_SERVICE_ON), 6, 1);
     menu->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_ANSWER_SERVICE_OFF), 6, 0);
-    if (get_flag_bit0() == 0) {
+    if (is_auto_reply_enabled() == 0) {
         menu->set_selected_index(1);
     }
     menu->set_cursor_ignores_main_stick();
@@ -614,7 +614,7 @@ TWindowMessageYesNo *TWindowSubShortMail::open_delete_confirm_prompt() {
                                (TWindowSubStatusDisp::get_message_10(TEXT_MENU_DELETE_PROMPT)),
                                get_window_layout_position(159), 206.0f);
     dialog->set_menu_selected_index(0);
-    dialog->set_choice_menu_flag70_bit10();
+    dialog->set_choice_cursor_ignores_main_stick();
     return dialog;
 }
 
@@ -626,7 +626,7 @@ TWindowMessageYesNo *TWindowSubShortMail::open_response_confirm_prompt() {
                                (TWindowSubStatusDisp::get_message_10(TEXT_MENU_RESPONSE_OK_PROMPT)),
                                get_window_layout_position(163), 206.0f);
     dialog->set_menu_selected_index(0);
-    dialog->set_choice_menu_flag70_bit10();
+    dialog->set_choice_cursor_ignores_main_stick();
     return dialog;
 }
 

@@ -39,7 +39,7 @@ void set_hashi_versus2_flag(void) {
 }
 
 void set_player_quest_control_flag(TObjPlayer *player) {
-    player->set_state_flags(0x8000);
+    player->set_state_flags(TObjPlayer::STATE_FLAG_QUEST_CONTROL);
 }
 
 void reset_npc_proximity_target_on_floor_load(void) {

@@ -120,8 +120,8 @@ void TWindowSubTrade::run_task() {
         send_6xA6_modify_trade_proposal(this->selected_player);
         this->state = STATE_PROPOSAL_SENT;
     case STATE_PROPOSAL_SENT:
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[controller_index], BUTTON_B) ||
-            test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_B)) {
+        if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[controller_index], BUTTON_B) ||
+            test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B)) {
             play_sound_effect(0x52F16, 0, 0, 0);
             cancel_trade();
             this->state = STATE_OPEN_PLAYER_LIST;
@@ -195,7 +195,7 @@ TWindowMessageYesNo *TWindowSubTrade::open_trade_confirm_prompt(s32 client) {
     prompt->open_yes_no_prompt(TWindowSubStatusDisp::get_message_10(TEXT_MENU_CONFIRM_TITLE),
                                (get_shared_text_buffer()), get_window_layout_position(91), 384.0f);
     prompt->set_menu_selected_index(1);
-    prompt->set_choice_menu_flag70_bit10();
+    prompt->set_choice_cursor_ignores_main_stick();
     return prompt;
 }
 

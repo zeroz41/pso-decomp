@@ -26,6 +26,10 @@ enum actor_flag_id {
     // Set by the Vol Opt parts and the Vol Opt cage; TObjAction::apply_movement_ailment
     // does not freeze an actor that has it.
     ACTOR_FLAG_FREEZE_IMMUNE = 0x8000,
+    // A player has an action waiting in its anim_state (TObjPlayer::begin_service_hold,
+    // try_request_action): try_change_action enters it at the next status-action
+    // phase; a service hold lasts until the bit is cleared (end_service_hold).
+    ACTOR_FLAG_ACTION_REQUEST = 0x10000,
     // TObjPlayer::is_action_available is false and the action palette entries
     // are disabled while it is set. The Olga Flow gravity ball, the Vol Opt
     // cage and the battle mode controllers set it on players.

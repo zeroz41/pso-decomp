@@ -39,7 +39,7 @@ s32 TLogo::check_progressive_ready() {
         return 0;
     }
     if ((OSGetProgressiveMode() != OS_PROGRESSIVE_MODE_ON) &&
-        !test_previous_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_B)) {
+        !test_held_buttons_with_cstick(&controller_physical_port_bank.controllers[0], BUTTON_B)) {
         TAdVIConfigGC::disable_progressive_mode();
         return 0;
     }

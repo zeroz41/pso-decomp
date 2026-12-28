@@ -55,7 +55,7 @@ void handle_6x8C(game_subcommand *) {}
 void handle_6x54(game_subcommand *) {}
 
 void TObjPlayer::clear_charging_flag() {
-    this->clear_state_flags(128);
+    this->clear_state_flags(STATE_FLAG_CHARGING);
 }
 
 void TObjPlayer::set_action_palette_state_mode(u8 mode) {

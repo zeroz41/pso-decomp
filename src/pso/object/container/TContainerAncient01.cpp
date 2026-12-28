@@ -276,7 +276,7 @@ void TContainerAncient01::open_container() {
         if (!is_global_state_in_table()) {
             send_6xA2_box_drop_request(this, &position, 1);
         }
-        set_flag8();
+        finish_set_entry();
     }
 }
 
@@ -559,7 +559,7 @@ void TContainerAncient01R::open_container() {
         if (!TContainerAncient01::is_global_state_in_table()) {
             send_6xA2_box_drop_request(this, &position, 1);
         }
-        set_flag8();
+        finish_set_entry();
     }
 }
 

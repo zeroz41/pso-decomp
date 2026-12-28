@@ -52,7 +52,7 @@ TWindowSubGameEnd::TWindowSubGameEnd(TWindowMainMenu *parent, s32 client) : TObj
     yes_no_window = TWindowMessageYesNo::create(this, this->client, 0, 0);
     yes_no_window->open_yes_no_prompt_with_text(text, get_window_layout_position(23), width);
     yes_no_window->set_menu_selected_index(1);
-    yes_no_window->set_choice_menu_flag70_bit10();
+    yes_no_window->set_choice_cursor_ignores_main_stick();
     state = STATE_INIT;
 }
 

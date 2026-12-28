@@ -716,7 +716,7 @@ s32 take_snapshot(void) {
         return 0;
     }
     pad = get_pad_slot(0x12);
-    if (test_previous_buttons_packed(&controller_physical_port_bank.controllers[3], BUTTON_L)) {
+    if (test_held_buttons_with_cstick(&controller_physical_port_bank.controllers[3], BUTTON_L)) {
         if (snapshot_capture_request == 0) {
             move_snapshot_frame();
             draw_snapshot_capture_overlay();
@@ -1211,11 +1211,11 @@ s32 run_snapshot_confirm_message_loop() {
         win->render();
         end_effect_render();
         if (frames >= 6.0) {
-            if (test_pressed_buttons_packed(pad, BUTTON_B) || frames >= 120) {
+            if (test_pressed_buttons_with_cstick(pad, BUTTON_B) || frames >= 120) {
                 result = 0;
                 break;
             }
-            if (test_pressed_buttons_packed(pad, BUTTON_A)) {
+            if (test_pressed_buttons_with_cstick(pad, BUTTON_A)) {
                 result = 1;
                 break;
             }

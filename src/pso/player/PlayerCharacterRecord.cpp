@@ -29,11 +29,11 @@
 #include "pso/technique/TechniqueId.h"
 
 void TObjPlayer::set_record_export_flag() {
-    set_state_flags(0x80000);
+    set_state_flags(STATE_FLAG_RECORD_EXPORT);
 }
 
 void TObjPlayer::clear_record_export_flag() {
-    clear_state_flags(0x80000);
+    clear_state_flags(STATE_FLAG_RECORD_EXPORT);
 }
 
 void ActionPalette::init_tag(s32 row, s32 index, action_palette_mode mode, u16 slot) {
@@ -158,7 +158,7 @@ void TPlyCharData::copy_from_player(TObjPlayer *player) {
     }
     player->apply_pending_action(this);
     player->copy_mag_level_to_record(this);
-    player->copy_byte_339_to_record(this);
+    player->copy_class_flag_1_to_record(this);
     player->copy_battle_mode(this);
     player->clear_record_export_flag();
 }
@@ -271,7 +271,7 @@ void TObjPlayer::export_state_to_record(TPlyCharData *record) {
     }
     apply_pending_action(record);
     copy_mag_level_to_record(record);
-    copy_byte_339_to_record(record);
+    copy_class_flag_1_to_record(record);
     copy_battle_mode(record);
     clear_record_export_flag();
 }
@@ -320,7 +320,7 @@ void TObjPlayer::export_character_data(TPlyCharData *character) {
     character->m_inventory.m_language = get_language();
     apply_pending_action(character);
     copy_mag_level_to_record(character);
-    copy_byte_339_to_record(character);
+    copy_class_flag_1_to_record(character);
     copy_battle_mode(character);
     clear_record_export_flag();
 }
@@ -344,7 +344,7 @@ void TObjPlayer::copy_mag_level_to_record(TPlyCharData *record) {
     record->set_mag_level(get_mag_level());
 }
 
-void TObjPlayer::copy_byte_339_to_record(TPlyCharData *record) {
+void TObjPlayer::copy_class_flag_1_to_record(TPlyCharData *record) {
     record->set_class_flag_1(get_class_flag_1());
 }
 

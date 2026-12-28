@@ -146,7 +146,7 @@ void TAdPlyStatusGC::update_shown() {
             guide_button->setup_button(&buttons[0]);
         }
         port = get_status_window_port();
-        if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[port], BUTTON_X)) {
+        if (test_pressed_buttons_with_cstick(&controller_physical_port_bank.controllers[port], BUTTON_X)) {
             state = STATE_HIDDEN;
         }
     }
@@ -167,7 +167,7 @@ void TAdPlyStatusGC::update_hidden() {
             guide_button->setup_button(&buttons[1]);
         }
         port = get_status_window_port();
-        if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[port], BUTTON_X)) {
+        if (test_pressed_buttons_with_cstick(&controller_physical_port_bank.controllers[port], BUTTON_X)) {
             state = STATE_SHOWN;
         }
     }

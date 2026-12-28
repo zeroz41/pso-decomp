@@ -158,7 +158,7 @@ void TOAttackableCol::check_door_trigger() {
 }
 
 void TOAttackableCol::release() {
-    set_flag8();
+    finish_set_entry();
     queue_destruction();
 }
 

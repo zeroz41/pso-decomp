@@ -116,20 +116,21 @@ void TWindowMenuMainMenu::handle_navigation_input() {
         return;
     }
     window_choice_setting = &controller_input_state.controllers[is_player_input_active(this->client_index)];
-    if (test_buttons_press_or_repeat(window_choice_setting, BUTTON_UP, 6, 1) ||
-        test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_UP, 6, 1)) {
+    if (test_buttons_press_or_repeat_with_cstick(window_choice_setting, BUTTON_UP, 6, 1) ||
+        test_buttons_press_or_repeat_with_cstick(&controller_input_state.keyboard, BUTTON_UP, 6, 1)) {
         play_cursor_sound(-1);
     }
-    if (test_buttons_press_or_repeat(window_choice_setting, BUTTON_DOWN, 6, 1) ||
-        test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_DOWN, 6, 1)) {
+    if (test_buttons_press_or_repeat_with_cstick(window_choice_setting, BUTTON_DOWN, 6, 1) ||
+        test_buttons_press_or_repeat_with_cstick(&controller_input_state.keyboard, BUTTON_DOWN, 6, 1)) {
         play_cursor_sound(1);
     }
-    if (test_pressed_buttons_packed(window_choice_setting, BUTTON_A) ||
-        test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_A)) {
+    if (test_pressed_buttons_with_cstick(window_choice_setting, BUTTON_A) ||
+        test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_A)) {
         this->handle_confirm();
     }
-    if ((this->get_menu_flag() == 0) && (test_pressed_buttons_packed(window_choice_setting, BUTTON_B) ||
-                                         test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_B))) {
+    if ((this->get_menu_flag() == 0) &&
+        (test_pressed_buttons_with_cstick(window_choice_setting, BUTTON_B) ||
+         test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B))) {
         this->handle_cancel();
     }
 }

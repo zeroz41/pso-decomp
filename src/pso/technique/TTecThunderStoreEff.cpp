@@ -28,7 +28,7 @@ void TTecThunderStoreEff::run_task() {
         for (int i = 0; i < ARRAY_COUNT(lightning_charge_particle_ids); ++i)
             spawn_particle_effect(&m_position, lightning_charge_particle_ids[i]);
     }
-    if (!m_actor->is_technique_charging())
+    if (!m_actor->is_charging())
         queue_destruction();
     else if (m_age >= 180)
         queue_destruction();

@@ -51,10 +51,10 @@ Vec follow_camera_default_eye_offsets[2] = {
 };
 
 s32 TObjPlayer::is_teleported_flag_set() {
-    return check_flag(0x4000);
+    return check_flag(STATE_FLAG_TELEPORTED);
 }
 
-s32 TWindowCtrl::get_flag_bit3() {
+s32 TWindowCtrl::is_short_list_open() {
     if (instance == NULL) {
         return 0;
     }
@@ -151,7 +151,7 @@ void TCamZelda::run_task() {
         idle_frames = 0;
         fov = approach_angle_limited(fov, ANGLE_DEGREES(49), ANGLE_DEGREES(1));
     } else if (get_current_floor_area() == AREA_PIONEER2_EP1 || get_current_floor_area() == AREA_PIONEER2_EP2) {
-        if (!is_split_screen() && !test_previous_buttons_packed(&controller_input_state.controllers[3], BUTTON_L)) {
+        if (!is_split_screen() && !test_held_buttons_with_cstick(&controller_input_state.controllers[3], BUTTON_L)) {
             fov = approach_angle_limited(fov, ANGLE_DEGREES(77), ANGLE_DEGREES(1));
         }
     } else {
@@ -177,9 +177,10 @@ void TCamZelda::run_task() {
     case 1:
         i = TCameraCtrl::get_nth_view_player_id(TCameraCtrl::get_camera_no());
         player = get_player_by_client_id(i);
-        if ((player != NULL && !player->is_controls_locked()) || TWindowCtrl::get_flag_bit3() == 1) {
+        if ((player != NULL && !player->is_controls_locked()) || TWindowCtrl::is_short_list_open() == 1) {
             i = get_camera_reset_button(i);
-            if ((test_pressed_buttons_packed(&controller_input_state.controllers[player->get_controller_port()], i) &&
+            if ((test_pressed_buttons_with_cstick(&controller_input_state.controllers[player->get_controller_port()],
+                                                  i) &&
                  close_up == 0) ||
                 recenter_requested != 0) {
                 recenter_requested = 0;

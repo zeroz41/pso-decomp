@@ -338,14 +338,14 @@ void TBoss6PlotFalz::move_player_to(TObjPlayer *player, Vec *pos) {
     player->actorFlags &= ~ACTOR_STATUS_FREEZE;
 }
 
-void TBoss6PlotFalz::freeze_all_players() {
+void TBoss6PlotFalz::hold_all_players_for_service() {
     s32 i;
     void *p;
     TWindowCtrl::suppress_all_slots();
     for (i = 0; i < registered_player_count; i++) {
         TObjPlayer *player = TObjPlayer::get_player_data(i);
         if (player != 0) {
-            player->start_freeze();
+            player->try_begin_service_hold();
         }
     }
 }
@@ -357,7 +357,7 @@ void TBoss6PlotFalz::end_cutscene_camera() {
     for (i = 0; i < registered_player_count; i++) {
         p = TObjPlayer::get_player_data(i);
         if (p != 0) {
-            p->end_camera_pan();
+            p->try_end_service_hold();
         }
     }
     release_all_players_control_lock();

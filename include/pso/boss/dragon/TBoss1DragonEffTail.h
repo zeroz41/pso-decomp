@@ -8,8 +8,6 @@
 class AreaAttackHistory;
 class TBoss1Dragon;
 
-// What the dragons' tails pass to call_vt16_with_default each frame (run_task).
-
 struct TBoss1DragonEffTail : public TObjEneDD_Damage {
     TBoss1DragonEffTail(TBoss1Dragon *dragon, Vec *nodes);
     virtual ~TBoss1DragonEffTail();

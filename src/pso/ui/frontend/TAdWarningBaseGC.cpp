@@ -46,9 +46,9 @@ void TAdWarningBaseGC::update_state() {
         state = STATE_WAIT_BUTTON;
         break;
     case STATE_WAIT_BUTTON:
-        if (test_pressed_buttons_packed(a = &controller_physical_port_bank.controllers[0], BUTTON_A) ||
-            test_pressed_buttons_color(b = &controller_input_state.keyboard, BUTTON_A) ||
-            test_pressed_buttons_packed(a, BUTTON_B) || test_pressed_buttons_color(b, BUTTON_B)) {
+        if (test_pressed_buttons_with_cstick(a = &controller_physical_port_bank.controllers[0], BUTTON_A) ||
+            test_pressed_buttons_with_sticks(b = &controller_input_state.keyboard, BUTTON_A) ||
+            test_pressed_buttons_with_cstick(a, BUTTON_B) || test_pressed_buttons_with_sticks(b, BUTTON_B)) {
             state = STATE_CLOSING;
             next_state = STATE_CLOSE;
         }

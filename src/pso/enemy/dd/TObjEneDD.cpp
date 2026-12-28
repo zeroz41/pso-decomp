@@ -147,7 +147,7 @@ s32 TObjEneDD::update_status_effects() {
     }
     this->update_attack_stat_status();
     this->update_defense_stat_status();
-    this->update_flag30_timer();
+    this->update_confuse_timer();
     if (this->update_immobilizing_statuses() != 0) {
         return 4;
     }
@@ -744,7 +744,7 @@ void TObjEneDD::setup_instance(TObjBase *owner, Vec *pos, DragonAttackParams *pa
                                                         params->radius);
         return;
     }
-    obj_ene_dd_instance->call_vt13_with_default(&params->contact, &params->attack, attack_history);
+    obj_ene_dd_instance->deliver_direct(&params->contact, &params->attack, attack_history);
 }
 
 void TObjEneDD::setup(TObjBase *owner, Vec *pos, DragonAttackParams *params) {
@@ -765,7 +765,7 @@ void TObjEneDD::emit_enemy_effect(const Vec *pos, DragonAttackParams *params, Ar
         obj_ene_dd_instance->area_attack_deliver_physical(&params->contact, attack_history, radius);
         return;
     }
-    obj_ene_dd_instance->call_vt16_with_default(&params->contact, attack_history);
+    obj_ene_dd_instance->deliver_physical(&params->contact, attack_history);
 }
 
 void TObjEneDD::emit_effect(const Vec *pos, const DragonAttackParams *params) {
@@ -984,7 +984,7 @@ void project_sound_origin_from_camera(const Vec *source, Vec *out, f32 distance)
 }
 
 void TObjEneDD::get_target_state_b() {
-    TObjPlayer::freeze_all_players();
+    TObjPlayer::hold_all_players_for_service();
 }
 
 void TObjEneDD::release_cutscene_players() {

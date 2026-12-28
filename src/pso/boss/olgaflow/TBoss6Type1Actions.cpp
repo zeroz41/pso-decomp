@@ -11,7 +11,7 @@ TBoss6Type1Action boss6_type1_action_table[TBoss6Type1::ACTION_COUNT] = {
     { "APPEAR", 2, TBoss6Type1::ACTIVE_PARTS_NODE_POINT_BODIES, &TBoss6Type1::init_effect_slot_1, 0, &TBoss6Type1::update_appear },
     { "RND_FLOAT", 2, TBoss6Type1::ACTIVE_PARTS_NODE_POINT_BODIES, &TBoss6Type1::init_attack_timers, &TBoss6Type1::choose_next_action, &TBoss6Type1::tick_countdown },
     { "RND_MOVE", 2, TBoss6Type1::ACTIVE_PARTS_NODE_POINT_BODIES, &TBoss6Type1::start_attack, 0, &TBoss6Type1::update_attack_countdown_reset },
-    { "KAKUSAN", 11, TBoss6Type1::ACTIVE_PARTS_NODE_POINT_BODIES, &TBoss6Type1::init_state_90, 0, &TBoss6Type1::update_kakusan },
+    { "KAKUSAN", 11, TBoss6Type1::ACTIVE_PARTS_NODE_POINT_BODIES, &TBoss6Type1::init_kakusan, 0, &TBoss6Type1::update_kakusan },
     { "KAKUSAN_MV", 11, TBoss6Type1::ACTIVE_PARTS_NODE_POINT_BODIES, &TBoss6Type1::init_hp_state, 0, &TBoss6Type1::update_action_timer },
     { "SWORD", 13, TBoss6Type1::ACTIVE_PARTS_NODE_POINT_BODIES, &TBoss6Type1::set_phase_timer_3E, 0, &TBoss6Type1::update_timer_state },
     { "SWORD2", 13, TBoss6Type1::ACTIVE_PARTS_NODE_POINT_BODIES, &TBoss6Type1::set_phase_timer_3E, 0, &TBoss6Type1::update_timer_state },
@@ -147,7 +147,7 @@ void TBoss6Type1::update_attack_countdown_reset() {
     }
 }
 
-void TBoss6Type1::init_state_90() {
+void TBoss6Type1::init_kakusan() {
     action_duration = 90;
     action_timer = 90;
     spawn_effect_slot(0);

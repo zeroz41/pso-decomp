@@ -1051,9 +1051,9 @@ force_active:
   - state_fade_out__19TObjEneEpsilonGuardFl
   - state_move_out__19TObjEneEpsilonGuardFl
   - clear_guard_state_flag__18TObjEneEpsilonBodyFl
-  - set_guards_flag_2__18TObjEneEpsilonBodyFv
+  - request_guards_orbit__18TObjEneEpsilonBodyFv
   - notify_guards_if_ready__18TObjEneEpsilonBodyFv
-  - update_flag_20__18TObjEneEpsilonBodyFv
+  - update_guard_blocked_flag__18TObjEneEpsilonBodyFv
   - all_guards_active__18TObjEneEpsilonBodyFv
   - all_guard_state_flags_set__18TObjEneEpsilonBodyFv
   - all_guards_ready__18TObjEneEpsilonBodyFv
@@ -4554,7 +4554,7 @@ force_active:
   - chcr_eff_wall_gradient_table
   - chcr_load_afs_busy_flag
   - check__10TObjBgmColFv
-  - check_action_7__14TBoss6PlotFalzFv
+  - request_demo_end_when_ready__14TBoss6PlotFalzFv
   - are_all_players_shown__17TPlayerBattleCtrlFv
   - check_all_players_active__13TObjTombstoneFv
   - check_all_players_ready__17TPlayerBattleCtrlFv
@@ -6600,7 +6600,7 @@ force_active:
   - __ct__13TItemWpnSBeatFP7TObjectP9TItemData
   - __ct__20TItemWpnSpreadNeedleFP7TObjectP9TItemData
   - __ct__15TItemWpnMusashiFP7TObjectP9TItemData
-  - init_state_90__11TBoss6Type1Fv
+  - init_kakusan__11TBoss6Type1Fv
   - init_state__10TNpcPlayerFv
   - __ct__13TItemWpnSaberFP7TObjectP9TItemData
   - __ct__12TItemWpnClubFP7TObjectP9TItemData
@@ -10122,16 +10122,16 @@ force_active:
   - set_motion__12TMotionModelFP10NJS_MOTION
   - load_model_and_texlist__17TObjEneDarkGunnerFl
   - set_feet_grounded__11TBoss6Type2Fv
-  - set_flag3c8_bit20__17TObjEneMe1CanadinFv
+  - order_self_destruct__17TObjEneMe1CanadinFv
   - start_formation__13TObjEneMe1GeeFv
-  - set_flag3c8_bit40__13TObjEneMe1GeeFv
-  - set_flag3c8_bit40__17TObjEneMe1CanadinFv
+  - order_vanish__13TObjEneMe1GeeFv
+  - order_vanish__17TObjEneMe1CanadinFv
   - order_attack__13TObjEneMe1GeeFv
-  - set_flag3c8_bit8__13TObjEneMe1GeeFv
-  - set_flag3c8_bit8__17TObjEneMe1CanadinFv
+  - report_wave_returned__13TObjEneMe1GeeFv
+  - report_wave_returned__17TObjEneMe1CanadinFv
   - set_log_active__15TWindowMainMenuFv
   - disable_help_toggle__15TWindowHelpItemFv
-  - set_flag62_bit8__19TWindowKeyBoardBaseFv
+  - disable_chat_shortcuts__19TWindowKeyBoardBaseFv
   - set_flag_10__21TWindowMenuInfomationFv
   - enter_flight_mode__13TBoss5GryphonFv
   - set_flag__16TObjEneBm5GibonUFv
@@ -10654,8 +10654,8 @@ force_active:
   - update_charge_attack__9TObjGrassFv
   - update_swing_attack__9TObjGrassFv
   - update_move_forward__9TObjGrassFv
-  - clear_flag_1__12TObjEneLappyFv
-  - set_flag_1__12TObjEneLappyFv
+  - hide_node__12TObjEneLappyFv
+  - show_node__12TObjEneLappyFv
   - update_formation_state__19TObjEneMe1GeeLeaderFv
   - set_out_fighter__13TObjEneMe1GeeFv
   - set_in_fighter__13TObjEneMe1GeeFv

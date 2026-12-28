@@ -74,7 +74,7 @@ s32 input_press_or_repeat(ControllerInputContext *pad, u32 mask, s32 delay, s32 
     return result;
 }
 
-s32 check_packed_flag_match(ControllerInputContext *pad, u32 mask, s32 delay, s32 period) {
+s32 input_repeat(ControllerInputContext *pad, u32 mask, s32 delay, s32 period) {
     s32 result;
     s32 i;
     s32 elapsed;
@@ -93,54 +93,54 @@ s32 check_packed_flag_match(ControllerInputContext *pad, u32 mask, s32 delay, s3
     return result;
 }
 
-s32 test_buttons_press_or_repeat(ControllerInputContext *pad, s32 buttons, s32 delay, s32 period) {
-    u32 mask = pack_button_mask(pad, buttons);
+s32 test_buttons_press_or_repeat_with_cstick(ControllerInputContext *pad, s32 buttons, s32 delay, s32 period) {
+    u32 mask = add_cstick_directions(pad, buttons);
     return input_press_or_repeat(pad, mask, delay, period);
 }
 
-s32 test_buttons_repeat_packed(ControllerInputContext *input, s32 buttons, s32 delay, s32 period) {
-    u32 mask = pack_button_mask(input, buttons);
-    return check_packed_flag_match(input, mask, delay, period);
+s32 test_buttons_repeat_with_cstick(ControllerInputContext *input, s32 buttons, s32 delay, s32 period) {
+    u32 mask = add_cstick_directions(input, buttons);
+    return input_repeat(input, mask, delay, period);
 }
 
-s32 test_buttons_press_or_repeat_color(ControllerInputContext *input, s32 buttons, s32 delay, s32 period) {
-    u32 mask = all_direction_mask(input, buttons);
+s32 test_buttons_press_or_repeat_with_sticks(ControllerInputContext *input, s32 buttons, s32 delay, s32 period) {
+    u32 mask = add_stick_directions(input, buttons);
     return input_press_or_repeat(input, mask, delay, period);
 }
 
-s32 test_previous_buttons_packed(ControllerInputContext *pad, s32 mask) {
-    return (pad->held_with_sticks & pack_button_mask(pad, mask)) != 0;
+s32 test_held_buttons_with_cstick(ControllerInputContext *pad, s32 mask) {
+    return (pad->held_with_sticks & add_cstick_directions(pad, mask)) != 0;
 }
 
-s32 test_previous_buttons_remapped(ControllerInputContext *pad, s32 mask) {
-    return (pad->held_with_sticks & cstick_direction_mask(pad, mask)) != 0;
+s32 test_held_buttons_on_cstick(ControllerInputContext *pad, s32 mask) {
+    return (pad->held_with_sticks & move_directions_to_cstick(pad, mask)) != 0;
 }
 
-s32 test_previous_buttons_color(ControllerInputContext *pad, s32 mask) {
-    return (pad->held_with_sticks & all_direction_mask(pad, mask)) != 0;
+s32 test_held_buttons_with_sticks(ControllerInputContext *pad, s32 mask) {
+    return (pad->held_with_sticks & add_stick_directions(pad, mask)) != 0;
 }
 
-s32 test_pressed_buttons_packed(ControllerInputContext *pad, s32 mask) {
-    return (pad->pressed_with_sticks & pack_button_mask(pad, mask)) != 0;
+s32 test_pressed_buttons_with_cstick(ControllerInputContext *pad, s32 mask) {
+    return (pad->pressed_with_sticks & add_cstick_directions(pad, mask)) != 0;
 }
 
-s32 test_pressed_buttons_color(ControllerInputContext *pad, s32 mask) {
-    return (pad->pressed_with_sticks & all_direction_mask(pad, mask)) != 0;
+s32 test_pressed_buttons_with_sticks(ControllerInputContext *pad, s32 mask) {
+    return (pad->pressed_with_sticks & add_stick_directions(pad, mask)) != 0;
 }
 
-s32 test_not_held_buttons_packed(ControllerInputContext *pad, s32 mask) {
-    return (pad->not_held & pack_button_mask(pad, mask)) != 0;
+s32 test_not_held_buttons_with_cstick(ControllerInputContext *pad, s32 mask) {
+    return (pad->not_held & add_cstick_directions(pad, mask)) != 0;
 }
 
-s32 pack_button_mask(ControllerInputContext *pad, s32 mask) {
+s32 add_cstick_directions(ControllerInputContext *pad, s32 mask) {
     return (mask & ~BUTTON_STICK_MASK) | ((mask << 22) & BUTTON_CSTICK_MASK);
 }
 
-s32 cstick_direction_mask(ControllerInputContext *pad, s32 mask) {
+s32 move_directions_to_cstick(ControllerInputContext *pad, s32 mask) {
     return (mask & ~(BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT)) | ((mask << 22) & BUTTON_CSTICK_MASK);
 }
 
-s32 all_direction_mask(ControllerInputContext *pad, s32 mask) {
+s32 add_stick_directions(ControllerInputContext *pad, s32 mask) {
     s32 bits = mask | ((mask << 16) & BUTTON_STICK_MASK);
     return bits | ((bits << 22) & BUTTON_CSTICK_MASK);
 }

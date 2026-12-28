@@ -92,7 +92,7 @@ void TWindowMakeTeam::run_task() {
         keyboard = kb;
         keyboard->set_sub_position(get_window_layout_position(203));
         keyboard->set_depth(38500.0f);
-        keyboard->set_composer_flag62_bit4();
+        keyboard->reject_blank_composer_text();
         keyboard->set_text(name);
         m_menu->set_entry_string_by_id(NULL, MAKE_TEAM_ENTRY_TEAM_NAME);
         this->state = STATE_TEAM_NAME_KEYBOARD;

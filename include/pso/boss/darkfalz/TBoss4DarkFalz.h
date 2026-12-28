@@ -75,12 +75,12 @@ struct TBoss4DarkFalz : public TObjEnemy {
     void init_state();
     void enter_get_ring();
     void update_timer();
-    void request_action_9();
+    void request_type2_death();
     void update_parts();
     void update_spawn_type2_countdown();
     void start_demo1();
     void spawn_ancient_trap();
-    void request_action_7();
+    void request_type2_appearance();
     void spawn_type1();
     void update_intro_demo();
     void start_effect();
@@ -110,7 +110,7 @@ struct TBoss4DarkFalz : public TObjEnemy {
     void place_players_for_demo();
     void refresh_player_equipment();
     void end_player_camera_pans();
-    void freeze_all_players();
+    void hold_all_players_for_service();
     void update_roar_sound_timer();
     static void free_global_instance();
     static int get_instance_count();

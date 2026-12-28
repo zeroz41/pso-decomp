@@ -223,9 +223,9 @@ struct TObjEneMe1Canadin : public TObjEneDD_ST {
     void wake_leader();
     void hover_toward(f32 height);
     void approach_hover_y(f32 height);
-    void set_flag3c8_bit40();
-    void set_flag3c8_bit20();
-    void set_flag3c8_bit8();
+    void order_vanish();
+    void order_self_destruct();
+    void report_wave_returned();
     void start_formation();
     void order_activation(TObjAction *target, s32 delay);
     void update_fade_sequence();

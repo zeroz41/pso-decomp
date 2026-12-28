@@ -236,7 +236,7 @@ s32 challenge_all_players_dead() {
     }
     for (i = 0; i < 4; i++) {
         player = get_player_by_client_id(i);
-        if ((player != NULL) && !player->check_player_state_flag_2()) {
+        if ((player != NULL) && !player->has_died_without_revival_item()) {
             return 0;
         }
     }
@@ -253,7 +253,7 @@ s32 challenge_any_player_dead() {
     }
     for (i = 0; i < 4; i++) {
         player = get_player_by_client_id(i);
-        if ((player != NULL) && player->check_player_state_flag_2()) {
+        if ((player != NULL) && player->has_died_without_revival_item()) {
             challenge_mode_state.failed = 1;
             return 1;
         }

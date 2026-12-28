@@ -56,12 +56,12 @@ void TWindowSubSymbolChatPartsSet::run_task() {
     }
     if (!this->is_active()) {
         handle_cursor_input();
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_A) ||
-            test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_A)) {
+        if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_A) ||
+            test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_A)) {
             handle_decide();
         }
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B) ||
-            test_pressed_buttons_color(&controller_input_state.keyboard, BUTTON_B)) {
+        if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_B) ||
+            test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B)) {
             handle_cancel();
         }
     }
@@ -103,23 +103,23 @@ void TWindowSubSymbolChatPartsSet::render() {
 void TWindowSubSymbolChatPartsSet::handle_cursor_input() {
     s16 x;
     ControllerInputContext *camera_ctrl = &controller_input_state.controllers[0];
-    if (test_previous_buttons_packed(camera_ctrl, BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT) ||
-        test_previous_buttons_color(&controller_input_state.keyboard,
-                                    BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT)) {
-        if (test_previous_buttons_packed(camera_ctrl, BUTTON_RIGHT) ||
-            test_previous_buttons_color(&controller_input_state.keyboard, BUTTON_RIGHT)) {
+    if (test_held_buttons_with_cstick(camera_ctrl, BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT) ||
+        test_held_buttons_with_sticks(&controller_input_state.keyboard,
+                                      BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT)) {
+        if (test_held_buttons_with_cstick(camera_ctrl, BUTTON_RIGHT) ||
+            test_held_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_RIGHT)) {
             this->cursor_x += 1;
         }
-        if (test_previous_buttons_packed(camera_ctrl, BUTTON_LEFT) ||
-            test_previous_buttons_color(&controller_input_state.keyboard, BUTTON_LEFT)) {
+        if (test_held_buttons_with_cstick(camera_ctrl, BUTTON_LEFT) ||
+            test_held_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_LEFT)) {
             this->cursor_x -= 1;
         }
-        if (test_previous_buttons_packed(camera_ctrl, BUTTON_UP) ||
-            test_previous_buttons_color(&controller_input_state.keyboard, BUTTON_UP)) {
+        if (test_held_buttons_with_cstick(camera_ctrl, BUTTON_UP) ||
+            test_held_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_UP)) {
             this->cursor_y -= 1;
         }
-        if (test_previous_buttons_packed(camera_ctrl, BUTTON_DOWN) ||
-            test_previous_buttons_color(&controller_input_state.keyboard, BUTTON_DOWN)) {
+        if (test_held_buttons_with_cstick(camera_ctrl, BUTTON_DOWN) ||
+            test_held_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_DOWN)) {
             this->cursor_y += 1;
         }
         switch (selection_mode) {
@@ -165,7 +165,7 @@ void TWindowSubSymbolChatPartsSet::toggle_selected_part() {
     case SYMBOL_CHAT_PARTS_SET_ADD_FACE_PART:
     case SYMBOL_CHAT_PARTS_SET_MOVE_FACE_PART:
         if ((u32)second_part_index < 12 &&
-            test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_X)) {
+            test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_X)) {
             if (*mirror_mode_out != 0) {
                 *mirror_mode_out = 0;
             } else {
