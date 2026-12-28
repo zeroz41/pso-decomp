@@ -155,8 +155,6 @@ s16 dns_init(void) {
     return set_at_timer(tick_connection_timeouts, 1000);
 }
 
-#pragma push
-#pragma opt_propagation off
 s32 dns_close(s16 i) {
     DnsResolverState *g = &dns_resolver_state;
     DnsQuery *e;
@@ -165,7 +163,6 @@ s32 dns_close(s16 i) {
     if (e->active == 0) { return -2; }
     return close_and_reset_connection(e);
 }
-#pragma pop
 
 extern void dns_copy_lookup_result(DnsLookupRequest *self);
 #pragma push
@@ -317,8 +314,6 @@ static inline s16 dns_send_query(DnsQuery *e, NetworkAddress *dst) {
     r = udp_send(e->socket, NULL, dst, 0, NULL, 1, &buf);
     return r;
 }
-#pragma push
-#pragma opt_common_subs on
 s16 dns_open_addr(char *name, s16 len, s32 type)
 {
   DnsResolverState *g = &dns_resolver_state;
@@ -419,7 +414,6 @@ s16 dns_open_addr(char *name, s16 len, s32 type)
   }
   return q->index;
 }
-#pragma pop
 
 s32 dns_clear_server(void) {
     DnsResolverState *g = &dns_resolver_state;
@@ -775,8 +769,6 @@ void complete_pending_request(s16 id, s16 event) {
     }
 }
 
-#pragma push
-#pragma opt_propagation off
 s32 build_dns_query_aaaa(DnsQuery *q, char *name, s16 len) {
     s32 dns_encode_name(u8 *dst, char *src, s16 len);
     DnsQueryHeader *h;
@@ -793,19 +785,18 @@ s32 build_dns_query_aaaa(DnsQuery *q, char *name, s16 len) {
     h->an = 0;
     h->ns = 0;
     h->ar = 0;
+    total = DNS_HEADER_SIZE;
     n = dns_encode_name(body, name, len);
     qt.type = DNS_TYPE_AAAA;
     body += (s16)n;
     qt.cls = DNS_CLASS_IN;
-    total = n + DNS_HEADER_SIZE;
+    total += n;
     NetMemcpy(body, &qt, DNS_QUESTION_FIXED_SIZE);
-    q->msg->len = total + DNS_QUESTION_FIXED_SIZE;
+    total += DNS_QUESTION_FIXED_SIZE;
+    q->msg->len = total;
     return 0;
 }
-#pragma pop
 
-#pragma push
-#pragma opt_propagation off
 s32 build_dns_query_a(DnsQuery *q, char *name, s16 len) {
     s32 dns_encode_name(u8 *dst, char *src, s16 len);
     DnsQueryHeader *h;
@@ -822,16 +813,17 @@ s32 build_dns_query_a(DnsQuery *q, char *name, s16 len) {
     h->an = 0;
     h->ns = 0;
     h->ar = 0;
+    total = DNS_HEADER_SIZE;
     n = dns_encode_name(body, name, len);
     qt.type = DNS_TYPE_A;
     body += (s16)n;
     qt.cls = DNS_CLASS_IN;
-    total = n + DNS_HEADER_SIZE;
+    total += n;
     NetMemcpy(body, &qt, DNS_QUESTION_FIXED_SIZE);
-    q->msg->len = total + DNS_QUESTION_FIXED_SIZE;
+    total += DNS_QUESTION_FIXED_SIZE;
+    q->msg->len = total;
     return 0;
 }
-#pragma pop
 
 s32 dns_encode_name(u8 *dst, char *src, s32 max)
 {
@@ -1070,6 +1062,7 @@ extern s32 dns_parse_answer_record(DnsQuery *self, u8 *rr, s32 avail) {
 #pragma pop
 #pragma push
 #pragma opt_lifetimes off
+#pragma opt_common_subs off
 extern s32 dns_expand_name(DnsQuery *self, u8 *p, s32 n, u8 *dst)
 {
   s32 offset;
@@ -1145,8 +1138,7 @@ extern void dns_complete_query(DnsQuery *self, s16 a, s16 b)
     DnsHost *p;
     switch (self->kind) {
     case 1:
-        p = self->req.lookup.host;
-        if (p != NULL) {
+        if ((p = self->req.lookup.host) != NULL) {
             self->req.lookup.host = NULL;
             dns_free_host(p, b);
         }
@@ -1500,10 +1492,40 @@ void dispatch_request_callback(DnsQuery *connection, s16 status) {
     }
 }
 
+/* The length of an encoded name as dotted text, without its terminator; 0xff when it would be longer. */
+static inline s16 dns_encoded_name_length(void *arg)
+{
+  int label_len;
+  u8 *s;
+  s16 i = 0;
+  s8 c;
+  s8 n;
+  s = (u8 *) arg;
+  while (i < 0xff)
+  {
+    c = *(s++);
+    if (c == 0)
+    {
+      return --i;
+    }
+    n = c;
+    label_len = n;
+    if (((((s32) i) + label_len) + 1) <= 0xff)
+    {
+      s += label_len;
+    }
+    else
+    {
+      return 0xff;
+    }
+    i = label_len + i;
+    i++;
+  }
+
+  return i;
+}
+
 void dns_copy_lookup_result(DnsLookupRequest *self) {
-    s16 n;
-    s8 *s;
-    s32 len;
     s16 j;
     DnsHost *obj;
     s16 cnt;
@@ -1518,24 +1540,7 @@ void dns_copy_lookup_result(DnsLookupRequest *self) {
     }
     if ((s8)obj->cname[0] != 0 && (v = self->cname_len) != 0) {
         if (self->cname == NULL) {
-            s = (s8 *)obj->cname;
-            n = 0;
-            while (n < 0xff) {
-                s8 c = *s++;
-                if (c == 0) {
-                    n--;
-                    break;
-                }
-                len = c;
-                if (n + len + 1 <= 0xff) {
-                    s += len;
-                } else {
-                    n = 0xff;
-                    break;
-                }
-                n += len + 1;
-            }
-            self->cname_len = n;
+            self->cname_len = dns_encoded_name_length(obj->cname);
         } else {
             self->cname_len = dns_decode_name(self->cname, obj->cname, v);
         }
@@ -1560,36 +1565,32 @@ void dns_copy_lookup_result(DnsLookupRequest *self) {
     self->naddrs = cnt;
 }
 
-#pragma push
-#pragma optimization_level 2
-#pragma opt_common_subs off
 extern s16 dns_decode_name(u8 *dst, u8 *src, s16 max) {
-    s32 limit = max;
-    s32 n;
     s16 len = 0;
+    s16 n;
+    s8 c;
 
-    while (len < limit) {
-        s8 c = *src++;
+    while (len < max) {
+        c = *src++;
         if (c == 0) {
             *dst = 0;
             return --len;
         }
         n = c;
-        if (limit >= len + n + 1) {
+        if (max >= len + n + 1) {
             NetMemcpy(dst, src, n);
             dst += n;
             *dst = '.';
             src += n;
             dst++;
         } else {
-            NetMemcpy(dst, src, limit - len);
+            NetMemcpy(dst, src, max - len);
             return max;
         }
         len += n + 1;
     }
     return len;
 }
-#pragma pop
 
 s16 dns_name_length(void *arg)
 {

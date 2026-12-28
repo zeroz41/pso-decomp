@@ -196,8 +196,7 @@ s16 lcp_connect(LcpConfig *cfg) {
     }
     if (cfg->auth_mode == 4) {
         auth_side = &conn->lcp_opts->local;
-        local_side = auth_side;
-        auth_side += 1;
+        local_side = auth_side++;
         if (lobby_session_flags & 2) {
             auth_side = local_side;
         }

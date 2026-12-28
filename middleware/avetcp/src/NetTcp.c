@@ -57,8 +57,6 @@ s32 tcp_term(void) {
     return 0;
 }
 
-#pragma push
-#pragma opt_common_subs on
 s16 NetTCPInit(void) {
     s16 n;
     s16 i;
@@ -113,7 +111,6 @@ s16 NetTCPInit(void) {
     NetRegisterTimer(100, 1, tcp_fasttimo);
     return 0;
 }
-#pragma pop
 
 extern void tcp_fasttimo(void) {
     TcpState *g = &tcp_protocol_state;
@@ -186,7 +183,8 @@ extern void tcp_slowtimo(void) {
 }
 
 #pragma push
-#pragma opt_common_subs on
+#pragma pool_data off
+
 extern s32 tcp_timers(TcpTcb *tcb, s16 timer) {
     TcpState *g = &tcp_protocol_state;
     s16 keep;
@@ -274,7 +272,6 @@ extern s32 tcp_timers(TcpTcb *tcb, s16 timer) {
     }
     return 0;
 }
-#pragma pop
 
 void clear_position(TcpTcb *tcb) {
     tcb->timers[0] = 0;
@@ -285,7 +282,6 @@ void clear_position(TcpTcb *tcb) {
 
 s32 tcp_sack_next_hole(TcpTcb *tcb, s32 *start, s32 *end);
 #pragma push
-#pragma opt_common_subs on
 #pragma opt_propagation off
 #pragma opt_loop_invariants off
 s16 AT_TCP_Rawsend(TcpTcb *tp)
@@ -652,15 +648,6 @@ send:
 s16 tcp_respond(NetworkAddress *dst, NetworkAddress *src_addr, u16 sport, u16 dport, s32 seq, s32 ack, u8 flags) {
     TcpHdr src;
     TcpHdr hdr;
-    void *p1;
-    void *p2;
-    void *p3;
-    void *p4;
-    void *p5;
-    void *p6;
-    void *p7;
-    void *p8;
-    void *ph;
     NetPacket *pkt;
     UdpSendOptions opts;
 
@@ -670,17 +657,9 @@ s16 tcp_respond(NetworkAddress *dst, NetworkAddress *src_addr, u16 sport, u16 dp
     }
     src.sport = sport;
     src.dport = dport;
-    p1 = &src.dport;
-    p2 = &src.seq;
     src.seq = seq;
-    p3 = &src.ack;
-    p4 = &src.off;
     src.ack = ack;
-    p5 = &src.flags;
-    p8 = &src.urp;
     src.off = 0x50;
-    p7 = &src.sum;
-    p6 = &src.win;
     src.flags = flags;
     src.urp = 0;
     src.sum = 0;
@@ -693,18 +672,17 @@ s16 tcp_respond(NetworkAddress *dst, NetworkAddress *src_addr, u16 sport, u16 dp
     pkt->total_bytes = 20;
     pkt->fragments[0].length = 20;
     NetMemcpy(&hdr.sport, &src.sport, 2);
-    NetMemcpy(&hdr.dport, p1, 2);
-    NetMemcpy(&hdr.seq, p2, 4);
-    NetMemcpy(&hdr.ack, p3, 4);
-    NetMemcpy(&hdr.off, p4, 1);
-    NetMemcpy(&hdr.flags, p5, 1);
-    NetMemcpy(&hdr.win, p6, 2);
-    ph = &hdr.sum;
-    NetMemcpy(ph, p7, 2);
-    NetMemcpy(&hdr.urp, p8, 2);
+    NetMemcpy(&hdr.dport, &src.dport, 2);
+    NetMemcpy(&hdr.seq, &src.seq, 4);
+    NetMemcpy(&hdr.ack, &src.ack, 4);
+    NetMemcpy(&hdr.off, &src.off, 1);
+    NetMemcpy(&hdr.flags, &src.flags, 1);
+    NetMemcpy(&hdr.win, &src.win, 2);
+    NetMemcpy(&hdr.sum, &src.sum, 2);
+    NetMemcpy(&hdr.urp, &src.urp, 2);
     set_value_and_enable(&pkt->fragments[0].buffer, &hdr);
-    src.sum = ((s16)calc_transport_checksum(src_addr, dst, 6, pkt, 1));
-    NetMemcpy(ph, &src.sum, 2);
+    src.sum = calc_transport_checksum(src_addr, dst, 6, pkt, 1);
+    NetMemcpy(&hdr.sum, &src.sum, 2);
     if (dispatch_by_addr_family(pkt, dst, src_addr, opts.ipv4, &opts.ipv6, 6) < 0) {
         release_entry(pkt);
         return -1;
@@ -828,12 +806,9 @@ static inline s16 tcp_index(TcpTcb *tp) { return tp - tcp_protocol_state.tcbs; }
 #define TCP_MIN(a, b) ((a) < (b) ? (a) : (b))
 #define TCP_MAX(a, b) ((a) > (b) ? (a) : (b))
 #define TCP_REXMTTHRESH (tcp_protocol_state.rexmtthresh)
-#pragma push
-#pragma pool_data off
+static inline s32 imax(s32 a, s32 b) { return a > b ? a : b; }
 #pragma push
 #pragma opt_propagation off
-#pragma opt_common_subs on
-static inline s32 imax(s32 a, s32 b) { return a > b ? a : b; }
 s16 tcp_input(NetPacket *pkt, NetworkAddress *remote, NetworkAddress *local) {
     s32 changed = 0;
     u32 flag = 0;
@@ -1549,11 +1524,8 @@ drop:
     return 0;
 }
 #pragma pop
-#pragma pop
 
 s16 tcp_sack_rexmit_before(TcpTcb *tcb, s32 x);
-#pragma push
-#pragma opt_common_subs on
 s32 tcp_dooptions(TcpTcb *self, u8 *data, s16 total, TcpHdr *th)
 {
   s32 n;
@@ -1639,7 +1611,6 @@ s32 tcp_dooptions(TcpTcb *self, u8 *data, s16 total, TcpHdr *th)
   self->maxseg = (self->peer_mss < AT_TCP_Mss(self)) ? self->peer_mss : AT_TCP_Mss(self);
   return 0;
 }
-#pragma pop
 
 void insert_item_at(TcpTcb *tcb, s16 idx, s32 a, s32 b) {
     s16 i;
@@ -1700,16 +1671,11 @@ void tcp_sack_mark_rexmit(TcpTcb *tp, s32 first, s32 last) {
                 tp->stamp = tp->snd_max;
             } else {
                 if (last - start <= 0) {
-                    u8 *e = (u8 *)tp;
-                    s32 off = i * 16;
-                    e += off;
-                    if (last - *(s32 *)(e += offsetof(TcpTcb, edge)) < 0) {
+                    if (last - tp->segs[i - 1].edge < 0) {
                         return;
                     }
-                    *(s32 *)e = last;
-                    e = (u8 *)tp;
-                    e += off;
-                    *(s32 *)(e + offsetof(TcpTcb, stamp)) = tp->snd_max;
+                    tp->segs[i - 1].edge = last;
+                    tp->segs[i - 1].stamp = tp->snd_max;
                     return;
                 }
                 tp->segs[i - 1].edge = start;
@@ -1766,8 +1732,6 @@ static inline void scoreboard_remove(TcpTcb *tcb, s16 idx) {
         tcb->seg_top--;
     }
 }
-#pragma push
-#pragma opt_common_subs on
 void tcp_sack_doack(TcpTcb *tcb, TcpHdr *th, TcpSeqRange *blocks, s16 n) {
     s16 i;
     s16 j;
@@ -1903,10 +1867,7 @@ void tcp_sack_doack(TcpTcb *tcb, TcpHdr *th, TcpSeqRange *blocks, s16 n) {
         }
     }
 }
-#pragma pop
 
-#pragma push
-#pragma pool_data off
 /* CodeWarrior: these K&R definitions take their callers' promoted int arguments and narrow them on entry;
  * elsewhere the prototypes in NetTcpState.h narrow them at the call. */
 #ifdef __MWERKS__
@@ -1927,10 +1888,7 @@ s16 tcp_get_socket_handle(s16 nh)
     if (r < 0) { return -4; }
     return tcp_protocol_state.tcbs[nh].t_state;
 }
-#pragma pop
 
-#pragma push
-#pragma pool_data off
 s32 tcp_start_receive(s16 handle, NetBufferRef *destination, s32 len, TcpCompletion callback) {
     s16 r;
     TcpTcb *e;
@@ -1957,10 +1915,7 @@ s32 tcp_start_receive(s16 handle, NetBufferRef *destination, s32 len, TcpComplet
     }
     return tcp_user_receive(e, destination, len, callback);
 }
-#pragma pop
 
-#pragma push
-#pragma pool_data off
 #ifdef __MWERKS__
 s16 tcp_start_send(id, req, completion, urgent)
 s16 id;
@@ -2005,10 +1960,7 @@ s16 tcp_start_send(s16 id, NetPacket *req, TcpCompletion completion, u8 urgent)
     tcp_drop_acked_data(0, e);
     return ret;
 }
-#pragma pop
 
-#pragma push
-#pragma pool_data off
 s16 tcp_set_option(s16 i, s16 opt, u32 *val) {
     s16 r;
     TcpState *g;
@@ -2092,10 +2044,7 @@ s16 tcp_set_option(s16 i, s16 opt, u32 *val) {
     }
     return 0;
 }
-#pragma pop
 
-#pragma push
-#pragma pool_data off
 #ifdef __MWERKS__
 s32 get_tcp_stat(id, state, pending, snd_space, rcv_count)
 s16 id;
@@ -2140,10 +2089,7 @@ s32 get_tcp_stat(s16 id, s16 *state, s16 *pending, u32 *snd_space, u32 *rcv_coun
     }
     return 0;
 }
-#pragma pop
 
-#pragma push
-#pragma pool_data off
 #ifdef __MWERKS__
 s32 mark_connection_closed(id)
 s16 id;
@@ -2170,10 +2116,7 @@ s32 mark_connection_closed(s16 id)
     tcp_close(e);
     return 0;
 }
-#pragma pop
 
-#pragma push
-#pragma pool_data off
 #ifdef __MWERKS__
 s32 abort_tcp_connection(id)
 s16 id;
@@ -2205,7 +2148,6 @@ s32 abort_tcp_connection(s16 id)
     clear_position(e);
     return 0;
 }
-#pragma pop
 
 #ifdef __MWERKS__
 void tcp_set_ip_options(idx, ip4_opts, ip6_opts)
@@ -2225,10 +2167,6 @@ void tcp_set_ip_options(s16 idx, void *ip4_opts, void *ip6_opts)
 }
 
 u16 tcp_next_ephemeral_port(void);
-#pragma push
-#pragma opt_propagation off
-#pragma push
-#pragma pool_data off
 s16 AT_TCP_Connect(s16 handle, NetworkAddress *addr, s16 port) {
     s16 r;
     TcpTcb *e;
@@ -2287,21 +2225,23 @@ s16 AT_TCP_Connect(s16 handle, NetworkAddress *addr, s16 port) {
     }
     return AT_TCP_Rawsend(e);
 }
-#pragma pop
+
+/* A listening socket has one pending connection fewer. */
+static inline void tcp_listener_drop_pending(TcpTcb *listener) {
+    if (listener->state == 1) {
+        listener->pending--;
+    }
+}
 
 extern s32 tcp_unlink_listener(s16 idx) {
     TcpTcb *ents;
     s16 l;
-    TcpTcb *t;
     TcpTcb *e;
 
     ents = tcp_protocol_state.tcbs;
     e = ents + idx;
     if ((l = e->listener) >= 0) {
-        t = ents + l;
-        if (t->state == 1) {
-            t->pending--;
-        }
+        tcp_listener_drop_pending(ents + l);
     }
     e->listener = -1;
     return 0;
@@ -2313,17 +2253,13 @@ s32 tcp_pcbbind(s16 idx, NetworkAddress *a, u16 id) {
     TcpState *g;
     TcpTcb *p;
     s16 rc;
-    s32 k;
 
-    if (idx < 0 || idx >= (g = &tcp_protocol_state)->count) {
+    if (idx < 0 || idx >= tcp_protocol_state.count) {
+        rc = -4;
+    } else if (tcp_protocol_state.tcbs[idx].state != 1) {
         rc = -4;
     } else {
-        TcpTcb *p = g->tcbs + idx;
-        if (p->state != 1) {
-            rc = -4;
-        } else {
-            rc = 0;
-        }
+        rc = 0;
     }
     if (rc < 0) {
         return -4;
@@ -2414,10 +2350,6 @@ s16 tcp_alloc_tcb(void)
   return -0x103;
 }
 
-#pragma pop
-
-#pragma push
-#pragma pool_data off
 void tcp_init_tcb(s16 idx) {
     TcpTcb *t;
     TcpSeqRange *p;
@@ -2462,15 +2394,24 @@ void tcp_init_tcb(s16 idx) {
     t->ack_delay = 0;
     t->initial_window = tcp_protocol_state.initial_window;
 }
-#pragma pop
+
+static inline s16 tcp_port_in_use(TcpState *h, u16 port) {
+    s16 n;
+    s16 i;
+    TcpTcb *e;
+    e = h->tcbs;
+    n = h->count;
+    for (i = 0; i < n; i++, e++) {
+        if (e->state == 1 && port == e->hdr.sport) {
+            return 1;
+        }
+    }
+    return 0;
+}
 
 u16 tcp_next_ephemeral_port(void)
 {
-    s32 tmp;
-    TcpTcb *e;
-    s16 i;
-    s16 n;
-    s16 found;
+    s32 tick;
     u16 *x;
     u16 cur;
     TcpState *h;
@@ -2478,36 +2419,22 @@ u16 tcp_next_ephemeral_port(void)
 
     x = &g->port;
     if (g->port == 0) {
-        NetStoreTick(&tmp);
+        NetStoreTick(&tick);
         *x = g->port_min;
-        *x |= tmp & 0x3FF;
+        *x |= tick & 0x3FF;
     } else if (g->port < g->port_max) {
         *x = g->port + 1;
     } else {
         *x = g->port_min;
     }
-    found = 0;
     h = &tcp_protocol_state;
-    goto search;
-    do {
+    while (tcp_port_in_use(h, cur = *x)) {
         if (cur < h->port_max) {
-            *x = *x + 1;
+            (*x)++;
         } else {
             *x = h->port_min;
         }
-    search:
-        cur = *x;
-        e = h->tcbs;
-        n = h->count;
-        for (i = 0; i < n; i++, e++) {
-            if (e->state == 1 && cur == e->hdr.sport) {
-                found = 1;
-                goto out;
-            }
-        }
-        found = 0;
-    out:;
-    } while (found != 0);
+    }
     return cur;
 }
 
@@ -2603,3 +2530,5 @@ s32 get_snd_space(TcpTcb *tcb) {
     }
     return tcb->snd_bufsize - tcb->snd_count;
 }
+
+#pragma pop

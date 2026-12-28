@@ -123,8 +123,6 @@ void PP_pap_local(PppProtoBlocks *blocks) {
     fsm->retries = fsm->max_request_attempts;
 }
 
-#pragma push
-#pragma opt_propagation off
 u8 pap_read_byte_buffer[8];
 static inline PapOptions *pap_options(PppFsm *connection) {
     return connection->pap;
@@ -167,6 +165,9 @@ static inline void pap_auth_done(PppFsm *self, u32 pending_bit) {
     link->auth_pending &= ~pending_bit;
     start_ipcp_after_auth(link);
 }
+#pragma push
+#pragma opt_propagation off
+#pragma opt_common_subs off
 void PP_pap_proc(PppFsm *self, PppFrame *source) {
     PppFsm *connection;
     PppHeader header;
@@ -203,7 +204,6 @@ void PP_pap_proc(PppFsm *self, PppFrame *source) {
         return;
     }
 }
-
 #pragma pop
 
 s32 pap_set_secret(char *source, char *pap_password, PppFsm *ppp_fsm) {
@@ -279,6 +279,8 @@ static inline s32 frame_get_byte(PppFrame **s) {
     }
     return (s16)pap_read_byte_buffer[0];
 }
+#pragma push
+#pragma opt_common_subs off
 s16 pap_recv_auth_request(PppFsm *fsm, PppHeader *header, PppFrame *val) {
     u8 *p1 = 0;
     u8 *p2 = 0;
@@ -350,9 +352,8 @@ zero:
     }
     return st != 2;
 }
+#pragma pop
 
-#pragma push
-#pragma opt_common_subs on
 PppFrame *pap_build_auth_request(PppFsm *fsm) {
     PppFrame *blk;
     PapOptions *opts;
@@ -386,7 +387,6 @@ PppFrame *pap_build_auth_request(PppFsm *fsm) {
     blk->len = len + 2;
     return blk;
 }
-#pragma pop
 
 PppPapState pap_state;
 PppPapAuthenticationState ppp_pap_authentication_state;

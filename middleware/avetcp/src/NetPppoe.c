@@ -169,10 +169,10 @@ static inline s16 put_end_of_list(u8 **p) {
 }
 
 static inline s16 put_end_of_list3(u8 **p) {
-    s32 tag = 0;
     u16 type = 0;
     u16 len;
     s16 ret;
+    s32 tag = 0;
     NetMemcpy(*p, &type, 2);
     len = 0;
     NetMemcpy(*p + 2, &len, 2);
@@ -181,17 +181,12 @@ static inline s16 put_end_of_list3(u8 **p) {
     return ret;
 }
 
-#pragma push
-#pragma opt_propagation off
 s16 pppoe_send_discovery(PppoeSlot *e) {
     void *src;
     u8 *p;
     s16 n;
     u16 type;
     u8 flag;
-    s32 padA;
-    s32 padB;
-    s32 padC;
     switch (e->state) {
     case 0:
     case 1:
@@ -219,8 +214,7 @@ s16 pppoe_send_discovery(PppoeSlot *e) {
             goto out;
         }
         p = e->frame.bytes + 20;
-        n = put_end_of_list3(&p);
-        if (n >= 0) {
+        if ((n = put_end_of_list3(&p)) >= 0) {
             src = e->ac_mac;
             type = 0x8863;
             n = 2 + 2;
@@ -238,7 +232,6 @@ s16 pppoe_send_discovery(PppoeSlot *e) {
 out:
     return n;
 }
-#pragma pop
 s16 pppoe_build_padr_tags(PppoeSlot *e) {
     u8 *p = e->frame.bytes + 20;
     s16 n = put_service_name(&p, e);

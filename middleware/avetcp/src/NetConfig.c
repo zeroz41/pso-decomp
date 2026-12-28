@@ -87,7 +87,7 @@ static u8 loopback_slots[2 * 1280];
 s32 AT_SetWorkArea(u8 *data, s32 size) {
     NetTransportParams params;
     u8 *end = data + size;
-    u8 *cur;
+    u8 *cur = data;
     s32 header_size = AT_GetInitParam(&params);
     u8 *after_tables;
     if (size < 0) {
@@ -96,8 +96,8 @@ s32 AT_SetWorkArea(u8 *data, s32 size) {
     if (size < header_size) {
         return -1;
     }
-    net_udp_socket_storage = (struct UdpControlBlock *)data;
-    cur = data + params.udp_socket_count * 68;
+    net_udp_socket_storage = (struct UdpControlBlock *)cur;
+    cur += params.udp_socket_count * 68;
     if (cur > end) {
         return -1;
     }

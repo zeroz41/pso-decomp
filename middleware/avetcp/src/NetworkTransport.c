@@ -609,19 +609,15 @@ s32 open_network_transport(NetTransportOpenCfg *cfg) {
     return 0;
 }
 
-#pragma push
-#pragma opt_common_subs off
 /* Places the send ring at base; returns its end, or 0 (and clears the ring) if it passes limit. */
 u8 *compute_range_end(NetTransportParams *params, u8 *base, u8 *limit) {
-    u8 *end;
     send_ring_buffer_base = base;
     lobby_ring_buffer_size = params->ring_buffer_size;
-    end = base + lobby_ring_buffer_size;
-    if (end > limit) {
+    base += lobby_ring_buffer_size;
+    if (base > limit) {
         send_ring_buffer_base = NULL;
         lobby_ring_buffer_size = 0;
         return NULL;
     }
-    return end;
+    return base;
 }
-#pragma pop

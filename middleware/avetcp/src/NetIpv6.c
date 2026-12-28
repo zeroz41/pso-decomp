@@ -112,6 +112,7 @@ static inline NetPacket *make_input_packet(u8 *ip, s16 total_len, u8 *payload, s
 #pragma push
 #pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
+#pragma opt_common_subs off
 s32 ipv6_input(u8 *ip, int len, s16 id) {
     NetworkAddress src_addr;
     NetworkAddress dst_addr;
@@ -332,9 +333,6 @@ static inline s16 process_hop_by_hop(u8 *p, s16 lim, s16 ctx, s16 l, s16 rem, u8
     }
     return process_options_header(q, rem, p, lim, ctx);
 }
-#pragma push
-#pragma opt_common_subs on
-#pragma opt_propagation off
 extern s16 ipv6_forward(u8 *self, u8 *p, s16 lim, s16 ctx)
 {
   NetIPv6SendParameters params;
@@ -345,16 +343,15 @@ extern s16 ipv6_forward(u8 *self, u8 *p, s16 lim, s16 ctx)
   u8 *q;
   Ipv6Route *hit;
   u8 *hop_limit;
+  u8 state;
   u8 *prev;
-  s16 l = lim;
   s16 flag;
   s16 h6;
   u16 flags;
-  u8 state;
   u8 *dst;
   s32 adv;
   s16 sent;
-  tot = l - 40;
+  tot = lim - 40;
   hop_limit = &params.hop_limit;
   rem = tot;
   q = p + 40;
@@ -371,7 +368,7 @@ extern s16 ipv6_forward(u8 *self, u8 *p, s16 lim, s16 ctx)
     switch (state)
     {
       case IPV6_NH_HOP_BY_HOP:
-        if (process_hop_by_hop(p, lim, ctx, l, rem, q, prev) < 0)
+        if (process_hop_by_hop(p, lim, ctx, lim, rem, q, prev) < 0)
       {
         return -1;
       }
@@ -465,28 +462,33 @@ extern s16 ipv6_forward(u8 *self, u8 *p, s16 lim, s16 ctx)
   release_entry(e);
   return sent;
 }
-#pragma pop
+
+/* An option of a hop-by-hop or destination options header (RFC 2460 4.2). */
+typedef struct Ipv6Option {
+    u8 type;
+    u8 length;
+} Ipv6Option;
+
 s16 ipv6_process_options(u8* p, s16 n, u8* self, s16 c, s16 d) {
-    u8* cur = p;
     s32 len;
 
     while (n > 0) {
-        switch (*cur) {
+        switch (*p) {
         case 0:
             n--;
-            cur++;
+            p++;
             break;
         case 1:
-            len = cur[1] + 2;
+            len = p[1] + 2;
             n -= len;
-            cur += len;
+            p += len;
             break;
         default:
-            switch (*cur & 0xC0) {
+            switch (((Ipv6Option *)p)->type & 0xC0) {
             case 0x00:
-                len = cur[1] + 2;
+                len = p[1] + 2;
                 n -= len;
-                cur += len;
+                p += len;
                 break;
             case 0xC0:
                 if (NetIPv6IsMulticast(self + 0x18)) {
@@ -498,7 +500,7 @@ s16 ipv6_process_options(u8* p, s16 n, u8* self, s16 c, s16 d) {
 
                 msg.type = ICMP6_PARAM_PROB;
                 msg.code = ICMP6_PARAMPROB_OPTION;
-                msg.reserved = cur - self;
+                msg.reserved = p - self;
                 icmp6_send_error(&msg, self, c, d);
             }
             case 0x40:
@@ -612,8 +614,6 @@ s16 ipv6_transmit(NetPacket *packet, NetIPv6SendParameters *params, s16 iface, u
   return NetIPv6OutputToLinkAddress(packet, link_address, iface);
 }
 
-#pragma push
-#pragma opt_common_subs on
 s16 ipv6_fragment_output(NetPacket *packet, Ipv6Header *hdr, s16 iface, u8 *link_address, u32 room)
 {
     NetPacket iov;
@@ -698,7 +698,6 @@ s16 ipv6_fragment_output(NetPacket *packet, Ipv6Header *hdr, s16 iface, u8 *link
     }
     return r;
 }
-#pragma pop
 
 /* The IPv6 pseudo-header the upper-layer checksums cover (RFC 2460 8.1). */
 typedef struct Ipv6PseudoHeader { IPv6Address src; IPv6Address dst; u32 len; u8 zero[3]; u8 next_header; } Ipv6PseudoHeader;

@@ -89,6 +89,8 @@ void init_lcp_protocol(PppProtoBlocks *conn)
   fsm_init(e);
 }
 
+#pragma push
+#pragma opt_common_subs off
 s16 apply_lcp_config_to_sides(PppFsm *state, LcpConfig *config) {
     s32 pad[2];
     s32 *pp;
@@ -175,6 +177,7 @@ s16 apply_lcp_config_to_sides(PppFsm *state, LcpConfig *config) {
     }
     return 0;
 }
+#pragma pop
 
 void lcp_noop_callback(PppFsm *fsm) {
 
@@ -263,36 +266,31 @@ s16 recv_lcp_config_reject(PppFsm *fsm, PppHeader *msg, PppFrame *src) {
     s32 left = msg->len;
     u8 opt[12];
     s16 n;
-    u8 len;
-    u8 type;
 
     if (msg->id != fsm->id) {
         return -1;
     }
     while (left > 0 && (s16)read_2_bytes(opt, &src) != -1) {
-        len = opt[1];
-        left -= len;
+        left -= opt[1];
         if (left < 0) {
             return -1;
         }
         if (opt[0] <= 8 && (opt[0] < last || !(o->local.got.mask & (1 << opt[0])))) {
             return -1;
         }
-        for (n = len - 2; n-- > 0;) {
+        for (n = opt[1] - 2; n-- > 0;) {
             if ((ppp_buffer_read(&src, lobby_read_byte_buffer, 1) != 1 ? -1 : (s16)lobby_read_byte_buffer[0]) == -1) {
                 return -1;
             }
         }
-        last = type = opt[0];
-        if (type <= 8 && (type != 3 || !(o->local.got.mask & (1 << type)))) {
-            o->local.got.mask &= ~(1 << type);
+        last = opt[0];
+        if (opt[0] <= 8 && (opt[0] != 3 || !(o->local.got.mask & (1 << opt[0])))) {
+            o->local.got.mask &= ~(1 << opt[0]);
         }
     }
     return 0;
 }
 
-#pragma push
-#pragma opt_common_subs on
 s16 recv_lcp_config_nak(PppFsm *fsm, PppHeader *msg, PppFrame *src) {
     LcpOpts *opts = fsm->lcp_opts;
     LcpSide *local = &opts->local;
@@ -329,7 +327,6 @@ s16 recv_lcp_config_nak(PppFsm *fsm, PppHeader *msg, PppFrame *src) {
     }
     return 0;
 }
-#pragma pop
 void append_lcp_option(PppFrame **pbuf, LcpVals *vals, u8 type, u8 len, PppFrame **src);
 static inline void add_lcp_options(PppFrame **pbuf, LcpVals *vals, s16 mask) {
     s16 i = 1;

@@ -37,18 +37,13 @@ s32 ppp_buffer_copy_out(PppFrame *frame, void* dst, s32 n)
     return m;
 }
 
-#pragma opt_propagation off
 PppFrame *ppp_buffer_from_bytes(void *src, u16 n) {
-    PppBuffers *g = &ppp_buffers;
-    PppFrame *t = g->packet;
-    PppFrame *e;
-    t->data = (u8 *)t + ((g->headroom + 0x83) & ~3);
-    e = t;
+    PppFrame *e = ppp_buffers.packet;
+    e->data = (u8 *)ppp_buffers.packet + ((ppp_buffers.headroom + 0x83) & ~3);
     NetMemcpy(e->data, src, n);
     e->len = n;
     return e;
 }
-#pragma opt_propagation reset
 
 PppFrame *alloc_from_buffer(PppFrame *frame, s16 length) {
     u8 *data;
@@ -93,26 +88,22 @@ s16 ppp_buffer_read(PppFrame **cursor, void *dst, u16 n) {
 }
 
 void ppp_buffer_truncate(PppFrame **o, u16 v) {
-    if (o == NULL || *o == NULL) return;
+    PppFrame *p;
+    if (o == NULL || (p = *o) == NULL) return;
     if (v == 0) return;
-    if ((*o)->len < v) return;
-    (*o)->len = v;
+    if (p->len < v) return;
+    p->len = v;
 }
 
 u32 ppp_frame_length(PppFrame *frame) {
     return frame->len;
 }
 
-#pragma push
-#pragma opt_propagation off
 PppFrame *init_net_buffer_entry(u16 idx) {
-    PppBuffers *g = &ppp_buffers;
-    PppFrame *t = (PppFrame *)(g->pool + idx * g->pool_words * 4);
-    PppFrame *e = (PppFrame *)(g->pool + idx * g->pool_words * 4);
-    e->data = (u8 *)t + ((g->headroom + 0x83) & ~3);
+    PppFrame *e = (PppFrame *)(ppp_buffers.pool + idx * ppp_buffers.pool_words * 4);
+    e->data = ppp_buffers.pool + idx * ppp_buffers.pool_words * 4 + ((ppp_buffers.headroom + 0x83) & ~3);
     e->len = 0;
     return e;
 }
-#pragma pop
 
 PppBuffers ppp_buffers;

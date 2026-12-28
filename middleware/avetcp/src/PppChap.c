@@ -71,6 +71,8 @@ PppAuthState chap_state;
 /* The challenge length and the response reader's scratch byte, in reverse definition order. */
 u16 chap_challenge_length;
 u8 chap_read_byte_buffer;
+#pragma push
+#pragma opt_common_subs off
 void PP_chap_init(PppProtoBlocks *connection) {
     PppFsm *fsm = &connection->chap;
     PppFsmTimer *timer;
@@ -110,6 +112,7 @@ void PP_chap_init(PppProtoBlocks *connection) {
         lobby_timer_add(timer, fsm->proto->timeout);
     }
 }
+#pragma pop
 
 s32 PP_chap_remote(PppProtoBlocks *blocks) {
     blocks->chap.state = PPP_FSM_REQ_SENT;
@@ -194,6 +197,8 @@ void chap_input(PppFsm *self, PppFrame *source) {
     }
 }
 
+#pragma push
+#pragma opt_common_subs off
 s32 chap_set_secret(char *source, char *chap_secret, PppFsm *fsm) {
     PppChap *options = fsm->chap;
 
@@ -209,6 +214,7 @@ s32 chap_set_secret(char *source, char *chap_secret, PppFsm *fsm) {
     options->secret = ppp_chap_authentication_state.secret;
     return 0;
 }
+#pragma pop
 
 void chap_request_timeout(PppFsm *c) {
     PppFrame *buf;
@@ -236,8 +242,6 @@ void chap_request_timeout(PppFsm *c) {
     c->abort = 1;
 }
 
-#pragma push
-#pragma opt_common_subs on
 static inline s32 chap_read_byte_slow(PppFrame **src) {
     if (ppp_buffer_read(src, &chap_read_byte_buffer, 1) != 1) {
         return -1;
@@ -348,16 +352,14 @@ s16 chap_recv_response(PppFsm *fsm, PppHeader *header, PppFrame *source) {
     ppp_fsm_send_packet(fsm, code, header->id, reply);
     return ret;
 }
-#pragma pop
 
-#pragma push
-#pragma opt_common_subs on
-#pragma opt_propagation off
-#pragma opt_lifetimes off
 static inline PppChap *chap_options(PppFsm *connection) {
     return connection->chap;
 }
 
+#pragma push
+#pragma opt_propagation off
+#pragma opt_lifetimes off
 void chap_recv_challenge(PppFsm *connection, PppHeader *header, PppFrame *source) {
     struct {
         u8 *value;
