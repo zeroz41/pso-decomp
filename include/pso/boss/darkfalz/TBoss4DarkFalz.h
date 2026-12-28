@@ -179,7 +179,7 @@ struct TBoss4FormSetData {
 };
 
 // The placement the constructor was given (child_count 0x200), kept with child_count cleared;
-// the spawners copy it (copy_set_entry) and renumber it with alloc_child_ids.
+// the spawners copy it and renumber it with alloc_child_ids.
 extern EnemyPlacement dark_falz_set_entry;
 // Which Dark Falz form the fight is in (2 from the third form on).
 extern s32 dark_falz_form_index;

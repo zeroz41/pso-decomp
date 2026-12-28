@@ -216,15 +216,11 @@ s32 clamp_nonnegative_int(s32 x) {
     return x;
 }
 
-// The charge speed lowered by one per level above 4, not below 0.
-inline s32 lowered_charge_speed(s32 level) {
-    return clamp_nonnegative_int(calculated_technique_params.charge_speed - clamp_nonnegative_int(level - 4));
-}
-
 #pragma fp_contract on
 
 TechniqueParams *calc_technique_parameters(int technique, s32 level, u16 client) {
     s32 capped = 15;
+    s32 speed;
     if (level < 15) {
         capped = level;
     }
@@ -234,7 +230,7 @@ TechniqueParams *calc_technique_parameters(int technique, s32 level, u16 client)
     if (level > 29) {
         level = 29;
     }
-    calculated_technique_params.copy(&technique_param_table[technique]);
+    calculated_technique_params = technique_param_table[technique];
     if (technique != TECHNIQUE_REVERSER && technique != TECHNIQUE_RYUKER) {
         FUSED_ADD_TO(calculated_technique_params.tp_cost, level,
                      (calculated_technique_params.tp_cost_percent / 100.0f));
@@ -246,7 +242,8 @@ TechniqueParams *calc_technique_parameters(int technique, s32 level, u16 client)
             calculated_technique_params.tp_cost =
                 calculated_technique_params.tp_cost * technique_scale_table[technique].tp_cost;
         }
-        calculated_technique_params.charge_speed = lowered_charge_speed(level);
+        speed = clamp_nonnegative_int(calculated_technique_params.charge_speed - clamp_nonnegative_int(level - 4));
+        calculated_technique_params.charge_speed = speed;
         calculated_technique_params.mental += calculated_technique_params.mental_per_level * level;
         calculated_technique_params.duration -= (capped / 10) * 5;
         calculated_technique_params.angle = DEGREES_TO_ANGLE * (calculated_technique_params.angle +
@@ -258,7 +255,8 @@ TechniqueParams *calc_technique_parameters(int technique, s32 level, u16 client)
             calculated_technique_params.tp_cost =
                 calculated_technique_params.tp_cost * technique_scale_table[technique].tp_cost;
         }
-        calculated_technique_params.charge_speed = lowered_charge_speed(level);
+        speed = clamp_nonnegative_int(calculated_technique_params.charge_speed - clamp_nonnegative_int(level - 4));
+        calculated_technique_params.charge_speed = speed;
         calculated_technique_params.mental += calculated_technique_params.mental_per_level * level;
         calculated_technique_params.duration = 40;
         break;
@@ -268,7 +266,8 @@ TechniqueParams *calc_technique_parameters(int technique, s32 level, u16 client)
             calculated_technique_params.tp_cost =
                 calculated_technique_params.tp_cost * technique_scale_table[technique].tp_cost;
         }
-        calculated_technique_params.charge_speed = lowered_charge_speed(level);
+        speed = clamp_nonnegative_int(calculated_technique_params.charge_speed - clamp_nonnegative_int(level - 4));
+        calculated_technique_params.charge_speed = speed;
         calculated_technique_params.mental += calculated_technique_params.mental_per_level * level;
         calculated_technique_params.duration -= (capped / 5) * 5;
         calculated_technique_params.angle = DEGREES_TO_ANGLE * (calculated_technique_params.angle +
@@ -280,7 +279,8 @@ TechniqueParams *calc_technique_parameters(int technique, s32 level, u16 client)
             calculated_technique_params.tp_cost =
                 calculated_technique_params.tp_cost * technique_scale_table[technique].tp_cost;
         }
-        calculated_technique_params.charge_speed = lowered_charge_speed(level);
+        speed = clamp_nonnegative_int(calculated_technique_params.charge_speed - clamp_nonnegative_int(level - 4));
+        calculated_technique_params.charge_speed = speed;
         calculated_technique_params.mental += calculated_technique_params.mental_per_level * level;
         calculated_technique_params.duration -= (capped / 10) * 5;
         calculated_technique_params.angle = DEGREES_TO_ANGLE * (calculated_technique_params.angle +
@@ -294,7 +294,8 @@ TechniqueParams *calc_technique_parameters(int technique, s32 level, u16 client)
             calculated_technique_params.tp_cost =
                 calculated_technique_params.tp_cost * technique_scale_table[technique].tp_cost;
         }
-        calculated_technique_params.charge_speed = lowered_charge_speed(level);
+        speed = clamp_nonnegative_int(calculated_technique_params.charge_speed - clamp_nonnegative_int(level - 4));
+        calculated_technique_params.charge_speed = speed;
         calculated_technique_params.mental += calculated_technique_params.mental_per_level * level;
         calculated_technique_params.duration -= (capped / 5) * 5;
         calculated_technique_params.angle = DEGREES_TO_ANGLE * (calculated_technique_params.angle +
@@ -306,7 +307,8 @@ TechniqueParams *calc_technique_parameters(int technique, s32 level, u16 client)
             calculated_technique_params.tp_cost =
                 calculated_technique_params.tp_cost * technique_scale_table[technique].tp_cost;
         }
-        calculated_technique_params.charge_speed = lowered_charge_speed(level);
+        speed = clamp_nonnegative_int(calculated_technique_params.charge_speed - clamp_nonnegative_int(level - 4));
+        calculated_technique_params.charge_speed = speed;
         calculated_technique_params.mental += calculated_technique_params.mental_per_level * level;
         calculated_technique_params.duration -= (capped / 5) * 5;
         break;
@@ -316,7 +318,8 @@ TechniqueParams *calc_technique_parameters(int technique, s32 level, u16 client)
             calculated_technique_params.tp_cost =
                 calculated_technique_params.tp_cost * technique_scale_table[technique].tp_cost;
         }
-        calculated_technique_params.charge_speed = lowered_charge_speed(level);
+        speed = clamp_nonnegative_int(calculated_technique_params.charge_speed - clamp_nonnegative_int(level - 4));
+        calculated_technique_params.charge_speed = speed;
         calculated_technique_params.mental += calculated_technique_params.mental_per_level * level;
         calculated_technique_params.duration -= (capped / 10) * 5;
         break;
@@ -326,7 +329,8 @@ TechniqueParams *calc_technique_parameters(int technique, s32 level, u16 client)
             calculated_technique_params.tp_cost =
                 calculated_technique_params.tp_cost * technique_scale_table[technique].tp_cost;
         }
-        calculated_technique_params.charge_speed = lowered_charge_speed(level);
+        speed = clamp_nonnegative_int(calculated_technique_params.charge_speed - clamp_nonnegative_int(level - 4));
+        calculated_technique_params.charge_speed = speed;
         calculated_technique_params.mental += calculated_technique_params.mental_per_level * level;
         calculated_technique_params.duration -= (capped / 5) * 5;
         break;
@@ -336,7 +340,8 @@ TechniqueParams *calc_technique_parameters(int technique, s32 level, u16 client)
             calculated_technique_params.tp_cost =
                 calculated_technique_params.tp_cost * technique_scale_table[technique].tp_cost;
         }
-        calculated_technique_params.charge_speed = lowered_charge_speed(level);
+        speed = clamp_nonnegative_int(calculated_technique_params.charge_speed - clamp_nonnegative_int(level - 4));
+        calculated_technique_params.charge_speed = speed;
         calculated_technique_params.mental += calculated_technique_params.mental_per_level * level;
         calculated_technique_params.duration -= (capped / 5) * 5;
         break;
@@ -346,7 +351,8 @@ TechniqueParams *calc_technique_parameters(int technique, s32 level, u16 client)
             calculated_technique_params.tp_cost =
                 calculated_technique_params.tp_cost * technique_scale_table[technique].tp_cost;
         }
-        calculated_technique_params.charge_speed = lowered_charge_speed(level);
+        speed = clamp_nonnegative_int(calculated_technique_params.charge_speed - clamp_nonnegative_int(level - 4));
+        calculated_technique_params.charge_speed = speed;
         calculated_technique_params.mental += calculated_technique_params.mental_per_level * level;
         calculated_technique_params.duration -= (capped / 5) * 5;
         break;
@@ -357,7 +363,8 @@ TechniqueParams *calc_technique_parameters(int technique, s32 level, u16 client)
             calculated_technique_params.tp_cost =
                 calculated_technique_params.tp_cost * technique_scale_table[technique].tp_cost;
         }
-        calculated_technique_params.charge_speed = lowered_charge_speed(level);
+        speed = clamp_nonnegative_int(calculated_technique_params.charge_speed - clamp_nonnegative_int(level - 4));
+        calculated_technique_params.charge_speed = speed;
         calculated_technique_params.mental += calculated_technique_params.mental_per_level * level;
         calculated_technique_params.duration -= (capped / 5) * 5;
         if (level <= 1) {
@@ -370,7 +377,8 @@ TechniqueParams *calc_technique_parameters(int technique, s32 level, u16 client)
             calculated_technique_params.tp_cost =
                 calculated_technique_params.tp_cost * technique_scale_table[technique].tp_cost;
         }
-        calculated_technique_params.charge_speed = lowered_charge_speed(level);
+        speed = clamp_nonnegative_int(calculated_technique_params.charge_speed - clamp_nonnegative_int(level - 4));
+        calculated_technique_params.charge_speed = speed;
         calculated_technique_params.mental += calculated_technique_params.mental_per_level * level;
         calculated_technique_params.duration -= (capped / 10) * 5;
         break;
@@ -380,7 +388,8 @@ TechniqueParams *calc_technique_parameters(int technique, s32 level, u16 client)
             calculated_technique_params.tp_cost =
                 calculated_technique_params.tp_cost * technique_scale_table[technique].tp_cost;
         }
-        calculated_technique_params.charge_speed = lowered_charge_speed(level);
+        speed = clamp_nonnegative_int(calculated_technique_params.charge_speed - clamp_nonnegative_int(level - 4));
+        calculated_technique_params.charge_speed = speed;
         calculated_technique_params.mental += calculated_technique_params.mental_per_level * level;
         calculated_technique_params.duration -= (capped / 10) * 5;
         break;
@@ -391,7 +400,8 @@ TechniqueParams *calc_technique_parameters(int technique, s32 level, u16 client)
             calculated_technique_params.tp_cost =
                 calculated_technique_params.tp_cost * technique_scale_table[technique].tp_cost;
         }
-        calculated_technique_params.charge_speed = lowered_charge_speed(level);
+        speed = clamp_nonnegative_int(calculated_technique_params.charge_speed - clamp_nonnegative_int(level - 4));
+        calculated_technique_params.charge_speed = speed;
         calculated_technique_params.mental += calculated_technique_params.mental_per_level * level;
         calculated_technique_params.duration -= (capped / 5) * 5;
         if (level <= 1) {
@@ -405,7 +415,8 @@ TechniqueParams *calc_technique_parameters(int technique, s32 level, u16 client)
             calculated_technique_params.tp_cost =
                 calculated_technique_params.tp_cost * technique_scale_table[technique].tp_cost;
         }
-        calculated_technique_params.charge_speed = lowered_charge_speed(level);
+        speed = clamp_nonnegative_int(calculated_technique_params.charge_speed - clamp_nonnegative_int(level - 4));
+        calculated_technique_params.charge_speed = speed;
         calculated_technique_params.mental += calculated_technique_params.mental_per_level * level;
         calculated_technique_params.duration -= (capped / 5) * 5;
         if (level <= 1) {
@@ -419,7 +430,8 @@ TechniqueParams *calc_technique_parameters(int technique, s32 level, u16 client)
             calculated_technique_params.tp_cost =
                 calculated_technique_params.tp_cost * technique_scale_table[technique].tp_cost;
         }
-        calculated_technique_params.charge_speed = lowered_charge_speed(level);
+        speed = clamp_nonnegative_int(calculated_technique_params.charge_speed - clamp_nonnegative_int(level - 4));
+        calculated_technique_params.charge_speed = speed;
         calculated_technique_params.mental += calculated_technique_params.mental_per_level * level;
         calculated_technique_params.duration -= (capped / 5) * 5;
         if (level < 1) {
@@ -432,7 +444,8 @@ TechniqueParams *calc_technique_parameters(int technique, s32 level, u16 client)
             calculated_technique_params.tp_cost =
                 calculated_technique_params.tp_cost * technique_scale_table[technique].tp_cost;
         }
-        calculated_technique_params.charge_speed = lowered_charge_speed(level);
+        speed = clamp_nonnegative_int(calculated_technique_params.charge_speed - clamp_nonnegative_int(level - 4));
+        calculated_technique_params.charge_speed = speed;
         calculated_technique_params.mental += calculated_technique_params.mental_per_level * level;
         calculated_technique_params.duration -= (capped / 5) * 5;
         calculated_technique_params.angle = DEGREES_TO_ANGLE * (calculated_technique_params.angle +

@@ -170,17 +170,9 @@ struct MotionIndexBlock;
 
 // The body runs one motion track (trk[], TBoss6Type2Motion::motion[]); track 0 follows
 // the motion table rows. The code loads both from .sdata2, and CW puts them inside the
-// literal pool at their first user, so they are file constants read through references.
+// literal pool at their first user, so they are file constants whose address the read takes.
 static const s32 motion_track_count = 1;
 static const s32 main_motion_track = 0;
-}
-
-inline const s32 &get_motion_track_count() {
-    return motion_track_count;
-}
-
-inline const s32 &get_main_motion_track() {
-    return main_motion_track;
 }
 
 void TBoss6Type2::clear_harmful_statuses() {}
@@ -199,10 +191,6 @@ void TBoss6Type2::apply_poison_status() {}
 
 TBoss6Type2 *TBoss6Type2::create(Boss6BodySpawnParams *params) {
     return new TBoss6Type2(new TObjControl(tl_04), params);
-}
-
-void copy_move_target(Boss6Type2MoveTarget *dest, Boss6Type2MoveTarget *src) {
-    *dest = *src;
 }
 
 TBoss6Type2::TBoss6Type2(TObject *parent, Boss6BodySpawnParams *params) : TObjEnemy(parent) {
@@ -254,7 +242,7 @@ TBoss6Type2::TBoss6Type2(TObject *parent, Boss6BodySpawnParams *params) : TObjEn
     trail_effect = TBoss6Zanzo::create(this, 7, 15);
     random_factor = 0;
     next_motion = ACTION_IAI_F;
-    copy_move_target(&move_target, const_cast<Boss6Type2MoveTarget *>(&boss6_type2_zero_vec));
+    move_target = boss6_type2_zero_vec;
     move_target.heading = rotation.y;
     VecCopy(&move_target.position, &position);
     action_flags = 0;
@@ -761,22 +749,13 @@ void TBoss6Type2::set_action_state(s32 action) {
     }
 }
 
-MotionIndexBlock *TBoss6Type2::copy_block(MotionIndexBlock *d, const MotionIndexBlock *s) {
-    *d = *s;
-    return d;
-}
-
-void TBoss6Type2MotionTrack::copy_from(TBoss6Type2MotionTrack *src) {
-    *this = *src;
-}
-
 void TBoss6Type2::init_motion_entries() {
     s32 i;
-    copy_block(&motion_state, &boss6_type2_zero_motion_block);
-    for (i = 0; i < get_motion_track_count(); i++) {
+    motion_state = boss6_type2_zero_motion_block;
+    for (i = 0; i < *(const s32 *)&motion_track_count; i++) {
         TBoss6Type2MotionTrack *e = &motion_state.motion_tracks[i];
         NJS_MOTION *motion;
-        e->copy_from((TBoss6Type2MotionTrack *)&boss6_type2_motion_entry_transform);
+        *e = boss6_type2_motion_entry_transform;
         motion = get_bml_motion(archive, motion_table[0].motion[i]);
         e->prev_motion = motion;
         e->motion = motion;
@@ -790,8 +769,8 @@ void TBoss6Type2::update_motion_tracks() {
     f32 n;
     f32 lim;
 
-    for (i = 0; i < get_motion_track_count(); i++) {
-        if (i != get_main_motion_track()) {
+    for (i = 0; i < *(const s32 *)&motion_track_count; i++) {
+        if (i != *(const s32 *)&main_motion_track) {
             e = &motion_state.motion_tracks[i];
             n = (f32)e->motion->nbFrame;
             e->frame += e->speed;
@@ -805,7 +784,7 @@ void TBoss6Type2::update_motion_tracks() {
             }
         }
     }
-    e = &motion_state.motion_tracks[get_main_motion_track()];
+    e = &motion_state.motion_tracks[*(const s32 *)&main_motion_track];
     n = (f32)e->motion->nbFrame;
     e->frame += e->speed;
     switch (motion_state.motion_mode) {
@@ -838,7 +817,8 @@ void TBoss6Type2::change_motion(s32 motion) {
         motion_state.motion_index = motion;
         ent = &TBoss6Type2::motion_table[motion];
         motion_state.motion_mode = ent->mode;
-        for (i = 0; i < get_motion_track_count(); i++) {
+        const s32 &count = motion_track_count;
+        for (i = 0; i < count; i++) {
             TBoss6Type2MotionTrack *e = &motion_state.motion_tracks[i];
             NJS_MOTION *next = get_bml_motion(archive, ent->motion[i]);
             e->blend = e->blend_step;
@@ -1460,7 +1440,7 @@ void TBoss6Type2::create_mags(f32) {
     VecCopy(&params.origin, &position);
     params.origin.y += 150.0f;
     params.rotation_y = rotation.y;
-    copy_set_entry(&params.placement, plot_falz->get_set_entry());
+    params.placement = *plot_falz->get_set_entry();
     params.placement.room = 1;
     VecCopy(&params.placement.position, &params.origin);
     params.flags = target_attribute_mask;
@@ -2073,24 +2053,20 @@ s32 TBoss6Type2::grab_player(u16 client_id) {
     }
     possessed_client = client_id;
     grab_appearance = &player->appearance;
-    copy_texlist(&saved_look.body_textures, &player->body_textures.list);
-    copy_texlist(&saved_look.head_textures, &player->head_textures.list);
-    copy_texlist(&saved_look.attachment_textures, &player->attachment_textures.list);
+    saved_look.body_textures = player->body_textures.list;
+    saved_look.head_textures = player->head_textures.list;
+    saved_look.attachment_textures = player->attachment_textures.list;
     saved_look.model = player->model;
     saved_look.head_model = player->head_model;
     saved_look.hair_model = player->hair_model;
     saved_look.attachment_model = player->attachment_model;
-    copy_texlist(&player->body_textures.list, grab_texlists[0]);
-    copy_texlist(&player->attachment_textures.list, grab_texlists[1]);
+    player->body_textures.list = *grab_texlists[0];
+    player->attachment_textures.list = *grab_texlists[1];
     player->model = grab_models[0];
     player->head_model = NULL;
     player->hair_model = NULL;
     player->attachment_model = grab_models[1];
     return 1;
-}
-
-void copy_texlist(NJS_TEXLIST *dst, NJS_TEXLIST *src) {
-    *dst = *src;
 }
 
 void TBoss6Type2::restore_target_player_state() {
@@ -2102,8 +2078,8 @@ void TBoss6Type2::restore_target_player_state() {
             reset_fish_fields();
             return;
         }
-        copy_texlist(&player->body_textures.list, &saved_look.body_textures);
-        copy_texlist(&player->attachment_textures.list, &saved_look.attachment_textures);
+        player->body_textures.list = saved_look.body_textures;
+        player->attachment_textures.list = saved_look.attachment_textures;
         player->model = saved_look.model;
         player->head_model = saved_look.head_model;
         player->hair_model = saved_look.hair_model;

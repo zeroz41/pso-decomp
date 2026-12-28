@@ -161,7 +161,7 @@ void TTecRaBarta::play_cast_sound() {
 
 void TTecRaBarta::calc_parameters() {
     TechniqueParams *scaled = calc_technique_parameters(TECHNIQUE_RABARTA, level, NO_ENTITY_ID);
-    params.copy(scaled);
+    params = *scaled;
     if (level >= 15 && !is_technique_ready()) {
         params.power = tech_high_level_linear_power_table[TECHNIQUE_RABARTA].base +
                        tech_high_level_linear_power_table[TECHNIQUE_RABARTA].per_level * level;

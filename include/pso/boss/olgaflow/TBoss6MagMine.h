@@ -10,7 +10,7 @@ struct BmlResource;
 class TParticleCtrl;
 struct TObjPlayer;
 
-// What spawn_mag_mine_at hands create: the mag mine's placement (copied by copy_set_entry)
+// What spawn_mag_mine_at hands create: the mag mine's placement (a copy)
 // followed by where the mine starts and where it lands.
 struct Boss6MagMineSetData {
     EnemyPlacement placement;

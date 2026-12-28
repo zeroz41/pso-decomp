@@ -564,7 +564,7 @@ void TBoss6PlotFalz::spawn_type2() {
     if (type2_instance == NULL) {
         params.owner = this;
         params.variant = spawn_variant;
-        copy_set_entry(&params.set_entry, &set_entry);
+        params.set_entry = set_entry;
         params.set_entry.room = 1;
         params.set_entry.enemy_index = set_index + 0x1FF;
         params.set_entry.id = entity_id + 0x1FF;
@@ -577,7 +577,7 @@ void TBoss6PlotFalz::spawn_type1() {
     if (type1_instance == NULL) {
         params.owner = this;
         params.variant = spawn_variant;
-        copy_set_entry(&params.set_entry, &set_entry);
+        params.set_entry = set_entry;
         params.set_entry.enemy_index = set_index + 512;
         params.set_entry.id = entity_id + 512;
         type1_instance = TBoss6Type1::create(&params);
@@ -938,7 +938,7 @@ TBoss6PlotFalz::TBoss6PlotFalz(TObject *parent, EnemyPlacement *set_data) : TObj
     reset_child_ids();
     instance = this;
     apply_set_data(set_data);
-    copy_set_entry(&set_entry, set_data);
+    set_entry = *set_data;
     set_entry.child_count = 0;
     if (exchange_object_state(&record, 1) != 0) {
         record.flags = 0;

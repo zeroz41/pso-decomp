@@ -36,7 +36,7 @@ const char *TBoss6SwordShot::name = TBoss6SwordShot::class_name_string;
 
 // The wave's rock bitmap has 256 bit slots (Boss6WaveArcMask::angle_to_bit maps an angle to one); a range that wraps
 // is unwrapped by one bitmap length. The code loads it from .sdata2 ahead of run_task's float literals: a file
-// constant read through an inlined reference, emitted at its first user (the TBoss6Type2.cpp form).
+// constant whose address the read takes, emitted at its first user (the TBoss6Type2.cpp form).
 static const s32 wave_bit_count = 256;
 
 void Boss6WaveArcMask::clear_all() {
@@ -143,10 +143,6 @@ void TBoss6SwordWave::run_task() {
 
 void TBoss6SwordWave::render() {}
 
-inline const s32 &get_wave_bit_count() {
-    return wave_bit_count;
-}
-
 void TBoss6SwordWave::break_rocks_in_wave() {
     Vec rock;
     Vec offset;
@@ -196,7 +192,8 @@ void TBoss6SwordWave::break_rocks_in_wave() {
         lo = arcs.angle_to_bit(angle_a);
         hi = arcs.angle_to_bit(angle_b);
         if (hi < lo) {
-            hi += get_wave_bit_count();
+            const s32 &bits = wave_bit_count;
+            hi += bits;
         }
         for (; lo <= hi; lo++) {
             arcs.clear_bit(lo);

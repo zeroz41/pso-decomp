@@ -189,7 +189,7 @@ void TBoss4DarkFalz::update_intro_demo() {
 void TBoss4DarkFalz::spawn_type1() {
     TBoss4FormSetData set_data;
     set_data.owner = this;
-    copy_set_entry(&set_data.entry, &dark_falz_set_entry);
+    set_data.entry = dark_falz_set_entry;
     set_data.entry.room = 1;
     set_data.entry.enemy_index = set_index + 512;
     set_data.entry.id = entity_id + 512;
@@ -235,7 +235,7 @@ void TBoss4DarkFalz::update_spawn_type2_countdown() {
     state_timer = state_timer - 1;
     if (state_timer < 0) {
         set_data.owner = this;
-        copy_set_entry(&set_data.entry, &dark_falz_set_entry);
+        set_data.entry = dark_falz_set_entry;
         set_data.entry.room = 1;
         set_data.entry.enemy_index = set_index + 0x1FF;
         set_data.entry.id = entity_id + 0x1FF;
@@ -374,7 +374,7 @@ void TBoss4DarkFalz::update_demo_warp3() {
     if (timer <= 0) {
         set_story_flag_or_send_quest_flag(STORY_FLAG_DARK_FALZ_THIRD_FORM_APPEARED);
         set_data.owner = this;
-        copy_set_entry(&set_data.entry, &dark_falz_set_entry);
+        set_data.entry = dark_falz_set_entry;
         set_data.entry.room = 2;
         set_data.entry.enemy_index = set_index + 510;
         set_data.entry.id = entity_id + 510;

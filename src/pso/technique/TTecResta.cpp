@@ -65,7 +65,7 @@ TTecResta::TTecResta(TObjBase *owner, Vec *pos, TargetCursorList *target_list, s
     TObjColli *t;
     m_name = class_name;
     use_targets = 1;
-    copy_technique_target_list(&targets, target_list);
+    targets = *target_list;
     init_parameters();
     t = target;
     if (t != NULL) {
@@ -188,7 +188,7 @@ void TTecRestaEff::run_task() {
 
 void TTecResta::init_parameters() {
     TechniqueParams *res = calc_technique_parameters(TECHNIQUE_RESTA, level, NO_ENTITY_ID);
-    params.copy(res);
+    params = *res;
     params.power += (f32)(params.power_per_level * level);
     if (is_technique_ready()) {
         params.power *= technique_scale_table[TECHNIQUE_RESTA].power;

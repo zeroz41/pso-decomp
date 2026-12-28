@@ -59,7 +59,7 @@ TTecZarua::TTecZarua(TObjBase *source, Vec *pos, TargetCursorList *list, s32 lev
     s32 r;
     m_name = name;
     has_targets = 1;
-    copy_technique_target_list(&targets, list);
+    targets = *list;
     calc_range();
     VecCopy(&position, pos);
     if (collidable != NULL) {
@@ -128,7 +128,7 @@ void TTecZarua::apply_to_target(TObjAction *target) {
 
 void TTecZarua::calc_range() {
     TechniqueParams *params = calc_technique_parameters(TECHNIQUE_ZALURE, this->level, NO_ENTITY_ID);
-    this->params.copy(params);
+    this->params = *params;
     this->params.power = (f32)(this->params.power_per_level * this->level);
 }
 

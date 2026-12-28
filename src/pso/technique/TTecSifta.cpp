@@ -44,7 +44,7 @@ TTecSifta::TTecSifta(TObjBase *owner, Vec *pos, TargetCursorList *target_list, s
     TObjColli *t;
     m_name = class_name;
     use_targets = 1;
-    copy_technique_target_list(&targets, target_list);
+    targets = *target_list;
     update_effect_params();
     t = target;
     if (t != NULL) {
@@ -114,7 +114,7 @@ void TTecSifta::create_instance(TObjBase *source, Vec *origin, TargetCursorList 
 
 void TTecSifta::update_effect_params() {
     TechniqueParams *res = calc_technique_parameters(TECHNIQUE_SHIFTA, this->level, NO_ENTITY_ID);
-    params.copy(res);
+    params = *res;
     this->params.power = (f32)(this->params.power_per_level * this->level);
 }
 

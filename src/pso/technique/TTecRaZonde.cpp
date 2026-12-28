@@ -206,7 +206,7 @@ void TTecRaZonde::apply_to_target(TObjAction *target) {
 
 void TTecRaZonde::calc_damage() {
     TechniqueParams *scaled = calc_technique_parameters(TECHNIQUE_RAZONDE, level, NO_ENTITY_ID);
-    params.copy(scaled);
+    params = *scaled;
     if (level >= 15 && !is_technique_ready()) {
         params.power = (f32)(tech_high_level_linear_power_table[TECHNIQUE_RAZONDE].base +
                              tech_high_level_linear_power_table[TECHNIQUE_RAZONDE].per_level * level);

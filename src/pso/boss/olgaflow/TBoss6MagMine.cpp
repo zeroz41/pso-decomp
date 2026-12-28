@@ -63,7 +63,7 @@ void TBoss6MagMine::spawn_mag_mine_at(const Vec *origin, const Vec *destination)
     if (boss == NULL || boss->get_scene_state() != TBoss6PlotFalz::STATE_VS_TYPE2) {
         return;
     }
-    copy_set_entry(&set_data.placement, boss->get_set_entry());
+    set_data.placement = *boss->get_set_entry();
     VecCopy(&set_data.origin, origin);
     VecCopy(&set_data.destination, destination);
     set_data.placement.room = 1;

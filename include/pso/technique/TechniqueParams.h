@@ -31,8 +31,6 @@ struct TechniqueParams {
     s16 range_step;      // added to range per level above 4 or per 5 levels
     s16 mental_per_level;
     s16 angle_step; // added to angle per 5 levels, before the DEGREES_TO_ANGLE scaling
-
-    void copy(TechniqueParams *src);
 };
 
 // Per technique: the factors applied to a cast's power and to tp_cost while

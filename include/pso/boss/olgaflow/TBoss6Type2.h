@@ -43,7 +43,6 @@ struct TBoss6Type2MotionTrack {
     f32 blend_step;
     NJS_MOTION *prev_motion;
     f32 prev_frame;
-    void copy_from(TBoss6Type2MotionTrack *src);
 };
 
 // A head joint aim_toward_point turns: render adds aim_angle to the node's rest angle.
@@ -54,7 +53,7 @@ struct TBoss6Type2Joint {
 };
 
 // The body's motion: its TBoss6Type2__motion_table row, that row's mode and the tracks it plays.
-// init_motion_entries clears it with copy_block.
+// init_motion_entries clears it by assigning the zero block.
 struct MotionIndexBlock {
     s32 motion_index;
     s32 motion_mode;
@@ -81,8 +80,6 @@ struct Boss6PlayerLook {
     NJS_OBJECT *hair_model;
     NJS_OBJECT *attachment_model;
 };
-
-void copy_texlist(NJS_TEXLIST *dst, NJS_TEXLIST *src);
 
 struct Boss6BodySpawnParams;
 
@@ -392,7 +389,6 @@ struct TBoss6Type2 : public TObjEnemy {
     void act_niramu();
     void update_info_stat();
     void act_wait();
-    static MotionIndexBlock *copy_block(MotionIndexBlock *d, const MotionIndexBlock *s);
     void pick_walk_target(Boss6GridBytes *grid);
     void change_motion(s32 motion);
     void spawn_sword_wave();

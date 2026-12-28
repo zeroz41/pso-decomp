@@ -29,17 +29,9 @@ void send_6xAD_olga_flow_subordinate_boss_actions(u8 *actions) {
 }
 
 // The two packet flag bits are loaded from .sdata2 ahead of the function's float literals: file constants
-// read through inlined references, emitted at their first user (the TBoss6Type2.cpp form).
+// whose address the read takes, emitted at their first user (the TBoss6Type2.cpp form).
 static const u8 random_action_flag = 0x40;
 static const u8 forced_action_flag = 0x20;
-
-inline const u8 &get_random_action_flag() {
-    return random_action_flag;
-}
-
-inline const u8 &get_forced_action_flag() {
-    return forced_action_flag;
-}
 
 void send_subordinate_actions(s32 kind, const s32 *ids, s32 n, s32 force) {
     u8 actions[64];
@@ -50,10 +42,12 @@ void send_subordinate_actions(s32 kind, const s32 *ids, s32 n, s32 force) {
         s32 off = ids[i] + 7;
         u8 flags = 0;
         if ((1.0f / 32768.0f) * (f32)rand() > 0.5f) {
-            flags = get_random_action_flag();
+            const u8 &random = random_action_flag;
+            flags = random;
         }
         if (force != 0 || (1.0f / 32768.0f) * (f32)rand() < 0.25f) {
-            flags |= get_forced_action_flag();
+            const u8 &forced = forced_action_flag;
+            flags |= forced;
         }
         actions[off] = flags | (s8)kind;
     }

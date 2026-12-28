@@ -1038,7 +1038,7 @@ void TBoss4Type1::update_spawn_uro() {
     Vec *s = &node_positions[turn][1];
     s32 t = state_timer;
     if (t < 262 && (t & 0x1F) == 0 && uro_count < uro_limit) {
-        copy_set_entry(&p.entry, &dark_falz_set_entry);
+        p.entry = dark_falz_set_entry;
         if (owner->alloc_child_ids(&p.entry.enemy_index, &p.entry.id) != 0) {
             p.owner = owner;
             p.entry.room = 1;

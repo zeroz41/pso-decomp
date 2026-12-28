@@ -859,8 +859,8 @@ void TObjDFYutai::render() {
     if (p == NULL || !is_player_in_boss_area(player_id)) {
         return;
     }
-    s = yutai_scale_range.lerp(t);
-    w = yutai_weight_range.lerp(t);
+    s = FUSED_MUL_ADD(yutai_scale_range.max - yutai_scale_range.min, t, yutai_scale_range.min);
+    w = FUSED_MUL_ADD(yutai_weight_range.max - yutai_weight_range.min, t, yutai_weight_range.min);
     VecCopy(&v, &p->position);
     v.y += __fmadds(t, yutai_height_range.max - yutai_height_range.min, yutai_height_range.min);
     push_matrix();

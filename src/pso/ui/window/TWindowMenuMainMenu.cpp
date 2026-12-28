@@ -422,24 +422,12 @@ int TWindowMenuMainMenu::get_selected_item_type() {
     return p->icon;
 }
 
-void TMainMenuEntry::copy_color_entry(TMainMenuEntry *src) {
-    position = src->position;
-    fade = src->fade;
-    icon = src->icon;
-    kind = src->kind;
-    flags = src->flags;
-    tween = src->tween;
-    b5 = src->b5;
-    b6 = src->b6;
-    b7 = src->b7;
-}
-
 void TWindowMenuMainMenu::park_selection() {
     TMainMenuEntry buf;
     NJS_POINT2 row;
     s32 i;
     TMainMenuEntry *slot;
-    buf.copy_color_entry(slots[selected_slot]);
+    buf = *slots[selected_slot];
     for (i = 0; i < ARRAY_COUNT(slots); i++) {
         if (slots[i] != NULL) {
             slots[i]->init_color();
@@ -448,7 +436,7 @@ void TWindowMenuMainMenu::park_selection() {
     }
     get_row_position(&row, parked_row_count);
     slot = find_free_slot();
-    slot->copy_color_entry(&buf);
+    *slot = buf;
     slot->set_row_target(&row);
     slot->kind = MAIN_MENU_ENTRY_KIND_PARKED;
     state_flags |= 4;

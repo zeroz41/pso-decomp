@@ -26,9 +26,9 @@ void capture_boss6_player_snapshots() {
         snapshot->active = 0;
         player = get_player_by_client_id(i);
         if (player != NULL && TBoss6PlotFalz::is_in_olga_flow_area(player)) {
-            copy_texlist(&snapshot->look.body_textures, &player->body_textures.list);
-            copy_texlist(&snapshot->look.head_textures, &player->head_textures.list);
-            copy_texlist(&snapshot->look.attachment_textures, &player->attachment_textures.list);
+            snapshot->look.body_textures = player->body_textures.list;
+            snapshot->look.head_textures = player->head_textures.list;
+            snapshot->look.attachment_textures = player->attachment_textures.list;
             snapshot->look.model = player->model;
             snapshot->look.head_model = player->head_model;
             snapshot->look.hair_model = player->hair_model;
@@ -48,9 +48,9 @@ void restore_boss6_player_snapshot(TObjPlayer *player) {
         if (snapshot->active != 0) {
             snapshot->active = 0;
             if (TBoss6PlotFalz::is_in_olga_flow_area(player)) {
-                copy_texlist(&player->body_textures.list, &snapshot->look.body_textures);
-                copy_texlist(&player->head_textures.list, &snapshot->look.head_textures);
-                copy_texlist(&player->attachment_textures.list, &snapshot->look.attachment_textures);
+                player->body_textures.list = snapshot->look.body_textures;
+                player->head_textures.list = snapshot->look.head_textures;
+                player->attachment_textures.list = snapshot->look.attachment_textures;
                 player->model = snapshot->look.model;
                 player->head_model = snapshot->look.head_model;
                 player->hair_model = snapshot->look.hair_model;

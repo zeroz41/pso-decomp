@@ -43,7 +43,6 @@ struct TMainMenuEntry {
     void init_row_entry(NJS_POINT2 *row, s8 icon, s8 fade);
     void update_item_tween();
     void init_color();
-    void copy_color_entry(TMainMenuEntry *src);
 };
 
 LAYOUT_ASSERT(TMainMenuEntry_size, sizeof(TMainMenuEntry) == 0x18);

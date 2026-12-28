@@ -114,7 +114,7 @@ void TTecFoie::spawn_miss_effect() {
 
 void TTecFoie::init_projectile_params() {
     TechniqueParams *scaled = calc_technique_parameters(TECHNIQUE_FOIE, level, NO_ENTITY_ID);
-    params.copy(scaled);
+    params = *scaled;
     if (level >= 15 && !is_technique_ready()) {
         params.power = (f32)(tech_high_level_linear_power_table[TECHNIQUE_FOIE].base +
                              tech_high_level_linear_power_table[TECHNIQUE_FOIE].per_level * level);

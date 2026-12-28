@@ -609,7 +609,7 @@ void TBoss4Type2::spawn_bishi_around_players() {
     s32 i;
     s32 j;
     TObjPlayer *pl;
-    copy_set_entry(&b.entry, &dark_falz_set_entry);
+    b.entry = dark_falz_set_entry;
     b.owner = owner;
     b.entry.room = 1;
     for (i = 0; i < registered_player_count; i++) {

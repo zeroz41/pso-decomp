@@ -94,22 +94,6 @@ static BreakUpParamRow death_breakup_params = { 20, 0.06f, 3.0f, 0.9f, 0.2f, 0.5
 static BreakUpParamRow part_breakup_params = { 20, 0.06f, 1.5f, 0.9f, 0.12f, 0.55f, 0.5f };
 static s16 part_breakup_node_ids[5] = { 2, 0x12, 0x32, 0x22, 0x29 };
 
-static inline f32 max_f32(f32 a, f32 b) {
-    return (a > b) ? a : b;
-}
-
-static inline f32 min_f32(f32 a, f32 b) {
-    return (a < b) ? a : b;
-}
-
-static inline s32 max_s32(s32 a, s32 b) {
-    return (a > b) ? a : b;
-}
-
-static inline s32 min_s32(s32 a, s32 b) {
-    return (a < b) ? a : b;
-}
-
 static u8 lbl_804FF008[40];
 static s16 wave_delays[3];
 static TBreakUpMdlInfo *breakup_models[5];
@@ -696,7 +680,8 @@ void TBoss3VoloptP02::update_front_attack() {
     if (behavior_flags & BEHAVIOR_FLAG_PART_A_BROKEN) {
         next_action = MODE_IDLE;
     }
-    duration = max_s32(get_int_param(4) + 120, 10);
+    duration = get_int_param(4) + 120;
+    duration = MAX(duration, 10);
     target = get_player_by_client_id(targetId);
     switch ((s32)state) {
     case STATE_ENTER:
@@ -963,7 +948,8 @@ void TBoss3VoloptP02::update_pillar_heal_state() {
             play_sound_effect(0x4003A80B, &position, 0, 0);
         }
         t = 0.083333336f * (this->frame - 18.0f);
-        f = min_f32(max_f32(t, 0.0f), 1.0f);
+        f = MAX(t, 0.0f);
+        f = MIN(f, 1.0f);
         node_27_color[7] = (s8)(255.0f * f);
         if (this->frame >= 38.0f) {
             Vec out;
@@ -989,7 +975,7 @@ void TBoss3VoloptP02::update_pillar_heal_state() {
             }
             n = get_int_param(3) / 5;
             create_boss_health_font(&body_center, (s32)0xFF00FF00, 30, "HP", n);
-            hp = min_s32(hp + n, hpmax);
+            hp = MIN(hp + n, hpmax);
             for (s32 i = 0; i < ARRAY_COUNT(part_hp); i++) {
                 if (part_hp[i] > 0) {
                     s32 v = part_hp[i] + n;
@@ -1001,7 +987,7 @@ void TBoss3VoloptP02::update_pillar_heal_state() {
                 }
             }
             timer = 60;
-            hp = min_s32(hp + 10, hpmax);
+            hp = MIN(hp + 10, hpmax);
             heal_emitter = (TObject *)create_particle_emitter(&position, 418);
             state = PILLAR_HEAL_STEP_HEAL;
             play_sound_effect(0x4002AB0E, &position, 0, 0);

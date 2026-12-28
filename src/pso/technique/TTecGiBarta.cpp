@@ -168,7 +168,7 @@ void TTecGiBarta::apply_to_target(TObjAction *target) {
 
 void TTecGiBarta::calc_params() {
     TechniqueParams *scaled = calc_technique_parameters(TECHNIQUE_GIBARTA, level, NO_ENTITY_ID);
-    params.copy(scaled);
+    params = *scaled;
     if (level >= 15 && !is_technique_ready()) {
         params.power = (f32)(tech_high_level_linear_power_table[TECHNIQUE_GIBARTA].base +
                              tech_high_level_linear_power_table[TECHNIQUE_GIBARTA].per_level * level);

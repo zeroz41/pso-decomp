@@ -38,7 +38,7 @@ TBoss8DragonLeaderPart::TBoss8DragonLeaderPart(TObject *object, EnemyPlacement *
     if (boss8_dragon_leader_part == NULL) {
         boss8_dragon_leader_part = this;
     }
-    copy_set_entry(&this->set_entry, set_data);
+    this->set_entry = *set_data;
 }
 
 TBoss8DragonLeaderPart::~TBoss8DragonLeaderPart() {
@@ -55,7 +55,7 @@ s32 TBoss8DragonLeaderPart::setup_attack_slot(Vec *pos, s32 angle, s32 index, En
     if ((index < 0) || (index > 5)) {
         return 0;
     }
-    copy_set_entry(dst, &this->set_entry);
+    *dst = this->set_entry;
     dst->enemy_index = this->get_part_set_index(index);
     dst->child_count = 0;
     dst->id = this->get_part_entity_id(index);

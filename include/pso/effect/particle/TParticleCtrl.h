@@ -137,13 +137,9 @@ void toggle_particle_effect();
 void set_copy_clear_color_argb(u32 argb, s32, s32);
 
 // Colour channel scaled by the fade alpha; nothing below zero, at most alpha.
-inline f32 fade_particle_channel(f32 c, f32 alpha) {
-    return (c < 0.0f) ? 0.0f : alpha * ((c < 1.0f) ? c : 1.0f);
-}
+#define FADE_PARTICLE_CHANNEL(c, alpha) (((c) < 0.0f) ? 0.0f : (alpha) * (((c) < 1.0f) ? (c) : 1.0f))
 
 // Colour channel limited to 0..1.
-inline f32 clamp_particle_channel(f32 c) {
-    return (c < 0.0f) ? 0.0f : ((c < 1.0f) ? c : 1.0f);
-}
+#define CLAMP_PARTICLE_CHANNEL(c) (((c) < 0.0f) ? 0.0f : (((c) < 1.0f) ? (c) : 1.0f))
 
 #endif

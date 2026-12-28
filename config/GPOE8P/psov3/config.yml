@@ -432,7 +432,6 @@ force_active:
   - update_collision_bodies__11TBoss6Type2Fv
   - change_motion__11TBoss6Type2Fl
   - pick_walk_target__11TBoss6Type2FP14Boss6GridBytes
-  - copy_move_target__FP20Boss6Type2MoveTargetP20Boss6Type2MoveTarget
   - clear_particle_emitters__9TBoss6MagFv
   - apply_direction_sign__9TBoss6MagFl
   - copy_mag_ramp__FP13TBoss6MagRampP13TBoss6MagRamp
@@ -5067,7 +5066,6 @@ force_active:
   - copy__15DepthAlphaStateFP15DepthAlphaState
   - copy__13ActionPaletteFP13ActionPalette
   - copy__14MovieFrameInfoFP14MovieFrameInfo
-  - copy__23Boss5GryphonMotionEntryFP23Boss5GryphonMotionEntry
   - set_battle_param_stats__FlP12player_stats
   - set_battle_param_attack__FlP12AttackParams
   - copy_and_flush_texture__16TEffIndirectCtrlFPUc
@@ -5127,7 +5125,6 @@ force_active:
   - __as__13TradeItemListFRC13TradeItemList
   - copy_from__18TargetCursorRecordFP18TargetCursorRecord
   - copy__19NpcPlayerViewTargetFP19NpcPlayerViewTarget
-  - copy_from__22TBoss6Type2MotionTrackFP22TBoss6Type2MotionTrack
   - copy_target__13NpcPlayerViewFP19NpcPlayerViewTargetP19NpcPlayerViewTarget
   - __as__20UdpSocketEventRecordFRC20UdpSocketEventRecord
   - __as__15TBoss6MagMotionFRC15TBoss6MagMotion

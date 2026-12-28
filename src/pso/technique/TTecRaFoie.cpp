@@ -62,7 +62,7 @@ TTecRaFoie::TTecRaFoie(TObjBase *source, Vec *origin, TargetCursorList *list, s3
     m_name = TTecRaFoie_class_name;
     calc_area_parameters();
     bursts_in_place = 0;
-    copy_technique_target_list(&m_targets, list);
+    m_targets = *list;
     if (this->source != NULL) {
         sourceId = this->source->get_entity_id();
     }
@@ -303,7 +303,7 @@ void TTecRaFoieEff::render() {
 
 void TTecRaFoie::calc_area_parameters() {
     TechniqueParams *scaled = calc_technique_parameters(TECHNIQUE_RAFOIE, level, NO_ENTITY_ID);
-    params.copy(scaled);
+    params = *scaled;
     if (level >= 15 && !is_technique_ready()) {
         params.power = (f32)(tech_high_level_linear_power_table[TECHNIQUE_RAFOIE].base +
                              tech_high_level_linear_power_table[TECHNIQUE_RAFOIE].per_level * level);

@@ -102,9 +102,9 @@ void TTecShoot::dispatch_technique_contact(s32) {
 TTecReverser::TTecReverser(TObjBase *owner, Vec *origin, TargetCursorList *targets, s32 level)
     : TTecBomb(owner, origin, level) {
     this->m_name = TTecReverser_class_name;
-    this->params.copy(&technique_param_table[TECHNIQUE_REVERSER]);
+    this->params = technique_param_table[TECHNIQUE_REVERSER];
     this->apply_params(&this->params, level);
-    copy_technique_target_list(&this->targets, targets);
+    this->targets = *targets;
     play_sound_effect(0x4002A812, &position, 0, 0);
     if (this->source != NULL) {
         this->sourceId = this->source->get_entity_id();

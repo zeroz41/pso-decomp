@@ -281,7 +281,7 @@ TBoss4DarkFalz::TBoss4DarkFalz(TObject *parent, EnemyPlacement *set_data) : TObj
     }
     dark_falz_controller_instance = this;
     apply_set_data(set_data);
-    copy_set_entry(&dark_falz_set_entry, set_data);
+    dark_falz_set_entry = *set_data;
     dark_falz_set_entry.child_count = 0;
     clear_lobby_object_state();
     VecCopy(&prev_position, VecCopy(&home_position, VecCopy(&center, &position)));
@@ -538,11 +538,6 @@ void TBoss4DarkFalz::spawn_defeat_effects() {
     }
 }
 
-EnemyPlacement *copy_set_entry(EnemyPlacement *dst, const EnemyPlacement *src) {
-    *dst = *src;
-    return dst;
-}
-
 void TBoss4DarkFalz::spawn_zako_rings() {
     TBoss4ZakoSetData p;
     f32 r;
@@ -555,7 +550,7 @@ void TBoss4DarkFalz::spawn_zako_rings() {
     p.owner = this;
     r = 28.571428f;
     dr = 57.142857f;
-    copy_set_entry(&p.entry, &dark_falz_set_entry);
+    p.entry = dark_falz_set_entry;
     p.entry.room = 1;
     if (game_difficulty_selection == DIFFICULTY_ULTIMATE) {
         r *= 1.25f;

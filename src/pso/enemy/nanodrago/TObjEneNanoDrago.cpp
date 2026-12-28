@@ -78,17 +78,6 @@ LAYOUT_ASSERT(NanoDrago_t_offset, offsetof(TObjEneNanoDrago, wanderDistance) == 
 LAYOUT_ASSERT(NanoDrago_speed_offset, offsetof(TObjEneNanoDrago, speed) == 0x3d8);
 LAYOUT_ASSERT(NanoDrago_toggle_offset, offsetof(TObjEneNanoDrago, alternateBeam) == 0x3e0);
 
-inline f32 max_float(f32 a, f32 b) {
-    if (a > b) {
-        return a;
-    }
-    return b;
-}
-
-inline f32 xz_length_squared(Vec *v) {
-    return v->x * v->x + v->z * v->z;
-}
-
 #include "pso/network/TLobby.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/boss/volopt/TBoss3VoloptMonitor.h"
@@ -514,7 +503,7 @@ void TObjEneNanoDrago::update_circling_state() {
         if (target != NULL) {
             Vec d = ((TObjBase *)target)->position;
             subtract_vector(&d, &position);
-            if (xz_length_squared(&d) <= 160000.0f &&
+            if (d.x * d.x + d.z * d.z <= 160000.0f &&
                 angle_difference_abs(-(s32)(RADIANS_TO_ANGLE * atan2_float(d.z, d.x)) + ANGLE_DEGREES(90), rotation.y) <
                     ANGLE_DEGREES(15)) {
                 s32 next;
@@ -950,10 +939,7 @@ void TObjEneNanoDrago::update_dying_state() {
     case DYING_STEP_FALL_FROM_FLIGHT:
         advance_animation();
         apply_actor_gravity(0, 0.0f);
-        {
-            f32 lim = 0.0f;
-            flightHeight = max_float(flightHeight + descentSpeed, lim);
-        }
+        flightHeight = MAX(flightHeight + descentSpeed, 0.0f);
         if (frame >= 30.0f) {
             spawn_particle_effect(&position, 240);
             play_sound_effect(0x40039E22, &position, 0, 0);

@@ -180,7 +180,7 @@ void TTecBarta::create(TObjBase *source, Vec *origin, Vec *aim, s32 level) {
 
 void TTecBarta::init_parameters() {
     TechniqueParams *scaled = calc_technique_parameters(TECHNIQUE_BARTA, level, NO_ENTITY_ID);
-    params.copy(scaled);
+    params = *scaled;
     if (level >= 15 && !is_technique_ready()) {
         params.power = (f32)(tech_high_level_linear_power_table[TECHNIQUE_BARTA].base +
                              tech_high_level_linear_power_table[TECHNIQUE_BARTA].per_level * level);

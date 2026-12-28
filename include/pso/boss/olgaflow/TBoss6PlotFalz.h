@@ -65,7 +65,7 @@ struct TBoss6PlotFalz : public TObjEnemy {
     TBoss4Fade *fade;
     TBoss6Tube *tube; // the warp tube; ensure_tube creates it
     // The placement the constructor was given, kept with child_count cleared; spawn_type1/2
-    // copy it (copy_set_entry) and renumber it for the bodies.
+    // copy it and renumber it for the bodies.
     EnemyPlacement set_entry;
     s32 next_child_index; // added to set_index / entity_id by get_next_point
     s32 state_timer;      // frames in the current plot state

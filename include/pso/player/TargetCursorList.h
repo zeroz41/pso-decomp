@@ -31,6 +31,5 @@ struct TargetCursorList {
 
 void clear_target_cursor_list(TargetCursorList *list);
 // *dst = *src (TTecAnti's TU).
-TargetCursorList *copy_technique_target_list(TargetCursorList *dst, TargetCursorList *src);
 
 #endif

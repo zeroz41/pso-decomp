@@ -11,7 +11,7 @@ class TParticleCtrl;
 struct TBoss6Type1;
 
 // What TBoss6Type1's mine attack (TBoss6Type1::spawn_mines) hands TBoss6Mine::create: the
-// placement copied from the plot's (copy_set_entry), passed to apply_set_data, followed by the
+// placement copied from the plot's, passed to apply_set_data, followed by the
 // mine's own spawn data.
 struct TBoss6MineSetData {
     EnemyPlacement placement;

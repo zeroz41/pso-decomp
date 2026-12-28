@@ -24,7 +24,6 @@ struct Boss6PartMotion {
     f32 blend_step;
     NJS_MOTION *prev_motion;
     f32 prev_frame;
-    void copy_from(const Boss6PartMotion *src);
 };
 struct TBoss6GravBall;
 struct TBoss6Kakusan;
@@ -258,7 +257,6 @@ struct TBoss6Type1 : public TObjEnemy {
     void draw_part_motions();
     void set_motion_set(s32 set);
     void advance_animations();
-    static Boss6Type1MotionState *copy_block(Boss6Type1MotionState *d, const Boss6Type1MotionState *s);
     void render_shadows();
     void do_attack();
     void send_6xA4_action(s32 t, const Boss6Type1AttackTarget *src);
