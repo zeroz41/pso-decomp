@@ -10,7 +10,7 @@
 #include "pso/system/GbaDownloadRuntime.h"
 #include "pso/system/GbaAramCache.h"
 #include "pso/quest/QuestOpcodeHandlers.h"
-#include "pso/ui/frontend/TAdWarningBaseGC.h"
+#include "pso/system/TJoyBootCache.h"
 #include "pso/system/date.h"
 #include "pso/network/TLobby.h"
 #include "pso/render/TDLGraph.h"
@@ -195,8 +195,8 @@ void gba_download_load_from_aram(s32 unused) {
         return;
     }
     if (gba_download_data_buffer != NULL) {
-        TAdWarningBaseGC::load_from_aram_sync(gba_download_data_buffer);
-        gba_download_data_size = TAdWarningBaseGC::get_alloc_size();
+        TJoyBootCache::load_from_aram_sync(gba_download_data_buffer);
+        gba_download_data_size = TJoyBootCache::get_alloc_size();
         return;
     }
     gba_download_data_size = 0;

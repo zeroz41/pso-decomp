@@ -1,20 +1,14 @@
 #include "types.h"
 #include "pso/system/TextGroup.h"
-#include "pso/ui/window/WindowLayoutEntries.h"
 #include "pso/ui/window/TWindowItemString.h"
 #include "fused.h"
 #include "pso/ui/window/TWindowArea.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/ui/window/TextBuilder.h"
 #include "pso/ui/window/TObjBagWarnWin.h"
-#include "pso/ui/window/TWindowAddition.h"
-#include "pso/ui/window/TWindowSubStatusDisp.h"
-#include "pso/ui/window/TWindowDD.h"
-#include "pso/ui/window/TWindowSubComCard.h"
 #include "pso/ui/font/MenuFontGlyphs.h"
 #include "pso/ui/window/TObjResultWin.h"
 #include "pso/ui/window/TWindowRoom.h"
-#include "pso/ui/chat/TWindowSubSymbolChatPartsSet.h"
 #include "pso/ui/window/TWindowBase.h"
 #include "pso/system/vector.h"
 #include "pso/ui/window/WindowLayout.h"
@@ -79,10 +73,3 @@ void TWindowArea::set_count_ratio_text(s32 count, s32 total) {
     this->set_entry_display_value(get_shared_text_buffer());
     count_ratio_value = count;
 }
-
-TWindowAddition::TWindowAddition(WindowDescriptor *descriptor, s16 client, const NJS_POINT2 *position)
-    : TWindowBase(descriptor, client, position) {
-    init_addition(descriptor);
-}
-
-TWindowAddition::~TWindowAddition() {}

@@ -474,6 +474,7 @@ pso/item/TItemTimer.cpp
 pso/item/TItemTimerEvent.cpp
 pso/weapon/TItemWeapon.cpp
 pso/weapon/TItemWpnMachineGun.cpp
+pso/weapon/TItemWpnGuardian.cpp
 pso/effect/item/TItemWpnCardEffect.cpp
 pso/object/container/ContainerIdoChild.cpp
 pso/object/container/TObjContainerIdo.cpp
@@ -692,6 +693,7 @@ pso/player/PlayerBattleScore.cpp
 pso/network/LobbyRuleSettings.cpp
 pso/render/ScreenSpriteDraw.cpp
 pso/render/psoLoadTexture.cpp
+pso/render/TPvrWave.cpp
 pso/quest/QuestFloorDesignation.cpp
 pso/map/FloorMapSelection.cpp
 pso/map/FloorWaveEvents.cpp
@@ -882,6 +884,7 @@ pso/effect/particle/TParticleBehaiv.cpp
 pso/effect/particle/EffectRender.cpp
 pso/effect/particle/ParticleDefinition.cpp
 pso/effect/particle/TEffIndFramePoly.cpp
+pso/effect/TEffIndirectFrameSet.cpp
 pso/effect/photon/TPhotonConcentrate.cpp
 pso/effect/photon/TPhotonEstlla.cpp
 pso/effect/photon/TPhotonFarlla.cpp
@@ -899,6 +902,7 @@ pso/player/TPlayerFootStamp.cpp
 pso/player/ActionPalette.cpp
 pso/effect/particle/TPlyFollowParticleCtrl.cpp
 pso/player/TPlyPhotonChair.cpp
+pso/effect/sprite/TQuadSprite.cpp
 pso/effect/sprite/TQuadSpriteCol.cpp
 pso/effect/sprite/TQuadSpriteNormal.cpp
 pso/effect/sprite/TQuadSpriteScl.cpp
@@ -975,6 +979,7 @@ pso/ui/window/TWindowCondition.cpp
 pso/ui/window/TWindowCost.cpp
 pso/ui/window/TWindowCtrl.cpp
 pso/ui/window/TWindowCtrlMain.cpp
+pso/ui/window/TWindowCtrlPlayer.cpp
 pso/ui/font/TFontSmallLobby.cpp
 pso/ui/window/TWindowBase_Position.cpp
 pso/ui/window/WordSelectLayout.cpp
@@ -1052,6 +1057,7 @@ pso/ui/window/TWindowSubItemList.cpp
 pso/ui/window/TWindowSubLog.cpp
 pso/ui/window/TWindowSubMag.cpp
 pso/ui/window/TWindowSubMagPhoton.cpp
+pso/ui/window/TWindowSubOption.cpp
 pso/ui/window/TWindowSubQuestBoard.cpp
 pso/ui/window/TWindowSubQuestBoardSelect.cpp
 pso/ui/window/TWindowSubShortCut.cpp
@@ -1300,6 +1306,7 @@ pso/player/TPlyCharDataInit.cpp
 pso/player/PlayerCharacterRecord.cpp
 pso/weapon/TItemWeaponCard.cpp
 pso/boss/barbaray/TBoss7BreakUp.cpp
+pso/weapon/TItemWpnBerilKnuckle.cpp
 pso/ui/frontend/EndingSequence.cpp
 pso/weapon/TItemWeaponNug2000Bazooka.cpp
 pso/player/PhotonBlastRequests.cpp
@@ -1436,6 +1443,7 @@ pso/ui/TTitleMenu.cpp
 pso/ui/frontend/TAdTrialModemChkGC.cpp
 ntUtl.cpp
 pso/ui/frontend/TAdVIConfigGC.cpp
+pso/system/TJoyBootCache.cpp
 pso/ui/frontend/TAdWarningBaseGC.cpp
 pso/ui/frontend/TAdYesNoBaseGC.cpp
 pso/quest/challenge/TChallenge4PItemSelect.cpp

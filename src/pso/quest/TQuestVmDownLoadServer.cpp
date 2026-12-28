@@ -55,7 +55,7 @@ TQuestVmDownLoadServer *quest_vm_download_server_instance;
 #include "pso/ui/window/TWindowSubItem.h"
 #include "pso/object/TObjLuker.h"
 #include "pso/ui/frontend/TAdMcSelectGC.h"
-#include "pso/ui/frontend/TAdWarningBaseGC.h"
+#include "pso/system/TJoyBootCache.h"
 #include "pso/ui/window/TShopMessage.h"
 #include <ginja/MemoryMove.h>
 #include "pso/ui/window/TWindowMessagePage.h"
@@ -299,7 +299,7 @@ void TQuestVmDownLoadServer::receive_file_chunk(TRecvDownload &download) {
                 quest_download_window->close();
                 quest_download_window = NULL;
             }
-            TAdWarningBaseGC::create();
+            TJoyBootCache::create();
         }
         break;
     }

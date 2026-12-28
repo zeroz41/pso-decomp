@@ -133,6 +133,15 @@ struct NJS_OBJECT;
 
 #include <stddef.h>
 
+const f32 boss2_water_level = -10.0f;
+const f32 boss2_tunnel_splash_y = -5.0f;
+const f32 boss2_model_scale = 2.0f;
+const f32 breakup_floor_height = 1.15f;
+const f32 boss2_platform_max = 76.0f;
+const f32 boss2_platform_min = -75.0f;
+const f32 boss2_platform_max_z = 76.0f;
+const f32 boss2_platform_min_z = -75.0f;
+
 // The model nodes whose positions derolle_capture_node_points records into node_positions, -1 ended.
 const s32 derolle_position_node_ids[21] = {
     24, 26, 28, 29, 30, 31, 34, 69, 74, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, -1,

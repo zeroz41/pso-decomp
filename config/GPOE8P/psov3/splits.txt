@@ -233,7 +233,7 @@ pso/boss/derolle/TBoss2BreakUp.cpp:
 	.rodata     start:0x804355F0 end:0x80435620
 	.data       start:0x80482090 end:0x804820D8
 	.sbss       start:0x805D4B88 end:0x805D4B98
-	.sdata2     start:0x805D8228 end:0x805D8278
+	.sdata2     start:0x805D8228 end:0x805D8258
 
 pso/boss/derolle/RandomAngle.cpp:
 	.text       start:0x8002EF8C end:0x8002EFE8
@@ -246,7 +246,7 @@ pso/boss/derolle/TBoss2DeRolLe.cpp:
 	.bss        start:0x804FE268 end:0x804FE590
 	.sdata      start:0x805D26A8 end:0x805D26B8
 	.sbss       start:0x805D4B98 end:0x805D4BD0
-	.sdata2     start:0x805D8278 end:0x805D8450
+	.sdata2     start:0x805D8258 end:0x805D8450
 
 pso/boss/derolle/TBoss2Fin.cpp:
 	.text       start:0x800363B4 end:0x80036848
@@ -4521,16 +4521,23 @@ pso/network/TGameProtocol.cpp:
 	.sbss       start:0x805D5E48 end:0x805D5E58
 
 pso/render/psoLoadTexture.cpp:
-	.text       start:0x801E468C end:0x801E4E7C
+	.text       start:0x801E468C end:0x801E4B68
 	.rodata     start:0x80449798 end:0x80449850
-	.data       start:0x804C57E0 end:0x804C57F0
 	.sbss       start:0x805D5E58 end:0x805D5E5C
 	.sdata2     start:0x805DC448 end:0x805DC44C
 
+pso/render/TPvrWave.cpp:
+	.text       start:0x801E4B68 end:0x801E4E7C
+	.data       start:0x804C57E0 end:0x804C57F0
+
+pso/effect/sprite/TQuadSprite.cpp:
+	.text       start:0x801E4E7C end:0x801E4FF0
+	.data       start:0x804C57F0 end:0x804C5808
+
 pso/effect/sprite/TQuadSpriteCol.cpp:
-	.text       start:0x801E4E7C end:0x801E5330
+	.text       start:0x801E4FF0 end:0x801E5330
 	.rodata     start:0x80449850 end:0x80449860
-	.data       start:0x804C57F0 end:0x804C5820
+	.data       start:0x804C5808 end:0x804C5820
 	.sdata      start:0x805D3598 end:0x805D35A0
 	.sdata2     start:0x805DC450 end:0x805DC458
 
@@ -5314,15 +5321,16 @@ pso/ui/window/TWindowActionPalette.cpp:
 	.sdata2     start:0x805DCA10 end:0x805DCAA8
 
 pso/ui/window/TWindowAddition.cpp:
-	.text       start:0x8024422C end:0x802443F0
+	.text       start:0x8024422C end:0x80244494
 	.rodata     start:0x8044E628 end:0x8044E640
+	.data       start:0x804CDFE8 end:0x804CE000
 	.sdata      start:0x805D3878 end:0x805D3880
 	.sdata2     start:0x805DCAA8 end:0x805DCAB4
 
 pso/ui/window/TWindowArea.cpp:
-	.text       start:0x802443F0 end:0x80244784
+	.text       start:0x80244494 end:0x80244784
 	.rodata     start:0x8044E640 end:0x8044E658
-	.data       start:0x804CDFE8 end:0x804CE018
+	.data       start:0x804CE000 end:0x804CE018
 	.sdata      start:0x805D3880 end:0x805D3888
 	.sbss       start:0x805D63E8 end:0x805D63EC
 	.sdata2     start:0x805DCAB8 end:0x805DCAC8
@@ -5406,13 +5414,19 @@ pso/ui/window/TWindowCtrl.cpp:
 	.sdata2     start:0x805DCBD8 end:0x805DCC18
 
 pso/ui/window/TWindowCtrlMain.cpp:
-	.text       start:0x8024C820 end:0x8024E400
-	.rodata     start:0x8044EBF0 end:0x8044EC58
-	.data       start:0x804CEAB8 end:0x804CEB30
+	.text       start:0x8024C820 end:0x8024D85C
+	.rodata     start:0x8044EBF0 end:0x8044EC38
+	.data       start:0x804CEAB8 end:0x804CEB18
 	.bss        start:0x80518730 end:0x805187D8
-	.sdata      start:0x805D38D0 end:0x805D38E8
+	.sdata      start:0x805D38D0 end:0x805D38E0
 	.sbss       start:0x805D6400 end:0x805D6420
 	.sdata2     start:0x805DCC18 end:0x805DCC5C
+
+pso/ui/window/TWindowCtrlPlayer.cpp:
+	.text       start:0x8024D85C end:0x8024E400
+	.rodata     start:0x8044EC38 end:0x8044EC58
+	.data       start:0x804CEB18 end:0x804CEB30
+	.sdata      start:0x805D38E0 end:0x805D38E8
 
 pso/ui/window/TWindowDeposit.cpp:
 	.text       start:0x8024E400 end:0x8024E68C
@@ -5889,12 +5903,17 @@ pso/ui/window/TWindowSubMagPhoton.cpp:
 	.sdata      start:0x805D3A70 end:0x805D3A78
 	.sdata2     start:0x805DD678 end:0x805DD688
 
-pso/ui/window/TWindowSubQuestBoard.cpp:
-	.text       start:0x8027C754 end:0x8027D230
-	.rodata     start:0x8044FA28 end:0x8044FA48
-	.data       start:0x804D1818 end:0x804D1848
-	.sdata      start:0x805D3A78 end:0x805D3A80
+pso/ui/window/TWindowSubOption.cpp:
+	.text       start:0x8027C754 end:0x8027CFC4
+	.rodata     start:0x8044FA28 end:0x8044FA30
+	.data       start:0x804D1818 end:0x804D1830
 	.sdata2     start:0x805DD688 end:0x805DD690
+
+pso/ui/window/TWindowSubQuestBoard.cpp:
+	.text       start:0x8027CFC4 end:0x8027D230
+	.rodata     start:0x8044FA30 end:0x8044FA48
+	.data       start:0x804D1830 end:0x804D1848
+	.sdata      start:0x805D3A78 end:0x805D3A80
 
 pso/ui/window/TWindowSubQuestBoardSelect.cpp:
 	.text       start:0x8027D230 end:0x8027DB2C
@@ -6981,7 +7000,7 @@ pso/boss/barbaray/TBoss7BreakUp.cpp:
 	.rodata     start:0x80472C68 end:0x80472CB0
 	.data       start:0x804E3BA8 end:0x804E3BF0
 	.sbss       start:0x805D6910 end:0x805D6918
-	.sdata2     start:0x805DE9C8 end:0x805DEA10
+	.sdata2     start:0x805DE9C8 end:0x805DE9F0
 
 pso/boss/barbaray/TBoss7DeRolLeC.cpp:
 	.text       start:0x802E7888 end:0x802EE704
@@ -6990,7 +7009,7 @@ pso/boss/barbaray/TBoss7DeRolLeC.cpp:
 	.bss        start:0x805412C0 end:0x80541528
 	.sdata      start:0x805D3FB8 end:0x805D3FBC
 	.sbss       start:0x805D6918 end:0x805D6948
-	.sdata2     start:0x805DEA10 end:0x805DEBA4
+	.sdata2     start:0x805DE9F0 end:0x805DEBA4
 
 pso/boss/barbaray/TBoss7Joint.cpp:
 	.text       start:0x802EE704 end:0x802EED20
@@ -7220,12 +7239,18 @@ pso/ui/frontend/TAdGameStartBackGC.cpp:
 	.sbss       start:0x805D6A50 end:0x805D6A54
 	.sdata2     start:0x805DF078 end:0x805DF0A4
 
+pso/weapon/TItemWpnBerilKnuckle.cpp:
+	.text       start:0x803075EC end:0x803078B0
+	.rodata     start:0x80475448 end:0x80475450
+	.data       start:0x804E70A8 end:0x804E71A0
+	.sdata2     start:0x805DF0A8 end:0x805DF0B0
+
 pso/ui/frontend/EndingSequence.cpp:
-	.text       start:0x803075EC end:0x80307B70
-	.rodata     start:0x80475448 end:0x80475468
-	.data       start:0x804E70A8 end:0x804E71B8
+	.text       start:0x803078B0 end:0x80307B70
+	.rodata     start:0x80475450 end:0x80475468
+	.data       start:0x804E71A0 end:0x804E71B8
 	.sbss       start:0x805D6A58 end:0x805D6A60
-	.sdata2     start:0x805DF0A8 end:0x805DF0B8
+	.sdata2     start:0x805DF0B0 end:0x805DF0B8
 
 pso/ui/frontend/TAdVIConfigGC.cpp:
 	.text       start:0x80307B70 end:0x80308208
@@ -7560,9 +7585,13 @@ pso/system/scene/UvScrollBuffer.cpp:
 	.sbss       start:0x805D6C70 end:0x805D6C78
 
 pso/effect/particle/TEffIndFramePoly.cpp:
-	.text       start:0x80327D30 end:0x80328210
-	.data       start:0x804ED598 end:0x804ED5C8
+	.text       start:0x80327D30 end:0x80328048
+	.data       start:0x804ED598 end:0x804ED5B0
 	.sdata2     start:0x805DF6C8 end:0x805DF6E0
+
+pso/effect/TEffIndirectFrameSet.cpp:
+	.text       start:0x80328048 end:0x80328210
+	.data       start:0x804ED5B0 end:0x804ED5C8
 
 pso/ui/frontend/TAdDialingGC.cpp:
 	.text       start:0x80328210 end:0x80328EE8
@@ -7668,13 +7697,17 @@ pso/system/GbaDownloadRuntime.cpp:
 	.sbss       start:0x805D6CC0 end:0x805D6CE0
 	.sdata2     start:0x805DF7A0 end:0x805DF7B0
 
-pso/ui/frontend/TAdWarningBaseGC.cpp:
-	.text       start:0x8032CDEC end:0x8032D514
-	.rodata     start:0x80477320 end:0x80477350
-	.data       start:0x804EDB70 end:0x804EDC10
+pso/system/TJoyBootCache.cpp:
+	.text       start:0x8032CDEC end:0x8032D1F0
+	.data       start:0x804EDB70 end:0x804EDBE8
 	.bss        start:0x805434B0 end:0x805434D0
-	.sdata      start:0x805D4208 end:0x805D420C
 	.sbss       start:0x805D6CE0 end:0x805D6D00
+
+pso/ui/frontend/TAdWarningBaseGC.cpp:
+	.text       start:0x8032D1F0 end:0x8032D514
+	.rodata     start:0x80477320 end:0x80477350
+	.data       start:0x804EDBE8 end:0x804EDC10
+	.sdata      start:0x805D4208 end:0x805D420C
 	.sdata2     start:0x805DF7B0 end:0x805DF7B4
 
 pso/ui/frontend/TAdGuideButtonGC.cpp:
@@ -7685,10 +7718,14 @@ pso/ui/frontend/TAdGuideButtonGC.cpp:
 	.sbss       start:0x805D6D00 end:0x805D6D08
 	.sdata2     start:0x805DF7B8 end:0x805DF7D8
 
+pso/weapon/TItemWpnGuardian.cpp:
+	.text       start:0x8032DA60 end:0x8032DC3C
+	.data       start:0x804EDC28 end:0x804EDD20
+
 pso/effect/item/TItemWpnCardEffect.cpp:
-	.text       start:0x8032DA60 end:0x8032E708
+	.text       start:0x8032DC3C end:0x8032E708
 	.rodata     start:0x80477390 end:0x804773B0
-	.data       start:0x804EDC28 end:0x804EDD68
+	.data       start:0x804EDD20 end:0x804EDD68
 	.sdata      start:0x805D4218 end:0x805D421C
 	.sdata2     start:0x805DF7D8 end:0x805DF7EC
 

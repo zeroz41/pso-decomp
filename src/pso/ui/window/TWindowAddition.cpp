@@ -1,9 +1,15 @@
 #include "pso/ui/window/WindowDrawContext.h"
-#include "types.h"
 #include "pso/ui/window/TWindowBase.h"
 #include "pso/ui/window/TWindowAddition.h"
 
 const char *TWindowAddition::class_name = "TWindowAddition";
+
+TWindowAddition::TWindowAddition(WindowDescriptor *descriptor, s16 client, const NJS_POINT2 *position)
+    : TWindowBase(descriptor, client, position) {
+    init_addition(descriptor);
+}
+
+TWindowAddition::~TWindowAddition() {}
 
 void TWindowAddition::init_addition(WindowDescriptor *) {
     m_name = class_name;

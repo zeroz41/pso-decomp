@@ -48,18 +48,13 @@ public:
 extern const f32 boss7_breakup_one;
 extern const f32 boss7_breakup_zero;
 extern const f32 boss7_breakup_bounce; // vertical speed kept, reversed, when a piece lands on the deck
-extern const f32 boss7_breakup_rise_min;
-extern const f32 boss7_breakup_rise_max;  // range of a piece's starting upward speed
-extern const f32 boss7_breakup_drift_max; // a piece's starting z speed drops by 1 to this much
-extern const f32 boss7_breakup_spin_scale;
-extern const f32 boss7_breakup_spread_xz; // the node velocities' x and z are scaled by this
-extern const f32 boss7_breakup_gravity;
-extern const f32 boss7_breakup_fade_step; // alpha lost per frame once landed
 extern const f32 boss7_sea_level_y;
 extern const f32 boss7_tunnel_splash_y;
 extern const f32 boss7_joint_breakup_scale;
 extern const f32 boss7_deck_y;
 extern const f32 boss7_deck_max_x;
 extern const f32 boss7_deck_min_x;
+extern const f32 boss7_deck_max_z;
+extern const f32 boss7_deck_min_z;
 
 #endif

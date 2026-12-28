@@ -11,10 +11,13 @@ enum TJoyBootCache_state {
     JOY_BOOT_CACHE_STATE_DESTROY = 3, // destroy: done, or there was no file to post
 };
 
-// The task TAdWarningBaseGC::create starts: it copies the downloaded .gba file
-// into the ARAM block init_heap reserved, one run_task step per state.
+// The task create starts: it copies the downloaded .gba file into the ARAM block
+// init_heap reserved, one run_task step per state. The static members are the cache
+// itself: the block's size and the size of the file held in it.
 class TJoyBootCache : public TObject {
 public:
+    static int aram_alloc_size;
+    static u32 aram_capacity;
     TJoyBootCache(TObject *parent);
     virtual ~TJoyBootCache();
     virtual void run_task();
@@ -23,6 +26,11 @@ public:
     void wait_aram_request();
     void destroy();
     TJoyBootCache_state state; // 0x1C
+    static void create();
+    static void init_heap();
+    static s32 load_from_aram_sync(void *buf);
+    static int get_alloc_size();
+    static s32 post_aram_request(void *buf, int size);
 };
 
 LAYOUT_ASSERT(TJoyBootCache_size, sizeof(TJoyBootCache) == 0x20);

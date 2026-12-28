@@ -142,6 +142,15 @@ extern TObjMotionAction de_rol_le_c_action_table[TBoss7DeRolLeC::MOTION_COUNT];
 #include "pso/enemy/BattleParamTables.h"
 #include "fused.h"
 
+const f32 boss7_sea_level_y = -10.0f;
+const f32 boss7_tunnel_splash_y = -5.0f;
+const f32 boss7_joint_breakup_scale = 2.5f;
+const f32 boss7_deck_y = 1.15f;
+const f32 boss7_deck_max_x = 76.0f;
+const f32 boss7_deck_min_x = -75.0f;
+const f32 boss7_deck_max_z = 76.0f;
+const f32 boss7_deck_min_z = -75.0f;
+
 extern const s32 boss7_derolle_c_body_point_node_ids[21] = { 24, 26, 28, 29,  30,  31,  34,  69,  74,  95, 96,
                                                              97, 98, 99, 100, 101, 102, 103, 104, 105, -1 };
 

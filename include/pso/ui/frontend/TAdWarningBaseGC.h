@@ -18,8 +18,6 @@ struct TAdWarningBaseGC : public TObject {
         STATE_CLOSE = 4,       // on_close
     };
 
-    static int aram_alloc_size;
-    static u32 aram_capacity;
     TAdWarningBaseGC(TObject *parent);
     virtual ~TAdWarningBaseGC();
     virtual void on_close() = 0;
@@ -32,15 +30,8 @@ struct TAdWarningBaseGC : public TObject {
     s32 next_state;                          // 0x24: entered when the closing state's frames run out
     s32 frames;                              // 0x28: frames spent in the closing state
     TWindowBase *message_window;             // 0x2C: create_message_window's message window
-    static void create();
-    static void init_heap();
-    static s32 load_from_aram_sync(void *buf);
-    static int get_alloc_size();
-    static s32 post_aram_request(void *buf, int size);
 };
 
 LAYOUT_ASSERT(TAdWarningBaseGC_size, sizeof(TAdWarningBaseGC) == 0x30);
-
-void clear_aram_request_busy(uaddr request);
 
 #endif

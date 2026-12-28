@@ -8642,7 +8642,7 @@ force_active:
   - populate_quest_floor_sets__Fv
   - build_item_list__18TWindowSubItemListFv
   - pose_player__12TAdEndPlayerF17player_class_typeSc
-  - post_aram_request__16TAdWarningBaseGCFPvi
+  - post_aram_request__13TJoyBootCacheFPvi
   - prepare_flight_destination__12TBoss1DragonFP3Vec
   - prepare_heavy_attack_particles__19PlayerHandParticlesFv
   - prepare_save_data__23TAdSinglePlyChrSelectGCFv

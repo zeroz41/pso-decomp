@@ -51,7 +51,7 @@
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC_CardSequence.h"
 #include "pso/ui/frontend/TAdTrialModemChkGC.h"
-#include "pso/ui/frontend/TAdWarningBaseGC.h"
+#include "pso/system/TJoyBootCache.h"
 #include "pso/ui/window/TWindowSnapShot.h"
 #include "pso/network/TLobby.h"
 #include "pso/map/FloorWaveEvents.h"
@@ -220,7 +220,7 @@ void init_game_systems(void) {
     load_info_icon();
     alloc_item_drop_memory_pool();
     alloc_player_motion_aram();
-    TAdWarningBaseGC::init_heap();
+    TJoyBootCache::init_heap();
     load_ask_dictionary();
     request_chara_making_archives();
     load_effect_resources();
