@@ -1206,6 +1206,7 @@ BOOL TBoss3Volopt::is_dead() {
 s32 TBoss3Volopt::shuffle_p01_order() {
     s32 count;
     s32 i;
+    s32 j;
     s32 a;
     s32 b;
     s32 swap;
@@ -1221,7 +1222,7 @@ s32 TBoss3Volopt::shuffle_p01_order() {
     if (count <= 1) {
         return count;
     }
-    for (i = 0; i < count * 5; i++) {
+    for (j = 0; j < count * 5; j++) {
         a = (s32)((f32)count * random_ratio());
         b = (s32)((f32)count * random_ratio());
         if (a != b) {

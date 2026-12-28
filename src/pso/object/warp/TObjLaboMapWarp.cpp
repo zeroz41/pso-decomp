@@ -347,7 +347,6 @@ TObjBase *TObjCityMainWarp::create(ObjectSetData *set_data) {
 }
 
 void TObjCityMainWarp::open_confirm_window(s32 client_id) {
-    s32 i;
     s32 n;
     s32 j;
     s32 k;
@@ -363,21 +362,21 @@ void TObjCityMainWarp::open_confirm_window(s32 client_id) {
         city_main_warp_visible_destination_mask = city_main_warp_enabled_destinations;
     }
     if (get_episode() == EPISODE_1) {
-        for (i = 0; i < ARRAY_COUNT(episode1_menu_destinations); i++) {
+        for (s32 i = 0; i < ARRAY_COUNT(episode1_menu_destinations); i++) {
             episode1_menu_destinations[i] = 0;
         }
         n = 0;
-        for (i = 0; i < ARRAY_COUNT(episode1_menu_destinations); i++) {
+        for (s32 i = 0; i < ARRAY_COUNT(episode1_menu_destinations); i++) {
             if (city_main_warp_visible_destination_mask & (1 << i)) {
                 episode1_menu_destinations[n++] = i;
             }
         }
     } else {
-        for (i = 0; i < ARRAY_COUNT(episode2_menu_destinations); i++) {
+        for (s32 i = 0; i < ARRAY_COUNT(episode2_menu_destinations); i++) {
             episode2_menu_destinations[i] = 0;
         }
         n = 0;
-        for (i = 0; i < ARRAY_COUNT(episode2_menu_destinations); i++) {
+        for (s32 i = 0; i < ARRAY_COUNT(episode2_menu_destinations); i++) {
             if (city_main_warp_visible_destination_mask & (1 << i)) {
                 episode2_menu_destinations[n++] = i;
             }

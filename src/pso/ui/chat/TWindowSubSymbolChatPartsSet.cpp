@@ -292,6 +292,7 @@ s32 TWindowSubSymbolChatPartsSet::start_part_move(s8 *color, s32 *mirror_mode) {
     s16 part_index;
     s32 face_part_count;
     s32 skip;
+    s32 j;
     TWindowItemTexture *part_flags;
     TWindowItemTexture *second_entry;
     TWindowItemTexture *third_entry;
@@ -329,18 +330,17 @@ s32 TWindowSubSymbolChatPartsSet::start_part_move(s8 *color, s32 *mirror_mode) {
         return 0;
     }
     color_out = color;
-    i = 0;
     selection_mode = SYMBOL_CHAT_PARTS_SET_MOVE_OBJECT_PART;
     skip = part_id - face_part_count;
-    for (; i < ARRAY_COUNT(data_ptr->object_parts); i++) {
-        if (is_object_part_set(instance, i)) {
+    for (j = 0; j < ARRAY_COUNT(data_ptr->object_parts); j++) {
+        if (is_object_part_set(instance, j)) {
             if (skip-- <= 0) {
-                sign = (u32)i >> 31U;
-                object_part = data_ptr->object_parts[i];
-                first_part_index = i;
-                second_part_index = i;
-                cursor_x = ((i & 1) ^ sign) - sign;
-                cursor_y = i / 2;
+                sign = (u32)j >> 31U;
+                object_part = data_ptr->object_parts[j];
+                first_part_index = j;
+                second_part_index = j;
+                cursor_x = ((j & 1) ^ sign) - sign;
+                cursor_y = j / 2;
                 part_id = (s16)(u8)object_part;
                 *color_out = (object_part >> 8U) & 7;
                 *flip_u_out = (object_part >> 11U) & 1;

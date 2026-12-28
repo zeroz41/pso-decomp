@@ -50,11 +50,10 @@ TBoss6Demo20_TYPE2_APPEAR *TBoss6Demo20_TYPE2_APPEAR::create(TBoss6PlotFalz *plo
 
 TBoss6Demo20_TYPE2_APPEAR::TBoss6Demo20_TYPE2_APPEAR(TBoss6PlotFalz *plot) : TObject(plot) {
     BmlResource *archive;
-    s32 i;
     m_name = boss6_type2_appear_name_tag.value;
     this->plot = plot;
     archive = TBoss6PlotFalz::get_scene_archive();
-    for (i = 0; i < 2; i++) {
+    for (s32 i = 0; i < 2; i++) {
         int id = boss6_type1_part_model_ids[i]; // an int BML index, not the table's s32
         opening_parts[i].model = get_bml_model(archive, id);
         opening_parts[i].texture = get_bml_texlist(archive, id);
@@ -70,7 +69,7 @@ TBoss6Demo20_TYPE2_APPEAR::TBoss6Demo20_TYPE2_APPEAR(TBoss6PlotFalz *plot) : TOb
     model12.texture = get_bml_texlist(archive, 12);
     model12.motion = get_bml_motion(archive, 34);
     capture = ModelNodePositionCapture::create(boss6_type2_appear_model_node_descriptors, effect_positions);
-    for (i = 0; i < ARRAY_COUNT(emitters); i++) {
+    for (s32 i = 0; i < ARRAY_COUNT(emitters); i++) {
         emitters[i] = 0;
     }
     activate_camera_mode(CAMERA_MODE_SCRIPTED);

@@ -10,6 +10,7 @@
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/network/TLobby.h"
 #include "pso/ui/frontend/TAdEnterSerialAccessGC.h"
+#include "fused.h"
 
 TWindowSubStatusSimple *sub_status_simple_instance;
 
@@ -44,11 +45,13 @@ TWindowSubStatusSimple::~TWindowSubStatusSimple() {
     sub_status_simple_instance = NULL;
 }
 
+#pragma fp_contract on
+
 void TWindowSubStatusSimple::run_task() {
-    this->position0X = __fmadds(0.1f, this->target0X - this->position0X, this->position0X);
-    this->position0Y = __fmadds(0.1f, this->target0Y - this->position0Y, this->position0Y);
-    this->position1X = __fmadds(0.1f, this->target1X - this->position1X, this->position1X);
-    this->position1Y = __fmadds(0.1f, this->target1Y - this->position1Y, this->position1Y);
+    FUSED_ADD_TO(this->position0X, 0.1f, this->target0X - this->position0X);
+    FUSED_ADD_TO(this->position0Y, 0.1f, this->target0Y - this->position0Y);
+    FUSED_ADD_TO(this->position1X, 0.1f, this->target1X - this->position1X);
+    FUSED_ADD_TO(this->position1Y, 0.1f, this->target1Y - this->position1Y);
     if (get_main_phase() == MAIN_PHASE_ONLINE) {
         switch (this->timer) {
         case 150:
@@ -68,6 +71,8 @@ void TWindowSubStatusSimple::run_task() {
         ++this->timer;
     }
 }
+
+#pragma fp_contract reset
 
 void TWindowSubStatusSimple::render() {}
 

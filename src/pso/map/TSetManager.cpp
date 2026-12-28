@@ -1415,13 +1415,9 @@ s32 TLobby::load_floor_enemy_group_entries(s32 idx, FloorObjectSetRow *src, u32 
     return 0;
 }
 
-#pragma push
-#pragma opt_propagation off
-
 s32 init_quest_floor_enemies(s32 idx, EnemySetRecord *src, u32 size) {
     if (floor_saved_row_heap != 0 && floor_set_archive_pool != 0) {
-        u32 sz = size;
-        s32 n = (0, sz / sizeof(EnemySetRecord));
+        s32 sz = size;
         LobbyFloorRows *t = &floor_enemy_group_table[idx];
         EnemySetRecord *s;
         FloorSavedSetRow *d;
@@ -1429,7 +1425,7 @@ s32 init_quest_floor_enemies(s32 idx, EnemySetRecord *src, u32 size) {
         void *buf;
         t->enemy_count = 0;
         s = src;
-        for (i = 0; i < n; i++) {
+        for (i = 0; i < (s32)(sz / sizeof(EnemySetRecord)); i++) {
             if (s->type != -1) {
                 t->enemy_count++;
             }
@@ -1439,7 +1435,7 @@ s32 init_quest_floor_enemies(s32 idx, EnemySetRecord *src, u32 size) {
         memset(t->enemy_rows, 0, t->enemy_count * 8);
         s = src;
         d = t->enemy_rows;
-        for (i = 0; i < n; i++) {
+        for (i = 0; i < (s32)(sz / sizeof(EnemySetRecord)); i++) {
             if (s->type != -1) {
                 d->id = s->placement.id;
                 d->room = s->placement.room;
@@ -1466,8 +1462,6 @@ s32 init_quest_floor_enemies(s32 idx, EnemySetRecord *src, u32 size) {
     }
     return 0;
 }
-
-#pragma pop
 
 // The header is followed by the s16 flags of every object set, then of every enemy set.
 int pack_floor_set_flags(FloorSetFlagsPayload *buf) {

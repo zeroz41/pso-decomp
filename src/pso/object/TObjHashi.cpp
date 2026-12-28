@@ -22,6 +22,10 @@
 #include <ginja/MatrixReflect.h>
 #include "ArrayCount.h"
 
+static const f32 hashi_rise_speed = 0.15f;
+static const f32 hashi_start_drop = 30.0f;
+static const f32 hashi_screen_width = 640.0f;
+
 // The unit's .sdata2 float pool is still referenced
 // from the DOL: CW pools these in the order the functions need them, and no
 // source arrangement found yet gives the original order 120, 400, 40, 0, 640,
@@ -29,10 +33,6 @@
 extern const f32 hashi_versus2_model_radius; // TObjHashiVersus2's model radius
 extern const f32 hashi_view_depth;
 extern const f32 hashi_model_radius;
-extern const f32 hashi_zero;
-extern const f32 hashi_screen_width;
-extern const f32 hashi_rise_speed;
-extern const f32 hashi_start_drop; // how far below its raised height it starts
 
 __declspec(section ".data") const char *fe_obj_hashi_model_names[2] = { "fe_obj_hashi.gj", NULL };
 __declspec(section ".sdata") const char *fe_obj_hashi_motion_names[1] = { NULL };
@@ -179,7 +179,7 @@ s32 TObjHashiBase::update_object_view_visibility(f32 depth, f32 radius) {
         return 1;
     }
     matrix_mult_vec(NULL, &position, &view);
-    if (view.z > hashi_zero) {
+    if (view.z > 0.0f) {
         visibility = 0;
         return 0;
     }
@@ -187,12 +187,12 @@ s32 TObjHashiBase::update_object_view_visibility(f32 depth, f32 radius) {
         visibility = 0;
         return 0;
     }
-    if (view.x < hashi_zero) {
+    if (view.x < 0.0f) {
         view.x = __fmadds(camera_right.x, radius, position.x);
         view.y = __fmadds(camera_right.y, radius, position.y);
         view.z = __fmadds(camera_right.z, radius, position.z);
         project_world_to_screen(NULL, &view, screen);
-        if (screen[0] < hashi_zero) {
+        if (screen[0] < 0.0f) {
             visibility = 0;
             return 0;
         }
@@ -312,7 +312,3 @@ TObjBase *TObjHashiVersus2::create(ObjectSetData *set_data) {
 extern const f32 hashi_versus2_model_radius = 120.0f;
 extern const f32 hashi_view_depth = 400.0f;
 extern const f32 hashi_model_radius = 40.0f;
-extern const f32 hashi_zero = 0.0f;
-extern const f32 hashi_screen_width = 640.0f;
-extern const f32 hashi_rise_speed = 0.15f;
-extern const f32 hashi_start_drop = 30.0f;

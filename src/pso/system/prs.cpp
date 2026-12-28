@@ -47,6 +47,7 @@ s32 PrsDecoder::prs_decompress(u8 *out, u8 *in, s32 user_data) {
     u8 *p;
     u32 hi;
     u8 a;
+    u32 total;
     src = src_begin = in;
     dst = out;
     dst_begin = out;
@@ -90,13 +91,13 @@ s32 PrsDecoder::prs_decompress(u8 *out, u8 *in, s32 user_data) {
         prs_release_window();
         return -1;
     }
-    size = n;
+    total = n;
     if (window_len != 0) {
         memmove(dst + (n - window_len), window, window_len);
         window_len = 0;
     }
     prs_release_window();
-    return size;
+    return total;
 }
 
 void PrsDecoder::prs_release_window() {

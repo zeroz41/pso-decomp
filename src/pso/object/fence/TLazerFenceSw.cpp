@@ -245,13 +245,9 @@ void TLazerFenceSw::load_resources() {
     i = 0;
     n = lazer_fence_sw_ginja_model_table[0]->child;
     if (n != NULL) {
-        lazer_fence_beam_node_table[i] = n->ginja_model;
-        i++;
-        n = n->sibling;
-        while (n != NULL && i < ARRAY_COUNT(lazer_fence_beam_node_table)) {
-            lazer_fence_beam_node_table[i] = n->ginja_model;
-            i++;
-            n = n->sibling;
+        lazer_fence_beam_node_table[i++] = n->ginja_model;
+        for (n = n->sibling; n != NULL && i < ARRAY_COUNT(lazer_fence_beam_node_table); n = n->sibling) {
+            lazer_fence_beam_node_table[i++] = n->ginja_model;
         }
     }
     lazer_fence_switch_scroll_node = (u8 *)find_object_node(lazer_fence_sw_ginja_model_table[1], 3);

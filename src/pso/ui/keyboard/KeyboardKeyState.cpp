@@ -214,7 +214,7 @@ s32 KeyboardKeyState::is_shift_held() {
 }
 
 s32 KeyboardKeyState::is_alt_held() {
-    return is_key_pressed(KEYBOARD_KEY_ALT) != 0;
+    return is_key_pressed(KEYBOARD_KEY_ALT) ? 1 : 0;
 }
 
 s32 KeyboardKeyState::is_menu_key_held() {
@@ -222,7 +222,7 @@ s32 KeyboardKeyState::is_menu_key_held() {
         (hardware_keyboard_state.get_layout() == KEYBOARD_LAYOUT_US)) {
         return 0;
     }
-    return is_key_pressed(KEYBOARD_KEY_MENU) != 0;
+    return is_key_pressed(KEYBOARD_KEY_MENU) ? 1 : 0;
 }
 
 s32 KeyboardKeyState::is_control_held() {
@@ -237,7 +237,7 @@ s32 KeyboardKeyState::is_control_held() {
         (hardware_keyboard_state.get_layout() == KEYBOARD_LAYOUT_DE)) {
         return 0;
     }
-    return is_key_pressed(KEYBOARD_KEY_MENU) != 0;
+    return is_key_pressed(KEYBOARD_KEY_MENU) ? 1 : 0;
 }
 
 s32 KeyboardKeyState::check_input_ready() {

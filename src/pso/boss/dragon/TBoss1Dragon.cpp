@@ -567,16 +567,13 @@ void TBoss1Dragon::calc_follow_camera_offsets(Vec *target_offset, Vec *eye_offse
     }
 }
 
-#pragma push
-#pragma opt_propagation off
-
 void TBoss1Dragon::load_resources() {
     NJS_OBJECT *source;
     NJS_MKEY_F *nodes;
     AttackParams **part_attack_params;
     s32 *part_attack_param_ids;
     player_stats **stats_params;
-    Vec *capture;
+    Vec *direction;
     Vec *delta;
     s32 i;
 
@@ -608,9 +605,8 @@ void TBoss1Dragon::load_resources() {
     boss1_dragon_breath_local_points.vectors[0].x = 0.0f;
     boss1_dragon_breath_local_points.vectors[0].y = 0.0f;
     boss1_dragon_breath_local_points.vectors[0].z = 5.0f;
-    capture = &boss1_dragon_breath_local_points.vectors[0];
-    delta = capture + 1;
-    delta->x = 0.0f;
+    direction = delta = &boss1_dragon_breath_local_points.vectors[1];
+    direction->x = 0.0f;
     boss1_dragon_breath_local_points.vectors[1].y = sin_table_lookup(-ANGLE_DEGREES(30));
     boss1_dragon_breath_local_points.vectors[1].z = cos_table_lookup(-ANGLE_DEGREES(30));
     vec3_add_to(delta, &boss1_dragon_breath_local_points.vectors[0]);
@@ -685,8 +681,6 @@ void TBoss1Dragon::load_resources() {
     TWindowCtrl::suppress_all_slots();
     select_fireball_particle_table();
 }
-
-#pragma pop
 
 TObjEnemy *TBoss1Dragon::create(EnemyPlacement *set_data) {
     set_story_flag_or_send_quest_flag(STORY_FLAG_DRAGON_APPEARED);

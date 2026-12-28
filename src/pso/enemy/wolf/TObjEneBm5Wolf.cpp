@@ -255,9 +255,6 @@ TObjEneBm5Wolf *TObjEneBm5Wolf::find_pack_leader(s32 id) {
     return 0;
 }
 
-#pragma push
-#pragma bool off
-
 TObjEneBm5Wolf::TObjEneBm5Wolf(TObject *parent, EnemyPlacement *set_data) : TObjEneDD_ST(parent) {
     s32 n;
     m_name = bm5_wolf_class_name;
@@ -270,8 +267,8 @@ TObjEneBm5Wolf::TObjEneBm5Wolf(TObject *parent, EnemyPlacement *set_data) : TObj
     requested_action = 0;
     set_animation(requested_action);
     set_requested_action(requested_action);
-    n = is_leader;
-    reset_hp(wolf_stats_params[n != 0], wolf_attack_params[n != 0], wolf_resistance_params[n != 0]);
+    n = is_leader ? 1 : 0;
+    reset_hp(wolf_stats_params[n], wolf_attack_params[n], wolf_resistance_params[n]);
     add_native_attribute();
     movementParameters = &bm5_wolf_decision_row;
     if (is_leader != 0) {
@@ -327,8 +324,6 @@ TObjEneBm5Wolf::TObjEneBm5Wolf(TObject *parent, EnemyPlacement *set_data) : TObj
     mode = MODE_ANCHOR;
     dispatch_action(mode, ENEMY_STATE_ENTER);
 }
-
-#pragma pop
 
 TObjEneBm5Wolf::~TObjEneBm5Wolf() {
     if (attack_collider != NULL) {

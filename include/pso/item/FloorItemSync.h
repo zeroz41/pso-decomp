@@ -30,6 +30,8 @@ s32 is_entry_valid(s32 floor);
 void free_boss_rocks();
 void alloc_objects();
 void reset_floor_items();
+// Fills the buffer with a G_SyncItemState_6x6D_Decompressed and returns its size.
+s32 write_sync_item_state(void *buffer);
 void clear_object_count();
 
 #endif

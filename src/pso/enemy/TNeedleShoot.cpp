@@ -195,10 +195,6 @@ TechniqueContactList *TNeedleShoot::collect_technique_contacts(TObjBase *src) {
     return &technique_contact_list;
 }
 
-#pragma push
-#pragma scheduling off
-#pragma global_optimizer off
-
 void TNeedleShoot::check_target_hit(s32) {
     TechniqueContactList *list;
     if (this->collider == 0) {
@@ -212,24 +208,25 @@ void TNeedleShoot::check_target_hit(s32) {
     case 2:
         list = collect_contacts_from_game_mode(owner);
         break;
-    default: {
-        TObjBase *source = owner;
-        list = collect_contacts(source);
+    default:
+        list = collect_contacts(owner);
         break;
     }
-    }
     if (list == NULL) {
-        this->on_wall_hit();
-    } else if (is_hit_receivable_target(list->actors[0])) {
-        TObjColli *target = list->actors[0];
-        if (target != NULL) {
-            CollisionBody *body = list->bodies[0];
-            this->on_target_hit((this->contact_body = body, static_cast<TObjColli *>(target)));
+        on_wall_hit();
+    } else {
+        s32 i;
+        for (i = 0; i < 1; i++) {
+            if (is_hit_receivable_target(list->actors[i])) {
+                TObjColli *target = list->actors[i];
+                if (target != NULL) {
+                    contact_body = list->bodies[i];
+                    on_target_hit(target);
+                }
+            }
         }
     }
 }
-
-#pragma pop
 
 void TNeedleShoot::vfunc_8() {}
 

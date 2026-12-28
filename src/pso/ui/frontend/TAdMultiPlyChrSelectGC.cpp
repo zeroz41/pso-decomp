@@ -250,50 +250,38 @@ TAdMultiPlyChrSelectGC::~TAdMultiPlyChrSelectGC() {
     }
 }
 
-#pragma push
-#pragma optimization_level 2
-#pragma opt_propagation off
-
 void TAdMultiPlyChrSelectGC::initialize_selection_state(mode_id mode) {
-    s32 v;
     this->state_frames = 0;
     this->last_card_slot = -1;
     this->last_cursor = -1;
     this->guide_state = GUIDE_READY;
     this->swap_slot = 0;
     this->swap_search = 0;
-    v = get_clamped_cursor();
-    this->cursor = v;
+    this->cursor = get_clamped_cursor();
     exit_action = EXIT_NONE;
-    v = 0;
     this->mode = mode;
-    this->fade_task = reinterpret_cast<TAdFadeGC *>(v);
-    multi_chr_select_slot_chosen = v;
-    this->move_requested = v;
+    this->fade_task = NULL;
+    multi_chr_select_slot_chosen = 0;
+    this->move_requested = 0;
     this->move_finished = 1;
-    this->a_slot = reinterpret_cast<TAdChrSelASlotGC *>(v);
-    this->player_preview = reinterpret_cast<TAdChrSelPlayerGC *>(v);
-    player_plate = reinterpret_cast<TAdChrSelPlyPlateGC *>(v);
-    this->game_start = reinterpret_cast<TAdGameStartGC *>(v);
-    this->select_cursor = reinterpret_cast<TAdSelectCurGC *>(v);
-    this->choice_menu = reinterpret_cast<TWindowMenu *>(v);
-    this->moving_notice = reinterpret_cast<TWindowMenu *>(v);
-    this->original_missing_notice = reinterpret_cast<TWindowMenu *>(v);
-    this->confirm_window = reinterpret_cast<TWindowMessageYesNo *>(v);
-    this->yes_no_prompt = reinterpret_cast<TWindowMessageYesNo *>(v);
-    this->create_character_prompt = reinterpret_cast<TWindowMessageYesNo *>(v);
-    this->yes_no_dialog = reinterpret_cast<TWindowMessageYesNo *>(v);
-    this->delete_prompt = reinterpret_cast<TWindowMessageYesNo *>(v);
-    this->controllers_ready = v;
-    this->show_flag_notice = v;
-    this->resumed = v;
-    if (this->mode == MODE_SAVE) {
-        v = STATE_SAVE_WAIT_SLOT_WINDOWS;
-    }
-    this->state = (state_id)v;
+    this->a_slot = NULL;
+    this->player_preview = NULL;
+    player_plate = NULL;
+    this->game_start = NULL;
+    this->select_cursor = NULL;
+    this->choice_menu = NULL;
+    this->moving_notice = NULL;
+    this->original_missing_notice = NULL;
+    this->confirm_window = NULL;
+    this->yes_no_prompt = NULL;
+    this->create_character_prompt = NULL;
+    this->yes_no_dialog = NULL;
+    this->delete_prompt = NULL;
+    this->controllers_ready = 0;
+    this->show_flag_notice = 0;
+    this->resumed = 0;
+    this->state = this->mode == MODE_SAVE ? STATE_SAVE_WAIT_SLOT_WINDOWS : STATE_WAIT_SLOT_A_WINDOW;
 }
-
-#pragma pop
 
 void TAdMultiPlyChrSelectGC::handle_event(game_mode_scene_id previous_scene) {
     SlotGridPosition restored_position;

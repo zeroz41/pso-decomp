@@ -148,6 +148,7 @@ TObjBase *TOTrapAncient01::create(ObjectSetData *set_data) {
 void TOTrapAncient01::render() {
     TCloseUpAlpha *fade;
     NJS_OBJECT *n;
+    NJS_OBJECT *child;
     s32 i;
     Vec v;
     i = 0;
@@ -179,11 +180,11 @@ void TOTrapAncient01::render() {
         translate_matrix(0, 0.0f, scale.y, 0.0f);
         post_translate_matrix(n->pos);
         draw_ginja_model(model->model);
-        n = n->child;
+        child = n->child;
         push_matrix();
-        post_translate_matrix(n->pos);
+        post_translate_matrix(child->pos);
         begin_effect_render();
-        draw_ginja_model(n->model);
+        draw_ginja_model(child->model);
         end_effect_render();
         pop_matrix();
         pop_matrix();

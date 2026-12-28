@@ -315,33 +315,26 @@ void TObjOnlineEndingHexLine::run_task() {
     }
 }
 
-#pragma push
-#pragma opt_loop_invariants off
-
 void TObjOnlineEndingHexLine::render() {
-    NJS_POINT2 q1;
-    NJS_POINT2 q0;
-    NJS_POINT2 p1;
-    NJS_POINT2 p0;
-    NJS_POINT2COL d;
-    NJS_COLOR cols[32];
     NJS_POINT2 pts[32];
-    NJS_POINT2 *pq1 = &q1;
-    NJS_POINT2 *pp1 = &p1;
+    NJS_COLOR cols[32];
+    NJS_POINT2COL d;
+    NJS_POINT2 head[2];
+    NJS_POINT2 tail[2];
     s32 n = (s32)hex_line_params.count;
     s32 i;
-    s32 last = n - 1;
     for (i = 0; i < n; i++) {
+        s32 last = n - 1;
         if (i == 0) {
-            calc_rotated_hex_point(&q0, &points[0]);
-            calc_rotated_hex_point(pq1, &points[1]);
-            pts[0].x = __fmadds(progress, q0.x - q1.x, q1.x);
-            pts[0].y = __fmadds(progress, q0.y - q1.y, q1.y);
+            calc_rotated_hex_point(&head[0], &points[0]);
+            calc_rotated_hex_point(&head[1], &points[1]);
+            pts[0].x = __fmadds(progress, head[0].x - head[1].x, head[1].x);
+            pts[0].y = __fmadds(progress, head[0].y - head[1].y, head[1].y);
         } else if (i == last) {
-            calc_rotated_hex_point(&p0, &points[last - 1]);
-            calc_rotated_hex_point(pp1, &points[last]);
-            pts[last].x = __fmadds(progress, p0.x - p1.x, p1.x);
-            pts[last].y = __fmadds(progress, p0.y - p1.y, p1.y);
+            calc_rotated_hex_point(&tail[0], &points[last - 1]);
+            calc_rotated_hex_point(&tail[1], &points[last]);
+            pts[last].x = __fmadds(progress, tail[0].x - tail[1].x, tail[1].x);
+            pts[last].y = __fmadds(progress, tail[0].y - tail[1].y, tail[1].y);
         } else {
             calc_rotated_hex_point(&pts[i], &points[i]);
         }
@@ -353,8 +346,6 @@ void TObjOnlineEndingHexLine::render() {
     d.num = n;
     draw_color_lines(&d, n, 0x15, -117.0f);
 }
-
-#pragma pop
 
 void copy_ending_hex_point(EndingHexPoint *point, const EndingHexPoint *source) {
     point->x = source->x;

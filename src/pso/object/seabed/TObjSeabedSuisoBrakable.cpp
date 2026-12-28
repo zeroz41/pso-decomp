@@ -50,13 +50,12 @@ s32 TObjSeabedSuisoBrakable::get_texture_entry(int index) {
 
 void TObjSeabedSuisoBrakable::load_resources() {
     s32 i;
-    void *loaded;
+    s32 j;
     NJS_OBJECT *model;
 
     switch (get_current_floor_area()) {
     case AREA_SEABED_LOWER: {
-        loaded = new BmlResource(1, &bm_obj_seabed_suiso_2_resource_descriptor, 0, 0, NULL);
-        bml_resource = static_cast<BmlResource *>(loaded);
+        bml_resource = new BmlResource(1, &bm_obj_seabed_suiso_2_resource_descriptor, 0, 0, NULL);
         if ((texture_list = LoadPvmFileTls("obj_seabed_suiso_2.GVM")) != NULL) {
             SeabedSuisoTextureNames names = seabed_suiso_2_texture_names;
             for (i = 0; i < ARRAY_COUNT(texture_entries); i++) {
@@ -67,12 +66,11 @@ void TObjSeabedSuisoBrakable::load_resources() {
     }
     case AREA_SEABED_UPPER:
     default: {
-        loaded = new BmlResource(1, &bm_obj_seabed_suiso_resource_descriptor, 0, 0, NULL);
-        bml_resource = static_cast<BmlResource *>(loaded);
+        bml_resource = new BmlResource(1, &bm_obj_seabed_suiso_resource_descriptor, 0, 0, NULL);
         if ((texture_list = LoadPvmFileTls("obj_seabed_suiso.GVM")) != NULL) {
             SeabedSuisoTextureNames names = seabed_suiso_texture_names;
-            for (i = 0; i < ARRAY_COUNT(texture_entries); i++) {
-                texture_entries[i] = find_texture_entry_by_name(texture_list, names.name[i]);
+            for (j = 0; j < ARRAY_COUNT(texture_entries); j++) {
+                texture_entries[j] = find_texture_entry_by_name(texture_list, names.name[j]);
             }
         }
         break;
@@ -83,10 +81,10 @@ void TObjSeabedSuisoBrakable::load_resources() {
         model12_nodes[1] = find_object_node(model, 2);
         model12_nodes[2] = find_object_node(model, 4);
     }
-    if ((loaded = get_bml_model(bml_resource, 13)) != NULL) {
-        model13_nodes[0] = find_object_node(static_cast<NJS_OBJECT *>(loaded), 1);
-        model13_nodes[1] = find_object_node(static_cast<NJS_OBJECT *>(loaded), 2);
-        model13_nodes[2] = find_object_node(static_cast<NJS_OBJECT *>(loaded), 3);
+    if ((model = get_bml_model(bml_resource, 13)) != NULL) {
+        model13_nodes[0] = find_object_node(model, 1);
+        model13_nodes[1] = find_object_node(model, 2);
+        model13_nodes[2] = find_object_node(model, 3);
         for (i = 0; i < ARRAY_COUNT(model13_nodes); i++) {
             if (model13_nodes[i] != NULL) {
                 model13_nodes[i]->evalflags |= 0x100000;

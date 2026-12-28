@@ -1639,9 +1639,6 @@ void TItemData::apply_bonuses(TObjPlayer *player, AttackParams *attack, ActorPar
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TItemData::apply_custom_shield_bonus(TObjPlayer *player, AttackParams *attack, ActorParamBlock *params,
                                           player_stats *stats, EquipHpTpBonus *hp_tp) {
     if (data1.data_u8[0] == ITEM_TYPE_ARMOR && data1.data_u8[1] == ARMOR_GROUP_SHIELD) {
@@ -1650,7 +1647,7 @@ void TItemData::apply_custom_shield_bonus(TObjPlayer *player, AttackParams *atta
             s32 count = TObjPlayer::count_nearby_players_with_shield(player->get_entity_id(), this);
             u8 kind = (data1.data_u8[2] - 0x53) % RING_SHIELD_BONUS_COUNT;
             s16 bonus_per_player[RING_SHIELD_BONUS_COUNT] = { 0, 50, 25, 25, 100, 50, 50, 10 };
-            s16 amount = count * bonus_per_player[kind];
+            int amount = (s16)(count * bonus_per_player[kind]);
             switch (kind) {
             case RING_SHIELD_BONUS_DFP:
                 params->add_dfp(amount);
@@ -1682,8 +1679,6 @@ void TItemData::apply_custom_shield_bonus(TObjPlayer *player, AttackParams *atta
         }
     }
 }
-
-#pragma pop
 
 s32 TItemData::get_type_nibble() {
     switch (data1.data_u8[0]) {

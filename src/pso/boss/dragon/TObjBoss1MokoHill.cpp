@@ -199,9 +199,6 @@ s16 *ChunkStripGrid::get_strips() {
     return polygons + (materialWords + 3);
 }
 
-#pragma push
-#pragma opt_propagation off
-
 // Builds the dragon arena's run-time meshes: an 11 x 11 grid and a 5 x 5 grid shaped by
 // apply_default_velocity_scale, an 11-wide single strip, the trail model's uv table and the list of
 // its raised vertices (role inferred from the body; free_resources releases all of them).
@@ -245,10 +242,9 @@ void TObjBoss1MokoHill_SoloM::load_resources() {
     BmlResource *resource;
     s32 entry_index;
     ChunkStripGrid *grid;
-    s32 width = 11;
     resource = TObjBoss1Common::model_archive;
     material = resource->models[4].model->chunk_model->polygon_list;
-    grid = new ChunkStripGrid(width, 10, 8, material);
+    grid = new ChunkStripGrid(11, 10, 8, material);
     dragon_trail_grid = grid;
     verts = grid->get_vertices();
     v = verts;
@@ -329,9 +325,8 @@ void TObjBoss1MokoHill_SoloM::load_resources() {
         strip_count = poly[2] & 0x3FFF;
         poly += 3;
         start = poly;
-        total = 0;
         vtx += 2;
-        for (strip_index = 0; strip_index < strip_count; strip_index++) {
+        for (total = strip_index = 0; strip_index < strip_count; strip_index++) {
             n = *poly++;
             if (n < 0)
                 n = -n;
@@ -374,8 +369,6 @@ void TObjBoss1MokoHill_SoloM::load_resources() {
         }
     }
 }
-
-#pragma pop
 
 void TObjBoss1MokoHill_SoloM::free_resources() {
     delete[] dragon_trail_raised_vertices;

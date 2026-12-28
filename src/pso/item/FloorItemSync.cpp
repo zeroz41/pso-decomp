@@ -283,13 +283,10 @@ u16 pop_free_entity_id() {
     return NO_ENTITY_ID;
 }
 
-#pragma push
-#pragma opt_propagation off
-
-s32 G_SyncItemState_6x6D_Decompressed::write() {
+s32 write_sync_item_state(void *buffer) {
     s32 i;
     u16 b;
-    G_SyncItemState_6x6D_Decompressed *dst = this;
+    G_SyncItemState_6x6D_Decompressed *dst = (G_SyncItemState_6x6D_Decompressed *)buffer;
     s32 k;
     FloorItem *d;
     s32 j;
@@ -317,12 +314,10 @@ s32 G_SyncItemState_6x6D_Decompressed::write() {
             d++;
         }
     }
-    i = k * 36 + 140;
+    k = k * 36 + 140;
     bswap_sync_item_state_header(dst);
-    return i;
+    return k;
 }
-
-#pragma pop
 
 void G_SyncItemState_6x6D_Decompressed::apply() {
     s32 i;

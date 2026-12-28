@@ -38,13 +38,13 @@ TAdPlyChrSelPlateGC::~TAdPlyChrSelPlateGC() {}
 
 #pragma push
 #pragma fp_contract on
-#pragma opt_propagation off
 
 void TAdPlyChrSelPlateGC::run_task() {
     s32 half;
     s32 m;
     u32 i;
     s32 j;
+    s32 k;
     if (animation_frame < (s32)plate_count * 2 + 1) {
         animation_frame += 1;
     }
@@ -63,10 +63,11 @@ void TAdPlyChrSelPlateGC::run_task() {
                 plate_color[i].argb.b = (s32)plate_progress[i];
             }
             for (j = 0; j < ARRAY_COUNT(plate_pos); j++) {
-                s32 k = 0;
-                plate_pos[j].x = target_pos[j].x;
-                plate_pos[j].y += (target_pos[j].y - target_pos[0].y) / FUSED_MUL_ADD(5.0f, (f32)k, 30.0f);
-                plate_pos[j].y = (plate_pos[j].y > target_pos[j].y) ? target_pos[j].y : plate_pos[j].y;
+                for (k = 0; k < 1; k++) {
+                    plate_pos[j].x = target_pos[j].x;
+                    plate_pos[j].y += (target_pos[j].y - target_pos[0].y) / FUSED_MUL_ADD(5.0f, (f32)k, 30.0f);
+                    plate_pos[j].y = (plate_pos[j].y > target_pos[j].y) ? target_pos[j].y : plate_pos[j].y;
+                }
             }
         }
     }

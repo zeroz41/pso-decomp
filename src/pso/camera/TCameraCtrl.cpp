@@ -981,9 +981,6 @@ Vec *TCameraCtrl::get_target() {
     return &shake_offset;
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void CameraViewParams::apply() {
     TCameraCtrl::view_state.flags = TCameraCtrl::view_state.flags | CAMERA_VIEW_FLAG_VIEW_PARAMS_APPLIED;
     TCameraCtrl::view_params.screen.viewport_width = screen.viewport_width;
@@ -994,11 +991,11 @@ void CameraViewParams::apply() {
     TCameraCtrl::view_params.screen.projection.width = scene_projection_state.aspect;
     TCameraCtrl::view_params.screen.projection.height = 1.0f;
     TCameraCtrl::view_params.screen.projection.aspect =
-        TCameraCtrl::view_params.screen.projection.height / scene_projection_state.aspect;
+        TCameraCtrl::view_params.screen.projection.height / TCameraCtrl::view_params.screen.projection.width;
     TCameraCtrl::view_params.screen.projection.scale_x =
-        scene_projection_state.aspect * scene_projection_state.screen_scale;
+        TCameraCtrl::view_params.screen.projection.width * TCameraCtrl::view_params.screen.projection.distance;
     TCameraCtrl::view_params.screen.projection.scale_y =
-        -(TCameraCtrl::view_params.screen.projection.height * scene_projection_state.screen_scale);
+        -(TCameraCtrl::view_params.screen.projection.height * TCameraCtrl::view_params.screen.projection.distance);
     TCameraCtrl::view_params.scissor.x0 = scissor.x0;
     TCameraCtrl::view_params.scissor.y0 = scissor.y0;
     TCameraCtrl::view_params.scissor.x1 = scissor.x1;
@@ -1006,8 +1003,6 @@ void CameraViewParams::apply() {
     TCameraCtrl::view_params.view_scale[0] = view_scale[0];
     TCameraCtrl::view_params.view_scale[1] = view_scale[1];
 }
-
-#pragma pop
 
 void CameraViewParams::apply_if_overridden() {
     if (TCameraCtrl::view_state.flags & CAMERA_VIEW_FLAG_VIEW_OVERRIDE) {

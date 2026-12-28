@@ -47,18 +47,18 @@ void gba_clear_identifiers(void) {
     gba_identifier_slot_plus_1 = 0;
 }
 
-#pragma push
-#pragma optimization_level 1
-
 void gba_joyboot_set_send_buffer(u8 *buffer, s32 length) {
+    GbaJoybootState *state;
+    s32 i;
     gba_joyboot_send_buffer = buffer;
     gba_joyboot_send_length = length;
     gba_joyboot_status = 0;
-    reset_joyboot_state(gba_joyboot_states);
+    state = gba_joyboot_states;
+    for (i = 0; i < ARRAY_COUNT(gba_joyboot_states); i++, state++) {
+        reset_joyboot_state(state);
+    }
     gba_download_state = GBA_DOWNLOAD_IDLE;
 }
-
-#pragma pop
 
 void update_gba_joyboot_transfer(void) {
     probe_gba_device();

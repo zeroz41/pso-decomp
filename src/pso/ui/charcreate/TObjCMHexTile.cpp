@@ -53,8 +53,9 @@ TObjCMHexTile::TObjCMHexTile(TObject *parent, void *pos) : TObject(parent) {
     s32 v;
     this->m_name = cm_hex_tile_name;
     this->state_end_frame[CM_HEX_TILE_FADE_IN] = v = FUSED_MUL_ADD(22.0f, (1.0f / 32768.0f) * (f32)rand(), 7.0f);
-    this->state_end_frame[CM_HEX_TILE_HOLD] = v = (f32)v + __fmadds(7.0f, (1.0f / 32768.0f) * (f32)rand(), 22.0f);
-    v = (f32)v + FUSED_MUL_ADD(45.0f, (1.0f / 32768.0f) * (f32)rand(), 30.0f);
+    v += FUSED_MUL_ADD(7.0f, (1.0f / 32768.0f) * (f32)rand(), 22.0f);
+    this->state_end_frame[CM_HEX_TILE_HOLD] = v;
+    v += FUSED_MUL_ADD(45.0f, (1.0f / 32768.0f) * (f32)rand(), 30.0f);
     this->state_end_frame[CM_HEX_TILE_FADE_OUT] = v;
     this->scale_rate = FUSED_MUL_ADD(0.033333335f, (1.0f / 32768.0f) * (f32)rand(), 0.008333334f);
     this->drift_offset.x = __fmsubs(20.0f, (1.0f / 32768.0f) * (f32)rand(), 10.0f);

@@ -467,15 +467,14 @@ void TBoss6Type1::choose_attack() {
     }
 }
 
-#pragma push
-#pragma opt_lifetimes off
+#pragma fp_contract on
 
 void TBoss6Type1::send_chal_ud() {
     Boss6Type1AttackTarget atk;
     s8 v = ((u32)rotation.y >> 8) & 0xFF;
     f32 ratio;
     s32 total;
-    v = __fmadds(128.0f, __fmsubs(1.0f / 32768.0f, (f32)rand(), 0.5f), v);
+    FUSED_ADD_TO(v, 128.0f, FUSED_MUL_SUB(1.0f / 32768.0f, (f32)rand(), 0.5f));
     ratio = 0.5f;
     atk.radius = 28;
     atk.angle = v;
@@ -492,7 +491,7 @@ void TBoss6Type1::send_chal_ud() {
     send_6xA4_action(ACTION_CHAL_UD, &atk);
 }
 
-#pragma pop
+#pragma fp_contract reset
 
 void handle_6xA4_olga_flow_boss_actions(game_subcommand *subcommand) {
     OlgaFlowActionMsg *msg = static_cast<OlgaFlowActionMsg *>(subcommand);

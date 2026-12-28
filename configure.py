@@ -459,8 +459,6 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     "pso/system/movie/MovieFramePack.cpp": {"cflags": _switch(cflags_pso, "-opt nolifetimes,nocse,noprop,noloop")},
     "pso/ui/window/TWindowDD_WordSelect.cpp": {"cflags": _switch(cflags_pso, "-inline on")},
     "pso/boss/derolle/TObjBoss2Tunnel_Snapshot.cpp": {"cflags": _switch(cflags_pso, "-opt nopropagation")},
-    # -opt nolifetimes: TObjCityMainWarp::open_confirm_window.
-    "pso/object/warp/TObjLaboMapWarp.cpp": {"cflags": _switch(cflags_pso, "-opt nolifetimes")},
     "pso/ui/frontend/TAdDialingSelectGC.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     # -inline on: these units inline their own small helpers and the compiler-made copies (operator=) into
     # their copy functions; TObject's flag helpers stay calls, since they are defined out of line
@@ -474,8 +472,6 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     # -inline on, not deferred: copy_player_visual_record inlines the compiler-made disp_data_part2 operator=, while
     # ~TPlyDispConfig calls ~ActionPalette, which the file defines out of line after it.
     "pso/ui/window/TWindowDD_WS_ScrollBar.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
-    # -opt nolifetimes: TOTrapAncient01::render.
-    "pso/object/trap/TOTrapAncient01.cpp": {"cflags": _switch(cflags_pso, "-opt nolifetimes")},
     "pso/enemy/flower/TObjEneRe2Flower_Render.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     # -opt noloop: receive_physical_attack.
     "pso/object/base/TObjAction.cpp": {"cflags": _switch(cflags_pso, "-opt noloop")},
@@ -488,8 +484,6 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     # inside the file's `#pragma defer_codegen off` stretch.
     "pso/network/TLobby.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/ui/frontend/TAdPlayerLoadGC_MemCard.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
-    # -opt nolifetimes: shuffle_p01_order.
-    "pso/boss/volopt/TBoss3Volopt.cpp": {"cflags": _switch(cflags_pso, "-opt nolifetimes")},
     # GC/1.3: the const vfunc_79 overrides load through const this in source
     # order; 1.3.2 hoists those loads above the stores (whole unit exact on 1.3).
     "pso/object/container/TOContainerAncientEnemy.cpp": {"mw_version": "GC/1.3", "cflags": _switch(cflags_pso)},
@@ -528,8 +522,7 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     "pso/network/TProtocol.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/network/TradeItemList.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/network/TTcpSocket.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
-    # -opt nopropagation: load_resources matches only without copy propagation.
-    "pso/object/fence/TLazerFenceSw.cpp": {"cflags": _switch(cflags_pso, "-inline off", "-opt nopropagation")},
+    "pso/object/fence/TLazerFenceSw.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/object/fence/TOFenceAncient01.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/object/fence/TOFenceAncient02.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/object/fence/TOFenceAncient03.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
@@ -559,41 +552,15 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     "pso/weapon/TItemWeaponMorningGlory.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     # Optimizer switches for the whole unit: each file compiles identically with the switch on its command
     # line, and the function named matches only with it.
-    # -opt nolifetimes: the TBoss6Demo20_TYPE2_APPEAR ctor.
-    "pso/boss/olgaflow/TBoss6Demo20_TYPE2_APPEAR.cpp": {"cflags": _switch(cflags_pso, "-opt nolifetimes")},
-    # -opt nolifetimes: run_task.
-    "pso/object/switch/TOSwitchAttack.cpp": {"cflags": _switch(cflags_pso, "-opt nolifetimes")},
-    # -opt nolifetimes: prs_decompress.
-    "pso/system/prs.cpp": {"cflags": _switch(cflags_pso, "-opt nolifetimes")},
-    # -opt nolifetimes: the TObjCMHexTile ctor.
-    "pso/ui/charcreate/TObjCMHexTile.cpp": {"cflags": _switch(cflags_pso, "-opt nolifetimes")},
-    # -opt nolifetimes: start_part_move.
-    "pso/ui/chat/TWindowSubSymbolChatPartsSet.cpp": {"cflags": _switch(cflags_pso, "-opt nolifetimes")},
-    # -opt nopropagation: TObjSeabedSuisoBrakable::load_resources.
-    "pso/object/seabed/TObjSeabedSuisoBrakable.cpp": {"cflags": _switch(cflags_pso, "-opt nopropagation")},
     # -opt nopropagation: TEF_LensFlare::render.
     "pso/effect/TEF_LensFlare.cpp": {"cflags": _switch(cflags_pso, "-opt nopropagation")},
     # -opt nopropagation: draw_part_choices and draw_part_icons.
     "pso/ui/chat/TWindowSubSymbolChatParts.cpp": {"cflags": _switch(cflags_pso, "-opt nopropagation")},
-    # -opt nopropagation: show_shortcut.
-    "pso/ui/window/TWindowShortCut.cpp": {"cflags": _switch(cflags_pso, "-opt nopropagation")},
-    # -opt nocse: classify_actor_view_detail and update_object_view_visibility.
-    "pso/object/base/TObjBase.cpp": {"cflags": _switch(cflags_pso, "-opt nocse")},
-    # -opt nocse: TObjHashiBase::update_object_view_visibility.
-    "pso/object/TObjHashi.cpp": {"cflags": _switch(cflags_pso, "-opt nocse")},
-    # -opt nocse: run_task.
-    "pso/ui/frontend/TAdMultiPlyChrSelectTransitionGC.cpp": {"cflags": _switch(cflags_pso, "-opt nocse")},
     # -opt level=1: the shop weapon stock functions (generate_shop_weapon_stock and its helpers).
     "pso/item/shop/ShopWeaponStock.cpp": {"cflags": _switch(cflags_pso, "-opt level=1")},
     # -opt level=1: the TCheckRoomSequence ctor, dtor and states (get_room_table_entry, get_room_data and the
     # TWindowInputNumber accessors after them stay at level 4 in the file).
     "pso/ui/city/TCheckRoomSequence.cpp": {"cflags": _switch(cflags_pso, "-opt level=1")},
-    # -opt level=2: decompress_quest_list_buffers.
-    "pso/quest/TQuestListOnline.cpp": {"cflags": _switch(cflags_pso, "-opt level=2")},
-    # -bool off: is_alt_held, is_menu_key_held and is_control_held return their tests as int.
-    "pso/ui/keyboard/KeyboardKeyState.cpp": {"cflags": _switch(cflags_pso, "-bool off")},
-    # -bool off: has_text returns its test as int.
-    "pso/ui/window/TWindowKeyBoardBase.cpp": {"cflags": _switch(cflags_pso, "-bool off")},
 }
 
 # MusyX (Factor 5). Its objects carry extab/extabindex for every non-leaf

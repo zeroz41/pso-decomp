@@ -738,16 +738,11 @@ s32 TPlayerBattleCtrl4P::get_time_limit() {
     return rule_data->time_limit * 60;
 }
 
-#pragma push
-
-#pragma opt_lifetimes off
-
 void TPlayerBattleCtrl4P::apply_rule_configuration(s32 use_rules) {
     s32 w;
     s32 i;
     s32 flag;
     s32 t;
-    s32 j;
     TObjPlayer *p;
     lobby_rule_settings.reset_settings_to_default();
     if (use_rules != 0) {
@@ -777,7 +772,7 @@ void TPlayerBattleCtrl4P::apply_rule_configuration(s32 use_rules) {
         flag = 0;
         if ((((s32)rule_data->is_teams) == 1) && (TLobby::get_registered_player_count() == 4)) {
             t = 1;
-            for (j = 0; j < ARRAY_COUNT(player_teams); j++) {
+            for (s32 j = 0; j < ARRAY_COUNT(player_teams); j++) {
                 p = get_player_by_client_id(j);
                 if (p != 0) {
                     t = 1 - t;
@@ -795,7 +790,7 @@ void TPlayerBattleCtrl4P::apply_rule_configuration(s32 use_rules) {
             flag = 1;
         }
         lobby_rule_settings.set_is_teams((u8)(flag != 0));
-        for (j = 0; j < 4; j++) {
+        for (s32 j = 0; j < 4; j++) {
             p = get_player_by_client_id(j);
             if (p != 0) {
                 p->battle_score.damage_given.set_bonus_weight(battle_player_give_damage_score);
@@ -812,14 +807,12 @@ void TPlayerBattleCtrl4P::apply_rule_configuration(s32 use_rules) {
         }
         lobby_rule_settings.set_section_id(1);
     }
-    for (j = 0; j < 4; j++) {
+    for (s32 j = 0; j < 4; j++) {
         if (get_player_by_client_id(j) != NULL) {
             apply_battle_rules_to_players();
         }
     }
 }
-
-#pragma pop
 
 void TPlayerBattleCtrl4P::hold_player(u16 client_id, s32 hold_input) {
     s32 id;

@@ -1565,16 +1565,15 @@ enum CompressedSyncBufferSize { SYNC_BUFFER_SIZE = 0x8000 };
 enum FlagSyncBufferSize { FLAG_SYNC_BUFFER_SIZE = 0x4000 };
 
 // 6x6D: The item state sent to a joining player, after decompression: written by
-// G_SyncItemState_6x6D_Decompressed::write (TLobby::send_6x6D_item_state compresses it) and read by
-// G_SyncItemState_6x6D_Decompressed::apply (handle_6x6D_sync_game_state). Used by our code; write
-// returns its size, 0x8C bytes plus 0x24 per floor item.
+// write_sync_item_state (TLobby::send_6x6D_item_state compresses it) and read by
+// G_SyncItemState_6x6D_Decompressed::apply (handle_6x6D_sync_game_state). Used by our code; its
+// size is 0x8C bytes plus 0x24 per floor item.
 struct G_SyncItemState_6x6D_Decompressed {
     u16 next_drop_number_per_floor[16];
     u32 next_item_id_per_player[12];
     u32 floor_item_count_per_floor[15];
     FloorItem items[1]; // floor_item_count_per_floor items per floor, floor 0 first
     void apply();
-    s32 write();
 };
 
 LAYOUT_ASSERT(G_SyncItemState_6x6D_DecompressedItemsOffset, offsetof(G_SyncItemState_6x6D_Decompressed, items) == 0x8C);

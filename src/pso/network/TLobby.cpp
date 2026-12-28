@@ -3,6 +3,7 @@
 #include "pso/enemy/EnemyStateRecord.h"
 #include "pso/network/protocol/commands.h"
 #include "pso/network/protocol/packet_classes.h"
+#include "pso/item/FloorItemSync.h"
 #include "pso/network/TradeSession.h"
 #include "pso/network/GuildCardRecord.h"
 #include "pso/map/FloorTransition.h"
@@ -701,7 +702,7 @@ void TLobby::send_6x6D_item_state(s32 client) {
         src = (G_SyncItemState_6x6D_Decompressed *)::operator new[](SYNC_BUFFER_SIZE);
         if (src != NULL) {
             memset(src, 0, SYNC_BUFFER_SIZE);
-            n = src->write();
+            n = write_sync_item_state(src);
             lz = new Lzss;
             if (lz != NULL) {
                 len = lz->encode(src, n, buf->data);

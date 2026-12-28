@@ -226,15 +226,13 @@ s32 Lzss::encode(void *src, s32 size, u8 *dst) {
     return codesize;
 }
 
-#pragma push
-#pragma opt_lifetimes off
-
 s32 Lzss::decode(u8 *src, s32 size, void *dst) {
     s16 r = N - F;
     u32 flags = 0;
     u8 c;
     u8 fc;
     LzssHeader *header = (LzssHeader *)src;
+    s32 n;
     s32 i;
     s32 j;
     u32 k;
@@ -242,8 +240,8 @@ s32 Lzss::decode(u8 *src, s32 size, void *dst) {
     bswap_32(&header->size);
     bswap_32(&header->coded_size);
     set_range(src + sizeof(LzssHeader), header->coded_size, (u8 *)dst);
-    for (i = 0; i < N - F; i++) {
-        text_buf[i] = 0;
+    for (n = 0; n < N - F; n++) {
+        text_buf[n] = 0;
     }
     for (;;) {
         if (((flags >>= 1) & 0x100) == 0) {
@@ -281,5 +279,3 @@ s32 Lzss::decode(u8 *src, s32 size, void *dst) {
     }
     return out - (u8 *)dst;
 }
-
-#pragma pop

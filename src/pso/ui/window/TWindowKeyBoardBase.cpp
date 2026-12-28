@@ -1058,7 +1058,7 @@ s32 TWindowKeyBoardBase::has_text() {
     if ((u32)this->m_text.length != 0U) {
         return 1;
     }
-    return this->m_text2.length != 0;
+    return this->m_text2.length != 0 ? 1 : 0;
 }
 
 int TWindowKeyBoardBase::is_key_state_2() {
