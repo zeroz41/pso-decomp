@@ -33,13 +33,4 @@ public:
 
 LAYOUT_ASSERT(TWindowItemBarDouble_size, sizeof(TWindowItemBarDouble) == 0x68);
 
-// Four colour bytes: a goal colour's channels, or TWindowItemBar::color copied in whole.
-union ColorBytes {
-    struct {
-        u8 r, g, b, a;
-    } channels;
-
-    NJS_COLOR word;
-};
-
 #endif

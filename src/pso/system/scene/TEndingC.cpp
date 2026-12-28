@@ -17,13 +17,9 @@
 #include "pso/render/GinjaTexture.h"
 #include "pso/player/PrsTextureLoad.h"
 
-__declspec(section ".rodata") extern char ending_c_texture_ed_128al[] = "ed_128al";
-__declspec(section ".rodata") extern char ending_c_texture_ed_512kabe_c[] = "ed_512kabe_C";
-extern const char ending_c_class_name_text[] = "TEndingC";
-NJS_TEXNAME ending_c_wall_texnames[2] = { { ending_c_texture_ed_128al, 0, 0 },
-                                          { ending_c_texture_ed_512kabe_c, 0, 0 } };
+NJS_TEXNAME ending_c_wall_texnames[2] = { { "ed_128al", 0, 0 }, { "ed_512kabe_C", 0, 0 } };
 NJS_TEXLIST ending_c_wall_texlist = { ending_c_wall_texnames, 2 };
-const char *ending_c_class_name = ending_c_class_name_text;
+const char *ending_c_class_name = "TEndingC";
 
 NJS_TEXLIST *ending_c_wall_texture_list;
 
@@ -64,7 +60,7 @@ void start_ending_ab_fade(void) {
 
 void register_texture_ed_512kabe_c(void) {
     ending_c_wall_texture_list = &ending_c_wall_texlist;
-    bind_gvm_texture_list(ending_c_texture_ed_512kabe_c, &ending_c_wall_texlist);
+    bind_gvm_texture_list("ed_512kabe_C", &ending_c_wall_texlist);
 }
 
 void TEndingC::release_lobby() {

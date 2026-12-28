@@ -93,7 +93,6 @@ extern const NJS_POINT2 dialing_top_rect_position[] = { 0, 28.0f };
 extern const NJS_POINT2 dialing_top_rect_size[] = { 640.0f, 84.0f };
 extern const NJS_POINT2 dialing_bottom_rect_position[] = { 0, 310.0f };
 extern const NJS_POINT2 dialing_bottom_rect_size[] = { 640.0f, 136.0f };
-extern const char dialing_message_format[5] = "%s%s";
 
 void TAdDialingGC::render_if_flag_set() {
     if ((this->dial_flags & 1) && ((s32)this->dial_mode == DIAL_MODE_MODEM)) {
@@ -140,7 +139,7 @@ void TAdDialingGC::draw_dialing_status() {
     if (read_dial_prefix(a) == 0) {
         a[0] = 0;
     }
-    sprintf(b, dialing_message_format, a, get_dialing_phone_number());
+    sprintf(b, "%s%s", a, get_dialing_phone_number());
     sprintf(c, get_connection_message_text(TEXT_CONNECTION_MESSAGES_DIALLING), b);
     draw_menu_font_string_white(c, 23.0f, 351.0f);
 }

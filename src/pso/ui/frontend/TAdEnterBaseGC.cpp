@@ -84,9 +84,9 @@ const f32 password_field_box_size[2] = { 466.0f, 18.0f };
 
 const f32 password_field_text_pos[2] = { 87.0f, 230.0f };
 
-const NJS_COLOR entry_field_box_color = { 0xFF };
+const RgbaColor entry_field_box_color = { 0xFF };
 
-const NJS_COLOR password_field_box_color = { 0xFF };
+const RgbaColor password_field_box_color = { 0xFF };
 
 // inferred: per-field mode passed to the TKeyBoardControl ctor by create_keyboard_control.
 const KeyboardModes serial_keyboard_mode_table = { 3, 3, 2, 0 };
@@ -344,7 +344,7 @@ void draw_entry_field_box(void) {
     layout.width = src[0];
     layout.height = src[1];
     TAdPlyChrSelPlateGC plate(tl_clipout, &layout);
-    NJS_COLOR w = entry_field_box_color;
+    RgbaBytes w = entry_field_box_color.rgba;
     plate.draw_selection_plate(const_cast<NJS_POINT2 *>(&entry_field_box_pos), w, 0);
 }
 
@@ -359,7 +359,7 @@ void draw_masked_password_field(WindowDrawContext *context) {
         layout.width = password_field_box_size[0];
         layout.height = password_field_box_size[1];
         TAdPlyChrSelPlateGC plate(tl_clipout, &layout);
-        NJS_COLOR w = password_field_box_color;
+        RgbaBytes w = password_field_box_color.rgba;
         plate.draw_selection_plate(const_cast<NJS_POINT2 *>(&password_field_box_pos), w, 0);
         str = password_entry_keyboard_control->realloc_buffer();
         len = strlen(str);

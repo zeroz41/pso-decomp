@@ -64,40 +64,6 @@ struct NJS_OBJECT;
 extern "C" {
 extern s32 slime_model_index_by_type[2];
 extern TObjMotionAction slime_motion_action_table[7];
-
-// This TU's .rodata objects in address order (names stay placeholders).
-extern const char slime_tail_model_name_bm4_ps_ma_body_nj[] = "bm4_ps_ma_body.nj";
-extern const char slime_tail_model_name_bm4_ps_ma_tail_nj[] = "bm4_ps_ma_tail.nj";
-extern const char slime_tail_model_name_bm4_ps_mar_body_nj[] = "bm4_ps_mar_body.nj";
-extern const char slime_tail_model_name_bm4_ps_mar_tail_nj[] = "bm4_ps_mar_tail.nj";
-extern const char slime_tail_model_name_bm4_ps_mb_body_nj[] = "bm4_ps_mb_body.nj";
-extern const char slime_tail_model_name_bm4_ps_mbr_body_nj[] = "bm4_ps_mbr_body.nj";
-extern const char slime_tail_motion_name_apear_bm4_ps_mb_body_njm[] = "apear_bm4_ps_mb_body.njm";
-extern const char slime_tail_motion_name_apper_bm4_ps_ma_body_njm[] = "apper_bm4_ps_ma_body.njm";
-extern const char slime_tail_motion_name_atack_bm4_ps_ma_body_njm[] = "atack_bm4_ps_ma_body.njm";
-extern const char slime_tail_motion_name_damage_bm4_ps_ma_body_njm[] = "damage_bm4_ps_ma_body.njm";
-extern const char slime_tail_motion_name_kie_bm4_ps_ma_body_njm[] = "kie_bm4_ps_ma_body.njm";
-extern const char slime_tail_motion_name_kie_bm4_ps_mb_body_njm[] = "kie_bm4_ps_mb_body.njm";
-extern const char slime_tail_motion_name_move_bm4_ps_mb_body_njm[] = "move_bm4_ps_mb_body.njm";
-extern const char slime_tail_motion_name_move_bm4_ps_mb_body_njs[] = "move_bm4_ps_mb_body.njs";
-extern const char slime_tail_motion_name_nodam_bm4_ps_ma_body_njm[] = "nodam_bm4_ps_ma_body.njm";
-extern const char slime_tail_motion_name_tlatk_bm4_ps_ma_tail_njm[] = "tlatk_bm4_ps_ma_tail.njm";
-extern const char slime_tail_motion_name_wait_bm4_ps_ma_body_njm[] = "wait_bm4_ps_ma_body.njm";
-extern const char slime_tail_motion_name_wait_bm4_ps_mb_body_njm[] = "wait_bm4_ps_mb_body.njm";
-extern const char slime_tail_motion_name_wait_bm4_ps_mb_body_njs[] = "wait_bm4_ps_mb_body.njs";
-extern const char slime_tail_motion_name_wait2_bm4_ps_ma_body_njm[] = "wait2_bm4_ps_ma_body.njm";
-extern const char bm4_ps_ma_body_bml_filename[] = "bm4_ps_ma_body.bml";
-extern const char slime_class_name_string[] = "TObjEneSlime";
-extern const char slime_type_label_blue[] = "BLUE";
-// Debug label strings; slime_debug_label_table points at them.
-extern const char slime_type_label_red[] = "RED";
-extern const SlimeChildSlot slime_empty_child_slot = { SlimeChildSlot::STATE_EMPTY, NULL };
-extern const char slime_one_class_name_string[] = "TObjEneSlimeOne";
-// draw_scale while a slime rises out of (state_value = 0, a flat puddle) or sinks back into the
-// ground (state_value = 1, full size); the grow and shrink states blend between them.
-extern const Vec slime_puddle_scale = { 2.5f, 0.0f, 2.5f };
-extern const Vec slime_full_scale = { 1.0f, 1.0f, 1.0f };
-extern const char slime_water_bomb_class_name_string[] = "TObjEneSlimeWaterBomb";
 }
 SlimeTailNodeCapture slime_tail_node_capture;
 BmlResource *slime_bml_resource;
@@ -105,43 +71,40 @@ extern "C" {
 int slime_tail_node_index; // capture_slime_tail_node's count of the nodes drawn
 
 const char *slime_model_name_ptr_table[7] = {
-    slime_tail_model_name_bm4_ps_ma_body_nj,
-    slime_tail_model_name_bm4_ps_ma_tail_nj,
-    slime_tail_model_name_bm4_ps_mar_body_nj,
-    slime_tail_model_name_bm4_ps_mar_tail_nj,
-    slime_tail_model_name_bm4_ps_mb_body_nj,
-    slime_tail_model_name_bm4_ps_mbr_body_nj,
+    "bm4_ps_ma_body.nj",
+    "bm4_ps_ma_tail.nj",
+    "bm4_ps_mar_body.nj",
+    "bm4_ps_mar_tail.nj",
+    "bm4_ps_mb_body.nj",
+    "bm4_ps_mbr_body.nj",
     NULL,
 };
 const char *bm4_ps_ma_body_motion_names[15] = {
-    slime_tail_motion_name_apear_bm4_ps_mb_body_njm,
-    slime_tail_motion_name_apper_bm4_ps_ma_body_njm,
-    slime_tail_motion_name_atack_bm4_ps_ma_body_njm,
-    slime_tail_motion_name_damage_bm4_ps_ma_body_njm,
-    slime_tail_motion_name_kie_bm4_ps_ma_body_njm,
-    slime_tail_motion_name_kie_bm4_ps_mb_body_njm,
-    slime_tail_motion_name_move_bm4_ps_mb_body_njm,
-    slime_tail_motion_name_move_bm4_ps_mb_body_njs,
-    slime_tail_motion_name_nodam_bm4_ps_ma_body_njm,
-    slime_tail_motion_name_tlatk_bm4_ps_ma_tail_njm,
-    slime_tail_motion_name_wait_bm4_ps_ma_body_njm,
-    slime_tail_motion_name_wait_bm4_ps_mb_body_njm,
-    slime_tail_motion_name_wait_bm4_ps_mb_body_njs,
-    slime_tail_motion_name_wait2_bm4_ps_ma_body_njm,
-    NULL,
+    "apear_bm4_ps_mb_body.njm",  "apper_bm4_ps_ma_body.njm", "atack_bm4_ps_ma_body.njm",
+    "damage_bm4_ps_ma_body.njm", "kie_bm4_ps_ma_body.njm",   "kie_bm4_ps_mb_body.njm",
+    "move_bm4_ps_mb_body.njm",   "move_bm4_ps_mb_body.njs",  "nodam_bm4_ps_ma_body.njm",
+    "tlatk_bm4_ps_ma_tail.njm",  "wait_bm4_ps_ma_body.njm",  "wait_bm4_ps_mb_body.njm",
+    "wait_bm4_ps_mb_body.njs",   "wait2_bm4_ps_ma_body.njm", NULL,
 };
 BmlResourceDescriptor slime_pair_resource_descriptor = {
-    bm4_ps_ma_body_bml_filename, slime_model_name_ptr_table, bm4_ps_ma_body_motion_names, 6, 14,
+    "bm4_ps_ma_body.bml", slime_model_name_ptr_table, bm4_ps_ma_body_motion_names, 6, 14,
 };
+const char *slime_name = "TObjEneSlime";
 __declspec(section ".data") const char *slime_debug_label_table[2] = {
-    slime_type_label_blue,
-    slime_type_label_red,
+    "BLUE",
+    "RED",
 };
 __declspec(section ".data") s32 slime_model_index_by_type[2] = {
     0x4,
     0x5,
 };
 // clang-format off
+extern const SlimeChildSlot slime_empty_child_slot = { SlimeChildSlot::STATE_EMPTY, NULL };
+const char *TObjEneSlimeOne_class_name = "TObjEneSlimeOne";
+// draw_scale while a slime rises out of (state_value = 0, a flat puddle) or sinks back into the
+// ground (state_value = 1, full size); the grow and shrink states blend between them.
+extern const Vec slime_puddle_scale = { 2.5f, 0.0f, 2.5f };
+extern const Vec slime_full_scale = { 1.0f, 1.0f, 1.0f };
 CollisionBody slime_one_collision_body[1] = {
     { { 0.0f, 15.0f, 0.0f }, 7.5f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
@@ -194,9 +157,7 @@ Vec slime_tail_attack_transform = { 0.0f, 0.0f, 0.0f };
 
 extern const char slime_tail_attack_class_name_string[];
 // .sdata: the class-name pointers the constructors store in TObject's name field.
-const char *slime_name = slime_class_name_string;
-const char *TObjEneSlimeOne_class_name = slime_one_class_name_string;
-const char *slime_water_bomb_name = slime_water_bomb_class_name_string;
+const char *slime_water_bomb_name = "TObjEneSlimeWaterBomb";
 const char *slime_tail_attack_name = slime_tail_attack_class_name_string;
 }
 // ---- folded from src/pso/unk/text_800EB778.cpp ----

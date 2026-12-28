@@ -19,7 +19,6 @@
 #include <ginja/ScreenQuadDraw.h>
 #include "pso/ui/window/HeadingEntry.h"
 #include "pso/player/LocalClientId.h"
-extern const char symbol_chat_face_type_class_name_string[29] = "TWindowSubSymbolChatFaceType";
 
 // clang-format off
 SymbolChatFaceTypeWindowLayout symbol_chat_face_type_layout_entries = {
@@ -40,7 +39,7 @@ WindowDescriptor symbol_chat_face_type_window_layout = {
     0x43,
 };
 
-const char *TWindowSubSymbolChatFaceType::class_name = symbol_chat_face_type_class_name_string;
+const char *TWindowSubSymbolChatFaceType::class_name = "TWindowSubSymbolChatFaceType";
 
 TWindowSubSymbolChatFaceType::TWindowSubSymbolChatFaceType(const NJS_POINT2 *position, s8 *chat_color)
     : TWindowBase(&symbol_chat_face_type_window_layout, 4, position) {

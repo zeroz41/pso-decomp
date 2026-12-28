@@ -88,7 +88,7 @@
 #include "pso/boss/volopt/TBoss3VoloptP01.h"
 #include "pso/enemy/deldepth/DelDepthData.h"
 
-// The Stelth code's constant objects; string objects are named after their contents.
+// The Stelth code's constant objects.
 
 extern const NJS_ARGB me3_stelth_offset_vec = { -0.8f, 0.0f, 0.0f, 0.0f };
 extern const BreakUpParamRow me3_stelth_breakup_params = { 20, 0.07f, 2.0f, 0.97f, 0.2f, 2.0f, 1.5f };
@@ -97,44 +97,6 @@ extern const s32 stelth_stats_param_ids[2] = { 6, 19 };
 extern const s32 stelth_attack_param_ids[2] = { 6, 71 };
 extern const s32 stelth_resistance_param_ids[2] = { 6, 19 };
 extern const s32 stelth_movement_param_ids[2] = { 6, 16 };
-extern const char stelth_model[] = "me3_y_me3.gj";
-extern const char stelth_t_wait_motion[] = "t_wait_me3_y_me3.njm";
-extern const char stelth_apper_motion[] = "apper_me3_y_me3.njm";
-extern const char stelth_backstep_motion[] = "backstep_me3_y_me3_1.njm";
-extern const char stelth_bareta_motion[] = "bareta_me3_y_me3.njm";
-extern const char stelth_damage_motion[] = "damage_me3_y_me3.njm";
-extern const char stelth_death_motion[] = "death_me3_y_me3.njm";
-extern const char stelth_f_attack_motion[] = "f_attack_me3_y_me3.njm";
-extern const char stelth_sword_motion[] = "sword_me3_y_me3.njm";
-extern const char stelth_transform_motion[] = "transform_me3_y_me3_1.njm";
-extern const char stelth_wait_motion[] = "wait_me3_y_me3.njm";
-extern const char stelth_walk_motion[] = "walk_me3_y_me3.njm";
-extern const char stelth_bml[] = "bm_ene_me3_stelthshinowa.bml";
-extern const char stelth_low_model[] = "lo_me3_y_me3.gj";
-extern const char stelth_low_bml[] = "bm_ene_me3_beril_low.bml";
-extern const char stelth_class_name[] = "TObjEneMe3Stelth";
-extern const char stelth_real_class_name[] = "TObjEneMe3StelthReal";
-extern const NpcAnimationBinding stelth_attack_binding_desc_a = { NULL, me3_stelth_animation_descriptors, 9, 10, 13 };
-extern const NpcAnimationBinding stelth_attack_binding_desc_b = { NULL, me3_stelth_animation_descriptors, 0, 0, 13 };
-extern const NJS_ARGB stelth_render_color_a = { -0.8f, 0.0f, 0.0f, 0.0f };
-extern const NJS_ARGB stelth_render_color_b = { 0.5f, 0.0f, 0.0f, 0.0f };
-extern const NJS_ARGB me3_stelth_render_color = { 0.5f, 0.0f, 0.0f, 0.0f };
-extern const NJS_ARGB me3_stelth_secondary_render_color = { 0.5f, 0.0f, 0.0f, 0.0f };
-extern const Vec stelth_foie_origin_offset = { 0.0f, 0.0f, 0.0f };
-extern const char stelth_debug_stelth_enable[] = "STELTH:ENABLE";
-extern const char stelth_debug_stelth_disable[] = "STELTH:DISABLE";
-extern const char stelth_debug_appear_ground[] = "APPEAR:GROUND";
-extern const char stelth_debug_appear_roof[] = "APPEAR:ROOF";
-extern const char stelth_debug_tecniq_attack[] = "TECNIQ ATTACK % (+0.4f)";
-extern const char stelth_debug_stelth_on[] = "STELTH ON %     (+0.3f)";
-extern const char stelth_debug_stelth_off[] = "STELTH OFF %    (+0.1f)";
-extern const char stelth_debug_warp[] = "WARP %          (+0.5f)";
-extern const char stelth_debug_tex_spigell[] = "TEX:SINOWA=SPIGELL";
-extern const char stelth_debug_tex_berill[] = "TEX:SINOWA=BERILL";
-
-// Class names the two constructors store in m_name (.sdata).
-const char *me3_stelth_class_name = stelth_class_name;
-const char *me3_stelth_real_class_name = stelth_real_class_name;
 
 extern StelthBehaviorParams *stelth_movement_params[];
 extern CollisionBody me3_stelth_collision_body_template;
@@ -163,29 +125,41 @@ CollisionBody me3_stelth_collision_body_template = {
     0.0f,
 };
 const char *stelth_model_names[2] = {
-    stelth_model,
+    "me3_y_me3.gj",
     NULL,
 };
 const char *stelth_motion_names[12] = {
-    stelth_t_wait_motion,    stelth_apper_motion, stelth_backstep_motion, stelth_bareta_motion,
-    stelth_damage_motion,    stelth_death_motion, stelth_f_attack_motion, stelth_sword_motion,
-    stelth_transform_motion, stelth_wait_motion,  stelth_walk_motion,     NULL,
+    "t_wait_me3_y_me3.njm",      "apper_me3_y_me3.njm", "backstep_me3_y_me3_1.njm", "bareta_me3_y_me3.njm",
+    "damage_me3_y_me3.njm",      "death_me3_y_me3.njm", "f_attack_me3_y_me3.njm",   "sword_me3_y_me3.njm",
+    "transform_me3_y_me3_1.njm", "wait_me3_y_me3.njm",  "walk_me3_y_me3.njm",       NULL,
 };
 BmlResourceDescriptor stelth_bml_resource_desc = {
-    stelth_bml, stelth_model_names, stelth_motion_names, 1, 11,
+    "bm_ene_me3_stelthshinowa.bml", stelth_model_names, stelth_motion_names, 1, 11,
 };
 const char *stelth_low_model_names[2] = {
-    stelth_low_model,
+    "lo_me3_y_me3.gj",
     NULL,
 };
 const char *stelth_low_motion_names[12] = {
-    stelth_t_wait_motion,    stelth_apper_motion, stelth_backstep_motion, stelth_bareta_motion,
-    stelth_damage_motion,    stelth_death_motion, stelth_f_attack_motion, stelth_sword_motion,
-    stelth_transform_motion, stelth_wait_motion,  stelth_walk_motion,     NULL,
+    "t_wait_me3_y_me3.njm",      "apper_me3_y_me3.njm", "backstep_me3_y_me3_1.njm", "bareta_me3_y_me3.njm",
+    "damage_me3_y_me3.njm",      "death_me3_y_me3.njm", "f_attack_me3_y_me3.njm",   "sword_me3_y_me3.njm",
+    "transform_me3_y_me3_1.njm", "wait_me3_y_me3.njm",  "walk_me3_y_me3.njm",       NULL,
 };
 BmlResourceDescriptor me3_stelth_bml_resource_desc = {
-    stelth_low_bml, stelth_low_model_names, stelth_low_motion_names, 1, 11,
+    "bm_ene_me3_beril_low.bml", stelth_low_model_names, stelth_low_motion_names, 1, 11,
 };
+
+// Class names the two constructors store in m_name (.sdata).
+const char *me3_stelth_class_name = "TObjEneMe3Stelth";
+const char *me3_stelth_real_class_name = "TObjEneMe3StelthReal";
+
+extern const NpcAnimationBinding stelth_attack_binding_desc_a = { NULL, me3_stelth_animation_descriptors, 9, 10, 13 };
+extern const NpcAnimationBinding stelth_attack_binding_desc_b = { NULL, me3_stelth_animation_descriptors, 0, 0, 13 };
+extern const NJS_ARGB stelth_render_color_a = { -0.8f, 0.0f, 0.0f, 0.0f };
+extern const NJS_ARGB stelth_render_color_b = { 0.5f, 0.0f, 0.0f, 0.0f };
+extern const NJS_ARGB me3_stelth_render_color = { 0.5f, 0.0f, 0.0f, 0.0f };
+extern const NJS_ARGB me3_stelth_secondary_render_color = { 0.5f, 0.0f, 0.0f, 0.0f };
+extern const Vec stelth_foie_origin_offset = { 0.0f, 0.0f, 0.0f };
 TObjMotionAction me3_stelth_animation_descriptors[13] = {
     { MOTION_MODE_LOOP, 0, 0, 0.5f, ACTION_NO_BLEND_IN },
     { MOTION_MODE_ONCE, 0, 1, 0.7f, ACTION_NO_BLEND_IN },
@@ -1809,23 +1783,23 @@ void TObjEneMe3Stelth::draw_with_debug_info() {
     f32 frame;
     if (get_target_info() != 0) {
         if (starts_stealthed()) {
-            debug_printf_at(pack_debug_text_position(0, 2), stelth_debug_stelth_enable);
+            debug_printf_at(pack_debug_text_position(0, 2), "STELTH:ENABLE");
         } else {
-            debug_printf_at(pack_debug_text_position(0, 2), stelth_debug_stelth_disable);
+            debug_printf_at(pack_debug_text_position(0, 2), "STELTH:DISABLE");
         }
         if (is_angle_in_range()) {
-            debug_printf_at(pack_debug_text_position(15, 2), stelth_debug_appear_ground);
+            debug_printf_at(pack_debug_text_position(15, 2), "APPEAR:GROUND");
         } else {
-            debug_printf_at(pack_debug_text_position(15, 2), stelth_debug_appear_roof);
+            debug_printf_at(pack_debug_text_position(15, 2), "APPEAR:ROOF");
         }
-        queue_debug_text(pack_debug_text_position(0, 4), stelth_debug_tecniq_attack);
-        queue_debug_text(pack_debug_text_position(0, 3), stelth_debug_stelth_on);
-        queue_debug_text(pack_debug_text_position(0, 6), stelth_debug_stelth_off);
-        queue_debug_text(pack_debug_text_position(0, 5), stelth_debug_warp);
+        queue_debug_text(pack_debug_text_position(0, 4), "TECNIQ ATTACK % (+0.4f)");
+        queue_debug_text(pack_debug_text_position(0, 3), "STELTH ON %     (+0.3f)");
+        queue_debug_text(pack_debug_text_position(0, 6), "STELTH OFF %    (+0.1f)");
+        queue_debug_text(pack_debug_text_position(0, 5), "WARP %          (+0.5f)");
         if (is_alternate_variant()) {
-            debug_printf_at(pack_debug_text_position(0, 9), stelth_debug_tex_spigell);
+            debug_printf_at(pack_debug_text_position(0, 9), "TEX:SINOWA=SPIGELL");
         } else {
-            debug_printf_at(pack_debug_text_position(0, 9), stelth_debug_tex_berill);
+            debug_printf_at(pack_debug_text_position(0, 9), "TEX:SINOWA=BERILL");
         }
     }
     flag = is_alternate_variant();

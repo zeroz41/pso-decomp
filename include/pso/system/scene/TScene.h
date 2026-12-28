@@ -182,6 +182,19 @@ inline int get_area_total(void) {
 extern s8 floor_scene_ready_flag;
 extern s32 reflection_pass_active;
 extern f32 visibility_radius_margin;
+
+inline void TScene::end_reflection_pass() {
+    reflection_pass_active = 0;
+}
+
+inline void TScene::set_visibility_radius_margin(f32 margin) {
+    visibility_radius_margin = margin;
+}
+
+inline void TScene::begin_reflection_pass() {
+    reflection_pass_active = 1;
+}
+
 // The floor the scene last loaded (TScene stores it; TObjAction::get_current_floor returns it).
 extern s32 current_floor_index;
 

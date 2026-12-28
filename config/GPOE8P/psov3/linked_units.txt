@@ -201,7 +201,6 @@ gcrna/GcrnaError.cpp
 gcrna/GcrnaStreamControl.cpp
 pso/boss/galgryphon/Boss5GryphonActionScripts.cpp
 pso/boss/galgryphon/TBoss5Gryphon.cpp
-pso/boss/galgryphon/Boss5GryphonBehaviorSdata2.cpp
 pso/boss/olgaflow/TBoss6Demo10_TYPE1_APPEAR.cpp
 pso/boss/olgaflow/TBoss6Demo20_TYPE2_APPEAR.cpp
 pso/boss/olgaflow/TBoss6Demo21_TYPE2_DEAD.cpp
@@ -706,6 +705,7 @@ pso/audio/MusicControl.cpp
 pso/audio/TSeSound.cpp
 pso/audio/SoundRequestVoice.cpp
 pso/network/GuildCardRecord.cpp
+pso/quest/challenge/ChallengeModeState.cpp
 pso/quest/challenge/TChallenge4P.cpp
 pso/map/area/Dragon2Scene.cpp
 pso/map/area/Delo2Scene.cpp
@@ -994,7 +994,6 @@ pso/ui/window/TWindowFukidasi.cpp
 pso/ui/window/TWindowGetComCard.cpp
 pso/ui/window/TWindowItemParamItem.cpp
 pso/ui/window/TWindowItemRare.cpp
-pso/ui/window/WindowHelpItemTextB.cpp
 pso/ui/window/TWindowInputNumber.cpp
 pso/ui/window/TWindowKeyBoardBase.cpp
 pso/ui/window/TWindowKeyBoardHard.cpp
@@ -1354,7 +1353,6 @@ pso/system/THeap.cpp
 pso/system/TMemberCheck.cpp
 pso/ui/font/TNECFontEORFunction.cpp
 pso/map/TSetEvtDestroy.cpp
-pso/object/base/TObjActionData.cpp
 pso/ui/frontend/TAdADXlogo.cpp
 pso/ui/frontend/TAdAgreementBaseGC.cpp
 pso/ui/frontend/TAdBackGC.cpp
@@ -1479,7 +1477,6 @@ pso/item/TItemIdCounters.cpp
 pso/system/Lzss.cpp
 pso/network/NetworkSettings.cpp
 pso/ui/frontend/TAdDialingSelectGC.cpp
-pso/system/SaveRecordOptions.cpp
 pso/player/ZeroedGlobalObject.cpp
 pso/player/TechniqueLevelLearn.cpp
 pso/quest/QuestFlagSync.cpp

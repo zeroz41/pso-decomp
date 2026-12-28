@@ -31,6 +31,8 @@
 #include "ArrayCount.h"
 #include "fused.h"
 
+static const f32 fog_range_adjust_max_width = 640.0f;
+
 extern "C" {
 static const char fog_entry_file_name[] = "fogentry.dat";
 static const char fog_entry_ult_file_name[] = "fogentry_a.dat";
@@ -40,7 +42,6 @@ const char *TFogCtrl_EOR_name = "TFogCtrl_EOR";
 
 extern "C" {
 extern const f32 fog_ctrl_zero = 0.0f;
-extern const f32 fog_range_adjust_max_width;
 #define FOG_ZERO (*(const f32 *)&fog_ctrl_zero)
 }
 
@@ -573,9 +574,4 @@ s32 TQuestVmDownLoadServer::poll_serial_access() {
 
 s32 TQuestVmDownLoadServer::get_serial_access() {
     return TAdEnterSerialAccessGC::parse_serial_value();
-}
-
-extern "C" {
-// The fog range-adjust width limit on a full screen (a split-screen view clamps to 320).
-const f32 fog_range_adjust_max_width = 640.0f;
 }

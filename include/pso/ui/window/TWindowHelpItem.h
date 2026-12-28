@@ -92,13 +92,6 @@ struct HelpItemDescriptionLayout {
     TextLayoutRecord text;
 };
 
-// The attribute area names show_weapon_attributes labels the first four rows with
-// ("Hit" is the fifth).
-extern const char native_attribute_label[];
-extern const char abeast_attribute_label[];
-extern const char machine_attribute_label[];
-extern const char dark_attribute_label[];
-
 const char *get_help_text_string(s32 id);
 
 struct TWindowHelpItem : public TWindowBase {

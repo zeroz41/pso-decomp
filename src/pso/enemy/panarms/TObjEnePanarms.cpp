@@ -60,74 +60,30 @@
 #include "ArrayCount.h"
 #include "pso/enemy/EnemyRtIndex.h"
 
-extern const char bm7_s_paa_body_model_filename[] = "bm7_s_paa_body.nj";
-extern const char bm7_s_pal_body_model_filename[] = "bm7_s_pal_body.nj";
-extern const char bm7_s_par_body_model_filename[] = "bm7_s_par_body.nj";
-extern const char atack_bm7_s_pal_body_motion_filename[] = "atack_bm7_s_pal_body.njm";
-extern const char atack_bm7_s_par_body_motion_filename[] = "atack_bm7_s_par_body.njm";
-extern const char beamdwn_bm7_s_paa_body_motion_filename[] = "beamdwn_bm7_s_paa_body.njm";
-extern const char beamup_bm7_s_paa_body_motion_filename[] = "beamup_bm7_s_paa_body.njm";
-extern const char btamed_bm7_s_paa_body_motion_filename[] = "btamed_bm7_s_paa_body.njm";
-extern const char btameu_bm7_s_paa_body_motion_filename[] = "btameu_bm7_s_paa_body.njm";
-extern const char bunri_bm7_s_pal_body_motion_filename[] = "bunri_bm7_s_pal_body.njm";
-extern const char bunri_bm7_s_par_body_motion_filename[] = "bunri_bm7_s_par_body.njm";
-extern const char cry_bm7_s_paa_body_motion_filename[] = "cry_bm7_s_paa_body.njm";
-extern const char damage_bm7_s_paa_body_motion_filename[] = "damage_bm7_s_paa_body.njm";
-extern const char damage_bm7_s_pal_body_motion_filename[] = "damage_bm7_s_pal_body.njm";
-extern const char damage_bm7_s_par_body_motion_filename[] = "damage_bm7_s_par_body.njm";
-extern const char deada_bm7_s_paa_body_motion_filename[] = "deada_bm7_s_paa_body.njm";
-extern const char deada_bm7_s_pal_body_motion_filename[] = "deada_bm7_s_pal_body.njm";
-extern const char deada_bm7_s_par_body_motion_filename[] = "deada_bm7_s_par_body.njm";
-extern const char deadb_bm7_s_paa_body_motion_filename[] = "deadb_bm7_s_paa_body.njm";
-extern const char deadb_bm7_s_pal_body_motion_filename[] = "deadb_bm7_s_pal_body.njm";
-extern const char deadb_bm7_s_par_body_motion_filename[] = "deadb_bm7_s_par_body.njm";
-extern const char gattai_bm7_s_pal_body_motion_filename[] = "gattai_bm7_s_pal_body.njm";
-extern const char gattai_bm7_s_par_body_motion_filename[] = "gattai_bm7_s_par_body.njm";
-extern const char heal_bm7_s_pal_body_motion_filename[] = "heal_bm7_s_pal_body.njm";
-extern const char run_bm7_s_pal_body_motion_filename[] = "run_bm7_s_pal_body.njm";
-extern const char run_bm7_s_par_body_motion_filename[] = "run_bm7_s_par_body.njm";
-extern const char wait_bm7_s_paa_body_motion_filename[] = "wait_bm7_s_paa_body.njm";
-extern const char wait_bm7_s_pal_body_motion_filename[] = "wait_bm7_s_pal_body.njm";
-extern const char wait_bm7_s_par_body_motion_filename[] = "wait_bm7_s_par_body.njm";
-extern const char walk_bm7_s_paa_body_motion_filename[] = "walk_bm7_s_paa_body.njm";
-extern const char walk_bm7_s_pal_body_motion_filename[] = "walk_bm7_s_pal_body.njm";
-extern const char walk_bm7_s_par_body_motion_filename[] = "walk_bm7_s_par_body.njm";
-extern const char walkl_bm7_s_paa_body_motion_filename[] = "walkl_bm7_s_paa_body.njm";
-extern const char walkr_bm7_s_paa_body_motion_filename[] = "walkr_bm7_s_paa_body.njm";
-extern const char bm7_s_paa_body_bml_filename[] = "bm7_s_paa_body.bml";
-extern const char panarms_class_name[] = "TObjEnePanarms";
-const char *panarms_name = panarms_class_name;
 BmlResource *panarms_entry_params_resource;
 
 const char *bm7_s_paa_body_model_names[4] = {
-    bm7_s_paa_body_model_filename,
-    bm7_s_pal_body_model_filename,
-    bm7_s_par_body_model_filename,
+    "bm7_s_paa_body.nj",
+    "bm7_s_pal_body.nj",
+    "bm7_s_par_body.nj",
     NULL,
 };
 const char *bm7_s_paa_body_motion_names[32] = {
-    atack_bm7_s_pal_body_motion_filename,   atack_bm7_s_par_body_motion_filename,
-    beamdwn_bm7_s_paa_body_motion_filename, beamup_bm7_s_paa_body_motion_filename,
-    btamed_bm7_s_paa_body_motion_filename,  btameu_bm7_s_paa_body_motion_filename,
-    bunri_bm7_s_pal_body_motion_filename,   bunri_bm7_s_par_body_motion_filename,
-    cry_bm7_s_paa_body_motion_filename,     damage_bm7_s_paa_body_motion_filename,
-    damage_bm7_s_pal_body_motion_filename,  damage_bm7_s_par_body_motion_filename,
-    deada_bm7_s_paa_body_motion_filename,   deada_bm7_s_pal_body_motion_filename,
-    deada_bm7_s_par_body_motion_filename,   deadb_bm7_s_paa_body_motion_filename,
-    deadb_bm7_s_pal_body_motion_filename,   deadb_bm7_s_par_body_motion_filename,
-    gattai_bm7_s_pal_body_motion_filename,  gattai_bm7_s_par_body_motion_filename,
-    heal_bm7_s_pal_body_motion_filename,    run_bm7_s_pal_body_motion_filename,
-    run_bm7_s_par_body_motion_filename,     wait_bm7_s_paa_body_motion_filename,
-    wait_bm7_s_pal_body_motion_filename,    wait_bm7_s_par_body_motion_filename,
-    walk_bm7_s_paa_body_motion_filename,    walk_bm7_s_pal_body_motion_filename,
-    walk_bm7_s_par_body_motion_filename,    walkl_bm7_s_paa_body_motion_filename,
-    walkr_bm7_s_paa_body_motion_filename,   NULL,
+    "atack_bm7_s_pal_body.njm",  "atack_bm7_s_par_body.njm",  "beamdwn_bm7_s_paa_body.njm", "beamup_bm7_s_paa_body.njm",
+    "btamed_bm7_s_paa_body.njm", "btameu_bm7_s_paa_body.njm", "bunri_bm7_s_pal_body.njm",   "bunri_bm7_s_par_body.njm",
+    "cry_bm7_s_paa_body.njm",    "damage_bm7_s_paa_body.njm", "damage_bm7_s_pal_body.njm",  "damage_bm7_s_par_body.njm",
+    "deada_bm7_s_paa_body.njm",  "deada_bm7_s_pal_body.njm",  "deada_bm7_s_par_body.njm",   "deadb_bm7_s_paa_body.njm",
+    "deadb_bm7_s_pal_body.njm",  "deadb_bm7_s_par_body.njm",  "gattai_bm7_s_pal_body.njm",  "gattai_bm7_s_par_body.njm",
+    "heal_bm7_s_pal_body.njm",   "run_bm7_s_pal_body.njm",    "run_bm7_s_par_body.njm",     "wait_bm7_s_paa_body.njm",
+    "wait_bm7_s_pal_body.njm",   "wait_bm7_s_par_body.njm",   "walk_bm7_s_paa_body.njm",    "walk_bm7_s_pal_body.njm",
+    "walk_bm7_s_par_body.njm",   "walkl_bm7_s_paa_body.njm",  "walkr_bm7_s_paa_body.njm",   NULL,
 };
 BmlResourceDescriptor bm7_s_paa_body_resource_descriptor = {
-    bm7_s_paa_body_bml_filename, bm7_s_paa_body_model_names, bm7_s_paa_body_motion_names, 3, 31,
+    "bm7_s_paa_body.bml", bm7_s_paa_body_model_names, bm7_s_paa_body_motion_names, 3, 31,
 };
 /* The body's one collision sphere (init_collision_body_parts in the constructor). */
 // clang-format off
+const char *panarms_name = "TObjEnePanarms";
 CollisionBody panarms_collision_body[1] = {
     { { 0.0f, 15.000001f, 0.0f }, 12.5f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };

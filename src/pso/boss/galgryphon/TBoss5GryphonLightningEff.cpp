@@ -23,33 +23,67 @@
 const char *gryphon_lightning_eff_name = "TBoss5GryphonLightningEff";
 NJS_TEXLIST *inazuma_texture_list; // f512_inazuma.gvm: two bolt textures
 
-void TBoss5GryphonLightningEff::set_two_sided() {
-    this->two_sided = 1;
+void TBoss5GryphonLightningEff::load_texture() {
+    inazuma_texture_list = LoadPvmFileTls("f512_inazuma.gvm");
 }
 
-s32 TBoss5GryphonLightningEff::calc_segment_uvs(void *vertices) {
-    LightningStripSegment *p = (LightningStripSegment *)vertices;
+void TBoss5GryphonLightningEff::release_texture() {
+    if (inazuma_texture_list != NULL) {
+        release_texture_list(inazuma_texture_list);
+        safe_free(inazuma_texture_list);
+        inazuma_texture_list = NULL;
+    }
+}
+
+TBoss5GryphonLightningEff::TBoss5GryphonLightningEff(TObject *parent, CurvePathPoint *segments, int segment_count,
+                                                     f32 from, f32 to, f32 scale)
+    : TTecZondeEff(parent, 0x30000000, 4, scale) {
+    Vec v;
+    f32 denom;
     s32 i;
-    s16 flags = this->frame;
-    f32 base;
-    f32 u = 0.0f;
-    f32 step = this->length / (this->point_count - 1);
-    f32 v0;
-    f32 v1;
-    base = 64.0f * (f32)(flags & 7);
-    v0 = base / 512.0f;
-    v1 = (64.0f + base) / 512.0f;
-    for (i = 0; i < this->point_count; i++, p++) {
-        p->upper.u = u / 512.0f;
-        p->upper.v = v0;
-        p->lower.u = u / 512.0f;
-        p->lower.v = v1;
-        u += step;
+    m_name = gryphon_lightning_eff_name;
+    this->two_sided = 0;
+    this->frame = 0;
+    TBoss8Dragon::eval_bezier_curve(segments, segment_count, 0, &this->origin, from);
+    TBoss8Dragon::eval_bezier_curve(segments, segment_count, 0, &this->direction, to);
+    subtract_vector(&this->direction, &this->origin);
+    this->length = normalize_vector_safe(&this->direction);
+    // one bolt point per 16 units of length
+    this->point_count = this->length / 16.0f;
+    this->point_count += 1;
+    if (this->point_count < 2) {
+        this->point_count = 2;
     }
-    if (flags & 8) {
-        return inazuma_texture_list->textures[0].texture->surface->id;
+    if (this->point_count > 13) {
+        this->point_count = 13;
     }
-    return inazuma_texture_list->textures[1].texture->surface->id;
+    denom = (this->point_count - 1);
+    to -= from;
+    for (i = 0; i < this->point_count; i++) {
+        TBoss8Dragon::eval_bezier_curve(segments, segment_count, 0, &this->base_points[i],
+                                        __fmadds(to, (f32)i / denom, from));
+    }
+    this->length = 0.0f;
+    for (i = 0; (f32)i < denom; i++) {
+        VecCopy(&v, &this->base_points[i]);
+        subtract_vector(&v, &this->base_points[i + 1]);
+        this->length += normalize_vector_safe(&v);
+    }
+    this->randomize_bolt_jitter();
+    for (i = 0; i < this->point_count; i++) {
+        VecCopy(&this->points[i], &this->base_points[i]);
+    }
+}
+
+TBoss5GryphonLightningEff::~TBoss5GryphonLightningEff() {}
+
+void TBoss5GryphonLightningEff::run_task() {
+    TTecZondeEff::run_task();
+    if ((1.0f / 32768.0f) * (f32)rand() > 0.95f) {
+        s32 i = (f32)this->point_count * ((1.0f / 32768.0f) * (f32)rand());
+        spawn_particle_effect_with_flags(&this->points[i], 533, PARTICLE_FLAG_ANY_DISTANCE);
+    }
+    this->frame++;
 }
 
 void TBoss5GryphonLightningEff::render() {
@@ -79,69 +113,31 @@ void TBoss5GryphonLightningEff::render() {
     restore_saved_depth_alpha_state();
 }
 
-void TBoss5GryphonLightningEff::run_task() {
-    TTecZondeEff::run_task();
-    if ((1.0f / 32768.0f) * (f32)rand() > 0.95f) {
-        s32 i = (f32)this->point_count * ((1.0f / 32768.0f) * (f32)rand());
-        spawn_particle_effect_with_flags(&this->points[i], 533, PARTICLE_FLAG_ANY_DISTANCE);
-    }
-    this->frame++;
-}
-
-TBoss5GryphonLightningEff::~TBoss5GryphonLightningEff() {}
-
-extern const f32 gryphon_lightning_points_per_unit;
-
-TBoss5GryphonLightningEff::TBoss5GryphonLightningEff(TObject *parent, CurvePathPoint *segments, int segment_count,
-                                                     f32 from, f32 to, f32 scale)
-    : TTecZondeEff(parent, 0x30000000, 4, scale) {
-    Vec v;
-    f32 denom;
+s32 TBoss5GryphonLightningEff::calc_segment_uvs(void *vertices) {
+    LightningStripSegment *p = (LightningStripSegment *)vertices;
     s32 i;
-    m_name = gryphon_lightning_eff_name;
-    this->two_sided = 0;
-    this->frame = 0;
-    TBoss8Dragon::eval_bezier_curve(segments, segment_count, 0, &this->origin, from);
-    TBoss8Dragon::eval_bezier_curve(segments, segment_count, 0, &this->direction, to);
-    subtract_vector(&this->direction, &this->origin);
-    this->length = normalize_vector_safe(&this->direction);
-    this->point_count = this->length * gryphon_lightning_points_per_unit;
-    this->point_count += 1;
-    if (this->point_count < 2) {
-        this->point_count = 2;
+    s16 flags = this->frame;
+    f32 base;
+    f32 u = 0.0f;
+    f32 step = this->length / (this->point_count - 1);
+    f32 v0;
+    f32 v1;
+    base = 64.0f * (f32)(flags & 7);
+    v0 = base / 512.0f;
+    v1 = (64.0f + base) / 512.0f;
+    for (i = 0; i < this->point_count; i++, p++) {
+        p->upper.u = u / 512.0f;
+        p->upper.v = v0;
+        p->lower.u = u / 512.0f;
+        p->lower.v = v1;
+        u += step;
     }
-    if (this->point_count > 13) {
-        this->point_count = 13;
+    if (flags & 8) {
+        return inazuma_texture_list->textures[0].texture->surface->id;
     }
-    denom = (this->point_count - 1);
-    to -= from;
-    for (i = 0; i < this->point_count; i++) {
-        TBoss8Dragon::eval_bezier_curve(segments, segment_count, 0, &this->base_points[i],
-                                        __fmadds(to, (f32)i / denom, from));
-    }
-    this->length = 0.0f;
-    for (i = 0; (f32)i < denom; i++) {
-        VecCopy(&v, &this->base_points[i]);
-        subtract_vector(&v, &this->base_points[i + 1]);
-        this->length += normalize_vector_safe(&v);
-    }
-    this->randomize_bolt_jitter();
-    for (i = 0; i < this->point_count; i++) {
-        VecCopy(&this->points[i], &this->base_points[i]);
-    }
+    return inazuma_texture_list->textures[1].texture->surface->id;
 }
 
-// one bolt point per 16 units of length
-__declspec(section ".sdata2") extern const f32 gryphon_lightning_points_per_unit = 0.0625f;
-
-void TBoss5GryphonLightningEff::release_texture() {
-    if (inazuma_texture_list != NULL) {
-        release_texture_list(inazuma_texture_list);
-        safe_free(inazuma_texture_list);
-        inazuma_texture_list = NULL;
-    }
-}
-
-void TBoss5GryphonLightningEff::load_texture() {
-    inazuma_texture_list = LoadPvmFileTls("f512_inazuma.gvm");
+void TBoss5GryphonLightningEff::set_two_sided() {
+    this->two_sided = 1;
 }

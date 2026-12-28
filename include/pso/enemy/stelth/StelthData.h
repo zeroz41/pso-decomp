@@ -6,7 +6,7 @@
 #include "pso/effect/TBreakUpMdl.h"
 #include "pso/enemy/deldepth/DelDepthData.h"
 
-// The Stelth code's constant objects, defined by StelthData.cpp.
+// The Stelth code's constant objects, defined by TObjEneMe3Stelth.cpp.
 extern "C" {
 // TObjEneMe3Stelth.cpp .data; both attack bindings point at it.
 extern TObjMotionAction me3_stelth_animation_descriptors[13];
@@ -17,23 +17,6 @@ extern const s32 stelth_stats_param_ids[2];
 extern const s32 stelth_attack_param_ids[2];
 extern const s32 stelth_resistance_param_ids[2];
 extern const s32 stelth_movement_param_ids[2];
-extern const char stelth_model[];
-extern const char stelth_t_wait_motion[];
-extern const char stelth_apper_motion[];
-extern const char stelth_backstep_motion[];
-extern const char stelth_bareta_motion[];
-extern const char stelth_damage_motion[];
-extern const char stelth_death_motion[];
-extern const char stelth_f_attack_motion[];
-extern const char stelth_sword_motion[];
-extern const char stelth_transform_motion[];
-extern const char stelth_wait_motion[];
-extern const char stelth_walk_motion[];
-extern const char stelth_bml[];
-extern const char stelth_low_model[];
-extern const char stelth_low_bml[];
-extern const char stelth_class_name[];
-extern const char stelth_real_class_name[];
 struct NpcAnimationBinding;
 extern const NpcAnimationBinding stelth_attack_binding_desc_a;
 extern const NpcAnimationBinding stelth_attack_binding_desc_b;
@@ -43,15 +26,5 @@ extern const NJS_ARGB stelth_render_color_b;
 extern const NJS_ARGB me3_stelth_render_color;
 extern const NJS_ARGB me3_stelth_secondary_render_color;
 extern const Vec stelth_foie_origin_offset;
-extern const char stelth_debug_stelth_enable[];
-extern const char stelth_debug_stelth_disable[];
-extern const char stelth_debug_appear_ground[];
-extern const char stelth_debug_appear_roof[];
-extern const char stelth_debug_tecniq_attack[];
-extern const char stelth_debug_stelth_on[];
-extern const char stelth_debug_stelth_off[];
-extern const char stelth_debug_warp[];
-extern const char stelth_debug_tex_spigell[];
-extern const char stelth_debug_tex_berill[];
 }
 #endif

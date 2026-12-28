@@ -22,29 +22,14 @@
 #include "ArrayCount.h"
 #include "pso/system/ControllerInputState.h"
 
-extern const char TObjResultWin_class_name[];
-extern const char challenge_result_time_format[];
-extern const char challenge_result_total_time_format[];
-extern const char challenge_result_indent[];
-extern const char challenge_result_equal_time_text[];
-extern const char challenge_result_slower_time_format[];
-extern const char challenge_result_faster_time_format[];
-extern const char challenge_result_value_format[];
-extern const char challenge_result_changed_value_format[];
 f32 challenge_result_window_extent[2] = { 270.0f, 256.0f };
-extern const char challenge_result_rank_none[] = "";
-extern const char challenge_result_rank_b[] = "B";
-extern const char challenge_result_rank_a[] = "A";
-extern const char challenge_result_rank_s[] = "S";
-const char *challenge_result_rank_labels[4] = { challenge_result_rank_none, challenge_result_rank_b,
-                                                challenge_result_rank_a, challenge_result_rank_s };
-extern const char challenge_result_newline[] = "\n";
+const char *challenge_result_rank_labels[4] = { "", "B", "A", "S" };
 
 TObjResultWin *TObjResultWin::create(const ChallengeResultRecord *result) {
     return new TObjResultWin(tl_07, result);
 }
 
-const char *TObjResultWin::class_name = TObjResultWin_class_name;
+const char *TObjResultWin::class_name = "TObjResultWin";
 
 TObjResultWin::TObjResultWin(TObject *parent, const ChallengeResultRecord *result) : TObject(parent) {
     m_name = class_name;
@@ -111,62 +96,50 @@ void TObjResultWin::build_result_text() {
     }
     c = m_result.stage_index + '1';
     split_challenge_time(m_result.current.time, &h, &m, &sec);
-    sprintf(tmp, challenge_result_time_format, get_message_text(TEXT_GAME_MESSAGES_CLEAR_TIME),
+    sprintf(tmp, "%s < %s%c >\n   %1d'%02d\"%02d\n", get_message_text(TEXT_GAME_MESSAGES_CLEAR_TIME),
             get_message_text(TEXT_GAME_MESSAGES_STAGE), c, h, m, sec);
     strncat(m_text, tmp, 48);
     if (m_result.total_time != 0) {
         split_challenge_time(m_result.total_time, &h2, &m2, &s2);
-        sprintf(tmp, challenge_result_total_time_format, get_message_text(TEXT_GAME_MESSAGES_TOTAL_TIME), h2, m2, s2);
+        sprintf(tmp, "%s\n  %02d'%02d\"%02d\n", get_message_text(TEXT_GAME_MESSAGES_TOTAL_TIME), h2, m2, s2);
         strncat(m_text, tmp, 48);
     }
     if (m_result.previous.time == 0) {
-        strncat(m_text, challenge_result_indent, 48);
+        strncat(m_text, "    ", 48);
         strncat(m_text, get_message_text(TEXT_GAME_MESSAGES_NEW_RECORD), 48);
     } else {
         d = m_result.current.time - m_result.previous.time;
         if (d == 0) {
-            sprintf(tmp, challenge_result_equal_time_text);
+            sprintf(tmp, "   0'00\"00\n");
         } else if (d >= 0) {
             split_challenge_time(d, &h3, &m3, &s3);
-            sprintf(tmp, challenge_result_slower_time_format, h3, m3, s3);
+            sprintf(tmp, "  +%1d'%02d\"%02d\n", h3, m3, s3);
         } else {
             split_challenge_time(-d, &h3, &m3, &s3);
-            sprintf(tmp, challenge_result_faster_time_format, h3, m3, s3,
-                    get_message_text(TEXT_GAME_MESSAGES_NEW_RECORD));
+            sprintf(tmp, "  -%1d'%02d\"%02d  %s\n", h3, m3, s3, get_message_text(TEXT_GAME_MESSAGES_NEW_RECORD));
         }
         strncat(m_text, tmp, 48);
     }
-    strncat(m_text, challenge_result_newline, 2);
+    strncat(m_text, "\n", 2);
     if (resolve_challenge_record_set(RECORD_SET_CURRENT) == RECORD_SET_EP1) {
         n = get_message_text(TEXT_GAME_MESSAGES_TITLE);
         if (m_result.previous.award_name[0] == 0 || strncmp(m_result.previous.award_name, m_result.current.award_name,
                                                             sizeof(m_result.previous.award_name)) == 0) {
-            sprintf(tmp, challenge_result_value_format, n, m_result.current.award_name);
+            sprintf(tmp, "%s\n  %s\n", n, m_result.current.award_name);
         } else {
-            sprintf(tmp, challenge_result_changed_value_format, n, m_result.previous.award_name,
-                    m_result.current.award_name);
+            sprintf(tmp, "%s\n  %s -> %s\n", n, m_result.previous.award_name, m_result.current.award_name);
         }
         strncat(m_text, tmp, 48);
-        strncat(m_text, challenge_result_newline, 2);
+        strncat(m_text, "\n", 2);
     }
     if (m_result.current.rank != 0) {
         n = get_message_text(TEXT_GAME_MESSAGES_RANK);
         if (m_result.previous.rank == 0 || m_result.previous.rank == m_result.current.rank) {
-            sprintf(tmp, challenge_result_value_format, n, challenge_result_rank_labels[m_result.current.rank]);
+            sprintf(tmp, "%s\n  %s\n", n, challenge_result_rank_labels[m_result.current.rank]);
         } else {
-            sprintf(tmp, challenge_result_changed_value_format, n, challenge_result_rank_labels[m_result.previous.rank],
+            sprintf(tmp, "%s\n  %s -> %s\n", n, challenge_result_rank_labels[m_result.previous.rank],
                     challenge_result_rank_labels[m_result.current.rank]);
         }
         strncat(m_text, tmp, 48);
     }
 }
-
-extern const char TObjResultWin_class_name[] = "TObjResultWin";
-extern const char challenge_result_time_format[] = "%s < %s%c >\n   %1d'%02d\"%02d\n";
-extern const char challenge_result_total_time_format[] = "%s\n  %02d'%02d\"%02d\n";
-extern const char challenge_result_indent[] = "    ";
-extern const char challenge_result_equal_time_text[] = "   0'00\"00\n";
-extern const char challenge_result_slower_time_format[] = "  +%1d'%02d\"%02d\n";
-extern const char challenge_result_faster_time_format[] = "  -%1d'%02d\"%02d  %s\n";
-extern const char challenge_result_value_format[] = "%s\n  %s\n";
-extern const char challenge_result_changed_value_format[] = "%s\n  %s -> %s\n";

@@ -100,4 +100,11 @@ inline f32 get_challenge4p_exp_multiplier(void) {
 
 extern ChallengeModeState challenge_default_settings;
 
+// Split-screen challenge flags, defined in TChallenge4P.cpp.
+extern s32 split_screen_challenge_created;
+extern s32 split_screen_flag;
+extern s32 challenge_mode_active_flag;
+
+s32 record_challenge_stage_clear(s32 seed, u16 card);
+
 #endif

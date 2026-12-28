@@ -13,12 +13,8 @@
 
 FloorMapSelection floor_map_registry[FLOOR_COUNT];
 
-// File names of the floor maps: the first three are the sky model extensions
-// TSceneSora::load_sky_resources passes to replace_file_extension, the rest
-// are the per-floor map name lists (pointed to by the tables in FloorWaveEvents.cpp).
-extern const char sky_model_ext_s_njm[] = "s.njm";
-extern const char sky_model_ext_sm_gj[] = "sm.gj";
-extern const char sky_model_ext_s_gj[] = "s.gj";
+// File names of the floor maps: the per-floor map name lists (pointed to by the tables in
+// FloorWaveEvents.cpp).
 extern const char floor_map_name_city00[] = "map_city00";
 extern const char floor_map_name_city00_00[] = "map_city00_00";
 extern const char floor_map_name_forest01[] = "map_forest01";

@@ -30,14 +30,10 @@ const char *bm_o_explosive_machine_motion_names[] = { NULL };
 BmlResourceDescriptor explosive_machine_resource_desc = { "bm_o_explosive_machine.bml",
                                                           bm_o_explosive_machine_model_names,
                                                           bm_o_explosive_machine_motion_names, 9, 0 };
-const char explosive_machine_class_name_string[] = "TOExplosiveMachine";
-const char explosive_machine01_class_name_string[] = "TOExplosiveMachine01";
-const char explosive_machine02_class_name_string[] = "TOExplosiveMachine02";
-const char explosive_machine03_class_name_string[] = "TOExplosiveMachine03";
-const char *explosive_machine_class_name = explosive_machine_class_name_string;
-const char *explosive_machine01_class_name = explosive_machine01_class_name_string;
-const char *explosive_machine02_class_name = explosive_machine02_class_name_string;
-const char *explosive_machine03_class_name = explosive_machine03_class_name_string;
+const char *explosive_machine_class_name = "TOExplosiveMachine";
+const char *explosive_machine01_class_name = "TOExplosiveMachine01";
+const char *explosive_machine02_class_name = "TOExplosiveMachine02";
+const char *explosive_machine03_class_name = "TOExplosiveMachine03";
 BmlResource *explosive_machine_model_archive;
 }
 

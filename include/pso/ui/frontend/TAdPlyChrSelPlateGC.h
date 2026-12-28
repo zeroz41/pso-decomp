@@ -3,6 +3,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/system/NinjaTypes.h"
 #include "types.h"
+#include "pso/render/RgbaColor.h"
 #include <stddef.h>
 
 struct ChrSelPlateLayout;
@@ -21,7 +22,7 @@ public:
     void reset_selection_slots();
     void push_plate_position(const CharacterSlotPosition *position);
     // Draws one plate quad of `plate`'s size at `pos` in `color`, `depth` steps in front.
-    void draw_selection_plate(NJS_POINT2 *pos, NJS_COLOR color, u32 depth);
+    void draw_selection_plate(NJS_POINT2 *pos, RgbaBytes color, u32 depth);
 
     NJS_POINT2 plate_pos[32]; // 0x1C: top-left corner of each plate (inferred)
     NJS_POINT2 target_pos[32];
@@ -29,8 +30,8 @@ public:
     u32 plate_count;       // 0x224
     s32 plate_shown[32];   // 0x228: non-zero when the plate is drawn (inferred)
     f32 plate_progress[32];
-    NJS_COLOR plate_color[32]; // 0x328
-    NJS_COLOR active_color;
+    RgbaBytes plate_color[32]; // 0x328
+    RgbaBytes active_color;
     s32 animation_frame;
     s32 settings;
 };
@@ -50,7 +51,7 @@ LAYOUT_ASSERT(TAdPlyChrSelPlateGC_size, sizeof(TAdPlyChrSelPlateGC) == 0x3B4);
 struct ChrSelPlateLayout {
     f32 width;
     f32 height;
-    u8 color[4];
+    RgbaBytes color;
     s32 settings;
 };
 

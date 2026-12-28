@@ -473,7 +473,6 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     # -opt noloop: receive_physical_attack.
     "pso/object/base/TObjAction.cpp": {"cflags": _switch(cflags_pso, "-opt noloop")},
     # Not deferred, like the files built without deferred code generation below.
-    "pso/quest/challenge/TChallenge4P.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     # One file for both container classes: both constructors read their vtables from the pooled .data base.
     "pso/map/FloorTransition.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     # Not deferred by default (it turns deferral on with `#pragma defer_codegen on` for one stretch): with the
@@ -498,10 +497,9 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     "pso/ui/frontend/TAdGameStartGC.cpp": {"cflags": _switch(cflags_pso, "-sdata 8")},
     "pso/ui/frontend/TAdGameStartSubGC.cpp": {"cflags": _switch(cflags_pso, "-sdata 8")},
     # Not deferred (-inline off): the original lays out these files' functions in the order the files define
-    # them, first to last (deferred, the same source comes out last to first). TPlyItem, TChallenge and
-    # TChallenge4P turn deferral on (`#pragma defer_codegen on`) for the functions they define last.
+    # them, first to last (deferred, the same source comes out last to first). TPlyItem
+    # turns deferral on (`#pragma defer_codegen on`) for the functions it defines last.
     "pso/boss/darkfalz/DarkFalzUtil.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
-    "pso/boss/galgryphon/TBoss5GryphonLightningEff.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/boss/olgaflow/TBoss6PlotFalz.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/enemy/panarms/TObjEnePanarmsAtkColli.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/item/drop/TItemDrop.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
@@ -510,8 +508,6 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     "pso/network/TTcpSocket.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/player/PlayerClassParams.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/player/TPlyItem.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
-    "pso/quest/challenge/TChallenge.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
-    "pso/render/reflection.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/render/render_util.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/system/MallocLoadFilePrc.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/technique/TTecRaBarta.cpp": {"cflags": _switch(cflags_pso, "-inline off")},

@@ -24,6 +24,9 @@ inline void request_reflection_render() {
 
 // Finds a reflective floor (collision flag 0x4000) below pos; writes its point and normal to plane.
 s32 find_reflective_floor(const Vec *pos, ReflectionPlane *plane);
+// Pushes the mirror matrix of the reflective floor under the local player (collision mask `mask`);
+// 0 when there is none.
+s32 reflect_matrix_at_floor(Vec *pos, s32 mask);
 void load_reflection_texture(void);
 // Map section callback while the reflection is up: projects the reflection
 // texture onto sections drawn with flag 0x80.

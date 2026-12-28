@@ -103,34 +103,23 @@ NJS_TEXLIST *forest_warp_texture_list;
 // TObjAreaWarp's ctor sends the warp to the next floor.
 s32 warp_dest_floor_overridden;
 
-static const char forest_warp_model[] ATTRIBUTE_ALIGN(4) = "fs_obj_warp.gj";
-static const char forest_warp_beam_model[] ATTRIBUTE_ALIGN(4) = "fs_obj_warp_beam.gj";
-static const char forest_warp_base_model[] ATTRIBUTE_ALIGN(4) = "fs_obj_warp_dai.gj";
-static const char forest_warp_base_beam_model[] ATTRIBUTE_ALIGN(4) = "fs_obj_warp_dai_beam.gj";
-static const char forest_warp_alternate_model[] ATTRIBUTE_ALIGN(4) = "fs_obj_warp_n.gj";
-static const char forest_warp_alternate_beam_model[] ATTRIBUTE_ALIGN(4) = "fs_obj_warp_n_beam.gj";
-static const char forest_warp_beam_motion[] ATTRIBUTE_ALIGN(4) = "fs_obj_warp_beam.njm";
-static const char forest_warp_base_beam_motion[] ATTRIBUTE_ALIGN(4) = "fs_obj_warp_dai_beam.njm";
-static const char forest_warp_alternate_beam_motion[] ATTRIBUTE_ALIGN(4) = "fs_obj_warp_n_beam.njm";
-static const char forest_warp_archive[] ATTRIBUTE_ALIGN(4) = "fs_obj_warp.bml";
-
 const char *fs_obj_warp_model_names[] = {
-    forest_warp_model,
-    forest_warp_beam_model,
-    forest_warp_base_model,
-    forest_warp_base_beam_model,
-    forest_warp_alternate_model,
-    forest_warp_alternate_beam_model,
+    "fs_obj_warp.gj",
+    "fs_obj_warp_beam.gj",
+    "fs_obj_warp_dai.gj",
+    "fs_obj_warp_dai_beam.gj",
+    "fs_obj_warp_n.gj",
+    "fs_obj_warp_n_beam.gj",
     NULL,
 };
 const char *fs_obj_warp_motion_names[] = {
-    forest_warp_beam_motion,
-    forest_warp_base_beam_motion,
-    forest_warp_alternate_beam_motion,
+    "fs_obj_warp_beam.njm",
+    "fs_obj_warp_dai_beam.njm",
+    "fs_obj_warp_n_beam.njm",
     NULL,
 };
 BmlResourceDescriptor forest_warp_resource_descriptor = {
-    forest_warp_archive, fs_obj_warp_model_names, fs_obj_warp_motion_names, 6, 3,
+    "fs_obj_warp.bml", fs_obj_warp_model_names, fs_obj_warp_motion_names, 6, 3,
 };
 
 extern __declspec(section ".data") const Vec map_warp_destination_offsets[4] = {

@@ -408,7 +408,7 @@ void TAdEnterSerialAccessGC::format_dashed_serial(char *dst, const char *src, u3
     dst[-1] = 0;
 }
 
-const NJS_COLOR serial_plate_color = { 0xFF };
+const RgbaColor serial_plate_color = { 0xFF };
 const NJS_POINT2 serial_narrow_plate_position = { 234.0f, 230.0f };
 const NJS_POINT2 serial_plate_position_table[3] = { { 258.0f, 230.0f }, { 293.0f, 230.0f }, { 352.0f, 230.0f } };
 
@@ -426,7 +426,7 @@ void TAdEnterSerialAccessGC::draw_serial_plates() {
     TAdPlyChrSelPlateGC narrow_plate(tl_clipout, &narrow);
     {
         NJS_POINT2 pos = serial_narrow_plate_position;
-        NJS_COLOR color = serial_plate_color;
+        RgbaBytes color = serial_plate_color.rgba;
         switch (input_state) {
         case INPUT_STATE_OPEN_ACCESS_KEY:
             break;

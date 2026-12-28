@@ -14,8 +14,6 @@
 
 const char *TWindowChallengeResult::class_name = "TWindowChallengeResult";
 
-extern const char challenge_time_limit_text[];
-
 ChallengeResultLayout challenge_result_window_layout = {
     6,
     1,
@@ -41,9 +39,6 @@ const char *challenge_result_labels[3] = {
     "Death : ",
 };
 
-// The capped clear time.
-const char challenge_time_limit_text[] = "99:59:59";
-
 void measure_message_text_width_default(TWindowItemString *entry) {
     entry->measure_text(1000000.0f);
 }
@@ -68,7 +63,7 @@ TWindowChallengeResult::TWindowChallengeResult(const char *team_name, s32 clear_
     hours = clear_seconds / 3600;
     clear_seconds %= 3600;
     if (hours > 99) {
-        text_builder_append(challenge_time_limit_text);
+        text_builder_append("99:59:59");
     } else {
         append_padded_number(hours, 2);
         text_builder_append(":");

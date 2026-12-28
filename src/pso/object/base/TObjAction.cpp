@@ -61,7 +61,6 @@
 #include "pso/enemy/epsilon/TObjEneEpsilonGuard.h"
 
 #include "pso/player/DamageBookkeeping.h"
-#include "pso/object/base/TObjActionData.h"
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/system/scene/TScene.h"
 
@@ -133,6 +132,8 @@
 #include "pso/object/base/AttackKind.h"
 #include "pso/object/base/ActorStatusFlags.h"
 #include "pso/weapon/WeaponSpecialKind.h"
+
+static const f64 accuracy_distance_penalty_scale = 0.01;
 
 class TObjPlayer;
 
@@ -401,7 +402,7 @@ s32 TObjEnemy::enemy_turn_toward_dest(s32 turn) {
     s32 a;
     VecCopy(&d, &this->move_destination);
     subtract_vector(&d, &this->position);
-    a = (s32)(angle_units_per_radian * atan2_float(d.x, d.z));
+    a = (s32)(RADIANS_TO_ANGLE * atan2_float(d.x, d.z));
     this->rotation.y = approach_angle_limited(this->rotation.y, a, turn);
     return angle_difference_abs(this->rotation.y, a);
 }
@@ -409,7 +410,7 @@ s32 TObjEnemy::enemy_turn_toward_dest(s32 turn) {
 s32 TObjEnemy::turn_toward_direction(s32 max_step, Vec *direction) {
     s32 target_angle;
 
-    target_angle = (s32)(angle_units_per_radian * atan2_float(direction->x, direction->z));
+    target_angle = (s32)(RADIANS_TO_ANGLE * atan2_float(direction->x, direction->z));
     this->rotation.y = approach_angle_limited(this->rotation.y, target_angle, max_step);
     return angle_difference_abs(this->rotation.y, target_angle);
 }
@@ -419,7 +420,7 @@ void TObjAction::enemy_turn_half_toward_dest() {
     s32 a;
     VecCopy(&d, &move_destination);
     subtract_vector(&d, &position);
-    a = (s32)(angle_units_per_radian * atan2_float(d.x, d.z));
+    a = (s32)(RADIANS_TO_ANGLE * atan2_float(d.x, d.z));
     rotation.y = lerp_angle_half(rotation.y, a);
     angle_difference_abs(rotation.y, a);
 }
@@ -438,7 +439,7 @@ s32 TObjAction::check_path_obstructed(Vec *target) {
     VecCopy(&d, target);
     subtract_vector(&d, &body_center);
     if (90000.0f < (d.x * d.x) + (d.z * d.z)) {
-        a = (s32)(angle_units_per_radian * atan2_float(d.x, d.z));
+        a = (s32)(RADIANS_TO_ANGLE * atan2_float(d.x, d.z));
         d.y = d.x = 0.0f;
         d.z = 300.0f;
         push_matrix_from(identity_matrix);
@@ -467,7 +468,7 @@ s32 TObjAction::select_enemy_destination(Vec dest, s32 flags) {
         }
         if (bodies != NULL) {
             subtract_vector(&d, &body_center);
-            a = (s32)(angle_units_per_radian * atan2_float(d.x, d.z));
+            a = (s32)(RADIANS_TO_ANGLE * atan2_float(d.x, d.z));
             scratch_vec.x = scratch_vec.y = 0.0f;
             scratch_vec.z = bodies->radius;
             push_matrix_from(identity_matrix);
@@ -514,7 +515,7 @@ void TObjAction::calc_velocity_toward_destination(Vec from, Vec to, f32 speed) {
         velocity.z = 0.0f;
         velocity.x = 0.0f;
     } else {
-        a = (s32)(angle_units_per_radian * atan2_float(d.x, d.z));
+        a = (s32)(RADIANS_TO_ANGLE * atan2_float(d.x, d.z));
         d.z = speed;
         d.x = d.y = 0.0f;
         push_matrix_from(identity_matrix);
@@ -652,7 +653,7 @@ f32 enemy_pursue_point(TObjEnemy *enemy, s32 turn_speed, Vec point, f32 speed, f
     if (step * step <= d0 || d1 < (1e-05f) || d2 < (1e-05f) || enemy->is_actor_cadence_frame(150)) {
         VecCopy(&d, &point);
         subtract_vector(&d, &enemy->body_center);
-        a = (s32)(angle_units_per_radian * atan2_float(d.x, d.z));
+        a = (s32)(RADIANS_TO_ANGLE * atan2_float(d.x, d.z));
         d.z = step;
         d.x = d.y = 0.0f;
         push_matrix_from(identity_matrix);
@@ -720,8 +721,7 @@ s32 TObjAction::is_target_in_attack_range() {
                         dist = v.x * v.x + v.z * v.z;
                         range = (target->bodies[i].radius + get_attack_range()) *
                                 (target->bodies[i].radius + get_attack_range());
-                        ang = angle_difference_abs(this->rotation.y,
-                                                   (s32)(angle_units_per_radian * atan2_float(v.x, v.z)));
+                        ang = angle_difference_abs(this->rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.z)));
                         if (dist < range && ang < get_attack_angle()) {
                             return 1;
                         }
@@ -729,7 +729,7 @@ s32 TObjAction::is_target_in_attack_range() {
                 }
             } else {
                 dist = calc_xz_distance_sq(this, t, &out);
-                ang = angle_difference_abs(this->rotation.y, (s32)(angle_units_per_radian * atan2_float(out.x, out.z)));
+                ang = angle_difference_abs(this->rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(out.x, out.z)));
                 if (target->bodies != NULL) {
                     prod =
                         (target->bodies->radius + get_attack_range()) * (target->bodies->radius + get_attack_range());
@@ -1031,8 +1031,8 @@ s32 TObjAction::select_melee_contact_body(TObjAction *attacker, f32 factor) {
                 dist = point.x * point.x + point.z * point.z;
                 r = (bodies[i].radius + attacker->get_attack_range()) *
                     (bodies[i].radius + attacker->get_attack_range());
-                diff = angle_difference_abs(attacker->rotation.y,
-                                            (s32)(angle_units_per_radian * atan2_float(point.x, point.z)));
+                diff =
+                    angle_difference_abs(attacker->rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(point.x, point.z)));
                 if (dist < r && diff < attacker->get_attack_angle()) {
                     selected = i;
                     break;
@@ -1048,8 +1048,7 @@ s32 TObjAction::select_melee_contact_body(TObjAction *attacker, f32 factor) {
             dist2 = point.x * point.x + point.z * point.z;
             r2 = attacker->get_attack_range() * attacker->get_attack_range();
             r2 *= r2;
-            diff = angle_difference_abs(attacker->rotation.y,
-                                        (s32)(angle_units_per_radian * atan2_float(point.x, point.z)));
+            diff = angle_difference_abs(attacker->rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(point.x, point.z)));
             if (r2 < dist2 || attacker->get_attack_angle() < diff) {
                 return 0;
             }
@@ -1102,7 +1101,7 @@ void TObjAction::show_miss_popup(Vec *pos) {
         return;
     }
     if (TObjPlayer::get_player_count() == 0 || this->entity_id >= FIRST_ENEMY_ID) {
-        TOCtrlDubchik::create_font(pos, 0xFFFF0000, 20, miss_label_text);
+        TOCtrlDubchik::create_font(pos, 0xFFFF0000, 20, "MISS");
     }
 }
 
@@ -1163,7 +1162,7 @@ void TObjAction::show_meseta_label(Vec *pos, s32 delay, s16 value) {
         if (is_locally_controlled()) {
             size <<= 1;
         }
-        create_font_small_task(pos, 0xFFFFFF00, size, delay, meseta_label_text, value, get_entity_id());
+        create_font_small_task(pos, 0xFFFFFF00, size, delay, "MESETA", value, get_entity_id());
     }
 }
 
@@ -1195,7 +1194,8 @@ int TObjAction::calc_distance_accuracy_penalty(TObjAction *attacker, CollisionBo
             }
             const float squared = delta.x * delta.x + delta.z * delta.z;
             const float dist = newton_sqrtf(squared);
-            float pen = (float)(dist * accuracy_distance_penalty_scale);
+            float pen = dist;
+            pen *= accuracy_distance_penalty_scale;
             pen *= 0.33333334f;
             chance -= pen;
         }

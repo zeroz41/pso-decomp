@@ -11,8 +11,7 @@
 #include "pso/system/vector.h"
 #include "fused.h"
 
-extern const char TChCrTagName_class_name_string[] = "TChCrTagName";
-const char *TChCrTagName::class_name = TChCrTagName_class_name_string;
+const char *TChCrTagName::class_name = "TChCrTagName";
 static const vec2f name_tag_back_scale = { 9.625f, 1.0f };
 static const vec2f name_tag_edge_scale = { 28.25f, 1.0f };
 static const vec2f name_tag_corner_scale = { 1.0f, 1.0f };

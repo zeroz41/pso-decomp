@@ -95,20 +95,6 @@ static const u32 mericarol_species_movement_param_ids[3] = {
 static const u32 mericarol_species_effect_colors[TObjEneBm9Mericarol::SPECIES_COUNT] = { 0xFFFD42E3, 0xFF39374B,
                                                                                          0xFFDEFB46 };
 
-static const char mericarol_body_model_name[] = "bm9_s_meri_body.nj";
-static const char mericarol_attack_motion_name[] = "atack_bm9_s_meri_body.njm";
-static const char mericarol_damage_motion_name[] = "damage_bm9_s_meri_body.njm";
-static const char mericarol_dead_motion_name[] = "dead_bm9_s_meri_body.njm";
-static const char mericarol_fire_motion_name[] = "fire_bm9_s_meri_body.njm";
-static const char mericarol_laugh_motion_name[] = "laugh_bm9_s_meri_body.njm";
-static const char mericarol_wait_motion_name[] = "wait_bm9_s_meri_body.njm";
-static const char mericarol_wait2_motion_name[] = "wait2_bm9_s_meri_body.njm";
-static const char mericarol_wake_motion_name[] = "wake_bm9_s_meri_body.njm";
-static const char mericarol_archive_name[] = "bm_ene_bm9_s_mericarol.bml";
-static const char mericarol_low_detail_body_model_name[] = "lo_bm9_s_meri_body.nj";
-static const char mericarol_low_detail_archive_name[] = "bm_ene_bm9_s_mericarol_low.bml";
-static const char bm9_mericarol_class_name_string[] = "TObjEneBm9Mericarol";
-
 EnemyMoveParams mericarol_movement_params = {
     225.0f,
     0.0f,
@@ -124,33 +110,33 @@ CollisionBody mericarol_collision_bodies[2] = {
 // clang-format on
 
 const char *mericarol_model_names[2] = {
-    mericarol_body_model_name,
+    "bm9_s_meri_body.nj",
     NULL,
 };
 
 const char *mericarol_motion_names[9] = {
-    mericarol_attack_motion_name, mericarol_damage_motion_name, mericarol_dead_motion_name,
-    mericarol_fire_motion_name,   mericarol_laugh_motion_name,  mericarol_wait_motion_name,
-    mericarol_wait2_motion_name,  mericarol_wake_motion_name,   NULL,
+    "atack_bm9_s_meri_body.njm", "damage_bm9_s_meri_body.njm", "dead_bm9_s_meri_body.njm",
+    "fire_bm9_s_meri_body.njm",  "laugh_bm9_s_meri_body.njm",  "wait_bm9_s_meri_body.njm",
+    "wait2_bm9_s_meri_body.njm", "wake_bm9_s_meri_body.njm",   NULL,
 };
 
 BmlResourceDescriptor mericarol_bml_descriptor = {
-    mericarol_archive_name, mericarol_model_names, mericarol_motion_names, 1, 8,
+    "bm_ene_bm9_s_mericarol.bml", mericarol_model_names, mericarol_motion_names, 1, 8,
 };
 
 const char *mericarol_low_model_names[2] = {
-    mericarol_low_detail_body_model_name,
+    "lo_bm9_s_meri_body.nj",
     NULL,
 };
 
 const char *mericarol_low_motion_names[9] = {
-    mericarol_attack_motion_name, mericarol_damage_motion_name, mericarol_dead_motion_name,
-    mericarol_fire_motion_name,   mericarol_laugh_motion_name,  mericarol_wait_motion_name,
-    mericarol_wait2_motion_name,  mericarol_wake_motion_name,   NULL,
+    "atack_bm9_s_meri_body.njm", "damage_bm9_s_meri_body.njm", "dead_bm9_s_meri_body.njm",
+    "fire_bm9_s_meri_body.njm",  "laugh_bm9_s_meri_body.njm",  "wait_bm9_s_meri_body.njm",
+    "wait2_bm9_s_meri_body.njm", "wake_bm9_s_meri_body.njm",   NULL,
 };
 
 BmlResourceDescriptor mericarol_low_bml_descriptor = {
-    mericarol_low_detail_archive_name, mericarol_low_model_names, mericarol_low_motion_names, 1, 8,
+    "bm_ene_bm9_s_mericarol_low.bml", mericarol_low_model_names, mericarol_low_motion_names, 1, 8,
 };
 
 TObjMotionAction mericarol_motion_actions[9] = {
@@ -159,6 +145,7 @@ TObjMotionAction mericarol_motion_actions[9] = {
     { MOTION_MODE_ONCE, 0, 2, 0.5f, 0 }, { MOTION_MODE_LOOP, 0, 4, 0.6f, 0 },  { MOTION_MODE_LOOP, 0, 0, 0.7f, 0 },
 };
 
+const char *bm9_mericarol_class_name = "TObjEneBm9Mericarol";
 static const NpcAnimationBinding mericarol_animation_binding = { NULL, mericarol_motion_actions, 3, 1, 9 };
 static const Vec mericarol_shadow_scale = { 2.0f, 1.0f, 2.0f };
 static const Vec mericarol_variant_shadow_scale = { 2.0f, 1.0f, 2.0f };
@@ -169,7 +156,6 @@ AttackParams *mericarol_species_attack_params[TObjEneBm9Mericarol::SPECIES_COUNT
 ActorParamBlock *mericarol_species_resistance_params[TObjEneBm9Mericarol::SPECIES_COUNT];
 TObjEneBm9MericarolParams *mericarol_species_movement_params[TObjEneBm9Mericarol::SPECIES_COUNT];
 f32 mericarol_zero_vector[4]; // zeroed by the resource loader, never read
-const char *bm9_mericarol_class_name = bm9_mericarol_class_name_string;
 SampledMotionPoints *mericarol_trail0_points;
 SampledMotionPoints *mericarol_trail1_points;
 BmlResource *mericarol_bml;

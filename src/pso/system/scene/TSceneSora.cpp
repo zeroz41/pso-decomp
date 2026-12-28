@@ -62,13 +62,13 @@ void TSceneSora::load_sky_resources() {
     if (lookup_floor_map_selection(get_current_floor(), &ref) != 0) {
         ok = 0;
         tbl = get_floor_scene_table(ref.area);
-        replace_file_extension(name1, (char *)tbl[ref.terrain].map_name, sky_model_ext_s_njm);
+        replace_file_extension(name1, (char *)tbl[ref.terrain].map_name, "s.njm");
         if (is_split_screen_active() == 1) {
-            replace_file_extension(name2, (char *)tbl[ref.terrain].map_name, sky_model_ext_sm_gj);
+            replace_file_extension(name2, (char *)tbl[ref.terrain].map_name, "sm.gj");
             ok = get_resource_file_size(name2);
         }
         if (ok <= 0) {
-            replace_file_extension(name2, (char *)tbl[ref.terrain].map_name, sky_model_ext_s_gj);
+            replace_file_extension(name2, (char *)tbl[ref.terrain].map_name, "s.gj");
         }
         p = ADXF_Open(name2, 0);
         if (p != NULL) {

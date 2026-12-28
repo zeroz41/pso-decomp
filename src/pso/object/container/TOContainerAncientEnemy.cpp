@@ -53,25 +53,13 @@
 #include "pso/quest/QuestFloorDesignation.h"
 #include "pso/item/item_create.h"
 
-static const char ancient_container_model[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_container.gj";
-static const char ancient_container_fragment1_model[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_container_hahen01.gj";
-static const char ancient_container_fragment2_model[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_container_hahen02.gj";
-static const char ancient_container_bml[] ATTRIBUTE_ALIGN(4) = "bm_o_container_ancient.bml";
-static const char vs2_container_fragment1_model[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_vs2container_hahen1.gj";
-static const char vs2_container_fragment2_model[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_vs2container_hahen2.gj";
-static const char vs2_container_model[] ATTRIBUTE_ALIGN(4) = "fs_obj_o_vs2container.gj";
-static const char vs2_container_bml[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_vs2container.bml";
-static const char ep2_box_model[] ATTRIBUTE_ALIGN(4) = "fs_obj_ex_box1.gj";
-static const char ep2_box_fragment1_model[] ATTRIBUTE_ALIGN(4) = "fe_obj_ex_box1_hahen01.gj";
-static const char ep2_box_fragment2_model[] ATTRIBUTE_ALIGN(4) = "fe_obj_ex_box1_hahen02.gj";
+static const f32 ancient_container_debug_radius = 40.0f;
 
 LAYOUT_ASSERT(AncientContainerBmlSize, sizeof(AncientContainerBml) == 0x20);
 LAYOUT_ASSERT(AncientContainerBmlDescriptorOffset, offsetof(AncientContainerBml, descriptor) == 0x10);
 
 // The 6x67 packet receive_physical_attack sends (its fields are not named yet).
 extern const f32 ancient_container_one;
-extern const f32 ancient_container_zero;
-extern const f32 ancient_container_debug_radius;
 
 const char *bm_o_container_ancient_motion_names[1] = { NULL };
 const char *fe_obj_o_vs2container_motion_names[1] = { NULL };
@@ -81,9 +69,9 @@ const char *fe_obj_ex_box1_motion_names[1] = { NULL };
 // Battle 2, Barba Ray); [2] fe_obj_ex_box1.bml (VR Spaceship, Battle 1, Gol Dragon).
 // clang-format off
 AncientContainerBml ancient_container_bmls[3] = {
-    { { ancient_container_model, ancient_container_fragment1_model, ancient_container_fragment2_model, NULL }, { ancient_container_bml, ancient_container_bmls[0].model_filenames, bm_o_container_ancient_motion_names, 3, 0 } },
-    { { vs2_container_fragment1_model, vs2_container_fragment2_model, vs2_container_model, NULL }, { vs2_container_bml, ancient_container_bmls[1].model_filenames, fe_obj_o_vs2container_motion_names, 3, 0 } },
-    { { ep2_box_model, ep2_box_fragment1_model, ep2_box_fragment2_model, NULL }, { "fe_obj_ex_box1.bml", ancient_container_bmls[2].model_filenames, fe_obj_ex_box1_motion_names, 3, 0 } },
+    { { "fe_obj_o_container.gj", "fe_obj_o_container_hahen01.gj", "fe_obj_o_container_hahen02.gj", NULL }, { "bm_o_container_ancient.bml", ancient_container_bmls[0].model_filenames, bm_o_container_ancient_motion_names, 3, 0 } },
+    { { "fe_obj_o_vs2container_hahen1.gj", "fe_obj_o_vs2container_hahen2.gj", "fs_obj_o_vs2container.gj", NULL }, { "fe_obj_o_vs2container.bml", ancient_container_bmls[1].model_filenames, fe_obj_o_vs2container_motion_names, 3, 0 } },
+    { { "fs_obj_ex_box1.gj", "fe_obj_ex_box1_hahen01.gj", "fe_obj_ex_box1_hahen02.gj", NULL }, { "fe_obj_ex_box1.bml", ancient_container_bmls[2].model_filenames, fe_obj_ex_box1_motion_names, 3, 0 } },
 };
 // clang-format on
 CollisionBody container_ancient_enemy_collision_body_params = { { 0.0f, 6.5f, 0.0f },
@@ -119,16 +107,6 @@ static const TObjChipParams ancient_enemy_break_debris_desc_b = {
     0.5f, 0.07f, 0.26f, { 0.0f, 0.0f, 0.0f }, { 4.0f, 4.5f, 4.0f }, { 0x200, 0x100, 0x200 }, 6, 50, 0.0f, 0.5f,
     0,    0,     0x16,
 };
-static const char ancient_enemy_event_format[] ATTRIBUTE_ALIGN(4) = "EVT NO : %d";
-static const char fs_obj_ex_box2_texture[] ATTRIBUTE_ALIGN(4) = "fs_obj_ex_box2.gvm";
-static const char fe_obj_ex_box2_hahen01_texture[] ATTRIBUTE_ALIGN(4) = "fe_obj_ex_box2_hahen01.gvm";
-static const char fe_obj_ex_box2_hahen02_texture[] ATTRIBUTE_ALIGN(4) = "fe_obj_ex_box2_hahen02.gvm";
-static const char fs_obj_o_vs2container_r_texture[] ATTRIBUTE_ALIGN(4) = "fs_obj_o_vs2container_r.gvm";
-static const char fe_obj_o_vs2cont_hahen1_r_texture[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_vs2cont_hahen1_r.gvm";
-static const char fe_obj_o_vs2cont_hahen2_r_texture[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_vs2cont_hahen2_r.gvm";
-static const char fe_obj_o_container_r_texture[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_container_r.gvm";
-static const char fe_obj_o_container_hahen01r_texture[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_container_hahen01r.gvm";
-static const char fe_obj_o_container_hahen02r_texture[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_container_hahen02r.gvm";
 
 void G_FloorEvent_6x67::init() {
     subcommand = SUBCMD_6x67_FLOOR_EVENT;
@@ -163,7 +141,7 @@ void TObjContainerBase::apply_knockback_from_attacker(TObjBase *, f32) {}
 
 f32 TObjContainerBase::receive_weapon_special_attack(TObjAction *, CollisionBody *) {
     receive_physical_attack(NULL, ancient_container_one);
-    return ancient_container_zero;
+    return 0.0f;
 }
 
 int TObjContainerBase::calc_distance_accuracy_penalty(TObjAction *, CollisionBody *, const Vec *, float) {
@@ -179,24 +157,24 @@ void load_ancient_container_resources() {
         p = new BmlResource(1, &bmls[2].descriptor, 0, 0, NULL);
         TOContainerAncient::model_archive = p;
         TOContainerAncient::fragment_texture_lists = new NJS_TEXLIST *[3];
-        TOContainerAncient::fragment_texture_lists[0] = LoadPvmFileTls(fs_obj_ex_box2_texture);
-        TOContainerAncient::fragment_texture_lists[1] = LoadPvmFileTls(fe_obj_ex_box2_hahen01_texture);
-        TOContainerAncient::fragment_texture_lists[2] = LoadPvmFileTls(fe_obj_ex_box2_hahen02_texture);
+        TOContainerAncient::fragment_texture_lists[0] = LoadPvmFileTls("fs_obj_ex_box2.gvm");
+        TOContainerAncient::fragment_texture_lists[1] = LoadPvmFileTls("fe_obj_ex_box2_hahen01.gvm");
+        TOContainerAncient::fragment_texture_lists[2] = LoadPvmFileTls("fe_obj_ex_box2_hahen02.gvm");
     } else if (enable_v2_features == 1 && (area == AREA_BATTLE2 || area == AREA_VR_TEMPLE_ALPHA ||
                                            area == AREA_VR_TEMPLE_BETA || area == AREA_BARBA_RAY)) {
         p = new BmlResource(1, &bmls[1].descriptor, 0, 0, NULL);
         TOContainerAncient::model_archive = p;
         TOContainerAncient::fragment_texture_lists = new NJS_TEXLIST *[3];
-        TOContainerAncient::fragment_texture_lists[0] = LoadPvmFileTls(fs_obj_o_vs2container_r_texture);
-        TOContainerAncient::fragment_texture_lists[1] = LoadPvmFileTls(fe_obj_o_vs2cont_hahen1_r_texture);
-        TOContainerAncient::fragment_texture_lists[2] = LoadPvmFileTls(fe_obj_o_vs2cont_hahen2_r_texture);
+        TOContainerAncient::fragment_texture_lists[0] = LoadPvmFileTls("fs_obj_o_vs2container_r.gvm");
+        TOContainerAncient::fragment_texture_lists[1] = LoadPvmFileTls("fe_obj_o_vs2cont_hahen1_r.gvm");
+        TOContainerAncient::fragment_texture_lists[2] = LoadPvmFileTls("fe_obj_o_vs2cont_hahen2_r.gvm");
     } else {
         p = new BmlResource(1, &bmls[0].descriptor, 0, 0, NULL);
         TOContainerAncient::model_archive = p;
         TOContainerAncient::fragment_texture_lists = new NJS_TEXLIST *[3];
-        TOContainerAncient::fragment_texture_lists[0] = LoadPvmFileTls(fe_obj_o_container_r_texture);
-        TOContainerAncient::fragment_texture_lists[1] = LoadPvmFileTls(fe_obj_o_container_hahen01r_texture);
-        TOContainerAncient::fragment_texture_lists[2] = LoadPvmFileTls(fe_obj_o_container_hahen02r_texture);
+        TOContainerAncient::fragment_texture_lists[0] = LoadPvmFileTls("fe_obj_o_container_r.gvm");
+        TOContainerAncient::fragment_texture_lists[1] = LoadPvmFileTls("fe_obj_o_container_hahen01r.gvm");
+        TOContainerAncient::fragment_texture_lists[2] = LoadPvmFileTls("fe_obj_o_container_hahen02r.gvm");
     }
 }
 
@@ -441,7 +419,7 @@ void TOContainerAncientEnemy::draw_model() {
 
 void TOContainerAncientEnemy::debug_print_item_box_info() {
     set_debug_text_color(0xFF00FF);
-    debug_printf_at(0x130020, ancient_enemy_event_format, this->set_params[0]);
+    debug_printf_at(0x130020, "EVT NO : %d", this->set_params[0]);
     set_debug_text_color(0xF0F0F0FF);
     debug_draw_sphere(&this->position, &debug_color_blue_alpha30, ancient_container_debug_radius);
 }
@@ -460,7 +438,7 @@ f32 TOContainerAncientEnemy::receive_physical_attack(TObjAction *, f32) {
         pk.sender_client_id = local_client_id;
         pk.send();
     }
-    return ancient_container_zero;
+    return 0.0f;
 }
 
 void TOContainerAncientEnemy::spawn_break_effects() const {
@@ -526,5 +504,3 @@ TOContainerAncientEnemyRare::~TOContainerAncientEnemyRare() {}
 BmlResource *TOContainerAncient::model_archive;
 NJS_TEXLIST **TOContainerAncient::fragment_texture_lists;
 extern const f32 ancient_container_one = 1.0f;
-extern const f32 ancient_container_zero = 0.0f;
-extern const f32 ancient_container_debug_radius = 40.0f;

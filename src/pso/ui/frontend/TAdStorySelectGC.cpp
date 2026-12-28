@@ -24,8 +24,7 @@
 #include "pso/system/TextGroup.h"
 #include "pso/system/ControllerInputState.h"
 
-extern const char TAdStorySelectGC_class_name_string[] = "TAdStorySelectGC";
-const char *TAdStorySelectGC::class_name = TAdStorySelectGC_class_name_string;
+const char *TAdStorySelectGC::class_name = "TAdStorySelectGC";
 
 s32 story_select_cursor;
 

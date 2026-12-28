@@ -69,25 +69,13 @@
 #include "pso/enemy/EnemyRtIndex.h"
 #include "pso/boss/volopt/TBoss3VoloptP01.h"
 
-// The Shinowa code's constant objects; string objects are named after their contents.
+// The Shinowa code's constant objects.
 
 extern const BreakUpParamRow shinowa_mirage_breakup_params = { 20, 0.07f, 2.0f, 0.97f, 0.2f, 2.0f, 1.5f };
 extern const s32 shinowa_mirage_stats_param_ids[2] = { 6, 19 };
 extern const s32 shinowa_mirage_attack_param_ids[2] = { 6, 71 };
 extern const s32 shinowa_mirage_resistance_param_ids[2] = { 6, 19 };
 extern const s32 shinowa_mirage_movement_param_ids[2] = { 6, 16 };
-extern const char shinowa_model[] = "me3_y_me3.nj";
-extern const char shinowa_apper_motion[] = "apper_me3_y_me3.njm";
-extern const char shinowa_backstep_motion[] = "backstep_me3_y_me3.njm";
-extern const char shinowa_damage_motion[] = "damage_me3_y_me3.njm";
-extern const char shinowa_death_motion[] = "death_me3_y_me3.njm";
-extern const char shinowa_f_attack_motion[] = "f_attack_me3_y_me3.njm";
-extern const char shinowa_sword_motion[] = "sword_me3_y_me3.njm";
-extern const char shinowa_transform_motion[] = "transform_me3_y_me3.njm";
-extern const char shinowa_t_wait_motion[] = "t_wait_me3_y_me3.njm";
-extern const char shinowa_wait_motion[] = "wait_me3_y_me3.njm";
-extern const char shinowa_walk_motion[] = "walk_me3_y_me3.njm";
-extern const char shinowa_bml[] = "bm_ene_me3_shinowa.bml";
 
 BmlResource *TObjEneMe3ShinowaMirage::bml_resource;
 s32 TObjEneMe3ShinowaMirage::render_node_index;
@@ -123,27 +111,27 @@ CollisionBody shinowa_mirage_model_init_data[1] = {
 extern "C" {
 
 const char *bm_ene_me3_shinowa_model_names[2] = {
-    shinowa_model,
+    "me3_y_me3.nj",
     NULL,
 };
 }
 
 const char *bm_ene_me3_shinowa_motion_names[11] = {
-    shinowa_apper_motion,
-    shinowa_backstep_motion,
-    shinowa_damage_motion,
-    shinowa_death_motion,
-    shinowa_f_attack_motion,
-    shinowa_sword_motion,
-    shinowa_transform_motion,
-    shinowa_t_wait_motion,
-    shinowa_wait_motion,
-    shinowa_walk_motion,
+    "apper_me3_y_me3.njm",
+    "backstep_me3_y_me3.njm",
+    "damage_me3_y_me3.njm",
+    "death_me3_y_me3.njm",
+    "f_attack_me3_y_me3.njm",
+    "sword_me3_y_me3.njm",
+    "transform_me3_y_me3.njm",
+    "t_wait_me3_y_me3.njm",
+    "wait_me3_y_me3.njm",
+    "walk_me3_y_me3.njm",
     NULL,
 };
 
 BmlResourceDescriptor shinowa_mirage_resource_descriptor = {
-    shinowa_bml, bm_ene_me3_shinowa_model_names, bm_ene_me3_shinowa_motion_names, 1, 10,
+    "bm_ene_me3_shinowa.bml", bm_ene_me3_shinowa_model_names, bm_ene_me3_shinowa_motion_names, 1, 10,
 };
 
 TObjMotionAction shinowa_mirage_motion_param_table[11] = {

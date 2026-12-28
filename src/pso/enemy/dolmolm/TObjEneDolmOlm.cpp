@@ -74,54 +74,35 @@
 
 extern const f64 dolmolm_radians_to_angle[];
 
-extern const char dolmolm_model_name_abgc01_wola_body_nj[20] ATTRIBUTE_ALIGN(4) = "abgc01_wola_body.nj";
-extern const char dolmolm_model_name_abgc01l_wola_body_nj[21] ATTRIBUTE_ALIGN(4) = "abgc01l_wola_body.nj";
-extern const char dolmolm_motion_name_atack_l_abgc01_wola_body_njm[29] ATTRIBUTE_ALIGN(4) =
-    "atack_l_abgc01_wola_body.njm";
-extern const char dolmolm_motion_name_atack_r_abgc01_wola_body_njm[29] ATTRIBUTE_ALIGN(4) =
-    "atack_r_abgc01_wola_body.njm";
-extern const char dolmolm_motion_name_damage_abgc01_wola_body_njm[28] ATTRIBUTE_ALIGN(4) =
-    "damage_abgc01_wola_body.njm";
-extern const char dolmolm_motion_name_dead_abgc01_wola_body_njm[26] ATTRIBUTE_ALIGN(4) = "dead_abgc01_wola_body.njm";
-extern const char dolmolm_motion_name_odori_abgc01_wola_body_njm[27] ATTRIBUTE_ALIGN(4) = "odori_abgc01_wola_body.njm";
-extern const char dolmolm_motion_name_wait_abgc01_wola_body_njm[26] ATTRIBUTE_ALIGN(4) = "wait_abgc01_wola_body.njm";
-extern const char dolmolm_motion_name_wait2_abgc01_wola_body_njm[27] ATTRIBUTE_ALIGN(4) = "wait2_abgc01_wola_body.njm";
-extern const char dolmolm_motion_name_wake_abgc01_wola_body_njm[26] ATTRIBUTE_ALIGN(4) = "wake_abgc01_wola_body.njm";
-extern const char dolmolm_motion_name_walk_abgc01_wola_body_njm[26] ATTRIBUTE_ALIGN(4) = "walk_abgc01_wola_body.njm";
-extern const char bm_ene_abgc01_wola_body_bml_filename[28] ATTRIBUTE_ALIGN(4) = "bm_ene_abgc01_wola_body.bml";
-extern const char dolmolm_model_name_lo_abgc01_wola_body_nj[23] ATTRIBUTE_ALIGN(4) = "lo_abgc01_wola_body.nj";
-extern const char dolmolm_model_name_lo_abgc01l_wola_body_nj[24] ATTRIBUTE_ALIGN(4) = "lo_abgc01l_wola_body.nj";
-extern const char bm_ene_abgc01_wola_body_low_bml_filename[32] ATTRIBUTE_ALIGN(4) = "bm_ene_abgc01_wola_body_low.bml";
-extern const char dolm_olm_class_name_string[15] ATTRIBUTE_ALIGN(4) = "TObjEneDolmOlm";
-
 const char *dolmolm_model_names[3] = {
-    dolmolm_model_name_abgc01_wola_body_nj,
-    dolmolm_model_name_abgc01l_wola_body_nj,
+    "abgc01_wola_body.nj",
+    "abgc01l_wola_body.nj",
     NULL,
 };
 const char *dolmolm_motion_names[10] = {
-    dolmolm_motion_name_atack_l_abgc01_wola_body_njm, dolmolm_motion_name_atack_r_abgc01_wola_body_njm,
-    dolmolm_motion_name_damage_abgc01_wola_body_njm,  dolmolm_motion_name_dead_abgc01_wola_body_njm,
-    dolmolm_motion_name_odori_abgc01_wola_body_njm,   dolmolm_motion_name_wait_abgc01_wola_body_njm,
-    dolmolm_motion_name_wait2_abgc01_wola_body_njm,   dolmolm_motion_name_wake_abgc01_wola_body_njm,
-    dolmolm_motion_name_walk_abgc01_wola_body_njm,    NULL,
+    "atack_l_abgc01_wola_body.njm", "atack_r_abgc01_wola_body.njm",
+    "damage_abgc01_wola_body.njm",  "dead_abgc01_wola_body.njm",
+    "odori_abgc01_wola_body.njm",   "wait_abgc01_wola_body.njm",
+    "wait2_abgc01_wola_body.njm",   "wake_abgc01_wola_body.njm",
+    "walk_abgc01_wola_body.njm",    NULL,
 };
-BmlResourceDescriptor dolmolm_resource_descriptor = { bm_ene_abgc01_wola_body_bml_filename, dolmolm_model_names,
+BmlResourceDescriptor dolmolm_resource_descriptor = { "bm_ene_abgc01_wola_body.bml", dolmolm_model_names,
                                                       dolmolm_motion_names, 2, 9 };
 const char *dolmolm_low_model_names[3] = {
-    dolmolm_model_name_lo_abgc01_wola_body_nj,
-    dolmolm_model_name_lo_abgc01l_wola_body_nj,
+    "lo_abgc01_wola_body.nj",
+    "lo_abgc01l_wola_body.nj",
     NULL,
 };
 const char *dolmolm_low_motion_names[10] = {
-    dolmolm_motion_name_atack_l_abgc01_wola_body_njm, dolmolm_motion_name_atack_r_abgc01_wola_body_njm,
-    dolmolm_motion_name_damage_abgc01_wola_body_njm,  dolmolm_motion_name_dead_abgc01_wola_body_njm,
-    dolmolm_motion_name_odori_abgc01_wola_body_njm,   dolmolm_motion_name_wait_abgc01_wola_body_njm,
-    dolmolm_motion_name_wait2_abgc01_wola_body_njm,   dolmolm_motion_name_wake_abgc01_wola_body_njm,
-    dolmolm_motion_name_walk_abgc01_wola_body_njm,    NULL,
+    "atack_l_abgc01_wola_body.njm", "atack_r_abgc01_wola_body.njm",
+    "damage_abgc01_wola_body.njm",  "dead_abgc01_wola_body.njm",
+    "odori_abgc01_wola_body.njm",   "wait_abgc01_wola_body.njm",
+    "wait2_abgc01_wola_body.njm",   "wake_abgc01_wola_body.njm",
+    "walk_abgc01_wola_body.njm",    NULL,
 };
-BmlResourceDescriptor dolmolm_low_resource_descriptor = { bm_ene_abgc01_wola_body_low_bml_filename,
-                                                          dolmolm_low_model_names, dolmolm_low_motion_names, 2, 9 };
+BmlResourceDescriptor dolmolm_low_resource_descriptor = { "bm_ene_abgc01_wola_body_low.bml", dolmolm_low_model_names,
+                                                          dolmolm_low_motion_names, 2, 9 };
+const char *obj_ene_dolm_olm_class_name = "TObjEneDolmOlm";
 TObjMotionAction dolm_olm_param_table[13] = {
     { MOTION_MODE_LOOP, 0, 5, 0.8f, 0x1 },   { MOTION_MODE_LOOP, 0, 6, 0.6f, 0x20 },
     { MOTION_MODE_LOOP, 2, 8, 0.8f, 0x1 },   { MOTION_MODE_CHAIN, 0, 0, 0.8f, 0x4 },
@@ -981,7 +962,6 @@ void TObjEneDolmOlm::spawn_ground_effects(Vec *pos) {
 void TObjEneDolmOlm::run_demo_task() {}
 
 const f64 dolmolm_radians_to_angle[] = { RADIANS_TO_ANGLE };
-const char *obj_ene_dolm_olm_class_name = dolm_olm_class_name_string;
 
 player_stats **dolm_olm_stats_params;
 AttackParams **dolm_olm_attack_params;

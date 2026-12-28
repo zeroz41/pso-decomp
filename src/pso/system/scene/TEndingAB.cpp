@@ -21,130 +21,75 @@ void render_ending_ab_stub(TEndingAB *);
 
 LAYOUT_ASSERT(EndingWallTextureSetSize, sizeof(EndingWallTextureSet) == 0xB0);
 
-const char ending_texture_name_ed_512kabe_a[] = "ed_512kabe_A";
-const char ending_texture_name_ed_512kabe_b[] = "ed_512kabe_B";
-const char ending_texture_name_ed_256pict00a[] = "ed_256pict00a";
-const char ending_texture_name_ed_256pict01[] = "ed_256pict01";
-const char ending_texture_name_ed_256pict02a[] = "ed_256pict02a";
-const char ending_texture_name_ed_256pict03a[] = "ed_256pict03a";
-const char ending_texture_name_ed_256pict04[] = "ed_256pict04";
-const char ending_texture_name_ed_256pict05a[] = "ed_256pict05a";
-const char ending_texture_name_ed_256pict06a[] = "ed_256pict06a";
-const char ending_texture_name_ed_256pict07a[] = "ed_256pict07a";
-const char ending_texture_name_ed_256pict08[] = "ed_256pict08";
-const char ending_texture_name_ed_256pict09[] = "ed_256pict09";
-const char ending_texture_name_ed_256pict10a[] = "ed_256pict10a";
-const char ending_texture_name_ed_256pict11a[] = "ed_256pict11a";
-const char ending_texture_name_ed_256pict00b[] = "ed_256pict00b";
-const char ending_texture_name_ed_256pict02b[] = "ed_256pict02b";
-const char ending_texture_name_ed_256pict03b[] = "ed_256pict03b";
-const char ending_texture_name_ed_256pict05b[] = "ed_256pict05b";
-const char ending_texture_name_ed_256pict06b[] = "ed_256pict06b";
-const char ending_texture_name_ed_256pict07b[] = "ed_256pict07b";
-const char ending_texture_name_ed_256pict10b[] = "ed_256pict10b";
-const char ending_texture_name_ed_256pict11b[] = "ed_256pict11b";
-const char ending_texture_name_edu_256pict00[] = "edu_256pict00";
-const char ending_texture_name_edu_256pict01[] = "edu_256pict01";
-const char ending_texture_name_edu_256pict02[] = "edu_256pict02";
-const char ending_texture_name_edu_256pict03[] = "edu_256pict03";
-const char ending_texture_name_edu_256pict04[] = "edu_256pict04";
-const char ending_texture_name_edu_256pict05[] = "edu_256pict05";
-const char ending_texture_name_edu_256pict06[] = "edu_256pict06";
-const char ending_texture_name_edu_256pict07[] = "edu_256pict07";
-const char ending_texture_name_edu_256pict08[] = "edu_256pict08";
-const char ending_texture_name_edu_256pict09[] = "edu_256pict09";
-const char ending_texture_name_edu_256pict10[] = "edu_256pict10";
-const char ending_texture_name_edu_256pict11[] = "edu_256pict11";
-const char ending_texture_name_edura_256pict00[] = "edura_256pict00";
-const char ending_texture_name_edura_256pict01[] = "edura_256pict01";
-const char ending_texture_name_edura_256pict02[] = "edura_256pict02";
-const char ending_texture_name_edura_256pict03[] = "edura_256pict03";
-const char ending_texture_name_edura_256pict04[] = "edura_256pict04";
-const char ending_texture_name_edura_256pict05[] = "edura_256pict05";
-const char ending_texture_name_edura_256pict06[] = "edura_256pict06";
-const char ending_texture_name_edura_256pict07[] = "edura_256pict07";
-const char ending_texture_name_edura_256pict08[] = "edura_256pict08";
-const char ending_texture_name_edura_256pict09[] = "edura_256pict09";
-const char ending_texture_name_edura_256pict10[] = "edura_256pict10";
-const char ending_texture_name_edura_256pict11[] = "edura_256pict11";
-const char ending_ab_class_name_text[] = "TEndingAB";
-
-extern const char ending_wall_archive_secret[];
-extern const char ending_wall_archive_nh[];
-extern const char ending_wall_archive_sh[];
-extern const char ending_wall_archive_ul[];
-
-const char *ending_ab_class_name = ending_ab_class_name_text;
-
 // Ginja's legacy entry type exposes mutable name pointers. These names are
 // read-only archive lookup keys; only the texture handles are updated.
 EndingWallTextureSet ending_wall_texture_sets[4] = {
     { {
-          { const_cast<char *>(ending_texture_name_ed_512kabe_a), 0, NULL },
-          { const_cast<char *>(ending_texture_name_ed_512kabe_b), 0, NULL },
-          { const_cast<char *>(ending_texture_name_ed_256pict00a), 0, NULL },
-          { const_cast<char *>(ending_texture_name_ed_256pict01), 0, NULL },
-          { const_cast<char *>(ending_texture_name_ed_256pict02a), 0, NULL },
-          { const_cast<char *>(ending_texture_name_ed_256pict03a), 0, NULL },
-          { const_cast<char *>(ending_texture_name_ed_256pict04), 0, NULL },
-          { const_cast<char *>(ending_texture_name_ed_256pict05a), 0, NULL },
-          { const_cast<char *>(ending_texture_name_ed_256pict06a), 0, NULL },
-          { const_cast<char *>(ending_texture_name_ed_256pict07a), 0, NULL },
-          { const_cast<char *>(ending_texture_name_ed_256pict08), 0, NULL },
-          { const_cast<char *>(ending_texture_name_ed_256pict09), 0, NULL },
-          { const_cast<char *>(ending_texture_name_ed_256pict10a), 0, NULL },
-          { const_cast<char *>(ending_texture_name_ed_256pict11a), 0, NULL },
+          { const_cast<char *>("ed_512kabe_A"), 0, NULL },
+          { const_cast<char *>("ed_512kabe_B"), 0, NULL },
+          { const_cast<char *>("ed_256pict00a"), 0, NULL },
+          { const_cast<char *>("ed_256pict01"), 0, NULL },
+          { const_cast<char *>("ed_256pict02a"), 0, NULL },
+          { const_cast<char *>("ed_256pict03a"), 0, NULL },
+          { const_cast<char *>("ed_256pict04"), 0, NULL },
+          { const_cast<char *>("ed_256pict05a"), 0, NULL },
+          { const_cast<char *>("ed_256pict06a"), 0, NULL },
+          { const_cast<char *>("ed_256pict07a"), 0, NULL },
+          { const_cast<char *>("ed_256pict08"), 0, NULL },
+          { const_cast<char *>("ed_256pict09"), 0, NULL },
+          { const_cast<char *>("ed_256pict10a"), 0, NULL },
+          { const_cast<char *>("ed_256pict11a"), 0, NULL },
       },
       { ending_wall_texture_sets[0].names, 14 } },
     { {
-          { const_cast<char *>(ending_texture_name_ed_512kabe_a), 0, NULL },
-          { const_cast<char *>(ending_texture_name_ed_512kabe_b), 0, NULL },
-          { const_cast<char *>(ending_texture_name_ed_256pict00b), 0, NULL },
-          { const_cast<char *>(ending_texture_name_ed_256pict01), 0, NULL },
-          { const_cast<char *>(ending_texture_name_ed_256pict02b), 0, NULL },
-          { const_cast<char *>(ending_texture_name_ed_256pict03b), 0, NULL },
-          { const_cast<char *>(ending_texture_name_ed_256pict04), 0, NULL },
-          { const_cast<char *>(ending_texture_name_ed_256pict05b), 0, NULL },
-          { const_cast<char *>(ending_texture_name_ed_256pict06b), 0, NULL },
-          { const_cast<char *>(ending_texture_name_ed_256pict07b), 0, NULL },
-          { const_cast<char *>(ending_texture_name_ed_256pict08), 0, NULL },
-          { const_cast<char *>(ending_texture_name_ed_256pict09), 0, NULL },
-          { const_cast<char *>(ending_texture_name_ed_256pict10b), 0, NULL },
-          { const_cast<char *>(ending_texture_name_ed_256pict11b), 0, NULL },
+          { const_cast<char *>("ed_512kabe_A"), 0, NULL },
+          { const_cast<char *>("ed_512kabe_B"), 0, NULL },
+          { const_cast<char *>("ed_256pict00b"), 0, NULL },
+          { const_cast<char *>("ed_256pict01"), 0, NULL },
+          { const_cast<char *>("ed_256pict02b"), 0, NULL },
+          { const_cast<char *>("ed_256pict03b"), 0, NULL },
+          { const_cast<char *>("ed_256pict04"), 0, NULL },
+          { const_cast<char *>("ed_256pict05b"), 0, NULL },
+          { const_cast<char *>("ed_256pict06b"), 0, NULL },
+          { const_cast<char *>("ed_256pict07b"), 0, NULL },
+          { const_cast<char *>("ed_256pict08"), 0, NULL },
+          { const_cast<char *>("ed_256pict09"), 0, NULL },
+          { const_cast<char *>("ed_256pict10b"), 0, NULL },
+          { const_cast<char *>("ed_256pict11b"), 0, NULL },
       },
       { ending_wall_texture_sets[1].names, 14 } },
     { {
-          { const_cast<char *>(ending_texture_name_ed_512kabe_a), 0, NULL },
-          { const_cast<char *>(ending_texture_name_ed_512kabe_b), 0, NULL },
-          { const_cast<char *>(ending_texture_name_edu_256pict00), 0, NULL },
-          { const_cast<char *>(ending_texture_name_edu_256pict01), 0, NULL },
-          { const_cast<char *>(ending_texture_name_edu_256pict02), 0, NULL },
-          { const_cast<char *>(ending_texture_name_edu_256pict03), 0, NULL },
-          { const_cast<char *>(ending_texture_name_edu_256pict04), 0, NULL },
-          { const_cast<char *>(ending_texture_name_edu_256pict05), 0, NULL },
-          { const_cast<char *>(ending_texture_name_edu_256pict06), 0, NULL },
-          { const_cast<char *>(ending_texture_name_edu_256pict07), 0, NULL },
-          { const_cast<char *>(ending_texture_name_edu_256pict08), 0, NULL },
-          { const_cast<char *>(ending_texture_name_edu_256pict09), 0, NULL },
-          { const_cast<char *>(ending_texture_name_edu_256pict10), 0, NULL },
-          { const_cast<char *>(ending_texture_name_edu_256pict11), 0, NULL },
+          { const_cast<char *>("ed_512kabe_A"), 0, NULL },
+          { const_cast<char *>("ed_512kabe_B"), 0, NULL },
+          { const_cast<char *>("edu_256pict00"), 0, NULL },
+          { const_cast<char *>("edu_256pict01"), 0, NULL },
+          { const_cast<char *>("edu_256pict02"), 0, NULL },
+          { const_cast<char *>("edu_256pict03"), 0, NULL },
+          { const_cast<char *>("edu_256pict04"), 0, NULL },
+          { const_cast<char *>("edu_256pict05"), 0, NULL },
+          { const_cast<char *>("edu_256pict06"), 0, NULL },
+          { const_cast<char *>("edu_256pict07"), 0, NULL },
+          { const_cast<char *>("edu_256pict08"), 0, NULL },
+          { const_cast<char *>("edu_256pict09"), 0, NULL },
+          { const_cast<char *>("edu_256pict10"), 0, NULL },
+          { const_cast<char *>("edu_256pict11"), 0, NULL },
       },
       { ending_wall_texture_sets[2].names, 14 } },
     { {
-          { const_cast<char *>(ending_texture_name_ed_512kabe_a), 0, NULL },
-          { const_cast<char *>(ending_texture_name_ed_512kabe_b), 0, NULL },
-          { const_cast<char *>(ending_texture_name_edura_256pict00), 0, NULL },
-          { const_cast<char *>(ending_texture_name_edura_256pict01), 0, NULL },
-          { const_cast<char *>(ending_texture_name_edura_256pict02), 0, NULL },
-          { const_cast<char *>(ending_texture_name_edura_256pict03), 0, NULL },
-          { const_cast<char *>(ending_texture_name_edura_256pict04), 0, NULL },
-          { const_cast<char *>(ending_texture_name_edura_256pict05), 0, NULL },
-          { const_cast<char *>(ending_texture_name_edura_256pict06), 0, NULL },
-          { const_cast<char *>(ending_texture_name_edura_256pict07), 0, NULL },
-          { const_cast<char *>(ending_texture_name_edura_256pict08), 0, NULL },
-          { const_cast<char *>(ending_texture_name_edura_256pict09), 0, NULL },
-          { const_cast<char *>(ending_texture_name_edura_256pict10), 0, NULL },
-          { const_cast<char *>(ending_texture_name_edura_256pict11), 0, NULL },
+          { const_cast<char *>("ed_512kabe_A"), 0, NULL },
+          { const_cast<char *>("ed_512kabe_B"), 0, NULL },
+          { const_cast<char *>("edura_256pict00"), 0, NULL },
+          { const_cast<char *>("edura_256pict01"), 0, NULL },
+          { const_cast<char *>("edura_256pict02"), 0, NULL },
+          { const_cast<char *>("edura_256pict03"), 0, NULL },
+          { const_cast<char *>("edura_256pict04"), 0, NULL },
+          { const_cast<char *>("edura_256pict05"), 0, NULL },
+          { const_cast<char *>("edura_256pict06"), 0, NULL },
+          { const_cast<char *>("edura_256pict07"), 0, NULL },
+          { const_cast<char *>("edura_256pict08"), 0, NULL },
+          { const_cast<char *>("edura_256pict09"), 0, NULL },
+          { const_cast<char *>("edura_256pict10"), 0, NULL },
+          { const_cast<char *>("edura_256pict11"), 0, NULL },
       },
       { ending_wall_texture_sets[3].names, 14 } },
 };
@@ -152,30 +97,32 @@ EndingWallTextureSet ending_wall_texture_sets[4] = {
 ending_picture_state TEndingAB::fade_sequence_state;
 NJS_TEXLIST *ending_ab_wall_texture_list;
 
+const char *ending_ab_class_name = "TEndingAB";
+
 void TEndingAB::bind_ending_wall_textures() {
     EndingWallTextureSet *base = ending_wall_texture_sets;
     NJS_TEXLIST *t;
     if (is_secret_ending_active()) {
         t = &base[3].list;
         ending_ab_wall_texture_list = t;
-        bind_gvm_texture_list(ending_wall_archive_secret, t);
+        bind_gvm_texture_list("ed_512kabe_AB_Secret", t);
     } else {
         switch (game_difficulty_selection) {
         case DIFFICULTY_NORMAL:
         case DIFFICULTY_HARD:
             t = &base[0].list;
             ending_ab_wall_texture_list = t;
-            bind_gvm_texture_list(ending_wall_archive_nh, t);
+            bind_gvm_texture_list("ed_512kabe_AB_NH", t);
             break;
         case DIFFICULTY_VERY_HARD:
             t = &base[1].list;
             ending_ab_wall_texture_list = t;
-            bind_gvm_texture_list(ending_wall_archive_sh, t);
+            bind_gvm_texture_list("ed_512kabe_AB_SH", t);
             break;
         case DIFFICULTY_ULTIMATE:
             t = &base[2].list;
             ending_ab_wall_texture_list = t;
-            bind_gvm_texture_list(ending_wall_archive_ul, t);
+            bind_gvm_texture_list("ed_512kabe_AB_UL", t);
             break;
         }
     }
@@ -367,8 +314,3 @@ void TEndingAB::advance_fade_sequence() {
         break;
     }
 }
-
-extern const char ending_wall_archive_secret[] = "ed_512kabe_AB_Secret";
-extern const char ending_wall_archive_nh[] = "ed_512kabe_AB_NH";
-extern const char ending_wall_archive_sh[] = "ed_512kabe_AB_SH";
-extern const char ending_wall_archive_ul[] = "ed_512kabe_AB_UL";

@@ -51,7 +51,6 @@ s32 TItemDrop::section_id;
 s32 item_drop_cached_offset = -1;
 const char *item_drop_class_name = "TItemDrop";
 
-extern const f32 item_drop_u16_scale;
 extern const f32 item_drop_u32_scale;
 extern const f32 item_drop_one;
 extern const u8 item_unidentified_flag;
@@ -888,7 +887,7 @@ TItemDrop::TItemDrop(TObject *parent, s8 section) : TObject(parent) {
     rngs = new SubtractiveRng *[17];
     for (i = 0; i != 17; i++) {
         a = (u32)(item_drop_u32_scale * (item_drop_rand_reciprocal * (f32)rand()));
-        b = (u32)(item_drop_u16_scale * (item_drop_rand_reciprocal * (f32)rand()));
+        b = (u32)(65536.0f * (item_drop_rand_reciprocal * (f32)rand()));
         rngs[i] = new SubtractiveRng(a | b);
     }
     second_relocatable_load_buffer = alloc(DROP_TABLE_BUFFER_SIZE);
@@ -920,7 +919,6 @@ s32 item_drop_rng_below(SubtractiveRng *rng, u32 count) {
     return (u32)((f32)(((f32)count * (f32)rng->next()) / item_drop_u32_scale));
 }
 
-__declspec(section ".sdata2") extern const f32 item_drop_u16_scale = 65536.0f;
 __declspec(section ".sdata2") extern const f32 item_drop_u32_scale = 4294967296.0f;
 __declspec(section ".sdata2") extern const f32 item_drop_one = 1.0f;
 __declspec(section ".sdata2") extern const u8 item_unidentified_flag = 0x80;

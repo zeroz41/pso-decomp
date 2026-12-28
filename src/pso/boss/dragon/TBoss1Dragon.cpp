@@ -270,7 +270,6 @@ static Vec boss1_dragon_held_camera_eye_offsets[4] = {
     { 300.0f, 120.0f, 50.0f },
 };
 }
-static const f64 boss1_dragon_angle_units_per_radian = RADIANS_TO_ANGLE;
 #include "pso/enemy/panarms/TObjEnePanarms.h"
 #include "pso/quest/TQuestVmDownLoadServer.h"
 #include "pso/camera/TCamPath.h"
@@ -2438,8 +2437,7 @@ void TBoss1Dragon::update_breath_attack_state(u32 reason) {
             this->calc_target_vector();
             this->rotation.y = approach_angle_limited(
                 this->rotation.y,
-                ((s32)(boss1_dragon_angle_units_per_radian *
-                       atan2_float(this->destination_direction.x, this->destination_direction.z))),
+                ((s32)(RADIANS_TO_ANGLE * atan2_float(this->destination_direction.x, this->destination_direction.z))),
                 0xA0);
             this->rotation.y = (s16)this->rotation.y;
             if (this->test_motion_held()) {
@@ -2672,9 +2670,8 @@ void TBoss1Dragon::update_flight_state(u32 reason) {
             break;
         }
         VecCopy(base, &this->position);
-        var = angle_diff_s16(this->rotation.y,
-                             (s32)(boss1_dragon_angle_units_per_radian *
-                                   atan2_float(this->destination_direction.x, this->destination_direction.z)));
+        var = angle_diff_s16(this->rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(this->destination_direction.x,
+                                                                                    this->destination_direction.z)));
         if (var >= 0) {
             this->airTurnDirection = 1;
         } else {
@@ -2781,8 +2778,8 @@ void TBoss1Dragon::update_air_fire_state(u32 reason) {
         switch (this->stateStep) {
         case AIR_FIRE_STEP_AIM:
             if (this->select_air_fire_target(tgt) != 0) {
-                this->action_angle = (s32)(boss1_dragon_angle_units_per_radian *
-                                           atan2_float(tgt->x - this->position.x, tgt->z - this->position.z));
+                this->action_angle =
+                    (s32)(RADIANS_TO_ANGLE * atan2_float(tgt->x - this->position.x, tgt->z - this->position.z));
             } else {
                 this->action_angle = this->get_random_scaled();
                 tgt->x = 125.0f * sin_table_lookup(this->action_angle);
@@ -2993,8 +2990,7 @@ void TBoss1Dragon::update_spinning_projectile_attack(u32 reason) {
                 angle = (u16)this->rotation.x;
                 if (angle <= 0x1300 || angle >= ANGLE_DEGREES(360) - 0x1300) {
                     this->rotation.x = 0;
-                    this->action_spin =
-                        (s32)(boss1_dragon_angle_units_per_radian * atan2_float(-this->position.x, -this->position.z));
+                    this->action_spin = (s32)(RADIANS_TO_ANGLE * atan2_float(-this->position.x, -this->position.z));
                     this->stateStep = SPINNING_PROJECTILE_ATTACK_STEP_TURN;
                 }
             } else {
@@ -3363,8 +3359,8 @@ void TBoss1Dragon::update_dive_state(u32 reason) {
         this->vertical_speed = 0.0f;
         this->ground_impact_done = 0;
         this->action_spin = 0;
-        this->action_angle = boss1_dragon_angle_units_per_radian *
-                             atan2_float(this->destination_direction.x, this->destination_direction.z);
+        this->action_angle =
+            RADIANS_TO_ANGLE * atan2_float(this->destination_direction.x, this->destination_direction.z);
         factor = 5.0f;
         this->destination_distance += factor;
         this->init_air_turn(this->action_angle);
@@ -3449,7 +3445,7 @@ void TBoss1Dragon::update_dive_state(u32 reason) {
             this->heightOffset += this->vertical_speed;
             this->height = this->position.y + this->heightOffset;
             if (this->vertical_speed < 0.0f) {
-                a = -(s32)(boss1_dragon_angle_units_per_radian * atan2_float(this->vertical_speed, this->rootHeight));
+                a = -(s32)(RADIANS_TO_ANGLE * atan2_float(this->vertical_speed, this->rootHeight));
                 if (a > this->rotation.x) {
                     this->rotation.x = a;
                 }
@@ -3569,8 +3565,7 @@ void TBoss1Dragon::update_burrow_inward_run(u32 reason, s32 state) {
                 this->moko_hill->start();
                 this->restorePosition();
                 this->rotation.y =
-                    (s32)(boss1_dragon_angle_units_per_radian * atan2_float(this->position.x, this->position.z)) +
-                    ANGLE_DEGREES(180);
+                    (s32)(RADIANS_TO_ANGLE * atan2_float(this->position.x, this->position.z)) + ANGLE_DEGREES(180);
                 this->destination_direction.x = sin_table_lookup(this->rotation.y);
                 this->destination_direction.z = cos_table_lookup(this->rotation.y);
             }
@@ -3651,11 +3646,9 @@ void TBoss1Dragon::update_burrow_outward_run(u32 reason) {
         break;
     case ENEMY_STATE_UPDATE:
         this->update_velocity();
-        this->rotation.y =
-            approach_angle_limited(this->rotation.y,
-                                   (boss1_dragon_angle_units_per_radian *
-                                    atan2_float(this->destination_direction.x, this->destination_direction.z)),
-                                   0x600);
+        this->rotation.y = approach_angle_limited(
+            this->rotation.y,
+            (RADIANS_TO_ANGLE * atan2_float(this->destination_direction.x, this->destination_direction.z)), 0x600);
         this->position.x = __fmadds(this->rootHeight, sin_table_lookup(this->rotation.y), this->position.x);
         this->position.z = __fmadds(this->rootHeight, cos_table_lookup(this->rotation.y), this->position.z);
         this->apply_trail_attack();
@@ -3726,13 +3719,12 @@ void TBoss1Dragon::handle_spiral_state(u32 reason) {
                 this->stateStep = SPIRAL_STEP_MOVE;
                 this->moko_hill->start_without_hold();
                 this->restorePosition();
-                this->action_angle =
-                    (s32)(boss1_dragon_angle_units_per_radian * atan2_float(this->position.x, this->position.z));
+                this->action_angle = (s32)(RADIANS_TO_ANGLE * atan2_float(this->position.x, this->position.z));
                 return;
             }
             break;
         case SPIRAL_STEP_MOVE:
-            turn = (s32)(boss1_dragon_angle_units_per_radian * (this->fallVelocity / this->action_speed));
+            turn = (s32)(RADIANS_TO_ANGLE * (this->fallVelocity / this->action_speed));
             this->action_angle += turn;
             this->position.x = this->action_speed * sin_table_lookup(this->action_angle);
             this->position.z = this->action_speed * cos_table_lookup(this->action_angle);
@@ -3816,10 +3808,9 @@ void TBoss1Dragon::update_emergence_state(u32 reason) {
                     f32 k = 37.333335876464844f;
                     k += newton_sqrtf(298.66668701171875f);
                     this->fallVelocity = len / k;
-                    this->rotation.x =
-                        (s32)(boss1_dragon_angle_units_per_radian * atan2_float(this->fallVelocity, 15.0f));
+                    this->rotation.x = (s32)(RADIANS_TO_ANGLE * atan2_float(this->fallVelocity, 15.0f));
                 }
-                this->rotation.y = (s32)(boss1_dragon_angle_units_per_radian * atan2_float(v->x, v->z));
+                this->rotation.y = (s32)(RADIANS_TO_ANGLE * atan2_float(v->x, v->z));
                 this->rootHeight = 15.0f;
                 v->x *= this->fallVelocity;
                 v->z *= this->fallVelocity;
@@ -4625,8 +4616,8 @@ void TBoss1Dragon::handle_fall_state(u32 reason) {
         this->destination_direction.y = 0.0f;
         this->destination_direction.z = -this->position.z;
         normalize_vector_xz(&this->destination_direction);
-        this->rotation.y = (s32)(boss1_dragon_angle_units_per_radian *
-                                 atan2_float(this->destination_direction.x, this->destination_direction.z));
+        this->rotation.y =
+            (s32)(RADIANS_TO_ANGLE * atan2_float(this->destination_direction.x, this->destination_direction.z));
         this->moko_hill->start_without_hold();
         return;
     case ENEMY_STATE_DEBUG_DECIDE:

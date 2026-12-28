@@ -566,77 +566,6 @@ extern const CollisionBody boss7_derolle_c_collision_body = { { 0.0f, 0.0f, 0.0f
                                                               { 0.0f, 0.0f, 0.0f },
                                                               0.0f };
 
-extern const char boss7_de_rol_le_c_model_name_boss2_b_derorure_body_nj[] = "boss2_b_derorure_body.nj";
-
-extern const char boss7_de_rol_le_c_model_name_boss2_b_derorure_tentacle_nj[] = "boss2_b_derorure_tentacle.nj";
-
-extern const char boss7_de_rol_le_c_model_name_boss2_b_helm_break_nj[] = "boss2_b_helm_break.nj";
-
-extern const char boss7_de_rol_le_c_model_name_boss2_b_shell_break_nj[] = "boss2_b_shell_break.nj";
-
-extern const char boss7_de_rol_le_c_model_name_ikada_h_hahen_gj[] = "ikada_h_hahen.gj";
-
-extern const char boss7_de_rol_le_c_model_name_hige_at01_tentacle_nj[] = "hige_at01_tentacle.nj";
-
-extern const char boss7_de_rol_le_c_motion_name_beam02_boss2_b_body_njm[] = "beam02_boss2_b_body.njm";
-
-extern const char boss7_de_rol_le_c_motion_name_beamwait_boss2_b_body_njm[] = "beamwait_boss2_b_body.njm";
-
-extern const char boss7_de_rol_le_c_motion_name_beam_a_boss2_b_body_njm[] = "beam_a_boss2_b_body.njm";
-
-extern const char boss7_de_rol_le_c_motion_name_beam_b_boss2_b_body_njm[] = "beam_b_boss2_b_body.njm";
-
-extern const char boss7_de_rol_le_c_motion_name_beam_c_boss2_b_body_njm[] = "beam_c_boss2_b_body.njm";
-
-extern const char boss7_de_rol_le_c_motion_name_bite_lloop_boss2_b_body_njm[] = "bite_lloop_boss2_b_body.njm";
-
-extern const char boss7_de_rol_le_c_motion_name_bite_rloop_boss2_b_body_njm[] = "bite_rloop_boss2_b_body.njm";
-
-extern const char boss7_de_rol_le_c_motion_name_ed_boss2_b_derorure_body_njm[] = "ed_boss2_b_derorure_body.njm";
-
-extern const char boss7_de_rol_le_c_motion_name_op_boss2_b_derorure_body_njm[] = "op_boss2_b_derorure_body.njm";
-
-extern const char boss7_de_rol_le_c_motion_name_fd02_boss2_b_body_njm[] = "fd02_boss2_b_body.njm";
-
-extern const char boss7_de_rol_le_c_motion_name_fjump_boss2_b_body_njm[] = "fjump_boss2_b_body.njm";
-
-extern const char boss7_de_rol_le_c_motion_name_forward_boss2_b_body_njm[] = "forward_boss2_b_body.njm";
-
-extern const char boss7_de_rol_le_c_motion_name_lrjump_boss2_b_body_njm[] = "lrjump_boss2_b_body.njm";
-
-extern const char boss7_de_rol_le_c_motion_name_l_bite_boss2_b_body_njm[] = "l_bite_boss2_b_body.njm";
-
-extern const char boss7_de_rol_le_c_motion_name_rljump_boss2_b_body_njm[] = "rljump_boss2_b_body.njm";
-
-extern const char boss7_de_rol_le_c_motion_name_r_bite_boss2_b_body_njm[] = "r_bite_boss2_b_body.njm";
-
-extern const char boss7_de_rol_le_c_motion_name_scatter_boss2_b_body_njm[] = "scatter_boss2_b_body.njm";
-
-extern const char boss7_de_rol_le_c_motion_name_tloop_boss2_b_tentacle_njm[] = "tloop_boss2_b_tentacle.njm";
-
-extern const char boss7_de_rol_le_c_motion_name_hige_down_hige_down_tentacle_njm[] = "hige_down_hige_down_tentacle.njm";
-
-extern const char boss7_de_rol_le_c_motion_name_hige_up_hige_up_tentacle_njm[] = "hige_up_hige_up_tentacle.njm";
-
-extern const char boss7_de_rol_le_c_motion_name_hige_wait_hige_wait_tentacle_njm[] = "hige_wait_hige_wait_tentacle.njm";
-
-extern const char bm_boss7_de_rol_le_c_bml_filename[] = "bm_boss7_de_rol_le_c.bml";
-
-const char TBoss7DeRolLeC::class_name_string[] = "TBoss7DeRolLeC";
-
-const char *TBoss7DeRolLeC::class_name = TBoss7DeRolLeC::class_name_string;
-
-extern const Vec boss7_derolle_c_joint_start_position = { 10000.0f, 10000.0f, 10000.0f };
-
-// Where handle_intro_camera_state spawns effect 527 at frames 85 (far) and 98 (near).
-extern const Vec boss7_derolle_c_intro_effect_far_point = { 0.0f, 0.0f, -600.0f };
-
-extern const Vec boss7_derolle_c_intro_effect_near_point = { 0.0f, 0.0f, -275.0f };
-
-extern const Vec boss7_derolle_c_death_effect_point = { 0.0f, 0.0f, -520.0f };
-
-extern const Angle3 boss7_derolle_c_zero_angles = { 0, 0, 0 };
-
 Vec boss7_derolle_c_model_scale = { 2.5f, 2.5f, 2.5f };
 
 Vec boss7_derolle_c_part_transform_template[4] = {
@@ -672,43 +601,45 @@ FloorResourceCallbacks boss7_derolle_c_load_callbacks[6] = {
 EnemyMoveParams boss7_derolle_c_movement = { 225.0f, 0.0f, 0x600, { 0, 0, 0, 0 } };
 
 const char *bm_boss7_de_rol_le_c_model_names[7] = {
-    boss7_de_rol_le_c_model_name_boss2_b_derorure_body_nj,
-    boss7_de_rol_le_c_model_name_boss2_b_derorure_tentacle_nj,
-    boss7_de_rol_le_c_model_name_boss2_b_helm_break_nj,
-    boss7_de_rol_le_c_model_name_boss2_b_shell_break_nj,
-    boss7_de_rol_le_c_model_name_ikada_h_hahen_gj,
-    boss7_de_rol_le_c_model_name_hige_at01_tentacle_nj,
+    "boss2_b_derorure_body.nj",
+    "boss2_b_derorure_tentacle.nj",
+    "boss2_b_helm_break.nj",
+    "boss2_b_shell_break.nj",
+    "ikada_h_hahen.gj",
+    "hige_at01_tentacle.nj",
     NULL,
 };
 
 const char *bm_boss7_de_rol_le_c_motion_names[22] = {
-    boss7_de_rol_le_c_motion_name_beam02_boss2_b_body_njm,
-    boss7_de_rol_le_c_motion_name_beamwait_boss2_b_body_njm,
-    boss7_de_rol_le_c_motion_name_beam_a_boss2_b_body_njm,
-    boss7_de_rol_le_c_motion_name_beam_b_boss2_b_body_njm,
-    boss7_de_rol_le_c_motion_name_beam_c_boss2_b_body_njm,
-    boss7_de_rol_le_c_motion_name_bite_lloop_boss2_b_body_njm,
-    boss7_de_rol_le_c_motion_name_bite_rloop_boss2_b_body_njm,
-    boss7_de_rol_le_c_motion_name_ed_boss2_b_derorure_body_njm,
-    boss7_de_rol_le_c_motion_name_op_boss2_b_derorure_body_njm,
-    boss7_de_rol_le_c_motion_name_fd02_boss2_b_body_njm,
-    boss7_de_rol_le_c_motion_name_fjump_boss2_b_body_njm,
-    boss7_de_rol_le_c_motion_name_forward_boss2_b_body_njm,
-    boss7_de_rol_le_c_motion_name_lrjump_boss2_b_body_njm,
-    boss7_de_rol_le_c_motion_name_l_bite_boss2_b_body_njm,
-    boss7_de_rol_le_c_motion_name_rljump_boss2_b_body_njm,
-    boss7_de_rol_le_c_motion_name_r_bite_boss2_b_body_njm,
-    boss7_de_rol_le_c_motion_name_scatter_boss2_b_body_njm,
-    boss7_de_rol_le_c_motion_name_tloop_boss2_b_tentacle_njm,
-    boss7_de_rol_le_c_motion_name_hige_down_hige_down_tentacle_njm,
-    boss7_de_rol_le_c_motion_name_hige_up_hige_up_tentacle_njm,
-    boss7_de_rol_le_c_motion_name_hige_wait_hige_wait_tentacle_njm,
-    NULL,
+    "beam02_boss2_b_body.njm",          "beamwait_boss2_b_body.njm",
+    "beam_a_boss2_b_body.njm",          "beam_b_boss2_b_body.njm",
+    "beam_c_boss2_b_body.njm",          "bite_lloop_boss2_b_body.njm",
+    "bite_rloop_boss2_b_body.njm",      "ed_boss2_b_derorure_body.njm",
+    "op_boss2_b_derorure_body.njm",     "fd02_boss2_b_body.njm",
+    "fjump_boss2_b_body.njm",           "forward_boss2_b_body.njm",
+    "lrjump_boss2_b_body.njm",          "l_bite_boss2_b_body.njm",
+    "rljump_boss2_b_body.njm",          "r_bite_boss2_b_body.njm",
+    "scatter_boss2_b_body.njm",         "tloop_boss2_b_tentacle.njm",
+    "hige_down_hige_down_tentacle.njm", "hige_up_hige_up_tentacle.njm",
+    "hige_wait_hige_wait_tentacle.njm", NULL,
 };
 
 BmlResourceDescriptor bm_boss7_de_rol_le_c_resource_descriptor = {
-    bm_boss7_de_rol_le_c_bml_filename, bm_boss7_de_rol_le_c_model_names, bm_boss7_de_rol_le_c_motion_names, 6, 21,
+    "bm_boss7_de_rol_le_c.bml", bm_boss7_de_rol_le_c_model_names, bm_boss7_de_rol_le_c_motion_names, 6, 21,
 };
+
+const char *TBoss7DeRolLeC::class_name = "TBoss7DeRolLeC";
+
+extern const Vec boss7_derolle_c_joint_start_position = { 10000.0f, 10000.0f, 10000.0f };
+
+// Where handle_intro_camera_state spawns effect 527 at frames 85 (far) and 98 (near).
+extern const Vec boss7_derolle_c_intro_effect_far_point = { 0.0f, 0.0f, -600.0f };
+
+extern const Vec boss7_derolle_c_intro_effect_near_point = { 0.0f, 0.0f, -275.0f };
+
+extern const Vec boss7_derolle_c_death_effect_point = { 0.0f, 0.0f, -520.0f };
+
+extern const Angle3 boss7_derolle_c_zero_angles = { 0, 0, 0 };
 
 TObjMotionAction de_rol_le_c_action_table[TBoss7DeRolLeC::MOTION_COUNT] = {
     { MOTION_MODE_ONCE, 0, 8, 0.7f, ACTION_NO_BLEND_IN | ACTION_NO_BLEND_OUT },

@@ -741,10 +741,10 @@ void TWindowHelpItem::show_weapon_attributes() {
         c = (TWindowItemParamItem *)(get_array_entry(2));
         d = (TWindowItemParamItem *)(get_array_entry(3));
         e = (TWindowItemParamItem *)(get_array_entry(4));
-        a->set_help_text(native_attribute_label);
-        b->set_help_text(abeast_attribute_label);
-        c->set_help_text(machine_attribute_label);
-        d->set_help_text(dark_attribute_label);
+        a->set_help_text("Native");
+        b->set_help_text("A.Beast");
+        c->set_help_text("Machine");
+        d->set_help_text("Dark");
         e->set_help_text("Hit");
         a->set_flag0_bit20();
         b->set_flag0_bit20();
