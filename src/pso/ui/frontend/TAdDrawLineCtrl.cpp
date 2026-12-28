@@ -1,4 +1,3 @@
-#define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/item/TItemLoad.h"
 #include "pso/ui/frontend/TAdDrawLineCtrl.h"
 #include "pso/ui/frontend/TAdDrawLineTask.h"
@@ -27,24 +26,6 @@ DRAW_LINE_CONST extern const f32 draw_line_zero;
 DRAW_LINE_CONST extern const f32 draw_line_minus_one;
 DRAW_LINE_CONST extern const f32 draw_line_half;
 
-// The TObject and TMainTask accessors whose kept out-of-line copies come
-// last in this unit's code.
-void TObject::disallow_rendering() {
-    m_flags |= DISALLOW_RENDER;
-}
-
-void TObject::allow_rendering() {
-    m_flags &= ~DISALLOW_RENDER;
-}
-
-void TObject::suspend_update() {
-    m_flags |= SUSPEND_UPDATE;
-}
-
-s32 TMainTask::get_render_pass() {
-    return render_pass;
-}
-
 TAdDrawLineTask *create_draw_line_task(TObject *parent, DrawLineRecord *record, TAdDrawLineCtrl *controller) {
     if (record != NULL && draw_line_zero != record->speed) {
         return new TAdDrawLineTask(parent, record, controller);
@@ -55,7 +36,7 @@ TAdDrawLineTask *create_draw_line_task(TObject *parent, DrawLineRecord *record, 
 TAdDrawLineTask::TAdDrawLineTask(TObject *parent, DrawLineRecord *record, TAdDrawLineCtrl *ctrl) : TObject(parent) {
     m_name = class_name;
     controller = ctrl;
-    copy_draw_line_record(&line, record);
+    line = *record;
     line.start.w = draw_line_minus_one / line.start.w;
     line.end.w = draw_line_minus_one / line.end.w;
     f32 dx = line.end.x - line.start.x;
@@ -158,6 +139,12 @@ void free_draw_line_task_resource() {
         draw_line_task_resource = NULL;
         draw_line_task_data = NULL;
     }
+}
+
+// Made up; the linker drops it. It is why RelocatedFile::get_root and the record copy end this file's header functions.
+void set_draw_line_record(s32 group_index, s32 line_index, DrawLineRecord *record) {
+    draw_line_task_data[group_index].lines[line_index] = *record;
+    draw_line_task_data = static_cast<DrawLineGroup *>(draw_line_task_resource->get_root());
 }
 
 TAdDrawLineCtrl *create_draw_line_ctrl(TObject *parent, s32 group_index, f32 depth) {

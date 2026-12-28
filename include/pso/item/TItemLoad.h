@@ -179,7 +179,10 @@ struct RelocatedFile {
     // root stays NULL when that fails.
     RelocatedFile(const char *path, s32 size);
     ~RelocatedFile();
-    void *get_root();
+
+    void *get_root() {
+        return root;
+    }
 
     void *buffer;
     void *root;

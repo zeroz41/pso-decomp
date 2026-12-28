@@ -464,7 +464,6 @@ pso/item/TItemLockCountCtrl.cpp
 pso/item/StatusImmunityLocks.cpp
 pso/item/mag/TItemMag.cpp
 pso/item/mag/TItemMagSub.cpp
-pso/item/RelocatedFileRoot.cpp
 pso/item/TItemMenuCtrl.cpp
 pso/item/TItemMoney.cpp
 pso/item/TItemObject.cpp
@@ -718,6 +717,8 @@ pso/render/psoLoadTexture.cpp
 pso/quest/QuestFloorDesignation.cpp
 pso/map/FloorMapSelection.cpp
 pso/map/FloorWaveEvents.cpp
+pso/map/ChallengeEnemySet.cpp
+pso/map/MapSetData.cpp
 pso/map/TSetManager.cpp
 pso/object/city/CitySeasonResources.cpp
 pso/network/EntitySetFlagsCmd.cpp

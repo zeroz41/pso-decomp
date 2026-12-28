@@ -55,7 +55,6 @@ public:
 };
 
 TAdDrawLineTask *create_draw_line_task(TObject *parent, DrawLineRecord *record, TAdDrawLineCtrl *controller);
-void copy_draw_line_record(DrawLineRecord *destination, DrawLineRecord *source);
 // Copies one DrawLineVertex (position, w and colour) from source to destination.
 void copy_line_vertex(void *destination, void *source);
 

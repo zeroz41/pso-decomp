@@ -7845,7 +7845,6 @@ force_active:
   - collision_file_size_limit
   - texture_animation_size_limit
   - destroy_event_entries
-  - lbl_805D60D4
   - lbl_805D6160
   - shop_gear_sequence_instance
   - shop_equipment_sequence_instance

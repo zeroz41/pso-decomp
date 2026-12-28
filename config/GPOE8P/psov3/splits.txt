@@ -45,7 +45,7 @@ pso/network/NetworkWaitIconUpdate.cpp:
 	.text       start:0x80019A68 end:0x80019A8C
 
 pso/ui/frontend/TAdDrawLineCtrl.cpp:
-	.text       start:0x80019A8C end:0x8001A468
+	.text       start:0x80019A8C end:0x8001A4CC
 	.rodata     start:0x804340D8 end:0x80434118
 	.data       start:0x80480908 end:0x80480938
 	.sdata      start:0x805D2608 end:0x805D2610
@@ -54,9 +54,6 @@ pso/ui/frontend/TAdDrawLineCtrl.cpp:
 
 pso/system/scene/EndingSceneTables.cpp:
 	.rodata     start:0x80434118 end:0x80434580
-
-pso/item/RelocatedFileRoot.cpp:
-	.text       start:0x8001A468 end:0x8001A4CC
 
 pso/system/scene/TAdEndPlayer.cpp:
 	.text       start:0x8001A4CC end:0x8001A988
@@ -4784,14 +4781,25 @@ pso/map/TSetEvtDestroy.cpp:
 	.data       start:0x804C9430 end:0x804C9448
 	.sdata      start:0x805D3630 end:0x805D3638
 
+pso/map/ChallengeEnemySet.cpp:
+	.text       start:0x80209524 end:0x8020A6B0
+	.rodata     start:0x8044BAF8 end:0x8044BBA8
+	.sbss       start:0x805D60A0 end:0x805D60D4
+	.sdata2     start:0x805DC618 end:0x805DC620
+
+pso/map/MapSetData.cpp:
+	.text       start:0x8020A6B0 end:0x8020B5CC
+	.rodata     start:0x8044BBA8 end:0x8044BC18
+	.sbss       start:0x805D60D8 end:0x805D60F8
+	.sdata2     start:0x805DC620 end:0x805DC628
+
 pso/map/TSetManager.cpp:
-	.text       start:0x80209524 end:0x8020E400
-	.rodata     start:0x8044BAF8 end:0x8044BC38
+	.text       start:0x8020B5CC end:0x8020E400
+	.rodata     start:0x8044BC18 end:0x8044BC38
 	.data       start:0x804C9448 end:0x804C9490
 	.bss        start:0x80513A40 end:0x80513D58
 	.sdata      start:0x805D3638 end:0x805D3640
-	.sbss       start:0x805D60A0 end:0x805D6158
-	.sdata2     start:0x805DC618 end:0x805DC628
+	.sbss       start:0x805D60F8 end:0x805D6158
 
 pso/network/EntitySetFlagsCmd.cpp:
 	.text       start:0x8020E400 end:0x8020E4C0

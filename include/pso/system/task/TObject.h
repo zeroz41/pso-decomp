@@ -62,6 +62,7 @@ public:
     void pause_update();
     void toggle_pause();
     void queue_destruction();
+    void suspend_update();
 #else
     void allow_rendering_shadows() {
         m_flags &= ~DISALLOW_RENDER_SHADOWS;
@@ -105,6 +106,10 @@ public:
         m_flags |= QUEUE_DESTRUCTION;
     }
 
+    void suspend_update() {
+        m_flags |= SUSPEND_UPDATE;
+    }
+
 #endif
 
     TObject(TObject *parent = NULL);
@@ -112,7 +117,6 @@ public:
     virtual void run_task();
     virtual void render();
     virtual void render_shadows();
-    void suspend_update();
     void clear_update_suspension();
     int is_update_suspended();
 
