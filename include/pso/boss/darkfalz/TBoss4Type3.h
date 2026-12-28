@@ -74,13 +74,21 @@ struct TBoss4Type3 : public TObjEnemy {
     void handle_damage_taken();
     void update_target_effect_timer();
     void request_follow_camera_default_offsets();
-    virtual void clear_harmful_statuses();
-    virtual void apply_shock_status();
-    virtual void apply_movement_ailment(CollisionBody *);
-    virtual void apply_confusion_status();
-    virtual void apply_slow_status();
-    virtual void apply_paralysis();
-    virtual void apply_poison_status();
+
+    virtual void apply_poison_status() {}
+
+    virtual void apply_paralysis() {}
+
+    virtual void apply_slow_status() {}
+
+    virtual void apply_confusion_status() {}
+
+    virtual void apply_movement_ailment(CollisionBody *) {}
+
+    virtual void apply_shock_status() {}
+
+    virtual void clear_harmful_statuses() {}
+
     s32 state; // row of boss4_type3_states
     ModelNodeTables node_tables;
     TBoss4DarkFalz *owner; // relays the packed actions (send_code_25_4)

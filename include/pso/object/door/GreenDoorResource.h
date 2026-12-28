@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include <dolphin/mtx/GeoTypes.h>
+#include "pso/system/BmlAccessors.h"
 
 struct BmlResource;
 struct BmlResourceDescriptor;
@@ -19,9 +20,27 @@ extern BmlResourceDescriptor bm_obj_door_space_resource_descriptor;
 
 NJS_TEXLIST *get_green_door_textures();
 
-NJS_MOTION *get_green_door_motion(s32 index);
-NJS_TEXLIST *get_green_door_texlist(s32 index);
-NJS_OBJECT *get_green_door_model(s32 index);
+inline NJS_OBJECT *get_green_door_model(s32 index) {
+    if (green_door_bml_resource != NULL) {
+        return get_bml_model(green_door_bml_resource, index);
+    }
+    return NULL;
+}
+
+inline NJS_TEXLIST *get_green_door_texlist(s32 index) {
+    if (green_door_bml_resource != NULL) {
+        return get_bml_texlist(green_door_bml_resource, index);
+    }
+    return NULL;
+}
+
+inline NJS_MOTION *get_green_door_motion(s32 index) {
+    if (green_door_bml_resource != NULL) {
+        return get_bml_motion(green_door_bml_resource, index);
+    }
+    return NULL;
+}
+
 void load_green_door_resources(void);
 
 void free_green_door_resources();

@@ -2,6 +2,7 @@
 #define PSO_ENEMY_DARKGUNNER_TOBJENEDARKGUNNER_H
 #include "types.h"
 #include "pso/enemy/TObjEnemyCustom.h"
+#include "pso/enemy/EnemyRtIndex.h"
 #include "pso/render/TDarkAlpha.h"
 
 struct BmlResource;
@@ -91,9 +92,20 @@ struct TObjEneDarkGunner : public TObjEnemyCustom {
     static s32 get_int_parameter(s32 index);   // its s32 entries, from +0x18
     void load_params();                        // dark_gunner_shot_speed from float param 3
     void run_demo_task();
-    void cancel_appearance();   // empty here; the hook TObjEneDubchik::cancel_appearance fills
-    void become_death_gunner(); // the gun center's selected gunner: behavior_flags bit 26, param 0x23
-    void become_dark_gunner();  // every other gunner: clears bit 26, param 0x22
+    void cancel_appearance(); // empty here; the hook TObjEneDubchik::cancel_appearance fills
+
+    // The gun center's selected gunner: behavior_flags bit 26, param 0x23.
+    void become_death_gunner() {
+        behavior_flags |= 0x04000000;
+        set_param(RT_INDEX_DEATH_GUNNER);
+    }
+
+    // Every other gunner: clears bit 26, param 0x22.
+    void become_dark_gunner() {
+        behavior_flags &= ~0x04000000;
+        set_param(RT_INDEX_DARK_GUNNER);
+    }
+
     f32 render_y_offset;
     f32 hover_height; // integrated from hover_speed, clamped to 0..9
     f32 hover_speed;

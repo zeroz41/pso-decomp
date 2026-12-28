@@ -831,9 +831,3 @@ s32 TTecCtrl::classify_distance_band(s32 technique, s32 level, u16 slot) {
     }
     return 3;
 }
-
-void TTecBomb::play_cast_sound() {}
-
-void TTecBomb::spawn_effects(Vec *) {}
-
-void TTecBomb::apply_to_target(TObjAction *) {}

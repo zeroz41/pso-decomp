@@ -4,7 +4,7 @@
 #include <stddef.h>
 #include "types.h"
 
-class WindowHeading;
+#include "pso/ui/window/HeadingEntry.h"
 #include "pso/ui/window/TWindowBase.h"
 #include "pso/ui/window/WindowLayoutRecord.h"
 #include "pso/ui/window/TWindowSubCustomSelect.h"
@@ -43,8 +43,16 @@ struct TWindowSubCustomEquip : public TWindowBase {
     void handle_cancel();
     void handle_decide();
     virtual void run_task();
-    int is_selected();
-    void clear_flag_and_set_entry_state();
+
+    int is_selected() {
+        return this->state_flags & 0x1;
+    }
+
+    void clear_flag_and_set_entry_state() {
+        this->state_flags &= ~1;
+        status_disp->set_state(HEADING_STATE_ACTIVE);
+    }
+
     void draw_cursor(WindowDrawContext *context);
     static void draw_cursor_sprite(f32 depth_scale, WindowDrawContext *context, NJS_POINT2 *position, s32 frame);
     s32 get_bank_row(u8 unused_bank);
@@ -53,7 +61,10 @@ struct TWindowSubCustomEquip : public TWindowBase {
     void remove_duplicate_bindings(const PaletteAction *tag);
     void toggle_action_binding(PaletteAction *tag);
     void place_bank_slot_on_ring(s32 angle, s32 index);
-    int is_custom_equip_cancelled();
+
+    int is_custom_equip_cancelled() {
+        return state_flags & 0x2;
+    }
 };
 
 LAYOUT_ASSERT(TWindowSubCustomEquip_size, sizeof(TWindowSubCustomEquip) == 0x70);

@@ -539,16 +539,3 @@ void TWindowSubCustomEquip::draw_cursor_sprite(f32 depth_scale, WindowDrawContex
     end_screen_draw();
     set_default_alpha_blend();
 }
-
-void TWindowSubCustomEquip::clear_flag_and_set_entry_state() {
-    this->state_flags &= ~1;
-    status_disp->set_state(HEADING_STATE_ACTIVE);
-}
-
-int TWindowSubCustomEquip::is_custom_equip_cancelled() {
-    return state_flags & 0x2;
-}
-
-int TWindowSubCustomEquip::is_selected() {
-    return this->state_flags & 0x1;
-}

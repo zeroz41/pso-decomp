@@ -321,11 +321,3 @@ void TObjOnlineEnding::close_window() {
         result_window = NULL;
     }
 }
-
-ActorBodyHit *TObjOnlineEnding::get_attack_entry(int index) {
-    return &player_unique_pair_entries[index];
-}
-
-int TObjOnlineEnding::get_instance() {
-    return player_unique_pair_entry_count;
-}

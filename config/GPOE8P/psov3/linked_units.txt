@@ -721,7 +721,6 @@ pso/map/FloorWaveEvents.cpp
 pso/map/TSetManager.cpp
 pso/object/city/CitySeasonResources.cpp
 pso/network/EntitySetFlagsCmd.cpp
-pso/item/shop/ShopStockCount.cpp
 pso/ui/CounterTextLookup.cpp
 pso/audio/SoundRequests.cpp
 pso/audio/MusicControl.cpp

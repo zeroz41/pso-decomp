@@ -1126,13 +1126,3 @@ s32 TObjEneDarkGunner::update_movement_status() {
 }
 
 void TObjEneDarkGunner::cancel_appearance() {}
-
-void TObjEneDarkGunner::become_death_gunner() {
-    behavior_flags |= 0x04000000;
-    set_param(RT_INDEX_DEATH_GUNNER);
-}
-
-void TObjEneDarkGunner::become_dark_gunner() {
-    behavior_flags &= ~0x04000000;
-    set_param(RT_INDEX_DARK_GUNNER);
-}

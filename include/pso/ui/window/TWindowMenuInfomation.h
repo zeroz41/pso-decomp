@@ -2,7 +2,7 @@
 #define PSO_UI_WINDOW_TWINDOW_MENU_INFOMATION_H
 #include "types.h"
 
-class WindowHeading;
+#include "pso/ui/window/HeadingEntry.h"
 #include "pso/ui/window/TWindowAddition.h"
 
 class TWindowSubStatusDisp;
@@ -25,8 +25,18 @@ public:
     void request_close();
     int is_selected();
     int is_open();
-    int get_flag();
-    void clear_flag_and_release2();
+
+    int get_flag() {
+        return (state_flags & 0x4) != 0;
+    }
+
+    void clear_flag_and_release2() {
+        state_flags &= ~2;
+        if (heading != NULL) {
+            heading->set_state(HEADING_STATE_ACTIVE);
+        }
+    }
+
     void set_flag_10();
     s32 update_selected_entry();
     char *find_entry_value_by_id(s32 key);

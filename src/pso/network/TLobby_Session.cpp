@@ -365,30 +365,3 @@ void G_SendGuildCard_6x06::send_to(u32 client) {
 void GuildCardEntry::bswap() {
     tag.bswap();
 }
-
-void G_SendGuildCard_6x06::bswap() {
-    header.bswap();
-    card.bswap();
-}
-
-s32 GuildCardEntry::is_own_card() const {
-    if (flags & 2) {
-        return 0;
-    }
-    return 1;
-}
-
-s8 GuildCardEntry::get_char_class() {
-    return char_class;
-}
-
-int GuildCardEntry::is_active() const {
-    return flags & 1;
-}
-
-// The tail of the guild card code: it follows TWindowSubComCard_CardSlots.cpp's static
-// initialiser, which CW emits last in its file, so it opens this file.
-
-s32 GuildCardEntry::get_card_id() const {
-    return tag.m_guildcard_number;
-}

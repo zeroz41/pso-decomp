@@ -153,22 +153,6 @@ void TAdGameStartGC::destroy_windows() {
 
 void TAdGameStartGC::render() {}
 
-void TAdGameStartGC::init_6x92(G_SetEndingHexLineParam_6x92 *p) {
-    p->header.subcommand = SUBCMD_6x92_SET_ENDING_HEX_LINE_PARAM;
-    p->header.size = 3;
-}
-
-void TAdGameStartGC::send_6x92(G_SetEndingHexLineParam_6x92 *cmd) {
-    bswap_6x92(cmd);
-    send_subcommand(cmd);
-}
-
-void TAdGameStartGC::bswap_6x92(G_SetEndingHexLineParam_6x92 *cmd) {
-    ((G_ClientIDHeader *)&cmd->header)->bswap();
-    bswap_32(&cmd->client_id);
-    bswap_32((u32 *)&cmd->value);
-}
-
 __declspec(section ".rodata") extern const char multiplay_texture_name[] = "f512_multiplay";
 __declspec(section ".rodata") extern const char TAdGameStartGC_class_name_string[] = "TAdGameStartGC";
 NJS_TEXNAME texture_f512_multiplay_texnames[1] = { { (char *)multiplay_texture_name, 0, { 0 } } };

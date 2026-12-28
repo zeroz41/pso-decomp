@@ -7,17 +7,34 @@
 
 // One guild card: the owner's tag and card number, name, description and flags.
 struct GuildCardEntry {
-    s32 get_card_id() const;
+    s32 get_card_id() const {
+        return tag.m_guildcard_number;
+    }
+
     char *get_name();
-    int is_active() const;
-    s8 get_char_class();
+
+    int is_active() const {
+        return flags & 1;
+    }
+
+    s8 get_char_class() {
+        return char_class;
+    }
+
     s8 get_language();
     s8 get_section_id();
     // The card description the com card keyboard edits.
     char *get_text();
+
     // 1 unless flag 2 is set; cards filled from a short mail or another player get flags 3, the
     // player's own card (fill_from_char) only flag 1.
-    s32 is_own_card() const;
+    s32 is_own_card() const {
+        if (flags & 2) {
+            return 0;
+        }
+        return 1;
+    }
+
     // Fills the card with the name, class and section id of the character in save slot index, the
     // current language and this console's guild card tag.
     void fill_from_char(s32 index);
@@ -27,6 +44,7 @@ struct GuildCardEntry {
     void set_text(const char *src);
     // Updates the matching card of the guild card file (update_matching_card); 1 if the file has it.
     s32 update_in_card_file();
+
     void bswap();
 
     TPlyGuildCardTag tag;

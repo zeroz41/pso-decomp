@@ -37,8 +37,14 @@ struct TCheckMemoryCard : public TObject {
     static TCheckMemoryCard *create_system_file_check(TObject *parent, void *context, s32 main_ctrl);
     static TCheckMemoryCard *create(TObject *parent, void *context, s32 main_ctrl);
 
-    s32 prompt_was_accepted();
-    void enable_prompt();
+    s32 prompt_was_accepted() {
+        return prompt_accepted;
+    }
+
+    void enable_prompt() {
+        prompt = 1;
+    }
+
     void select_main_window_controller();
     s32 is_card_ready();
     static s32 has_save_files(s32 chan);

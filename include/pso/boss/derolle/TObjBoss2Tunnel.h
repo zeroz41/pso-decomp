@@ -5,6 +5,9 @@
 #include "pso/boss/derolle/TObjBoss2Common.h"
 #include <dolphin/mtx/GeoTypes.h>
 #include "pso/system/task/TObject.h"
+#include <ginja/MatrixOps.h>
+#include "pso/effect/particle/TParticleCtrl.h"
+#include "pso/effect/particle/TParticleBehaiv.h"
 
 class TParticleCtrl;
 struct Vec;
@@ -180,10 +183,25 @@ struct TObjBoss2Tunnel : public TObject, public TObjBoss2Common {
     static s32 adjust_to_ground(const Vec *from, Vec *out);
     static s32 turn_toward_angle_limited(s32 angle, s32 cur, s32 target, s32 step, s32 limit);
     static f32 calc_scaled_value(s32 angle, f32 length);
+
     // Hand the emitter's particles over to particle_parent, adding offset to their
     // step or speed to its z, so they outlive the emitter (TObjBoss2Tunnel_ParticleParent.cpp).
-    static void detach_children(TParticleCtrl *particle, const Vec *offset);
-    static void release_children(TParticleCtrl *particle, f32 speed);
+    static void detach_children(TParticleCtrl *particle, const Vec *offset) {
+        TParticleBehaiv *child;
+        while ((child = (TParticleBehaiv *)particle->m_down) != NULL) {
+            vec3_add_to(&child->step, offset);
+            child->set_parent(particle_parent);
+        }
+    }
+
+    static void release_children(TParticleCtrl *particle, f32 speed) {
+        TParticleBehaiv *child;
+        while ((child = (TParticleBehaiv *)particle->m_down) != NULL) {
+            child->step.z += speed;
+            child->set_parent(particle_parent);
+        }
+    }
+
     // Creates particle_parent under tl_07 (TObjBoss2Tunnel_ParticleParent.cpp).
     static void create_parent_object();
     // The object detach_children and release_children re-parent the particles to.

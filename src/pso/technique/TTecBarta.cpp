@@ -69,32 +69,6 @@ static const TechniqueEmitterSourceTable barta_emitter_bands[TECHNIQUE_LEVEL_TIE
 const char *TTecBarta::class_name = "TTecBarta";
 struct TechniqueParticleEmitter;
 
-void TTecBomb::apply_technique_to_area_targets() {
-    TechniqueContactList *list;
-    s32 i;
-    TObjAction *target;
-    if (collidable == 0) {
-        queue_destruction();
-        return;
-    }
-    if (source->get_entity_id() < 4) {
-        if (((TObjPlayer *)source)->pk_state.is_enabled()) {
-            list = collect_body_contacts_for_target(source);
-        } else {
-            list = find_area_contact(source);
-        }
-    } else {
-        list = collect_body_contacts_for_target(source);
-    }
-    for (i = 0; i < list->count; i++) {
-        if (TObjColli::is_valid_and_active(list->actors[i])) {
-            target = (TObjAction *)list->actors[i];
-            contact = list->bodies[i];
-            apply_to_target(target);
-        }
-    }
-}
-
 void TTecShoot::spawn_miss_effect() {}
 
 // The facing form starts 5 units higher.

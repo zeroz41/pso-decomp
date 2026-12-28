@@ -13,7 +13,12 @@ struct G_SendGuildCard_6x06 : game_subcommand {
 
     // Fills in the subcommand and size, in words.
     G_SendGuildCard_6x06();
-    void bswap();
+
+    void bswap() {
+        header.bswap();
+        card.bswap();
+    }
+
     void send_to(u32 client);
 };
 

@@ -5,7 +5,7 @@
 #include "pso/system/task/TObject.h"
 
 struct NJS_POINT2;
-struct TWindowKeyBoardBase;
+#include "pso/ui/window/TWindowKeyBoardBase.h"
 struct TWindowKeyBoardHard;
 struct TWindowKeyBoardSoft;
 
@@ -36,7 +36,13 @@ struct TKeyBoardControl : public TObject {
     int is_confirmed();
     static void update();
     void clear_keyboard_flag60_bit1();
-    void set_composer_flag62_bit4();
+
+    void set_composer_flag62_bit4() {
+        TWindowKeyBoardBase *keyboard = m_base;
+        if (keyboard != NULL) {
+            keyboard->set_flag62_bit4();
+        }
+    }
 };
 
 LAYOUT_ASSERT(TKeyBoardControl_size, sizeof(TKeyBoardControl) == 0x2C);

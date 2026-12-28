@@ -64,24 +64,3 @@ void free_green_door_resources() {
         green_door_bml_resource = NULL;
     }
 }
-
-NJS_OBJECT *get_green_door_model(s32 index) {
-    if (green_door_bml_resource != NULL) {
-        return get_bml_model(green_door_bml_resource, index);
-    }
-    return NULL;
-}
-
-NJS_TEXLIST *get_green_door_texlist(s32 index) {
-    if (green_door_bml_resource != NULL) {
-        return get_bml_texlist(green_door_bml_resource, index);
-    }
-    return NULL;
-}
-
-NJS_MOTION *get_green_door_motion(s32 index) {
-    if (green_door_bml_resource != NULL) {
-        return get_bml_motion(green_door_bml_resource, index);
-    }
-    return NULL;
-}

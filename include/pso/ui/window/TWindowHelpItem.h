@@ -165,7 +165,12 @@ struct TWindowHelpItem : public TWindowBase {
     void dispatch_item_help();
     void set_displayed_item_colored(TItemData *item);
     void set_displayed_item_by_id(s32 id);
-    void set_scale(f32 x, f32 y);
+
+    void set_scale(f32 x, f32 y) {
+        scale_x = x;
+        scale_y = y;
+    }
+
     void set_displayed_item_data(TItemData *item, s32 id);
     void set_items_and_refresh(TItemData *item, s32 id);
     void update_cursor_selection();

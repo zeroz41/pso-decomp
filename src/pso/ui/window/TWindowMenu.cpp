@@ -695,21 +695,3 @@ void TWindowMenu::update_scroll_target_position() {
         scroll->set_extent(&extent);
     }
 }
-
-void TWindowMenuInfomation::clear_flag_and_release2() {
-    state_flags &= ~2;
-    if (heading != NULL) {
-        heading->set_state(HEADING_STATE_ACTIVE);
-    }
-}
-
-int TWindowMenuInfomation::get_flag() {
-    return (state_flags & 0x4) != 0;
-}
-
-void TKeyBoardControl::set_composer_flag62_bit4() {
-    TWindowKeyBoardBase *keyboard = m_base;
-    if (keyboard != NULL) {
-        keyboard->set_flag62_bit4();
-    }
-}
