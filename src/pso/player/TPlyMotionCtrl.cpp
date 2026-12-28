@@ -26,19 +26,6 @@
 
 int ply_motion_ctrl_selector;
 
-void PlayerMotionAramEntry::clear() {
-    aram_addr = 0;
-    size = 0;
-}
-
-s32 PlayerMotionAramEntry::get_size() {
-    return size;
-}
-
-s32 PlayerMotionAramEntry::get_aram_addr() {
-    return aram_addr;
-}
-
 int TPlyMotionCtrl::get_motion_count() {
     return 0;
 }

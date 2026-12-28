@@ -139,16 +139,6 @@ WarpStringScreenPosition warp_string_screen_position_table[10] = {
     { { 160.0f }, { 260.0f } }, { { 480.0f }, { 260.0f } },
 };
 
-// The tail after load_forest_warp_resources (the original's inline helpers and
-// ~TObjMapWarpForest).
-void PlayerPadBinding::enable_buttons(u32 mask) {
-    enabled_buttons |= mask;
-}
-
-void PlayerPadBinding::disable_buttons(u32 mask) {
-    enabled_buttons &= ~mask;
-}
-
 void bswap_6x94_inter_level_warp(G_InterLevelWarp_6x94 *packet) {
     packet->bswap_header();
     bswap_16(reinterpret_cast<u16 *>(&packet->floor));

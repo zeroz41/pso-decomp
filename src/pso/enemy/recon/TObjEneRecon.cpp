@@ -95,14 +95,6 @@ TObjMotionAction recon_animation_entries[6] = {
 };
 }
 
-f32 TObjEneRecobox::get_recon_offset_max() {
-    return recon_offset_max;
-}
-
-f32 TObjEneRecobox::get_recon_rotate_rad() {
-    return recon_rotate_rad;
-}
-
 void TObjEneRecon::load_resources() {
     recon_recobox_static_instance = TObjEneRecobox::get_bml_resource();
     boss3_volopt_instance = new TBreakUpMdlInfo(recon_recobox_static_instance->models->model);

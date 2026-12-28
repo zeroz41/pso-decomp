@@ -2,6 +2,7 @@
 #define PSO_MAP_TOBJMAPCSN_H
 
 #include "types.h"
+#include "pso/map/MapCollisionSetup.h"
 #include "pso/map/CsnGeometry.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/system/vector.h"
@@ -41,4 +42,9 @@ LAYOUT_ASSERT(TObjMapCsnFacesOffset, offsetof(TObjMapCsn, collision_faces) == 0x
 LAYOUT_ASSERT(TObjMapCsnVerticesOffset, offsetof(TObjMapCsn, collision_vertices) == 0x1F4);
 
 LAYOUT_ASSERT(TObjMapCsn_size, sizeof(TObjMapCsn) == 0x254);
+
+inline TMapCsnCtrl *TObjMapCsn::get_collision_controller() {
+    return map_csn_ctrl_instance;
+}
+
 #endif

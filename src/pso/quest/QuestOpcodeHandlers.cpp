@@ -1,4 +1,3 @@
-#define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/item/TItemIdCounters.h"
 #include "pso/quest/challenge/ChallengeModeState.h"
 #include "pso/math/CurvePathPoint.h"

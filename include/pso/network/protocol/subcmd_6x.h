@@ -26,6 +26,7 @@
 #include <stddef.h>
 #include "pso/network/protocol/protocol_types.h"
 #include "pso/system/byteswap.h"
+#include "ArrayCount.h"
 #include "pso/object/base/EntityId.h"
 #include "pso/system/data/FlagWord.h"
 #include "pso/boss/galgryphon/Boss5GryphonMotionEntry.h"
@@ -1400,6 +1401,27 @@ struct G_SetTelepipeState_6x68 : G_ClientIDHeader {
     void send();
 };
 
+inline G_SetTelepipeState_6x68::G_SetTelepipeState_6x68() {
+    subcommand = SUBCMD_6x68_SET_TELEPIPE_STATE;
+    size = sizeof(*this) / 4;
+}
+
+inline void G_SetTelepipeState_6x68::bswap() {
+    bswap_header();
+    bswap_16(&state.owner_client_id);
+    bswap_16((u16 *)&state.floor);
+    bswap_16((u16 *)&state.room_id); // only the high half: the room id is swapped as 16 bits
+    bswap_32((u32 *)&state.pos.x);
+    bswap_32((u32 *)&state.pos.y);
+    bswap_32((u32 *)&state.pos.z);
+    bswap_32(&state.angle_y);
+}
+
+inline void G_SetTelepipeState_6x68::send() {
+    bswap();
+    send_subcommand(this);
+}
+
 LAYOUT_ASSERT(G_SetTelepipeState_6x68Size, sizeof(G_SetTelepipeState_6x68) == 0x1C);
 
 // 6x4A: A player guards against an attack that missed them (action state 10: the shield's guard, or
@@ -1802,6 +1824,26 @@ struct G_UseStarAtomizer_6x66 : G_UnusedHeader {
     void init_header();
 };
 
+inline void G_UseStarAtomizer_6x66::init_header() {
+    subcommand = SUBCMD_6x66_USE_STAR_ATOMIZER;
+    size = 3;
+}
+
+inline void G_UseStarAtomizer_6x66::send() {
+    bswap();
+    send_subcommand(this);
+}
+
+inline void G_UseStarAtomizer_6x66::bswap() {
+    bswap_header();
+    {
+        int i;
+        for (i = 0; i < ARRAY_COUNT(target_client_ids); i++) {
+            bswap_16((u16 *)&target_client_ids[i]);
+        }
+    }
+}
+
 LAYOUT_ASSERT(G_UseStarAtomizer_6x66Size, sizeof(G_UseStarAtomizer_6x66) == 0xC);
 
 // 6x18: our code carries this as VoloptPartsMessage (pso/boss/volopt/TBoss3VoloptP02.h), which
@@ -1920,6 +1962,22 @@ inline void send_object_state(G_UpdateObjectState_6x0B *packet) {
 inline G_UpdateObjectState_6x0B *init_collision_subcommand_header(G_UpdateObjectState_6x0B *packet) {
     packet->init();
     return packet;
+}
+
+inline void G_SetBossWarpState_6x6A::send() {
+    bswap();
+    send_subcommand(this);
+}
+
+inline void G_SetBossWarpState_6x6A::bswap() {
+    bswap_header();
+    bswap_16((u16 *)&state);
+    bswap_16(&unused);
+}
+
+inline void G_SetBossWarpState_6x6A::init() {
+    subcommand = SUBCMD_6x6A_SET_BOSS_WARP_STATE;
+    size = 2;
 }
 
 #endif

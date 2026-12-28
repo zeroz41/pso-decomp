@@ -53,4 +53,14 @@ extern void *volopt_shutter_model_a;
 extern void *volopt_shutter_model_b;
 extern NJS_TEXLIST *volopt_shutter_global_param;
 
+inline void TObjVoloptShutter::close() {
+    state = STATE_CLOSING;
+    substate = CLOSING_SLIDE;
+}
+
+inline void TObjVoloptShutter::open() {
+    state = STATE_OPENING;
+    substate = OPENING_DROP;
+}
+
 #endif

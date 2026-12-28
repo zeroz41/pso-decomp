@@ -118,4 +118,16 @@ class TObjAction;
 ActorParamBlock *get_actor_param_block(TObjAction *actor);
 AttackParams *get_actor_attack_params(TObjAction *actor);
 
+inline void AttackParams::add_ata(s16 amount) {
+    ata += amount;
+}
+
+inline void AttackParams::add_atp_max(s16 amount) {
+    atp_max += amount;
+}
+
+inline void AttackParams::add_atp_min(s16 amount) {
+    atp_min += amount;
+}
+
 #endif

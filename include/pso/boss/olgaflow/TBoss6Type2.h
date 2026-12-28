@@ -483,4 +483,8 @@ struct Boss6Type2LegEffect {
     f32 ground_height;
 };
 
+inline s32 TBoss6Type2::get_variant() {
+    return variant;
+}
+
 #endif

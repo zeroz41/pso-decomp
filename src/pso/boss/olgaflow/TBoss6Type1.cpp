@@ -1,4 +1,3 @@
-#define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/enemy/EnemyStateRecord.h"
 #include "pso/object/base/ActorFlags.h"
 #include "pso/system/memory.h"

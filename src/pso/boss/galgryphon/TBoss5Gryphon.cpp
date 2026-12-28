@@ -106,7 +106,6 @@ static const f32 gryphon_quarter_turn = 16384.0f;
 static const f32 gryphon_three_quarter_turn = 49152.0f;
 #define GRYPHON_DIVE_ROLL_SCALE 933.7857f
 
-#define TOBJECT_OUT_OF_LINE_HELPERS
 const char *bm_modelparticle_gryphon_model_names[4] = {
     "boss_rock.gj",
     "fe_obj001_iwaware_01.gj",

@@ -15,8 +15,13 @@ public:
     virtual void render();
 
 public:
-    void set_render_direct(s32 v);
-    void set_depth(f32 v);
+    void set_render_direct(s32 v) {
+        render_direct = v;
+    }
+
+    void set_depth(f32 v) {
+        m_depth = v;
+    }
 
     f32 m_depth;
     s32 render_direct;

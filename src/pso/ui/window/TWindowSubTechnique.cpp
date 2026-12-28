@@ -31,14 +31,6 @@
 #include "pso/system/ControllerInputState.h"
 #include "pso/ui/chat/SymbolChatCommand.h"
 
-void TWindowMenu::enable_input() {
-    menu_flags &= ~0x40;
-}
-
-void TWindowMenu::show_selection_highlight() {
-    menu_flags &= ~0x80;
-}
-
 const char *get_technique_description_text(s32 technique) {
     return text_language_group_table[TEXT_GROUP_TECHNIQUE_DESCRIPTIONS][technique];
 }

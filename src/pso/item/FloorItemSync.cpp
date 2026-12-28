@@ -1,6 +1,5 @@
 #include "pso/network/protocol/ItemDropPacket.h"
 #include "pso/item/FloorItemSyncHelpers.h"
-#define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/system/memory.h"
 #include <string.h>
 #include "pso/network/TGameProtocol.h"

@@ -3,7 +3,6 @@
 #include "pso/system/ResourceFile.h"
 #include "pso/system/Difficulty.h"
 #include "pso/system/ControllerInputState.h"
-#define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/ui/window/WindowMenuFactory.h"
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/network/client_id.h"

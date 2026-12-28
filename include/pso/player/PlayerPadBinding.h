@@ -46,4 +46,12 @@ inline ControllerInputContext *PlayerPadBinding::get_controller() {
     return controller;
 }
 
+inline void PlayerPadBinding::disable_buttons(u32 mask) {
+    enabled_buttons &= ~mask;
+}
+
+inline void PlayerPadBinding::enable_buttons(u32 mask) {
+    enabled_buttons |= mask;
+}
+
 #endif

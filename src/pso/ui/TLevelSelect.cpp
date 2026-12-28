@@ -1,4 +1,3 @@
-#define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/ui/frontend/TAdTitleTexGC.h"
 #include "pso/ui/frontend/TAdTitleGC.h"
 #include "pso/ui/frontend/TAdRayGC.h"
@@ -28,14 +27,6 @@
 const char *level_select_class_name = "TLevelSelect";
 
 s32 game_difficulty_selection;
-
-s32 TAdSelectCurGC::selection_index() const {
-    return selected_index;
-}
-
-s32 TAdSelectCurGC::confirmation_result() const {
-    return confirmation;
-}
 
 TLevelSelect::TLevelSelect() : TObject(tl_01) {
     u32 i;

@@ -1,4 +1,3 @@
-#define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/map/MapSetArchive.h"
 #include <stddef.h>
 #include "pso/map/FloorPopulation.h"

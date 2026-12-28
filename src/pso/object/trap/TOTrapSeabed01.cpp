@@ -4,7 +4,6 @@
 #include "pso/object/base/AttackKind.h"
 #include "pso/render/GinjaTexture.h"
 #include "AngleUnits.h"
-#define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/effect/particle/ParticleFactory.h"
 #include "types.h"
 #include "pso/system/task/TMainTask.h"

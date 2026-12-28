@@ -90,7 +90,7 @@ AccountEntry *get_account_entry(int idx);
 void get_link_state(s16 *state, s16 *reason);
 int CableConnectCheck();
 char *get_modem_phone_number(s32 idx);
-void init_keyboard_buffer();
+void init_network_settings();
 s32 poll_connect();
 void remove_default_route();
 void set_default_gateway(s32 gateway);

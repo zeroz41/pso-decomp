@@ -10,7 +10,6 @@
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 #include "pso/network/TLobby.h"
-#define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/boss/darkfalz/TBoss4Fade.h"
 #include "pso/player/TObjPlayerActions.h"
 #include "pso/effect/particle/TParticleCtrl.h"

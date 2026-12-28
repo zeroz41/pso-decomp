@@ -544,22 +544,6 @@ const Vec *guild_return_position_table_by_episode[EPISODE_COUNT] = {
     guild_return_positions_ep2,
 };
 
-s32 PlayerAttackController::get_begun_stage() {
-    return begun_stage;
-}
-
-int TBoss4DarkFalz::get_instance_count() {
-    return dark_falz_form_index;
-}
-
-s32 TObjPlayer::get_falz_phase() {
-    return attack_state.get_begun_stage();
-}
-
-int TObjPlayer::get_floor_surface_type() {
-    return contact_surface.get_contact_surface_type();
-}
-
 f32 TObjPlayer::get_class_hp_factor() {
     return player_profession_stat_factors[get_clamped_index()].hp;
 }

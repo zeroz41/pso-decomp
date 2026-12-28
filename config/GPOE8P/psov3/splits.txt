@@ -1797,14 +1797,14 @@ pso/item/item_create.cpp:
 	.sdata2     start:0x805DAAB0 end:0x805DAAB8
 
 pso/item/TItemDisconnectCtrl.cpp:
-	.text       start:0x80105C18 end:0x80105D0C
+	.text       start:0x80105C18 end:0x80105D1C
 	.rodata     start:0x8043E0B0 end:0x8043E0C8
 	.data       start:0x8049EF58 end:0x8049EF70
 	.sdata      start:0x805D2B70 end:0x805D2B78
 	.sbss       start:0x805D5450 end:0x805D5454
 
 pso/item/drop/TItemDrop.cpp:
-	.text       start:0x80105D0C end:0x80107B74
+	.text       start:0x80105D1C end:0x80107B74
 	.rodata     start:0x8043E0C8 end:0x8043E130
 	.data       start:0x8049EF70 end:0x8049EFA0
 	.sdata      start:0x805D2B78 end:0x805D2B80
@@ -2786,12 +2786,12 @@ pso/ui/font/TNECFontEORFunction.cpp:
 	.sdata2     start:0x805DB190 end:0x805DB1AC
 
 pso/network/NetworkSettings.cpp:
-	.text       start:0x80145A44 end:0x801461EC
+	.text       start:0x80145A44 end:0x8014622C
 	.rodata     start:0x8043F3E8 end:0x8043F3F0
 	.sbss       start:0x805D56C8 end:0x805D56D8
 
 pso/network/NetworkConnect.cpp:
-	.text       start:0x801461EC end:0x80147A80
+	.text       start:0x8014622C end:0x80147A80
 	.rodata     start:0x8043F3F0 end:0x8043F428
 	.data       start:0x804A7808 end:0x804A7850
 	.bss        start:0x8050C0A8 end:0x8050CF68
@@ -5335,13 +5335,13 @@ pso/ui/window/TWindowComCard.cpp:
 	.sdata2     start:0x805DCBC8 end:0x805DCBD0
 
 pso/ui/window/TWindowCondition.cpp:
-	.text       start:0x80249CBC end:0x8024A054
+	.text       start:0x80249CBC end:0x80249FCC
 	.rodata     start:0x8044EBC0 end:0x8044EBC8
 	.data       start:0x804CE918 end:0x804CE9C8
 	.sdata2     start:0x805DCBD0 end:0x805DCBD4
 
 pso/ui/window/TWindowCtrl.cpp:
-	.text       start:0x8024A054 end:0x8024C820
+	.text       start:0x80249FCC end:0x8024C820
 	.rodata     start:0x8044EBC8 end:0x8044EBF0
 	.data       start:0x804CE9C8 end:0x804CEAB8
 	.sdata      start:0x805D38C8 end:0x805D38D0

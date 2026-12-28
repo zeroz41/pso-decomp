@@ -1,4 +1,3 @@
-#define TOBJECT_OUT_OF_LINE_HELPERS
 #include "types.h"
 #include "pso/render/NinjaUtil.h"
 #include "pso/boss/volopt/TBoss3VoloptCore.h"
@@ -75,16 +74,6 @@ static CollisionBody volopt_p01_collision_parts = { { 0.0f, 18.0f, 0.0f },
                                                     { 0.0f, 0.0f, 0.0f },
                                                     0.0f };
 static BreakUpParamRow volopt_p01_breakup_params = { 20, 0.06f, 1.5f, 0.9f, 0.12f, 0.55f, 0.5f };
-
-void TObjVoloptShutter::open() {
-    state = STATE_OPENING;
-    substate = OPENING_DROP;
-}
-
-void TObjVoloptShutter::close() {
-    state = STATE_CLOSING;
-    substate = CLOSING_SLIDE;
-}
 
 void TBoss3VoloptP01::load_model(s32 index) {
     model = resource_bundle->models[index].model;

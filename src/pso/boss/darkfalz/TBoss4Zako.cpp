@@ -48,16 +48,6 @@ const char *TBoss4Bishi::name = "TBoss4Bishi";
 static const f32 movement_speed_step = 0.033333335f;
 static const f32 one_third = 0.33333334f;
 
-// Counts a spawned minion (get_live_minion_count returns minions_spawned - minions_lost).
-void TBoss4DarkFalz::count_minion_spawned() {
-    minions_spawned += 1;
-}
-
-// Counts a minion that died or sank.
-void TBoss4DarkFalz::count_minion_lost() {
-    minions_lost += 1;
-}
-
 s32 TBoss4Zako::is_hunting() {
     return state == STATE_MOVE_TO_TARGET || state == STATE_SURROUND_PLAYER;
 }

@@ -43,4 +43,17 @@ void alloc_player_motion_aram();
 s32 load_player_motion_data(void);
 void free_player_motion_archive();
 
+inline s32 PlayerMotionAramEntry::get_aram_addr() {
+    return aram_addr;
+}
+
+inline s32 PlayerMotionAramEntry::get_size() {
+    return size;
+}
+
+inline void PlayerMotionAramEntry::clear() {
+    aram_addr = 0;
+    size = 0;
+}
+
 #endif

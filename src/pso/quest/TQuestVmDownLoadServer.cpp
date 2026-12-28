@@ -1,7 +1,6 @@
 #include "pso/system/memory.h"
 #include "pso/system/save/CardSaveFile.h"
 #include "pso/system/save/CardFileInfo.h"
-#define TOBJECT_OUT_OF_LINE_HELPERS
 #include <stdio.h>
 #include <string.h>
 #include "pso/system/TMCFormatSequence.h"

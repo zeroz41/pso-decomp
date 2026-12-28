@@ -18,59 +18,6 @@ static const CharacterSlotPosition mc_slot_b_position = { 381.0f, 118.0f };
 const char *TAdMcSelectGC::class_name = "TAdMcSelectGC";
 TAdMcSelectGC *TAdMcSelectGC::instance;
 
-void TAdBackGC::set_depth(f32 value) {
-    m_depth = value;
-}
-
-void TAdBackGC::set_render_direct(s32 value) {
-    render_direct = value;
-}
-
-void TAdBackTxtGC::set_depth(f32 value) {
-    m_depth = value;
-}
-
-void TAdBackTxtGC::set_render_direct(s32 value) {
-    render_direct = value;
-}
-
-void TAdTitleGC::set_render_direct(s32 value) {
-    render_direct = value;
-    draw_line_ctrl->set_render_mode(value);
-}
-
-void TAdDrawLineCtrl::set_render_mode(s32 mode) {
-    render_mode = mode;
-}
-
-void TAdChrSelSlotGC::set_select_index(s32 v) {
-    enabled = v;
-}
-
-void TAdMcSelectMcGC::set_render_direct(s32 v) {
-    render_direct = v;
-}
-
-void TAdMcSelectCursorGC::set_render_direct(s32 mode) {
-    render_direct = mode;
-}
-
-void TAdMcSelectCursorGC::lock_selection() {
-    selection_locked = 1;
-}
-
-s32 TAdMcSelectCursorGC::get_slot_index() {
-    return selected_slot;
-}
-
-TAdMcSelectCursorGC *TAdMcSelectGC::get_mc_count() {
-    return TAdMcSelectCursorGC::instance;
-}
-
-void TAdMcSelectCursorGC::unlock_selection() {
-    selection_locked = 0;
-}
-
 void TAdMcSelectGC::close() {
     TAdMcSelectCursorGC::init_resource();
     TAdMcSelectMcGC::init_memorycard();
@@ -142,7 +89,7 @@ void TAdMcSelectGC::run_task() {
 }
 
 void TAdMcSelectGC::select_if_mc_present() {
-    TAdMcSelectCursorGC *cursor = get_mc_count();
+    TAdMcSelectCursorGC *cursor = TAdMcSelectCursorGC::find_instance();
     if (cursor != NULL) {
         cursor->lock_selection();
     }
@@ -150,7 +97,7 @@ void TAdMcSelectGC::select_if_mc_present() {
 
 s32 TAdMcSelectGC::get_selected_slot_index() {
     s32 index;
-    TAdMcSelectCursorGC *cursor = get_mc_count();
+    TAdMcSelectCursorGC *cursor = TAdMcSelectCursorGC::find_instance();
     index = 0;
     if (cursor != NULL) {
         index = cursor->get_slot_index();
@@ -159,7 +106,7 @@ s32 TAdMcSelectGC::get_selected_slot_index() {
 }
 
 void TAdMcSelectGC::update_state() {
-    TAdMcSelectCursorGC *cursor = get_mc_count();
+    TAdMcSelectCursorGC *cursor = TAdMcSelectCursorGC::find_instance();
     if (cursor != NULL) {
         cursor->unlock_selection();
     }

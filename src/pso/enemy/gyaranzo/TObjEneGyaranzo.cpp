@@ -1,4 +1,3 @@
-#define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/enemy/EnemyPlacement.h"
 #include <stddef.h>
 #include "types.h"

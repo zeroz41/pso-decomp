@@ -2,7 +2,6 @@
 #include "pso/network/protocol/protocol_types.h"
 #include "pso/object/base/EntityId.h"
 #include "pso/enemy/EnemyRtIndex.h"
-#define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/object/base/TObjBase.h"
 
 #include "types.h"

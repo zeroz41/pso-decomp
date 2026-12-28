@@ -19,26 +19,6 @@ const char *TWindowSubLog::class_name = "TWindowSubLog";
 const NJS_POINT2 message_log_window_position = { 17.0f, 36.0f };
 const f32 message_log_window_extent[2] = { 303.0f, 408.0f };
 
-void TWindowChat::set_close_after_send() {
-    flags |= FLAG_CLOSE_AFTER_SEND;
-}
-
-void TWindowMainMenu::hide_for_subwindow() {
-    update_trade_submenu();
-}
-
-void TWindowMainMenu::set_log_active() {
-    menu_flags |= 8;
-}
-
-void TWindowMainMenu::restore_after_subwindow() {
-    show_child_window();
-}
-
-void TWindowMainMenu::clear_log_active() {
-    menu_flags &= ~8;
-}
-
 TWindowSubLog::TWindowSubLog(TObject *parent, s32 client) : TObject(parent) {
     m_name = class_name;
     parent_menu = static_cast<TWindowMainMenu *>(parent);

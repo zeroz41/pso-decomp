@@ -36,7 +36,11 @@ public:
     void start_line(s32);
     virtual void run_task();
     virtual void render();
-    void set_render_mode(s32 mode); // stores render_mode; defined in TAdMcSelectGC.cpp
+
+    void set_render_mode(s32 mode) {
+        render_mode = mode;
+    }
+
     DrawLineGroup *line_data;
     TObject *child_root;
     f32 line_depth;

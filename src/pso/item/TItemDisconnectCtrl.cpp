@@ -8,6 +8,12 @@ const char *TItemDisconnectCtrl::name = "TItemDisconnectCtrl";
 
 s32 item_desync_detected;
 
+void init_item_drop_globals() {
+    item_desync_detected = 0;
+}
+
+void unload_item_drop_globals() {}
+
 TItemDisconnectCtrl::TItemDisconnectCtrl() : TObject(tl_05) {
     m_name = name;
     disallow_rendering();

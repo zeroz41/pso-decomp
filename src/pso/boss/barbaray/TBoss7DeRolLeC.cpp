@@ -7,7 +7,6 @@
 #include "pso/enemy/EnemyStateEvent.h"
 #include "pso/enemy/EnemyRtIndex.h"
 
-#define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/object/base/TObjBase.h"
 
 #include <ginja/MotionContext.h>

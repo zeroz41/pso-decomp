@@ -28,24 +28,6 @@ WindowDescriptor window_condition_window_descriptor = {
     0x82B,
 };
 
-void disable_chat_dpad_shortcuts(void) {
-    if ((TWindowCtrl::instance != NULL) && (TWindowCtrl::instance->chat_window != NULL)) {
-        TWindowCtrl::instance->chat_window->disable_dpad_shortcuts();
-    }
-}
-
-void TWindowTradeRequest::close_request_window() {
-    short_mail_flags &= ~0x8;
-    TWindowCtrl *controller = reinterpret_cast<TWindowCtrl *>(TWindowCtrl::instance);
-    if (controller != NULL) {
-        TWindowTradeRequest *request = controller->trade_request;
-        if (request != NULL) {
-            request->queue_destruction();
-            reinterpret_cast<TWindowCtrl *>(TWindowCtrl::instance)->trade_request = NULL;
-        }
-    }
-}
-
 TWindowCondition::TWindowCondition(TWindowBase *parent, NJS_POINT2 *ofs, s32 col, s32 mode, s32 client)
     : TWindowBase(&window_condition_window_descriptor, (s16)client, get_zero_vec2()) {
     parent_window = parent;

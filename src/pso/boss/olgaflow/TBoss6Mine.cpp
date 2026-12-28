@@ -4,7 +4,6 @@
 #include "AngleUnits.h"
 #include "pso/enemy/EnemyRtIndex.h"
 #include "pso/object/base/AttackKind.h"
-#define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/system/BmlResource.h"
 #include "types.h"
 #include "pso/boss/olgaflow/TBoss6Mine.h"

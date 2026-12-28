@@ -2028,4 +2028,36 @@ inline s32 TObjPlayer::clamp_nested_index() {
 #include "pso/player/TObjPlayerFloorInline.h"
 #include "pso/player/TObjPlayerInline2.h"
 
+inline s32 TObjPlayer::has_movement_hold() {
+    return check_flag(1);
+}
+
+inline s32 TObjPlayer::check_flag(s32 flag) {
+    return (state_flags & flag) != 0;
+}
+
+inline s32 TObjPlayer::is_teleported_flag_set() {
+    return check_flag(STATE_FLAG_TELEPORTED);
+}
+
+inline void TObjPlayer::clear_record_export_flag() {
+    clear_state_flags(STATE_FLAG_RECORD_EXPORT);
+}
+
+inline void TObjPlayer::set_record_export_flag() {
+    set_state_flags(STATE_FLAG_RECORD_EXPORT);
+}
+
+inline int TObjPlayer::get_floor_surface_type() {
+    return contact_surface.get_contact_surface_type();
+}
+
+inline s32 TObjPlayer::get_falz_phase() {
+    return attack_state.get_begun_stage();
+}
+
+inline int TObjPlayer::test_motion_blending() {
+    return this->motion_flags & MOTION_BLENDING;
+}
+
 #endif

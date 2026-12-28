@@ -166,10 +166,6 @@ TObjChipParams *forest_box_debris_secondary;
 BmlResource *TContainerAbe::model_archive;
 NJS_TEXLIST *TContainerAbe::texture_list;
 
-void TFadeInOut::set_fade_distance(f32 distance) {
-    fade_distance = distance;
-}
-
 void TObjContainerBase::spawn_break_effects() const {}
 
 void TObjContainerBase::update_state() {}

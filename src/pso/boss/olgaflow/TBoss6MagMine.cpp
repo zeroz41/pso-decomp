@@ -49,14 +49,6 @@ CollisionBody TBoss6MagMine::collision_body_parts[1] = {
 
 const char *TBoss6MagMine::class_name = "TBoss6MagMine";
 
-TBoss6Type2 *TBoss6PlotFalz::get_type2() {
-    return type2_instance;
-}
-
-s32 TBoss6Type2::get_variant() {
-    return variant;
-}
-
 void TBoss6MagMine::spawn_mag_mine_at(const Vec *origin, const Vec *destination) {
     Boss6MagMineSetData set_data;
     TBoss6PlotFalz *boss = TBoss6PlotFalz::get_instance();

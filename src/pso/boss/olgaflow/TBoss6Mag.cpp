@@ -5,7 +5,6 @@
 #include "AngleUnits.h"
 #include "pso/object/base/AttackKind.h"
 #include "pso/enemy/EnemyRtIndex.h"
-#define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/system/BmlResource.h"
 #include "types.h"
 #include "pso/system/ModelNodePositionCapture.h"

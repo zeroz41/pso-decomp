@@ -30,4 +30,14 @@ public:
     static const char class_name_string[];
 };
 
+inline void TItemTimerCallback::set(TObject *new_target, ItemTimerCallback new_callback) {
+    target = new_target;
+    callback = new_callback;
+}
+
+inline void TItemTimerCallback::reset() {
+    target = NULL;
+    callback = NULL;
+}
+
 #endif

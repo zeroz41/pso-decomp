@@ -160,4 +160,20 @@ inline void TWindowMenuIconLine::disable_decide_sound() {
     state_flags |= STATE_FLAG_DECIDE_SOUND_OFF;
 }
 
+inline int TWindowMenuIconLine::is_input_disabled() {
+    return (this->state_flags & STATE_FLAG_INPUT_DISABLED) != 0;
+}
+
+inline void TWindowMenuIconLine::clear_cancelled() {
+    state_flags &= ~STATE_FLAG_CANCELLED;
+}
+
+inline void TWindowMenuIconLine::hide_selection_bar() {
+    state_flags |= STATE_FLAG_SELECTION_BAR_HIDDEN;
+}
+
+inline void TWindowMenuIconLine::disable_input() {
+    state_flags |= STATE_FLAG_INPUT_DISABLED;
+}
+
 #endif

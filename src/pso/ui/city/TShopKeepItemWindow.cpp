@@ -1,4 +1,3 @@
-#define TOBJECT_OUT_OF_LINE_HELPERS
 
 #include "pso/player/TPlyItem.h"
 #include "pso/ui/window/TWindowShop.h"

@@ -28,14 +28,6 @@
 #include "pso/player/MaterialUsageInline.h"
 #include "pso/technique/TechniqueId.h"
 
-void TObjPlayer::set_record_export_flag() {
-    set_state_flags(STATE_FLAG_RECORD_EXPORT);
-}
-
-void TObjPlayer::clear_record_export_flag() {
-    clear_state_flags(STATE_FLAG_RECORD_EXPORT);
-}
-
 void ActionPalette::init_tag(s32 row, s32 index, action_palette_mode mode, u16 slot) {
     set_tag(row, index, mode, slot);
 }

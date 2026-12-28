@@ -23,18 +23,6 @@
 
 const char *item_equip_base_class_name = "TItemEquipBase";
 
-void AttackParams::add_atp_min(s16 amount) {
-    atp_min += amount;
-}
-
-void AttackParams::add_atp_max(s16 amount) {
-    atp_max += amount;
-}
-
-void AttackParams::add_ata(s16 amount) {
-    ata += amount;
-}
-
 AttackParams *get_actor_attack_params(TObjAction *actor) {
     return actor->attack_params;
 }

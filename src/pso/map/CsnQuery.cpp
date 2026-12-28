@@ -1,4 +1,3 @@
-#define CSNQUERY_CPP
 #include "pso/system/memory.h"
 #include "libc/ctype.h"
 #include "types.h"
@@ -40,7 +39,7 @@ void free_wall_query_buffer(void) {
     }
 }
 
-#include "pso/map/CsnQueryHelpers.h"
+extern CsnContact csn_query_contacts[32];
 
 CsnHit *csnVector(const Vec *from, const Vec *to, u32 mask) {
     CsnHit *hit;

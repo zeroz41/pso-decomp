@@ -1,4 +1,3 @@
-#define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/enemy/EnemyPlacement.h"
 #include "pso/enemy/EnemyStateRecord.h"
 #include "pso/enemy/BattleParameters.h"
@@ -75,18 +74,6 @@ s32 area_random_seed;
 
 const char *TObjEnemy_class_name = "TObjEnemy";
 const char *control_name = "TObjControl";
-
-void TObject::resume_update() {
-    m_flags &= ~PAUSE_UPDATE;
-}
-
-void TObjColli::set_shadow_flag() {
-    this->m_flags |= RENDERING_SHADOWS;
-}
-
-void TObjColli::clear_shadow_flag() {
-    this->m_flags &= ~RENDERING_SHADOWS;
-}
 
 int TObjEnemy::unregister_object() {
     return unregister_object_by_id();

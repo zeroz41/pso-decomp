@@ -19,6 +19,14 @@ u16 network_info_flags;
 u16 network_config_open;
 int network_lease_time;
 
+void init_network_settings() {
+    network_lease_time = 0;
+    network_config_open = 0;
+    network_info_work = NULL;
+    network_info_work = xmalloc(get_network_config_buffer_size(0));
+    load_network_info();
+}
+
 s32 has_broadband_adapter(void) {
     s32 status;
 

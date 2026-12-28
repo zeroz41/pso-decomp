@@ -15,8 +15,14 @@ public:
     virtual ~TEffIndFramePoly();
     virtual void render();
     virtual void run_task();
-    void hide();
-    void show();
+
+    void hide() {
+        visible = 0;
+    }
+
+    void show() {
+        visible = 1;
+    }
 
     f32 width;
     f32 height;

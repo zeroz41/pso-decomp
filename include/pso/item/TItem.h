@@ -164,7 +164,11 @@ struct TItem : public TObjColli {
     void hide();
     void show();
     s32 get_item_id();
-    s32 get_item_flags();
+
+    s32 get_item_flags() {
+        return item_flags;
+    }
+
     u8 get_item_group();
     // data1[0] 1 (armour class), data1[1] 3: a unit.
     s32 is_unit();

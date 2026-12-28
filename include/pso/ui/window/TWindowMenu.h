@@ -121,4 +121,16 @@ inline void TWindowMenu::disable_input() {
     menu_flags |= 0x40;
 }
 
+inline s16 TWindowMenu::get_selected_index() {
+    return marked_row;
+}
+
+inline void TWindowMenu::show_selection_highlight() {
+    menu_flags &= ~0x80;
+}
+
+inline void TWindowMenu::enable_input() {
+    menu_flags &= ~0x40;
+}
+
 #endif

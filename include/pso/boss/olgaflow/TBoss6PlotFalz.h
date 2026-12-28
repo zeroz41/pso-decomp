@@ -201,4 +201,8 @@ void apply_boss6_hit_flash_color(f32 fade, f32 hp_ratio);
 // TRUE when the sphere (pos, r) is out of the arena (inferred from TBoss6Rock).
 s32 boss6_sphere_blocks_player_view(Vec *pos, f32 r);
 
+inline TBoss6Type2 *TBoss6PlotFalz::get_type2() {
+    return type2_instance;
+}
+
 #endif

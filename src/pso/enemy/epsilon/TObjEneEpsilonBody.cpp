@@ -5,7 +5,6 @@
 #include "pso/object/base/AttackKind.h"
 #include "pso/object/base/ActorStatusFlags.h"
 #include "pso/weapon/WeaponSpecialKind.h"
-#define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/effect/TBreakUpMdl.h"
 #include "pso/technique/TTecRaFoieEff.h"
 #include <ginja/ChunkModelNodeCallback.h>

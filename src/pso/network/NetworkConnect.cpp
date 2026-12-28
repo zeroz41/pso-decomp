@@ -886,11 +886,3 @@ s32 poll_connect() {
         }
     }
 }
-
-void init_keyboard_buffer() {
-    network_lease_time = 0;
-    network_config_open = 0;
-    network_info_work = NULL;
-    network_info_work = xmalloc(get_network_config_buffer_size(0));
-    load_network_info();
-}

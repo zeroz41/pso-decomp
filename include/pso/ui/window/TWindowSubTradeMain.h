@@ -11,6 +11,7 @@ class TWindowHelpItem;
 #include "pso/system/task/TObject.h"
 #include "pso/ui/chat/ChatShortcut.h"
 #include "pso/system/CharacterSaveRecordLookup.h"
+#include "pso/object/warp/ForestWarpResources.h"
 
 struct TWindowMainMenu;
 struct TWindowMenu;
@@ -111,4 +112,9 @@ struct TWindowSubTradeMain : public TObject {
 };
 
 LAYOUT_ASSERT(TWindowSubTradeMain_size, sizeof(TWindowSubTradeMain) == 0xA8);
+
+inline int TWindowSubTradeMain::get_warp_state() {
+    return quest_warp_enabled;
+}
+
 #endif

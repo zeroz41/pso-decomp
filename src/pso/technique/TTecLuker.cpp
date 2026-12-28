@@ -96,59 +96,6 @@ static const Vec telepipe_town_position_table_b[4] = {
 static const s32 telepipe_town_heading_table[4] = { ANGLE_DEGREES(90), ANGLE_DEGREES(90), ANGLE_DEGREES(90),
                                                     ANGLE_DEGREES(90) };
 
-s32 PlacementSlot::is_placed() {
-    return (u8)(state == 2);
-}
-
-s32 TPutCtrl::is_first_slot_placed() {
-    return slots[0].is_placed();
-}
-
-void TEffIndFramePoly::hide() {
-    visible = 0;
-}
-
-void TEffIndFramePoly::show() {
-    visible = 1;
-}
-
-G_SetTelepipeState_6x68::G_SetTelepipeState_6x68() {
-    subcommand = SUBCMD_6x68_SET_TELEPIPE_STATE;
-    size = sizeof(*this) / 4;
-}
-
-void G_SetTelepipeState_6x68::bswap() {
-    bswap_header();
-    bswap_16(&state.owner_client_id);
-    bswap_16((u16 *)&state.floor);
-    bswap_16((u16 *)&state.room_id); // only the high half: the room id is swapped as 16 bits
-    bswap_32((u32 *)&state.pos.x);
-    bswap_32((u32 *)&state.pos.y);
-    bswap_32((u32 *)&state.pos.z);
-    bswap_32(&state.angle_y);
-}
-
-void G_SetTelepipeState_6x68::send() {
-    bswap();
-    send_subcommand(this);
-}
-
-s32 TTecLukerCol::get_interacted() {
-    return interacted;
-}
-
-void TTecLukerCol::clear_interacted() {
-    interacted = 0;
-}
-
-s32 PlayerTelepipe::get_floor() {
-    return floor;
-}
-
-void CursorAction::set_telepipe() {
-    kind = CURSOR_ACTION_TELEPIPE;
-}
-
 void TTecLuker::reset_visit_counts_on_floor_load() {
     s32 i;
     for (i = 0; i < ARRAY_COUNT(visit_counts); i++) {

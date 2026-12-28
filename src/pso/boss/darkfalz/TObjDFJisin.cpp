@@ -2,7 +2,6 @@
 #include "pso/object/base/EntityId.h"
 #include "pso/system/Difficulty.h"
 #include "pso/object/base/AttackKind.h"
-#define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/boss/darkfalz/TObjDFHorming.h"
 #include "pso/boss/darkfalz/TObjDFUsoTower.h"
 #include "pso/system/BmlResource.h"

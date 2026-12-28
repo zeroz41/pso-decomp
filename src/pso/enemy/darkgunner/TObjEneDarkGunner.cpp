@@ -5,7 +5,6 @@
 #include "pso/enemy/EnemyRtIndex.h"
 #include "pso/object/base/ActorStatusFlags.h"
 
-#define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/system/BmlResource.h"
 #include "pso/system/BmlResourceDescriptor.h"
 #include "pso/effect/particle/ParticleFactory.h"
@@ -190,14 +189,6 @@ s32 dark_gunner_polygon_update_tick;
 s16 *dark_gunner_body_child_polygons;
 
 s16 *dark_gunner_cly_line_polygons;
-
-void TeneFakeTecThunderEff::set_cancel_flag() {
-    active = 1;
-}
-
-void TeneFakeTecThunderEff::clear_counter() {
-    active = 0;
-}
 
 void TObjEneDarkGunner::load_model_and_texlist(s32 index) {
     this->model = get_bml_model(bml_resource, index);

@@ -19,7 +19,6 @@ extern const s32 sinow_zoa_attack_param_ids[2] = { 67, 68 };
 extern const s32 sinow_zoa_resistance_param_ids[2] = { 67, 68 };
 extern const s32 sinow_zoa_movement_param_ids[2] = { 67, 68 };
 
-#define TOBJECT_OUT_OF_LINE_HELPERS
 #include <ginja/GinjaMaterialState.h>
 #include "pso/system/memory.h"
 #include "pso/enemy/EnemyMovement.h"

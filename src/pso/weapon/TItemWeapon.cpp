@@ -80,34 +80,6 @@ struct NJS_OBJECT;
 
 static const u8 weapon_unidentified_flag = 0x80;
 
-s32 CapturedTargetList::get_captured_target_count() {
-    s32 n = count;
-    if ((n < 0) || (n > 10)) {
-        return 0;
-    }
-    return n;
-}
-
-CapturedTarget *CapturedTargetList::get_captured_target_entry(s32 i) {
-    return &entries[i];
-}
-
-u16 CapturedTarget::get_uid() {
-    return uid;
-}
-
-s16 CapturedTarget::get_captured_target_collider_index() {
-    return collider_index;
-}
-
-void TItemEffectWeapon::set_flags(u32 mask) {
-    flags |= mask;
-}
-
-int TObjPlayer::test_motion_blending() {
-    return this->motion_flags & MOTION_BLENDING;
-}
-
 void reset_model_node_counter(void) {
     model_node_counter = 0;
 }

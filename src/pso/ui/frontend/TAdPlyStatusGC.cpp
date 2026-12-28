@@ -1,5 +1,4 @@
 #include "pso/player/TPlyCharData.h"
-#define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/system/CharacterSaveRecordLookup.h"
 #include "pso/ui/frontend/TAdChrSelPlyPlateGC.h"
 #include "types.h"

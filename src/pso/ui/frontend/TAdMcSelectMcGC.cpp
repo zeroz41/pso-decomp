@@ -65,7 +65,7 @@ void TAdMcSelectMcGC::run_task() {
         quads[i].x1 = 256.0f + quads[i].x0;
         quads[i].y1 = 256.0f + quads[i].y0;
     }
-    cursor = TAdMcSelectGC::get_mc_count();
+    cursor = TAdMcSelectCursorGC::find_instance();
     if (cursor != NULL && slot == cursor->get_selected_slot()) {
         alpha >>= 1;
     }

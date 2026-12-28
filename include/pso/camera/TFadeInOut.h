@@ -31,4 +31,8 @@ public:
 
 LAYOUT_ASSERT(TFadeInOutSize, sizeof(TFadeInOut) == 0x20);
 
+inline void TFadeInOut::set_fade_distance(f32 distance) {
+    fade_distance = distance;
+}
+
 #endif

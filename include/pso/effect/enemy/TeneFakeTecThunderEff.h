@@ -45,4 +45,12 @@ public:
 
 LAYOUT_ASSERT(TeneFakeTecThunderEff_size, sizeof(TeneFakeTecThunderEff) == 0x348);
 
+inline void TeneFakeTecThunderEff::clear_counter() {
+    active = 0;
+}
+
+inline void TeneFakeTecThunderEff::set_cancel_flag() {
+    active = 1;
+}
+
 #endif

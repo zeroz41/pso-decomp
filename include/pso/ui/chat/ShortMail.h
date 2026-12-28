@@ -67,4 +67,17 @@ void clear_new_mail_flag();
 int get_short_mail_entry_count();
 void clear_com_card_active();
 
+inline void ShortMailEntry::set_replied() {
+    flags &= ~0xA;
+    flags |= 4;
+}
+
+inline char *ShortMailEntry::get_body() {
+    return body;
+}
+
+inline s8 ShortMailEntry::get_flags() {
+    return flags;
+}
+
 #endif

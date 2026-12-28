@@ -2,6 +2,7 @@
 #define PSO_PLAYER_CAPTUREDTARGETLIST_H
 
 #include "types.h"
+#include "pso/object/base/EntityId.h"
 
 // One captured lock-on target: the target's entity id and the collider it is locked on.
 struct CapturedTarget {
@@ -34,5 +35,38 @@ struct CapturedTargetList {
     // Send-side swap: the entries while the count is native, then the count.
     void bswap_for_send();
 };
+
+inline CapturedTargetList::CapturedTargetList() {
+    clear_lockon_list();
+}
+
+inline CapturedTarget::CapturedTarget() {
+    clear();
+}
+
+inline void CapturedTarget::clear() {
+    uid = NO_ENTITY_ID;
+    collider_index = 0;
+}
+
+inline s16 CapturedTarget::get_captured_target_collider_index() {
+    return collider_index;
+}
+
+inline u16 CapturedTarget::get_uid() {
+    return uid;
+}
+
+inline CapturedTarget *CapturedTargetList::get_captured_target_entry(s32 i) {
+    return &entries[i];
+}
+
+inline s32 CapturedTargetList::get_captured_target_count() {
+    s32 n = count;
+    if ((n < 0) || (n > 10)) {
+        return 0;
+    }
+    return n;
+}
 
 #endif

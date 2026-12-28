@@ -60,34 +60,6 @@
 const char *TObjCityMainWarpChallenge::class_name = "TObjCityMainWarpChallenge";
 s32 city_main_warp_destination_id;
 
-void TWindowMenuIconLine::disable_input() {
-    state_flags |= STATE_FLAG_INPUT_DISABLED;
-}
-
-void TWindowMenuIconLine::hide_selection_bar() {
-    state_flags |= STATE_FLAG_SELECTION_BAR_HIDDEN;
-}
-
-int TWindowSubTradeMain::get_warp_state() {
-    return quest_warp_enabled;
-}
-
-void G_SetBossWarpState_6x6A::init() {
-    subcommand = SUBCMD_6x6A_SET_BOSS_WARP_STATE;
-    size = 2;
-}
-
-void G_SetBossWarpState_6x6A::bswap() {
-    bswap_header();
-    bswap_16((u16 *)&state);
-    bswap_16(&unused);
-}
-
-void G_SetBossWarpState_6x6A::send() {
-    bswap();
-    send_subcommand(this);
-}
-
 TObjCityMainWarpChallenge::TObjCityMainWarpChallenge(TObject *parent, ObjectSetData *set_data)
     : TObjAreaWarp(parent, set_data) {
     m_name = class_name;

@@ -146,4 +146,16 @@ inline s32 PlayerAttackController::get_recovery_timer() {
     return recovery_timer;
 }
 
+inline void PlayerAttackController::increment_burst_count() {
+    burst_count++;
+}
+
+inline s32 PlayerAttackController::get_burst_count() {
+    return burst_count;
+}
+
+inline s32 PlayerAttackController::get_begun_stage() {
+    return begun_stage;
+}
+
 #endif

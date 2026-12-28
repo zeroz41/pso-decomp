@@ -908,9 +908,3 @@ void TItemDrop::clear_item_if_player_picked_up(TItemData *item) {
         item->set_packed_value(0);
     }
 }
-
-void init_item_drop_globals() {
-    item_desync_detected = 0;
-}
-
-void unload_item_drop_globals() {}

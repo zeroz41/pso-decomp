@@ -1,5 +1,5 @@
-#define RENDER_UTIL_CPP
 #include "pso/render/render_util.h"
+#include "pso/render/RenderUtilHelpers.h"
 #include "pso/render/ConstantColorDraw.h"
 #include <dolphin/gx.h>
 #include <ginja/AngleLookup.h>
@@ -78,8 +78,6 @@ void set_tev_swap_channels(u8 r, u8 g, u8 b, u8 a) {
         GXSetTevSwapMode(GX_TEVSTAGE0, GX_TEV_SWAP1, GX_TEV_SWAP1);
     }
 }
-
-#include "pso/render/RenderUtilHelpers.h"
 
 NJS_ARGB chunk_material_color_half_alpha_f32 = { 0.5f, 0.0f, 0.0f, 0.0f };
 NJS_ARGB debug_color_purple_half_alpha = { 0.5f, 0.5f, 0.0f, 0.5f };

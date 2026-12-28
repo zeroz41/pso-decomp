@@ -227,7 +227,7 @@ void init_game_systems(void) {
     init_particle_buffer();
     GXSetPixelFmt(GX_PF_RGBA6_Z24, GX_ZC_LINEAR);
     init_disc_error_messages();
-    init_keyboard_buffer();
+    init_network_settings();
     TAdPlayerLoadGC::load_banner_files();
     load_player_data();
     init_account_entries();

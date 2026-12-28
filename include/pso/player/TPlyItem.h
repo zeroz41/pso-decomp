@@ -22,7 +22,11 @@ struct PlacementSlot {
     PlacementSlot &operator=(const PlacementSlot &other);
     void reserve();
     s32 is_free();
-    s32 is_placed();
+
+    s32 is_placed() {
+        return (u8)(state == 2);
+    }
+
     void set_placed();
     void set_failed();
     void clear();
@@ -55,7 +59,10 @@ public:
     void increment_count();
     void decrement_count();
     PlacementSlot *get_slot(s32 index);
-    s32 is_first_slot_placed();
+
+    s32 is_first_slot_placed() {
+        return slots[0].is_placed();
+    }
 };
 
 // The queue the telepipe uses: each slot gets the position its search found.

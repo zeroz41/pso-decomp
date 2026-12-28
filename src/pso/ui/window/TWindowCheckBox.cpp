@@ -22,18 +22,6 @@
 
 const char *TWindowCheckBox::class_name = "TWindowCheckBox";
 
-int TWindowMenuIconLine::is_input_disabled() {
-    return (this->state_flags & STATE_FLAG_INPUT_DISABLED) != 0;
-}
-
-int TWindowItem::has_content() const {
-    return flags & 0x4;
-}
-
-s32 TWindowItemIconLine::get_item() {
-    return item;
-}
-
 TWindowCheckBox::TWindowCheckBox(const NJS_POINT2 *position, s32 client) : TWindowMenuIconLine(position, 5, client) {
     init_check_box(client);
 }

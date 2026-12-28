@@ -20,27 +20,6 @@ EquippedItemDrawQueue *player_item_id_list;
 
 static const NJS_ARGB default_fade_color = { 0.0f, 0.0f, 0.0f, 0.0f };
 
-EquippedItemDrawQueue::EquippedItemDrawQueue() {
-    reset();
-}
-
-void EquippedItemDrawQueue::reset() {
-    u32 *p = item_ids;
-    int i;
-    for (i = 0; i < ARRAY_COUNT(item_ids); i++) {
-        *p++ = -1;
-    }
-    count = 0;
-}
-
-void EquippedItemDrawQueue::push(s32 id) {
-    s32 n = count;
-    if (n < ARRAY_COUNT(item_ids)) {
-        item_ids[n] = (u32)id;
-        count += 1;
-    }
-}
-
 void TEquippedWeaponDrawTask::create_queue() {
     equipped_weapon_draw_queue = new EquippedItemDrawQueue;
 }

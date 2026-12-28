@@ -229,4 +229,12 @@ struct SRankModelIds {
 
 extern const SRankModelIds srank_weapon_model_ids;
 
+inline s32 TItemWeapon::get_tp() {
+    return (this->previous_technique_roll);
+}
+
+inline void TItemWeapon::set_technique_roll_range(s32 range) {
+    technique_roll_range = range;
+}
+
 #endif

@@ -66,4 +66,12 @@ public:
 
 LAYOUT_ASSERT(TWindowMenuInfomation_size, sizeof(TWindowMenuInfomation) == 0x80);
 
+inline int TWindowMenuInfomation::is_decided() {
+    return (this->state_flags & STATE_FLAG_DECIDED) != 0;
+}
+
+inline int TWindowMenuInfomation::is_selected() {
+    return (this->state_flags & 0x20) != 0;
+}
+
 #endif

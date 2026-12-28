@@ -138,4 +138,20 @@ class TWindowBase;
 void call_if_split_screen(TWindowBase *window, s32 client_id);
 void toggle_help_window_on_button(TWindowBase *window, s32 client_index);
 
+inline void TWindowMainMenu::clear_log_active() {
+    menu_flags &= ~8;
+}
+
+inline void TWindowMainMenu::restore_after_subwindow() {
+    show_child_window();
+}
+
+inline void TWindowMainMenu::set_log_active() {
+    menu_flags |= 8;
+}
+
+inline void TWindowMainMenu::hide_for_subwindow() {
+    update_trade_submenu();
+}
+
 #endif

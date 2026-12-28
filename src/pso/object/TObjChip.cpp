@@ -1,4 +1,3 @@
-#define TOBJECT_OUT_OF_LINE_HELPERS
 #include <ginja/ChunkMaterialState.h>
 #include "pso/system/task/TObject.h"
 #include "pso/render/TFadeBase.h"

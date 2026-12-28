@@ -141,4 +141,12 @@ struct WindowFukidasiLayoutEntries {
     TextLayoutRecord record;
 };
 
+inline void TWindowFukidasi::mark_overlapped() {
+    window_flags |= 0x400;
+}
+
+inline void TWindowFukidasi::clear_overlapped() {
+    window_flags &= ~0x400;
+}
+
 #endif

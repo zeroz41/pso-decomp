@@ -95,8 +95,6 @@ f32 vec_distance_squared(Vec *a, Vec *b);
 s32 is_near_zero(f32 value);
 s32 vec_has_nonfinite(Vec *v);
 
-f64 sqrt_double(f64 x);
-
 // What a ConstantColorDraw constant-colour draw saved (restored by ConstantColorDraw::restore_model_draw_state).
 extern u32 color_draw_saved_render_flags;
 extern u32 color_draw_saved_and_mask;

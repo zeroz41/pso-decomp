@@ -76,7 +76,11 @@ struct LockOnTargetRecord : public TargetCursorRecord {
     LockOnTargetRecord();
     ~LockOnTargetRecord();
     s16 get_part();
-    u16 get_entity_id();
+
+    u16 get_entity_id() {
+        return id;
+    }
+
     // Bit 1: the selected (primary) target, drawn by its own TMainCursor.
     int is_primary();
     void set_primary();
@@ -95,7 +99,11 @@ struct LockOnTargetRecordList {
     LockOnTargetRecordList();
     ~LockOnTargetRecordList();
     void clear();
-    LockOnTargetRecord *get_record(s32 index);
+
+    LockOnTargetRecord *get_record(s32 index) {
+        return &records[index];
+    }
+
     s32 get_count();
     void set_count(s32 count);
 };

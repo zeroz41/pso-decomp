@@ -29,38 +29,6 @@ const char *TItemObject_name = "TItemObject";
 }
 extern const char *TItemObject_name;
 
-LockOnTargetRecord *LockOnTargetRecordList::get_record(s32 index) {
-    return &records[index];
-}
-
-u16 LockOnTargetRecord::get_entity_id() {
-    return id;
-}
-
-void G_UseStarAtomizer_6x66::init_header() {
-    subcommand = SUBCMD_6x66_USE_STAR_ATOMIZER;
-    size = 3;
-}
-
-void G_UseStarAtomizer_6x66::send() {
-    bswap();
-    send_subcommand(this);
-}
-
-void G_UseStarAtomizer_6x66::bswap() {
-    bswap_header();
-    {
-        int i;
-        for (i = 0; i < ARRAY_COUNT(target_client_ids); i++) {
-            bswap_16((u16 *)&target_client_ids[i]);
-        }
-    }
-}
-
-s32 TItem::get_item_flags() {
-    return this->item_flags;
-}
-
 s32 TItemObject::get_amount() {
     return encoded_amount ^ (s32)(uaddr)&encoded_amount;
 }

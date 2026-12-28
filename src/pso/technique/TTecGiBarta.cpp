@@ -3,7 +3,6 @@
 #include "pso/system/BmlAccessors.h"
 #include "pso/technique/TechniqueId.h"
 #include "pso/object/base/AttackKind.h"
-#define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/technique/TechniqueBandSound.h"
 #include "pso/effect/particle/ParticleFactory.h"
 #include "pso/effect/particle/TParticleCtrl.h"

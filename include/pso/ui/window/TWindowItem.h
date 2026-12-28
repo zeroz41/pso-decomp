@@ -24,4 +24,16 @@ public:
 
 LAYOUT_ASSERT(TWindowItem_size, sizeof(TWindowItem) == 8);
 
+inline void TWindowItem::show() {
+    flags &= ~2;
+}
+
+inline void TWindowItem::hide() {
+    flags |= 2;
+}
+
+inline int TWindowItem::has_content() const {
+    return flags & 0x4;
+}
+
 #endif

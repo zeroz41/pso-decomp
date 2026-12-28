@@ -26,28 +26,6 @@
 
 const char *key_class_name = "TOKey";
 
-void CursorAction::set_use() {
-    kind = CURSOR_ACTION_USE;
-}
-
-void G_SwitchStateChanged_6x05::init_6x04_packet() {
-    unused2 = 0;
-    subcommand = SUBCMD_6x04_LEGACY_ACTIVATE_SWITCH_BY_TOKEN;
-    size = 2;
-}
-
-G_SwitchStateChanged_6x05 *G_SwitchStateChanged_6x05::init() {
-    init_6x04_packet();
-    subcommand = SUBCMD_6x05_SWITCH_STATE_CHANGED;
-    size = 3;
-    return this;
-}
-
-void G_SwitchStateChanged_6x05::send() {
-    bswap();
-    send_subcommand(this);
-}
-
 void G_SwitchStateChanged_6x05::bswap() {
     bswap_header();
     bswap_16(&switch_id);

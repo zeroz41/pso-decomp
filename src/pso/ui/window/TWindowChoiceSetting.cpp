@@ -21,14 +21,6 @@
 // in .rodata, so the name is defined ahead of the functions.
 const char *TWindowChoiceSetting::class_name = "TWindowChoiceSetting";
 
-int TWindowMenuInfomation::is_selected() {
-    return (this->state_flags & 0x20) != 0;
-}
-
-int TWindowMenuInfomation::is_decided() {
-    return (this->state_flags & STATE_FLAG_DECIDED) != 0;
-}
-
 s16 TWindowChoiceSetting::get_index() {
     return this->index;
 }

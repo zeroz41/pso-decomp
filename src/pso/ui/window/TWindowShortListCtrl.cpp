@@ -42,18 +42,6 @@
 #include "pso/item/ItemType.h"
 #include "pso/player/PlayerClassFlags.h"
 
-void TWindowCtrl::clear_short_list_open() {
-    if (instance != NULL) {
-        instance->flags &= ~FLAG_SHORT_LIST_OPEN;
-    }
-}
-
-void TWindowCtrl::set_short_list_open() {
-    if (instance != NULL) {
-        instance->flags |= FLAG_SHORT_LIST_OPEN;
-    }
-}
-
 // The class name TObject::m_name points at.
 const char *TWindowShortListCtrl::class_name = "TWindowShortListCtrl";
 
@@ -67,10 +55,6 @@ static const u8 page_first_state[4] = {
     TWindowShortListCtrl::STATE_OPEN_BATTLE_STAT_LIST,
     TWindowShortListCtrl::STATE_OPEN_TECHNIQUE_LIST,
 };
-
-s16 TWindowMenu::get_selected_index() {
-    return marked_row;
-}
 
 void TWindowMenu::update_cursor_pos() {
     marked_row = get_cursor_pos();

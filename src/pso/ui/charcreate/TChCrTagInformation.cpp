@@ -10,14 +10,6 @@
 
 const char *TChCrTagInformation::class_name = "TChCrTagInformation";
 
-int TChCrCharSelect::get_instance() {
-    return selected_slot_index;
-}
-
-int TChCrCharSelect::get_selected_char() {
-    return selected_char_index;
-}
-
 TChCrTagInformation *TChCrTagInformation::create_default() {
     return create(0);
 }

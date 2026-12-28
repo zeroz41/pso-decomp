@@ -1,4 +1,3 @@
-#define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/system/task/TObject.h"
 
 #include "pso/player/TObjPlayer.h"
@@ -41,8 +40,6 @@ CollisionBody TBoss1DragonColli_sphere_chain_desc = {
     COLLISION_SHAPE_SPHERE,
     COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
 };
-
-// Copies one collision body.
 
 TBoss1DragonColli_C::TBoss1DragonColli_C(TObject *parent, s32 count, Vec *pos, f32 scale) : TObjColli(parent) {
     CollisionBody *e;

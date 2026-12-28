@@ -8,16 +8,6 @@ const char *TItemTimer::class_name = TItemTimer::class_name_string;
 
 #include "types.h"
 
-void TItemTimerCallback::reset() {
-    target = NULL;
-    callback = NULL;
-}
-
-void TItemTimerCallback::set(TObject *new_target, ItemTimerCallback new_callback) {
-    target = new_target;
-    callback = new_callback;
-}
-
 void TItemTimerCallback::invoke() {
     if (callback != NULL) {
         callback(target);

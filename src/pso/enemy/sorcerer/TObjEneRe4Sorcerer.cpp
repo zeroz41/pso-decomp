@@ -1,6 +1,5 @@
 
 
-#define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/map/Episode.h"
 #include "pso/map/CsnGroundQuery.h"

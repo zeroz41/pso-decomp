@@ -1,4 +1,3 @@
-#define TOBJECT_OUT_OF_LINE_HELPERS
 
 #include "pso/enemy/EnemyPlacement.h"
 #include "pso/object/base/CollisionActorLookup.h"
@@ -91,10 +90,6 @@
 #include "pso/enemy/EnemyStateEvent.h"
 #include "pso/enemy/EnemyRtIndex.h"
 #include "pso/system/scene/OfflineGameScene.h"
-
-// GameUtil.cpp's debug chunk model.
-
-// TObjEneDD.cpp's view-detail distances.
 
 player_stats *recobox_stats_params;
 AttackParams *recobox_attack_params;

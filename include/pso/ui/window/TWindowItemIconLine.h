@@ -74,4 +74,8 @@ LAYOUT_ASSERT(TWindowItemIconLine_label_offset, offsetof(TWindowItemIconLine, la
 const NJS_POINT2 *get_entry_ptr(int index);
 void draw_item_list_icon(WindowDrawContext *context, ItemListPosition *position, s32 icon, s32 style, f32 depth);
 
+inline s32 TWindowItemIconLine::get_item() {
+    return item;
+}
+
 #endif

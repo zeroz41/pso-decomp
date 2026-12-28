@@ -27,8 +27,6 @@
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 
-// Eye offsets behind the actor that init_pose and reset_to_actor turn by its facing.
-
 #include <stddef.h>
 #include "pso/ui/window/TWindowCtrl.h"
 #include <ginja/MatrixStack.h>
@@ -49,17 +47,6 @@ Vec follow_camera_default_eye_offsets[2] = {
     { 0.0f, 25.43f, 45.42f },
     { 0.0f, 0.0f, 0.0f },
 };
-
-s32 TObjPlayer::is_teleported_flag_set() {
-    return check_flag(STATE_FLAG_TELEPORTED);
-}
-
-s32 TWindowCtrl::is_short_list_open() {
-    if (instance == NULL) {
-        return 0;
-    }
-    return (instance->flags >> 3U) & 1;
-}
 
 s32 get_camera_reset_button(s32 client_id) {
     return TWindowKeyBoardHard::get_button_config_option(client_id) ? 0x10000 : 0x20000;

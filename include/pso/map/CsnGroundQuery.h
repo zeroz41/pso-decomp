@@ -45,4 +45,30 @@ class TObjColli;
 CsnHit *csnVectorUnder(Vec *origin, CsnGroup **cached_groups, u32 mask);
 // The ground straight below origin, NULL for none.
 CsnHit *csnVecterUnder(Vec *origin, u32 mask);
+
+extern CsnContact csn_query_contacts[32];
+
+inline CsnHit::CsnHit() {
+    init_csn_hit();
+}
+
+inline void CsnHit::init_csn_hit() {
+    hit_mask = 0;
+    contact = csn_query_contacts;
+}
+
+inline CsnContact::CsnContact() {
+    reset();
+}
+
+inline void CsnContact::reset() {
+    point.z = 0.0f;
+    point.y = 0.0f;
+    point.x = 0.0f;
+    normal.z = 0.0f;
+    normal.y = 0.0f;
+    normal.x = 0.0f;
+    flags = 0;
+}
+
 #endif

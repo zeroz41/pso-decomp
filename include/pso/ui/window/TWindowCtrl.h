@@ -204,4 +204,35 @@ inline void TWindowCtrl::clear_quest_board_open() {
     }
 }
 
+inline s32 TWindowCtrl::is_short_list_open() {
+    if (instance == NULL) {
+        return 0;
+    }
+    return (instance->flags >> 3U) & 1;
+}
+
+inline void TWindowCtrl::clear_return_city_open() {
+    if (instance != NULL) {
+        instance->flags &= ~FLAG_RETURN_CITY_OPEN;
+    }
+}
+
+inline void TWindowCtrl::set_return_city_open() {
+    if (instance != NULL) {
+        instance->flags |= FLAG_RETURN_CITY_OPEN;
+    }
+}
+
+inline void TWindowCtrl::set_short_list_open() {
+    if (instance != NULL) {
+        instance->flags |= FLAG_SHORT_LIST_OPEN;
+    }
+}
+
+inline void TWindowCtrl::clear_short_list_open() {
+    if (instance != NULL) {
+        instance->flags &= ~FLAG_SHORT_LIST_OPEN;
+    }
+}
+
 #endif

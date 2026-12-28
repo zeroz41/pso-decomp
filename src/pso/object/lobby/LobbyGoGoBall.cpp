@@ -4,7 +4,6 @@
 #include "pso/system/BmlResource.h"
 #include <ginja/GinjaMaterialState.h>
 #include "pso/system/BmlResourceDescriptor.h"
-#define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/map/CsnGroundQuery.h"
 #include "pso/network/protocol/protocol_types.h"
 #include "pso/network/protocol/subcmd_6x.h"

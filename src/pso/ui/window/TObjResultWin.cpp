@@ -1,4 +1,3 @@
-#define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/system/TextGroup.h"
 #include "pso/ui/window/TObjResultWin.h"
 #include "pso/ui/window/TWindowMessage.h"

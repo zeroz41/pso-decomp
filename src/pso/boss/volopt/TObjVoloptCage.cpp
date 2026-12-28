@@ -47,14 +47,6 @@ static TBreakUpMdlInfo *volopt_cage_breakup_model;
 static NJS_OBJECT *volopt_cage_model;
 static NJS_TEXLIST *volopt_cage_textures;
 
-s32 TObjPlayer::check_flag(s32 flag) {
-    return (state_flags & flag) != 0;
-}
-
-s32 TObjPlayer::has_movement_hold() {
-    return check_flag(1);
-}
-
 void enable_actions(TObjBase *actor) {
     actor->clear_actor_flags(ACTOR_FLAG_ACTIONS_DISABLED);
 }

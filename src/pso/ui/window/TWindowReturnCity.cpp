@@ -26,18 +26,6 @@ const char *TWindowReturnCity::class_name = "TWindowReturnCity";
 
 int TWindowReturnCity::client_scan_index;
 
-void TWindowCtrl::set_return_city_open() {
-    if (instance != NULL) {
-        instance->flags |= FLAG_RETURN_CITY_OPEN;
-    }
-}
-
-void TWindowCtrl::clear_return_city_open() {
-    if (instance != NULL) {
-        instance->flags &= ~FLAG_RETURN_CITY_OPEN;
-    }
-}
-
 void reset_return_city_scan_on_floor_load(void) {
     TWindowReturnCity::client_scan_index = 4;
 }

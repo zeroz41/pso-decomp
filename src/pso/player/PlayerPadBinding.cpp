@@ -3,14 +3,6 @@
 #include "pso/player/PlayerPadBinding.h"
 #include "pso/object/base/EntityId.h"
 
-s32 ControllerInputContext::is_pressed(s32 mask) {
-    return (u8)((pressed_buttons & mask) != 0);
-}
-
-s32 ControllerInputContext::is_held(s32 mask) {
-    return (u8)((buttons & mask) != 0);
-}
-
 int PlayerPadBinding::buttons_enabled() {
     return flags & 0x1;
 }

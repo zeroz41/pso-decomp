@@ -44,20 +44,6 @@ static const NJS_POINT2 trade_list_window_pos = { 326.0f, 104.0f };
 #include "pso/ui/window/TWindowSubItem.h"
 #include "pso/player/PlayerSlots.h"
 
-// Child-window flag helpers; their only callers are TWindowSubTradeMain's
-// set_child_windows_enabled and run_task, and they follow its dtor/ctor here.
-void TWindowMenuIconLine::clear_cancelled() {
-    state_flags &= ~STATE_FLAG_CANCELLED;
-}
-
-void TWindowInputNumber::enable_input() {
-    inputFlags &= ~INPUT_FLAG_INPUT_DISABLED;
-}
-
-void TWindowInputNumber::disable_input() {
-    inputFlags |= INPUT_FLAG_INPUT_DISABLED;
-}
-
 TWindowSubTradeMain::TWindowSubTradeMain(TWindowMainMenu *parent, s32 client) : TObject(parent) {
     TObjPlayer *player;
     this->m_name = class_name;

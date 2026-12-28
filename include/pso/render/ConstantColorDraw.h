@@ -3,6 +3,8 @@
 
 #include "types.h"
 #include "pso/system/NinjaTypes.h"
+#include "pso/render/model_render_state.h"
+#include "pso/render/render_util.h"
 
 // A model draw in one constant colour: the colour (ahead of the vptr) and the save / restore of the model render
 // state around the draw (class name ours). TMainCursor sets the colour from its colour table and fades its alpha out.
@@ -43,5 +45,35 @@ inline ConstantColorDraw::ConstantColorDraw() {
 }
 
 inline ConstantColorDraw::~ConstantColorDraw() {}
+
+inline void ConstantColorDraw::set_global_draw_flag_bits(u32 bits) {
+    model_render_flags |= bits;
+}
+
+inline void ConstantColorDraw::restore_model_render_flags() {
+    model_render_flags = color_draw_saved_render_flags;
+}
+
+inline void ConstantColorDraw::restore_model_material_color() {
+    model_material_color = color_draw_saved_color;
+}
+
+inline void ConstantColorDraw::restore_chunk_polygon_masks() {
+    chunk_polygon_flags_and_mask = color_draw_saved_and_mask;
+    chunk_polygon_flags_or_mask = color_draw_saved_or_mask;
+}
+
+inline void ConstantColorDraw::save_chunk_polygon_masks() {
+    color_draw_saved_and_mask = chunk_polygon_flags_and_mask;
+    color_draw_saved_or_mask = chunk_polygon_flags_or_mask;
+}
+
+inline void ConstantColorDraw::save_model_material_color() {
+    color_draw_saved_color = model_material_color;
+}
+
+inline void ConstantColorDraw::save_model_render_flags() {
+    color_draw_saved_render_flags = model_render_flags;
+}
 
 #endif

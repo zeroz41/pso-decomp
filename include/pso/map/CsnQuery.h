@@ -89,4 +89,9 @@ struct WallPolygon {
     void copy_wall_polygon(const CsnFace *source);
 };
 
+inline WallRayResult::WallRayResult() {
+    index = -1;
+    depth = -1.0f;
+}
+
 #endif

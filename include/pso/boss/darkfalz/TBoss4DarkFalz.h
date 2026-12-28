@@ -207,4 +207,18 @@ inline TBoss4Type3 *TBoss4DarkFalz::get_type3_instance() {
 
 int is_boss_phase_reached();
 
+// Counts a minion that died or sank.
+inline void TBoss4DarkFalz::count_minion_lost() {
+    minions_lost += 1;
+}
+
+// Counts a spawned minion (get_live_minion_count returns minions_spawned - minions_lost).
+inline void TBoss4DarkFalz::count_minion_spawned() {
+    minions_spawned += 1;
+}
+
+inline int TBoss4DarkFalz::get_instance_count() {
+    return dark_falz_form_index;
+}
+
 #endif

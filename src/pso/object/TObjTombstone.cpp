@@ -73,14 +73,6 @@ s32 tombstone_first_run_flag;
 Vec tombstone_position_table[4];
 }
 
-s32 TCameraCtrl::get_viewport_x() {
-    return viewport_x;
-}
-
-s32 TCameraCtrl::get_viewport_y() {
-    return viewport_y;
-}
-
 TObjTombstone *TObjTombstone::create(TObject *parent, s32 client, const TObjTombstoneRecord *record) {
     return new TObjTombstone(parent, client, record);
 }

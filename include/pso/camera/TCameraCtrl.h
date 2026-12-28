@@ -308,4 +308,12 @@ inline s8 TCameraCtrl::get_view_state() {
     return active_view;
 }
 
+inline s32 TCameraCtrl::get_viewport_y() {
+    return viewport_y;
+}
+
+inline s32 TCameraCtrl::get_viewport_x() {
+    return viewport_x;
+}
+
 #endif

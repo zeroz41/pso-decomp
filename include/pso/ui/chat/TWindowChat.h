@@ -96,4 +96,9 @@ CHAT_OFFSET(symbolChatWindow, 0x30);
 CHAT_OFFSET(wordSelectWindow, 0x34);
 CHAT_OFFSET(result, 0x38);
 #undef CHAT_OFFSET
+
+inline void TWindowChat::set_close_after_send() {
+    flags |= FLAG_CLOSE_AFTER_SEND;
+}
+
 #endif

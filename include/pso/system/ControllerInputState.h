@@ -83,4 +83,12 @@ LAYOUT_ASSERT(ControllerInputState_size, sizeof(ControllerInputState) == 0x1B0);
 extern ControllerInputState controller_input_state;
 extern ControllerInputState controller_physical_port_bank;
 
+inline s32 ControllerInputContext::is_held(s32 mask) {
+    return (u8)((buttons & mask) != 0);
+}
+
+inline s32 ControllerInputContext::is_pressed(s32 mask) {
+    return (u8)((pressed_buttons & mask) != 0);
+}
+
 #endif

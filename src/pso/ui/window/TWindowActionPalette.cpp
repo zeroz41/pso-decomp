@@ -113,15 +113,6 @@ WindowDescriptor twindow_action_palette_layout = {
     0xB28,
 };
 
-// update_palette_item_count_label is the first caller of these two: their copies close the TU.
-void TWindowItem::hide() {
-    flags |= 2;
-}
-
-void TWindowItem::show() {
-    flags &= ~2;
-}
-
 TWindowActionPalette::TWindowActionPalette(s32 slot)
     : TWindowBase(&twindow_action_palette_layout, (s16)slot, get_window_layout_position(31)) {
     u32 i;

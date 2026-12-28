@@ -88,4 +88,12 @@ struct ArrowUVs {
     ArrowUV uv[2];
 };
 
+inline void TWindowInputNumber::disable_input() {
+    inputFlags |= INPUT_FLAG_INPUT_DISABLED;
+}
+
+inline void TWindowInputNumber::enable_input() {
+    inputFlags &= ~INPUT_FLAG_INPUT_DISABLED;
+}
+
 #endif

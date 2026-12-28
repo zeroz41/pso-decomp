@@ -18,6 +18,7 @@
 #include "pso/object/warp/TObjWarpBoss.h"
 #include "pso/object/warp/TObjWarpBossMulti.h"
 #include "pso/network/protocol/subcmd_6x.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
 #include "pso/system/ControllerInputState.h"
 #include "pso/render/NinjaUtil.h"
 #include "pso/network/client_id.h"
