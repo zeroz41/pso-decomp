@@ -858,7 +858,7 @@ u32 TItemData::calc_action_flags(s32 mask, TObjPlayer *player) {
                 if (!is_invalid_slot(cur) && (data1.data_u8[2] <= cur)) {
                     result |= 0x10001;
                 }
-                lim = get_technique_learn_limit(player->appearance.classId, (short)data1.data_u8[4]);
+                lim = get_technique_learn_limit(player->appearance.char_class, (short)data1.data_u8[4]);
                 if ((lim == 0xFF) || (lim < lvl)) {
                     result |= 0x10001;
                 }

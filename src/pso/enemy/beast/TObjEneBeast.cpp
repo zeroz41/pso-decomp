@@ -60,6 +60,7 @@
 #include "AngleUnits.h"
 #include "ArrayCount.h"
 #include "pso/enemy/EnemyRtIndex.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 extern SampledMotionPoints *beast_attack_left_trail;
 extern SampledMotionPoints *beast_attack_right_trail;

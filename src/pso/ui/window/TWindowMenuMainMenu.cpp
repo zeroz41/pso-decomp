@@ -20,6 +20,7 @@
 #include <ginja/TextureState.h>
 #include "pso/system/vector.h"
 #include "ArrayCount.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 const char *TWindowMenuMainMenu::class_name = "TWindowMenuMainMenu";
 

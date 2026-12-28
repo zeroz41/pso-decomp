@@ -37,8 +37,8 @@ public:
     void update_chara_making();
     void draw_model_with_arg(NJS_OBJECT *model);
     // Draws a part model tinted with the appearance's colour at the given alpha.
-    void draw_model_tinted(NJS_OBJECT *model, CharacterAppearanceFields *appearance, f32 alpha);
-    void draw_model_tinted_opaque(NJS_OBJECT *model, CharacterAppearanceFields *appearance);
+    void draw_model_tinted(NJS_OBJECT *model, disp_data_part2 *appearance, f32 alpha);
+    void draw_model_tinted_opaque(NJS_OBJECT *model, disp_data_part2 *appearance);
     void init_selection_model(TAdChrSelPlayerGC_layout_mode);
     void enable_spin_model();
     void reset_animation_ticks();
@@ -51,8 +51,8 @@ public:
     u8 pad_114[0x4];
     s32 animation_ticks;
     s32 spin_model;
-    CharacterAppearanceFields visual_record; // copy_player_visual_record fills it
-    CharacterPreview *preview_data;          // the character being shown, while it loads and after
+    disp_data_part2 visual_record;  // copied from the selected character
+    CharacterPreview *preview_data; // the character being shown, while it loads and after
 };
 
 extern TAdChrSelPlayerGC *multi_chr_select_player_slot_table[4];

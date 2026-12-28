@@ -70,6 +70,7 @@
 #include "pso/network/protocol/protocol_types.h"
 #include "pso/network/TGameProtocol.h"
 #include "pso/system/byteswap.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
 
 // The placement ordinals show_score_results prints; their strings open the unit's .sdata2.
 

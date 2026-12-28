@@ -59,6 +59,7 @@
 #include "ArrayCount.h"
 #include "pso/enemy/EnemyStateEvent.h"
 #include "pso/enemy/EnemyRtIndex.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 // The berura enemy's constant tables.
 

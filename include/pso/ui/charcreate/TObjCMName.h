@@ -8,13 +8,13 @@
 
 extern "C" vec2f creation_name_panel_position[];
 
-struct CharacterAppearanceFields;
+struct disp_data_part2;
 
 struct TKeyBoardControl;
 
 class TObjCMName : public TObject {
 public:
-    CharacterAppearanceFields *appearance;
+    disp_data_part2 *appearance;
     s32 initialized;
     TKeyBoardControl *keyboard;
     s32 ticks;

@@ -25,8 +25,8 @@
 #include "pso/network/client_id.h"
 #include "ArrayCount.h"
 #include "pso/player/PlayerClassFlags.h"
+#include "pso/player/MaterialUsageInline.h"
 #include "pso/technique/TechniqueId.h"
-#include "pso/system/data/FlagWordInline.h"
 
 void TObjPlayer::set_record_export_flag() {
     set_state_flags(0x80000);
@@ -136,7 +136,7 @@ void TPlyCharData::copy_from_player(TObjPlayer *player) {
     u8 *overflow;
     s32 i;
     player->set_record_export_flag();
-    m_disp_part2 = *(disp_data_part2 *)&player->appearance;
+    m_disp_part2 = player->appearance;
     m_inventory.m_num_items = player->query_state_if_present(m_inventory.get_items());
     player->inventory_objects->set_flag_and_update(player);
     player->clamp_stats(&m_stats, player->get_class_stat_entry());
@@ -251,7 +251,7 @@ void TObjPlayer::export_state_to_record(TPlyCharData *record) {
     record->set_def_materials_used(get_def_materials_used());
     record->set_luck_materials_used(get_luck_materials_used());
     clamp_stats(&record->m_stats, get_class_stat_entry());
-    record->m_disp_part2 = *(disp_data_part2 *)&appearance;
+    record->m_disp_part2 = appearance;
     record->m_config = action_palettes;
     for (k = 0; k < 19; k++) {
         overflow = record->technique_level_overflow(k);
@@ -303,7 +303,7 @@ void TObjPlayer::export_character_data(TPlyCharData *character) {
     character->set_luck_materials_used(get_luck_materials_used());
     character->m_stats = *get_stats();
     clamp_stats(&character->m_stats, get_class_stat_entry());
-    character->m_disp_part2 = *(disp_data_part2 *)&appearance;
+    character->m_disp_part2 = appearance;
     character->m_config = action_palettes;
     for (j = 0; j < 19; j++) {
         overflow = character->technique_level_overflow(j);
@@ -367,8 +367,8 @@ s32 TObjPlayer::begin_action_state(TPlyCharData *character) {
     copy_entries(5, get_class_starting_inventory(class_index), character->m_inventory.get_items());
     character->set_mag_level(1);
     init_new_character_stats(character);
-    setup_effect_slots(character->m_disp_part2.v1_flags, &character->m_config.m_primary_palette);
-    init_technique_levels(character->m_disp_part2.v1_flags, character->get_technique_levels());
+    setup_effect_slots(character->m_disp_part2.class_flags, &character->m_config.m_primary_palette);
+    init_technique_levels(character->m_disp_part2.class_flags, character->get_technique_levels());
     character->m_inventory.m_language = current_language;
     return 1;
 }
@@ -462,7 +462,7 @@ void TPlyCharData::reset_technique_levels() {
         *p = get_item_count_max();
         p++;
     }
-    if (m_disp_part2.v1_flags & CLASS_FLAG_FORCE) {
+    if (m_disp_part2.class_flags & CLASS_FLAG_FORCE) {
         set_technique_level(TECHNIQUE_FOIE, 0);
     }
     clear_technique_level_overflows();

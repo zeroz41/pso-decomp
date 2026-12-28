@@ -7,6 +7,7 @@
 #include "types.h"
 #include "pso/boss/dragon/TObjBoss1MokoHill.h"
 #include <stdlib.h>
+#include "pso/object/base/TObjAction.h"
 
 const char *TObjBoss2RaftSplash::name = "TObjBoss2RaftSplash";
 

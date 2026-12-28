@@ -11,6 +11,7 @@
 #include <ginja/ChunkModelNodeCallback.h>
 #include "AngleUnits.h"
 #include "ArrayCount.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 struct NJS_OBJECT;
 #include "pso/enemy/dd/TObjEneDD.h"

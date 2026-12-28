@@ -54,7 +54,7 @@
 #include "pso/network/TradeProposalCmd.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
-#include "pso/player/TObjPlayerFloorInline.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 TWindowCtrl *TWindowCtrl::instance;
 u16 short_mail_flags;

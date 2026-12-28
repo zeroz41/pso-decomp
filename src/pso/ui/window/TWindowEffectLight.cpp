@@ -19,6 +19,7 @@
 #include "pso/ui/window/TWindowCtrlMain.h"
 #include <ginja/ScreenQuadDraw.h>
 #include "fused.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 const char *TWindowEffectLight::class_name = "TWindowEffectLight";
 

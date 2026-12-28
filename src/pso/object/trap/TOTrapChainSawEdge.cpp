@@ -60,6 +60,7 @@
 #include "pso/ui/TLevelSelect.h"
 #include "pso/system/GameModeQueries.h"
 #include "ArrayCount.h"
+#include "pso/system/scene/TScene.h"
 
 // The model's light nodes (3-6) the key saw draws with the effect blend.
 NJS_OBJECT *chain_saw_sekigai2m_light_nodes[5];

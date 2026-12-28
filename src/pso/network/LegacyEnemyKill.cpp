@@ -6,6 +6,7 @@
 #include "pso/object/base/TObjMotion.h"
 #include "pso/player/TObjPlayer.h"
 #include "ArrayCount.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
 
 static s32 camera_override_active;
 static f32 unused_param_0;

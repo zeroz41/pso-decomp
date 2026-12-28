@@ -109,8 +109,8 @@ TItemMagSub::TItemMagSub(TObjPlayer *player, TItemMag *mag) : TItemHeapObject(ma
     for (i = 0; i < ARRAY_COUNT(node_ids); i++) {
         node_ids[i] = -1;
     }
-    if (0.5 < player->appearance.height) {
-        owner_height_scale = FUSED_SUB_MUL(1.1f, 0.2f, player->appearance.height);
+    if (0.5 < player->appearance.proportions.y) {
+        owner_height_scale = FUSED_SUB_MUL(1.1f, 0.2f, player->appearance.proportions.y);
     } else {
         owner_height_scale = 1.0f;
     }

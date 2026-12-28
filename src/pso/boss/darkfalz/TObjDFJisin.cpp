@@ -221,7 +221,7 @@ void TObjPlayer::draw_player_model_by_id(s32 client_id, f32 alpha) {
 
 void boss6type2_draw_models(NJS_TEXLIST *body_texlist, NJS_TEXLIST *head_texlist, NJS_TEXLIST *part_texlist,
                             NJS_OBJECT *body, NJS_OBJECT *head, NJS_OBJECT *hair, NJS_OBJECT *part,
-                            CharacterAppearanceFields *appearance, f32 alpha) {
+                            disp_data_part2 *appearance, f32 alpha) {
     if (alpha != 0.0f) {
         TObjDFTenchuFuru::draw_node_tree(body);
         if (alpha < 1.0f) {
@@ -618,7 +618,7 @@ void TObjDFJisin::damage_players_near_point(Vec *point) {
     for (i = 0; i < get_registered_player_count(); i++) {
         p = TObjPlayer::get_player_data(i);
         if (p != NULL && is_player_in_boss_area(p->get_entity_id()) &&
-            !(p->appearance.classFlags & CLASS_FLAG_ANDROID) && !(xyz_distance(&pos, &p->position) > 20.0f)) {
+            !(p->appearance.class_flags & CLASS_FLAG_ANDROID) && !(xyz_distance(&pos, &p->position) > 20.0f)) {
             DirectAttackPayload h = hit;
             p->receive_direct_attack(TBoss4DarkFalz::get_type2_instance(), h, NULL, -1, -1);
         }

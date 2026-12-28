@@ -14,6 +14,7 @@
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/object/ambient/TObjLight.h"
 #include "pso/object/ambient/TObjLight_SceneLights.h"
+#include "pso/system/scene/OfflineGameScene.h"
 NJS_OBJECT alt_model_object;
 NJS_CNK_MODEL alt_model;
 AltChunkStrips alt_model_strips;

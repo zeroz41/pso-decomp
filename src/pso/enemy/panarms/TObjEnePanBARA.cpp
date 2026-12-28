@@ -59,6 +59,7 @@
 #include "ArrayCount.h"
 #include "pso/enemy/EnemyRtIndex.h"
 #include "pso/object/base/AttackKind.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 /* A half's one collision sphere (init_collision_body_parts in the constructor). */
 // clang-format off

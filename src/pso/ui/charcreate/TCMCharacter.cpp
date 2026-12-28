@@ -234,7 +234,7 @@ extern CreationShapePoint creation_shape_corners[9];
 TCMCharacter::TCMCharacter(TObject *parent) : TObjMotion(parent) {
     CreationTextureCacheEntry *p;
     BmlResource *res;
-    CharacterAppearanceFields *cm;
+    disp_data_part2 *cm;
 
     m_name = name;
     memcard_access_active = 1;
@@ -311,7 +311,7 @@ void TCMCharacter::init_entry_tables() {
 }
 
 void TCMCharacter::load_model_parts() {
-    CharacterAppearanceFields *appearance = creation_player_character;
+    disp_data_part2 *appearance = creation_player_character;
     CharacterClassAppearance *entry = &class_appearance_table[character_display_index(creation_player_character)];
     creation_models_ready = 1;
     model = get_bml_model(chara_select_preview_resource, 0);
@@ -327,7 +327,7 @@ s32 TCMCharacter::bind_model_parts(NJS_OBJECT **selected, const char **names, Cr
     if (names == NULL) {
         return model_index;
     }
-    CharacterAppearanceFields *appearance = creation_player_character;
+    disp_data_part2 *appearance = creation_player_character;
     s32 count = class_appearance_table[character_display_index(creation_player_character)].counts[part];
     if (count == 0) {
         count = 1;
@@ -345,7 +345,7 @@ s32 TCMCharacter::bind_model_parts(NJS_OBJECT **selected, const char **names, Cr
         names++;
         parts++;
     }
-    chara_select_head_node = parts[(&appearance->costume)[part]].model;
+    chara_select_head_node = parts[appearance->appearance_data[part]].model;
     return model_index;
 }
 
@@ -413,7 +413,7 @@ void reset_creation_body_shapes() {
     } while (group < ARRAY_COUNT(creation_body_shape_samples));
 }
 
-void bind_body_shape_nodes(CharacterAppearanceFields *appearance, NJS_OBJECT *model) {
+void bind_body_shape_nodes(disp_data_part2 *appearance, NJS_OBJECT *model) {
     reset_creation_body_shapes();
     make_node_flag_table(model, creation_body_shape_destination.nodes);
     for (s32 i = 0; i < ARRAY_COUNT(creation_body_shape_samples); ++i) {
@@ -421,10 +421,10 @@ void bind_body_shape_nodes(CharacterAppearanceFields *appearance, NJS_OBJECT *mo
     }
 }
 
-void bind_head_shape_nodes(CharacterAppearanceFields *appearance, NJS_OBJECT *model) {
+void bind_head_shape_nodes(disp_data_part2 *appearance, NJS_OBJECT *model) {
     reset_creation_head_shapes();
     make_node_flag_table(model, creation_head_shape_destination.nodes);
-    s32 head = appearance->head + 1;
+    s32 head = appearance->parts.head + 1;
     for (s32 i = 0; i < ARRAY_COUNT(creation_head_shape_samples); ++i) {
         make_node_flag_table((NJS_OBJECT *)char_creation_data_block[head][i], creation_head_shape_samples[i].nodes);
     }
@@ -480,8 +480,8 @@ CreationShapePoint creation_shape_corners[9] = {
 };
 
 void TCMCharacter::apply_character_appearance() {
-    CharacterAppearanceFields *app;
-    CharacterAppearanceFields *raw;
+    disp_data_part2 *app;
+    disp_data_part2 *raw;
     s32 hair;
     s32 head;
     if (!is_bml_loaded(chara_select_preview_resource) || this->shape_rel_ready == 0) {
@@ -490,21 +490,21 @@ void TCMCharacter::apply_character_appearance() {
     update_pair();
     raw = creation_player_character;
     app = raw;
-    hair = raw->hair;
+    hair = raw->parts.hair;
     if ((s32)creation_hair_model_parts[hair].present == 1) {
         chara_select_hair_node_a = creation_hair_model_parts[hair].model;
     }
     if ((s32)creation_cap_model_parts[hair].present == 1) {
         chara_select_hair_node_b = creation_cap_model_parts[hair].model;
     }
-    head = app->head;
+    head = app->parts.head;
     if ((s32)creation_head_model_parts[head].present == 1) {
         chara_select_head_node = creation_head_model_parts[head].model;
     }
     char_creation_data_block = (void ***)relocate_data_block_pointers(this->shape_rel, this->shape_rel_size);
     bind_body_shape_nodes(app, this->model);
     bind_head_shape_nodes(app, chara_select_head_node);
-    blend_creation_proportion_shapes(&creation_player_character->width);
+    blend_creation_proportion_shapes(&creation_player_character->proportions.x);
     memcard_access_active = 0;
     char_select_active_flag = 1;
 }
@@ -517,11 +517,11 @@ void TCMCharacter::update_chara_preview() {
         if (chara_select_head_node != 0) {
             bind_head_shape_nodes(creation_player_character,
                                   chara_select_head_node =
-                                      creation_head_model_parts[creation_player_character->head].model);
+                                      creation_head_model_parts[creation_player_character->parts.head].model);
         }
         break;
     case CM_APPEARANCE_KIND_HAIR: {
-        s32 hair = creation_player_character->hair;
+        s32 hair = creation_player_character->parts.hair;
         NJS_OBJECT *a = creation_hair_model_parts[hair].model;
         NJS_OBJECT *b = creation_cap_model_parts[hair].model;
         chara_select_hair_node_a = a;
@@ -529,7 +529,7 @@ void TCMCharacter::update_chara_preview() {
         break;
     }
     }
-    blend_creation_proportion_shapes(&creation_player_character->width);
+    blend_creation_proportion_shapes(&creation_player_character->proportions.x);
     this->advance_animation();
 }
 
@@ -937,7 +937,7 @@ s32 count_remaining_slots() {
     return n;
 }
 
-s32 has_matching_entry(CharacterAppearanceFields *character) {
+s32 has_matching_entry(disp_data_part2 *character) {
     CreationTextureCacheEntry *p;
     CreationTextureCacheEntry *end = creation_texture_cache + CREATION_TEXTURE_CACHE_CAPACITY;
     for (p = creation_texture_cache; p < end; p++) {
@@ -956,7 +956,7 @@ CreationTextureCacheEntry *find_free_slot() {
     return 0;
 }
 
-void CreationTextureCacheEntry::request_textures(CharacterAppearanceFields *appearance) {
+void CreationTextureCacheEntry::request_textures(disp_data_part2 *appearance) {
     CreationTextureLoadSlot *slot;
     s32 index;
     bind_appearance_texture_lists(&hair_textures.textures, &head_textures.textures, &body_textures.textures,
@@ -1014,13 +1014,13 @@ void CreationTextureCacheEntry::release_texture_lists() {
     }
 }
 
-s32 select_unused_appearance_part(CharacterAppearanceFields *appearance, s32 part) {
-    CharacterAppearanceFields c = *appearance;
+s32 select_unused_appearance_part(disp_data_part2 *appearance, s32 part) {
+    disp_data_part2 c = *appearance;
     s32 max;
     s32 cur;
     s32 v;
     max = class_appearance_table[character_display_index(&c)].counts[part];
-    cur = (&c.costume)[part];
+    cur = c.appearance_data[part];
     v = cur;
     do {
         if (++v >= max) {
@@ -1028,7 +1028,7 @@ s32 select_unused_appearance_part(CharacterAppearanceFields *appearance, s32 par
         }
     } while (v != cur);
     if (v != cur) {
-        (&c.costume)[part] = v;
+        c.appearance_data[part] = v;
         if (!has_matching_entry(&c)) {
             goto ok;
         }
@@ -1040,21 +1040,21 @@ s32 select_unused_appearance_part(CharacterAppearanceFields *appearance, s32 par
         }
     } while (v != cur);
     if (v != cur) {
-        (&c.costume)[part] = v;
+        c.appearance_data[part] = v;
         if (!has_matching_entry(&c)) {
             goto ok;
         }
     }
     return 0;
 ok:
-    *(disp_data_part2 *)appearance = *(disp_data_part2 *)&c;
+    *appearance = c;
     return 1;
 }
 
 void prefetch_creation_textures(s32 part) {
     CreationTextureCacheEntry *entry;
     if (count_remaining_slots() > 0) {
-        CharacterAppearanceFields buf = *creation_player_character;
+        disp_data_part2 buf = *creation_player_character;
         if ((part < 0) || (part >= 5)) {
             if (has_matching_entry(&buf)) {
                 return;
@@ -1073,45 +1073,45 @@ void prefetch_creation_textures(s32 part) {
     }
 }
 
-void CreationTextureCacheEntry::copy_slot_data(CharacterAppearanceFields *character) {
+void CreationTextureCacheEntry::copy_slot_data(disp_data_part2 *character) {
     s32 i;
     for (i = 0; i < 5; i++)
-        (&costume)[i] = (&character->costume)[i];
-    section = character->section;
+        (&costume)[i] = character->appearance_data[i];
+    section = character->section_id;
 }
 
-s32 CreationTextureCacheEntry::count_char_diffs(CharacterAppearanceFields *character) {
+s32 CreationTextureCacheEntry::count_char_diffs(disp_data_part2 *character) {
     s32 n = 0;
     s32 i;
     for (i = 0; i < 5; i++) {
-        if ((&costume)[i] != (&character->costume)[i]) {
+        if ((&costume)[i] != character->appearance_data[i]) {
             n++;
         }
     }
-    if (section != character->section) {
+    if (section != character->section_id) {
         n++;
     }
     return n;
 }
 
-s32 CreationTextureCacheEntry::is_entry_equal(CharacterAppearanceFields *character) {
+s32 CreationTextureCacheEntry::is_entry_equal(disp_data_part2 *character) {
     s32 i;
-    if (section != character->section) {
+    if (section != character->section_id) {
         return 0;
     }
     for (i = 0; i < 5; i++) {
-        if ((&costume)[i] != (&character->costume)[i]) {
+        if ((&costume)[i] != character->appearance_data[i]) {
             return 0;
         }
     }
     return 1;
 }
 
-s32 creation_motion_group(CharacterAppearanceFields *character) {
-    if (creation_player_character->classFlags & CLASS_FLAG_MALE)
+s32 creation_motion_group(disp_data_part2 *character) {
+    if (creation_player_character->class_flags & CLASS_FLAG_MALE)
         return 0;
     s32 group = 1;
-    if ((s32)creation_player_character->classId == CHAR_CLASS_FOMARL)
+    if ((s32)creation_player_character->char_class == CHAR_CLASS_FOMARL)
         group = 2;
     return group;
 }

@@ -38,4 +38,12 @@ struct PlayerPadBinding {
 
 LAYOUT_ASSERT(PlayerPadBindingSize, sizeof(PlayerPadBinding) == 0x60);
 
+inline void PlayerPadBinding::set_controller(ControllerInputContext *context) {
+    controller = context;
+}
+
+inline ControllerInputContext *PlayerPadBinding::get_controller() {
+    return controller;
+}
+
 #endif

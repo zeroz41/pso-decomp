@@ -19,6 +19,7 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/system/scene/TScene.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 const char *TObjNewFloorWin::class_name = "TObjNewFloorWin";
 

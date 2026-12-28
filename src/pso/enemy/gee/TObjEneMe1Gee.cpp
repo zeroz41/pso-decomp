@@ -64,6 +64,7 @@
 #include "pso/enemy/EnemyStateEvent.h"
 #include "pso/enemy/EnemyRtIndex.h"
 #include "pso/object/base/AttackKind.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 BmlResource *me1_gee_resource_bundle;
 NJS_OBJECT *gee_model_node7;

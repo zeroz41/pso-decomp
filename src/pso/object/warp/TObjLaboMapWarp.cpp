@@ -70,6 +70,7 @@
 #include <ginja/MatrixReflect.h>
 #include "ArrayCount.h"
 #include "pso/system/TextGroup.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 s32 city_main_warp_enabled_destinations;
 

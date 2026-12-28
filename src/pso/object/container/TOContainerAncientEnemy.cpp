@@ -51,6 +51,8 @@
 #include "pso/system/task/TObject.h"
 #include "pso/quest/QuestFloorDesignation.h"
 #include "pso/item/item_create.h"
+#include "pso/system/scene/TScene.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
 
 static const f32 ancient_container_debug_radius = 40.0f;
 

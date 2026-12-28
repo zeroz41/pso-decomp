@@ -394,7 +394,7 @@ inline void TObjAction::get_pos(Vec *out) {
     VecCopy(out, &this->body_center);
 }
 
-SHARED_INLINE Vec *VecCopy(Vec *dst, const Vec *src) {
+inline Vec *VecCopy(Vec *dst, const Vec *src) {
     dst->x = src->x;
     dst->y = src->y;
     dst->z = src->z;

@@ -63,6 +63,7 @@
 #include "pso/object/base/EntityId.h"
 #include "fused.h"
 #include "pso/enemy/EnemyRtIndex.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 player_stats *gigue_stats_params;
 AttackParams *gigue_attack_params;

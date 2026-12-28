@@ -68,6 +68,7 @@
 #include "ArrayCount.h"
 #include "pso/enemy/EnemyRtIndex.h"
 #include "pso/object/base/AttackKind.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 const char *TBoss6Type2::name = "TBoss6Type2";
 // Inferred name: distance checks (> 390), sound sources and the start position all use it.

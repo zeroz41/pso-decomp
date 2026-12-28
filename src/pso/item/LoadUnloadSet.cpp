@@ -2,7 +2,6 @@
 #include <stdlib.h>
 #include "pso/item/LoadUnloadSet.h"
 #include "pso/system/memory.h"
-#include "pso/system/data/FlagWordInline.h"
 
 LoadUnloadSet *create_load_unload_set(ItemClassLoadUnloadEntry *table) {
     s32 found;

@@ -65,7 +65,9 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/quest/QuestFloorDesignation.h"
 #include "fused.h"
-#include "pso/player/TObjPlayerFloorInline.h"
+#include "pso/system/scene/OfflineGameScene.h"
+#include "pso/system/scene/TScene.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
 
 // ---- the unit's data, in the original's order (.data, .sdata, .rodata, .sbss)
 // The mine models in bm_o_mine.bml: the four light models, then the four bodies.

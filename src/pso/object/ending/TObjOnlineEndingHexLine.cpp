@@ -18,6 +18,7 @@
 #include "AngleUnits.h"
 #include "ArrayCount.h"
 #include "pso/system/ControllerInputState.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
 
 NJS_TEXLIST *multiplay_texture_f512_handle;
 

@@ -13,6 +13,7 @@
 #include "pso/object/base/TObjAction.h"
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 TBoss8DragonLeaderPart *boss8_dragon_leader_part;
 

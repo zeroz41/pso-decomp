@@ -68,6 +68,7 @@
 #include "pso/enemy/EnemyStateEvent.h"
 #include "pso/enemy/EnemyRtIndex.h"
 #include "pso/boss/volopt/TBoss3VoloptP01.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 // The Shinowa code's constant objects.
 

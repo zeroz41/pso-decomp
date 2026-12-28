@@ -90,6 +90,7 @@
 #include "ArrayCount.h"
 #include "pso/enemy/EnemyStateEvent.h"
 #include "pso/enemy/EnemyRtIndex.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 // GameUtil.cpp's debug chunk model.
 

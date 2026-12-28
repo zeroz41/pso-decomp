@@ -37,7 +37,7 @@
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/system/byteswap.h"
 #include "pso/network/protocol/packet_classes.h"
-#include "pso/item/TItemInline.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
 extern "C" void handle_trade_member_out_of_range(G_ModifyTradeProposal_6xA6 *proposal);
 
 // The trade session state (.sbss).
@@ -51,7 +51,6 @@ TWindowSubTradeMain *trade_main_window;
 TWindowSubTradeMessage *trade_message_controller;
 
 // The trade window's side: the offer/final confirmation flags, the inventory snapshot and the item moves.
-
 TradeSide trade_window_state[2];
 
 LAYOUT_ASSERT(TradeProposalStateHandlersSize, sizeof(trade_proposal_state_handlers) == 0x140);

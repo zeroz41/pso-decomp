@@ -21,6 +21,8 @@
 #include <ginja/DebugFont.h>
 #include "pso/system/ControllerInput.h"
 #include "pso/player/PlayerSlots.h"
+#include "pso/system/scene/TScene.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
 
 const char *key_class_name = "TOKey";
 

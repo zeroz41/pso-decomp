@@ -187,7 +187,7 @@ void TChCrLoadReq::request_model_loads() {
     body.completion_flags = inputs.completion_flags;
     if (create_ch_cr_load_gm_nj_req(this, &body) == NULL)
         return;
-    index = inputs.appearance->hair;
+    index = inputs.appearance->parts.hair;
     inputs.part_models[1] = 0;
     names = class_appearance->capModels;
     if (names != NULL && (name = names[index]) != NULL) {
@@ -215,7 +215,7 @@ void TChCrLoadReq::request_model_loads() {
         *inputs.completion_flags &= ~0x10;
     }
     inputs.part_models[2] = 0;
-    head.name = class_appearance->headModels[inputs.appearance->head];
+    head.name = class_appearance->headModels[inputs.appearance->parts.head];
     head.model_out = &inputs.part_models[2];
     head.load_slot = inputs.load_slot;
     head.completion_mask = 0x20;
@@ -262,11 +262,11 @@ void TChCrLoadReq::start_preview_loads() {
     s32 i;
     s32 id;
     TChCrLoadAfs *load;
-    get_sorted_character_proportion_samples(&inputs.appearance->width, sample_indices);
+    get_sorted_character_proportion_samples(&inputs.appearance->proportions.x, sample_indices);
     disp = character_display_index(inputs.appearance);
     for (i = 0; i < ARRAY_COUNT(sample_indices); i++) {
         id = sample_indices[i];
-        load = TChCrLoadAfs::create(this, 0xDB, calc_preview_offset(disp, inputs.appearance->head, id));
+        load = TChCrLoadAfs::create(this, 0xDB, calc_preview_offset(disp, inputs.appearance->parts.head, id));
         sample_loads[i] = load;
         if (load == NULL) {
             break;
@@ -311,7 +311,7 @@ void TChCrLoadReq::load_preview_models() {
         models.body_samples[i] = bufs[i + 3];
     }
     bind_character_preview_models(&models);
-    blend_creation_proportion_shapes(&inputs.appearance->width);
+    blend_creation_proportion_shapes(&inputs.appearance->proportions.x);
     for (j = 0; j < ARRAY_COUNT(bufs); j++)
         safe_free(bufs[j]);
 }

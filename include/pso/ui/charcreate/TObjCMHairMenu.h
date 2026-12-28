@@ -8,7 +8,7 @@ class TObjCMHairMenu : public TObject {
 public:
     static const char *name;
     TObjCMHairMenu(TObject *parent);
-    CharacterAppearanceFields *appearance;
+    disp_data_part2 *appearance;
     s32 initialized, selection, count, ticks, active;
     f32 fade;
     s32 trailing[3];

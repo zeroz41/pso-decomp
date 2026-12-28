@@ -39,6 +39,7 @@
 #include "ArrayCount.h"
 #include "pso/enemy/EnemyRtIndex.h"
 #include "pso/object/base/AttackKind.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 const char *TObjBs4CutAtk_name = "TObjBs4CutAtk";
 const char *TBoss4Type3_name = "TBoss4Type3";

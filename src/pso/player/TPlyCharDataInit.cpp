@@ -7,7 +7,6 @@
 #include "ArrayCount.h"
 #include "pso/item/TItem.h"
 #include "pso/player/PlayerGuildCardTag.h"
-#include "pso/player/TPlyCharDataInlines.h"
 
 void PlayerGuildCardTag::clear() {
     tag0 = 0;
@@ -45,7 +44,7 @@ void disp_data_part2::clear() {
     for (i = 0; i < ARRAY_COUNT(padding); i++) {
         padding[i] = 0;
     }
-    v1_flags = 0;
+    class_flags = 0;
     version = 0;
     v2_flags = 0;
     char_class = 0;

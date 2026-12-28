@@ -9,6 +9,7 @@
 #include <ginja/MatrixVector.h>
 #include "pso/system/ControllerInputState.h"
 #include "AngleUnits.h"
+#include "pso/object/base/TObjAction.h"
 
 const char *floor_load_cam_class_name = "TAdFloorLoadCamGC";
 

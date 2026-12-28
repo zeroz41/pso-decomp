@@ -15,7 +15,7 @@ class ModelNodePositionCapture;
 struct OlgaFlowType2ActionMsg;
 struct Boss6GridBytes;
 struct NJS_OBJECT;
-struct CharacterAppearanceFields;
+struct disp_data_part2;
 struct CollisionBody;
 struct NJS_MOTION;
 struct TBoss6Mag;
@@ -247,7 +247,7 @@ struct TBoss6Type2 : public TObjEnemy {
     // BML entries 0xB and 0xA (cache_fish_params); grab_player puts them on the grabbed player.
     NJS_TEXLIST *grab_texlists[2];
     NJS_OBJECT *grab_models[2];
-    CharacterAppearanceFields *grab_appearance; // the possessed player's appearance, drawn by boss6type2_draw_models
+    disp_data_part2 *grab_appearance; // the possessed player's appearance, drawn by boss6type2_draw_models
     Boss6PlayerLook saved_look;
     Vec node_positions[19];      // body node positions, captured each draw
     Vec prev_node_positions[19]; // last update's node_positions

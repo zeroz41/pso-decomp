@@ -60,6 +60,8 @@
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
 #include "fused.h"
+#include "pso/system/scene/TScene.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
 
 static const char *bm_boss3_volopt_model_names[] = {
     "fe_obj_hira_kage.nj",

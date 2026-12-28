@@ -16,6 +16,7 @@
 #include "pso/system/TLoadCtrl.h"
 #include "pso/object/base/EntityId.h"
 #include "AngleUnits.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 ParticleParam *particle_global_entry_table;
 ParticleParam *particle_area_entry_table;

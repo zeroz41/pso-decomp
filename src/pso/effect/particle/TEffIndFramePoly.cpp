@@ -19,6 +19,7 @@
 #include <ginja/MatrixReflect.h>
 #include <ginja/MatrixOps.h>
 #include "pso/camera/TCameraCtrl.h"
+#include "pso/object/base/TObjAction.h"
 
 TEffIndFramePoly::TEffIndFramePoly(const Vec *position, s8 indirect_kind, s8 texture, TObject *parent,
                                    s32 depth_override, s32 lifetime, f32 width, f32 height)

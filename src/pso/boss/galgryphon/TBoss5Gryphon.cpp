@@ -93,6 +93,8 @@
 #include "pso/enemy/BattleParamTables.h"
 #include "AngleUnits.h"
 #include "ArrayCount.h"
+#include "pso/system/scene/OfflineGameScene.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
 
 static const f32 gryphon_ground_height = 65.0f;
 static const f32 gryphon_flight_height = 180.0f;

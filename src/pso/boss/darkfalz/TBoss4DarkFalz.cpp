@@ -68,6 +68,7 @@
 #include "pso/map/FloorArea.h"
 #include "ArrayCount.h"
 #include "pso/system/Difficulty.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 const char *darkfalz_dat_model_names[] = {
     "df_event_tower.nj",

@@ -31,6 +31,7 @@
 #include "pso/object/base/TObjAction.h"
 #include "AngleUnits.h"
 #include "fused.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 extern "C" {
 

@@ -74,6 +74,8 @@
 #include "pso/map/FloorMapSelection.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/technique/TechniqueId.h"
+#include "pso/system/scene/TScene.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
 
 // The two colours of the present box, by wrapping colour (box_color).
 NJS_ARGB item_box_primary_colors[6] = {
@@ -128,8 +130,6 @@ void init_item_system() {
     advance_item_system_generation();
 }
 
-#include "pso/item/TItemInline.h"
-#include "pso/system/data/FlagWordInline.h"
 #include "pso/item/TItemHelpers.h"
 #include "pso/item/TItemBuff.h"
 

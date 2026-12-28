@@ -122,7 +122,7 @@ inline TObjPlayer *TMainCursor::get_owner_player() {
     return owner.get_player();
 }
 
-SHARED_INLINE u16 CursorTarget::get_entity_id() {
+inline u16 CursorTarget::get_entity_id() {
     return entity_id;
 }
 
@@ -292,7 +292,7 @@ inline void LockOnActionSlot::deactivate_action_channel() {
     palette_tag.set_action_channel_inactive();
 }
 
-SHARED_INLINE int LockOnActionSlot::is_active() {
+inline int LockOnActionSlot::is_active() {
     return palette_tag.is_channel_active();
 }
 
@@ -320,7 +320,7 @@ inline u16 TLockOnCursor::get_target_id() {
     return target_id;
 }
 
-SHARED_INLINE int TLockOnCursor::is_cursor_clear() {
+inline int TLockOnCursor::is_cursor_clear() {
     return (flags.test_flags_any(1)) == 0;
 }
 

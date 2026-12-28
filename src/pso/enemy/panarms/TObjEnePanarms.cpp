@@ -58,6 +58,7 @@
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
 #include "pso/enemy/EnemyRtIndex.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 BmlResource *panarms_entry_params_resource;
 

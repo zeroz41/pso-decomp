@@ -3,6 +3,7 @@
 #include "pso/system/vector.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/system/task/TObject.h"
+#include "pso/object/base/TObjAction.h"
 const char *TEffGuard::class_name = "TEffGuard";
 
 void TEffGuard::create(Vec *position) {

@@ -210,6 +210,9 @@
 #include "ArrayCount.h"
 #include "pso/item/ItemType.h"
 #include "pso/enemy/EnemyRtIndex.h"
+#include "pso/system/scene/OfflineGameScene.h"
+#include "pso/system/scene/TScene.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
 
 // This unit's .sbss, in address order.
 ObjectSetData *item_object_set_data;
@@ -591,7 +594,7 @@ u8 roll_weapon_special_channel15(u8 stars) {
 }
 
 int check_class_equip_permission(TObjPlayer *player, s32 perm) {
-    s32 t = player->appearance.classFlags;
+    s32 t = player->appearance.class_flags;
     if (t & CLASS_FLAG_HUNTER) {
         if (!(perm & EQUIP_CLASS_HUNTER))
             return 0;
@@ -755,7 +758,7 @@ s32 check_equip_requirements(TObjAction *chara, TItemData *item, s32 *out) {
         case TOOL_GROUP_TECHNIQUE_DISK:
             r = item->data1.data_u8[4];
             {
-                u8 lim = get_technique_learn_limit(static_cast<TObjPlayer *>(chara)->appearance.classId, r);
+                u8 lim = get_technique_learn_limit(static_cast<TObjPlayer *>(chara)->appearance.char_class, r);
                 if ((lim == 0xff) || (lim < item->data1.data_u8[2])) {
                     flags |= 1;
                 }

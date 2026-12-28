@@ -93,11 +93,11 @@ LAYOUT_ASSERT(CreationShapeReadyOffset, offsetof(TCMCharacter, shape_rel_ready) 
 void blend_creation_proportion_shapes(f32 *point);
 void prefetch_creation_textures(s32 part);
 
-struct CharacterAppearanceFields;
+struct disp_data_part2;
 struct NJS_OBJECT;
 
 struct CharacterPreviewModels {
-    CharacterAppearanceFields *appearance;
+    disp_data_part2 *appearance;
     NJS_OBJECT *head;
     NJS_OBJECT *body;
     s32 sample_indices[3];
@@ -154,6 +154,6 @@ s32 is_char_select_active();
 void *relocate_data_block_pointers(void *data, u32 size);
 // The motion group of the character being made. Its callers pass the character; the group is read from
 // creation_player_character.
-s32 creation_motion_group(CharacterAppearanceFields *character);
+s32 creation_motion_group(disp_data_part2 *character);
 
 #endif

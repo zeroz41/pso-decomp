@@ -30,6 +30,7 @@
 #include "AngleUnits.h"
 #include "ArrayCount.h"
 #include "fused.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 static const f32 fog_range_adjust_max_width = 640.0f;
 

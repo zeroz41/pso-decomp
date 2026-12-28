@@ -64,6 +64,7 @@
 #include "pso/enemy/EnemyStateEvent.h"
 #include "pso/enemy/EnemyRtIndex.h"
 #include "pso/object/base/AttackKind.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 // The mericarol enemy's constant tables; TObjEneBm9Mericarol.h declares them.
 

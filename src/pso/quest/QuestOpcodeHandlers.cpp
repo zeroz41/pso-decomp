@@ -166,9 +166,7 @@
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
 #include "pso/system/Difficulty.h"
-#include "pso/item/TItemInline.h"
 #include "pso/network/protocol/subcmd_6x_player.h"
-#include "pso/system/data/FlagWordInline.h"
 
 const s32 quest_sound_effect_ids[29] = {
     0x54100, 0x52D01,    0x52802, 0x53703, 0x53704, 0x53705, 0x53F06, 0x53507, 0x52608,    0x52A09,
@@ -4283,7 +4281,7 @@ void qst_op_get_gender(u8 slot_reg, u8 dst) {
     TObjPlayer *player;
     player = get_player_by_client_id(qst_registers[slot_reg].i);
     if (player != NULL) {
-        class_flags = player->appearance.classFlags;
+        class_flags = player->appearance.class_flags;
         if (class_flags & CLASS_FLAG_MALE) {
             qst_registers[dst].i = GENDER_MALE;
             return;
@@ -4301,7 +4299,7 @@ void qst_op_get_gender(u8 slot_reg, u8 dst) {
 void qst_op_get_chara_class(u8 slot_reg, u8 dst) {
     TObjPlayer *player = get_player_by_client_id(qst_registers[slot_reg].i);
     if (player != NULL) {
-        s32 f = player->appearance.classFlags;
+        s32 f = player->appearance.class_flags;
         if (f & CLASS_FLAG_HUMAN) {
             qst_registers[dst].i = RACE_HUMAN;
         } else if (f & CLASS_FLAG_NEWMAN) {
@@ -4398,7 +4396,7 @@ void qst_op_get_pl_job(u8 reg) {
     TObjPlayer *player;
     player = get_player_by_client_id(qst_registers[reg].i);
     if (player != NULL) {
-        strncpy(quest_player_class_name_buffer, get_class_type_name((int)player->appearance.classFlags),
+        strncpy(quest_player_class_name_buffer, get_class_type_name((int)player->appearance.class_flags),
                 sizeof(quest_player_class_name_buffer) - 1);
         quest_player_class_name_buffer[sizeof(quest_player_class_name_buffer) - 1] = 0;
         qst_registers[reg].i = 1;
@@ -6282,7 +6280,7 @@ void append_hero_name(void) {
 void append_hero_class_name(void) {
     TObjPlayer *player = get_player_by_client_id(local_client_id);
     if (player != NULL) {
-        append_string(get_class_type_name(player->appearance.classFlags));
+        append_string(get_class_type_name(player->appearance.class_flags));
     } else {
         append_string("Error Job");
     }

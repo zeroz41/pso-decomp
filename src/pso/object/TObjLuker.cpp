@@ -39,6 +39,7 @@
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
 #include "pso/system/ControllerInputState.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 const char *luker_name = "TObjLuker";
 s32 are_players_gathered_near(const Vec *center, s32 *confirming_view, f32 range);

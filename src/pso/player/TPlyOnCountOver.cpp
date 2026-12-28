@@ -71,8 +71,8 @@
 #include "pso/effect/TEffect.h"
 #include "pso/network/client_id.h"
 #include "pso/audio/MusicControl.h"
-#include "pso/system/data/FlagWordInline.h"
 #include "pso/ui/hud/TMainCursorHelpers.h"
+#include "pso/system/scene/TScene.h"
 
 // The marker colours, indexed by TPlayerLobbyMarker::get_material_index().
 extern const NJS_ARGB player_lobby_marker_color_table[13] = {

@@ -1,4 +1,4 @@
-// SEABED01/02's scene hooks in area_initializer_dispatch_table (FloorTransitionData.cpp): cleanup, then init.
+// SEABED01/02's scene hooks in area_initializer_dispatch_table (FloorTransition.cpp): cleanup, then init.
 #include "pso/map/area/SeabedScene.h"
 #include "types.h"
 #include "pso/map/FloorResourceCallbacks.h"
@@ -16,6 +16,7 @@
 #include "pso/quest/QuestStoryFlags.h"
 #include "pso/map/FloorWaveEvents.h"
 #include "pso/audio/SoundPlayback.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 s32 init_seabed_area() {
     floor_area area;

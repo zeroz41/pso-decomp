@@ -65,6 +65,8 @@
 #include "ArrayCount.h"
 #include "pso/system/TextGroup.h"
 #include "pso/quest/TQuestVmDownLoadServer.h"
+#include "pso/system/scene/OfflineGameScene.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
 
 static s16 debug_chunk_a_strips[59] = {
 #include "assets/debug_chunk_a_strips.inc"
@@ -777,7 +779,7 @@ s32 take_snapshot(void) {
         count = get_registered_player_count();
         me = (TObjPlayer *)find_entity_by_id(local_client_id);
         if (me != NULL) {
-            *flags++ = me->appearance.classFlags;
+            *flags++ = me->appearance.class_flags;
             if (me->get_stats() != NULL) {
                 *levels++ = me->get_actor_level_index();
             }
@@ -788,7 +790,7 @@ s32 take_snapshot(void) {
             if (i != local_client_id) {
                 player = (TObjPlayer *)find_entity_by_id(i);
                 if (player != NULL) {
-                    *flags++ = player->appearance.classFlags;
+                    *flags++ = player->appearance.class_flags;
                     if (player->get_stats() != NULL) {
                         *levels++ = player->get_actor_level_index();
                     }

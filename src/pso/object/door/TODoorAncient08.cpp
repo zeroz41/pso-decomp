@@ -26,6 +26,8 @@
 #include "pso/system/SoundEffect.h"
 #include <ginja/MatrixReflect.h>
 #include "ArrayCount.h"
+#include "pso/system/scene/OfflineGameScene.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
 
 const char *fs_obj_o_door06l_model_names[] = { "fs_obj_o_door06l.gj", NULL };
 const char *fs_obj_o_door06l_motion_names[] = { "fs_obj_o_door06l.njm", NULL };

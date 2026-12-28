@@ -35,6 +35,7 @@
 #include <ginja/MatrixVector.h>
 #include "pso/render/model_render_state.h"
 #include "AngleUnits.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 TParticleSpairal::TParticleSpairal(ParticleParam *entry, Vec *position, Angle3 *direction, TObject *parent)
     : TParticleBehaiv(entry, parent) {

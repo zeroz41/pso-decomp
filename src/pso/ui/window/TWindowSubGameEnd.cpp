@@ -20,6 +20,7 @@
 #include "pso/network/TLobby.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC_CardSequence.h"
 #include "pso/ui/window/WindowLayout.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 const char *TWindowSubGameEnd::class_name = "TWindowSubGameEnd";
 int window_sub_game_end_active_flag;

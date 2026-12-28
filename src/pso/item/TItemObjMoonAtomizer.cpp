@@ -6,7 +6,6 @@
 #include "pso/player/TObjPlayerActions.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/object/base/EntityId.h"
-#include "pso/item/TItemInline.h"
 
 TItem *TItemObjMoonAtomizer::create(TItemData *item) {
     if (item != NULL) {

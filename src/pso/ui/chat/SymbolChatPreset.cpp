@@ -27,6 +27,7 @@
 #include "pso/system/TLanguage.h"
 #include "pso/ui/chat/TSymbolChatCapture.h"
 #include "pso/ui/window/TWindowCtrl.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
 
 static const s32 symbol_chat_sound_ids[9] = {
     0x53507, 0x52608, 0x52A09, 0x5250A, 0x5230B, 0x5250C, 0x5280D, 0x5250E, 0x53719,

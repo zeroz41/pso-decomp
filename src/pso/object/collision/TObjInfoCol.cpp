@@ -13,6 +13,7 @@
 #include "pso/network/TLobby.h"
 #include "pso/network/client_id.h"
 #include "pso/player/PlayerSlots.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
 
 extern "C" {
 const char *info_col_class_name = "TObjInfoCol";

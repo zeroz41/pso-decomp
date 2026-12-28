@@ -7,6 +7,7 @@
 #include "pso/enemy/EnemyRtIndex.h"
 #include "pso/object/base/AttackKind.h"
 #include "pso/object/base/ActorStatusFlags.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 struct NJS_OBJECT;
 #include "pso/enemy/TObjEnemy.h"

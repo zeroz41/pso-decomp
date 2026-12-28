@@ -10,6 +10,7 @@
 #include "pso/system/ControllerInputState.h"
 #include "pso/enemy/EnemyStateEvent.h"
 #include "pso/enemy/EnemyRtIndex.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
 
 struct NJS_OBJECT;
 

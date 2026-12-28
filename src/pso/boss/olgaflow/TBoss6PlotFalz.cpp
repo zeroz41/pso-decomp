@@ -40,6 +40,8 @@
 #include "pso/object/base/EntityId.h"
 #include "pso/system/Difficulty.h"
 #include "pso/object/base/ActorStatusFlags.h"
+#include "pso/system/scene/OfflineGameScene.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
 
 extern const char *boss06_plotfalz_dat_model_names[15];
 extern const char *boss06_plotfalz_dat_motion_names[63];

@@ -92,7 +92,7 @@ TWindowShortListCtrl::TWindowShortListCtrl(TObject *parent, s32 client_id) : TOb
         queue_destruction();
         return;
     }
-    CharacterAppearanceFields *appearance = &player->appearance;
+    disp_data_part2 *appearance = &player->appearance;
     if (appearance == NULL) {
         queue_destruction();
         return;
@@ -104,7 +104,7 @@ TWindowShortListCtrl::TWindowShortListCtrl(TObject *parent, s32 client_id) : TOb
             page -= 4;
         }
     }
-    if ((appearance->classFlags & CLASS_FLAG_ANDROID) && page == 3) {
+    if ((appearance->class_flags & CLASS_FLAG_ANDROID) && page == 3) {
         page++;
         if (page >= 4) {
             page -= 4;
@@ -362,7 +362,7 @@ void TWindowShortListCtrl::cycle_list_page() {
         s8 old_page = page;
         TObjPlayer *player = get_player_by_client_id(client_id);
         if (player != NULL) {
-            CharacterAppearanceFields *appearance = &player->appearance;
+            disp_data_part2 *appearance = &player->appearance;
             if (appearance != NULL && help_window == NULL) {
                 page++;
                 if (page >= 4) {
@@ -374,7 +374,7 @@ void TWindowShortListCtrl::cycle_list_page() {
                         page -= 4;
                     }
                 }
-                if ((appearance->classFlags & CLASS_FLAG_ANDROID) && page == 3) {
+                if ((appearance->class_flags & CLASS_FLAG_ANDROID) && page == 3) {
                     page++;
                     if (page >= 4) {
                         page -= 4;
@@ -446,14 +446,14 @@ s32 TWindowShortListCtrl::is_technique_usable() {
     if (player == NULL) {
         return 0;
     }
-    CharacterAppearanceFields *appearance = &player->appearance;
+    disp_data_part2 *appearance = &player->appearance;
     if (appearance == NULL) {
         return 0;
     }
     if (is_technique_ready()) {
         return 1;
     }
-    return (appearance->classFlags & CLASS_FLAG_ANDROID) != 0;
+    return (appearance->class_flags & CLASS_FLAG_ANDROID) != 0;
 }
 
 void TWindowShortListCtrl::set_displayed_item(s32 item_id) {

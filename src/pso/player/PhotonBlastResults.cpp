@@ -43,6 +43,8 @@
 #include "ArrayCount.h"
 #include "pso/object/base/AttackKind.h"
 #include "pso/map/FloorResourceCallbacks.h"
+#include "pso/system/scene/OfflineGameScene.h"
+#include "pso/system/scene/TScene.h"
 
 PhotonBlastEntry photon_blast_entry_table[PHOTON_BLAST_COUNT] = {
     { 500.0f, 15.0f, 150.0f, 10.0f, 0, 10, 20, 4, 0x2AAA, 0x1555, 10, 10, 0, 0, 0 },

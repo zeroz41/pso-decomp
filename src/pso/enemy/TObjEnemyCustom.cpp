@@ -34,6 +34,7 @@
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
 #include "pso/object/base/ActorStatusFlags.h"
+#include "pso/system/scene/TScene.h"
 
 static const char *TObjEnemyCustom_name = "TObjEnemyCustom";
 

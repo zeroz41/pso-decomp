@@ -18,6 +18,7 @@
 #include "AngleUnits.h"
 #include "ArrayCount.h"
 #include "pso/system/TextGroup.h"
+#include "pso/object/base/TObjAction.h"
 
 const char *multi_confirm_name = "TAdMultiConfirmGC";
 #include "pso/ui/frontend/TAdChrSelPlyPlateGC.h"

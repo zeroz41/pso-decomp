@@ -21,6 +21,14 @@ struct VectorXZF {
     void bswap();
 };
 
+// The velocity the hit packets carry: copied as two words and byte-swapped by
+// its own helper, not by VectorXZF::bswap.
+// Used by our code; size not checked against a sender yet.
+struct PacketVelocityXZ {
+    f32 xz[2];
+    void bswap();
+};
+
 // An item lying on the floor: its floor, position, room, drop number and the item. Used by our code
 // (TItem, FloorItemSync).
 struct FloorItem {

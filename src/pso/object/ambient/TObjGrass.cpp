@@ -75,6 +75,8 @@
 #include "pso/system/Difficulty.h"
 #include "pso/enemy/EnemyRtIndex.h"
 #include "pso/object/base/ActorStatusFlags.h"
+#include "pso/system/scene/OfflineGameScene.h"
+#include "pso/system/scene/TScene.h"
 
 player_stats *grass_stats_params;
 AttackParams **grass_attack_params; // the three attack parameter sets

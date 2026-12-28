@@ -257,7 +257,7 @@ TWindowSubCustomSelect::TWindowSubCustomSelect(s32 client)
                       get_window_layout_position(16)) {
     NJS_POINT2 pos;
     TObjPlayer *player;
-    CharacterAppearanceFields *q;
+    disp_data_part2 *q;
     const PaletteAction *e;
     WindowHeading *o;
     m_name = class_name;
@@ -270,7 +270,7 @@ TWindowSubCustomSelect::TWindowSubCustomSelect(s32 client)
     if (q == NULL) {
         return;
     }
-    if (q->classFlags & CLASS_FLAG_ANDROID) {
+    if (q->class_flags & CLASS_FLAG_ANDROID) {
         action_table = custom_select_android_action_table;
     } else {
         action_table = custom_select_organic_action_table;

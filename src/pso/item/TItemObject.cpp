@@ -22,7 +22,7 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/item/ItemType.h"
 #include "ArrayCount.h"
-#include "pso/item/TItemInline.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
 
 extern "C" {
 const char *TItemObject_name = "TItemObject";

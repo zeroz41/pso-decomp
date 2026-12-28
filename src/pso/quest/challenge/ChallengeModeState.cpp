@@ -328,11 +328,11 @@ void rebuild_players_for_stage(s32 stage) {
         PlayerGuildCardTag hdr;
         if (p != NULL) {
             VecCopy(&pos, &p->position);
-            info = *(disp_data_part2 *)&p->appearance;
+            info = p->appearance;
             hdr = p->guild_card_tag;
             map = (p)->get_controller_port();
             delete p;
-            switch (info.v1_flags & CLASS_FLAG_TYPE_MASK) {
+            switch (info.class_flags & CLASS_FLAG_TYPE_MASK) {
             case CLASS_FLAG_HUNTER:
                 tbl = get_challenge_stage_start(CLASS_TYPE_HUNTER, stage);
                 break;

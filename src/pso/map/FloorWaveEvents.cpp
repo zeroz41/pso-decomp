@@ -31,6 +31,8 @@
 #include "pso/map/TSetManager.h"
 #include "pso/object/base/EntityId.h"
 #include "pso/system/Difficulty.h"
+#include "pso/system/scene/OfflineGameScene.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
 
 const char *forest_rel_filename_table[6] = { "SetDataTableOff.rel",    "SetDataTableOffUlti.rel",  "SetDataTableOn.rel",
                                              "SetDataTableOnUlti.rel", "SetDataTable_TGS2001.rel", 0 };

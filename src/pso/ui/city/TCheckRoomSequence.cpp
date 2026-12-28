@@ -38,6 +38,7 @@
 #include "pso/item/Meseta.h"
 #include "ArrayCount.h"
 #include "pso/item/ItemType.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 const char *check_room_sequence_name = "TCheckRoomSequence";
 s32 lbl_805D6160;

@@ -16,6 +16,7 @@
 #include "pso/enemy/EnemyRtIndex.h"
 #include "pso/object/base/AttackKind.h"
 #include "types.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 // The gibon enemy's constant tables.
 

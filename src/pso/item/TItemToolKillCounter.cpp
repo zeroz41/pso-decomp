@@ -5,7 +5,6 @@
 #include "pso/item/TItemToolKillCounter.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/item/ItemType.h"
-#include "pso/item/TItemInline.h"
 
 TItem *TItemToolKillCounter::create(TItemData *item) {
     if (item != NULL) {

@@ -64,6 +64,8 @@
 #include "pso/enemy/EnemyRtIndex.h"
 #include "pso/object/base/ActorStatusFlags.h"
 #include "pso/weapon/WeaponSpecialKind.h"
+#include "pso/system/scene/OfflineGameScene.h"
+#include "pso/system/scene/TScene.h"
 extern "C" {
 BmlResource *illGillResource;
 player_stats *ill_gill_stats_params;

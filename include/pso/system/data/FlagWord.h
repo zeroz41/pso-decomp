@@ -18,4 +18,6 @@ struct FlagWord {
     void bswap();
 };
 
+#include "pso/system/data/FlagWordInline.h"
+
 #endif

@@ -1,4 +1,4 @@
-// JUNGLE01-07's scene hooks in area_initializer_dispatch_table (FloorTransitionData.cpp): cleanup, then init.
+// JUNGLE01-07's scene hooks in area_initializer_dispatch_table (FloorTransition.cpp): cleanup, then init.
 #include "pso/map/area/JungleScene.h"
 #include "types.h"
 #include "pso/map/FloorResourceCallbacks.h"
@@ -16,6 +16,7 @@
 #include "pso/map/FloorWaveEvents.h"
 #include "pso/audio/SoundPlayback.h"
 #include "pso/system/GameModeQueries.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 s32 init_jungle_area() {
     load_floor_sound_bank(get_current_floor_area());

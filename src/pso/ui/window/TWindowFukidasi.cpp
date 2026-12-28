@@ -46,6 +46,7 @@
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 #include "fused.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 const char *TWindowFukidasi::class_name = "TWindowFukidasi";
 

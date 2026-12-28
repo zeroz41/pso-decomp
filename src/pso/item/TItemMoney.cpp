@@ -3,7 +3,6 @@
 #include "pso/item/Meseta.h"
 #include "pso/item/TItemData.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/item/TItemInline.h"
 
 const char *TItemMoney::name = "TItemMoney";
 

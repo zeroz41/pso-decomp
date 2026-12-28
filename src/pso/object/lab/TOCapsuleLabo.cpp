@@ -14,6 +14,7 @@
 #include "pso/render/NinjaUtil.h"
 #include <ginja/MatrixReflect.h>
 #include "AngleUnits.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 const char *bm_obj_labo_infocapsule_model_names[2] = { "obj_o_labo_infocapsule.gj", NULL };
 const char *bm_obj_labo_infocapsule_motion_names[1] = { NULL };

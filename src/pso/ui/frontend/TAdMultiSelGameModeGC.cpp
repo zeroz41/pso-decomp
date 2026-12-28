@@ -30,6 +30,7 @@
 #include "pso/system/Difficulty.h"
 #include "pso/system/TextGroup.h"
 #include "pso/system/ControllerInputState.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 s32 multi_sel_rule;
 

@@ -671,14 +671,6 @@ struct G_GolDragonBossActions_6xA8 : G_ClientIDHeader {
 
 LAYOUT_ASSERT(G_GolDragonBossActions_6xA8Size, sizeof(G_GolDragonBossActions_6xA8) == 0x18);
 
-// The velocity the hit packets carry: copied as two words and byte-swapped by
-// its own helper, not by VectorXZF::bswap.
-// Used by our code; size not checked against a sender yet.
-struct PacketVelocityXZ {
-    f32 xz[2];
-    void bswap();
-};
-
 // 6x4B (hurt) and 6x4C (knocked down) have the same fields; each has its own
 // packet class.
 // Sent by TObjPlayer::send_6x4B_hurt_reaction; received by handle_6x4B_hit_by_enemy. Size checked:

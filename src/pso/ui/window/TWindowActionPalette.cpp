@@ -31,6 +31,8 @@
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
 #include "fused.h"
+#include "pso/system/scene/OfflineGameScene.h"
+#include "pso/player/TPlyCharData.h"
 
 LAYOUT_ASSERT(palette_children_offset, offsetof(TWindowActionPalette, entry_list) == 0x24);
 LAYOUT_ASSERT(palette_x_offset, offsetof(TWindowActionPalette, frame_position[0]) == 0x40);

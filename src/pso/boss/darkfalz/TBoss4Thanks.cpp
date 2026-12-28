@@ -27,6 +27,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "ArrayCount.h"
 #include "pso/system/Difficulty.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 const char *TBoss4Thanks::class_name = "TBoss4Thanks";
 extern "C" {

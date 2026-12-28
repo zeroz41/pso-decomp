@@ -24,6 +24,8 @@
 #include "pso/quest/QuestFloorDesignation.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/scene/TScene.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
 
 CollisionBody attackable_col_collision_parts = { { 0.0f, 0.0f, 0.0f },
                                                  5.0f,

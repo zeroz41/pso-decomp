@@ -22,6 +22,7 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/network/client_id.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 const char *TEF_LensFlare::class_name = "TEF_LensFlare";
 

@@ -1,7 +1,6 @@
 #include "types.h"
 #include "pso/player/PalettexState.h"
 #include "pso/system/data/FlagWord.h"
-#include "pso/system/data/FlagWordInline.h"
 
 s32 test_flags_all(s32 *flags, s32 mask) {
     return (u8)(mask == (mask & *flags));

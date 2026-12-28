@@ -31,6 +31,7 @@
 #include "pso/network/TPacket.h"
 #include "pso/object/base/EntityId.h"
 #include "pso/map/FloorResourceCallbacks.h"
+#include "pso/system/scene/OfflineGameScene.h"
 const char *font_small_task_class_name = "TFontSmallTask";
 
 static const Vec font_small_forward_vec = { 0.0f, 0.0f, -1.0f };

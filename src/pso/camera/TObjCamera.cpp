@@ -23,6 +23,7 @@
 #include "pso/enemy/dd/TObjEneDD.h"
 #include "pso/player/PlayerSlots.h"
 #include "ArrayCount.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 const char *fe_obj_cam_model_names[2] = { "fe_obj_cam840_841.gj", NULL };
 const char *fe_obj_cam_motion_names[2] = { "fe_obj_cam840_841.njm", NULL };

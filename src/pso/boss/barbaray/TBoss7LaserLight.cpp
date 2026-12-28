@@ -10,6 +10,7 @@
 
 #include "pso/boss/barbaray/TBoss7DeRolLeCLaserTrail.h"
 #include "pso/boss/barbaray/TBoss7LaserLight.h"
+#include "pso/object/base/TObjAction.h"
 
 const char *TBoss7LaserLight_name = "TBoss7LaserLight";
 

@@ -4,7 +4,6 @@
 
 #include "types.h"
 #include "pso/map/MapSetData.h"
-#include "pso/map/MapSetDataInline.h"
 #include "pso/enemy/EnemyFactoryTables.h"
 #include "pso/system/memory.h"
 #include "pso/network/TLobby.h"

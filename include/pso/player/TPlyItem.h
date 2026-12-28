@@ -6,6 +6,7 @@
 #include <stddef.h>
 #include <dolphin/mtx/GeoTypes.h>
 #include "types.h"
+#include "pso/player/TPlyInventory.h"
 struct TItem;
 
 class TItemList;
@@ -145,5 +146,23 @@ struct InventorySortBuffer {
     // Bubble-sorts records by key.
     void sort_by_key();
 };
+
+inline s32 is_count_positive(s32 *count) {
+    return *count > 0;
+}
+
+inline TItemData *TPlyInventoryItem::get_data() {
+    return &m_data;
+}
+
+inline void PendingItemDrop::set_source_id(s32 id) {
+    source_id = id;
+}
+
+inline PendingItemDrop::PendingItemDrop() {}
+
+inline PlacementSlot::PlacementSlot() {
+    state = 0;
+}
 
 #endif

@@ -38,6 +38,7 @@
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
 #include "pso/system/Difficulty.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 const char *fog_collision_name = "TObjFogCollision";
 const char *fog_collision_switch_name = "TObjFogCollisionSwitch";

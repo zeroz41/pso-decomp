@@ -50,6 +50,7 @@
 #include "pso/system/GameModeQueries.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 const char *seabed_trap_model_filenames[] = {
     "obj_o_seaturigane2.gj",

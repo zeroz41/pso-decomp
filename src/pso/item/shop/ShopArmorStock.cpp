@@ -12,6 +12,7 @@
 #include "ArrayCount.h"
 #include "pso/system/Difficulty.h"
 #include "pso/item/ItemType.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 s32 shop_armor_stock_generated_flags[4];
 s32 shop_armor_stock_counts[4];

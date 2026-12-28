@@ -20,8 +20,6 @@
 #include "pso/item/StatusImmunityLocks.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/item/ItemType.h"
-#include "pso/item/TItemInline.h"
-#include "pso/system/data/FlagWordInline.h"
 
 const char *item_equip_base_class_name = "TItemEquipBase";
 

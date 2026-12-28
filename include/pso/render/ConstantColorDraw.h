@@ -38,4 +38,10 @@ public:
 
 LAYOUT_ASSERT(ConstantColorDraw_size, sizeof(ConstantColorDraw) == 0x14);
 
+inline ConstantColorDraw::ConstantColorDraw() {
+    clear_color();
+}
+
+inline ConstantColorDraw::~ConstantColorDraw() {}
+
 #endif

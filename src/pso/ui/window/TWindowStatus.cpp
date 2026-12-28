@@ -21,6 +21,7 @@
 #include "pso/ui/window/TWindowItemString.h"
 #include "pso/ui/window/TWindowItemNumber.h"
 #include "fused.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 const char *TWindowStatus::class_name = "TWindowStatus";
 

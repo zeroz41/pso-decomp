@@ -4,6 +4,8 @@
 #include "pso/network/client_id.h"
 #include "pso/object/base/TObjAction.h"
 #include "pso/network/protocol/protocol_types.h"
+#include "pso/system/scene/OfflineGameScene.h"
+#include "pso/system/scene/TScene.h"
 
 const char *key_col_name = "TOKeyCol";
 

@@ -15,6 +15,7 @@
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/quest/QuestStoryFlags.h"
 #include "pso/map/FloorWaveEvents.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 s32 init_temple_area(void) {
     load_floor_sound_bank(get_current_floor_area());

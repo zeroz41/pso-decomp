@@ -11,6 +11,7 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/render/NinjaUtil.h"
 #include "pso/object/TObjRoomId.h"
+#include "pso/system/scene/TScene.h"
 
 const char *TObjItemLight::class_name = "TObjItemLight";
 

@@ -38,6 +38,7 @@
 #include "pso/object/base/ActorCollision.h"
 #include "pso/player/PlayerSlots.h"
 #include "ArrayCount.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 static const CollisionBody city_door_init_params = { { 0.0f, 0.0f, 0.0f }, 0.0f, 0.0f, 1, 0x10003,
                                                      { 0.0f, 0.0f, 0.0f }, 0.0f };

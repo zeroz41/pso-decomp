@@ -65,6 +65,7 @@
 #include "pso/enemy/TObjEnemyCustom.h"
 #include "pso/system/GameModeQueries.h"
 #include "ArrayCount.h"
+#include "pso/system/scene/TScene.h"
 const char *boss_warp_model_names[4] = {
     "fs_obj_warp_dai.gj",
     "fs_obj_warp_dai_beam.gj",

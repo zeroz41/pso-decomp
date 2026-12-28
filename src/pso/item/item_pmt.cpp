@@ -290,7 +290,7 @@ void play_weapon_hit_sound(ItemSoundRequest *request) {
         pos = &target->bodies[request->collider].center;
         target_id = target->get_entity_id();
         if (target_id < FIRST_ENEMY_ID) {
-            cls = static_cast<TObjPlayer *>(target)->appearance.classId;
+            cls = static_cast<TObjPlayer *>(target)->appearance.char_class;
             mode = 1;
         } else if (target_id < FIRST_OBJECT_ID) {
             cls = static_cast<TObjEnemy *>(target)->rt_index;

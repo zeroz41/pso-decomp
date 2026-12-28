@@ -16,6 +16,7 @@
 #include "pso/network/client_id.h"
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/network/TPacket.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 struct TWindowSubItem;
 
@@ -353,7 +354,7 @@ void TWindowMainMenu::toggle_help_window() {
 
 s32 TWindowMainMenu::filter_menu_entry(s16 *id, s32 *enabled) {
     TObjPlayer *player = get_player_by_client_id(this->client_index);
-    CharacterAppearanceFields *p;
+    disp_data_part2 *p;
     s32 area;
     if (player == NULL) {
         return 0;
@@ -386,7 +387,7 @@ s32 TWindowMainMenu::filter_menu_entry(s16 *id, s32 *enabled) {
         }
         break;
     case MAIN_MENU_ITEM_TECHNIQUE:
-        if (p->classFlags & CLASS_FLAG_ANDROID) {
+        if (p->class_flags & CLASS_FLAG_ANDROID) {
             return 0;
         }
         if (area == AREA_LOBBY || area == AREA_PIONEER2_EP1 || area == AREA_PIONEER2_EP2) {

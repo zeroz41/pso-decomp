@@ -16,6 +16,7 @@
 #include "AngleUnits.h"
 #include "ArrayCount.h"
 #include "pso/system/KeyboardKey.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 const u32 input_button_mask_table[14] = {
     BUTTON_UP,          BUTTON_DOWN,         BUTTON_LEFT,        BUTTON_RIGHT,     BUTTON_STICK_UP,

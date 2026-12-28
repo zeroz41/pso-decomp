@@ -10,6 +10,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/scene/TScene.h"
 
 void CapturedTarget::clear() {
     uid = NO_ENTITY_ID;

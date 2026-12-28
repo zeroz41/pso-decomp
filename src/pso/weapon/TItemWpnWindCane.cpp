@@ -21,6 +21,7 @@
 #include "pso/audio/SoundRequests.h"
 #include <ginja/MatrixStack.h>
 #include "AngleUnits.h"
+#include "pso/system/scene/TScene.h"
 
 void charge_ready_timer(TObject *weapon) {
     if (weapon != NULL) {

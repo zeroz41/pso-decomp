@@ -11,6 +11,7 @@
 #include "pso/object/ambient/TObjLight_SceneLights.h"
 #include "pso/object/ambient/TObjRainCtrl.h"
 #include "pso/map/FloorWaveEvents.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 s32 init_forest2_area(void) {
     load_floor_sound_bank(get_current_floor_area());

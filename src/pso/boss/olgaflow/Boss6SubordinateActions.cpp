@@ -9,6 +9,7 @@
 #include "pso/network/protocol/subcmd_6x.h"
 #include "pso/enemy/TObjEnemyCustom.h"
 #include "ArrayCount.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
 
 int olga_flow_subordinate_actions_enabled;
 
@@ -106,8 +107,7 @@ void send_6xAD_olga_flow_subordinate_boss_actions(u8 *actions) {
     }
 }
 
-// The two packet flag bits are loaded from .sdata2 ahead of the function's float literals: file constants
-// whose address the read takes, emitted at their first user (the TBoss6Type2.cpp form).
+// The two flag bits of an action byte in the subordinate-actions packet.
 static const u8 random_action_flag = 0x40;
 static const u8 forced_action_flag = 0x20;
 

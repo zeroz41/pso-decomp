@@ -18,7 +18,6 @@
 #include "pso/render/NinjaUtil.h"
 #include "pso/map/FloorArea.h"
 #include "ArrayCount.h"
-#include "pso/player/TObjPlayerFloorInline.h"
 
 f32 member_name_window_pos[2] = { 219.0f, 100.0f };
 

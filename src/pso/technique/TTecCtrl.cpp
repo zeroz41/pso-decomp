@@ -65,6 +65,7 @@
 #include "ArrayCount.h"
 #include "fused.h"
 #include "pso/ui/hud/TMainCursorHelpers.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 TechniqueParams calculated_technique_params;
 // Per player: the technique boosts of the equipped weapon and shield.

@@ -2596,7 +2596,7 @@ CharacterClassAppearance class_appearance_table[19] = {
 };
 // clang-format on
 
-CharacterAppearanceFields class_appearance_preset_table[13] = {
+disp_data_part2 class_appearance_preset_table[13] = {
     { "", { 0 }, 0xFFFFFFFF, 0, { 0 }, 0, 0, 0, 0, 2, 37, 0, 1, 0, 0, 0, 133, 73, 41, 0.3333333432674408f, 0.5f },
     { "", { 0 }, 0xFFFFFFFF, 0, { 0 }, 0, 1, 1, 0, 2, 42, 5, 3, 0, 0, 0, 255, 90, 178, 0.3333333432674408f, 0.5f },
     { "", { 0 }, 0xFFFFFFFF, 0, { 0 }, 0, 2, 2, 0, 2, 49, 0, 4, 0, 0, 0, 0, 0, 0, 0.3333333432674408f, 0.0f },

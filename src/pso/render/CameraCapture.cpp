@@ -30,6 +30,7 @@
 #include "pso/system/ControllerInput.h"
 #include "pso/effect/sprite/TQuadSprite.h"
 #include "AngleUnits.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 static NJS_TEXNAME effect_textures[54] = {
     { "f008_white_npr01", 0, NULL },        { "f032_awa_apn01", 0, NULL },

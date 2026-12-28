@@ -43,7 +43,7 @@ void TObjPlayer::clear_state_flags(s32 mask) {
 }
 
 void clear_timer_flag_unless_android(TObjPlayer *player) {
-    if (!(player->appearance.classFlags & CLASS_FLAG_ANDROID)) {
+    if (!(player->appearance.class_flags & CLASS_FLAG_ANDROID)) {
         player->clear_state_flags(0x10000);
     }
 }

@@ -36,6 +36,7 @@
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 #include "pso/object/base/ActorStatusFlags.h"
+#include "pso/system/scene/TScene.h"
 
 extern const Vec beast_zero_vector = { 0.0f, 0.0f, 0.0f };
 
@@ -724,7 +725,7 @@ void TObjEneZako::update_target_near_flag() {
     if (((TObjBase *)target)->get_entity_id() < FIRST_ENEMY_ID && is_actor_cadence_frame(30)) {
         player = (TObjPlayer *)target;
         dist = horizontal_distance_squared(&player->position, &position);
-        switch (player->appearance.classFlags & CLASS_FLAG_TYPE_MASK) {
+        switch (player->appearance.class_flags & CLASS_FLAG_TYPE_MASK) {
         case CLASS_FLAG_HUNTER:
             if (test_actor_flags(ACTOR_FLAG_TARGET_NEAR)) {
                 if (BEAST_HUNTER_NEAR_EXIT_DISTANCE_SQ < dist) {

@@ -29,6 +29,7 @@
 #include "pso/audio/SoundPlayback.h"
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 extern "C" {
 s32 sndFXCtrl(int, int, int);

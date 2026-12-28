@@ -37,6 +37,7 @@
 #include "pso/ui/TLevelSelect.h"
 #include "pso/quest/QuestFloorDesignation.h"
 #include "pso/object/base/AttackKind.h"
+#include "pso/system/scene/TScene.h"
 
 BmlResource *hangceiling_cave01_model_archive;
 NJS_TEXLIST **turiten_singo_texture_lists;

@@ -18,6 +18,7 @@
 #include "pso/technique/TechniqueId.h"
 #include "pso/object/base/EntityId.h"
 #include "pso/object/base/AttackKind.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 const char *TTecSifta::class_name = "TTecSifta";
 

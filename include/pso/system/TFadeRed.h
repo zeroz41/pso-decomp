@@ -18,4 +18,8 @@ public:
 
 LAYOUT_ASSERT(TFadeRed_size, sizeof(TFadeRed) == 0x2C);
 
+inline s32 TFadeRed::get_viewport_index() {
+    return viewport_index;
+}
+
 #endif

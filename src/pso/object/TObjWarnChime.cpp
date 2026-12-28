@@ -9,6 +9,7 @@
 #include "pso/map/FloorArea.h"
 #include "pso/network/client_id.h"
 #include "ArrayCount.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 const char *TObjWarnChime_name = "TObjWarnChime";
 

@@ -9,7 +9,7 @@ struct NJS_POINT2;
 #include "pso/ui/frontend/CardSaveCheck.h"
 
 struct CreationTextureCacheEntry;
-struct CharacterAppearanceFields;
+struct disp_data_part2;
 struct OSContext;
 class TAdGuideTxtGC;
 class TAdChrSelPlayerGC;

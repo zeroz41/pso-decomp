@@ -50,6 +50,7 @@
 #include "AngleUnits.h"
 #include "ArrayCount.h"
 #include "pso/enemy/EnemyRtIndex.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 extern "C" const char dimedian_sl_body_model_filename[20] = "df3_sl_wala_body.nj";
 extern "C" const char dimedian_ssl_body_model_filename[24] = "df3_ssl_wala_body.nj";

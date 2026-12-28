@@ -59,6 +59,8 @@
 #include "pso/quest/QuestFloorDesignation.h"
 #include "pso/object/base/ObjectSetData.h"
 #include "pso/item/item_create.h"
+#include "pso/system/scene/TScene.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
 
 static const f32 container_item_debug_radius = 40.0f;
 static const f32 container_item_model_scale = 0.85f;

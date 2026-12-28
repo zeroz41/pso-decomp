@@ -186,9 +186,9 @@ void disp_data_part2::bswap() {
 
     bswap_32(&name_colour);
     bswap_32(&name_colour_checksum);
-    bswap_32(&v1_flags);
+    bswap_32(&class_flags);
     for (i = 0; i < ARRAY_COUNT(appearance_data); i++) {
-        bswap_16(&appearance_data[i]);
+        bswap_16((u16 *)&appearance_data[i]);
     }
     bswap_32((u32 *)&proportions.x);
     bswap_32((u32 *)&proportions.y);

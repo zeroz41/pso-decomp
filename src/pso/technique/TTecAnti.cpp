@@ -22,6 +22,7 @@
 #include "pso/technique/TechniqueId.h"
 #include "ArrayCount.h"
 #include "pso/object/base/AttackKind.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 const char *TTecAnti::class_name = "TTecAnti";
 

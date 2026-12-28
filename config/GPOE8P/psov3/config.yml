@@ -253,7 +253,7 @@ force_active:
   - __ct__23Pso3CharacterSaveRecordFv
   - item_type_greater__FP14BankItemRecordP14BankItemRecord
   - item_class_greater__FP14BankItemRecordP14BankItemRecord
-  - select_unused_appearance_part__FP25CharacterAppearanceFieldsl
+  - select_unused_appearance_part__FP15disp_data_part2l
   - __ct__26TObjEneBm3FlyNest_CarryFlyFP7TObjectP3VecP3VecP3VecPll
   - clear_position
   - close_if_open
@@ -1455,8 +1455,8 @@ force_active:
   - __ct__11TObjPathEbiFP7TObjectP13ObjectSetData
   - __ct__15TObjPathDolphinFP7TObjectP13ObjectSetData
   - set_save_time__12TPlyCharDataFUl
-  - draw_model_tinted__17TAdChrSelPlayerGCFP10NJS_OBJECTP25CharacterAppearanceFieldsf
-  - draw_model_tinted_opaque__17TAdChrSelPlayerGCFP10NJS_OBJECTP25CharacterAppearanceFields
+  - draw_model_tinted__17TAdChrSelPlayerGCFP10NJS_OBJECTP15disp_data_part2f
+  - draw_model_tinted_opaque__17TAdChrSelPlayerGCFP10NJS_OBJECTP15disp_data_part2
   - boss7_run_task_stub__Fv
   - draw_boss4_zako_entries
   - __ct__19TItemWpnOrgaFlowRodFP7TObjectP9TItemData

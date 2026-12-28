@@ -36,7 +36,6 @@
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
 #include "fused.h"
-#include "pso/player/TObjPlayerFloorInline.h"
 
 void WordSelectMessage::init() {
     s32 i;
@@ -929,7 +928,7 @@ s32 TWindowDD::get_player_battle_flag_state(u16 client) {
 
     player = get_player_by_client_id(client);
     if (player != NULL) {
-        class_flags = player->appearance.classFlags;
+        class_flags = player->appearance.class_flags;
         if (class_flags & CLASS_FLAG_MALE) {
             return 0;
         }

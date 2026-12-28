@@ -15,7 +15,6 @@
 #include "pso/quest/challenge/ChallengeModeState.h"
 #include "pso/network/client_id.h"
 #include "ArrayCount.h"
-#include "pso/player/TPlyCharDataInlines.h"
 #include "pso/ui/window/TObjCHTimeWin.h"
 
 int TObjCHTimeWin::timer_value;
@@ -42,10 +41,10 @@ void TObjPlayer::rebuild_players_for_stage(s32 stage) {
                 continue;
             }
             VecCopy(&pos, &p->position);
-            chr = *(disp_data_part2 *)&p->appearance;
+            chr = p->appearance;
             hdr = p->guild_card_tag;
             delete p;
-            switch (chr.v1_flags & CLASS_FLAG_TYPE_MASK) {
+            switch (chr.class_flags & CLASS_FLAG_TYPE_MASK) {
             case CLASS_FLAG_HUNTER:
                 t = &hunter_stage_start_parameters[stage];
                 break;
@@ -91,7 +90,7 @@ void TObjPlayer::rebuild_players_for_stage(s32 stage) {
 // Dead-stripped: all that is left of it is the order of the record functions after this file's code. TPlyCharData's
 // destructor, TPlyDispConfig's constructor, the guild card tag copy and the visual record copy come ahead of
 // TPlyCharData's and PlayerGuildCardTag's constructors there, so a function later in this file than
-// rebuild_players_for_stage first needed those four, in the reverse of that order. Minimal body, our name.
+// rebuild_players_for_stage first needed those four, in the reverse of that order. Name and body are inferred.
 void release_stage_player_record(TObjPlayer *player, TPlyCharData *record, disp_data_part2 *visual,
                                  PlayerGuildCardTag *tag) {
     *visual = record->m_disp_part2;

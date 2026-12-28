@@ -5,6 +5,8 @@
 
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 #include "ArrayCount.h"
+#include "pso/system/scene/TScene.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
 
 const char *chat_sensor_name = "TOChatSensor";
 

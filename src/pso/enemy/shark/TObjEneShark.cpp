@@ -50,6 +50,7 @@
 #include "ArrayCount.h"
 #include "pso/system/Difficulty.h"
 #include "pso/enemy/EnemyRtIndex.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 extern player_stats **shark_stats_params;
 extern AttackParams **shark_attack_params;

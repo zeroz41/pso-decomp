@@ -15,6 +15,7 @@
 #include "pso/camera/TCameraCtrl.h"
 #include <ginja/MatrixTransforms.h>
 #include "pso/object/base/TObjBase.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 const char *TObjEneHoldEffect::class_name = "TObjEneHoldEffect";
 

@@ -13,6 +13,7 @@
 #include <ginja/ProjectedStripDraw.h>
 #include <ginja/ChunkModelDraw.h>
 #include "AngleUnits.h"
+#include "pso/object/base/TObjAction.h"
 
 const char *photon_rainbow_class_name = "TPhotonRainbow";
 

@@ -13,6 +13,8 @@
 #include "pso/enemy/EnemyRtIndex.h"
 #include "pso/object/base/AttackKind.h"
 #include "pso/object/base/ActorStatusFlags.h"
+#include "pso/system/scene/OfflineGameScene.h"
+#include "pso/system/scene/TScene.h"
 struct NJS_OBJECT;
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/render/TCloseUpAlpha.h"
@@ -530,7 +532,7 @@ void TObjEneGibbles::refresh_target() {
             VecCopy(&v, &p->body_center);
             subtract_vector(&v, &body_center);
             d = v.x * v.x + v.z * v.z;
-            if ((p->appearance.classFlags & target_class_mask) && d < best &&
+            if ((p->appearance.class_flags & target_class_mask) && d < best &&
                 check_path_obstructed(&p->body_center) != 1) {
                 best_id = p->get_entity_id();
                 best = d;

@@ -43,6 +43,8 @@
 #include "pso/system/GameModeQueries.h"
 #include "AngleUnits.h"
 #include "ArrayCount.h"
+#include "pso/system/scene/OfflineGameScene.h"
+#include "pso/system/scene/TScene.h"
 
 extern "C" {
 

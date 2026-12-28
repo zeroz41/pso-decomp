@@ -30,6 +30,7 @@
 #include "pso/ui/city/TShopEquipmentSellWindow.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
+#include "pso/system/scene/TScene.h"
 
 TWindowDDStateEntry word_select_state_table[WORD_SELECT_STATE_COUNT] = {
     { 0x04, WORD_SELECT_WORD_PROMPT_SELECT_FORM },

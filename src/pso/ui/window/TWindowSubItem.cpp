@@ -42,7 +42,6 @@
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/system/TextGroup.h"
-#include "pso/item/TItemInline.h"
 
 #define BACK_PRESSED(idx)                                                                                              \
     (test_pressed_buttons_packed(&controller_input_state.controllers[idx], BUTTON_B) ||                                \

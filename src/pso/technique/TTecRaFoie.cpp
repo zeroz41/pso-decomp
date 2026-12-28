@@ -28,6 +28,7 @@
 #include "pso/technique/TechniqueId.h"
 #include "pso/object/base/EntityId.h"
 #include "pso/object/base/AttackKind.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 // Per band: the particle bursts of the explosion. TECHNIQUE_EMITTER_AT_BASE bursts at the explosion's
 // position instead of 8 above it.

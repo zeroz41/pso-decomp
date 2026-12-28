@@ -12,6 +12,7 @@
 #include "pso/ui/Language.h"
 #include "pso/ui/TLevelSelect.h"
 #include "pso/system/FileExtension.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
 
 void build_6x75_update_quest_flag_dc(G_UpdateQuestFlag_V3_BB_6x75 *packet) {
     packet->subcommand = SUBCMD_6x75_UPDATE_QUEST_FLAG;

@@ -61,6 +61,7 @@
 #include "fused.h"
 #include "pso/system/Difficulty.h"
 #include "pso/enemy/EnemyRtIndex.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 DelDepthParameters *TObjEneDelDepth::tune_params;
 BmlResource *TObjEneDelDepth::shared_resource;

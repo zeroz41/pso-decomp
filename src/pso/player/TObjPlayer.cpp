@@ -164,8 +164,6 @@
 #include "pso/object/collision/TObjBgmColCtrl.h"
 #include "pso/object/base/AttackKind.h"
 #include "pso/object/base/ActorStatusFlags.h"
-#include "pso/player/TObjPlayerInline.h"
-#include "pso/player/TObjPlayerInline2.h"
 #include "pso/player/MaterialUsageInline.h"
 #include "pso/system/CxxRuntime.h"
 #include "pso/player/PhotonBlastResults.h"
@@ -199,33 +197,12 @@
 #include "pso/technique/TechniqueId.h"
 #include "pso/weapon/WeaponSpecialKind.h"
 #include "pso/system/KeyboardKey.h"
-#include "pso/item/TItemInline.h"
-#include "pso/player/TObjPlayerFloorInline.h"
 #include "pso/player/TObjPlayerInline3.h"
-#include "pso/player/PlayerAttackControllerInline.h"
-#include "pso/player/PlayerStateInline.h"
-#include "pso/player/TObjPlayerItemInline.h"
-#include "pso/player/RenderMaterialStateInline.h"
-#include "pso/player/PlayerCharDataEntryInline.h"
-#include "pso/player/PhotonChairSeatInline.h"
-#include "pso/player/TPlyCharDataInline.h"
-#include "pso/player/PendingItemDropInline.h"
-#include "pso/system/TFadeRedInline.h"
-#include "pso/system/data/FlagWordInline.h"
-#include "pso/item/InventoryEntryCopyInline.h"
-#include "pso/player/PlayerLevelTableRowInline.h"
-#include "pso/player/TLockOnCursorInline.h"
 #include "pso/object/base/TObjMotionInline.h"
-#include "pso/player/PlayerPadBindingInline.h"
-#include "pso/player/ActionPaletteInline.h"
-#include "pso/player/PhotonBlastGaugeInline.h"
-#include "pso/player/PlayerPkStateInline.h"
 #include "pso/network/protocol/subcmd_6x_player.h"
-#include "pso/player/TPlyMotionCtrlInline.h"
 #include "pso/player/PlayerFollowParticlesInline.h"
-#include "pso/player/PhotonBlastRegistryInline.h"
-#include "pso/player/PlayerTechniqueStateInline.h"
 #include "pso/player/PlayerTelepipeInline.h"
+#include "pso/ui/hud/TMainCursorHelpers.h"
 
 static const f32 player_lock_range_sq = 2500.0f;
 static const f32 player_lock_release_range_sq = 3600.0f;
@@ -477,7 +454,7 @@ TObjPlayer::~TObjPlayer() {
 }
 
 void TObjPlayer::update_body_parts(disp_data_part2 *visual) {
-    *(disp_data_part2 *)&appearance = *visual;
+    appearance = *visual;
     this->model_load_flags = 255;
     update_body_parts();
     create_hair_move_sim(this);
@@ -3905,7 +3882,7 @@ void TObjPlayer::fill_player_record(PlayerSyncRecord *record) {
     record->floor = get_floor();
     record->player_flags = state_flags;
     record->language = get_language();
-    record->visual = *(disp_data_part2 *)&appearance;
+    record->visual = appearance;
     record->inventory.count = inventory_objects->run_state_query(record->inventory.items);
     saved_hp = get_actor_hp();
     saved_tp = get_actor_tp();
@@ -6046,11 +6023,11 @@ s8 clamp_class_index(s8 cls) {
 }
 
 s8 TObjPlayer::get_class_index() {
-    return (s8)this->appearance.classId;
+    return (s8)this->appearance.char_class;
 }
 
 s32 TObjPlayer::get_class_flags() {
-    return this->appearance.classFlags;
+    return this->appearance.class_flags;
 }
 
 s32 TObjPlayer::get_language() {

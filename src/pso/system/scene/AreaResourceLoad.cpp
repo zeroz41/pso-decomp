@@ -56,6 +56,7 @@
 #include "pso/technique/TTecLuker.h"
 #include "pso/object/quest/TObjQuestCol.h"
 #include "pso/item/item_create.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 // Session resources, loaded front to back by run_area_load_tables and released
 // back to front by free_area_resources (load, release pairs).

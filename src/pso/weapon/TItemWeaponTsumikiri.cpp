@@ -9,6 +9,7 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/map/FloorArea.h"
 #include "pso/object/base/TObjAction.h"
+#include "pso/system/scene/TScene.h"
 
 TItem *create_photon_field_weapon(TItemData *item) {
     if (item != NULL) {

@@ -46,10 +46,8 @@
 #include "pso/enemy/TObjEnemy.h"
 
 #include "pso/object/base/TObjAction.h"
-#include "pso/item/TItemInline.h"
-#include "pso/player/TObjPlayerFloorInline.h"
 #include "pso/system/newton_sqrt.h"
-#include "pso/system/SubtractiveRngInline.h"
+#include "pso/system/SubtractiveRng.h"
 #include "pso/object/base/ActorFlags.h"
 #include "pso/ui/font/TFontSmallTask.h"
 
@@ -73,7 +71,6 @@
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
 
 #include "pso/network/TLobby.h"
-#include "pso/system/SubtractiveRng.h"
 
 #include "pso/enemy/dubchik/TOCtrlDubchik.h"
 

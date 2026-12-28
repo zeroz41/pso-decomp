@@ -13,6 +13,7 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/object/base/TObjAction.h"
 #include "pso/system/GameModeQueries.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 const char *shop_sequence_class_name = "TShopSequence";
 

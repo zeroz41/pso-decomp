@@ -14,6 +14,7 @@
 #include "pso/map/area/Dragon2Scene.h"
 #include "pso/map/FloorWaveEvents.h"
 #include "pso/audio/SoundPlayback.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 s32 load_dragon2_scene(void) {
     load_floor_sound_bank(get_current_floor_area());

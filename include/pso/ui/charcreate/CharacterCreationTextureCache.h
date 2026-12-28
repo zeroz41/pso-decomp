@@ -4,7 +4,7 @@
 #include <ginja/GinjaMaterialState.h>
 #include <stddef.h>
 
-struct CharacterAppearanceFields;
+struct disp_data_part2;
 struct CharacterClassAppearance;
 struct CharacterTextureList;
 struct TChCrLoadAfsTextureReq;
@@ -15,7 +15,7 @@ struct CharacterTextureLoadSet {
     NJS_TEXNAME entries[8];
     NJS_TEXLIST list;
 
-    void build_appearance_texture_names(CharacterAppearanceFields *appearance, CharacterClassAppearance *definition,
+    void build_appearance_texture_names(disp_data_part2 *appearance, CharacterClassAppearance *definition,
                                         CharacterTextureList *source);
 };
 
@@ -34,11 +34,11 @@ struct CreationTextureCacheEntry {
     CreationTextureLoadSlot head_textures;
     CreationTextureLoadSlot body_textures;
 
-    s32 is_entry_equal(CharacterAppearanceFields *character);
-    s32 count_char_diffs(CharacterAppearanceFields *character);
-    void copy_slot_data(CharacterAppearanceFields *character);
+    s32 is_entry_equal(disp_data_part2 *character);
+    s32 count_char_diffs(disp_data_part2 *character);
+    void copy_slot_data(disp_data_part2 *character);
     // Binds the appearance's texture lists and queues a load for each part that has one.
-    void request_textures(CharacterAppearanceFields *appearance);
+    void request_textures(disp_data_part2 *appearance);
 
     // Releases the texture lists of the parts that finished loading.
     void release_texture_lists();
@@ -57,10 +57,10 @@ LAYOUT_ASSERT(CreationTextureCacheEntry_hair, offsetof(CreationTextureCacheEntry
 LAYOUT_ASSERT(CreationTextureCacheEntry_head, offsetof(CreationTextureCacheEntry, head_textures) == 0x184);
 LAYOUT_ASSERT(CreationTextureCacheEntry_body, offsetof(CreationTextureCacheEntry, body_textures) == 0x2F8);
 void bind_appearance_texture_lists(CharacterTextureLoadSet *hair, CharacterTextureLoadSet *head,
-                                   CharacterTextureLoadSet *body, CharacterAppearanceFields *appearance);
+                                   CharacterTextureLoadSet *body, disp_data_part2 *appearance);
 extern CreationTextureCacheEntry creation_texture_cache[CREATION_TEXTURE_CACHE_CAPACITY];
 s32 count_remaining_slots();
-s32 has_matching_entry(CharacterAppearanceFields *character);
+s32 has_matching_entry(disp_data_part2 *character);
 CreationTextureCacheEntry *find_free_slot();
 s32 evict_char_entries(s32 limit);
 #endif

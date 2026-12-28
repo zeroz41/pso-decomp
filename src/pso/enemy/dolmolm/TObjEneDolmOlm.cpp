@@ -71,6 +71,8 @@
 #include "pso/ui/frontend/TAdMultiChgGameModeGC.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "AngleUnits.h"
+#include "pso/system/scene/OfflineGameScene.h"
+#include "pso/system/scene/TScene.h"
 
 const char *dolmolm_model_names[3] = {
     "abgc01_wola_body.nj",

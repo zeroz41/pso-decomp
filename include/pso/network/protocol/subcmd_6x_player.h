@@ -1,7 +1,7 @@
 #ifndef PSO_NETWORK_PROTOCOL_SUBCMD_6X_PLAYER_H
 #define PSO_NETWORK_PROTOCOL_SUBCMD_6X_PLAYER_H
 
-// The packet members that the files including this header define inline; other files call the kept copies.
+// The inline members of the packets about players, and game_subcommand::bswap_header.
 
 #include "pso/network/protocol/subcmd_6x.h"
 #include "pso/system/byteswap.h"
@@ -15,7 +15,7 @@ inline void G_UpdateEntityStat_6x9A::bswap() {
     bswap_16(&entity_index);
 }
 
-SHARED_INLINE void game_subcommand::bswap_header() {
+inline void game_subcommand::bswap_header() {
     bswap_16(&entity_id);
 }
 

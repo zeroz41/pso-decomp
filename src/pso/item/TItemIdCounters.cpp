@@ -29,6 +29,7 @@
 #include "pso/object/base/EntityId.h"
 #include "pso/enemy/EnemyRtIndex.h"
 #include "pso/network/protocol/subcmd_6x_item_drop.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
 
 s32 lbl_805D54E0;
 s32 build_item_id_mode;

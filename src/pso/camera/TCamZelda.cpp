@@ -39,6 +39,7 @@
 #include "pso/render/Draw2D.h"
 #include "pso/ui/hud/TLockOnCursor.h"
 #include "ArrayCount.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 u8 camera_override_flags;
 

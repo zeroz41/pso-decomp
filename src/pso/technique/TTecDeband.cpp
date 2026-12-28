@@ -17,6 +17,7 @@
 #include "pso/object/base/AttackKind.h"
 #include "pso/audio/SoundRequests.h"
 #include "pso/system/SoundEffect.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 const char *TTecDeband::class_name = "TTecDeband";
 

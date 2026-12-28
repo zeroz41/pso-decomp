@@ -18,6 +18,7 @@
 #include "pso/object/base/TObjAction.h"
 #include "pso/system/task/TMainTask.h"
 #include "ArrayCount.h"
+#include "pso/system/scene/OfflineGameScene.h"
 const char *TWindowCtrlMain::class_name = "TWindowCtrlMain";
 const char *TWindowCtrlScreen::class_name = "TWindowCtrlScreen";
 const char *TWindowCtrlSub::class_name = "TWindowCtrlSub";

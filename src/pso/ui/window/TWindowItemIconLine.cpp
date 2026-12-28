@@ -28,7 +28,6 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/item/ItemType.h"
-#include "pso/item/TItemInline.h"
 
 // HUD sprite-sheet pixel origin (u, v) of each item icon, indexed by get_entry_ptr.
 extern const NJS_POINT2 status_disp_item_icon_coord_table[51] = {

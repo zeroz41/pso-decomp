@@ -24,6 +24,7 @@
 #include "pso/npc/TargetPlayerLookup.h"
 #include "AngleUnits.h"
 #include "pso/object/base/AttackKind.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 extern const Vec nano_drago_beam_forward = { 0.0f, 0.0f, 0.0f };
 

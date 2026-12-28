@@ -6,6 +6,7 @@
 #include <dolphin/mtx/GeoTypes.h>
 #include "pso/object/CursorAction.h"
 #include "pso/object/base/TObjBase.h"
+#include "pso/object/base/CollisionActorLookup.h"
 #include "pso/system/data/FlagWord.h"
 
 struct QuestObjectEntry;
@@ -202,6 +203,9 @@ inline s32 TObjColli::get_cursor_action() {
 
 // The actor table's counts (TObjColli.cpp).
 s32 get_registered_player_count();
-int get_entity_table_count();
+
+inline int get_entity_table_count() {
+    return entity_table_count;
+}
 
 #endif

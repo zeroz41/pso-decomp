@@ -11,6 +11,7 @@
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/render/NinjaUtil.h"
 #include "ArrayCount.h"
+#include "pso/system/scene/TScene.h"
 
 struct BmlResource;
 struct NJS_TEXLIST;

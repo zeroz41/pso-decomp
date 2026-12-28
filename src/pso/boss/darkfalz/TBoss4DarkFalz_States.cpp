@@ -40,6 +40,7 @@
 #include "pso/quest/QuestStoryFlags.h"
 #include "ArrayCount.h"
 #include "pso/system/Difficulty.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
 
 extern "C" {
 extern Vec dark_falz_demo5_position;

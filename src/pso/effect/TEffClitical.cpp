@@ -23,6 +23,7 @@
 #include "pso/render/model_render_state.h"
 #include <ginja/MatrixStack.h>
 #include "pso/technique/TechniqueRingwaveList.h"
+#include "pso/object/base/TObjAction.h"
 
 f32 TEffClitical::alpha_approach_step = 0.15f;
 const char *TEffClitical::class_name = "TEffClitical";

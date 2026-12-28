@@ -410,13 +410,14 @@ TObject *create_hair_move_sim(TObjPlayer *player) {
 
 s32 TObjWaitEntryHairMoveSim::is_level_in_table(TObjPlayer *player) {
     HairEffectEntry *e;
-    if (player->appearance.flags & 0xA) {
+    if (player->appearance.v2_flags & 0xA) {
         return 0;
     }
-    for (e = hair_effect_selection_table; e->class_id >= 0 && e->class_id <= player->appearance.classId; e++) {
-        if (player->appearance.classId == e->class_id &&
-            (player->appearance.hair == e->head_model_hair || player->appearance.hair == e->hair_model_hair ||
-             player->appearance.head == e->attachment_model_head)) {
+    for (e = hair_effect_selection_table; e->class_id >= 0 && e->class_id <= player->appearance.char_class; e++) {
+        if (player->appearance.char_class == e->class_id &&
+            (player->appearance.parts.hair == e->head_model_hair ||
+             player->appearance.parts.hair == e->hair_model_hair ||
+             player->appearance.parts.head == e->attachment_model_head)) {
             return 1;
         }
     }
@@ -426,13 +427,13 @@ s32 TObjWaitEntryHairMoveSim::is_level_in_table(TObjPlayer *player) {
 void TObjWaitEntryHairMoveSim::create_hair_effects() {
     HairEffectEntry *e;
     NJS_OBJECT *model;
-    for (e = hair_effect_selection_table; e->class_id >= 0 && e->class_id <= player->appearance.classId; e++) {
-        if (player->appearance.classId == e->class_id) {
-            if (player->appearance.hair == e->head_model_hair) {
+    for (e = hair_effect_selection_table; e->class_id >= 0 && e->class_id <= player->appearance.char_class; e++) {
+        if (player->appearance.char_class == e->class_id) {
+            if (player->appearance.parts.hair == e->head_model_hair) {
                 model = player->head_model;
-            } else if (player->appearance.hair == e->hair_model_hair) {
+            } else if (player->appearance.parts.hair == e->hair_model_hair) {
                 model = player->hair_model;
-            } else if (player->appearance.head == e->attachment_model_head) {
+            } else if (player->appearance.parts.head == e->attachment_model_head) {
                 model = player->attachment_model;
             } else {
                 continue;
@@ -490,10 +491,10 @@ void T_OWEHMS_Exp::start_bone_rotation() {
 }
 
 s32 TObjWaitEntryHairMoveSim::get_move_done_result(TObjPlayer *player) {
-    if (!(player->appearance.flags & 0xA)) {
+    if (!(player->appearance.v2_flags & 0xA)) {
         return -1;
     }
-    switch (player->appearance.extraModel) {
+    switch (player->appearance.extra_model) {
     case 6:
         return 0;
     }

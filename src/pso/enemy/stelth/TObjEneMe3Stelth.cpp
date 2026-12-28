@@ -87,6 +87,7 @@
 #include "pso/object/base/ActorStatusFlags.h"
 #include "pso/boss/volopt/TBoss3VoloptP01.h"
 #include "pso/enemy/deldepth/DelDepthData.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 // The Stelth code's constant objects.
 

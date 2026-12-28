@@ -218,7 +218,7 @@ inline void TScene::set_ready() {
     floor_scene_ready_flag = 1;
 }
 
-SHARED_INLINE s32 get_current_floor(void) {
+inline s32 get_current_floor(void) {
     return current_floor_index;
 }
 

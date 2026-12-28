@@ -238,7 +238,7 @@ void TWindowSimpleStatus::update_lockon_window() {
 void TWindowItemString::show_player_name(s32 client_id) {
     const char *str;
     TObjPlayer *player;
-    CharacterAppearanceFields *appearance;
+    disp_data_part2 *appearance;
 
     player = get_player_by_client_id(client_id);
     if (player == NULL) {
@@ -267,7 +267,7 @@ void TWindowItemString::show_player_name(s32 client_id) {
         color = 0xFFFF0000;
         return;
     }
-    color = appearance->nameColor;
+    color = appearance->name_colour;
 }
 
 void TWindowSimpleStatus::update_hp_tp_level() {

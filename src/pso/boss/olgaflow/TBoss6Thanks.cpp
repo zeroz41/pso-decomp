@@ -31,6 +31,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "ArrayCount.h"
 #include "pso/system/Difficulty.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 LAYOUT_ASSERT(Thanks_state, offsetof(TBoss6Thanks, state) == 0x1c);
 LAYOUT_ASSERT(Thanks_current_motion, offsetof(TBoss6Thanks, current_motion) == 0x20);

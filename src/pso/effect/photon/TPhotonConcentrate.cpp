@@ -14,6 +14,7 @@
 #include "pso/object/base/TObjMotion.h"
 #include "pso/system/task/TObject.h"
 #include "AngleUnits.h"
+#include "pso/object/base/TObjAction.h"
 
 const char *TPhotonConcentrate::class_name = "TPhotonConcentrate";
 

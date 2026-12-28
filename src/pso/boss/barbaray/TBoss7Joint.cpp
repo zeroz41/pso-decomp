@@ -21,6 +21,7 @@
 #include "pso/system/byteswap.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/enemy/EnemyRtIndex.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
 
 // The joint's one collision body (init_params copies it), then its class name.
 extern const CollisionBody boss7_joint_collision_body_desc = { { 0.0f, 0.0f, 0.0f },

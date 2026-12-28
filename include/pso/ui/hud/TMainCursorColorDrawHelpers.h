@@ -8,12 +8,6 @@
 // ConstantColorDraw's methods and the TargetCursorList/TargetCursorRecord accessors; TMainCursor.cpp includes this
 // after TMainCursor's destructor.
 
-SHARED_INLINE ConstantColorDraw::ConstantColorDraw() {
-    clear_color();
-}
-
-inline ConstantColorDraw::~ConstantColorDraw() {}
-
 void ConstantColorDraw::set_color(NJS_ARGB *src) {
     color = *src;
 }

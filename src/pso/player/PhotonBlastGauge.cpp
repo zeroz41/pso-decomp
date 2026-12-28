@@ -1,7 +1,6 @@
 #include "pso/network/protocol/protocol_types.h"
 #include "pso/network/protocol/subcmd_6x.h"
 #include "pso/network/protocol/subcmd_6x_player.h"
-#include "pso/player/TObjPlayerFloorInline.h"
 #include "pso/network/protocol/subcommand_validation_player.h"
 #include "pso/network/TGameProtocol.h"
 #include "types.h"
@@ -20,7 +19,7 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
-#include "pso/system/data/FlagWordInline.h"
+#include "pso/system/scene/TScene.h"
 
 PhotonBlastGauge::PhotonBlastGauge() {
     donation.init_reset_fields();

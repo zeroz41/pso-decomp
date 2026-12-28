@@ -4,7 +4,6 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/object/base/TObjAction.h"
 #include "pso/weapon/TItemWeapon.h"
-#include "pso/item/TItemInline.h"
 
 TItem *TItemObjWpnPowerUp::create(TItemData *item) {
     if (item != NULL) {

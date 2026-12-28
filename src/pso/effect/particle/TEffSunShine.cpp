@@ -29,6 +29,7 @@
 #include "pso/camera/TCameraCtrl.h"
 #include <ginja/MatrixVector.h>
 #include "pso/effect/sprite/TQuadSprite.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 s32 sun_shine_enabled = 1;
 

@@ -15,6 +15,8 @@
 #include "pso/camera/TObjLiveCamera.h"
 #include "pso/map/area/AreaScene.h"
 #include "pso/map/FloorResourceCallbacks.h"
+#include "pso/system/scene/OfflineGameScene.h"
+#include "pso/system/scene/TScene.h"
 
 // Load and release hooks in pairs, run forwards by run_load_callback_table and backwards by call_funcs_reverse.
 FloorResourceCallbacks static_resource_callback_table[5] = {

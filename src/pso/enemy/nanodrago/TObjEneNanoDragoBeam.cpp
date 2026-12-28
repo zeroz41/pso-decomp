@@ -26,6 +26,7 @@
 #include <ginja/MatrixVector.h>
 #include "AngleUnits.h"
 #include "pso/object/base/AttackKind.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 TObjEneNanoDragoBeam::TObjEneNanoDragoBeam(Vec *origin, Vec *target_pos, s32 trail, TObjEneNanoDrago *owner)
     : TObjColli(tl_06) {

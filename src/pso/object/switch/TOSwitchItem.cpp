@@ -9,6 +9,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/item/ItemType.h"
+#include "pso/system/scene/TScene.h"
 
 const char *switch_item_class_name = "TOSwitchItem";
 

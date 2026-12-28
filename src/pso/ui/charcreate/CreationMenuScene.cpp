@@ -29,7 +29,7 @@
 
 CharacterCreationEffects character_creation_effects;
 char character_creation_name_buffer[24];
-CharacterAppearanceFields character_creation_visual_record;
+disp_data_part2 character_creation_visual_record;
 BmlResource *creation_menu_main_obj;
 int creation_dressing_room_mode_flag;
 

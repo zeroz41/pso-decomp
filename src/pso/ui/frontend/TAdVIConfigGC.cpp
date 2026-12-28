@@ -27,6 +27,7 @@
 #include "pso/player/PlayerCommands.h"
 #include "ArrayCount.h"
 #include "pso/system/TextGroup.h"
+#include "pso/system/scene/TScene.h"
 
 s32 logo_clear_flag = 1;
 const char *TAdVIConfigGC::class_name = "TAdVIConfigGC";

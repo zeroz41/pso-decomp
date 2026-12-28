@@ -22,6 +22,7 @@
 #include <ginja/DebugFont.h>
 #include "pso/technique/TechniqueRingwaveList.h"
 #include "pso/technique/TTecZondeEffSub.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 const char *TTecZondeEff_class_name = "TTecZondeEff";
 NJS_TEXLIST tec_zonde_texture_list;

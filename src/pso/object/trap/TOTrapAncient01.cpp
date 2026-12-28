@@ -45,6 +45,7 @@
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
 #include "fused.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 BmlResource *trap_ancient01_bml_resource;
 

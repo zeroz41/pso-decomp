@@ -33,7 +33,6 @@ BmlMotionEntry **player_ending_motion_object;
 #include "pso/boss/darkfalz/TBoss4DarkFalz.h"
 #include "pso/player/TPlyInventory.h"
 #include "pso/object/base/TObjMotionInline.h"
-#include "pso/player/TObjPlayerInline2.h"
 
 EquippedWeaponAndMag::EquippedWeaponAndMag() {
     s32 i;

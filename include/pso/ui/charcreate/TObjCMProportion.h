@@ -8,7 +8,7 @@ struct CreationInputState;
 class TObjCMProportion : public TObject {
 public:
     static const char *name;
-    CharacterAppearanceFields *appearance;
+    disp_data_part2 *appearance;
     s32 initialized, active;
     f32 fade;
     TObjCMProportion(TObject *parent);

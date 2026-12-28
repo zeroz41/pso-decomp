@@ -14,7 +14,7 @@ enum cm_auto_mk_state_id {
 class TObjCMAutoMkData : public TObject {
 public:
     static const char *name;
-    CharacterAppearanceFields *appearance;
+    disp_data_part2 *appearance;
     cm_auto_mk_state_id state;
     s32 ticks;
     s16 red, green, blue, padding;

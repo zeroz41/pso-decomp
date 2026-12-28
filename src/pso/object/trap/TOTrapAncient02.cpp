@@ -53,6 +53,8 @@
 #include "fused.h"
 #include "pso/system/Difficulty.h"
 #include "pso/object/base/AttackKind.h"
+#include "pso/system/scene/OfflineGameScene.h"
+#include "pso/system/scene/TScene.h"
 
 const char *bm_fs_obj_o_torabasami_motion_names[] = { NULL };
 const char *bm_obj_ruins_pillar_motion_names[] = { NULL };

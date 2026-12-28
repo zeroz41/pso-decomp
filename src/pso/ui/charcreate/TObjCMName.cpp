@@ -133,24 +133,24 @@ void TObjCMMainMenu::clear_task_state() {
 TObjCMMainMenu::TObjCMMainMenu(TObject *parent) : TObject(parent) {
     m_name = class_name;
     character = creation_player_character;
-    if (!(character->flags & 0xA) && character->classId == get_creation_visual_record()->classId) {
-        *(disp_data_part2 *)character = *(disp_data_part2 *)get_creation_visual_record();
+    if (!(character->v2_flags & 0xA) && character->char_class == get_creation_visual_record()->char_class) {
+        *character = *get_creation_visual_record();
     }
     strncpy(character->name, (const char *)get_name_buffer(), CHARACTER_NAME_LENGTH);
     character->name[CHARACTER_NAME_LENGTH] = 0;
-    character->extraModel = 0;
-    character->flags &= ~0xA;
-    if (character->section == -1) {
-        if (character->flags & 0xA) {
+    character->extra_model = 0;
+    character->v2_flags &= ~0xA;
+    if (character->section_id == -1) {
+        if (character->v2_flags & 0xA) {
             mode = CM_MAIN_MENU_MODE_NAME_ONLY;
-        } else if (!(character->classFlags & CLASS_FLAG_ANDROID)) {
+        } else if (!(character->class_flags & CLASS_FLAG_ANDROID)) {
             mode = CM_MAIN_MENU_MODE_FULL_HUMAN;
         } else {
             mode = CM_MAIN_MENU_MODE_FULL_ANDROID;
         }
-    } else if (character->flags & 0xA) {
+    } else if (character->v2_flags & 0xA) {
         mode = CM_MAIN_MENU_MODE_CONFIRM_ONLY;
-    } else if (!(character->classFlags & CLASS_FLAG_ANDROID)) {
+    } else if (!(character->class_flags & CLASS_FLAG_ANDROID)) {
         mode = CM_MAIN_MENU_MODE_LIMITED_HUMAN;
     } else {
         mode = CM_MAIN_MENU_MODE_LIMITED_ANDROID;
@@ -180,7 +180,7 @@ TObjCMMainMenu::~TObjCMMainMenu() {
         delete nodes;
         nodes = NULL;
     }
-    character->nameColor = -1;
+    character->name_colour = -1;
     character->version = 2;
 }
 
@@ -261,7 +261,7 @@ void TObjCMMainMenu::handle_creation_input() {
         TChCrEffTag::set_eff_tag(TChCrEffTag::HEADING_DRESSING_ROOM);
     }
     if (is_char_select_active()) {
-        if (character->section == -1 && creation_buttons_pressed(BUTTON_B)) {
+        if (character->section_id == -1 && creation_buttons_pressed(BUTTON_B)) {
             play_sound_effect(0x53704, 0, 0, 0);
             load_creation_visual_record(character);
             delay = 7;
@@ -467,15 +467,15 @@ void TObjCMMainMenu::draw_confirmation() {
     draw_ui_sprite(153, &pos, -3.0625f, alpha);
 
     u32 color = ((u32)(255.0f * alpha) << 24) | 0xFFFFFF;
-    int char_class = character->classId;
-    if (character->flags & 2) {
+    int char_class = character->char_class;
+    if (character->v2_flags & 2) {
         char_class = CHAR_CLASS_UNKNOWN;
     }
     TCameraCtrl::restore_full_screen_view();
     draw_menu_text(263.0f, 172.0f * scale, creation_class_names[char_class], color);
     TCameraCtrl::restore_saved_view();
 
-    u32 name_color = character->nameColor;
+    u32 name_color = character->name_colour;
     if (!(name_color & 0xFF000000)) {
         name_color = 0xFFFFFFFF;
     }
@@ -490,14 +490,14 @@ void TObjCMMainMenu::draw_confirmation() {
         return;
     }
     f32 section_alpha = (progress - 0.8f) / 0.19999999f;
-    if (!(character->flags & 1)) {
+    if (!(character->v2_flags & 1)) {
         vec2f icon_pos;
         icon_pos.x = 212.0f;
         icon_pos.y = 234.0f;
-        draw_ui_sprite(section_id_sprites[character->section], &icon_pos, -3.0625f, section_alpha);
+        draw_ui_sprite(section_id_sprites[character->section_id], &icon_pos, -3.0625f, section_alpha);
     }
-    const char *section_name = get_section_id_name(character->section);
-    if (character->flags & 1) {
+    const char *section_name = get_section_id_name(character->section_id);
+    if (character->v2_flags & 1) {
         section_name = hidden_section_name;
     }
     TCameraCtrl::restore_full_screen_view();
@@ -571,7 +571,7 @@ void TObjCMMainMenu::draw_name_warning_and_icons() {
                 validate_character_name(character->name) == 0) {
                 s32 icon_ids[] = { 1 };
                 TObjCMIcon::show_only_creation_icons(1, icon_ids);
-            } else if (character->section == -1) {
+            } else if (character->section_id == -1) {
                 s32 icon_ids[] = { 1, 4 };
                 TObjCMIcon::show_only_creation_icons(2, icon_ids);
             } else {
@@ -625,7 +625,7 @@ void TObjCMMainMenu::draw_character_name() {
         return;
     }
     f32 x = 604.0f - (f32)calc_text_width(name);
-    u32 name_color = character->nameColor;
+    u32 name_color = character->name_colour;
     if (!(name_color & 0xFF000000)) {
         name_color = 0xFFFFFFFF;
     }
@@ -785,8 +785,8 @@ void TObjCMMainMenu::confirm_selection() {
         return;
     }
     play_sound_effect(0x52D01, 0, 0, 0);
-    if (character->section == -1) {
-        character->section = calc_section_id_from_name(character->name);
+    if (character->section_id == -1) {
+        character->section_id = calc_section_id_from_name(character->name);
     } else {
         try_pay_fee();
     }
@@ -832,7 +832,7 @@ TObjCMAssignMenu::TObjCMAssignMenu(TObject *parent, cm_appearance_kind_id kind) 
     enabled = 0;
     this->kind = kind;
     limit = class_appearance_table[character_display_index(appearance)].counts[this->kind];
-    value = (&appearance->costume)[this->kind];
+    value = appearance->appearance_data[this->kind];
     item_count = 0;
     item_mask = 0;
     bit = 1;
@@ -850,7 +850,7 @@ TObjCMAssignMenu::TObjCMAssignMenu(TObject *parent, cm_appearance_kind_id kind) 
         TChCrEffTag::set_eff_tag(TChCrEffTag::HEADING_COSTUME);
         break;
     case CM_APPEARANCE_KIND_SKIN:
-        if (appearance->classFlags & CLASS_FLAG_ANDROID) {
+        if (appearance->class_flags & CLASS_FLAG_ANDROID) {
             TChCrEffTag::set_eff_tag(TChCrEffTag::HEADING_ANDROID_SKIN);
         } else {
             TChCrEffTag::set_eff_tag(TChCrEffTag::HEADING_SKIN);
@@ -908,7 +908,7 @@ void TObjCMAssignMenu::run_task() {
     }
     if (delta != 0) {
         // kind picks one of the s16 parts from costume to blue.
-        slot = &appearance->costume + kind;
+        slot = &appearance->appearance_data[kind];
         old = *slot;
         *slot = old + delta;
         if ((delta == 1) || (delta == (-1))) {
@@ -1087,7 +1087,7 @@ void TObjCMAssignMenu::render() {
         draw_assign_sprites();
         break;
     case CM_APPEARANCE_KIND_SKIN:
-        if (appearance->classFlags & CLASS_FLAG_ANDROID) {
+        if (appearance->class_flags & CLASS_FLAG_ANDROID) {
             draw_assign_sprites();
         } else {
             draw_assign_icons();
@@ -1226,7 +1226,7 @@ void TObjCMHairMenu::run_task() {
     s32 prev;
     s16 value;
     s32 sel;
-    CharacterAppearanceFields *app;
+    disp_data_part2 *app;
     s32 off;
 
     ticks++;
@@ -1262,13 +1262,13 @@ void TObjCMHairMenu::run_task() {
         if (sel == 0) {
             app = appearance;
             if (creation_direction_repeated(BUTTON_RIGHT)) {
-                if (++app->hair >= count) {
-                    app->hair = 0;
+                if (++app->parts.hair >= count) {
+                    app->parts.hair = 0;
                 }
                 play_sound_effect(0x54100, 0, 0, 0);
             } else if (creation_direction_repeated(BUTTON_LEFT)) {
-                if (--app->hair < 0) {
-                    app->hair = count - 1;
+                if (--app->parts.hair < 0) {
+                    app->parts.hair = count - 1;
                 }
                 play_sound_effect(0x54100, 0, 0, 0);
             }
@@ -1336,7 +1336,7 @@ void TObjCMHairMenu::render() {
     f32 dim;
     f32 scale;
 
-    hair = appearance->hair;
+    hair = appearance->parts.hair;
     pulse = __fmadds(0.25f, sin_table_lookup(ticks << 10), 1.0f);
     if (pulse > 1.0f) {
         pulse = 1.0f;
@@ -1471,7 +1471,7 @@ void TObjCMHairMenu::render() {
             pts[3].y += step;
         }
         for (s32 i = 0; i < 3; i++) {
-            v = (&appearance->red)[i] / 255.0f;
+            v = (&appearance->parts.hair_r)[i] / 255.0f;
             if (v != 0.0f) {
                 pts[0].x = hair_bar_corners[0].x;
                 pts[1].x = hair_bar_corners[1].x;
@@ -1497,7 +1497,7 @@ const char *TObjCMAutoMkData::name = "TObjCMAutoMkData";
 TObjCMAutoMkData::TObjCMAutoMkData(TObject *parent) : TObject(parent) {
     m_name = name;
     appearance = creation_player_character;
-    copy_vec2(&width, &appearance->width);
+    copy_vec2(&width, &appearance->proportions.x);
     fade = 0.0f;
     state = CM_AUTO_MK_START;
     TChCrEffTag::set_eff_tag(TChCrEffTag::HEADING_AUTO);
@@ -1518,7 +1518,7 @@ void TObjCMAutoMkData::run_task() {
     s16 *sel;
     s32 i;
     s32 v;
-    CharacterAppearanceFields **appearance_slot;
+    disp_data_part2 **appearance_slot;
     if (state != CM_AUTO_MK_CLOSING) {
         if (fade == 1.0f) {
             x += -0.033333335f;
@@ -1568,7 +1568,7 @@ void TObjCMAutoMkData::run_task() {
             break;
         }
         lim = class_appearance_table[character_display_index(appearance)].counts;
-        sel = &appearance->costume;
+        sel = appearance->appearance_data;
         for (i = 0; i <= 4; i++, lim++, sel++) {
             if ((*lim) >= 2) {
                 v = (s16)((0.99f * ((f32)*lim)) * ((1.0f / 32768.0f) * (f32)rand()));
@@ -1599,11 +1599,14 @@ void TObjCMAutoMkData::run_task() {
     case CM_AUTO_MK_BLENDING:
         ticks++;
         t = ((f32)ticks) / 30.0f;
-        (*appearance_slot)->red = (s32)__fmadds(t, (f32)(red - (*appearance_slot)->red), (f32)appearance->red);
-        appearance->green = (s32)__fmadds(t, (f32)(green - appearance->green), (f32)(*appearance_slot)->green);
-        appearance->blue = (s32)__fmadds(t, (f32)(blue - (*appearance_slot)->blue), (f32)appearance->blue);
-        (*appearance_slot)->width = __fmadds(t, width - appearance->width, appearance->width);
-        appearance->height = __fmadds(t, height - (*appearance_slot)->height, appearance->height);
+        (*appearance_slot)->parts.hair_r =
+            (s32)__fmadds(t, (f32)(red - (*appearance_slot)->parts.hair_r), (f32)appearance->parts.hair_r);
+        appearance->parts.hair_g =
+            (s32)__fmadds(t, (f32)(green - appearance->parts.hair_g), (f32)(*appearance_slot)->parts.hair_g);
+        appearance->parts.hair_b =
+            (s32)__fmadds(t, (f32)(blue - (*appearance_slot)->parts.hair_b), (f32)appearance->parts.hair_b);
+        (*appearance_slot)->proportions.x = __fmadds(t, width - appearance->proportions.x, appearance->proportions.x);
+        appearance->proportions.y = __fmadds(t, height - (*appearance_slot)->proportions.y, appearance->proportions.y);
         if (ticks >= 30) {
             if (creation_resource_ready_state == CREATION_RESOURCES_READY) {
                 play_sound_effect(0x52802, 0, 0, 0);
@@ -1647,8 +1650,8 @@ void TObjCMProportion::run_task() {
     f32 proportion;
     f32 d_width;
     f32 d_height;
-    CharacterAppearanceFields *appearance;
-    CharacterAppearanceFields *fields;
+    disp_data_part2 *appearance;
+    disp_data_part2 *fields;
 
     proportion = TObjCMMainMenu::get_proportion();
     if (this->active != 0) {
@@ -1691,20 +1694,20 @@ void TObjCMProportion::run_task() {
                 d_height = -0.013333335f;
             }
         }
-        this->appearance->width += d_width;
-        this->appearance->height += d_height;
+        this->appearance->proportions.x += d_width;
+        this->appearance->proportions.y += d_height;
         appearance = this->appearance;
-        if (appearance->width > 0.99f) {
-            appearance->width -= 0.99f;
-        } else if (appearance->width < 0.0f) {
-            appearance->width += 0.99f;
+        if (appearance->proportions.x > 0.99f) {
+            appearance->proportions.x -= 0.99f;
+        } else if (appearance->proportions.x < 0.0f) {
+            appearance->proportions.x += 0.99f;
         }
         fields = this->appearance;
-        height = fields->height;
+        height = fields->proportions.y;
         if (height > 0.99f) {
-            fields->height = 0.99f;
+            fields->proportions.y = 0.99f;
         } else if (height < 0.0f) {
-            fields->height = 0.0f;
+            fields->proportions.y = 0.0f;
         }
         if (creation_buttons_pressed(BUTTON_B | BUTTON_A)) {
             play_sound_effect(0x53704, 0, 0, 0);
@@ -1740,8 +1743,8 @@ void TObjCMProportion::render() {
     proportion_marker_colors[2].color = color;
     proportion_marker_colors[1].color = color;
     proportion_marker_colors[0].color = color;
-    x = FUSED_MUL_ADD(75.0f, 2.0f * (appearance->width - 0.5f), 320.0f);
-    y = __fmadds(75.0f, 2.0f * (appearance->height - 0.5f), 240.0f);
+    x = FUSED_MUL_ADD(75.0f, 2.0f * (appearance->proportions.x - 0.5f), 320.0f);
+    y = __fmadds(75.0f, 2.0f * (appearance->proportions.y - 0.5f), 240.0f);
     proportion_marker_points[1].y = 150.0f;
     proportion_marker_points[0].y = 150.0f;
     proportion_marker_points[3].y = 330.0f;

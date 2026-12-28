@@ -34,6 +34,7 @@
 #include <ginja/MatrixReflect.h>
 #include "pso/audio/SoundRequests.h"
 #include "AngleUnits.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 static const Angle3 vacuum_particle_zero_angles = { 0, 0, 0 };
 

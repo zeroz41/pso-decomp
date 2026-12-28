@@ -1,3 +1,4 @@
+#define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/enemy/EnemyPlacement.h"
 #include "pso/enemy/EnemyStateRecord.h"
 #include "pso/enemy/BattleParameters.h"
@@ -7,7 +8,6 @@
 #include "pso/object/base/AttackKind.h"
 #include "pso/object/base/ActorStatusFlags.h"
 
-#define TOBJECT_OUT_OF_LINE_HELPERS
 #include "types.h"
 
 #include "pso/system/vector.h"
@@ -58,6 +58,9 @@
 #include "pso/map/TSetManager.h"
 #include "ArrayCount.h"
 #include "pso/quest/challenge/ChallengeModeState.h"
+#include "pso/system/scene/OfflineGameScene.h"
+#include "pso/system/scene/TScene.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
 
 s32 area_random_seed;
 

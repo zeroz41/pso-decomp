@@ -18,9 +18,7 @@
 #include "pso/system/Difficulty.h"
 #include "pso/item/ItemType.h"
 #include "pso/player/SectionId.h"
-
-// inferred: a data-only unit. ShopWeaponStock reaches each table with its own lis/addi while it
-// reaches its own .bss off one shared base, so the tables were not defined in that file.
+#include "pso/system/scene/OfflineGameScene.h"
 
 const ShopWeaponCode shop_weapon_group_subtype_table[72] = {
     { WEAPON_GROUP_SABER, 0 },

@@ -53,6 +53,7 @@
 #include <ginja/MatrixStack.h>
 #include "pso/system/FileExtension.h"
 #include "pso/system/GameModeQueries.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 const char *current_floor_name = "SCENE";
 s32 area_total = 10;

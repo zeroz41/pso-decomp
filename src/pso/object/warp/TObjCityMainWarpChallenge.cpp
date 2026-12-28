@@ -54,6 +54,8 @@
 #include "pso/system/byteswap.h"
 #include "pso/ui/window/TWindowMenuIconLine.h"
 #include "ArrayCount.h"
+#include "pso/system/scene/TScene.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
 
 const char *TObjCityMainWarpChallenge::class_name = "TObjCityMainWarpChallenge";
 s32 city_main_warp_destination_id;

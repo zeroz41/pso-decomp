@@ -34,6 +34,7 @@
 #include <ginja/MatrixStack.h>
 #include <ginja/TextureState.h>
 #include "pso/effect/particle/TParticleSpairal.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 THeap *TParticleCtrl::heap;
 

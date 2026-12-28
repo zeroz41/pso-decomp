@@ -11,6 +11,7 @@
 #include "pso/effect/item/TItemEffectWeapon.h"
 #include "pso/object/base/TObjAction.h"
 #include "pso/effect/TEffStarLight2D.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 TItemMenuCtrl *TItemMenuCtrl::instance;
 

@@ -14,7 +14,6 @@
 #include "pso/system/save/CharacterFile.h"
 #include "pso/player/PlayerCharacterRecord.h"
 #include "pso/player/TPlyCharData.h"
-#include "pso/player/TPlyCharDataInlines.h"
 #include "types.h"
 #include "pso/system/ControllerInput.h"
 #include <ginja/gjSystem.h>
@@ -67,6 +66,7 @@
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
 #include "pso/system/TextGroup.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 CharacterFile *card_character_save_buffer;
 CharacterFile *secondary_card_character_save_buffer;

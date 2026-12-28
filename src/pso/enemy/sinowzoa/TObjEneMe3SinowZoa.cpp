@@ -7,6 +7,7 @@
 #include "pso/boss/volopt/TBoss3VoloptP01.h"
 #include "pso/enemy/deldepth/DelDepthData.h"
 #include "pso/enemy/sinowzoa/SinowZoaData.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 // The Sinow Zoa code's constant objects.
 

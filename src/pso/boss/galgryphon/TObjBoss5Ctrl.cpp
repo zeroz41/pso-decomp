@@ -25,6 +25,7 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/scene/TScene.h"
 #include <ginja/TextureState.h>
+#include "pso/system/scene/OfflineGameScene.h"
 
 const char *TObjBoss5Ctrl::class_name = "TObjBoss5Ctrl";
 

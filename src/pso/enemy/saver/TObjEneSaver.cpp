@@ -68,6 +68,7 @@
 #include "ArrayCount.h"
 #include "pso/enemy/EnemyRtIndex.h"
 #include "pso/object/base/ActorStatusFlags.h"
+#include "pso/system/scene/TScene.h"
 
 extern "C" {
 f32 enemy_move_toward(TObjEnemy *enemy, s32 turn_speed, Vec dest, s32 flags, f32 *params, f32 speed);
@@ -527,7 +528,7 @@ void TObjEneSaver::refresh_target() {
             VecCopy(&v, &p->body_center);
             subtract_vector(&v, &body_center);
             d = v.x * v.x + v.z * v.z;
-            if ((p->appearance.classFlags & parameter_mask) && d < best &&
+            if ((p->appearance.class_flags & parameter_mask) && d < best &&
                 check_path_obstructed(&p->body_center) != 1) {
                 best_id = p->get_entity_id();
                 best = d;

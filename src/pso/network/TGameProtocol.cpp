@@ -61,6 +61,7 @@
 #include "pso/player/PlayerCommands.h"
 #include "pso/technique/TTecLuker.h"
 #include "pso/ui/chat/SymbolChatCommand.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
 
 struct TBoss3Volopt;
 struct TLobby;

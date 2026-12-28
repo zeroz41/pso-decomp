@@ -19,6 +19,7 @@
 #include <ginja/DebugFont.h>
 #include <ginja/MatrixReflect.h>
 #include "AngleUnits.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 static const Vec camera_forward_axis = { 0.0f, 0.0f, -1.0f };
 static const Vec actor_forward_axis = { 0.0f, 0.0f, -1.0f };

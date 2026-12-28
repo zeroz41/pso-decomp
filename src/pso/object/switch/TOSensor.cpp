@@ -11,6 +11,7 @@
 #include "pso/network/protocol/protocol_types.h"
 #include "pso/system/vector.h"
 #include "pso/player/PlayerSlots.h"
+#include "pso/system/scene/TScene.h"
 
 const char *sensor_class_name = "TOSensor";
 

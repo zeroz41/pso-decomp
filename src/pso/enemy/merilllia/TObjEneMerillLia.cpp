@@ -70,6 +70,8 @@
 #include "pso/system/Difficulty.h"
 #include "pso/enemy/EnemyRtIndex.h"
 #include "pso/object/base/AttackKind.h"
+#include "pso/system/scene/OfflineGameScene.h"
+#include "pso/system/scene/TScene.h"
 
 // TObjPlayer member defined in TObjControl.cpp with no declaration in TObjPlayer.h.
 

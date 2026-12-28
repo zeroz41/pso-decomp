@@ -22,7 +22,6 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/system/SoundEffect.h"
 #include "AngleUnits.h"
-#include "pso/system/data/FlagWordInline.h"
 
 void TItemShootModel::set_render_model(NJS_OBJECT *new_model, NJS_TEXLIST *new_texture_list) {
     model = new_model;

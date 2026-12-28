@@ -35,6 +35,8 @@
 #include "pso/ui/window/TObjNewFloorWin.h"
 #include "IntLimits.h"
 #include "ArrayCount.h"
+#include "pso/system/scene/OfflineGameScene.h"
+#include "pso/system/scene/TScene.h"
 
 ChallengeModeState challenge_default_settings = {
     -1, 1.0f, -1, 0, 0x39383814, -10, -1, 0, 0, -1,

@@ -35,6 +35,8 @@
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/boss/barbaray/TBoss7BreakParts_Base.h"
 #include "fused.h"
+#include "pso/system/scene/OfflineGameScene.h"
+#include "pso/system/scene/TScene.h"
 
 const s32 boss7_tunnel_kind0_model_indices[3] = { 0, 1, 2 };
 const s32 boss7_tunnel_kind1_model_indices[4] = { 3, 4, 5, 6 };

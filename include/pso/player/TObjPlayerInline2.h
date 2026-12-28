@@ -2,7 +2,7 @@
 #define PSO_PLAYER_TOBJPLAYERINLINE2_H
 
 // A second header of TObjPlayer's inline functions: the files that include it emit its functions as a group of their
-// own, apart from those of TObjPlayerInline.h. No theme separates the two headers (both hold accessors of TObjPlayer
+// own, apart from those in TObjPlayer.h itself. No theme separates the two headers (both hold accessors of TObjPlayer
 // and PlayerSyncRecord). The guild card file (TWindowSubComCard_CardSlots.cpp) holds the game's copies of
 // get_section_id and get_name; TObjPlayer.cpp holds the rest. TObjPlayer's vtable makes TObjPlayer.cpp emit get_name
 // ahead of its own code, which is what starts this group there.
@@ -12,8 +12,8 @@
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/player/PlayerSlots.h"
 
-SHARED_INLINE s32 TObjPlayer::get_section_id() {
-    return appearance.section;
+inline s32 TObjPlayer::get_section_id() {
+    return appearance.section_id;
 }
 
 inline const char *TObjPlayer::get_name() {
@@ -149,7 +149,7 @@ inline u8 PlayerSyncRecord::get_power_materials_used() {
     return inventory.items[8].m_present[3];
 }
 
-SHARED_INLINE int TObjPlayer::is_mounted() {
+inline int TObjPlayer::is_mounted() {
     return (state_flags & 0x4000000) != 0;
 }
 

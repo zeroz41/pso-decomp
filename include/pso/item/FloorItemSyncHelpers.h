@@ -45,8 +45,4 @@ inline void G_DestroyFloorItem_6x63::bswap() {
     bswap_32(&floor);
 }
 
-SHARED_INLINE int get_entity_table_count() {
-    return entity_table_count;
-}
-
 #endif

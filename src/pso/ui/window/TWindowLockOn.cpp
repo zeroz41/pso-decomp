@@ -36,6 +36,7 @@
 #include "pso/object/base/EntityId.h"
 #include "pso/item/ItemType.h"
 #include "pso/enemy/EnemyRtIndex.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 const char *TWindowLockOn::class_name = "TWindowLockOn";
 

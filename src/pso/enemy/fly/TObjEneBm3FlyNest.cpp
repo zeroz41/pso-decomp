@@ -58,6 +58,7 @@
 #include "fused.h"
 #include "pso/enemy/EnemyStateEvent.h"
 #include "pso/enemy/EnemyRtIndex.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 void TObjEneBm3FlyNest::render_shadows() {}
 

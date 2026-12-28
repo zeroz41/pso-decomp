@@ -10,6 +10,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/system/NinjaTypes.h"
+#include "pso/object/base/TObjAction.h"
 
 const char *now_loading_class_name = "TNowLoading";
 

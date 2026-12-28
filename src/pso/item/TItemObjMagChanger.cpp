@@ -3,7 +3,6 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/item/TItemObjMagChanger.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/item/TItemInline.h"
 
 TItem *TItemObjMagChanger::create(TItemData *item) {
     if (item != NULL) {

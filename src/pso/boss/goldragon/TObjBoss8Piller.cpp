@@ -18,6 +18,7 @@
 #include <ginja/MatrixStack.h>
 #include "pso/system/NinjaTypes.h"
 #include "pso/player/PhotonBlastResults.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 const char *bm_obj_boss8_piller_model_names[5] = {
     "fe_obj_gol_hasira5m.nj", "fe_obj_gol_hasira1m.nj", "fe_obj_gol_hasira5m_m.nj", "fe_obj_gol_hasira1m_m.nj", NULL,

@@ -47,7 +47,7 @@ enum cm_main_menu_mode_id {
 extern s32 creation_menu_selected_entry;
 u32 get_character_creation_selected_entry_id();
 // The appearance being built in character creation.
-extern CharacterAppearanceFields character_creation_visual_record;
+extern disp_data_part2 character_creation_visual_record;
 
 class TObjCMMainMenu;
 class TChCrEffFade;
@@ -86,7 +86,7 @@ public:
     void after_run_task();
     void after_render();
     void after_state_update();
-    CharacterAppearanceFields *character;
+    disp_data_part2 *character;
     cm_main_menu_mode_id mode;
     s32 *entries;
     s32 entry_count;

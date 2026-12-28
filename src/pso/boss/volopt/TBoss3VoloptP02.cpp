@@ -63,6 +63,7 @@
 #include "pso/map/FloorArea.h"
 #include "ArrayCount.h"
 #include "fused.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
 
 const char *TBoss3VoloptP02_name = "TBoss3VoloptP02";
 

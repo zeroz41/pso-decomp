@@ -5,7 +5,6 @@
 #include "pso/item/TItemObject.h"
 #include "pso/system/task/TMainTask.h"
 #include "ArrayCount.h"
-#include "pso/item/TItemInline.h"
 
 TItem *TItemToolUseEffect::create(TItemData *item) {
     if (item != NULL) {

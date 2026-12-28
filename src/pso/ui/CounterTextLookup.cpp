@@ -7,6 +7,7 @@
 #include "pso/object/base/TObjAction.h"
 #include "pso/ui/city/TShopGetItemWindow.h"
 #include "pso/player/SectionId.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 const char *text_shop_rel_name_table[6] = { "TextShopJapanese.rel", "TextShopEnglish.rel", "TextShopGerman.rel",
                                             "TextShopFrench.rel",   "TextShopSpanish.rel", NULL };

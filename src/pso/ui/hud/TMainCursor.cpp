@@ -1,6 +1,7 @@
 
 #include "types.h"
 #include "pso/ui/hud/TMainCursor.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 static const f32 cursor_float_zero = 0.0f;
 
@@ -70,7 +71,6 @@ static const f32 lock_on_max_target_dist = 640000.0f;
 #include "pso/object/base/ActorStatusFlags.h"
 #include <ginja/DebugFont.h>
 #include "ArrayCount.h"
-#include "pso/system/data/FlagWordInline.h"
 
 extern const char *lockon_list_clear_task_name;
 

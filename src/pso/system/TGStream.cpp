@@ -17,6 +17,7 @@
 #include "pso/system/AsyncFileRead.h"
 #include "pso/system/FileExtension.h"
 #include "ArrayCount.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 static const char gstream_class_name[] = "TGStream";
 char *gsl_archive_path_buffer_ptr = (char *)gsl_archive_entries;

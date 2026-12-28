@@ -7,6 +7,7 @@
 #include "pso/technique/TTecRaFoieEff.h"
 #include "pso/weapon/TExplosionCollider.h"
 #include "AngleUnits.h"
+#include "pso/object/base/TObjAction.h"
 
 TItemWpnBazookaR::~TItemWpnBazookaR() {}
 

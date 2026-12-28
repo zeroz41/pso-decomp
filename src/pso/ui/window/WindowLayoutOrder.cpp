@@ -9,6 +9,7 @@
 #include "pso/system/NinjaTypes.h"
 #include "pso/object/base/TObjAction.h"
 #include "pso/ui/window/WindowLayout.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 f32 TWindowBase::get_scale() {
     return sort_depth;

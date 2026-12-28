@@ -120,7 +120,7 @@ void TAdEndPlayer::publish_light() {
 }
 
 player_class_type TObjPlayer::get_class_type() {
-    s32 flags = this->appearance.classFlags;
+    s32 flags = this->appearance.class_flags;
     player_class_type class_type = CLASS_TYPE_HUNTER;
 
     if (flags & CLASS_FLAG_HUNTER) {

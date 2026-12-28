@@ -13,6 +13,8 @@
 #include "pso/object/base/TObjAction.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/GameModeQueries.h"
+#include "pso/system/scene/TScene.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
 
 // Per-area {sound cue, mode} rows, indexed by the object's set parameter.
 const EnvSoundRow env_sound_table_pioneer2[] = {

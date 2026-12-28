@@ -11,6 +11,7 @@
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
 #include "pso/system/GameUtil.h"
 #include "pso/effect/particle/TParticleCtrl.h"
+#include "pso/object/base/TObjAction.h"
 
 TRadPtcl::TRadPtcl(TObject *parent, Vec *position, TParticleCtrl *emitter, f32 radius) : TObject(parent) {
     VecCopy(&this->position, position);

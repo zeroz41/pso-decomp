@@ -41,7 +41,7 @@ void rebuild_area_keep_players();
 void teardown_scene();
 void reset_quest_state();
 
-SHARED_INLINE BOOL is_split_screen(void) {
+inline BOOL is_split_screen(void) {
     if (split_screen_view_count == 1) {
         return FALSE;
     }

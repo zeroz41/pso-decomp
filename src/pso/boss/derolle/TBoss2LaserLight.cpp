@@ -5,6 +5,7 @@
 #include "pso/object/ambient/TObjLight.h"
 #include "pso/object/ambient/PointLight.h"
 #include "pso/system/vector.h"
+#include "pso/object/base/TObjAction.h"
 
 const char *TBoss2LaserLight::name = "TBoss2LaserLight";
 

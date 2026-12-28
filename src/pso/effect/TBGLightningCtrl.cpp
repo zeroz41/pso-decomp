@@ -18,6 +18,7 @@
 #include "pso/camera/TCameraCtrl.h"
 #include "AngleUnits.h"
 #include "fused.h"
+#include "pso/object/base/TObjAction.h"
 
 const char *TBGLightning::class_name = "TBGLightning";
 const char *TBGLightningCtrl::class_name = "TBGLightningCtrl";

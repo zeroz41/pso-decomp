@@ -34,6 +34,7 @@
 #include "pso/player/PlayerSlots.h"
 #include <ginja/GinjaDrawUtil.h>
 #include "pso/object/base/EntityId.h"
+#include "pso/system/scene/TScene.h"
 
 struct BmlResource;
 struct NJS_TEXLIST;

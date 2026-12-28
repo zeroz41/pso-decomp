@@ -44,7 +44,6 @@
 #include "ArrayCount.h"
 #include "pso/item/ItemType.h"
 #include "pso/technique/TechniqueId.h"
-#include "pso/item/TItemInline.h"
 
 const char *item_mag_class_name = "TItemMag";
 
@@ -837,7 +836,7 @@ void TItemMag::evolve_third_form() {
     if (owner != NULL) {
         dominant = get_dominant_stats();
         player = owner;
-        section_id = (u8)player->appearance.section;
+        section_id = (u8)player->appearance.section_id;
         pow = get_pow_level();
         dex = get_dex_level();
         mind = get_mind_level();
@@ -1013,7 +1012,7 @@ s32 TItemMag::evolve_rare_form() {
 
     before = get_item_group();
     if (owner != NULL && stats.get_level() >= 100) {
-        section = owner->appearance.section % 3;
+        section = owner->appearance.section_id % 3;
         pow = get_pow_level();
         dex = get_dex_level();
         mind = get_mind_level();
@@ -1300,14 +1299,14 @@ void TItemMag::evolve_special_form(u8 kind) {
     before = get_item_group();
     switch (kind) {
     case MAG_CELL_OF_MAG_502:
-        if (owner->appearance.section & 1) {
+        if (owner->appearance.section_id & 1) {
             evolve_into(MAG_ID_PITRI);
         } else {
             evolve_into(MAG_ID_SONITI);
         }
         break;
     case MAG_CELL_OF_MAG_213:
-        if (owner->appearance.section & 1) {
+        if (owner->appearance.section_id & 1) {
             evolve_into(MAG_ID_PRETA);
         } else {
             evolve_into(MAG_ID_CHUREL);
@@ -1534,9 +1533,9 @@ void TItemMag::resolve_color() {
     u8 color;
 
     if (check_class_equip_permission(owner, EQUIP_CLASS_ANY_ANDROID)) {
-        color = owner->appearance.skin;
+        color = owner->appearance.parts.skin;
     } else {
-        color = owner->appearance.costume;
+        color = owner->appearance.parts.costume;
     }
     color %= 9;
     if (color >= 7) {

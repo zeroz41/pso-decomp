@@ -10,6 +10,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/object/container/TObjContainerBase.h"
 #include "pso/npc/NpcPartnerControl.h"
+#include "pso/system/scene/TScene.h"
 
 const char *TSetEvtDestroy_name = "TSetEvtDestroy";
 

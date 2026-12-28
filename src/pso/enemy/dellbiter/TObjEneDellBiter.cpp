@@ -83,6 +83,7 @@
 #include "pso/enemy/EnemyStateEvent.h"
 #include "pso/enemy/EnemyRtIndex.h"
 #include "pso/object/base/AttackKind.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 player_stats *dell_biter_stats_params;
 AttackParams *dell_biter_attack_params;

@@ -48,7 +48,7 @@ public:
     }
 
     TChCrLoadReq *request;
-    CharacterAppearanceFields appearance;
+    disp_data_part2 appearance;
     CharacterTextureLoadSet head_textures;
     CharacterTextureLoadSet other_textures;
     CharacterTextureLoadSet body_textures;

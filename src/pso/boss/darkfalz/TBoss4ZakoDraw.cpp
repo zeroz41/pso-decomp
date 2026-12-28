@@ -26,6 +26,7 @@
 #include "pso/render/model_render_state.h"
 #include <ginja/GinjaDrawUtil.h>
 #include "ArrayCount.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 static const f32 zako_draw_height = 0.5f;
 static const f32 zako_min_height = -9.5f;
@@ -113,8 +114,6 @@ void draw_area_chunk_objects() {
     }
     end_alpha_blend();
 }
-
-// File-scope constants of the zako draw.
 
 void draw_boss4_zako_entries() {
     Vec pos;

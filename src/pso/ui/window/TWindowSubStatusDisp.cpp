@@ -327,7 +327,7 @@ void TWindowSubStatusDisp::vt0() {
     TWindowItemTexture *portrait;
     TObjPlayer *pl;
     const char *v;
-    CharacterAppearanceFields *st;
+    disp_data_part2 *st;
     if ((f32)this->open_tick > 7.5f) {
         this->open_tick = 7;
     }
@@ -346,9 +346,9 @@ void TWindowSubStatusDisp::vt0() {
         if (st != NULL) {
             v = pl->get_name();
             ((TWindowItemString *)((void *)get_array_entry(0)))->set_text_entry_string(v, 0x20);
-            v = get_class_name_text(st->classId);
+            v = get_class_name_text(st->char_class);
             ((TWindowItemString *)((void *)get_array_entry(3)))->set_text_entry_string(v, 0);
-            v = get_section_id_name(st->section);
+            v = get_section_id_name(st->section_id);
             ((TWindowItemString *)((void *)get_array_entry(4)))->set_text_entry_string(v, 0);
         }
         portrait = (TWindowItemTexture *)get_array_entry(5);

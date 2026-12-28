@@ -16,6 +16,7 @@
 #include "pso/system/PadRumble.h"
 #include "pso/ui/frontend/TAdDialingSelectGC.h"
 #include "pso/network/TPacket.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 // The {width, height} of the option value window create_option_value_window opens.
 static const NJS_POINT2 option_value_window_size = { 302.0f, 148.0f };

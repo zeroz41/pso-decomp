@@ -7,6 +7,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/object/base/TObjAction.h"
 #include "ArrayCount.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 extern "C" {
 const char *obj_particle_class_name = "TObjParticle";

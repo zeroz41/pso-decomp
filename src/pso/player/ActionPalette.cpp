@@ -25,6 +25,7 @@
 #include "ArrayCount.h"
 #include "pso/item/ItemType.h"
 #include "pso/object/base/ActorStatusFlags.h"
+#include "pso/player/TPlyCharData.h"
 
 s32 LockOnPaletteOverride::is_active() {
     return active;

@@ -5,7 +5,6 @@
 #include "pso/object/base/TObjAction.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/ui/TLevelSelect.h"
-#include "pso/item/TItemInline.h"
 
 TItem *TItemObjHpRecover::create(TItemData *item) {
     if (item != NULL) {

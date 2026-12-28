@@ -723,11 +723,11 @@ s32 is_alive(TObjBase *obj) {
 }
 
 int is_target_ranger(TObjAction *target) {
-    return (static_cast<TObjPlayer *>(target)->appearance.classFlags & CLASS_FLAG_RANGER) != 0;
+    return (static_cast<TObjPlayer *>(target)->appearance.class_flags & CLASS_FLAG_RANGER) != 0;
 }
 
 int is_target_android(TObjAction *target) {
-    return (static_cast<TObjPlayer *>(target)->appearance.classFlags & CLASS_FLAG_ANDROID) != 0;
+    return (static_cast<TObjPlayer *>(target)->appearance.class_flags & CLASS_FLAG_ANDROID) != 0;
 }
 
 void TObjEneDD::setup_instance(TObjBase *owner, Vec *pos, DragonAttackParams *params,

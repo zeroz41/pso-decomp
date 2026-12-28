@@ -49,7 +49,7 @@
 #include <ginja/DebugFont.h>
 #include <ginja/MatrixTransforms.h>
 #include <ginja/MatrixReflect.h>
-#include "pso/player/TObjPlayerFloorInline.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
 
 s32 active_set_floor_area;
 s32 active_set_floor;

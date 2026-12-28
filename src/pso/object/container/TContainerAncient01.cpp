@@ -40,6 +40,7 @@
 #include "pso/object/base/TObjColli.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/player/PlayerCommands.h"
+#include "pso/system/scene/TScene.h"
 
 // Effect ids load_resources picks per area (560/561 or 69/70) and the
 // pair TContainerAncient01R::init_table_entries copies for its open effect.

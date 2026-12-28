@@ -49,7 +49,6 @@
 #include "fused.h"
 #include "pso/system/TextGroup.h"
 #include "pso/player/PlayerClassFlags.h"
-#include "pso/item/TItemInline.h"
 
 const char *TWindowHelpItem::class_name = "TWindowHelpItem";
 
@@ -1201,7 +1200,7 @@ void TWindowHelpItem::update_tech_disk_details() {
 void TWindowHelpItem::update_tech_disk_stats() {
     PlayerRequirementStats stats;
     TObjPlayer *player;
-    CharacterAppearanceFields *appearance;
+    disp_data_part2 *appearance;
     TWindowItemNumber *mst_entry;
     stats.clear_fields();
     player = get_player_by_client_id(client_index);
@@ -1209,7 +1208,7 @@ void TWindowHelpItem::update_tech_disk_stats() {
         appearance = &player->appearance;
         if (appearance != NULL) {
             mst_entry = (TWindowItemNumber *)get_array_entry(5);
-            if (!(appearance->classFlags & CLASS_FLAG_ANDROID) &&
+            if (!(appearance->class_flags & CLASS_FLAG_ANDROID) &&
                 (player->build_player_equipment_requirement_stats(&stats) != 0)) {
                 mst_entry->value = stats.mst;
             }

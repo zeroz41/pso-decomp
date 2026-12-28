@@ -22,6 +22,7 @@
 #include "pso/object/base/EntityId.h"
 #include "pso/system/ControllerInputState.h"
 #include "pso/system/KeyboardKey.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 const char *TWindowCtrlPlayer::class_name = "TWindowCtrlPlayer";
 

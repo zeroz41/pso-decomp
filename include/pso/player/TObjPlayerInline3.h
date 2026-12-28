@@ -112,7 +112,7 @@ inline void TObjPlayer::update_player_action_palette(u8 slot) {
 }
 
 inline int TObjPlayer::is_android_player() {
-    return (appearance.classFlags & CLASS_FLAG_ANDROID) != 0;
+    return (appearance.class_flags & CLASS_FLAG_ANDROID) != 0;
 }
 
 #endif

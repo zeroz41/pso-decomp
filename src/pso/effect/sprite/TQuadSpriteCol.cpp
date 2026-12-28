@@ -9,6 +9,7 @@
 #include "pso/render/render_util.h"
 #include <ginja/ScreenQuadDraw.h>
 #include <ginja/DebugFont.h>
+#include "pso/object/base/TObjAction.h"
 
 const char *quad_sprite_col_class_name = "TQuadSpriteCol";
 

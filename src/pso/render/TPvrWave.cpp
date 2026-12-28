@@ -12,6 +12,7 @@
 #include "pso/render/render_util.h"
 #include <ginja/nuReLoadTexture.h>
 #include "pso/system/AsyncFileRead.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 TPvrWave::TPvrWave(NJS_TEXLIST *list) {
     phase = 0;

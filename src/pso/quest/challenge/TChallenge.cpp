@@ -42,6 +42,8 @@
 #include "pso/network/LobbyName.h"
 #include "pso/ui/city/THunterGuildWarning.h"
 #include "ArrayCount.h"
+#include "pso/system/scene/OfflineGameScene.h"
+#include "pso/system/scene/TScene.h"
 
 const char *TChallenge::class_name = "TChallenge";
 static const char ellipsis[] = "... ";

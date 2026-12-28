@@ -44,6 +44,7 @@
 #include "pso/map/Episode.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
 
 extern "C" {
 FloorItem *floor_item_entry_pool;

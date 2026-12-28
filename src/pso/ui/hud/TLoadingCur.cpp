@@ -20,6 +20,7 @@
 #include <ginja/gjSystem.h>
 #include "fused.h"
 #include "pso/system/ControllerInputState.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 const char *TLoadingCur::class_name = "TLoadingCur";
 extern const Angle3 zero_particle_angles = { 0, 0, 0 };

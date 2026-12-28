@@ -20,6 +20,7 @@
 #include "pso/network/client_id.h"
 #include <ginja/gjSystem.h>
 #include "pso/object/base/EntityId.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 // The class name, then the direction run_task rotates by the object's yaw into normal, the plane
 // normal its vec3_dot side test uses (room_id_base_normal is an inferred name).

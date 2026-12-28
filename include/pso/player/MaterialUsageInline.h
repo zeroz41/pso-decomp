@@ -6,23 +6,23 @@
 // MaterialUsage's small members and its destructor, defined inline for the player files that include this header;
 // TObjPlayer.cpp holds the game's copies and the class's vtable.
 
-SHARED_INLINE u8 MaterialUsage::get_luck_used() {
+inline u8 MaterialUsage::get_luck_used() {
     return counts[4];
 }
 
-SHARED_INLINE u8 MaterialUsage::get_def_used() {
+inline u8 MaterialUsage::get_def_used() {
     return counts[3];
 }
 
-SHARED_INLINE u8 MaterialUsage::get_evade_used() {
+inline u8 MaterialUsage::get_evade_used() {
     return counts[2];
 }
 
-SHARED_INLINE u8 MaterialUsage::get_mind_used() {
+inline u8 MaterialUsage::get_mind_used() {
     return counts[1];
 }
 
-SHARED_INLINE u8 MaterialUsage::get_power_used() {
+inline u8 MaterialUsage::get_power_used() {
     return counts[0];
 }
 

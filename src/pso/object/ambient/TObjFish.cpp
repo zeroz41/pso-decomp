@@ -34,6 +34,7 @@
 #include <stdlib.h>
 #include <ginja/TextureState.h>
 #include "AngleUnits.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 BmlResource *fish_area_bml_resource;
 fish_area_id fish_area;
