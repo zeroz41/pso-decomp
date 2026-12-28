@@ -803,7 +803,7 @@ void TObjEneDarkGunner::render() {
             }
             if (behavior_flags & 4) {
                 if (render_control.has_visible_opacity()) {
-                    render_control.set_flags_and_apply_damage_color();
+                    render_control.begin_fade_render();
                     visible = 1;
                     if (defer_render() != 0) {
                         visible = 0;
@@ -815,7 +815,7 @@ void TObjEneDarkGunner::render() {
                             draw_motion_model();
                         }
                     }
-                    render_control.clear_flag_and_notify();
+                    render_control.end_fade_render();
                 } else {
                     drawn = 0;
                 }

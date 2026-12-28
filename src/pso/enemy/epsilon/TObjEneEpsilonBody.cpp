@@ -983,7 +983,7 @@ void TObjEneEpsilonBody::draw_with_fade(s32 detail) {
     r = &fades[i];
     r->update();
     if (r->updateFromCamera(&body_center) != 0) {
-        r->set_flags_and_apply_damage_color();
+        r->begin_fade_render();
         if (!(main_task.get_task_flags() & 0x200)) {
             model_render_flags = saved_model_render_flags;
             chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
@@ -992,7 +992,7 @@ void TObjEneEpsilonBody::draw_with_fade(s32 detail) {
         }
     } else if (fade.has_visible_opacity()) {
         if (fade.has_partial_opacity()) {
-            fade.set_flags_and_apply_damage_color();
+            fade.begin_fade_render();
             if (!(main_task.get_task_flags() & 0x200)) {
                 model_render_flags = saved_model_render_flags;
                 chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
@@ -1044,9 +1044,9 @@ void TObjEneEpsilonBody::draw_with_fade(s32 detail) {
     pop_matrix();
     update_primary_light();
     if (r->updateFromCamera(&body_center) != 0) {
-        r->clear_flag_and_notify();
+        r->end_fade_render();
     } else if (fade.has_visible_opacity() && fade.has_partial_opacity()) {
-        fade.clear_flag_and_notify();
+        fade.end_fade_render();
     }
     model_render_flags = saved_model_render_flags;
     chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;

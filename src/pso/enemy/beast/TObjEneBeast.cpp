@@ -323,7 +323,7 @@ void TObjEneBeast::render() {
         toggle_particle_effect();
         doDraw = 1;
         if (fade != 0) {
-            camera_fades[cam].set_flags_and_apply_damage_color();
+            camera_fades[cam].begin_fade_render();
             if (defer_render() != 0) {
                 doDraw = 0;
             }
@@ -337,7 +337,7 @@ void TObjEneBeast::render() {
         }
         end_effect_render();
         if (fade != 0) {
-            camera_fades[cam].clear_flag_and_notify();
+            camera_fades[cam].end_fade_render();
         }
     }
     pop_matrix();

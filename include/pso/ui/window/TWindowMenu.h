@@ -72,7 +72,7 @@ struct TWindowMenu : public TWindowAddition {
     void move_cursor_prev();
     virtual void run_task();
 
-    s32 is_locked(s32 buttons);
+    s32 test_keyboard_press_or_repeat(s32 buttons);
     void clamp_scroll_offset();
     // Row flag 0x10 marks a disabled row: confirming it plays the error sound.
     s32 is_row_enabled(s16 row);

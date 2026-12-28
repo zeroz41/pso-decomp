@@ -2,6 +2,7 @@
 #include "pso/enemy/EnemyPlacement.h"
 #include "pso/enemy/EnemyStateRecord.h"
 #include "pso/enemy/BattleParameters.h"
+#include "pso/map/FloorPopulation.h"
 #include "pso/object/base/EntityId.h"
 #include "pso/system/Difficulty.h"
 #include "pso/enemy/EnemyRtIndex.h"
@@ -127,7 +128,7 @@ TObjEnemy::~TObjEnemy() {
     if (this->set_entry != NULL) {
         entity_id = this->entity_id;
         if ((entity_id >= FIRST_ENEMY_ID) && (entity_id < FIRST_OBJECT_ID)) {
-            this->mask_sub_flags(-3);
+            this->mask_enemy_set_row_flags(~SET_ROW_SPAWNED);
             this->set_entry = NULL;
         }
     }
@@ -850,7 +851,7 @@ void TObjControl::run_task() {
                     enemy->run_idle_action();
                     return;
                 }
-                if (enemy->test_flag_1000()) {
+                if (enemy->is_retreating()) {
                     enemy->run_move_action();
                     return;
                 }

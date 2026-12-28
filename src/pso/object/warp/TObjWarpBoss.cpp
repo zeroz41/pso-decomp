@@ -352,7 +352,7 @@ void TObjWarpBoss::update_warp_dialogs() {
         player_list_window = create_check_box_window_for_local_client(get_window_layout_position(52), pos);
         if (player_list_window != 0) {
             player_list_window->disable_input();
-            player_list_window->set_close_flag();
+            player_list_window->hide_selection_bar();
             for (i = 0; i < player_count; i++) {
                 player_list_window->dispatch_without_flags(player_names[i], i);
             }

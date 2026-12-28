@@ -376,7 +376,7 @@ void TObjEneNanoDrago::render() {
     fade = &cameraFades[cameraIndex];
     fade->update();
     if (fade->updateFromCamera(&body_center) != 0) {
-        fade->set_flags_and_apply_damage_color();
+        fade->begin_fade_render();
         if (defer_render() != 0) {
             model_render_flags = saved_model_render_flags;
             return;
@@ -396,13 +396,13 @@ void TObjEneNanoDrago::render() {
         draw_chunk_object(model);
     } else if (behavior_flags & 4) {
         if (appearFade.has_visible_opacity()) {
-            appearFade.set_flags_and_apply_damage_color();
+            appearFade.begin_fade_render();
             if (viewDetail == 1) {
                 draw();
             } else {
                 draw_motion_model();
             }
-            appearFade.clear_flag_and_notify();
+            appearFade.end_fade_render();
         } else {
             rendered = 0;
         }
@@ -421,7 +421,7 @@ void TObjEneNanoDrago::render() {
         shadowScale.x = shadowRadius;
         draw_ground_shadow(&shadowScale, 0);
     }
-    fade->clear_flag_and_notify();
+    fade->end_fade_render();
     model_render_flags = saved_model_render_flags;
 }
 

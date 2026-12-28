@@ -322,7 +322,7 @@ void TObjEnePanBARA::render() {
     fade = &fades[camera_mode];
     fade->update();
     if (fade->updateFromCamera(&body_center) != 0) {
-        fade->set_flags_and_apply_damage_color();
+        fade->begin_fade_render();
         draw_now = 1;
         if (defer_render() != 0) {
             draw_now = 0;
@@ -330,7 +330,7 @@ void TObjEnePanBARA::render() {
         if (draw_now != 0) {
             draw();
         }
-        fade->clear_flag_and_notify();
+        fade->end_fade_render();
     } else {
         this->draw();
     }

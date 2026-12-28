@@ -201,7 +201,7 @@ struct TWindowSubComCard : public TObject {
     TWindowMenu *create_single_entry_window();
     TWindowMenu *open_menu();
     TWindowMessage *open_layout_window();
-    TWindowMessage *open_mode4_window();
+    TWindowMessage *create_choice_search_result_message();
     TWindowMenu *create_menu_window();
     TWindowMenu *create_player_select_window();
     TWindowMessage *create();

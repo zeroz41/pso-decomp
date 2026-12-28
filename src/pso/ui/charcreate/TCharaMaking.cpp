@@ -347,12 +347,12 @@ void bind_appearance_texture_lists(CharacterTextureLoadSet *hair, CharacterTextu
     body->present = 1;
 }
 
-void TCharaMaking::enable_making() {
+void TCharaMaking::begin_alpha_test_draw() {
     model_render_flags = (model_render_flags | 0x1);
     set_alpha_ref_override(0x1F);
 }
 
-void TCharaMaking::disable_making() {
+void TCharaMaking::end_alpha_test_draw() {
     restore_alpha_ref();
     model_render_flags &= ~0x1;
 }

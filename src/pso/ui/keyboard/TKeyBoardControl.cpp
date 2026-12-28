@@ -81,7 +81,7 @@ void TKeyBoardControl::run_task() {
     s32 port = is_player_input_active(client_index);
     if (flags & 1) {
         if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[port], BUTTON_Y)) {
-            flags &= 0xFFFE;
+            flags &= ~1;
             m_hard->reset_status_text();
             if (m_soft != NULL) {
                 m_soft->request_show();

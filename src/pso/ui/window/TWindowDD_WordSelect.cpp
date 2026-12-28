@@ -976,7 +976,7 @@ s32 TWindowDD::is_levelled_technique_word(s16 id) {
 
 void TWindowDD::open(WordSelectMessage *message, u16 speaker) {
     format_message(message, window_dd_buffer_a, speaker);
-    TWindowCtrl::open(speaker, window_dd_buffer_a, 0x4F);
+    TWindowCtrl::open_text_balloon(speaker, window_dd_buffer_a, 0x4F);
 }
 
 NJS_POINT2 word_select_quad_points[7][8];

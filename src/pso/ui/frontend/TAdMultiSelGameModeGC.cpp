@@ -137,9 +137,8 @@ s32 TAdMultiSelGameModeGC::get_max_difficulty_for_party_level() {
 void TAdMultiSelGameModeGC::run_task() {
     TAdMultiChgGameModeGC::set_default_camera();
     static StateAction tbl[5] = {
-        &TAdMultiSelGameModeGC::run_init,           &TAdMultiSelGameModeGC::run_cursor,
-        &TAdMultiSelGameModeGC::run_menu,           &TAdMultiSelGameModeGC::update_transition_state,
-        &TAdMultiSelGameModeGC::exit_keyboard_mode,
+        &TAdMultiSelGameModeGC::run_init,  &TAdMultiSelGameModeGC::run_cursor, &TAdMultiSelGameModeGC::run_menu,
+        &TAdMultiSelGameModeGC::run_leave, &TAdMultiSelGameModeGC::run_start,
     };
     (this->*tbl[state])();
 }
@@ -244,7 +243,7 @@ void TAdMultiSelGameModeGC::run_menu() {
     }
 }
 
-void TAdMultiSelGameModeGC::update_transition_state() {
+void TAdMultiSelGameModeGC::run_leave() {
     switch (mode) {
     case MODE_FROM_CONFIRM:
         TAdMultiChgGameModeGC::open_multi_confirm_scene();
@@ -255,7 +254,7 @@ void TAdMultiSelGameModeGC::update_transition_state() {
     }
 }
 
-void TAdMultiSelGameModeGC::exit_keyboard_mode() {
+void TAdMultiSelGameModeGC::run_start() {
     reset_multi_chr_select_state();
     request_main_phase(MAIN_PHASE_OFFLINE_GAME);
 }

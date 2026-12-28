@@ -125,7 +125,7 @@ struct TBoss6Type1 : public TObjEnemy {
     // active_parts bits (the param column of boss6_type1_action_table): the collision bodies
     // update_parts_flags enables during the action.
     enum active_parts_id {
-        ACTIVE_PARTS_NODE_POINT_BODIES = 0x1, // bodies 0 and 1, which follow node_points (set_child_flags)
+        ACTIVE_PARTS_NODE_POINT_BODIES = 0x1, // bodies 0 and 1, which follow node_points (enable_node_point_bodies)
         ACTIVE_PARTS_ARM_NODE_BODIES = 0x2,   // bodies 2 to 6, which follow arm_node_positions (enable_parts)
     };
 
@@ -244,7 +244,7 @@ struct TBoss6Type1 : public TObjEnemy {
     void shrink_laser_scale();
     void grow_laser_scale();
     void enable_parts();
-    void set_child_flags();
+    void enable_node_point_bodies();
     void disable_collision_bodies();
     void update_parts_flags();
     void update_part_positions();
@@ -286,7 +286,7 @@ struct TBoss6Type1 : public TObjEnemy {
     void init_hp_and_state();
     void update_charge();
     void start_action_if_idle();
-    void set_phase_90();
+    void act_chal_ud();
     void update_timer();
     void update_attack_timer2();
     void init_dice_state();

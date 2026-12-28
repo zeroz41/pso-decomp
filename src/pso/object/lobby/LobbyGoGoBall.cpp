@@ -240,7 +240,7 @@ void TObjSoccer::update_goal_checks(u16 id) {
          gogo_ball_sync_state.goal_flags & GOGO_BALL_GOAL_THREE_POINT_TEAM1 ||
          gogo_ball_sync_state.goal_flags & GOGO_BALL_GOAL_THREE_POINT_TEAM0) &&
         !(gogo_ball_sync_state.goal_flags & 8) && !(gogo_ball_sync_state.goal_flags & 4)) {
-        TWindowCtrl::open(get_entity_id(), "\tC4Goal", 0x1B);
+        TWindowCtrl::open_text_balloon(get_entity_id(), "\tC4Goal", 0x1B);
     }
     if (!(gogo_ball_sync_state.goal_flags & (GOGO_BALL_GOAL_TEAM0 | GOGO_BALL_GOAL_TEAM1 |
                                              GOGO_BALL_GOAL_THREE_POINT_TEAM0 | GOGO_BALL_GOAL_THREE_POINT_TEAM1)) &&
@@ -251,7 +251,7 @@ void TObjSoccer::update_goal_checks(u16 id) {
     if (len == 0.0f) {
         if (resting == 0) {
             rest_count++;
-            TWindowCtrl::open(get_entity_id(), "Go!", 0x1B);
+            TWindowCtrl::open_text_balloon(get_entity_id(), "Go!", 0x1B);
         }
         resting = 1;
     } else {
@@ -299,7 +299,7 @@ void TObjSoccer::run_task() {
         p.y += gogo_ball_configuration.radius;
         spawn_particle_effect_with_flags(&p, 69, PARTICLE_FLAG_ANY_DISTANCE);
         spawn_particle_effect_with_flags(&p, 70, PARTICLE_FLAG_ANY_DISTANCE);
-        TWindowCtrl::open(this->get_entity_id(), "Good Bye", 0x1B);
+        TWindowCtrl::open_text_balloon(this->get_entity_id(), "Good Bye", 0x1B);
         queue_destruction();
         return;
     }

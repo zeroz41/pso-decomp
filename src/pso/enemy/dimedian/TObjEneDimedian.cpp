@@ -356,7 +356,7 @@ void TObjEneDimedian::render() {
                 saved_model_render_flags = model_render_flags;
                 saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
                 saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
-                body_fade.set_flags_and_apply_damage_color();
+                body_fade.begin_fade_render();
                 d = 1;
                 if (defer_render() != 0) {
                     d = 0;
@@ -364,7 +364,7 @@ void TObjEneDimedian::render() {
                 if (d != 0) {
                     draw();
                 }
-                body_fade.clear_flag_and_notify();
+                body_fade.end_fade_render();
                 chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
                 chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
                 model_render_flags = saved_model_render_flags;
@@ -372,7 +372,7 @@ void TObjEneDimedian::render() {
         } else {
             doDraw = 1;
             if (fading != 0) {
-                camera_fades[camera].set_flags_and_apply_damage_color();
+                camera_fades[camera].begin_fade_render();
                 if (defer_render() != 0) {
                     doDraw = 0;
                 }
@@ -385,7 +385,7 @@ void TObjEneDimedian::render() {
                 }
             }
             if (fading != 0) {
-                camera_fades[camera].clear_flag_and_notify();
+                camera_fades[camera].end_fade_render();
             }
         }
         end_effect_render();

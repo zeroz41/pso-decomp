@@ -819,7 +819,7 @@ void TObjEneRecobox::render() {
                         return;
                     }
                     fading_in = 1;
-                    this->fade.set_flags_and_apply_damage_color();
+                    this->fade.begin_fade_render();
                 } else {
                     model_render_flags = saved_model_render_flags;
                     chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
@@ -837,7 +837,7 @@ void TObjEneRecobox::render() {
                     chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
                     return;
                 }
-                camera_fade->set_flags_and_apply_damage_color();
+                camera_fade->begin_fade_render();
             }
             update_secondary_light();
             set_texture_list(texlist);
@@ -863,9 +863,9 @@ void TObjEneRecobox::render() {
             pop_matrix();
             update_primary_light();
             if (fading_in != 0) {
-                this->fade.clear_flag_and_notify();
+                this->fade.end_fade_render();
             } else if (camera_fading != 0) {
-                camera_fade->clear_flag_and_notify();
+                camera_fade->end_fade_render();
             }
             model_render_flags = saved_model_render_flags;
             chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;

@@ -52,7 +52,7 @@ int TWindowMenu::is_input_disabled() {
     return (this->menu_flags & 0x40) != 0;
 }
 
-s32 TWindowMenu::is_locked(s32 buttons) {
+s32 TWindowMenu::test_keyboard_press_or_repeat(s32 buttons) {
     if (this->menu_flags & 0x200) {
         return 0;
     }
@@ -119,18 +119,22 @@ void TWindowMenu::run_task() {
         player_idx = is_player_input_active(this->client_index);
         if (this->menu_flags & 0x10) {
             input = &controller_input_state.controllers[player_idx];
-            if (test_buttons_press_or_repeat_with_cstick(input, BUTTON_UP, 6, 1) || is_locked(BUTTON_UP)) {
+            if (test_buttons_press_or_repeat_with_cstick(input, BUTTON_UP, 6, 1) ||
+                test_keyboard_press_or_repeat(BUTTON_UP)) {
                 move_cursor_prev();
             }
-            if (test_buttons_press_or_repeat_with_cstick(input, BUTTON_DOWN, 6, 1) || is_locked(BUTTON_DOWN)) {
+            if (test_buttons_press_or_repeat_with_cstick(input, BUTTON_DOWN, 6, 1) ||
+                test_keyboard_press_or_repeat(BUTTON_DOWN)) {
                 select_next_item();
             }
         } else {
             pad = &controller_input_state.controllers[player_idx];
-            if (test_buttons_press_or_repeat_with_sticks(pad, BUTTON_UP, 6, 1) || is_locked(BUTTON_UP)) {
+            if (test_buttons_press_or_repeat_with_sticks(pad, BUTTON_UP, 6, 1) ||
+                test_keyboard_press_or_repeat(BUTTON_UP)) {
                 move_cursor_prev();
             }
-            if (test_buttons_press_or_repeat_with_sticks(pad, BUTTON_DOWN, 6, 1) || is_locked(BUTTON_DOWN)) {
+            if (test_buttons_press_or_repeat_with_sticks(pad, BUTTON_DOWN, 6, 1) ||
+                test_keyboard_press_or_repeat(BUTTON_DOWN)) {
                 select_next_item();
             }
         }

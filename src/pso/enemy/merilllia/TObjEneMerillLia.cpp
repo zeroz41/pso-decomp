@@ -380,7 +380,7 @@ void TObjEneMerillLia::render() {
                 visible = fade.has_visible_opacity();
             }
             if (fading != 0) {
-                fade.set_flags_and_apply_damage_color();
+                fade.begin_fade_render();
                 if (defer_render() != 0) {
                     visible = 0;
                 }
@@ -398,7 +398,7 @@ void TObjEneMerillLia::render() {
             }
             end_effect_render();
             if (fading != 0) {
-                fade.clear_flag_and_notify();
+                fade.end_fade_render();
             }
         }
         pop_matrix();
@@ -559,7 +559,7 @@ void TObjEneMerillLia::beast_update_group_chase() {
         start_burrow();
         break;
     case GROUP_CHASE_PHASE_DONE:
-        clear_actor_flags(0x1000);
+        clear_actor_flags(ACTOR_FLAG_RETREATING);
         if (is_actor_cadence_frame(30)) {
             targetId = find_nearest_visible_player(NULL, movementParameters->search_range);
         }
@@ -956,7 +956,7 @@ void TObjEneMerillLia::run_attack_action() {
 }
 
 void TObjEneMerillLia::run_move_action() {
-    if (test_actor_flags(0x1000)) {
+    if (test_actor_flags(ACTOR_FLAG_RETREATING)) {
         mode = MODE_GROUP_CHASE;
     }
     switch (mode) {

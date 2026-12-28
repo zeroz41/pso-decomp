@@ -109,7 +109,7 @@ void TObjTuitate::render() {
         fading = fade.isFading();
     }
     if (fading != 0) {
-        fade.set_flags_and_apply_damage_color();
+        fade.begin_fade_render();
     }
     set_texture_list(get_bml_texlist(bml_resource, 0));
     push_matrix();
@@ -118,7 +118,7 @@ void TObjTuitate::render() {
     draw_ginja_object(get_bml_model(bml_resource, 0));
     pop_matrix();
     if (fading != 0) {
-        fade.clear_flag_and_notify();
+        fade.end_fade_render();
     }
     set_cull_none();
 }
@@ -185,7 +185,7 @@ void TObjBigTuitate::render() {
         fading = fade.isFading();
     }
     if (fading != 0) {
-        fade.set_flags_and_apply_damage_color();
+        fade.begin_fade_render();
     }
     set_texture_list(get_bml_texlist(bml_resource, 0));
     push_matrix();
@@ -194,7 +194,7 @@ void TObjBigTuitate::render() {
     draw_ginja_object(get_bml_model(bml_resource, 0));
     pop_matrix();
     if (fading != 0) {
-        fade.clear_flag_and_notify();
+        fade.end_fade_render();
     }
     set_cull_none();
 }

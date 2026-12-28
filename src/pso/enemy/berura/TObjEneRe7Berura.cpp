@@ -1349,22 +1349,22 @@ void TObjEneRe7Berura::demo_frame_callback(NJS_OBJECT *) {
         break;
     case 33:
         if (berura_demo_flag != 0) {
-            re7_berura_demo_target->set_flags_and_apply_damage_color();
+            re7_berura_demo_target->begin_fade_render();
         }
         break;
     case 56:
         if (re7_berura_demo_flag != 0) {
-            re7_berura_demo_target->set_flags_and_apply_damage_color();
+            re7_berura_demo_target->begin_fade_render();
         }
         break;
     case 50:
         if (berura_demo_flag != 0) {
-            re7_berura_demo_target->clear_flag_and_notify();
+            re7_berura_demo_target->end_fade_render();
         }
         break;
     case 73:
         if (re7_berura_demo_flag != 0) {
-            re7_berura_demo_target->clear_flag_and_notify();
+            re7_berura_demo_target->end_fade_render();
         }
         break;
     }
@@ -1452,7 +1452,7 @@ void TObjEneRe7Berura::render() {
             if (cam != 0) {
                 re7_berura_demo_flag = 0;
                 berura_demo_flag = 0;
-                fade->set_flags_and_apply_damage_color();
+                fade->begin_fade_render();
                 draw_arms = 1;
                 if (defer_render() != 0) {
                     draw_arms = 0;
@@ -1462,7 +1462,7 @@ void TObjEneRe7Berura::render() {
                     draw();
                     set_chunk_model_node_callback(0);
                 }
-                fade->clear_flag_and_notify();
+                fade->end_fade_render();
             } else {
                 set_chunk_model_node_callback(demo_frame_callback);
                 if (visible == 1) {
@@ -1477,7 +1477,7 @@ void TObjEneRe7Berura::render() {
             berura_node_saved_render_flags = 0;
             if (status_flags & BERURA_BODY_FADE) {
                 if (body_fade.has_visible_opacity()) {
-                    body_fade.set_flags_and_apply_damage_color();
+                    body_fade.begin_fade_render();
                     draw_body = 1;
                     if (defer_render() != 0) {
                         draw_body = 0;
@@ -1487,14 +1487,14 @@ void TObjEneRe7Berura::render() {
                         draw();
                         set_chunk_model_node_callback(0);
                     }
-                    body_fade.clear_flag_and_notify();
+                    body_fade.end_fade_render();
                 }
             } else if (cam != 0) {
-                fade->set_flags_and_apply_damage_color();
+                fade->begin_fade_render();
                 set_chunk_model_node_callback(advance_state);
                 draw();
                 set_chunk_model_node_callback(0);
-                fade->clear_flag_and_notify();
+                fade->end_fade_render();
             } else if (visible == 1) {
                 draw();
             } else {

@@ -1,3 +1,4 @@
+#include "pso/map/FloorPopulation.h"
 #include "pso/system/NinjaTypes.h"
 #include "pso/map/Episode.h"
 #include "types.h"
@@ -68,7 +69,7 @@ TObjLight::TObjLight(TObject *parent, ObjectSetData *set_data) : TObjBase(parent
 }
 
 TObjLight::~TObjLight() {
-    this->mask_object_set_row_flags(-3);
+    this->mask_object_set_row_flags(~SET_ROW_SPAWNED);
 }
 
 #pragma push

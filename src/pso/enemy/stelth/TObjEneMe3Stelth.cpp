@@ -554,7 +554,7 @@ void TObjEneMe3Stelth::select_next_attack_state() {}
 
 s32 TObjEneMe3Stelth::apply_fade_if_flag_4() {
     if (behavior_flags & 4) {
-        fade.set_flags_and_apply_damage_color();
+        fade.begin_fade_render();
         return 1;
     }
     return 0;
@@ -562,7 +562,7 @@ s32 TObjEneMe3Stelth::apply_fade_if_flag_4() {
 
 s32 TObjEneMe3Stelth::end_fade_draw() {
     if (behavior_flags & 4) {
-        fade.clear_flag_and_notify();
+        fade.end_fade_render();
         return 1;
     }
     return 0;
@@ -1666,7 +1666,7 @@ void TObjEneMe3Stelth::render() {
             draw = 1;
             if (stealthed != 0) {
                 if (behavior_flags & 8) {
-                    fade.set_flags_and_apply_damage_color();
+                    fade.begin_fade_render();
                 } else {
                     model_render_flags |= 0x820;
                     NJS_ARGB c = stelth_render_color_a;
@@ -1702,7 +1702,7 @@ void TObjEneMe3Stelth::render() {
             }
             if (stealthed != 0) {
                 if (behavior_flags & 8) {
-                    fade.clear_flag_and_notify();
+                    fade.end_fade_render();
                 }
             } else {
                 end_fade_draw();

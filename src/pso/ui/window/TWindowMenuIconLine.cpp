@@ -99,7 +99,7 @@ void TWindowMenuInfomation::disable_entry_by_id(s32 id) {
     for (i = 0; i < entry_capacity; i++) {
         e = (TWindowItemWriteMessage *)get_array_entry(i);
         if (e != 0 && e->has_content() && id == e->get_entry_id()) {
-            e->flags &= 0xFFFE;
+            e->flags &= ~1;
             e->color = 0xFF909090;
         }
     }
@@ -137,12 +137,12 @@ int TWindowItem::is_grayed_out() const {
     return flags & 0x80;
 }
 
-void TWindowMenuIconLine::clear_close_flag() {
-    state_flags &= ~0x80;
+void TWindowMenuIconLine::show_selection_bar() {
+    state_flags &= ~STATE_FLAG_SELECTION_BAR_HIDDEN;
 }
 
 void TWindowMenuIconLine::enable_input() {
-    state_flags &= ~0x40;
+    state_flags &= ~STATE_FLAG_INPUT_DISABLED;
 }
 
 // The default form: the list window descriptor of this unit.
@@ -170,7 +170,7 @@ void TWindowMenuIconLine::run_task() {
     ControllerInputContext *pad;
     ControllerInputContext *context;
     if (!this->is_input_disabled() && !this->is_decided() && this->is_open_and_unblocked()) {
-        if (this->state_flags & 0x10) {
+        if (this->state_flags & STATE_FLAG_CURSOR_IGNORES_MAIN_STICK) {
             input = &controller_input_state.controllers[controller_index];
             if (test_buttons_press_or_repeat_with_cstick(input, BUTTON_UP, 6, 1) ||
                 test_buttons_press_or_repeat_with_cstick(&controller_input_state.keyboard, BUTTON_UP, 6, 1)) {
@@ -194,7 +194,7 @@ void TWindowMenuIconLine::run_task() {
         context = &controller_input_state.controllers[controller_index];
         if (test_pressed_buttons_with_cstick(context, BUTTON_A) ||
             test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_A)) {
-            this->handle_open();
+            this->decide();
         }
         if (test_pressed_buttons_with_cstick(context, BUTTON_B) ||
             test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B)) {
@@ -266,7 +266,7 @@ void TWindowMenuIconLine::init(u32 count, s32 client) {
 void TWindowMenuIconLine::draw_selected_list_entry(WindowDrawContext *context) {
     TWindowItemCursor *entry;
 
-    if (!(this->state_flags & 0x80)) {
+    if (!(this->state_flags & STATE_FLAG_SELECTION_BAR_HIDDEN)) {
         entry = (TWindowItemCursor *)this->get_array_entry(this->cursor);
         if (entry->flags & 1) {
             draw_selection_bar(context, entry, this->is_decided());
@@ -281,7 +281,7 @@ void TWindowMenuIconLine::update_scroll_offset() {
     TWindowItemString *entry;
     f32 target_y;
     u32 n;
-    if ((this->state_flags) & 0x20) {
+    if ((this->state_flags) & STATE_FLAG_FITTED_TO_SELECTED_ROW) {
         entry = (TWindowItemString *)get_array_entry(this->cursor);
         target_y = entry->y;
     } else {
@@ -331,8 +331,8 @@ void TWindowMenuIconLine::shrink_to_selected_entry() {
     TWindowItemCursor *entry;
 
     flags = state_flags;
-    if (!(flags & 0x20)) {
-        state_flags = flags | 0x20;
+    if (!(flags & STATE_FLAG_FITTED_TO_SELECTED_ROW)) {
+        state_flags = flags | STATE_FLAG_FITTED_TO_SELECTED_ROW;
         entry = (TWindowItemCursor *)this->get_array_entry(cursor);
         this->target_size[1] = 20.0f + entry->height;
         if (this->window_flags & 0x40) {
@@ -344,8 +344,8 @@ void TWindowMenuIconLine::shrink_to_selected_entry() {
 
 void TWindowMenuIconLine::start_scroll(f32 height) {
     u16 flags = state_flags;
-    if (flags & 0x20) {
-        state_flags = flags & ~0x20;
+    if (flags & STATE_FLAG_FITTED_TO_SELECTED_ROW) {
+        state_flags = flags & ~STATE_FLAG_FITTED_TO_SELECTED_ROW;
         target_size[1] = height;
         tween_ticks = 3;
     }
@@ -395,7 +395,7 @@ void TWindowMenuIconLine::move_cursor() {
     while (1) {
         candidate -= 1;
         if (candidate < 0) {
-            if (this->state_flags & 1) {
+            if (this->state_flags & STATE_FLAG_NO_WRAP) {
                 return;
             }
             candidate = this->entry_capacity - 1;
@@ -418,7 +418,7 @@ void TWindowMenuIconLine::move_cursor_next() {
     while (1) {
         candidate += 1;
         if (candidate >= this->entry_capacity) {
-            if (this->state_flags & 1) {
+            if (this->state_flags & STATE_FLAG_NO_WRAP) {
                 return;
             }
             candidate = 0;
@@ -433,25 +433,25 @@ void TWindowMenuIconLine::move_cursor_next() {
     }
 }
 
-void TWindowMenuIconLine::handle_open() {
+void TWindowMenuIconLine::decide() {
     TWindowItem *entry = static_cast<TWindowItem *>(get_array_entry(this->cursor));
     if (!entry->has_content() || entry->is_grayed_out()) {
         play_sound_effect(0x53F06, 0, 0, 0);
         return;
     }
-    if (!(this->state_flags & 0x100)) {
+    if (!(this->state_flags & STATE_FLAG_DECIDE_SOUND_OFF)) {
         play_sound_effect(0x52D01, 0, 0, 0);
     }
-    this->state_flags |= 2;
+    this->state_flags |= STATE_FLAG_DECIDED;
     if (this->status_display != NULL) {
         this->status_display->set_state(HEADING_STATE_DECIDED);
     }
 }
 
 void TWindowMenuIconLine::cancel() {
-    if (!(this->state_flags & 8) && !is_decided()) {
+    if (!(this->state_flags & STATE_FLAG_CANCEL_DISABLED) && !is_decided()) {
         play_sound_effect(0x52F16, 0, 0, 0);
-        this->state_flags |= 4;
+        this->state_flags |= STATE_FLAG_CANCELLED;
     }
 }
 
@@ -744,7 +744,7 @@ void TWindowMenuIconLine::clamp_selection_to_valid_entry() {
 // What the trade window creators call on a new list.
 void TWindowMenuIconLine::deactivate() {
     disable_input();
-    set_close_flag();
+    hide_selection_bar();
     if (status_display != NULL) {
         status_display->set_state(HEADING_STATE_INACTIVE);
     }
@@ -759,7 +759,7 @@ void TWindowMenuIconLine::activate() {
             status_display->set_state(HEADING_STATE_ACTIVE);
         }
     }
-    clear_close_flag();
+    show_selection_bar();
     enable_input();
 }
 

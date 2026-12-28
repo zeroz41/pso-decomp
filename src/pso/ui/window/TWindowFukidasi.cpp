@@ -72,7 +72,7 @@ int TWindowFukidasi::is_speaker_in_view() {
 }
 
 void TWindowFukidasi::clear_active() {
-    this->balloon_flags &= 0xfffffffb;
+    this->balloon_flags &= ~BALLOON_ACTIVE;
 }
 
 int TWindowFukidasi::is_active() {
@@ -80,7 +80,7 @@ int TWindowFukidasi::is_active() {
 }
 
 void TWindowFukidasi::clear_speaker_in_view() {
-    this->balloon_flags &= 0xffffffdf;
+    this->balloon_flags &= ~BALLOON_SPEAKER_IN_VIEW;
 }
 
 int TWindowFukidasi::holds_slot() {
@@ -96,7 +96,7 @@ void TWindowFukidasi::set_holds_slot() {
 }
 
 void TWindowFukidasi::clear_holds_slot() {
-    this->balloon_flags &= 0xfe;
+    this->balloon_flags &= ~BALLOON_HOLDS_SLOT;
 }
 
 void TWindowFukidasi::set_active() {
@@ -790,7 +790,7 @@ void TWindowFukidasi::refresh_rect_placement() {
             set_placed_in_slot();
             slot = alloc_nearest_free_slot();
         }
-        m = TWindowCtrl::get_message_by_type(slot, client_index);
+        m = TWindowCtrl::get_balloon_slot_position(slot, client_index);
         target_position[0] = __fnmsubs(0.5f, target_size[0], m->x);
         target_position[1] = __fnmsubs(0.5f, target_size[1], m->y);
         clamp_position(target_position, 1.0f);
@@ -993,7 +993,7 @@ void TWindowFukidasi::place_rect_at_head_or_slot() {
             set_placed_in_slot();
             slot = alloc_nearest_free_slot();
         }
-        m = TWindowCtrl::get_message_by_type(slot, client_index);
+        m = TWindowCtrl::get_balloon_slot_position(slot, client_index);
         target_position[0] = __fnmsubs(0.5f, target_size[0], m->x);
         target_position[1] = __fnmsubs(0.5f, target_size[1], m->y);
         clamp_position(target_position, 1.0f);

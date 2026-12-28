@@ -11,7 +11,7 @@ class TParticleCtrl;
 
 // The Recon parameter block get_battle_movement_params(66) hands out (recon_movement_params).
 struct ReconParams {
-    f32 collide_distance; // distance update_collide_flag probes ahead with
+    f32 collide_distance; // distance turn_move_and_update_ground_contact_flag probes ahead with
     f32 bomb_radius;      // TObjEneReconBomb blast radius
     f32 bomb_power;       // TObjEneReconBomb blast power
     f32 bomb_speed;       // TObjEneReconBomb launch speed
@@ -116,7 +116,7 @@ struct TObjEneRecon : public TObjEneDD_ST {
     void handle_message(s32 message);
     void retarget();
     void select_next_target();
-    void update_collide_flag();
+    void turn_move_and_update_ground_contact_flag();
     void move_and_update_ground_contact_flag(f32 x, f32 z, f32 r);
     void set_orbit_destination(s32 angle);
     void aim_above_target();

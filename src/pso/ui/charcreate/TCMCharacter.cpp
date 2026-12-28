@@ -571,21 +571,21 @@ void TCMCharacter::draw_creation_figure() {
         pop_matrix();
         v = creation_cap_model_parts[char_select_current_entry->hair].model;
         if (v != 0) {
-            TCharaMaking::enable_making();
+            TCharaMaking::begin_alpha_test_draw();
             push_matrix_from(get_joint_matrix(59));
             set_texture_list(&char_select_current_entry->hair_textures.textures.list);
             TObjPlayer::draw_part_model(v);
             pop_matrix();
-            TCharaMaking::disable_making();
+            TCharaMaking::end_alpha_test_draw();
         }
         v = creation_hair_model_parts[char_select_current_entry->hair].model;
         if (v != 0) {
-            TCharaMaking::enable_making();
+            TCharaMaking::begin_alpha_test_draw();
             push_matrix_from(get_joint_matrix(59));
             set_texture_list(&char_select_current_entry->hair_textures.textures.list);
             TCharaMaking::setup_from_data(v, creation_player_character);
             pop_matrix();
-            TCharaMaking::disable_making();
+            TCharaMaking::end_alpha_test_draw();
         }
         pop_matrix();
         end_effect_render();

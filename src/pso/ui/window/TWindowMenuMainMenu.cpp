@@ -405,7 +405,7 @@ int TWindowMenuMainMenu::is_flag_set() {
 }
 
 void TWindowMenuMainMenu::clear_menu_flags() {
-    state_flags &= 0xfc;
+    state_flags &= ~3;
 }
 
 int TWindowMenuMainMenu::get_selected_slot() {

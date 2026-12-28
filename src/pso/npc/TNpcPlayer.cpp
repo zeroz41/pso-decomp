@@ -2568,11 +2568,11 @@ void TNpcPlayer::deliver_partner_chatter() {
     if (id != NO_ENTITY_ID) {
         text = get_partner_custom_text(chatter_id, id);
         if (text != 0) {
-            TWindowCtrl::open(id, text, 0x1B);
+            TWindowCtrl::open_text_balloon(id, text, 0x1B);
         } else {
             text = npc_partner_dialogue_state[chatter_id].text;
             if (text[0] != 0) {
-                TWindowCtrl::open(id, text, 0x1B);
+                TWindowCtrl::open_text_balloon(id, text, 0x1B);
             }
         }
     }

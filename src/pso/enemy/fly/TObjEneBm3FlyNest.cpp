@@ -323,7 +323,7 @@ TObjEneBm3FlyNest::TObjEneBm3FlyNest(TObject *parent, EnemyPlacement *set_data) 
         fades[i].activate_and_dispatch();
     }
     height_offset = 0.0f;
-    replenish_state = 0;
+    replenish_state = REPLENISH_WAITING;
     pending_spawns = 0;
     replenish_timer = 0;
     replenish_count = 0;
@@ -447,13 +447,13 @@ void TObjEneBm3FlyNest::update_replenish() {
     s32 total_left;
     s32 n;
     switch (replenish_state) {
-    case 0:
+    case REPLENISH_WAITING:
         if ((child_count <= start_num / 2) || (fallen != 0)) {
-            replenish_state = 1;
+            replenish_state = REPLENISH_SENDING;
             replenish_timer = 0;
         }
         return;
-    case 1:
+    case REPLENISH_SENDING:
         if (replenish_count > 0) {
             replenish_timer += 1;
             if (replenish_timer > replenish_interval) {
@@ -1019,7 +1019,7 @@ void TObjEneBm3FlyNest::render() {
             cm = &fades[cam];
             cm->update();
             if (cm->updateFromCamera(&body_center) != 0) {
-                cm->set_flags_and_apply_damage_color();
+                cm->begin_fade_render();
                 if (defer_render() != 0) {
                     visible = 0;
                 }
@@ -1063,7 +1063,7 @@ void TObjEneBm3FlyNest::render() {
             }
             update_primary_light();
             if (cm->updateFromCamera(&body_center) != 0) {
-                cm->clear_flag_and_notify();
+                cm->end_fade_render();
             }
             model_render_flags = saved_model_render_flags;
             chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;

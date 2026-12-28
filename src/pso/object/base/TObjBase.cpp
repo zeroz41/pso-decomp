@@ -1,4 +1,5 @@
 #include "types.h"
+#include "pso/map/FloorPopulation.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/map/FloorArea.h"
 #include "pso/object/base/TObjMotion.h"
@@ -53,7 +54,7 @@ TObjBase::~TObjBase() {
     if (set_entry != NULL) {
         u16 id = entity_id;
         if (id >= FIRST_OBJECT_ID && id < NO_ENTITY_ID) {
-            mask_object_set_row_flags(-3);
+            mask_object_set_row_flags(~SET_ROW_SPAWNED);
             set_entry = NULL;
         }
     }

@@ -5091,7 +5091,7 @@ void TBoss1Dragon::render() {
         state = this->mode;
         visible = 1;
         if (state == MODE_FADE) {
-            ch->set_flags_and_apply_damage_color();
+            ch->begin_fade_render();
             visible = 0;
         } else {
             hit = 0;
@@ -5145,7 +5145,7 @@ void TBoss1Dragon::render() {
             }
             ch->update();
             if (ch->isFading()) {
-                ch->set_flags_and_apply_damage_color();
+                ch->begin_fade_render();
                 visible = 0;
             }
         }

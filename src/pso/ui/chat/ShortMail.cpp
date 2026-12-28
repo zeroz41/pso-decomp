@@ -18,7 +18,7 @@ s32 short_mail_next_id;
 int lobby_short_mail_entry_count;
 
 void clear_new_mail_flag() {
-    short_mail_flags &= 0xFFFE;
+    short_mail_flags &= ~1;
 }
 
 void set_new_mail_flag(void) {

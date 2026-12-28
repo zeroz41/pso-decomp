@@ -580,7 +580,7 @@ void TObjEneLappy::refresh_target() {
     f32 best;
     f32 d;
     if (is_actor_cadence_frame(30)) {
-        if (actorFlags & 0x1000) {
+        if (actorFlags & ACTOR_FLAG_RETREATING) {
             if ((frame_timer -= 1.0f) < 0.0f) {
                 targetId = NO_ENTITY_ID;
                 frame_timer = 0.0f;
@@ -765,7 +765,7 @@ void TObjEneLappy::update_moving() {
     TObjAction *chased;
     EnemyMoveParams *params;
     advance_animation();
-    if ((actorFlags & 0x1000) && !(lappy_flags & LAPPY_FLEEING)) {
+    if ((actorFlags & ACTOR_FLAG_RETREATING) && !(lappy_flags & LAPPY_FLEEING)) {
         chased = target;
         if (chased != NULL) {
             enemy_backstep_from_point((chased)->body_center, movementParameters->move_speed);
@@ -1090,7 +1090,7 @@ void TObjEneLappy::render() {
                 } else {
                     draw_motion_model();
                 }
-                model_render_flags &= 0xFEFFFFFF;
+                model_render_flags &= ~0x1000000;
             }
             clear_motion_packed_rotation();
             if (this->lappy_flags & LAPPY_GIANT) {

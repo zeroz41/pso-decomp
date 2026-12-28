@@ -12,7 +12,7 @@ public:
     virtual void reset_obstruction_fade();
     virtual s32 decay_value_toward_floor();
     virtual s32 advance_toward_max();
-    virtual void set_flags_and_apply_damage_color();
+    virtual void begin_fade_render();
     virtual s32 has_visible_opacity();
     // value strictly between hidden (0) and opaque (2).
     s32 has_partial_opacity();

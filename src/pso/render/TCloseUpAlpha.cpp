@@ -11,8 +11,8 @@ TCloseUpAlpha::TCloseUpAlpha() {
 
 TCloseUpAlpha::~TCloseUpAlpha() {}
 
-void TCloseUpAlpha::set_flags_and_apply_damage_color() {
-    TFadeBase::set_flags_and_apply_damage_color();
+void TCloseUpAlpha::begin_fade_render() {
+    TFadeBase::begin_fade_render();
     set_chunk_blend(0x2500);
 }
 

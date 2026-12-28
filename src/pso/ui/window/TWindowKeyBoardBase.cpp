@@ -52,15 +52,15 @@ u16 soft_keyboard_conversion_exclusions[20] = {
     0x818F, 0x8191, 0x8192, 0x81CA, 0x8396, 0x8199, 0x8163, 0x81F4, 0x0000, 0x0000,
 };
 
-int test_keyboard_composition_flag(s32 client) {
+int test_keyboard_japanese_input_flag(s32 client) {
     return test_card_flag(client, 16);
 }
 
-int test_keyboard_card_flag_32(s32 client) {
+int test_keyboard_full_width_alnum_flag(s32 client) {
     return test_card_flag(client, 32);
 }
 
-int test_keyboard_card_flag_64(s32 client) {
+int test_keyboard_romaji_flag(s32 client) {
     return test_card_flag(client, 64);
 }
 
@@ -447,13 +447,13 @@ void TWindowKeyBoardBase::convert_trailing_romaji(s32 finalize) {
             if (c == 'n' || c == 'N')
                 return;
         }
-        if (composition_flags & 8) {
+        if (composition_flags & COMPOSITION_FLAG_KATAKANA) {
             ret = ime_request_romaji_to_katakana(q, scratch);
         } else {
             ret = ime_request_romaji_to_hiragana(q, scratch);
         }
         if (ret != 0 && n > 1 && q[0] == q[1]) {
-            if (composition_flags & 8) {
+            if (composition_flags & COMPOSITION_FLAG_KATAKANA) {
                 *(u16 *)((s8 *)m_text2.buffer + m_text2.cursor * 2 - rb) = 0x8362;
             } else {
                 *(u16 *)((s8 *)m_text2.buffer + m_text2.cursor * 2 - rb) = 0x82C1;
@@ -527,7 +527,7 @@ void TWindowKeyBoardBase::convert_input_text() {
     }
 }
 
-void TWindowKeyBoardBase::update() {
+void TWindowKeyBoardBase::select_previous() {
     char text[256];
     char name[256];
 
@@ -981,16 +981,16 @@ void TWindowKeyBoardBase::init_keyboard_text_field(u32 width, u32 lines) {
     this->state_flags = 0;
 }
 
-void TWindowKeyBoardBase::update_close_mode() {
+void TWindowKeyBoardBase::set_default_input_mode() {
     switch (current_language) {
     case LANGUAGE_JAPANESE:
-        composition_flags = 5;
+        composition_flags = COMPOSITION_FLAG_JAPANESE_INPUT | COMPOSITION_FLAG_ROMAJI;
         break;
     case LANGUAGE_ENGLISH:
     case LANGUAGE_GERMAN:
     case LANGUAGE_FRENCH:
     case LANGUAGE_SPANISH:
-        composition_flags = 6;
+        composition_flags = COMPOSITION_FLAG_FULL_WIDTH_ALNUM | COMPOSITION_FLAG_ROMAJI;
         break;
     }
 }
@@ -999,44 +999,44 @@ void TWindowKeyBoardBase::load_input_mode_options() {
     switch (current_language) {
     case LANGUAGE_JAPANESE:
         composition_flags = 0;
-        if (test_keyboard_composition_flag(client_index)) {
-            composition_flags |= 1;
+        if (test_keyboard_japanese_input_flag(client_index)) {
+            composition_flags |= COMPOSITION_FLAG_JAPANESE_INPUT;
         }
-        if (test_keyboard_card_flag_32(client_index)) {
-            composition_flags |= 2;
+        if (test_keyboard_full_width_alnum_flag(client_index)) {
+            composition_flags |= COMPOSITION_FLAG_FULL_WIDTH_ALNUM;
         }
-        if (test_keyboard_card_flag_64(client_index)) {
-            composition_flags |= 4;
+        if (test_keyboard_romaji_flag(client_index)) {
+            composition_flags |= COMPOSITION_FLAG_ROMAJI;
         }
         if (test_keyboard_katakana_flag(client_index)) {
-            composition_flags |= 8;
+            composition_flags |= COMPOSITION_FLAG_KATAKANA;
         }
         break;
     case LANGUAGE_ENGLISH:
     case LANGUAGE_GERMAN:
     case LANGUAGE_FRENCH:
     case LANGUAGE_SPANISH:
-        composition_flags = 6;
+        composition_flags = COMPOSITION_FLAG_FULL_WIDTH_ALNUM | COMPOSITION_FLAG_ROMAJI;
         break;
     }
 }
 
 void TWindowKeyBoardBase::set_ascii_only() {
-    composition_flags = 18;
+    composition_flags = COMPOSITION_FLAG_FULL_WIDTH_ALNUM | COMPOSITION_FLAG_ASCII_ONLY;
 }
 
 void TWindowKeyBoardBase::set_uppercase_only() {
     set_ascii_only();
-    composition_flags |= 0x80;
+    composition_flags |= COMPOSITION_FLAG_UPPERCASE_ONLY;
 }
 
 void TWindowKeyBoardBase::set_alnum_only() {
     set_ascii_only();
-    composition_flags |= 0x100;
+    composition_flags |= COMPOSITION_FLAG_ALNUM_ONLY;
 }
 
 void TWindowKeyBoardBase::set_digits_only() {
-    composition_flags = 530;
+    composition_flags = COMPOSITION_FLAG_FULL_WIDTH_ALNUM | COMPOSITION_FLAG_ASCII_ONLY | COMPOSITION_FLAG_DIGITS_ONLY;
 }
 
 void TWindowKeyBoardBase::reset_input() {
@@ -1078,7 +1078,7 @@ s32 TWindowKeyBoardBase::measure_text_overflow() {
         }
     }
     c += 1;
-    if (!(composition_flags & 0x10)) {
+    if (!(composition_flags & COMPOSITION_FLAG_ASCII_ONLY)) {
         c += 2;
     }
     return c;
@@ -1090,7 +1090,7 @@ void TWindowKeyBoardBase::export_text(char *out) {
     u32 c = 0;
     u16 code;
     u16 *in = m_text.buffer;
-    if (!(composition_flags & 0x10) && (s32)*in != 0) {
+    if (!(composition_flags & COMPOSITION_FLAG_ASCII_ONLY) && (s32)*in != 0) {
         out[0] = '\t';
         if (current_language == LANGUAGE_JAPANESE) {
             out[1] = 'J';
@@ -1188,24 +1188,24 @@ void TWindowKeyBoardBase::insert_character(u16 code) {
             commit_composition_text();
         }
     }
-    if ((state_flags & STATE_FLAG_CONVERTING) || (composition_flags & 0x40)) {
+    if ((state_flags & STATE_FLAG_CONVERTING) || (composition_flags & COMPOSITION_FLAG_COMMITS_EACH_CHARACTER)) {
         commit_composition_text();
     }
     f = composition_flags;
-    if ((f & 0x10) && code >= 0x80U) {
+    if ((f & COMPOSITION_FLAG_ASCII_ONLY) && code >= 0x80U) {
         return;
     }
-    if ((f & 0x80) && !((s32)code >= 'A' && (s32)code <= 'Z')) {
+    if ((f & COMPOSITION_FLAG_UPPERCASE_ONLY) && !((s32)code >= 'A' && (s32)code <= 'Z')) {
         return;
     }
-    if ((f & 0x100) && !is_alnum(code)) {
+    if ((f & COMPOSITION_FLAG_ALNUM_ONLY) && !is_alnum(code)) {
         return;
     }
     f = composition_flags;
-    if ((f & 0x200) && !((s32)code >= '0' && (s32)code <= '9')) {
+    if ((f & COMPOSITION_FLAG_DIGITS_ONLY) && !((s32)code >= '0' && (s32)code <= '9')) {
         return;
     }
-    if (!(f & 1)) {
+    if (!(f & COMPOSITION_FLAG_JAPANESE_INPUT)) {
         active_text->insert_char(code);
         return;
     }
@@ -1270,8 +1270,8 @@ void TWindowKeyBoardBase::key_space() {
     s32 mode_flags;
     u16 flags = state_flags;
     if (flags & STATE_FLAG_CONVERTING) {
-        if ((s32)composition_flags & 0x20) {
-            update();
+        if ((s32)composition_flags & COMPOSITION_FLAG_SHIFT_HELD) {
+            select_previous();
             return;
         }
         select_next();
@@ -1282,25 +1282,25 @@ void TWindowKeyBoardBase::key_space() {
         return;
     }
     mode_flags = (s32)composition_flags;
-    if (mode_flags & 0x80) {
+    if (mode_flags & COMPOSITION_FLAG_UPPERCASE_ONLY) {
         return;
     }
-    if (mode_flags & 0x100) {
+    if (mode_flags & COMPOSITION_FLAG_ALNUM_ONLY) {
         return;
     }
-    if (mode_flags & 0x200) {
+    if (mode_flags & COMPOSITION_FLAG_DIGITS_ONLY) {
         return;
     }
     active_text->insert_char(' ');
 }
 
-void TWindowKeyBoardBase::update_input_state2() {
+void TWindowKeyBoardBase::key_convert() {
     u16 flags;
 
     flags = state_flags;
     if (flags & STATE_FLAG_CONVERTING) {
-        if ((s32)composition_flags & 0x20) {
-            update();
+        if ((s32)composition_flags & COMPOSITION_FLAG_SHIFT_HELD) {
+            select_previous();
             return;
         }
         select_next();
@@ -1332,7 +1332,7 @@ void TWindowKeyBoardBase::key_backspace() {
     u16 flags = state_flags;
     if (flags & STATE_FLAG_CONVERTING) {
         if (request_flags & 1) {
-            update();
+            select_previous();
             return;
         }
         state_flags = flags & ~STATE_FLAG_CONVERTING;
@@ -1351,7 +1351,7 @@ void TWindowKeyBoardBase::handle_backspace() {
     u16 flags = state_flags;
     if (flags & STATE_FLAG_CONVERTING) {
         if (request_flags & 1) {
-            this->update();
+            this->select_previous();
             return;
         }
         state_flags = flags & ~STATE_FLAG_CONVERTING;
@@ -1382,7 +1382,7 @@ void TWindowKeyBoardBase::key_delete() {
 
 void TWindowKeyBoardBase::key_right() {
     if (state_flags & STATE_FLAG_CONVERTING) {
-        if ((request_flags & 1) && !((s32)composition_flags & 0x20)) {
+        if ((request_flags & 1) && !((s32)composition_flags & COMPOSITION_FLAG_SHIFT_HELD)) {
             select_next_segment();
             return;
         }
@@ -1396,7 +1396,7 @@ void TWindowKeyBoardBase::key_right() {
 
 void TWindowKeyBoardBase::key_left() {
     if (state_flags & STATE_FLAG_CONVERTING) {
-        if ((request_flags & 1) && !(composition_flags & 0x20)) {
+        if ((request_flags & 1) && !(composition_flags & COMPOSITION_FLAG_SHIFT_HELD)) {
             process_input();
             return;
         }
@@ -1421,7 +1421,7 @@ void TWindowKeyBoardBase::key_down() {
 void TWindowKeyBoardBase::key_up() {
     if (state_flags & STATE_FLAG_CONVERTING) {
         if (request_flags & 1) {
-            update();
+            select_previous();
             return;
         }
         process_input();
@@ -1430,7 +1430,7 @@ void TWindowKeyBoardBase::key_up() {
 
 void TWindowKeyBoardBase::key_f1() {
     if (!(request_flags & REQUEST_FLAG_NO_CHAT_SHORTCUTS)) {
-        if ((s32)composition_flags & 0x20) {
+        if ((s32)composition_flags & COMPOSITION_FLAG_SHIFT_HELD) {
             insert_party_member_name(0);
             return;
         }
@@ -1443,7 +1443,7 @@ void TWindowKeyBoardBase::key_f1() {
 
 void TWindowKeyBoardBase::key_f2() {
     if (!(request_flags & REQUEST_FLAG_NO_CHAT_SHORTCUTS)) {
-        if ((s32)composition_flags & 0x20) {
+        if ((s32)composition_flags & COMPOSITION_FLAG_SHIFT_HELD) {
             insert_party_member_name(1);
             return;
         }
@@ -1456,7 +1456,7 @@ void TWindowKeyBoardBase::key_f2() {
 
 void TWindowKeyBoardBase::key_f3() {
     if (!(request_flags & REQUEST_FLAG_NO_CHAT_SHORTCUTS)) {
-        if ((s32)composition_flags & 0x20) {
+        if ((s32)composition_flags & COMPOSITION_FLAG_SHIFT_HELD) {
             insert_party_member_name(2);
             return;
         }
@@ -1471,7 +1471,7 @@ void TWindowKeyBoardBase::key_f4() {
     if (request_flags & REQUEST_FLAG_NO_CHAT_SHORTCUTS) {
         return;
     }
-    if ((s32)composition_flags & 0x20) {
+    if ((s32)composition_flags & COMPOSITION_FLAG_SHIFT_HELD) {
         return;
     }
     if (state_flags & STATE_FLAG_COMPOSING) {
@@ -1488,7 +1488,7 @@ void TWindowKeyBoardBase::key_f5() {
     if (request_flags & REQUEST_FLAG_NO_CHAT_SHORTCUTS) {
         return;
     }
-    if ((s32)composition_flags & 0x20) {
+    if ((s32)composition_flags & COMPOSITION_FLAG_SHIFT_HELD) {
         return;
     }
     if (state_flags & STATE_FLAG_COMPOSING) {
@@ -1506,7 +1506,7 @@ void TWindowKeyBoardBase::key_f6() {
     char name[256];
     s32 count;
     u16 flags;
-    if (!((s32)composition_flags & 0x20)) {
+    if (!((s32)composition_flags & COMPOSITION_FLAG_SHIFT_HELD)) {
         flags = state_flags;
         if (flags & STATE_FLAG_COMPOSING) {
             if (!(flags & STATE_FLAG_CONVERTING)) {
@@ -1536,7 +1536,7 @@ void TWindowKeyBoardBase::key_f7() {
     char name[256];
     s32 count;
     u16 flags;
-    if (!((s32)composition_flags & 0x20)) {
+    if (!((s32)composition_flags & COMPOSITION_FLAG_SHIFT_HELD)) {
         flags = state_flags;
         if (flags & STATE_FLAG_COMPOSING) {
             if (!(flags & STATE_FLAG_CONVERTING)) {
@@ -1565,7 +1565,7 @@ void TWindowKeyBoardBase::key_f8() {
     if (request_flags & REQUEST_FLAG_NO_CHAT_SHORTCUTS) {
         return;
     }
-    if ((s32)composition_flags & 0x20) {
+    if ((s32)composition_flags & COMPOSITION_FLAG_SHIFT_HELD) {
         return;
     }
     if (state_flags & STATE_FLAG_COMPOSING) {
@@ -1582,7 +1582,7 @@ void TWindowKeyBoardBase::key_f9() {
     if (request_flags & REQUEST_FLAG_NO_CHAT_SHORTCUTS) {
         return;
     }
-    if ((s32)composition_flags & 0x20) {
+    if ((s32)composition_flags & COMPOSITION_FLAG_SHIFT_HELD) {
         return;
     }
     if (state_flags & STATE_FLAG_COMPOSING) {
@@ -1599,7 +1599,7 @@ void TWindowKeyBoardBase::key_f10() {
     if (request_flags & REQUEST_FLAG_NO_CHAT_SHORTCUTS) {
         return;
     }
-    if ((s32)composition_flags & 0x20) {
+    if ((s32)composition_flags & COMPOSITION_FLAG_SHIFT_HELD) {
         return;
     }
     if (state_flags & STATE_FLAG_COMPOSING) {
@@ -1616,7 +1616,7 @@ void TWindowKeyBoardBase::key_f11() {
     if (request_flags & REQUEST_FLAG_NO_CHAT_SHORTCUTS) {
         return;
     }
-    if ((s32)composition_flags & 0x20) {
+    if ((s32)composition_flags & COMPOSITION_FLAG_SHIFT_HELD) {
         return;
     }
     if (state_flags & STATE_FLAG_COMPOSING) {
@@ -1633,7 +1633,7 @@ void TWindowKeyBoardBase::key_f12() {
     if (request_flags & REQUEST_FLAG_NO_CHAT_SHORTCUTS) {
         return;
     }
-    if ((s32)composition_flags & 0x20) {
+    if ((s32)composition_flags & COMPOSITION_FLAG_SHIFT_HELD) {
         return;
     }
     if (state_flags & STATE_FLAG_COMPOSING) {
@@ -1663,8 +1663,8 @@ void TWindowKeyBoardBase::update_input_state() {
 
     flags = state_flags;
     if (flags & STATE_FLAG_CONVERTING) {
-        if ((s32)composition_flags & 0x20) {
-            update();
+        if ((s32)composition_flags & COMPOSITION_FLAG_SHIFT_HELD) {
+            select_previous();
             return;
         }
         select_next();

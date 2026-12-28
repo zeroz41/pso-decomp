@@ -69,8 +69,7 @@
 #include "pso/enemy/EnemyStateEvent.h"
 #include "pso/enemy/EnemyRtIndex.h"
 
-// Data-only unit split off the canadin enemy: the battle-param row ids of the three kinds, which
-// TObjEneMe1Canadin::load_resources reads through get_battle_*_params.
+// The battle-param row ids of the three kinds, which load_resources reads through get_battle_*_params.
 
 static const u32 canadin_stats_param_ids[3] = {
     7,
@@ -1830,7 +1829,7 @@ void TObjEneMe1Canadin::render() {
         rotate_matrix_y(0, rotation.y);
         draw_now = 1;
         if ((mode == STATE_APPEAR) || (mode == STATE_VANISH)) {
-            fade.set_flags_and_apply_damage_color();
+            fade.begin_fade_render();
             if (defer_render() != 0) {
                 draw_now = 0;
             }
@@ -1860,7 +1859,7 @@ void TObjEneMe1Canadin::render() {
             }
         }
         if ((mode == STATE_APPEAR) || (mode == STATE_VANISH)) {
-            fade.clear_flag_and_notify();
+            fade.end_fade_render();
         }
         pop_matrix();
         end_effect_render();

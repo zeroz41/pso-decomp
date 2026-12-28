@@ -90,8 +90,8 @@ s32 TDarkAlpha::advance_toward_max() {
     return phase >= 2.0f;
 }
 
-void TDarkAlpha::set_flags_and_apply_damage_color() {
-    TFadeBase::set_flags_and_apply_damage_color();
+void TDarkAlpha::begin_fade_render() {
+    TFadeBase::begin_fade_render();
     set_chunk_blend(0x1D00);
 }
 

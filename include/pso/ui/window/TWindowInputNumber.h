@@ -14,8 +14,8 @@ class TWindowItemNumber;
 
 struct TWindowInputNumber : public TWindowBase {
     static const char *class_name;
-    s32 is_locked(s32);
-    s32 test_input_flag(s32 buttons);
+    s32 test_keyboard_press_or_repeat(s32);
+    s32 test_keyboard_pressed(s32 buttons);
     void disable_input();
     // Bit 0x10: run_task reads the digit keys with test_buttons_press_or_repeat_with_cstick.
     void set_cursor_ignores_main_stick();
@@ -26,6 +26,18 @@ struct TWindowInputNumber : public TWindowBase {
     void align_digits();
     void draw_arrows(WindowDrawContext *context, TWindowItemNumber *digit, int confirmed);
     virtual void render();
+
+    // Bits of inputFlags.
+    enum input_flag_id {
+        INPUT_FLAG_NO_WRAP = 0x1,         // the cursor stops at the first and the last digit
+        INPUT_FLAG_CONFIRMED = 0x2,       // confirm_input: A with a value in range
+        INPUT_FLAG_CANCELLED = 0x4,       // cancel: B
+        INPUT_FLAG_CANCEL_DISABLED = 0x8, // B does nothing
+        INPUT_FLAG_CURSOR_IGNORES_MAIN_STICK = 0x10,
+        INPUT_FLAG_KEYBOARD_IGNORED = 0x20, // the keyboard tests answer 0
+        INPUT_FLAG_INPUT_DISABLED = 0x40,
+    };
+
     u16 inputFlags;
     s8 digitCount;
     s8 selectedDigit;
@@ -38,12 +50,12 @@ struct TWindowInputNumber : public TWindowBase {
 
     TWindowInputNumber(const NJS_POINT2 *position, s32 minimum, s32 maximum, s32 initial, s16 client);
     virtual ~TWindowInputNumber();
-    void mark_confirmed();
+    void cancel();
     void confirm_input();
-    void update();
-    void update_value();
-    void handle_decrement();
-    void move_cursor_next();
+    void decrement_digit();
+    void increment_digit();
+    void move_cursor_right();
+    void move_cursor_left();
     void set_value(f32 value);
     int is_confirmed();
     int is_cancelled();

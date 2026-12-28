@@ -38,7 +38,7 @@ struct TWindowKeyBoardSoft : public TWindowBase {
     void set_alnum_only();
     void set_digits_only();
     void reset_layout_page();
-    void update_close_mode();
+    void set_default_input_mode();
     s32 hit_test_relative(WindowDrawContext *ctx, TexturedQuad *quad);
     void draw_key_frame(WindowDrawContext *context, f32 x0, f32 y, f32 w, f32 scale, u32 color, s32 idx);
     virtual void run_task();

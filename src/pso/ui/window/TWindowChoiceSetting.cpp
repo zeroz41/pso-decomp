@@ -25,8 +25,8 @@ int TWindowMenuInfomation::is_selected() {
     return (this->state_flags & 0x20) != 0;
 }
 
-int TWindowMenuInfomation::is_open() {
-    return (this->state_flags & 0x2) != 0;
+int TWindowMenuInfomation::is_decided() {
+    return (this->state_flags & STATE_FLAG_DECIDED) != 0;
 }
 
 s16 TWindowChoiceSetting::get_index() {
@@ -46,8 +46,8 @@ void TWindowChoiceSetting::run_task() {
     ControllerInputContext *input;
     ControllerInputContext *pad;
     ControllerInputContext *context;
-    if (!is_selected() && !is_open()) {
-        if (this->state_flags & 0x10) {
+    if (!is_selected() && !is_decided()) {
+        if (this->state_flags & STATE_FLAG_CURSOR_IGNORES_MAIN_STICK) {
             input = &controller_input_state.controllers[0];
             if (test_buttons_press_or_repeat_with_cstick(input, BUTTON_UP, 6, 1) ||
                 test_buttons_press_or_repeat_with_cstick(&controller_input_state.keyboard, BUTTON_UP, 6, 1)) {
@@ -71,11 +71,11 @@ void TWindowChoiceSetting::run_task() {
         context = &controller_input_state.controllers[0];
         if (test_pressed_buttons_with_cstick(context, BUTTON_A) ||
             test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_A)) {
-            draw();
+            decide();
         }
         if (test_pressed_buttons_with_cstick(context, BUTTON_B) ||
             test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B)) {
-            request_close();
+            cancel();
         }
     }
     if ((f32)this->open_tick >= 7.5f) {

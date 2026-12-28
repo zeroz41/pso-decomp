@@ -73,11 +73,11 @@ int TWindowMakeTeam::is_closed() {
 }
 
 int TWindowMenuIconLine::is_cancelled() {
-    return (this->state_flags & 4) != 0;
+    return (this->state_flags & STATE_FLAG_CANCELLED) != 0;
 }
 
 int TWindowMenuIconLine::is_decided() {
-    return (this->state_flags & 2) != 0;
+    return (this->state_flags & STATE_FLAG_DECIDED) != 0;
 }
 
 void TWindowMenu::set_ready_flag() {

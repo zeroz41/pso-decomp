@@ -310,7 +310,7 @@ void TOVS2Wall01::render() {
             saved_model_render_flags = model_render_flags;
             saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
             saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
-            fade.set_flags_and_apply_damage_color();
+            fade.begin_fade_render();
         }
         push_matrix();
         post_translate_matrix(&this->position.x);
@@ -319,7 +319,7 @@ void TOVS2Wall01::render() {
         draw_ginja_object(this->model);
         pop_matrix();
         if (fading != 0) {
-            fade.clear_flag_and_notify();
+            fade.end_fade_render();
             chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
             chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
             model_render_flags = saved_model_render_flags;

@@ -561,7 +561,7 @@ void TObjEneRe4Bit::render() {
     toggle_particle_effect();
     draw = 1;
     if (behavior_flags & 0x200) {
-        fade.set_flags_and_apply_damage_color();
+        fade.begin_fade_render();
         if (defer_render() != 0) {
             draw = 0;
         }
@@ -575,7 +575,7 @@ void TObjEneRe4Bit::render() {
         draw_chunk_object(model);
         pop_matrix();
     }
-    fade.clear_flag_and_notify();
+    fade.end_fade_render();
     model_render_flags = saved_model_render_flags;
     end_effect_render();
     update_primary_light();

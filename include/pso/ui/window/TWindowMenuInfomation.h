@@ -16,22 +16,22 @@ public:
     virtual ~TWindowMenuInfomation();
     virtual void run_task();
     virtual void render();
-    void draw();
+    void decide();
     void draw_setting(WindowDrawContext *context);
     void clamp_scroll();
     void update_scroll_offset();
     void move_cursor_prev();
     void move_next_choice();
-    void request_close();
+    void cancel();
     int is_selected();
-    int is_open();
+    int is_decided();
 
-    int get_flag() {
-        return (state_flags & 0x4) != 0;
+    int is_cancelled() {
+        return (state_flags & STATE_FLAG_CANCELLED) != 0;
     }
 
-    void clear_flag_and_release2() {
-        state_flags &= ~2;
+    void clear_decided() {
+        state_flags &= ~STATE_FLAG_DECIDED;
         if (heading != NULL) {
             heading->set_state(HEADING_STATE_ACTIVE);
         }
@@ -46,6 +46,16 @@ public:
     void add_text_entry(const char *label_text, s32 id);
     void set_entry_string_by_id(const char *string, s32 entry_id);
     void create_sub_window(const char *title);
+
+    // Bits of state_flags.
+    enum state_flag_id {
+        STATE_FLAG_NO_WRAP = 0x1,         // the cursor stops at the first and the last row
+        STATE_FLAG_DECIDED = 0x2,         // decide: A on a row that is not grayed out
+        STATE_FLAG_CANCELLED = 0x4,       // cancel: B
+        STATE_FLAG_CANCEL_DISABLED = 0x8, // B does nothing
+        STATE_FLAG_CURSOR_IGNORES_MAIN_STICK = 0x10,
+    };
+
     u16 state_flags;
     s16 next_entry;
     s16 index;

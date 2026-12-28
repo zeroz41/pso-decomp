@@ -109,8 +109,15 @@ struct TObjEneBm3FlyNest : public TObjEneDD {
     Vec carry_origins[8];     // nodes sampled while it lands: where the CarryFly effects start
     TCloseUpAlpha fades[4];   // one per camera (render)
     f32 height_offset;        // render draws the model this far above position
-    u32 replenish_state;      // update_replenish's state
-    s32 pending_spawns;       // flies left to send out (spawn_child decrements it)
+
+    // The states of update_replenish.
+    enum replenish_state_id {
+        REPLENISH_WAITING = 0, // until half the first flies are gone or the nest has fallen
+        REPLENISH_SENDING = 1, // every replenish_interval frames more flies are sent out
+    };
+
+    u32 replenish_state;
+    s32 pending_spawns; // flies left to send out (spawn_child decrements it)
     s32 replenish_timer;
     s32 replenish_count;    // flies per replenish (1, 2 once fallen)
     s32 replenish_interval; // frames between replenishes

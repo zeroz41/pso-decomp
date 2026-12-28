@@ -74,7 +74,7 @@ void submit_chat_text(char *text) {
             SubmitChatTextTag tmp = *(SubmitChatTextTag *)&made;
             TLobby::protocol_instance->SndChat(*(TPlyGuildCardTag *)&tmp, text);
         } else {
-            TWindowCtrl::open(player->get_entity_id(), text, 0xCB);
+            TWindowCtrl::open_text_balloon(player->get_entity_id(), text, 0xCB);
         }
     }
 }

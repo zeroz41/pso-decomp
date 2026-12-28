@@ -20,6 +20,12 @@ enum actor_flag_id {
     // Set when damage takes the HP to zero, cleared by TObjAction::resurrect;
     // TObjAction::is_actor_dead reads it.
     ACTOR_FLAG_DEAD = 0x800,
+    // The enemy keeps away from its target: Zako and Merill Lia move with their
+    // group, Lappy backs off, and TObjControl's AI runs the move action instead of
+    // the attack (TObjAction::is_retreating). Zako clears it below an HP threshold.
+    // Nothing in this build sets it from clear: it can only arrive in the state
+    // another client sends.
+    ACTOR_FLAG_RETREATING = 0x1000,
     // Set by TObjAction::apply_action_hold_status; update_action_hold_status
     // clears it when the STATUS_SLOT_ACTION_HOLD timer runs out.
     ACTOR_FLAG_ACTION_HOLD = 0x4000,

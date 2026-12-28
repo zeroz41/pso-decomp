@@ -91,7 +91,7 @@ TWindowKeyBoardSoft::TWindowKeyBoardSoft(TWindowKeyBoardBase *control, s32 clien
     cursor_row = 1;
     page_slide = 0.0f;
     m_control = control;
-    update_close_mode();
+    set_default_input_mode();
 }
 
 TWindowKeyBoardSoft::~TWindowKeyBoardSoft() {}
@@ -484,9 +484,9 @@ s32 TWindowKeyBoardSoft::hit_test_relative(WindowDrawContext *ctx, TexturedQuad 
     return this->get_key_reveal_ratio(ctx, x0 - ctx->x, y0 - ctx->y, quad->x1 - x0, quad->y1 - y0) >= 1.0f;
 }
 
-void TWindowKeyBoardSoft::update_close_mode() {
+void TWindowKeyBoardSoft::set_default_input_mode() {
     if (m_control != NULL) {
-        m_control->update_close_mode();
+        m_control->set_default_input_mode();
         update_focus_flags();
     }
 }
@@ -560,12 +560,12 @@ void TWindowKeyBoardSoft::update_focus_flags() {
         return;
     }
     if (layout_page == 0) {
-        m_control->composition_flags |= 1;
-        m_control->composition_flags &= ~0x40;
+        m_control->composition_flags |= TWindowKeyBoardBase::COMPOSITION_FLAG_JAPANESE_INPUT;
+        m_control->composition_flags &= ~TWindowKeyBoardBase::COMPOSITION_FLAG_COMMITS_EACH_CHARACTER;
         return;
     }
-    m_control->composition_flags &= ~0x1;
-    m_control->composition_flags |= 0x40;
+    m_control->composition_flags &= ~TWindowKeyBoardBase::COMPOSITION_FLAG_JAPANESE_INPUT;
+    m_control->composition_flags |= TWindowKeyBoardBase::COMPOSITION_FLAG_COMMITS_EACH_CHARACTER;
 }
 
 void TWindowKeyBoardSoft::reset_layout_page() {
@@ -730,7 +730,7 @@ void TWindowKeyBoardSoft::update_keyboard_child_input_from_controller(s32 port) 
     if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[port], BUTTON_X)) {
         control = m_control;
         if (control != NULL) {
-            control->update_input_state2();
+            control->key_convert();
             if (m_control->is_converting()) {
                 state_flags |= 0x10;
             }

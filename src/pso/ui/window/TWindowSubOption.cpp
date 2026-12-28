@@ -22,27 +22,27 @@
 static const NJS_POINT2 option_value_window_size = { 302.0f, 148.0f };
 
 void set_map_direction_option(s32 client_id, s32 value) {
-    set_card_window_flags(client_id, value, -2);
+    set_card_window_flags(client_id, value, ~1);
 }
 
 void set_button_config_option(s32 client_id, s32 value) {
-    set_card_window_flags(client_id, value * 2, -3);
+    set_card_window_flags(client_id, value * 2, ~2);
 }
 
 void set_cursor_position_option(s32 client_id, s32 value) {
-    set_card_window_flags(client_id, value * 4, -5);
+    set_card_window_flags(client_id, value * 4, ~4);
 }
 
 void set_rumble_option(s32 client_id, s32 value) {
-    set_card_window_flags(client_id, value * 8, -9);
+    set_card_window_flags(client_id, value * 8, ~8);
 }
 
 void set_message_speed_option(s32 client_id, s32 value) {
-    set_card_window_flags(client_id, value << 8, -0x301);
+    set_card_window_flags(client_id, value << 8, ~0x300);
 }
 
 void set_auto_disconnect_option(s32 client_id, s32 value) {
-    set_card_window_flags(client_id, value << 10, -0x1C01);
+    set_card_window_flags(client_id, value << 10, ~0x1C00);
 }
 
 TWindowSubOption::TWindowSubOption(TWindowMainMenu *parent, s32 client) : TObject(parent) {

@@ -60,8 +60,8 @@ void TWindowMenuInfomation::run_task() {
     ControllerInputContext *input;
     ControllerInputContext *pad;
     ControllerInputContext *context;
-    if (!this->is_selected() && !this->is_open()) {
-        if (state_flags & 0x10) {
+    if (!this->is_selected() && !this->is_decided()) {
+        if (state_flags & STATE_FLAG_CURSOR_IGNORES_MAIN_STICK) {
             input = &controller_input_state.controllers[0];
             if (test_buttons_press_or_repeat_with_cstick(input, BUTTON_UP, 6, 1) ||
                 test_buttons_press_or_repeat_with_cstick(&controller_input_state.keyboard, BUTTON_UP, 6, 1)) {
@@ -85,11 +85,11 @@ void TWindowMenuInfomation::run_task() {
         context = &controller_input_state.controllers[0];
         if (test_pressed_buttons_with_cstick(context, BUTTON_A) ||
             test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_A)) {
-            this->draw();
+            this->decide();
         }
         if (test_pressed_buttons_with_cstick(context, BUTTON_B) ||
             test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B)) {
-            this->request_close();
+            this->cancel();
         }
     }
     if ((f32)open_tick >= 7.5f) {
@@ -161,7 +161,7 @@ void TWindowMenuInfomation::draw_setting(WindowDrawContext *context) {
 
     entry = (TWindowItemCursor *)this->get_array_entry(this->index);
     if (entry->flags & 1) {
-        draw_selection_bar(context, entry, this->is_open());
+        draw_selection_bar(context, entry, this->is_decided());
     }
 }
 
@@ -222,7 +222,7 @@ void TWindowMenuInfomation::move_cursor_prev() {
     for (;;) {
         candidate -= 1;
         if (candidate < 0) {
-            if (this->state_flags & 1) {
+            if (this->state_flags & STATE_FLAG_NO_WRAP) {
                 return;
             }
             candidate = entry_capacity - 1;
@@ -245,7 +245,7 @@ void TWindowMenuInfomation::move_next_choice() {
     for (;;) {
         candidate += 1;
         if (candidate >= entry_capacity) {
-            if (this->state_flags & 1) {
+            if (this->state_flags & STATE_FLAG_NO_WRAP) {
                 return;
             }
             candidate = 0;
@@ -260,19 +260,19 @@ void TWindowMenuInfomation::move_next_choice() {
     }
 }
 
-void TWindowMenuInfomation::draw() {
+void TWindowMenuInfomation::decide() {
     if (!static_cast<TWindowItemWriteMessage *>(get_array_entry(this->index))->is_grayed_out()) {
         play_sound_effect(0x52D01, 0, 0, 0);
-        this->state_flags = (u16)(this->state_flags | 2);
+        this->state_flags = (u16)(this->state_flags | STATE_FLAG_DECIDED);
         if (this->heading != 0) {
             this->heading->set_state(HEADING_STATE_DECIDED);
         }
     }
 }
 
-void TWindowMenuInfomation::request_close() {
-    if (!(this->state_flags & 8) && !is_open()) {
+void TWindowMenuInfomation::cancel() {
+    if (!(this->state_flags & STATE_FLAG_CANCEL_DISABLED) && !is_decided()) {
         play_sound_effect(0x52F16, 0, 0, 0);
-        this->state_flags = (u16)(this->state_flags | 4);
+        this->state_flags = (u16)(this->state_flags | STATE_FLAG_CANCELLED);
     }
 }

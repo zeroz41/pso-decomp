@@ -1510,12 +1510,12 @@ void TObjEneDellBiter::render() {
         camera_fade->update();
         cam = camera_fade->updateFromCamera(&body_center);
         if (flags & 2) {
-            fade.set_flags_and_apply_damage_color();
+            fade.begin_fade_render();
             if (defer_render() != 0) {
                 draw = 0;
             }
         } else if (cam != 0) {
-            camera_fade->set_flags_and_apply_damage_color();
+            camera_fade->begin_fade_render();
             if (defer_render() != 0) {
                 draw = 0;
             }
@@ -1536,9 +1536,9 @@ void TObjEneDellBiter::render() {
             pop_matrix();
         }
         if (flags & 2) {
-            fade.clear_flag_and_notify();
+            fade.end_fade_render();
         } else if (cam != 0) {
-            camera_fade->clear_flag_and_notify();
+            camera_fade->end_fade_render();
         }
         end_effect_render();
         model_render_flags = saved_model_render_flags;

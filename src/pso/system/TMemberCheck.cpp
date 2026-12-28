@@ -60,7 +60,7 @@ void TMemberCheck::open_member_name_window() {
     member_window = create_check_box_window_for_local_client(get_window_layout_position(189), member_name_window_pos);
     if (member_window != 0) {
         member_window->disable_input();
-        member_window->set_close_flag();
+        member_window->hide_selection_bar();
         for (i = 0; i < ARRAY_COUNT(names); i++) {
             TObjPlayer *p = get_player_by_client_id(i);
             if (p != 0) {

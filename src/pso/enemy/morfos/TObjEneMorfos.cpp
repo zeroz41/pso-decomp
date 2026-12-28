@@ -1218,18 +1218,18 @@ void TObjEneMorfos::render_part(s32 idx, s32 mode) {
     set_chunk_model_node_callback(record_camera_path_point);
     if (morfos_flags & 2) {
         if (body_fade.has_visible_opacity()) {
-            body_fade.set_flags_and_apply_damage_color();
+            body_fade.begin_fade_render();
             if (main_task.get_task_flags() & 0x200) {
                 this->draw();
             }
-            body_fade.clear_flag_and_notify();
+            body_fade.end_fade_render();
         }
     } else if (vis != 0) {
-        part->set_flags_and_apply_damage_color();
+        part->begin_fade_render();
         if (main_task.get_task_flags() & 0x200) {
             this->draw();
         }
-        part->clear_flag_and_notify();
+        part->end_fade_render();
     } else if (!(main_task.get_task_flags() & 0x200)) {
         if (mode == 1) {
             this->draw();
@@ -1311,9 +1311,9 @@ void TObjEneMorfos::draw_body() {
         rotate_matrix_y(0, rotation.y);
         if (morfos_flags & 2) {
             if (wall_fade.has_visible_opacity()) {
-                wall_fade.set_flags_and_apply_damage_color();
+                wall_fade.begin_fade_render();
                 draw_chunk_model(morfos_instance->models[2].model->model);
-                wall_fade.clear_flag_and_notify();
+                wall_fade.end_fade_render();
             }
         } else {
             draw_chunk_model(morfos_instance->models[2].model->model);

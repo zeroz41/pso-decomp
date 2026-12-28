@@ -387,7 +387,7 @@ void TObjEneMe1Gee::calc_position(Vec *out) {
 CsnHit *TObjEneMe1Gee::move_xz_on_ground(Vec *dest) {
     CsnHit *ground = TObjEneDD::move_xz_on_ground(dest);
     if (ground == NULL) {
-        this->status_flags &= 0xFEFFFFFF;
+        this->status_flags &= ~STATUS_OVER_GROUND;
     } else {
         this->status_flags |= STATUS_OVER_GROUND;
     }
@@ -673,12 +673,12 @@ int TObjEneMe1Gee::is_activated() {
 
 void TObjEneMe1Gee::set_low_appear() {
     this->status_flags |= STATUS_LOW_APPEAR;
-    this->status_flags &= 0xFBFFFFFF;
+    this->status_flags &= ~STATUS_HIGH_APPEAR;
 }
 
 void TObjEneMe1Gee::set_high_appear() {
     this->status_flags |= STATUS_HIGH_APPEAR;
-    this->status_flags &= 0xFDFFFFFF;
+    this->status_flags &= ~STATUS_LOW_APPEAR;
 }
 
 void TObjEneMe1Gee::set_in_fighter() {
@@ -826,7 +826,7 @@ void TObjEneMe1Gee::state_spawn(s32 mode) {
         if (this->stage == 2) {
             this->spawn_members();
         }
-        this->status_flags &= 0xFEFFFFFF;
+        this->status_flags &= ~STATUS_OVER_GROUND;
         break;
     }
 }
@@ -903,7 +903,7 @@ void TObjEneMe1Gee::state_high_appear(s32 mode) {
         return;
     case ENEMY_STATE_LEAVE:
         this->clear_invulnerable();
-        this->actorFlags &= 0xFEFFFFFF;
+        this->actorFlags &= ~0x1000000;
         break;
     }
 }
@@ -915,7 +915,7 @@ void TObjEneMe1Gee::state_hover(s32 mode) {
         set_next_mode(STATE_HOVER);
         this->status_flags &= ~STATUS_NOT_DRAWN;
         this->clear_intangible();
-        this->actorFlags &= 0xFEFFFFFF;
+        this->actorFlags &= ~0x1000000;
         this->fade_mode = FADE_OUT;
         break;
     case ENEMY_STATE_DECIDE:
@@ -941,7 +941,7 @@ void TObjEneMe1Gee::state_hover(s32 mode) {
         this->check_collisions();
         break;
     case ENEMY_STATE_LEAVE:
-        this->actorFlags &= 0xFEFFFFFF;
+        this->actorFlags &= ~0x1000000;
         break;
     case 1:
         break;
@@ -955,7 +955,7 @@ void TObjEneMe1Gee::state_activate(s32 msg) {
         this->set_next_mode(STATE_ACTIVATE);
         this->status_flags &= ~STATUS_NOT_DRAWN;
         this->clear_intangible();
-        this->actorFlags &= 0xFEFFFFFF;
+        this->actorFlags &= ~0x1000000;
         this->core_color.r = gee_formation_reset_vec4.r;
         this->core_color.g = gee_formation_reset_vec4.g;
         this->core_color.b = gee_formation_reset_vec4.b;
@@ -1798,7 +1798,7 @@ void TObjEneMe1Gee::render() {
         rotate_matrix_y(0, this->rotation.y);
         draw_now = 1;
         if ((this->mode == STATE_APPEAR) || (this->mode == STATE_VANISH)) {
-            this->fade.set_flags_and_apply_damage_color();
+            this->fade.begin_fade_render();
             if (this->defer_render() != 0) {
                 draw_now = 0;
             }
@@ -1828,7 +1828,7 @@ void TObjEneMe1Gee::render() {
             }
         }
         if ((this->mode == STATE_APPEAR) || (this->mode == STATE_VANISH)) {
-            this->fade.clear_flag_and_notify();
+            this->fade.end_fade_render();
         }
         pop_matrix();
         end_effect_render();

@@ -1297,12 +1297,12 @@ void TObjEneDf2Bringer::render() {
         fade->update();
         fading = fade->updateFromCamera(&body_center);
         if (status_flags & 2) {
-            body_fade.set_flags_and_apply_damage_color();
+            body_fade.begin_fade_render();
             if (defer_render() != 0) {
                 show = 0;
             }
         } else if (fading != 0) {
-            fade->set_flags_and_apply_damage_color();
+            fade->begin_fade_render();
             if (defer_render() != 0) {
                 show = 0;
             }
@@ -1330,9 +1330,9 @@ void TObjEneDf2Bringer::render() {
             pop_matrix();
         }
         if (status_flags & 2) {
-            body_fade.clear_flag_and_notify();
+            body_fade.end_fade_render();
         } else if (fading != 0) {
-            fade->clear_flag_and_notify();
+            fade->end_fade_render();
         }
         end_effect_render();
         model_render_flags = saved_model_render_flags;

@@ -422,7 +422,7 @@ void TObjEneDubchik::render() {
                 draw_chunk_object(model);
             } else if (behavior_flags & 4) {
                 if (fade.has_visible_opacity()) {
-                    fade.set_flags_and_apply_damage_color();
+                    fade.begin_fade_render();
                     visible = 1;
                     if (defer_render() != 0) {
                         visible = 0;
@@ -434,7 +434,7 @@ void TObjEneDubchik::render() {
                             draw_motion_model();
                         }
                     }
-                    fade.clear_flag_and_notify();
+                    fade.end_fade_render();
                 } else {
                     drew = 0;
                 }
@@ -1058,7 +1058,7 @@ void TObjEneDubchik::update_return_home() {
         if (xz_distance_squared(&position, &home_position) < 100.0f) {
             requested_action = 5;
             advance_animation();
-            behavior_flags &= 0xFE7FFFFF;
+            behavior_flags &= ~0x1800000;
             update_if_active(MODE_WAIT);
         }
         return;

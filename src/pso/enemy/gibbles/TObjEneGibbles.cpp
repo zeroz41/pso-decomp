@@ -378,11 +378,11 @@ void TObjEneGibbles::render() {
                 saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
                 saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
                 model_render_flags |= 1;
-                this->fade.set_flags_and_apply_damage_color();
+                this->fade.begin_fade_render();
                 if (defer_render() == 0) {
                     draw();
                 }
-                this->fade.clear_flag_and_notify();
+                this->fade.end_fade_render();
                 chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
                 chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
                 model_render_flags = saved_model_render_flags;
@@ -393,7 +393,7 @@ void TObjEneGibbles::render() {
                 saved_model_render_flags = model_render_flags;
                 saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
                 saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
-                this->fades[cam].set_flags_and_apply_damage_color();
+                this->fades[cam].begin_fade_render();
                 if (defer_render() == 0) {
                     if (vis == 1) {
                         draw();
@@ -401,7 +401,7 @@ void TObjEneGibbles::render() {
                         draw_motion_model();
                     }
                 }
-                this->fades[cam].clear_flag_and_notify();
+                this->fades[cam].end_fade_render();
                 chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
                 chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
                 model_render_flags = saved_model_render_flags;
@@ -633,7 +633,8 @@ void TObjEneGibbles::run_idle_action() {
         this->phase = 0;
         this->mode = MODE_WANDER;
         this->requested_action = 1;
-        this->actorFlags &= 0xF99BFFFF;
+        this->actorFlags &=
+            ~(ACTOR_FLAG_UNTARGETABLE | 0x200000 | 0x400000 | ACTOR_FLAG_HIDDEN | ACTOR_FLAG_INVULNERABLE);
         break;
     }
 }
@@ -834,7 +835,7 @@ void TObjEneGibbles::state_chase_target() {
     f32 d;
     s32 ok;
     this->bodies->flags |= COLLISION_BODY_ENABLED;
-    this->actorFlags &= 0xF9DBFFFF;
+    this->actorFlags &= ~(ACTOR_FLAG_UNTARGETABLE | 0x200000 | ACTOR_FLAG_HIDDEN | ACTOR_FLAG_INVULNERABLE);
     if (this->target == NULL) {
         return;
     }
@@ -851,7 +852,8 @@ void TObjEneGibbles::state_chase_target() {
             this->phase = 0;
             this->mode = MODE_WANDER;
             this->requested_action = 1;
-            this->actorFlags &= 0xF99BFFFF;
+            this->actorFlags &=
+                ~(ACTOR_FLAG_UNTARGETABLE | 0x200000 | 0x400000 | ACTOR_FLAG_HIDDEN | ACTOR_FLAG_INVULNERABLE);
         }
         break;
     case CHASE_TARGET_PHASE_APPROACH: {
@@ -1464,7 +1466,7 @@ void TObjEneGibbles::run_miss_reaction() {
         this->requested_action = 7;
     }
     this->bodies->flags |= COLLISION_BODY_ENABLED;
-    this->actorFlags &= 0xF99BFFFF;
+    this->actorFlags &= ~(ACTOR_FLAG_UNTARGETABLE | 0x200000 | 0x400000 | ACTOR_FLAG_HIDDEN | ACTOR_FLAG_INVULNERABLE);
 }
 
 void TObjEneGibbles::state_guard() {
@@ -1541,7 +1543,7 @@ void TObjEneGibbles::run_hit_reaction() {
             this->mode = MODE_HIT_REACTION;
             this->requested_action = 8;
             this->phase = HIT_REACTION_PHASE_START;
-            this->actorFlags &= 0xF9DBFFFF;
+            this->actorFlags &= ~(ACTOR_FLAG_UNTARGETABLE | 0x200000 | ACTOR_FLAG_HIDDEN | ACTOR_FLAG_INVULNERABLE);
         }
     }
     bodies->flags |= COLLISION_BODY_ENABLED;

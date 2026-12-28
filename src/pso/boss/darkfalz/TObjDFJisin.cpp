@@ -197,25 +197,25 @@ void TObjPlayer::draw_player_model_by_id(s32 client_id, f32 alpha) {
         pop_matrix();
     }
     if (head != NULL) {
-        TCharaMaking::enable_making();
+        TCharaMaking::begin_alpha_test_draw();
         push_matrix();
         post_translate_matrix(&dark_falz_head_node_position.x);
         set_texture_list(head_textures);
         draw_chunk_object(head);
         pop_matrix();
-        TCharaMaking::disable_making();
+        TCharaMaking::end_alpha_test_draw();
     }
     if (alpha < 1.0f) {
         end_alpha_blend();
     }
     if (hair != NULL) {
-        TCharaMaking::enable_making();
+        TCharaMaking::begin_alpha_test_draw();
         push_matrix();
         post_translate_matrix(&dark_falz_head_node_position.x);
         set_texture_list(head_textures);
         draw_colored_hair(alpha, hair, &player->appearance, 0);
         pop_matrix();
-        TCharaMaking::disable_making();
+        TCharaMaking::end_alpha_test_draw();
     }
 }
 
@@ -237,25 +237,25 @@ void boss6type2_draw_models(NJS_TEXLIST *body_texlist, NJS_TEXLIST *head_texlist
             pop_matrix();
         }
         if (head != NULL) {
-            TCharaMaking::enable_making();
+            TCharaMaking::begin_alpha_test_draw();
             push_matrix();
             post_translate_matrix(&dark_falz_head_node_position.x);
             set_texture_list(head_texlist);
             draw_chunk_object(head);
             pop_matrix();
-            TCharaMaking::disable_making();
+            TCharaMaking::end_alpha_test_draw();
         }
         if (alpha < 1.0f) {
             end_alpha_blend();
         }
         if (hair != NULL) {
-            TCharaMaking::enable_making();
+            TCharaMaking::begin_alpha_test_draw();
             push_matrix();
             post_translate_matrix(&dark_falz_head_node_position.x);
             set_texture_list(head_texlist);
             draw_colored_hair(alpha, hair, appearance, 0);
             pop_matrix();
-            TCharaMaking::disable_making();
+            TCharaMaking::end_alpha_test_draw();
         }
     }
 }
@@ -300,23 +300,23 @@ void TObjPlayer::draw_player_model_by_client(u16 client_id, NJS_MOTION *motion, 
         pop_matrix();
     }
     if (head != NULL) {
-        TCharaMaking::enable_making();
+        TCharaMaking::begin_alpha_test_draw();
         push_matrix_from(df_captured_matrix_pair[0]);
         set_texture_list(head_textures);
         draw_chunk_object(head);
         pop_matrix();
-        TCharaMaking::disable_making();
+        TCharaMaking::end_alpha_test_draw();
     }
     if (alpha < 1.0f) {
         end_alpha_blend();
     }
     if (hair != NULL) {
-        TCharaMaking::enable_making();
+        TCharaMaking::begin_alpha_test_draw();
         push_matrix_from(df_captured_matrix_pair[0]);
         set_texture_list(head_textures);
         draw_colored_hair(alpha, hair, &player->appearance, 0);
         pop_matrix();
-        TCharaMaking::disable_making();
+        TCharaMaking::end_alpha_test_draw();
     }
 }
 

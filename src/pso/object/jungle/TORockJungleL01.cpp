@@ -190,13 +190,13 @@ void TORockJungleM01::pre_draw() {
         fade_active = fade.isFading();
     }
     if (fade_active != 0) {
-        fade.set_flags_and_apply_damage_color();
+        fade.begin_fade_render();
     }
 }
 
 void TORockJungleM01::post_draw() {
     if (fade_active != 0) {
-        fade.clear_flag_and_notify();
+        fade.end_fade_render();
     }
     set_cull_none();
 }
@@ -317,13 +317,13 @@ void TORockJungleL01::pre_draw() {
         fade_active = fade.isFading();
     }
     if (fade_active != 0) {
-        fade.set_flags_and_apply_damage_color();
+        fade.begin_fade_render();
     }
 }
 
 void TORockJungleL01::post_draw() {
     if (fade_active != 0) {
-        fade.clear_flag_and_notify();
+        fade.end_fade_render();
     }
     set_cull_none();
 }

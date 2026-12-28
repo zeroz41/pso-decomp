@@ -380,20 +380,20 @@ void TObjEneShark::render() {
                 saved_model_render_flags = model_render_flags;
                 saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
                 saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
-                this->fade.set_flags_and_apply_damage_color();
+                this->fade.begin_fade_render();
                 if (defer_render() == 0) {
                     model_render_flags |= 1;
                     draw();
                     model_render_flags &= ~1;
                 }
-                this->fade.clear_flag_and_notify();
+                this->fade.end_fade_render();
                 chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
                 chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
                 model_render_flags = saved_model_render_flags;
             }
         } else {
             if (fade != 0) {
-                camera_fades[camera].set_flags_and_apply_damage_color();
+                camera_fades[camera].begin_fade_render();
             }
             if (fade != 0) {
                 if (defer_render() == 0) {
@@ -409,7 +409,7 @@ void TObjEneShark::render() {
                 draw_motion_model();
             }
             if (fade != 0) {
-                camera_fades[camera].clear_flag_and_notify();
+                camera_fades[camera].end_fade_render();
             }
         }
         set_chunk_model_node_callback(0);

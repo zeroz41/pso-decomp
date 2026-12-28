@@ -541,7 +541,7 @@ s32 TObjEneMe3Shinowa::update_effect() {
 
     cur_mode = mode;
     if (cur_mode == MODE_FADE_APPEAR || cur_mode == MODE_VANISH || (behavior_flags & 0x80000)) {
-        fade.set_flags_and_apply_damage_color();
+        fade.begin_fade_render();
     }
     return 0;
 }
@@ -551,7 +551,7 @@ void TObjEneMe3Shinowa::dispatch_if_active() {
 
     cur_mode = mode;
     if (cur_mode == MODE_FADE_APPEAR || cur_mode == MODE_VANISH || (behavior_flags & 0x80000)) {
-        fade.clear_flag_and_notify();
+        fade.end_fade_render();
     }
 }
 
@@ -2042,7 +2042,7 @@ s32 TObjEneMe3ShinowaMirage::update_effect() {
 }
 
 void TObjEneMe3ShinowaMirage::dispatch_if_active() {
-    fade.clear_flag_and_notify();
+    fade.end_fade_render();
 }
 
 void TObjEneMe3ShinowaMirage::apply_effect_pair() {}

@@ -120,7 +120,7 @@ void clear_story_flag(s32 flag) {
         quest_story_flags_by_difficulty[game_difficulty_selection][byteIdx] &= ~(1 << (8 - bit));
         return;
     }
-    quest_story_flags_by_difficulty[game_difficulty_selection][byteIdx - 1] &= 0xFE;
+    quest_story_flags_by_difficulty[game_difficulty_selection][byteIdx - 1] &= ~1;
 }
 
 void clear_story_flag_in_bank(s32 bank, s32 flag) {
@@ -138,7 +138,7 @@ void clear_story_flag_in_bank(s32 bank, s32 flag) {
         quest_story_flags_by_difficulty[bank][byteIdx] &= ~(1 << (8 - bit));
         return;
     }
-    quest_story_flags_by_difficulty[bank][byteIdx - 1] &= 0xFE;
+    quest_story_flags_by_difficulty[bank][byteIdx - 1] &= ~1;
 }
 
 s32 get_story_flag(s32 flag) {

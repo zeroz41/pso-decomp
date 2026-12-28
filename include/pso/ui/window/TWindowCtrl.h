@@ -121,12 +121,12 @@ struct TWindowCtrl : public TObject {
     static void begin_client_keyboard_hold(s32 client);
     static void end_client_keyboard_hold(s32 client);
     static s32 is_slot_suppressed(s32 client);
-    static const NJS_POINT2 *get_message_by_type(s8 type, s32 client_id);
+    static const NJS_POINT2 *get_balloon_slot_position(s8 slot, s32 client_id);
     static void release_slot(s8 *slot);
-    static void close_windows_by_flags(u16 flags);
+    static void close_speaker_balloons(u16 speaker_id);
     static TWindowFukidasi *open_balloon(u16 player, SymbolChatPayload *payload, s32 flags, s32 client);
-    static TWindowFukidasi *open(u16 id, const char *text, s32 flags);
-    static TWindowFukidasi *open_default(u16 id, const char *text);
+    static TWindowFukidasi *open_text_balloon(u16 id, const char *text, s32 flags);
+    static TWindowFukidasi *open_text_balloon(u16 id, const char *text);
     static void create_level_up_window(const PlayerLevelStats *stats, s32 client);
     static void append_client_message(s32 client, const char *text, s32 mode);
     static void append_client_message(s32 client, const char *text);
@@ -140,7 +140,7 @@ struct TWindowCtrl : public TObject {
     void handle_controller();
     void update_trade_request_window();
     void update_com_card_window();
-    void update_window_visibility();
+    void update_chat_window();
     void update();
     void update_open_sequence();
     static void shutdown();

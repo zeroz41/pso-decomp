@@ -3373,8 +3373,8 @@ int TObjAction::is_actor_dead() {
     return this->test_actor_flags(ACTOR_FLAG_DEAD);
 }
 
-int TObjAction::test_flag_1000() {
-    return this->test_actor_flags(0x1000);
+int TObjAction::is_retreating() {
+    return this->test_actor_flags(ACTOR_FLAG_RETREATING);
 }
 
 s32 TObjAction::check_heavy_damage_flag(f32 dmg) {

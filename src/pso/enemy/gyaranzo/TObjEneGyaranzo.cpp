@@ -380,7 +380,7 @@ void TObjEneGyaranzo::render() {
             fade = &camera_fades[camera];
             fade->update_fast();
             if (fade->updateFromCamera(&body_center) != 0) {
-                fade->set_flags_and_apply_damage_color();
+                fade->begin_fade_render();
                 if (defer_render() != 0) {
                     model_render_flags = saved_model_render_flags;
                     return;
@@ -397,13 +397,13 @@ void TObjEneGyaranzo::render() {
                 draw_chunk_object(model);
             } else if (behavior_flags & 4) {
                 if (appear_fade.has_visible_opacity()) {
-                    appear_fade.set_flags_and_apply_damage_color();
+                    appear_fade.begin_fade_render();
                     if (detail == 1) {
                         draw();
                     } else {
                         draw_motion_model();
                     }
-                    appear_fade.clear_flag_and_notify();
+                    appear_fade.end_fade_render();
                 } else {
                     draw_shadow = 0;
                 }
@@ -419,7 +419,7 @@ void TObjEneGyaranzo::render() {
                 Vec shadow_scale = { 3.0f, 3.0f, 3.0f };
                 draw_ground_shadow(&shadow_scale, 0);
             }
-            fade->clear_flag_and_notify();
+            fade->end_fade_render();
         }
     }
 }

@@ -18,8 +18,8 @@ public:
         STATE_INIT = 0,   // run_init
         STATE_CURSOR = 1, // run_cursor: moves between the menu lines
         STATE_MENU = 2,   // run_menu: a line's option menu is open
-        STATE_LEAVE = 3,  // update_transition_state (B)
-        STATE_START = 4,  // exit_keyboard_mode: the offline game starts
+        STATE_LEAVE = 3,  // run_leave (B)
+        STATE_START = 4,  // run_start: the offline game starts
     };
 
     // The cursor's menu lines, in TEXT_GROUP_MULTI_GAME_MODE_SELECT order (their guide texts 0-3).
@@ -30,7 +30,7 @@ public:
         MENU_START = 3, // "Game will start."
     };
 
-    // The constructor mode: where the screen was opened from, which is where B goes back to (update_transition_state).
+    // The constructor mode: where the screen was opened from, which is where B goes back to (run_leave).
     enum mode_id {
         MODE_FROM_CONFIRM = 0,     // back to the confirm scene
         MODE_FROM_CHANGE_MENU = 1, // back to the change menu ("Returning to Game Set Up Selection screen")
@@ -46,14 +46,14 @@ public:
     s32 is_mode_entry_enabled(s32 menu, u32 idx);
     s32 get_max_difficulty_for_party_level();
     TWindowMenu *build_mode_menu(s32 menu);
-    void exit_keyboard_mode();
-    void update_transition_state();
+    void run_start();
+    void run_leave();
     void run_menu();
     void run_cursor();
     void run_init();
 
     state_id state;                  // 0x1C: run_task's step
-    mode_id mode;                    // 0x20: the ctor's mode; update_transition_state picks the next scene by it
+    mode_id mode;                    // 0x20: the ctor's mode; run_leave picks the next scene by it
     s32 selection;                   // 0x24: the cursor's line this frame
     s32 prev_selection;              // 0x28: last frame's; the guide text follows a change
     TWindowMenu *menu;               // 0x2C: the open option menu (build_mode_menu)

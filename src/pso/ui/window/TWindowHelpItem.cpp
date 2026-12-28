@@ -246,7 +246,7 @@ void TWindowHelpItem::update_cursor_selection() {
         this->active_id = this->secondary_id;
         return;
     }
-    this->help_flags &= 0xFE;
+    this->help_flags &= ~1;
     active_item = NULL;
     this->active_id = -1;
 }
@@ -347,7 +347,7 @@ void TWindowHelpItem::dispatch_item_help() {
 
     entry_list.destroy_all_items();
     if (active_id == -1) {
-        help_flags &= 0xF8;
+        help_flags &= ~7;
         m_callback = NULL;
         return;
     }
@@ -399,7 +399,7 @@ void TWindowHelpItem::dispatch_item_help() {
             }
             break;
         default:
-            help_flags &= 0xFC;
+            help_flags &= ~3;
             m_callback = NULL;
             break;
         }

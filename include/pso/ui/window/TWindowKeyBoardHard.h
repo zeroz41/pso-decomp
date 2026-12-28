@@ -31,10 +31,10 @@ struct TWindowKeyBoardHard : public TWindowBase {
     // Game options from the character save record (get_rumble_option: 1 = rumble off).
     static s32 get_button_config_option(s32 client_id);
     virtual void run_task();
-    static void set_bits_shift7(s32 client_id, s32 value);
-    static void update_card_window_page_flags(s32 client_id, s32 value);
-    static void clear_card_window_flag(s32 client_id, s32 value);
-    static void set_card_window_flag(s32 client_id, s32 value);
+    static void save_katakana_flag(s32 client_id, s32 value);
+    static void save_romaji_flag(s32 client_id, s32 value);
+    static void save_japanese_input_flag(s32 client_id, s32 value);
+    static void save_full_width_alnum_flag(s32 client_id, s32 value);
     // Input flag 0x200: pause_input sets it when the chat submits or hides the keyboard, resume_input clears it
     // when the keyboard opens again; while it is set run_task reads no keys and render shows no mode label.
     int is_input_paused();
@@ -59,9 +59,9 @@ struct TWindowKeyBoardHard : public TWindowBase {
 // Option bit 0x80: load_input_mode_options turns it into composition flag 8, which makes the Japanese keyboard
 // convert romaji to katakana instead of hiragana.
 int test_keyboard_katakana_flag(s32 client);
-int test_keyboard_card_flag_64(s32 client);
-int test_keyboard_card_flag_32(s32 client);
-int test_keyboard_composition_flag(s32 client);
+int test_keyboard_romaji_flag(s32 client);
+int test_keyboard_full_width_alnum_flag(s32 client);
+int test_keyboard_japanese_input_flag(s32 client);
 // The map direction option (GAME_OPTION_MAP_DIRECTION): mask 1 of the same flags (TRaderMapCore::update_target,
 // TWindowSubOption).
 

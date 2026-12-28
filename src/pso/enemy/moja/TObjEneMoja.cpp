@@ -366,7 +366,7 @@ void TObjEneMoja::render() {
     fade->update();
     draw = 1;
     if (fade->updateFromCamera(&position) == 1) {
-        fade->set_flags_and_apply_damage_color();
+        fade->begin_fade_render();
         if (defer_render() != 0) {
             draw = 0;
         } else {
@@ -395,7 +395,7 @@ void TObjEneMoja::render() {
     }
     model_render_flags &= ~1;
     if (fade->updateFromCamera(&position) == 1) {
-        fade->clear_flag_and_notify();
+        fade->end_fade_render();
     }
     chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
     chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
@@ -646,7 +646,7 @@ void TObjEneMoja::update_appearance_jump() {
     case APPEARANCE_JUMP_PHASE_LAND:
         apply_actor_gravity(0, 0.0f);
         if (action_flags != 4) {
-            actorFlags &= 0xF9DFFFFF;
+            actorFlags &= ~(0x200000 | ACTOR_FLAG_HIDDEN | ACTOR_FLAG_INVULNERABLE);
             bodies->flags |= COLLISION_BODY_ENABLED;
             attackSequence = -1;
             timer = 0;
@@ -726,7 +726,7 @@ void TObjEneMoja::update_appearance_drop() {
     case APPEARANCE_DROP_PHASE_LAND:
         apply_actor_gravity(0, 0.0f);
         if (action_flags != 4) {
-            actorFlags &= 0xF9DFFFFF;
+            actorFlags &= ~(0x200000 | ACTOR_FLAG_HIDDEN | ACTOR_FLAG_INVULNERABLE);
             bodies->flags |= COLLISION_BODY_ENABLED;
             attackSequence = -1;
             timer = 0;

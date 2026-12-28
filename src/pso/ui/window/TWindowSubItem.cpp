@@ -142,14 +142,14 @@ void TWindowSubItemList::select_cursor_entry() {
 }
 
 void TWindowInputNumber::clear_confirmed() {
-    inputFlags &= ~2;
+    inputFlags &= ~INPUT_FLAG_CONFIRMED;
     if (heading != NULL) {
         heading->set_state(HEADING_STATE_ACTIVE);
     }
 }
 
 void TWindowInputNumber::set_cursor_ignores_main_stick() {
-    inputFlags |= 0x10;
+    inputFlags |= INPUT_FLAG_CURSOR_IGNORES_MAIN_STICK;
 }
 
 TWindowSubItem::TWindowSubItem(TWindowMainMenu *parent, s32 client) : TObject(parent) {

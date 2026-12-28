@@ -894,7 +894,7 @@ void TBoss6Type1::update_part_positions() {
 void TBoss6Type1::update_parts_flags() {
     disable_collision_bodies();
     if (this->active_parts & ACTIVE_PARTS_NODE_POINT_BODIES) {
-        set_child_flags();
+        enable_node_point_bodies();
     }
     if (this->active_parts & ACTIVE_PARTS_ARM_NODE_BODIES) {
         enable_parts();
@@ -911,7 +911,7 @@ void TBoss6Type1::disable_collision_bodies() {
     }
 }
 
-void TBoss6Type1::set_child_flags() {
+void TBoss6Type1::enable_node_point_bodies() {
     if (this->bodies != NULL) {
         this->bodies[0].flags |= COLLISION_BODY_ENABLED;
         this->bodies[1].flags |= COLLISION_BODY_ENABLED;

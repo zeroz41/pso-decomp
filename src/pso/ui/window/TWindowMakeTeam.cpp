@@ -76,14 +76,14 @@ void TWindowMakeTeam::run_task() {
             sub_menu->close();
             sub_menu = NULL;
         }
-        m_menu->clear_flag_and_release2();
+        m_menu->clear_decided();
         update_ok_button();
         this->state = STATE_MENU;
     case STATE_MENU:
-        if (m_menu->get_flag() != 0) {
+        if (m_menu->is_cancelled() != 0) {
             this->flags |= 2;
             this->state = STATE_DONE;
-        } else if (m_menu->is_open()) {
+        } else if (m_menu->is_decided()) {
             open_entry(m_menu->update_selected_entry());
         }
         break;

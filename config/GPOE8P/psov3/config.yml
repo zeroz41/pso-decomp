@@ -4727,7 +4727,7 @@ force_active:
   - clear_log_active__15TWindowMainMenuFv
   - enable_help_toggle__15TWindowHelpItemFv
   - show_selection_highlight__11TWindowMenuFv
-  - clear_flag_and_notify__10TFadeInOutFv
+  - end_fade_render__10TFadeInOutFv
   - clear_confirmed__18TWindowInputNumberFv
   - cancel_appearance__15TObjEneGyaranzoFv
   - clear_return_city_open__11TWindowCtrlFv
@@ -4745,7 +4745,7 @@ force_active:
   - clear_key_state__16KeyboardKeyStateFv
   - clear_load_buffers__23TAdSinglePlyChrSelectGCFv
   - clear_network_info_cipher_pool__Fv
-  - clear_part_flags__11TBoss6Type2Fv
+  - disable_collision_bodies__11TBoss6Type2Fv
   - clear_photon_blast_donations__Fv
   - clear_photon_blast_slots__10TObjPlayerFv
   - clear_interacted__12TTecLukerColFv
@@ -5599,7 +5599,7 @@ force_active:
   - exec_item_command__14TWindowSubItemFll
   - execute_action__13TObjEneBm3FlyFl
   - exit__22TShopEquipmentSequenceFP15TShopWindowBase
-  - exit_keyboard_mode__21TAdMultiSelGameModeGCFv
+  - run_start__21TAdMultiSelGameModeGCFv
   - expand_message_substitutions__FPUcPc
   - expire_weapon_casing__FP7TObject
   - explode__13TBoss6MagMineFv
@@ -6248,7 +6248,7 @@ force_active:
   - handle_cancel__26TWindowSubQuestBoardSelectFv
   - handle_cancel__28TWindowSubSymbolChatPartsSetFv
   - handle_challenge_retry_confirm__18TObjChallengeRetryFv
-  - handle_chat_input__11TWindowChatFv
+  - handle_input_window_buttons__11TWindowChatFv
   - handle_close_flag__17TWindowSubComCardFv
   - handle_close_input__17TJudgmentSequenceFv
   - handle_transport_menu__6TLobbyFv
@@ -6287,7 +6287,7 @@ force_active:
   - handle_game_list_select__6TLobbyFv
   - handle_grid_navigation__22TWindowSubCustomSelectFv
   - handle_guard_action_state__18TObjEneEpsilonBodyFl
-  - handle_input__11TWindowChatFv
+  - update_input_window__11TWindowChatFv
   - handle_input__23TShopJudgmentItemWindowFv
   - handle_input__28TWindowSubSymbolChatFaceTypeFv
   - handle_input_window_result__24TShopEquipmentSellWindowFv
@@ -6309,7 +6309,7 @@ force_active:
   - load_quest_object_sets_of_quest_floors__Fv
   - load_quest_enemy_sets__Fl
   - handle_number_input__21TShopDeleteItemWindowFv
-  - handle_open__19TWindowMenuIconLineFv
+  - decide__19TWindowMenuIconLineFv
   - handle_pad_transfer_done
   - handle_color_input__24TWindowSubSymbolChatHelpFv
   - handle_page_input__26TWindowSubQuestBoardSelectFv
@@ -6721,8 +6721,8 @@ force_active:
   - is_local__8TItemMagFv
   - is_local_player__10TObjPlayerFv
   - is_local_player__13TOHealGeneralFUs
-  - is_locked__11TWindowMenuFl
-  - is_locked__18TWindowInputNumberFl
+  - test_keyboard_press_or_repeat__11TWindowMenuFl
+  - test_keyboard_press_or_repeat__18TWindowInputNumberFl
   - is_logo_exit_requested__FP12TAdSoniclogo
   - is_mag_full__FP8TItemMag
   - is_idle__15TBoss3VoloptP02Fv
@@ -8057,7 +8057,7 @@ force_active:
   - open_message_window__20TObjChallenge4PRetryFv
   - open_message_window__22TAdEnterSerialAccessGCFl
   - open_message_window__9TSaveChCrFPCc
-  - open_mode4_window__17TWindowSubComCardFv
+  - create_choice_search_result_message__17TWindowSubComCardFv
   - open_option_dialog__19TWindowSubTradeMainFPCc
   - open_option_dialog_thunk__19TWindowSubTradeMainFPCc
   - open_player_names_window__14WarpPartyCheckFv
@@ -10083,7 +10083,7 @@ force_active:
   - set_card_index__17TWindowSubComCardFl
   - set_char_slots__7TVMSaveFll
   - publish_card_check_state__F16card_check_state
-  - set_child_flags__11TBoss6Type2Fv
+  - enable_node_point_bodies__11TBoss6Type2Fv
   - set_child_windows_enabled__19TWindowSubTradeMainFl
   - init__29G_CreateInventoryItem_DC_6x2BFv
   - set_choice_search_disabled__17TWindowSubComCardFll
@@ -10139,10 +10139,10 @@ force_active:
   - set_flag_and_notify__12TObjEneLappyFv
   - set_flag_and_notify__11BmlResourceFv
   - set_flags__13MagOwnerWatchFUl
-  - set_flags_and_apply_damage_color__10TDarkAlphaFv
-  - set_flags_and_apply_damage_color__12TAppearAlphaFv
-  - set_flags_and_apply_damage_color__13TCloseUpAlphaFv
-  - set_flags_and_apply_damage_color__10TFadeInOutFv
+  - begin_fade_render__10TDarkAlphaFv
+  - begin_fade_render__12TAppearAlphaFv
+  - begin_fade_render__13TCloseUpAlphaFv
+  - begin_fade_render__10TFadeInOutFv
   - set_flight_height__13TBoss5GryphonFv
   - request_scroll_start__15TObjBoss2TunnelFv
   - set_grid_pos__11TBoss4Type2FP3Vec
@@ -10196,7 +10196,7 @@ force_active:
   - set_mine_targets__9TBoss6MagFP3Vecl
   - set_percentage_rows__15TWindowHelpItemFP15WeaponAttributeM20TWindowItemParamItemFPCvPvl_v
   - act_put_mine__11TBoss6Type1Fv
-  - set_phase_90__11TBoss6Type1Fv
+  - act_chal_ud__11TBoss6Type1Fv
   - set_phase_timer_3E__11TBoss6Type1Fv
   - set_photon_state__18TObjEneRe4SorcererFv
   - set_pick_up__12CursorActionFv
@@ -10927,7 +10927,7 @@ force_active:
   - should_run_miss_reaction__12TObjEneSaverFv
   - test_flags__13MagOwnerWatchFUl
   - test_immunity_flags__10TObjActionFl
-  - test_input_flag__18TWindowInputNumberFl
+  - test_keyboard_pressed__18TWindowInputNumberFl
   - test_menu_flag__11TWindowMenuFl
   - test_bit__16Boss6WaveArcMaskFl
   - texlists__16TOFenceAncient01
@@ -11752,7 +11752,7 @@ force_active:
   - update_trail_quads__16TAdGuideButtonGCFv
   - update_trails__11TItemWeaponFv
   - update_transition__11TItemMagSubFv
-  - update_transition_state__21TAdMultiSelGameModeGCFv
+  - run_leave__21TAdMultiSelGameModeGCFv
   - update_trigger__7TOFenceFv
   - update_unlock_flags__16TObjCityMainWarpFv
   - update_velocity_and_snap__21TObjEneRe7BeruraPunchFv

@@ -90,8 +90,8 @@ s32 TAppearAlpha::advance_timer(f32 limit) {
     return this->value >= limit;
 }
 
-void TAppearAlpha::set_flags_and_apply_damage_color() {
-    TFadeBase::set_flags_and_apply_damage_color();
+void TAppearAlpha::begin_fade_render() {
+    TFadeBase::begin_fade_render();
     set_chunk_blend(0x2100);
 }
 

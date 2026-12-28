@@ -32,7 +32,7 @@ TBoss6Type1Action boss6_type1_action_table[TBoss6Type1::ACTION_COUNT] = {
     { "TAILATK_MV", 14, TBoss6Type1::ACTIVE_PARTS_NODE_POINT_BODIES, &TBoss6Type1::init_dice_state, 0, &TBoss6Type1::update_attack_timer2 },
     { "FLLSR_MV", 15, TBoss6Type1::ACTIVE_PARTS_NODE_POINT_BODIES, &TBoss6Type1::act_fllsr_mv, 0, &TBoss6Type1::update_fllsr_mv },
     { "SCREAM", 20, 0, &TBoss6Type1::act_scream, 0, &TBoss6Type1::update_timer },
-    { "CHAL_UD", 0, TBoss6Type1::ACTIVE_PARTS_NODE_POINT_BODIES, &TBoss6Type1::set_phase_90, &TBoss6Type1::start_action_if_idle, &TBoss6Type1::update_charge },
+    { "CHAL_UD", 0, TBoss6Type1::ACTIVE_PARTS_NODE_POINT_BODIES, &TBoss6Type1::act_chal_ud, &TBoss6Type1::start_action_if_idle, &TBoss6Type1::update_charge },
     { "CHAL_FLOAT", 0, TBoss6Type1::ACTIVE_PARTS_NODE_POINT_BODIES, &TBoss6Type1::init_hp_and_state, &TBoss6Type1::idle_chal_float, &TBoss6Type1::tick_trap_countdown },
     { "GOTO_CENTOP", 3, 0, &TBoss6Type1::init_state, 0, &TBoss6Type1::update_timer_transition },
     { "CENTOP_D", 0, 0, &TBoss6Type1::act_centop_d, 0, &TBoss6Type1::tick_flee_countdown },
@@ -359,7 +359,7 @@ void TBoss6Type1::update_timer() {
     }
 }
 
-void TBoss6Type1::set_phase_90() {
+void TBoss6Type1::act_chal_ud() {
     action_duration = 90;
     action_timer = 90;
     latch_hp();

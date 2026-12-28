@@ -526,7 +526,7 @@ void TObjEneBalClawClaw::render() {
                 rotate_matrix_y(0, rotation.y);
                 if (behavior_flags & 4) {
                     if (fade.has_visible_opacity()) {
-                        fade.set_flags_and_apply_damage_color();
+                        fade.begin_fade_render();
                         visible = 1;
                         if (defer_render() != 0) {
                             visible = 0;
@@ -538,7 +538,7 @@ void TObjEneBalClawClaw::render() {
                                 draw_motion_model();
                             }
                         }
-                        fade.clear_flag_and_notify();
+                        fade.end_fade_render();
                     } else {
                         shadow = 0;
                     }

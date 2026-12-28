@@ -3699,7 +3699,7 @@ void TBoss5Gryphon::render_with_fade(s32 fade_index) {
     }
     fade = &this->renderFadeStates[fade_index];
     if (fade->isFading()) {
-        fade->set_flags_and_apply_damage_color();
+        fade->begin_fade_render();
     }
     push_matrix();
     post_translate_matrix(&this->position.x);

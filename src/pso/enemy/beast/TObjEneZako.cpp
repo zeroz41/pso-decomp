@@ -165,11 +165,11 @@ void TObjEneZako::refresh_target() {
     if (appearing == 1) {
         targetId = NO_ENTITY_ID;
         set_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
-    } else if (test_actor_flags(0x1000)) {
+    } else if (test_actor_flags(ACTOR_FLAG_RETREATING)) {
         if (--retreat_timer < 0) {
             targetId = NO_ENTITY_ID;
             retreat_timer = 0;
-            set_actor_flags(0x1000);
+            set_actor_flags(ACTOR_FLAG_RETREATING);
         } else {
             targetId = find_nearest_visible_player(NULL, movementParameters->search_range);
         }
@@ -356,7 +356,7 @@ void TObjEneZako::beast_idle_update() {
 }
 
 void TObjEneZako::run_move_action() {
-    if (test_actor_flags(0x1000)) {
+    if (test_actor_flags(ACTOR_FLAG_RETREATING)) {
         mode = MODE_GROUP_CHASE;
     }
     switch (mode) {
@@ -502,7 +502,7 @@ void TObjEneZako::beast_update_group_chase() {
         if (d < r * r) {
             mode = MODE_APPROACH;
             phase = 0;
-            clear_actor_flags(0x1000);
+            clear_actor_flags(ACTOR_FLAG_RETREATING);
             retreat_timer = 0;
         }
     }
@@ -668,7 +668,7 @@ void TObjEneZako::beast_update_hurt() {
         clear_collision_body_flags(0, COLLISION_BODY_HIT);
         if ((s32)subtype == 0) {
             if ((f32)hp < (f32)hpmax * parameters[0]) {
-                clear_actor_flags(0x1000);
+                clear_actor_flags(ACTOR_FLAG_RETREATING);
                 retreat_timer = (s16)(BEAST_TARGET_HOLD_BASE_FRAMES * (BEAST_TARGET_HOLD_BASE_SCALE + parameters[0]));
             }
         }

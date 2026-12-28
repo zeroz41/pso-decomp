@@ -164,7 +164,7 @@ void TOTrapAncient01::render() {
             saved_model_render_flags = model_render_flags;
             saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
             saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
-            fade->set_flags_and_apply_damage_color();
+            fade->begin_fade_render();
         }
         push_matrix();
         post_translate_matrix(&position.x);
@@ -191,7 +191,7 @@ void TOTrapAncient01::render() {
         pop_matrix();
         pop_matrix();
         if (fade->updateFromCamera(&position) == 1) {
-            fade->clear_flag_and_notify();
+            fade->end_fade_render();
             chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
             chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
             model_render_flags = saved_model_render_flags;

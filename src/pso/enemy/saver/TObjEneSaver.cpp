@@ -360,7 +360,7 @@ void TObjEneSaver::render() {
                 saved_model_render_flags = model_render_flags;
                 saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
                 saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
-                body_fade.set_flags_and_apply_damage_color();
+                body_fade.begin_fade_render();
                 v = 1;
                 model_render_flags |= 1;
                 if (defer_render() != 0) {
@@ -370,7 +370,7 @@ void TObjEneSaver::render() {
                     draw();
                 }
                 model_render_flags &= ~1;
-                body_fade.clear_flag_and_notify();
+                body_fade.end_fade_render();
                 chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
                 chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
                 model_render_flags = saved_model_render_flags;
@@ -785,7 +785,7 @@ void TObjEneSaver::update_move_toward_target() {
     f32 dist;
     TObjAction *t;
     bodies->flags |= COLLISION_BODY_ENABLED;
-    actorFlags &= 0xF9DBFFFF;
+    actorFlags &= ~(ACTOR_FLAG_UNTARGETABLE | 0x200000 | ACTOR_FLAG_HIDDEN | ACTOR_FLAG_INVULNERABLE);
     t = target;
     if (t != NULL) {
         switch (phase) {

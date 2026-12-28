@@ -1,3 +1,4 @@
+#include "pso/map/FloorPopulation.h"
 #include "pso/network/FloorEventCommand.h"
 #include "pso/render/NinjaUtil.h"
 #include "types.h"
@@ -40,7 +41,7 @@ void TObjEvtCollision::run_task() {
             pkt.event_id = set_params[0];
             pkt.sender_client_id = local_client_id;
             pkt.send();
-            set_event_source_flag(8);
+            set_object_set_row_flags(SET_ROW_FINISHED);
             queue_destruction();
         }
     }

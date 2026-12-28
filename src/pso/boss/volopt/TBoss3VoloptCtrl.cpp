@@ -82,7 +82,7 @@ void TBoss3VoloptCtrl::dispatch_state(state_id state) {
         unhide_room_set_objects(get_current_floor(), 0, 3);
     case STATE_NO_FIGHT_SEAL_CLOSED:
         unhide_room_set_objects(get_current_floor(), 0, 2);
-        set_wave_object_flags(get_current_floor(), 0, 2, -0x11, 0);
+        set_wave_object_flags(get_current_floor(), 0, 2, ~SET_ROW_WAVE_STARTED, 0);
         return;
     case STATE_DEFEATED_SEAL_OPEN:
         unhide_room_set_objects(get_current_floor(), 0, 3);

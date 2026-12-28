@@ -199,6 +199,6 @@ void TObjBoss1Crater::render() {
     rotate_matrix_y(0, rotation.y);
     model_render_flags |= 0x01000000;
     draw_chunk_object(TObjBoss1Common::model_archive->models[0].model);
-    model_render_flags &= 0xFEFFFFFF;
+    model_render_flags &= ~0x1000000;
     pop_matrix();
 }

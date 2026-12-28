@@ -394,7 +394,7 @@ void TBoss3VoloptP02::dispatch_state() {
 void TBoss3VoloptP02::render() {
     if (!(actorFlags & ACTOR_FLAG_HIDDEN) && (this->update_object_view_visibility(400.0f, 40.0f) != 0)) {
         if (fade.updateFromCamera(&body_center) != 0) {
-            fade.set_flags_and_apply_damage_color();
+            fade.begin_fade_render();
         }
         set_texture_list(texlist);
         select_actor_lighting(this);
@@ -411,7 +411,7 @@ void TBoss3VoloptP02::render() {
         pop_matrix();
         restore_scene_lighting();
         end_effect_render();
-        fade.clear_flag_and_notify();
+        fade.end_fade_render();
     }
 }
 

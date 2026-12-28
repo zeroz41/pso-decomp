@@ -338,7 +338,7 @@ void show_partner_chatter_for_key(s16 key) {
         player = get_player_by_client_id(i);
         if (player && player->is_local_npc() && key == player->get_room() &&
             !(partner_chatter_flags & PARTNER_CHATTER_DISABLED) && npc_partner_dialogue_state[21].text[0]) {
-            TWindowCtrl::open(player->get_entity_id(), npc_partner_dialogue_state[21].text, 0x1B);
+            TWindowCtrl::open_text_balloon(player->get_entity_id(), npc_partner_dialogue_state[21].text, 0x1B);
         }
     }
 }
@@ -351,7 +351,7 @@ void notify_partner_room_cleared(s32 room) {
         player = get_player_by_client_id(i);
         if (player != NULL && player->is_local_npc() && room == player->get_room() &&
             !(partner_chatter_flags & PARTNER_CHATTER_DISABLED) && *remark != 0) {
-            TWindowCtrl::open(player->get_entity_id(), remark, 0x1B);
+            TWindowCtrl::open_text_balloon(player->get_entity_id(), remark, 0x1B);
         }
         i += 1;
     } while (i < 4);

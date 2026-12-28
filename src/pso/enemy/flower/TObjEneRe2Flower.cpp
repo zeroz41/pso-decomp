@@ -1042,11 +1042,11 @@ void TObjEneRe2Flower::render() {
             toggle_particle_effect();
             if (flags & 8) {
                 if (appear_fade.has_visible_opacity()) {
-                    appear_fade.set_flags_and_apply_damage_color();
+                    appear_fade.begin_fade_render();
                     if (defer_render() == 0) {
                         draw();
                     }
-                    appear_fade.clear_flag_and_notify();
+                    appear_fade.end_fade_render();
                 }
             } else if (visible == 1) {
                 draw();

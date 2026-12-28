@@ -169,8 +169,8 @@ void TWindowChat::run_task() {
     if (this->is_input_cancelled()) {
         return;
     }
-    this->handle_chat_input();
-    this->handle_input();
+    this->handle_input_window_buttons();
+    this->update_input_window();
     if (composer->has_text()) {
         flags |= FLAG_HAS_TEXT;
         return;
@@ -212,7 +212,7 @@ void TWindowChat::open_next_input_window() {
     }
 }
 
-void TWindowChat::handle_chat_input() {
+void TWindowChat::handle_input_window_buttons() {
     u8 mode;
     ControllerInputContext *context;
     TObjPlayer *player = get_player_by_client_id(local_client_id);
@@ -256,7 +256,7 @@ void TWindowChat::handle_chat_input() {
     }
 }
 
-void TWindowChat::handle_input() {
+void TWindowChat::update_input_window() {
     TObjPlayer *player = get_player_by_client_id(local_client_id);
     if (player != 0) {
         if (this->flags & FLAG_INPUT_CLOSED) {
@@ -372,7 +372,7 @@ void TWindowChat::resume() {
     if (is_suspended()) {
         consume_submission();
         consume_input_cancelled();
-        flags &= 0xFFFE;
+        flags &= ~FLAG_SUSPENDED;
         flags |= FLAG_INPUT_CLOSED;
         hardKeyboard->resume_input();
         open_next_input_window();

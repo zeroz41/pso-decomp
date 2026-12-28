@@ -215,9 +215,9 @@ void TLazerFenceSw::render() {
             set_material_alpha_compare_reference(0x80);
             if (distance_fade.update_visibility(&this->position) != 0) {
                 if (distance_fade.is_translucent()) {
-                    distance_fade.set_flags_and_apply_damage_color();
+                    distance_fade.begin_fade_render();
                     draw_laser_beam();
-                    distance_fade.clear_flag_and_notify();
+                    distance_fade.end_fade_render();
                 } else {
                     draw_laser_beam();
                 }

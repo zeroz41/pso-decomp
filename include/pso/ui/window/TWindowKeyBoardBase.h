@@ -56,6 +56,23 @@ struct TWindowKeyBoardBase : public TWindowBase {
     s32 candidate_index;
     s32 candidate_count;
     s32 candidate_bytes_remaining;
+
+    // Bits of composition_flags: the input mode.
+    enum composition_flag_id {
+        COMPOSITION_FLAG_JAPANESE_INPUT =
+            0x1, // full-width input through the conversion; clear = half-width alphanumerics
+        COMPOSITION_FLAG_FULL_WIDTH_ALNUM = 0x2, // full-width alphanumerics
+        COMPOSITION_FLAG_ROMAJI = 0x4,           // kana are typed as romaji
+        COMPOSITION_FLAG_KATAKANA = 0x8,         // romaji become katakana, not hiragana
+        COMPOSITION_FLAG_ASCII_ONLY = 0x10,      // characters from 0x80 are refused
+        COMPOSITION_FLAG_SHIFT_HELD = 0x20,      // the hardware keyboard holds shift
+        COMPOSITION_FLAG_COMMITS_EACH_CHARACTER =
+            0x40, // set on the software keyboard's other pages: the composition is committed before a character goes in
+        COMPOSITION_FLAG_UPPERCASE_ONLY = 0x80,
+        COMPOSITION_FLAG_ALNUM_ONLY = 0x100,
+        COMPOSITION_FLAG_DIGITS_ONLY = 0x200,
+    };
+
     u32 composition_flags;
     virtual void render();
     virtual void run_task();
@@ -79,7 +96,7 @@ struct TWindowKeyBoardBase : public TWindowBase {
     void set_kana_mode();
     void process_input();
     void select_next();
-    void update();
+    void select_previous();
     void convert_input_text();
     s32 get_state();
     void update_input_state();
@@ -110,7 +127,7 @@ struct TWindowKeyBoardBase : public TWindowBase {
     void key_delete();
     void key_escape();
     void handle_backspace();
-    void update_input_state2();
+    void key_convert();
     void set_text(const char *s);
     void init();
     void commit_composition_text();
@@ -134,7 +151,7 @@ struct TWindowKeyBoardBase : public TWindowBase {
     void insert_party_member_name(s32 slot);
     // Japanese: composition flags from the player's keyboard options; other languages: fixed.
     void load_input_mode_options();
-    void update_close_mode();
+    void set_default_input_mode();
     void reset_input();
     void flush_if_flagged();
     int has_chosen_chat_shortcut();

@@ -279,7 +279,7 @@ void TObjEnePanarms::render() {
     fade = &this->fades[cam];
     fade->update();
     if (fade->updateFromCamera(&this->body_center) != 0) {
-        fade->set_flags_and_apply_damage_color();
+        fade->begin_fade_render();
         draw_now = 1;
         if (defer_render() != 0) {
             draw_now = 0;
@@ -287,7 +287,7 @@ void TObjEnePanarms::render() {
         if (draw_now != 0) {
             draw();
         }
-        fade->clear_flag_and_notify();
+        fade->end_fade_render();
     } else {
         model_render_flags |= 0x01000000;
         draw();

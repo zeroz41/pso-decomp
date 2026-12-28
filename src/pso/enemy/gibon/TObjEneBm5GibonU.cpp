@@ -2155,9 +2155,9 @@ void TObjEneBm5GibonU::render() {
             set_texture_list(this->texlist);
             push_matrix();
             if (this->mode == STATE_APPEARING || this->mode == STATE_SPOT_APPEARING) {
-                appear_fade.set_flags_and_apply_damage_color();
+                appear_fade.begin_fade_render();
             } else if (fade != 0) {
-                camera_fades[cam].set_flags_and_apply_damage_color();
+                camera_fades[cam].begin_fade_render();
             }
             post_translate_matrix(&position.x);
             rotate_matrix_y(0, this->rotation.y);
@@ -2187,9 +2187,9 @@ void TObjEneBm5GibonU::render() {
             }
             set_chunk_model_node_callback(NULL);
             if (this->mode == STATE_APPEARING || this->mode == STATE_SPOT_APPEARING) {
-                appear_fade.clear_flag_and_notify();
+                appear_fade.end_fade_render();
             } else if (fade != 0) {
-                camera_fades[cam].clear_flag_and_notify();
+                camera_fades[cam].end_fade_render();
             }
             pop_matrix();
             this->update_primary_light();

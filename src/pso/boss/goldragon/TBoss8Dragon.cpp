@@ -4730,7 +4730,7 @@ void TBoss8Dragon::draw_with_fade(Vec *pos, s32 view) {
         }
         fade = &this->renderFadeStates[view];
         if (fade->isFading()) {
-            fade->set_flags_and_apply_damage_color();
+            fade->begin_fade_render();
         }
         push_matrix();
         post_translate_matrix(&pos->x);

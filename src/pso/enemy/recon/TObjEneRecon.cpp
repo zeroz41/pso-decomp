@@ -370,7 +370,7 @@ void TObjEneRecon::move_and_update_ground_contact_flag(f32 x, f32 z, f32 r) {
     recon_flags &= ~2;
 }
 
-void TObjEneRecon::update_collide_flag() {
+void TObjEneRecon::turn_move_and_update_ground_contact_flag() {
     if (enemy_turn_and_move_xz_slide(movementParameters->turn_speed, recon_movement_params->collide_distance) != 0) {
         recon_flags |= 2;
         return;
@@ -698,7 +698,7 @@ void TObjEneRecon::state_attack(s32 reason) {
             update_velocity();
             velocity.x = sin_table_lookup(rotation.y);
             velocity.z = cos_table_lookup(rotation.y);
-            update_collide_flag();
+            turn_move_and_update_ground_contact_flag();
             hover_height = approach_value(hover_height, destination.y);
             clamp_min_height();
             if (is_in_strike_range()) {
@@ -1167,7 +1167,7 @@ void TObjEneRecon::render() {
                 saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
                 saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
                 if ((mode == MODE_FADE_OUT) && fade.has_visible_opacity()) {
-                    fade.set_flags_and_apply_damage_color();
+                    fade.begin_fade_render();
                     if (defer_render() != 0) {
                         draw_now = 0;
                     }
@@ -1196,14 +1196,14 @@ void TObjEneRecon::render() {
                     } else {
                         draw_motion_model();
                     }
-                    model_render_flags &= 0xFEFFFFFF;
+                    model_render_flags &= ~0x1000000;
                     end_effect_render();
                     set_chunk_model_node_callback(NULL);
                     pop_matrix();
                     update_primary_light();
                 }
                 if ((mode == MODE_FADE_OUT) && fade.has_visible_opacity()) {
-                    fade.clear_flag_and_notify();
+                    fade.end_fade_render();
                 }
                 model_render_flags = saved_model_render_flags;
                 chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;

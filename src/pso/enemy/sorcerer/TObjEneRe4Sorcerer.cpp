@@ -1310,12 +1310,12 @@ void TObjEneRe4Sorcerer::render() {
         toggle_particle_effect();
         draw_model = 1;
         if (behavior_flags & 4) {
-            fade.set_flags_and_apply_damage_color();
+            fade.begin_fade_render();
             if (defer_render() != 0) {
                 draw_model = 0;
             }
         } else if (fading != 0) {
-            camera_fade->set_flags_and_apply_damage_color();
+            camera_fade->begin_fade_render();
             if (defer_render() != 0) {
                 draw_model = 0;
             }
@@ -1336,14 +1336,14 @@ void TObjEneRe4Sorcerer::render() {
             } else {
                 draw_motion_model();
             }
-            model_render_flags &= 0xFEFFFFFF;
+            model_render_flags &= ~0x1000000;
             set_chunk_model_node_callback(NULL);
             pop_matrix();
         }
         if (behavior_flags & 4) {
-            fade.clear_flag_and_notify();
+            fade.end_fade_render();
         } else if (fading != 0) {
-            camera_fade->clear_flag_and_notify();
+            camera_fade->end_fade_render();
         }
         model_render_flags = saved_model_render_flags;
         update_primary_light();

@@ -61,11 +61,11 @@ const char *TObjCityMainWarpChallenge::class_name = "TObjCityMainWarpChallenge";
 s32 city_main_warp_destination_id;
 
 void TWindowMenuIconLine::disable_input() {
-    state_flags |= 0x40;
+    state_flags |= STATE_FLAG_INPUT_DISABLED;
 }
 
-void TWindowMenuIconLine::set_close_flag() {
-    state_flags |= 0x80;
+void TWindowMenuIconLine::hide_selection_bar() {
+    state_flags |= STATE_FLAG_SELECTION_BAR_HIDDEN;
 }
 
 int TWindowSubTradeMain::get_warp_state() {
@@ -245,7 +245,7 @@ void TObjCityMainWarpChallenge::update_warp_dialogs() {
         this->player_list_window = create_check_box_window_for_local_client(get_window_layout_position(52), pos);
         if (this->player_list_window != 0) {
             this->player_list_window->disable_input();
-            this->player_list_window->set_close_flag();
+            this->player_list_window->hide_selection_bar();
             for (i = 0; i < this->player_count; i++) {
                 this->player_list_window->dispatch_without_flags(this->player_names[i], i);
             }

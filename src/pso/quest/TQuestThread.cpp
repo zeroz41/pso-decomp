@@ -247,7 +247,7 @@ u32 TQuestListVM::get_quest_size() {
 }
 
 void TWindowKeyBoardBase::clear_confirmed() {
-    state_flags &= 0xfffe;
+    state_flags &= ~1;
 }
 
 void TKeyBoardControl::clear_keyboard_confirmed() {

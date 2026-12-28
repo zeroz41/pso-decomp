@@ -23,7 +23,7 @@
 const char *TWindowCheckBox::class_name = "TWindowCheckBox";
 
 int TWindowMenuIconLine::is_input_disabled() {
-    return (this->state_flags & 0x40) != 0;
+    return (this->state_flags & STATE_FLAG_INPUT_DISABLED) != 0;
 }
 
 int TWindowItem::has_content() const {
@@ -48,7 +48,7 @@ void TWindowCheckBox::run_task() {
     ControllerInputContext *input2;
     ControllerInputContext *context;
     if (!this->is_input_disabled() && !this->is_decided() && this->is_open_and_unblocked()) {
-        if (state_flags & 0x10) {
+        if (state_flags & STATE_FLAG_CURSOR_IGNORES_MAIN_STICK) {
             input = &controller_input_state.controllers[controller_index];
             if (test_buttons_press_or_repeat_with_cstick(input, BUTTON_UP, 6, 1) ||
                 test_buttons_press_or_repeat_with_cstick(&controller_input_state.keyboard, BUTTON_UP, 6, 1)) {

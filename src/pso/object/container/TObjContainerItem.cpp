@@ -317,9 +317,9 @@ void TObjContainerBase::render() {
         return;
     }
     if (distance_fade.is_translucent() == 1) {
-        distance_fade.set_flags_and_apply_damage_color();
+        distance_fade.begin_fade_render();
         draw_model();
-        distance_fade.clear_flag_and_notify();
+        distance_fade.end_fade_render();
     } else {
         draw_model();
     }

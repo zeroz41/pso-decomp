@@ -310,17 +310,17 @@ void TAdChrSelPlayerGC::update_chara_making() {
     if (preview_data->get_head_model() != NULL) {
         push_matrix_from(get_joint_matrix(59));
         set_texture_list(preview_data->get_chara_making_data());
-        TCharaMaking::enable_making();
+        TCharaMaking::begin_alpha_test_draw();
         TObjPlayer::draw_part_model(preview_data->get_head_model());
-        TCharaMaking::disable_making();
+        TCharaMaking::end_alpha_test_draw();
         pop_matrix();
     }
     if (preview_data->get_hair_model() != NULL) {
         push_matrix_from(get_joint_matrix(59));
         set_texture_list(preview_data->get_chara_making_data());
-        TCharaMaking::enable_making();
+        TCharaMaking::begin_alpha_test_draw();
         draw_model_tinted_opaque(preview_data->get_hair_model(), &visual_record);
-        TCharaMaking::disable_making();
+        TCharaMaking::end_alpha_test_draw();
         pop_matrix();
     }
     pop_matrix();

@@ -169,9 +169,7 @@ extern const s32 boss6_type2_hit_effect_node_table[] = { 4, 9, 11, 0 };
 
 struct MotionIndexBlock;
 
-// The body runs one motion track (trk[], TBoss6Type2Motion::motion[]); track 0 follows
-// the motion table rows. The code loads both from .sdata2, and CW puts them inside the
-// literal pool at their first user, so they are file constants whose address the read takes.
+// The body runs one motion track, TBoss6Type2Motion::motion[0]; it follows the motion table rows.
 static const s32 motion_track_count = 1;
 static const s32 main_motion_track = 0;
 }
@@ -1284,16 +1282,16 @@ void TBoss6Type2::update_collision_bodies() {
 }
 
 void TBoss6Type2::update_parts_flags() {
-    clear_part_flags();
+    disable_collision_bodies();
     if (this->action_flags & 1) {
-        set_child_flags();
+        enable_node_point_bodies();
     }
     if (this->action_flags & 2) {
         enable_body_2_collision();
     }
 }
 
-void TBoss6Type2::clear_part_flags() {
+void TBoss6Type2::disable_collision_bodies() {
     CollisionBody *p = this->bodies;
     if (p != NULL) {
         CollisionBody *end = p + ARRAY_COUNT(boss6_type2_collision_parts);
@@ -1303,7 +1301,7 @@ void TBoss6Type2::clear_part_flags() {
     }
 }
 
-void TBoss6Type2::set_child_flags() {
+void TBoss6Type2::enable_node_point_bodies() {
     if (this->bodies != NULL) {
         this->bodies[0].flags |= COLLISION_BODY_ENABLED;
         this->bodies[1].flags |= COLLISION_BODY_ENABLED;

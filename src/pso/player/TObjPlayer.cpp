@@ -1442,9 +1442,9 @@ void TObjPlayer::draw_head_attachments() {
         if (this->m_flags & RENDERING_SHADOWS) {
             set_shadow_material_state();
         }
-        TCharaMaking::enable_making();
+        TCharaMaking::begin_alpha_test_draw();
         draw_chunk_object(this->head_model);
-        TCharaMaking::disable_making();
+        TCharaMaking::end_alpha_test_draw();
         set_default_alpha_blend();
         pop_matrix();
     }
@@ -1455,10 +1455,10 @@ void TObjPlayer::draw_head_attachments() {
         if (this->m_flags & RENDERING_SHADOWS) {
             special_color = 1;
         }
-        TCharaMaking::enable_making();
+        TCharaMaking::begin_alpha_test_draw();
         f32 alpha = this->render_material_state.get_alpha();
         draw_colored_hair(alpha, this->hair_model, &this->appearance, special_color);
-        TCharaMaking::disable_making();
+        TCharaMaking::end_alpha_test_draw();
         set_default_alpha_blend();
         pop_matrix();
     }

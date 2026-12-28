@@ -69,8 +69,8 @@ public:
     ChatShortcut *result; // what the player chose: its chat_shortcut_kind, then its payload
 public:
     void suspend();
-    void handle_input();
-    void handle_chat_input();
+    void update_input_window();
+    void handle_input_window_buttons();
     void set_submitted();
     void set_input_cancelled();
     int holds_player();

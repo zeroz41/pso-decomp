@@ -1061,18 +1061,18 @@ s32 TObjBase::mask_object_set_row_flags(s32 mask) {
     return 0;
 }
 
-s32 TObjBase::set_event_source_flag(s32 event_source_flag) {
+s32 TObjBase::set_object_set_row_flags(s32 flags) {
     FloorObjectSetRow *set_entry;
 
     set_entry = (FloorObjectSetRow *)this->set_entry;
     if (set_entry != NULL) {
-        set_entry->flags |= event_source_flag;
+        set_entry->flags |= flags;
         return 1;
     }
     return 0;
 }
 
-s32 TObjEnemy::mask_sub_flags(s32 mask) {
+s32 TObjEnemy::mask_enemy_set_row_flags(s32 mask) {
     EnemySetRecord *set_entry;
 
     set_entry = (EnemySetRecord *)this->set_entry;

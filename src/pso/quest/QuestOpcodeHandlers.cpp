@@ -1922,7 +1922,7 @@ void qst_op_mes(void) {
     TWindowCtrl::block_menus();
     qst_message_speaker = speaker;
     if (speaker < 100) {
-        TWindowCtrl::open(static_cast<u16>(speaker), text, 0x2D);
+        TWindowCtrl::open_text_balloon(static_cast<u16>(speaker), text, 0x2D);
         TWindowCtrl::set_window_id((u16)speaker);
         qst_suspend_reason = QST_WAIT_MESSAGE;
     } else {
@@ -1939,7 +1939,7 @@ void qst_op_mes(void) {
                     entity = get_field_d4(actor);
                 }
                 if (entity == speaker) {
-                    TWindowCtrl::open(static_cast<u16>(identity), text, 0x2D);
+                    TWindowCtrl::open_text_balloon(static_cast<u16>(identity), text, 0x2D);
                     TWindowCtrl::set_window_id(identity);
                     qst_suspend_reason = QST_WAIT_MESSAGE;
                     break;
@@ -2063,7 +2063,7 @@ void qst_op_mend(void) {
     TWindowCtrl::unblock_menus();
     id = qst_message_speaker;
     if (id < 100) {
-        TWindowCtrl::close_windows_by_flags(id);
+        TWindowCtrl::close_speaker_balloons(id);
         return;
     }
     start = get_registered_player_count();
@@ -2078,7 +2078,7 @@ void qst_op_mend(void) {
                 v = get_field_d4(p);
             }
             if (v == id) {
-                TWindowCtrl::close_windows_by_flags(f);
+                TWindowCtrl::close_speaker_balloons(f);
                 return;
             }
         }
@@ -5230,7 +5230,7 @@ void qst_op_set_screen_bw() {
 }
 
 void qst_op_close_chat_bubble(u8 reg) {
-    TWindowCtrl::close_windows_by_flags(qst_registers[reg].i);
+    TWindowCtrl::close_speaker_balloons(qst_registers[reg].i);
 }
 
 void qst_op_move_coords_object(u8 i, u8 k) {
@@ -6015,7 +6015,7 @@ void qst_op_chat_bubble(void) {
     s32 win;
     s32 v;
     if (id < 100) {
-        TWindowCtrl::open_default(id, text);
+        TWindowCtrl::open_text_balloon(id, text);
         TWindowCtrl::set_window_id(id);
         return;
     }
@@ -6031,7 +6031,7 @@ void qst_op_chat_bubble(void) {
                 v = get_field_d4(player);
             }
             if (v == id) {
-                TWindowCtrl::open_default(win, text);
+                TWindowCtrl::open_text_balloon(win, text);
                 TWindowCtrl::set_window_id(win);
                 return;
             }

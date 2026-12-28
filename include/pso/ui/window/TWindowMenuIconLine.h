@@ -31,13 +31,13 @@ public:
     void create_menu_scroll_bar();
     void move_cursor();
     void move_cursor_next();
-    void handle_open();
+    void decide();
     void cancel();
     void clear_cancelled();
     void disable_input();
     void enable_input();
-    void set_close_flag();
-    void clear_close_flag();
+    void hide_selection_bar();
+    void show_selection_bar();
     void activate();
     void deactivate();
     // Opening the selected entry then plays no decide sound.
@@ -111,6 +111,21 @@ public:
     void add_status_line(u8 category_icon, TItem *item, s32 slot);
     // Draws "current_items/capacity" on a tab above the list.
     void draw_item_list_capacity(WindowDrawContext *context, s32 current_items, s32 capacity);
+
+    // Bits of state_flags.
+    enum state_flag_id {
+        STATE_FLAG_NO_WRAP = 0x1,         // the cursor stops at the first and the last row
+        STATE_FLAG_DECIDED = 0x2,         // decide: A on a row that can be chosen
+        STATE_FLAG_CANCELLED = 0x4,       // cancel: B
+        STATE_FLAG_CANCEL_DISABLED = 0x8, // B does nothing
+        STATE_FLAG_CURSOR_IGNORES_MAIN_STICK = 0x10,
+        STATE_FLAG_FITTED_TO_SELECTED_ROW =
+            0x20, // shrink_to_selected_entry: only the row under the cursor shows, until start_scroll
+        STATE_FLAG_INPUT_DISABLED = 0x40,
+        STATE_FLAG_SELECTION_BAR_HIDDEN = 0x80,
+        STATE_FLAG_DECIDE_SOUND_OFF = 0x100,
+    };
+
     u16 state_flags;
     s16 entry_count;
     s16 cursor;
@@ -131,18 +146,18 @@ TWindowMenuIconLine *create_menu_icon_line(const NJS_POINT2 *position, const NJS
 void get_shortcut_entry_codes(s32 index, u8 *first, u8 *second, s32 player);
 
 inline void TWindowMenuIconLine::set_cursor_ignores_main_stick() {
-    this->state_flags |= 0x10;
+    this->state_flags |= STATE_FLAG_CURSOR_IGNORES_MAIN_STICK;
 }
 
 inline void TWindowMenuIconLine::clear_decided() {
-    this->state_flags &= ~0x2;
+    this->state_flags &= ~STATE_FLAG_DECIDED;
     if (this->status_display != NULL) {
         this->status_display->set_state(HEADING_STATE_ACTIVE);
     }
 }
 
 inline void TWindowMenuIconLine::disable_decide_sound() {
-    state_flags |= 0x100;
+    state_flags |= STATE_FLAG_DECIDE_SOUND_OFF;
 }
 
 #endif
