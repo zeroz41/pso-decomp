@@ -9,7 +9,6 @@
 #include "pso/ui/window/TWindowSubComCard_CardSlots.h"
 #include "pso/ui/window/TextBuilder.h"
 #include "pso/ui/chat/SymbolChatCommand.h"
-#include "pso/ui/window/HelpWindowToggle.h"
 #include "pso/ui/window/TWindowMenu.h"
 #include "pso/ui/window/TWindowSubCustom.h"
 #include "pso/ui/window/TWindowSubComCardList.h"

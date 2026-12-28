@@ -5,7 +5,6 @@
 #include "pso/ui/window/TWindowBase.h"
 #include "pso/ui/city/TShopItemListWindow.h"
 #include "pso/system/ControllerInput.h"
-#include "pso/ui/window/MesetaWindowCreate.h"
 #include "pso/ui/window/TWindowMeseta.h"
 #include "pso/ui/window/TWindowAddition.h"
 #include "pso/ui/city/TShopSequence.h"

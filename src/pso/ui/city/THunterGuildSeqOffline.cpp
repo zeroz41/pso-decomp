@@ -39,13 +39,6 @@ THunterGuildSeqOffline *THunterGuildSeqOffline::active_instance;
 
 const char *hunter_guild_seq_offline_class_name = "THunterGuildSeqOffline";
 
-s32 get_online_client_state(void) {
-    if (hunter_guild_seq_online_client_instance != NULL) {
-        return hunter_guild_seq_online_client_instance->state;
-    }
-    return -1;
-}
-
 void THunterGuildSeqOffline::reset_quest_result_callbacks() {
     s32 i;
     for (i = 0; i < ARRAY_COUNT(quest_result_callbacks); i++)

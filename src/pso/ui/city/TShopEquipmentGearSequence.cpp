@@ -7,7 +7,6 @@
 #include "pso/ui/city/TShopArmorListWindow.h"
 #include "pso/ui/window/TWindowBase.h"
 #include "pso/system/ControllerInput.h"
-#include "pso/ui/window/MesetaWindowCreate.h"
 #include "pso/ui/window/TWindowMeseta.h"
 #include "pso/ui/city/TShopSequence.h"
 #include "pso/ui/window/TWindowAddition.h"

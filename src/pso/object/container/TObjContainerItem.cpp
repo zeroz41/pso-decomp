@@ -4,7 +4,6 @@
 #include "pso/object/container/TContainer.h"
 #include "pso/object/container/TContainerAbe.h"
 #include "pso/network/FloorEventCommand.h"
-#include "pso/object/container/ContainerBreakEffects.h"
 #include "pso/effect/particle/ParticleFactory.h"
 #include "pso/render/render_util.h"
 #include "pso/system/NinjaTypes.h"

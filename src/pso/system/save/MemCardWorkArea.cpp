@@ -1,5 +1,5 @@
 #include "types.h"
-#include "pso/player/PlayerDataLoad.h"
+#include "pso/system/save/MemCardWorkArea.h"
 #include "pso/system/memory.h"
 #include <dolphin/os/OSThread.h>
 #include <dolphin/card.h>

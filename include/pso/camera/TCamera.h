@@ -78,4 +78,13 @@ inline void TCamera::set_target_pos(Vec *pos) {
     target.z = pos->z;
 }
 
+#include "pso/player/TObjPlayer.h"
+
+inline void TCamera::set_target(TObjPlayer *object) {
+    actor = object;
+    if (object != NULL) {
+        actor_id = object->get_entity_id();
+    }
+}
+
 #endif

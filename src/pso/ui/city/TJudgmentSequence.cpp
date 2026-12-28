@@ -1,7 +1,6 @@
 #include "types.h"
 #include "pso/ui/window/TWindowBase.h"
 #include "pso/ui/city/TJudgmentSequence.h"
-#include "pso/ui/window/MesetaWindowCreate.h"
 #include "pso/ui/window/TWindowMeseta.h"
 #include "pso/ui/city/TShopSequence.h"
 

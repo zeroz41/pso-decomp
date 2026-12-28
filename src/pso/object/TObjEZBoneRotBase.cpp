@@ -14,48 +14,6 @@
 const char *ez_bone_rot_base_name = "TObjEZBoneRotBase";
 const char *ez_bone_rot_player_name = "TObjEZBoneRotPlayer";
 
-void TObjHMS_EZRope_Player::run_task() {
-    TObjHMSColliderSpec *rs;
-    TObjEZRopeCollider *rd;
-    TObjHMSRopeSpec *ps;
-    TObjEZRopeEnd *pd;
-    if (collider_buffer != NULL) {
-        push_matrix();
-        invert_matrix_in_place(0);
-        rs = collider_specs;
-        rd = collider_buffer;
-        while (rs->bone >= 0) {
-            rd->radius = rs->radius;
-            push_matrix();
-            concat_matrix(NULL, owner->get_joint_matrix(rs->bone));
-            matrix_mult_vec(NULL, &rs->center, &rd->center);
-            pop_matrix();
-            rs++;
-            rd++;
-        }
-        pop_matrix();
-    }
-    push_matrix();
-    invert_matrix_in_place(0);
-    ps = rope_specs;
-    pd = end_buffer;
-    while (ps->bone >= 0) {
-        pd->twist = owner->rotation.y + ps->twist_offset;
-        push_matrix();
-        concat_matrix(NULL, owner->get_joint_matrix(ps->bone));
-        matrix_mult_vec(NULL, &ps->pos, &pd->pos);
-        pop_matrix();
-        ps++;
-        pd++;
-    }
-    pop_matrix();
-    update_ropes(&ez_bone_rot_player_chain_gravity);
-}
-
-void TObjHMS_EZRope_Player::render() {
-    draw_rope();
-}
-
 TObjEZBoneRotPlayer::~TObjEZBoneRotPlayer() {}
 
 TObjEZBoneRotBase::TObjEZBoneRotBase(TObject *parent, NJS_OBJECT *root, EZBoneRotDesc *desc) : TObject(parent) {

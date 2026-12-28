@@ -370,3 +370,15 @@ int TAdSinglePlyChrSelectGC::get_data() {
 int TTitle::get_transition_cursor() {
     return transition_controller->get_cursor();
 }
+
+void bind_title_texture_list(void) {
+    set_texlist(&title_texture_list);
+}
+
+NJS_SPRITE *get_record(int index) {
+    return &lobby_record_table[index];
+}
+
+NJS_TEXLIST *get_title_texture_list(void) {
+    return &title_texture_list;
+}

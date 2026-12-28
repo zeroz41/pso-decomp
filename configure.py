@@ -458,7 +458,6 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     # functions after it (flush_cache..flush_framebuffer, same TU) match under these too.
     "pso/system/movie/MovieFramePack.cpp": {"cflags": _switch(cflags_pso, "-opt nolifetimes,nocse,noprop,noloop")},
     "pso/system/GameUtil.cpp": {"cflags": _switch(cflags_pso, "-opt nopropagation")},
-    "pso/enemy/flower/TObjEneRe2Flower_Render.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     # -opt noloop: receive_physical_attack.
     "pso/object/base/TObjAction.cpp": {"cflags": _switch(cflags_pso, "-opt noloop")},
     # Not deferred by default (it turns deferral on with `#pragma defer_codegen on` for one stretch): with the
@@ -484,13 +483,11 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     # turns deferral on (`#pragma defer_codegen on`) for the functions it defines last.
     "pso/enemy/panarms/TObjEnePanarmsAtkColli.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/network/TProtocol.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
-    "pso/network/TTcpSocket.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/player/TPlyItem.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/render/render_util.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/system/MallocLoadFilePrc.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/technique/TTecRaBarta.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/ui/window/TWindowSubCustomSelect.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
-    "pso/weapon/TItemWpnDevilCane.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     # Optimizer switches for the whole unit: each file compiles identically with the switch on its command
     # line, and the function named matches only with it.
     # -opt nopropagation: TEF_LensFlare::render.

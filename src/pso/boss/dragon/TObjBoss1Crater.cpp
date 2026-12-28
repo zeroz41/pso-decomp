@@ -28,8 +28,6 @@
 #include "pso/object/base/AttackKind.h"
 #include "pso/object/base/ActorStatusFlags.h"
 
-BmlResource *TObjBoss1Common::model_archive;
-NJS_TEXLIST *TObjBoss1Common::texture_list;
 s32 TObjBoss1Crater::instance_count;
 
 // The crater's hit: kind and power (run_task replaces both), the body radius the ctor gives it, and the
@@ -203,18 +201,4 @@ void TObjBoss1Crater::render() {
     draw_chunk_object(TObjBoss1Common::model_archive->models[0].model);
     model_render_flags &= 0xFEFFFFFF;
     pop_matrix();
-}
-
-void load_dragon_ground_assets() {
-    switch (TBoss1Dragon::isV2Mode()) {
-    case 0:
-        TObjBoss1Common::model_archive = load_enemy_bml_resource(&dragon_ground_resource_descriptor);
-        TObjBoss1Common::texture_list = LoadPvmFileTls(dragon_common_texture_filename);
-        break;
-    case 1:
-        TObjBoss1Common::model_archive =
-            load_enemy_bml_resource_named(&dragon_ground_resource_descriptor, dragon_common_alternate_bml_filename);
-        TObjBoss1Common::texture_list = LoadPvmFileTls(dragon_common_alternate_texture_filename);
-        break;
-    }
 }

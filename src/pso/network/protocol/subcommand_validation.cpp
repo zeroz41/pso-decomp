@@ -15,7 +15,6 @@
 #include "pso/player/CapturedTargetList.h"
 #include "pso/network/protocol/cast_packets.h"
 #include "pso/player/PlayerTechniqueState.h"
-#include "pso/network/protocol/subcommand_validation_photon_blast.h"
 #include "pso/item/PhotonBlast.h"
 
 s32 validate_attack_target_count(s32 *count) {

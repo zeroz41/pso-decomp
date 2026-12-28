@@ -78,7 +78,7 @@
 #include "pso/system/ControllerInput.h"
 #include "pso/map/FloorTransition.h"
 #include "pso/player/PlayerCommands.h"
-#include "pso/quest/GlobalNewDelete.h"
+#include "pso/system/GlobalNewDelete.h"
 #include <ginja/gjSystem.h>
 #include "pso/map/area/AreaScene.h"
 #include "pso/quest/QuestFlagCommand.h"

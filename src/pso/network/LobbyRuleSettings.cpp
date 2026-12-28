@@ -1,7 +1,7 @@
 #include "types.h"
 #include "pso/network/LobbyRuleSettings.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/system/data/pso_const_ids4.h"
+#include "pso/network/LobbyRuleDefaults.h"
 #include "pso/item/drop/TItemDrop.h"
 #include "ArrayCount.h"
 

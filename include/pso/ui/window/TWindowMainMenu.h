@@ -133,4 +133,9 @@ f32 get_main_menu_layer_depth(TWindowMainMenu *parent, u32 layer);
 void window_ctrl_shutdown_stub(void);
 void window_ctrl_close_stub(void);
 
+class TWindowBase;
+
+void call_if_split_screen(TWindowBase *window, s32 client_id);
+void toggle_help_window_on_button(TWindowBase *window, s32 client_index);
+
 #endif

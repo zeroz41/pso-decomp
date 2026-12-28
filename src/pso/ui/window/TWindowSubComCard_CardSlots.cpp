@@ -6,7 +6,6 @@
 #include "types.h"
 #include "pso/player/GuildCardEntry.h"
 #include "pso/player/GuildCardSaveData.h"
-#include "pso/network/protocol/SendGuildCardPacket.h"
 #include "pso/ui/chat/ShortMail.h"
 #include "pso/ui/window/TWindowBreakIn.h"
 #include "pso/ui/window/TWindowSubComCard_CardSlots.h"

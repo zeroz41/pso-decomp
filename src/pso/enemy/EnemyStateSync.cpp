@@ -629,7 +629,7 @@ FloorResourceCallbacks floor_resource_callbacks_selector_01[8] = {
     { TObjEneLappy::load_resources, TObjEneLappy::free_resources },
     { TObjEneBm3FlyNest::load_resources, TObjEneBm3FlyNest::free_fly },
     { TObjEneBm5Wolf::load_resources, TObjEneBm5Wolf::free_resources },
-    { load_and_spawn_chao_npc, TPlyPhotonChair::free_instance },
+    { load_and_spawn_chao_npc, free_chao_npc_resource },
     { 0, 0 },
 };
 
@@ -641,7 +641,7 @@ FloorResourceCallbacks floor_resource_callbacks_selector_02[10] = {
     { TObjEneBm3FlyNest::load_resources, TObjEneBm3FlyNest::free_fly },
     { TObjEneBm5Wolf::load_resources, TObjEneBm5Wolf::free_resources },
     { TObjEneBeast::load_resources, free_beast_resources },
-    { load_and_spawn_chao_npc, TPlyPhotonChair::free_instance },
+    { load_and_spawn_chao_npc, free_chao_npc_resource },
     { reset_camera_override, restore_cameras_if_overridden },
     { 0, 0 },
 };

@@ -58,6 +58,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/enemy/saver/TObjEneSaver.h"
+#include "pso/effect/enemy/TeneFakeTecThunderEff.h"
 #include "ArrayCount.h"
 
 extern "C" {

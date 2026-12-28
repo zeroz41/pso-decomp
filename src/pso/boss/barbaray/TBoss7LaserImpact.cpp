@@ -8,8 +8,10 @@
 #include "pso/object/base/TObjAction.h"
 #include "pso/object/ending/TObjOnlineEnding.h"
 #include "pso/system/vector.h"
+#include <stddef.h>
 
-// The file's name is ours, after its class.
+LAYOUT_ASSERT(TBoss7LaserImpact_hit_body_offset, offsetof(TBoss7LaserImpact, hit_body) == 0x34);
+
 void TBoss7LaserImpact::load_static_resource() {}
 
 void TBoss7LaserImpact::destroy_instance() {}

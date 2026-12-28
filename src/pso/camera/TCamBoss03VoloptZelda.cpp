@@ -1,4 +1,4 @@
-// The Vol Opt follow camera (CAMERA_MODE_VOL_OPT_FOLLOW), TCamera::set_target and
+// The Vol Opt follow camera (CAMERA_MODE_VOL_OPT_FOLLOW), and
 // TCamZelda::set_target_yaw.
 #include "types.h"
 #include "pso/camera/TCamBoss03VoloptZelda.h"
@@ -113,12 +113,5 @@ void TCamBoss03VoloptZelda::update_target_follow() {
             position.z = locked_eye_offset.z + actor->position.z;
             break;
         }
-    }
-}
-
-void TCamera::set_target(TObjPlayer *object) {
-    actor = object;
-    if (object != NULL) {
-        actor_id = object->get_entity_id();
     }
 }

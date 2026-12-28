@@ -349,3 +349,31 @@ void TObjLazerFenceExtra::draw_lazer_fence_extra_model() {
     end_effect_render();
     pop_matrix();
 }
+
+void TObjLazerFenceExtra::init_models() {
+    s32 count;
+    NJS_OBJECT *node;
+    s32 i;
+    if (set_params[2] % 2 == 0) {
+        base_model = get_bml_model(TObjLazerFence::model_archive, 1);
+        beam_model = get_bml_model(TObjLazerFence::model_archive, 0);
+        beam_motion = get_bml_motion(TObjLazerFence::model_archive, 0);
+    } else {
+        base_model = get_bml_model(TObjLazerFence::model_archive, 3);
+        beam_model = get_bml_model(TObjLazerFence::model_archive, 2);
+        beam_motion = get_bml_motion(TObjLazerFence::model_archive, 1);
+    }
+    for (i = 0; i < ARRAY_COUNT(beam_part_models); i++) {
+        beam_part_models[i] = NULL;
+    }
+    count = 0;
+    node = beam_model->child;
+    if (node != NULL) {
+        beam_part_models[count++] = node->ginja_model;
+        node = node->sibling;
+        while (node != NULL && count < ARRAY_COUNT(beam_part_models)) {
+            beam_part_models[count++] = node->ginja_model;
+            node = node->sibling;
+        }
+    }
+}

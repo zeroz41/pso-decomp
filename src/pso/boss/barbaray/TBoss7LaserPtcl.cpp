@@ -1,7 +1,6 @@
 #include "pso/effect/particle/ParticleFactory.h"
 #include "pso/system/vector.h"
 #include "pso/boss/barbaray/TBoss7LaserPtcl.h"
-#include "pso/boss/barbaray/TBoss7LaserImpact.h"
 #include "types.h"
 
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
@@ -29,7 +28,6 @@ LAYOUT_ASSERT(Laser_displacement_offset, offsetof(TBoss7LaserPtcl, displacement)
 LAYOUT_ASSERT(Laser_particles_offset, offsetof(TBoss7LaserPtcl, particles) == 0x44);
 LAYOUT_ASSERT(Laser_distance_offset, offsetof(TBoss7LaserPtcl, travel_distance) == 0x4C);
 LAYOUT_ASSERT(Laser_yaw_offset, offsetof(TBoss7LaserPtcl, yaw) == 0x54);
-LAYOUT_ASSERT(LaserHit_body_offset, offsetof(TBoss7LaserImpact, hit_body) == 0x34);
 
 // Defined without a shared declaration in their owners' headers.
 

@@ -1,9 +1,7 @@
-#ifndef PSO_SYSTEM_DATA_PSO_CONST_IDS4_H
-#define PSO_SYSTEM_DATA_PSO_CONST_IDS4_H
+#ifndef PSO_NETWORK_LOBBYRULEDEFAULTS_H
+#define PSO_NETWORK_LOBBYRULEDEFAULTS_H
 
 #include "types.h"
-
-class TPlyDispConfig;
 
 u8 default_setting_18(void *rules);
 u8 default_setting_16(void *rules);
@@ -21,10 +19,5 @@ u8 default_setting_04(void *rules);
 u8 default_setting_03(void *rules);
 u8 default_setting_02(void *rules);
 u8 default_setting_01(void *rules);
-
-// Resets a player's action palettes to the default photon blast slots.
-void assign_default_photon_blast_palette_slots(TPlyDispConfig *palettes);
-// Puts a photon blast into the first free one of slots 1-3 of the palettes.
-void assign_photon_blast_palette_slot(TPlyDispConfig *palettes, s32 slot);
 
 #endif

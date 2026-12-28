@@ -1,6 +1,6 @@
 #include "types.h"
 #include <dolphin/gx/GXFrameBuffer.h>
-#include "pso/boss/derolle/DisplayCopyFilter.h"
+#include "pso/render/DisplayCopyFilter.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
 #include <ginja/gjSystem.h>
 

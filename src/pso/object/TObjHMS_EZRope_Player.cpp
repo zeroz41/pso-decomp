@@ -24,6 +24,7 @@
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
 #include "pso/system/GameUtil.h"
 #include "AngleUnits.h"
+#include <ginja/DebugFont.h>
 
 const char *ez_rope_base_name = "TObjEZRopeBase";
 const char *TObjHMS_EZRope_Player::class_name = "TObjHMS_EZRope_Player";
@@ -308,4 +309,46 @@ TObjHMS_EZRope_Player::~TObjHMS_EZRope_Player() {
         safe_free(collider_buffer);
         collider_buffer = NULL;
     }
+}
+
+void TObjHMS_EZRope_Player::run_task() {
+    TObjHMSColliderSpec *rs;
+    TObjEZRopeCollider *rd;
+    TObjHMSRopeSpec *ps;
+    TObjEZRopeEnd *pd;
+    if (collider_buffer != NULL) {
+        push_matrix();
+        invert_matrix_in_place(0);
+        rs = collider_specs;
+        rd = collider_buffer;
+        while (rs->bone >= 0) {
+            rd->radius = rs->radius;
+            push_matrix();
+            concat_matrix(NULL, owner->get_joint_matrix(rs->bone));
+            matrix_mult_vec(NULL, &rs->center, &rd->center);
+            pop_matrix();
+            rs++;
+            rd++;
+        }
+        pop_matrix();
+    }
+    push_matrix();
+    invert_matrix_in_place(0);
+    ps = rope_specs;
+    pd = end_buffer;
+    while (ps->bone >= 0) {
+        pd->twist = owner->rotation.y + ps->twist_offset;
+        push_matrix();
+        concat_matrix(NULL, owner->get_joint_matrix(ps->bone));
+        matrix_mult_vec(NULL, &ps->pos, &pd->pos);
+        pop_matrix();
+        ps++;
+        pd++;
+    }
+    pop_matrix();
+    update_ropes(&ez_bone_rot_player_chain_gravity);
+}
+
+void TObjHMS_EZRope_Player::render() {
+    draw_rope();
 }

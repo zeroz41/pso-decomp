@@ -34,4 +34,7 @@ struct MesetaWindowLayout {
     TextLayoutRecord rec_2;
 };
 
+struct TWindowMeseta;
+TWindowMeseta *create_meseta_window(s32 client);
+
 #endif

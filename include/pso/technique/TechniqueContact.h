@@ -13,7 +13,7 @@ struct TechniqueContactList {
     u32 reserved84;
 };
 
-// The contacts the last technique contact query found (TActorLight.cpp).
+// The contacts the last technique contact query found (TTecSE.cpp).
 extern TechniqueContactList technique_contact_query_results;
 struct TechniqueContactProjectile;
 

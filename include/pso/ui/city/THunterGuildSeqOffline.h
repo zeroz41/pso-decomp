@@ -85,7 +85,6 @@ enum quest_result_callback_id {
 
 extern "C" s32 quest_result_callbacks[QUEST_RESULT_CALLBACK_COUNT];
 
-s32 get_online_client_state(void);
 void clear_offline_instance_table(void);
 
 void set_quest_failure_callback(s32 quest_failure_callback);

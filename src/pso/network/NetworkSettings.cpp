@@ -12,7 +12,7 @@
 #include "pso/system/memory.h"
 #include "pso/network/TLobby.h"
 #include "pso/system/SwitcherLaunch.h"
-#include "pso/player/PlayerDataLoad.h"
+#include "pso/system/save/MemCardWorkArea.h"
 
 void *network_info_work;
 u16 network_info_flags;

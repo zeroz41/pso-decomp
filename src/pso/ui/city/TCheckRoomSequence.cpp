@@ -1,6 +1,5 @@
 #include "pso/system/memory.h"
 #include "pso/system/CharacterSaveRecordLookup.h"
-#include "pso/ui/window/MesetaWindowCreate.h"
 #include "types.h"
 #include "pso/ui/window/TWindowDeposit.h"
 #include "pso/ui/window/TWindowMeseta.h"
@@ -36,7 +35,6 @@
 #include "pso/item/shop/ShopItemSort.h"
 #include <ginja/MemoryMove.h>
 #include "pso/object/base/TObjBase.h"
-#include "pso/ui/hud/SplitScreenQuery.h"
 #include "pso/item/Meseta.h"
 #include "ArrayCount.h"
 #include "pso/item/ItemType.h"

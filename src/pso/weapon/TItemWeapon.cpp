@@ -44,7 +44,6 @@ struct NJS_OBJECT;
 #include "pso/object/base/TObjAction.h"
 #include "pso/system/NinjaTypes.h"
 #include "pso/ui/hud/TRaderMapCore.h"
-#include "pso/item/item_param.h"
 #include "pso/boss/derolle/TBoss2DeRolLe.h"
 #include "pso/weapon/TItemAttacker.h"
 #include "pso/effect/item/TItemEffEquip.h"

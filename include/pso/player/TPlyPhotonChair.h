@@ -26,7 +26,6 @@ struct TPlyPhotonChair : public TObjBase {
     static void free_static_model();
     static s32 load_resources();
     void set_owner_id(s32 owner_id);
-    static void free_instance();
     // Whether the owner still sits in it (owner_dismounted is clear).
     int is_owner_seated();
 

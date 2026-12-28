@@ -40,7 +40,7 @@
 #include "pso/system/scene/TScene.h"
 #include "pso/system/scene/TSceneMaterial.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/quest/GlobalNewDelete.h"
+#include "pso/system/GlobalNewDelete.h"
 #include "pso/render/NinjaUtil.h"
 #include <ginja/MatrixStack.h>
 #include "pso/camera/TCameraCtrl.h"

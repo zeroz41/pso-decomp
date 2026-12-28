@@ -24,8 +24,6 @@ struct TBoss8DragonEffTail : public TObjEneDD_Damage {
     void clear_attack_history();
     // Empty; TBoss8Dragon::load_resources calls it last (name inferred from that caller).
     static void load_resources();
-    static void load_statics(); // inferred: loads what free_statics frees (its pair in static_resource_callback_table)
-    static void free_statics();
     static const char *name;
 };
 

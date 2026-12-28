@@ -5,7 +5,7 @@
 #include "pso/ui/CounterTextLookup.h"
 #include "pso/item/shop/TShopGenerator.h"
 #include "pso/ui/window/WindowMenuFactory.h"
-#include "pso/ui/window/MesetaWindowCreate.h"
+#include "pso/ui/window/TWindowMeseta.h"
 #include "pso/ui/window/TWindowBase.h"
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/ui/city/TShopWindowBase.h"

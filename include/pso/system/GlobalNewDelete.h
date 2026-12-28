@@ -1,5 +1,5 @@
-#ifndef PSO_QUEST_GLOBALNEWDELETE_H
-#define PSO_QUEST_GLOBALNEWDELETE_H
+#ifndef PSO_SYSTEM_GLOBALNEWDELETE_H
+#define PSO_SYSTEM_GLOBALNEWDELETE_H
 
 #include "types.h"
 #include "pso/system/task/TObject.h"
@@ -22,5 +22,7 @@ public:
 
     virtual ~TMallocInfo() {}
 };
+
+void debug_print(const char *text);
 
 #endif

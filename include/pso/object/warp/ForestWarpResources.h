@@ -42,7 +42,7 @@ enum forest_warp_beam_color {
 
 // fs_obj_warp.bml and fs_obj_warp.gvm, shared by the forest-style warps (TObjMapWarpForest,
 // TObjAreaWarpForest, TObjAreaWarpEnding, TObjAreaWarpQuest); TObjWarpBase::free_globals frees them.
-// Defined in TObjAreaWarpEndingJung.cpp; the getter names are inferred from their bodies.
+// Defined in TObjWarpBase.cpp; the getter names are inferred from their bodies.
 void load_forest_warp_resources(void);
 NJS_OBJECT *get_forest_warp_model(s32 index);  // get_bml_model of fs_obj_warp.bml
 NJS_MOTION *get_forest_warp_motion(s32 index); // get_bml_motion of fs_obj_warp.bml

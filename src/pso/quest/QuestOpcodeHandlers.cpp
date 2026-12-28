@@ -159,7 +159,6 @@
 #include "pso/ui/chat/TSymbolChatCapture.h"
 #include "pso/player/ClassTypeName.h"
 #include "pso/ui/city/THunterGuildWarning.h"
-#include "pso/boss/BossPhaseQuery.h"
 #include "pso/map/MapSetData.h"
 #include "pso/object/door/TODoor.h"
 #include "pso/system/GameModeQueries.h"

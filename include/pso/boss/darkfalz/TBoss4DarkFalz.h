@@ -205,4 +205,6 @@ inline TBoss4Type3 *TBoss4DarkFalz::get_type3_instance() {
     return type3_instance;
 }
 
+int is_boss_phase_reached();
+
 #endif

@@ -8,7 +8,7 @@
 #include <ginja/ChunkModelDraw.h>
 #include <ginja/ProjectedStripDraw.h>
 #include "pso/enemy/slime/TObjEneSlimeOne.h"
-#include "pso/quest/GlobalNewDelete.h"
+#include "pso/system/GlobalNewDelete.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/enemy/slime/TObjEneSlimeWaterBomb.h"
 #include "pso/enemy/slime/TObjEneSlimeTailAttack.h"

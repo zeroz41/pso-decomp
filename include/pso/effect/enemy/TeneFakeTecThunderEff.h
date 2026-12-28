@@ -8,6 +8,7 @@
 // The bolt's textures (set up by init_fake_tec_texlist) and the texture render draws with.
 extern NJS_TEXLIST fake_tec_texlist;
 extern u32 fake_tec_texture;
+void reset_effect_count();
 
 // An enemy's lightning bolt (Dark Gunner, Dubchik): a jittering strip of up
 // to 17 points from *from to *to, drawn additively while active.

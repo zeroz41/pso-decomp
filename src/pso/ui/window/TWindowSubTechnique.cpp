@@ -23,7 +23,6 @@
 #include "pso/ui/window/TWindowCtrl.h"
 #include "pso/ui/window/TWindowMainMenu.h"
 #include "pso/ui/window/TWindowHelpItem.h"
-#include "pso/ui/window/HelpWindowToggle.h"
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/technique/TechniqueParams.h"
 #include "pso/technique/TechniqueId.h"

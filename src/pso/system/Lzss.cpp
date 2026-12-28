@@ -2,7 +2,7 @@
 #include "pso/system/Lzss.h"
 
 #include "types.h"
-#include "pso/system/debug_print.h"
+#include "pso/system/GlobalNewDelete.h"
 #include "pso/system/byteswap.h"
 #include <ginja/ScreenQuadDraw.h>
 

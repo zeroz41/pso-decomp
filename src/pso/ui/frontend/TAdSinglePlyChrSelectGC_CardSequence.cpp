@@ -52,7 +52,6 @@
 #include "pso/network/NetworkConnect.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/system/GameModeQueries.h"
-#include "pso/player/StartingInventory.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC_Accessors.h"
 #include "pso/ui/chat/ChatShortcuts.h"
 #include "pso/ui/keyboard/KeyBoardMenu.h"

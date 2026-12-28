@@ -2,7 +2,7 @@
 #include "pso/camera/TCamSetEditor.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/quest/GlobalNewDelete.h"
+#include "pso/system/GlobalNewDelete.h"
 #include "pso/system/ControllerInput.h"
 #include <ginja/AngleLookup.h>
 #include "pso/system/ControllerInputState.h"

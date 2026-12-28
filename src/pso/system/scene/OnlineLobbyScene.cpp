@@ -13,7 +13,7 @@
 #include "pso/system/scene/OnlineLobbyScene.h"
 #include "pso/player/LocalClientId.h"
 #include "pso/map/FloorTransition.h"
-#include "pso/system/debug_print.h"
+#include "pso/system/GlobalNewDelete.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/ui/frontend/TAdPlayerLoadGC.h"
 #include "pso/ui/frontend/TAdStorySelectGC.h"

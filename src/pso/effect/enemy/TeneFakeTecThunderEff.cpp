@@ -24,6 +24,10 @@ const char *TeneFakeTecThunderEff::class_name = "TeneFakeTecThunderEff";
 NJS_TEXLIST fake_tec_texlist;
 u32 fake_tec_texture;
 
+void reset_effect_count() {
+    fake_tec_texture = 0;
+}
+
 TeneFakeTecThunderEff::TeneFakeTecThunderEff(TObject *parent, Vec *from, Vec *to, s32 point_count) : TObject(parent) {
     m_name = class_name;
     this->from = from;

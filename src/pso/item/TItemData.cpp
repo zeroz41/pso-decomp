@@ -35,7 +35,6 @@
 #include "pso/item/item_create.h"
 #include "pso/item/item_pmt.h"
 #include "pso/network/client_id.h"
-#include "pso/item/item_param.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/player/TPlyDispData.h"
 #include "pso/weapon/TItemAttacker.h"

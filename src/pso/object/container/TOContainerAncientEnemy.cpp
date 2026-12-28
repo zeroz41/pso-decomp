@@ -2,7 +2,6 @@
 #include "pso/object/base/ActorFlags.h"
 #include "pso/system/BmlAccessors.h"
 #include "pso/network/FloorEventCommand.h"
-#include "pso/object/container/ContainerBreakEffects.h"
 #include "pso/effect/particle/ParticleFactory.h"
 #include "types.h"
 #include <ginja/GinjaMaterialState.h>

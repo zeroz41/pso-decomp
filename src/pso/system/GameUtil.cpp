@@ -35,7 +35,7 @@
 #include "pso/render/render_util.h"
 #include "pso/system/ControllerInputState.h"
 #include "pso/network/protocol/GameplaySoundPacket.h"
-#include "pso/boss/derolle/DisplayCopyFilter.h"
+#include "pso/render/DisplayCopyFilter.h"
 #include "pso/map/FloorArea.h"
 #include "pso/map/CsnQuery.h"
 #include <ginja/ChunkMaterialState.h>
@@ -44,7 +44,7 @@
 #include "pso/object/base/ActorCollision.h"
 #include "pso/object/base/TObjAction.h"
 #include "pso/network/protocol/protocol_types.h"
-#include "pso/quest/GlobalNewDelete.h"
+#include "pso/system/GlobalNewDelete.h"
 #include <ginja/MatrixStack.h>
 #include "pso/system/vector.h"
 #include <ginja/DebugFont.h>

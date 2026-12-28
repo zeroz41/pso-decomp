@@ -19,4 +19,8 @@ struct TObjContainerItem : public TObjContainerBase, public TContainer {
 
 LAYOUT_ASSERT(TObjContainerItem_size, sizeof(TObjContainerItem) == 0x368);
 
+class TObjContainerBase;
+
+void play_container_break_sound(const TObjContainerBase *container);
+
 #endif

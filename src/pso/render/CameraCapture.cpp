@@ -96,7 +96,7 @@ Vec shadow_light_position = { 0.0f, 0.0f, 0.0f };
 #include <ginja/SceneFog.h>
 #include <ginja/GinjaMaterial.h>
 #include <ginja/gjLight.h>
-#include "pso/boss/derolle/DisplayCopyFilter.h"
+#include "pso/render/DisplayCopyFilter.h"
 #include <ginja/AngleLookup.h>
 #include <ginja/MatrixVector.h>
 #include <ginja/MatrixStack.h>

@@ -280,7 +280,6 @@ pso/boss/barbaray/TBoss7Joint.cpp
 pso/boss/barbaray/TBoss7LaserLight.cpp
 pso/boss/barbaray/TBoss7LaserPtcl.cpp
 pso/boss/barbaray/TBoss7LaserImpact.cpp
-pso/player/PhotonChairSeat.cpp
 pso/boss/barbaray/TBoss7PhotonBullet.cpp
 pso/boss/barbaray/TBoss7TentacleNeedle.cpp
 pso/boss/goldragon/TBoss8Dragon.cpp
@@ -303,7 +302,7 @@ pso/system/GameUtil.cpp
 pso/boss/derolle/TObjBoss2Tunnel_ParticleParent.cpp
 pso/boss/derolle/TObjBoss2Tunnel.cpp
 pso/boss/barbaray/TObjBoss7TunnelCol.cpp
-pso/boss/derolle/DisplayCopyFilter.cpp
+pso/render/DisplayCopyFilter.cpp
 ProjectedColorDraw.c
 pso/boss/galgryphon/TObjBoss5Ctrl.cpp
 pso/boss/galgryphon/TObjBoss5FloorGrass.cpp
@@ -358,7 +357,6 @@ pso/enemy/mericarol/TObjEneBm9Mericarol.cpp
 pso/enemy/mericarol/TObjEneBm9Mericarol_Bomb.cpp
 pso/enemy/mericarol/TObjEneBm9Mericarol_EffCurse3.cpp
 pso/enemy/dd/TObjEneDD.cpp
-pso/enemy/flower/TObjEneRe2Flower_Render.cpp
 pso/enemy/darkgunner/TObjEneDarkGunCenter.cpp
 pso/enemy/deldepth/TObjEneDelDepth.cpp
 pso/enemy/dellbiter/TObjEneDellBiter.cpp
@@ -416,7 +414,6 @@ pso/quest/challenge/ChallengeRangerLoadouts.cpp
 pso/ui/window/TWindowSubStatus.cpp
 pso/weapon/TItemWpnOnShuriken.cpp
 pso/weapon/TItemWpnOnSlicer.cpp
-pso/item/TItemFollowStarLight.cpp
 pso/weapon/TItemWpnDevilCane.cpp
 pso/weapon/TItemWpnDorillArm.cpp
 pso/item/TItem.cpp
@@ -460,7 +457,7 @@ pso/item/TItemReverseTech.cpp
 pso/item/TItemReverseTechCtrl.cpp
 pso/weapon/TItemWeaponRainbowBaton.cpp
 pso/weapon/TItemWpnAngelHarp.cpp
-pso/weapon/TItemWeaponDarkBridge.cpp
+pso/weapon/TItemWpnOrgaFlowRod.cpp
 pso/weapon/TItemWpnTwinAssasin.cpp
 pso/weapon/TItemWpnBarlog.cpp
 pso/weapon/TItemWpnBenkei.cpp
@@ -502,7 +499,6 @@ pso/weapon/TItemWpnBouquet.cpp
 pso/weapon/TItemWpnClub.cpp
 pso/weapon/TItemWpnDoubleCanon.cpp
 pso/weapon/TItemWpnDragonClaw.cpp
-pso/weapon/TItemFollowEffect.cpp
 pso/weapon/TItemWpnFireWand.cpp
 pso/weapon/TItemWpnFlowerCane.cpp
 pso/weapon/TItemWpnFrameVisit.cpp
@@ -647,7 +643,7 @@ pso/system/ControllerInput.cpp
 pso/ui/keyboard/SystemBootInit.cpp
 pso/ui/keyboard/TKeyBoardControl.cpp
 pso/ui/keyboard/KeyboardKeyState.cpp
-pso/player/PlayerDataLoad.cpp
+pso/system/save/MemCardWorkArea.cpp
 pso/ui/charcreate/CharCreateScene.cpp
 adx/AdxUiBridge.cpp
 KBDXfer.c
@@ -666,6 +662,7 @@ pso/network/TLobbyHelpers.cpp
 pso/object/lobby/TLobbyEventTheme.cpp
 pso/network/TLobbyAutoReply.cpp
 pso/enemy/BattleParamTables.cpp
+pso/ui/hud/PlayTimeClock.cpp
 pso/system/BmlResource.cpp
 pso/quest/challenge/ChallengeModeQuest.cpp
 pso/object/TObjChallengeRetry.cpp
@@ -711,13 +708,13 @@ pso/map/area/Delo2Scene.cpp
 pso/map/area/JungleScene.cpp
 pso/map/area/SeabedScene.cpp
 pso/object/TObjChallenge4PRetry.cpp
-pso/player/GamePlayerActionProvider.cpp
+pso/player/TPlyMotionCtrlGame.cpp
 pso/camera/TCamBoss03VoloptZelda.cpp
 pso/camera/TCamFree.cpp
 pso/camera/TCamSetEditor.cpp
 pso/network/TradeItemList.cpp
 pso/system/GameModeQueries.cpp
-pso/player/LobbyPlayerActionProvider.cpp
+pso/player/TPlyMotionCtrlLobby.cpp
 pso/player/LobbyPlayerActions.cpp
 pso/ui/TitleTextures.cpp
 pso/ui/charcreate/TChCrTagOccHeader.cpp
@@ -937,7 +934,6 @@ pso/technique/TTecDeband.cpp
 pso/technique/TTecFoie.cpp
 pso/technique/TTecGiBarta.cpp
 pso/technique/TTecGiZonde.cpp
-pso/technique/TTecZondeEffSub.cpp
 pso/technique/TTecGrants.cpp
 pso/technique/TTecJelin.cpp
 pso/technique/TTecKafun.cpp
@@ -1095,7 +1091,7 @@ pso/ui/window/TWindowUserSort.cpp
 pso/quest/TQuestListOffline.cpp
 pso/effect/enemy/TeneFakeTecThunderEff.cpp
 pso/item/item_pmt.cpp
-pso/system/data/pso_const_ids4.cpp
+pso/network/LobbyRuleDefaults.cpp
 pso/ui/frontend/TAdPlayerLoadGC_MemCard.cpp
 mdm.c
 NetDhcp.c
@@ -1107,7 +1103,6 @@ NetAuthSecrets.c
 NetworkTransport.c
 pso/network/TGameProtocol.cpp
 pso/network/TProtocol.cpp
-pso/network/TTcpSocket.cpp
 pso/npc/TObjNpcAHM01.cpp
 pso/npc/TObjNpcARM00.cpp
 pso/npc/TObjNpcARW00.cpp
@@ -1167,10 +1162,10 @@ pso/object/lobby/TObjPathObj.cpp
 pso/object/base/ObjectFactoryTables.cpp
 pso/object/fence/TLazerFenceSw.cpp
 pso/object/key/TOKeyJungleMain.cpp
-pso/object/warp/TObjAreaWarpEndingJung.cpp
+pso/object/warp/TObjWarpBase.cpp
 pso/object/base/TObjBase.cpp
 pso/object/collision/TObjBgmColCtrl.cpp
-pso/object/TObjBigTuitate.cpp
+pso/object/TObjTuitate.cpp
 pso/object/lobby/TObjButterflyLobby.cpp
 pso/object/ambient/TObjCGrass.cpp
 pso/ui/window/TObjCHTimeWin.cpp
@@ -1213,7 +1208,6 @@ pso/object/fence/TObjLazerFenceNorm.cpp
 pso/object/ambient/TObjLight.cpp
 pso/object/ambient/TObjLight_SceneLights.cpp
 pso/technique/TTecFireStoreEff.cpp
-pso/object/TActorLight.cpp
 pso/technique/TTecOtherStoreEff.cpp
 TrailStrip.c
 pso/object/lobby/TObjLobbyMain.cpp
@@ -1237,7 +1231,6 @@ pso/object/lobby/TObjRainbowLobby.cpp
 pso/ui/window/TObjResultWin.cpp
 pso/object/TObjRoomId.cpp
 pso/object/TObjRoomId_Current.cpp
-pso/object/seabed/TObjSeabedSuisoBrakable.cpp
 pso/object/TObjSinBoard.cpp
 pso/ui/window/TObjSoloPlayWin.cpp
 pso/object/lobby/TObjStendGlassLobby.cpp
@@ -1254,7 +1247,7 @@ pso/boss/volopt/TObjVoloptShutter.cpp
 pso/object/TObjWaitEntryHairMoveSim.cpp
 pso/object/TObjWarnChime.cpp
 pso/object/warp/TObjWarpBoss03.cpp
-pso/object/warp/TObjWarpBossMulti.cpp
+pso/object/warp/TObjWarpBoss.cpp
 pso/object/warp/TObjWarpJungMain.cpp
 pso/object/warp/TObjWarpLobby.cpp
 pso/object/lobby/TObjWeddingLobby.cpp
@@ -1263,7 +1256,6 @@ pso/network/NetworkWaitIconUpdate.cpp
 pso/weapon/TItemWpnYasuShotGun.cpp
 pso/player/PhotonBlastResults.cpp
 pso/player/TPlyOnCountOver.cpp
-pso/ui/city/THunterGuildSeqOnlineTask.cpp
 pso/ui/city/JudgeItem.cpp
 pso/weapon/TItemWpnHand.cpp
 pso/player/TObjPlayerSet.cpp
@@ -1295,7 +1287,7 @@ pso/weapon/TItemWeaponCard.cpp
 pso/boss/barbaray/TBoss7BreakUp.cpp
 pso/weapon/TItemWpnBerilKnuckle.cpp
 pso/ui/frontend/EndingSequence.cpp
-pso/weapon/TItemWeaponNug2000Bazooka.cpp
+pso/weapon/TItemWpnBazookaR.cpp
 pso/player/PhotonBlastRequests.cpp
 pso/player/MaterialUsage.cpp
 pso/effect/TIndirectEffectDrawTask.cpp
@@ -1322,7 +1314,7 @@ pso/quest/QuestOpcodeHandlers.cpp
 pso/quest/StoryQuestProgress.cpp
 pso/quest/TQuestListVM.cpp
 pso/ui/window/TObjNewFloorWin.cpp
-pso/quest/GlobalNewDelete.cpp
+pso/system/GlobalNewDelete.cpp
 pso/quest/TQuestThread.cpp
 pso/render/render_util.cpp
 ChunkMaterialState.c
@@ -1482,7 +1474,6 @@ pso/ui/window/TWindowLockOn.cpp
 pso/ui/window/ListPageIndicator.cpp
 pso/math/Vec2Constants.cpp
 pso/object/door/GreenDoorResource.cpp
-pso/render/NodeChainFlags.cpp
 pso/ui/UISprite.cpp
 pso/ui/frontend/OpeningMovie.cpp
 pso/render/MericarolTexture.cpp
@@ -1612,7 +1603,8 @@ pso/technique/TechniqueRingwaveList.cpp
 pso/technique/TTecIceStoreEff.cpp
 pso/technique/TTecLightStoreEff.cpp
 pso/weapon/TItemAttackCol.cpp
-pso/player/PlayerActionProvider.cpp
+pso/player/TPlyMotionCtrl.cpp
+pso/player/PlayerMotionArchive.cpp
 NetworkInfoRequests.cpp
 NetworkConfig.cpp
 adx/AdxBsc.cpp

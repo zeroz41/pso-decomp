@@ -48,6 +48,7 @@ struct PlayerShrinkPacket;
 
 LAYOUT_ASSERT(SubcommandHeaderSizeCheck, sizeof(G_ClientIDHeader) == 4);
 #include <stddef.h>
+#include "pso/network/protocol/cast_packets.h"
 LAYOUT_ASSERT(SubcommandClientOffsetCheck, offsetof(G_ClientIDHeader, entity_id) == 2);
 
 s32 validate_6x0E_clear_negative_status_effects(G_ClientIDHeader *packet);
@@ -112,5 +113,7 @@ s32 validate_6x9B_level_up_all_techniques(G_LevelUpAllTechniques_6x9B *packet);
 s32 validate_subcommand_client(G_ClientIDHeader *packet);
 // TRUE when an attack's target count is 0 to 10 (validate_attack_target_list).
 s32 validate_attack_target_count(s32 *count);
+
+s32 validate_6x49_execute_photon_blast(G_ExecutePhotonBlast_6x49 *packet);
 
 #endif

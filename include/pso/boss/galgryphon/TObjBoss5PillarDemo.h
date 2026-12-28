@@ -18,8 +18,4 @@ void clear_pillar_target_refs(void);
 void free_pillar_demo_stub(void);
 void load_pillar_demo_stub(void);
 
-struct NJS_OBJECT;
-void clear_child_target_refs(NJS_OBJECT *root, NJS_OBJECT *target);
-void clear_chain_flags(NJS_OBJECT *root, NJS_OBJECT *target);
-
 #endif

@@ -25,6 +25,10 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/npc/ChaoNpcSpawn.h"
 #include "pso/player/SectionId.h"
+#include "pso/macros.h"
+#include "pso/player/PhotonChairSeat.h"
+#include "pso/player/TObjPlayerActions.h"
+#include "pso/object/base/EntityId.h"
 
 extern const char *bm_ply_photon_chair_model_names[3];
 extern const char *bm_ply_photon_chair_motion_names[3];
@@ -40,13 +44,6 @@ const NJS_ARGB section_id_color_table[SECTION_ID_COUNT] = {
     { 1.0f, 0.7f, 0.0f, 1.0f }, { 1.0f, 1.0f, 0.7f, 0.7f }, { 1.0f, 0.5f, 0.0f, 0.0f }, { 1.0f, 1.0f, 0.5f, 0.0f },
     { 1.0f, 0.6f, 0.5f, 0.0f }, { 1.0f, 1.0f, 1.0f, 1.0f },
 };
-
-void TPlyPhotonChair::free_instance() {
-    if (chao_npc_instance_handle != NULL) {
-        delete chao_npc_instance_handle;
-        chao_npc_instance_handle = NULL;
-    }
-}
 
 void TDrawableModel::reset() {
     model = NULL;
@@ -214,5 +211,32 @@ void TPlyPhotonChair::render() {
         }
     }
 }
+
+void PhotonChairSeat::reset() {
+    animation = get_no_action();
+    owner_id = NO_ENTITY_ID;
+    delay_6xB0 = delay_6xAF = pad_4 = 0;
+}
+
+PhotonChairSeat::~PhotonChairSeat() {}
+
+int PhotonChairSeat::create_chair() {
+    TPlyPhotonChair *chair;
+
+    for (TPlyPhotonChair *node = (TPlyPhotonChair *)tl_05->m_down; node != NULL;
+         node = (TPlyPhotonChair *)node->m_next) {
+        if (node->has_name(TPlyPhotonChair::class_name) && owner_id == node->get_owner_id() &&
+            node->is_owner_seated()) {
+            return 0;
+        }
+    }
+    chair = new TPlyPhotonChair(owner_id, tl_05);
+    if (chair == NULL) {
+        return 0;
+    }
+    return 1;
+}
+
+void PhotonChairSeat::update() {}
 
 BmlResource *TPlyPhotonChair::shared_model_resource;

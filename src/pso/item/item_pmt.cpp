@@ -10,7 +10,6 @@
 #include "pso/item/drop/TItemDrop.h"
 #include "pso/item/armor/TItemProShield.h"
 #include "pso/object/switch/TOSwitchItem.h"
-#include "pso/item/item_param.h"
 #include "pso/item/item_pmt.h"
 #include "pso/item/TItemLoad.h"
 #include "pso/audio/SoundRequests.h"

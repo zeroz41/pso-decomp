@@ -42,7 +42,7 @@
 #include "pso/ui/keyboard/KeyBoardMenu.h"
 #include "pso/ui/window/WindowLayoutRecord.h"
 #include "pso/item/item_create.h"
-#include "pso/ui/window/HelpWindowToggle.h"
+#include "pso/ui/window/TWindowMainMenu.h"
 #include "pso/enemy/dimedian/TObjEneDimedian.h"
 #include "pso/weapon/TItemWeapon.h"
 #include "pso/item/ItemType.h"

@@ -48,7 +48,7 @@ void free_gryphon_area_objects() {
     TObjBoss5PillarCtrl::free_resources();
     free_gryphon_area_objects_stub();
     clear_pillar_target_refs();
-    free_boss5_common_assets();
+    TObjBoss5Common::free_resources();
 }
 
 TObjBoss5Ctrl *TObjBoss5Ctrl::create() {

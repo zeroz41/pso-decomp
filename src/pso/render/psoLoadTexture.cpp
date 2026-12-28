@@ -9,7 +9,7 @@
 #include "pso/quest/TQuestVmDownLoadServer.h"
 #include "pso/render/GinjaTexture.h"
 #include <ginja/TextureLoad.h>
-#include "pso/quest/GlobalNewDelete.h"
+#include "pso/system/GlobalNewDelete.h"
 #include "pso/system/BmlResource.h"
 #include "pso/system/AsyncFileRead.h"
 #include "pso/system/MallocLoadFilePrc.h"

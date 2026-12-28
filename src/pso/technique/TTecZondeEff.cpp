@@ -21,6 +21,7 @@
 #include "pso/render/model_render_state.h"
 #include <ginja/DebugFont.h>
 #include "pso/technique/TechniqueRingwaveList.h"
+#include "pso/technique/TTecZondeEffSub.h"
 
 const char *TTecZondeEff_class_name = "TTecZondeEff";
 NJS_TEXLIST tec_zonde_texture_list;
@@ -351,4 +352,21 @@ s32 TTecZondeEff::build_lightning_strip(NJS_TEXTURE_VTX *out, Vec *pts, f32 *wid
     o[1].v = v;
     o[1].color = color;
     return 1;
+}
+
+TTecZondeEffSub::TTecZondeEffSub(Vec *hit_pos, Vec *source_pos, TObject *parent, s32 effect_id) : TObject(parent) {
+    VecCopy(&m_hit_pos, hit_pos);
+    VecCopy(&m_source_pos, source_pos);
+    m_effect_id = effect_id;
+    m_timer = 0;
+    spawn_particle_effect_with_flags(&m_hit_pos, m_effect_id, PARTICLE_FLAG_ANY_DISTANCE);
+}
+
+TTecZondeEffSub::~TTecZondeEffSub() {}
+
+void TTecZondeEffSub::run_task() {
+    m_timer += 1;
+    if (m_timer >= 70) {
+        queue_destruction();
+    }
 }

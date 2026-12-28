@@ -1,7 +1,6 @@
 #include "pso/system/TextGroup.h"
 #include "pso/ui/window/TWindowMeseta.h"
 #include "types.h"
-#include "pso/ui/window/MesetaWindowCreate.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/ui/window/WindowDrawContext.h"

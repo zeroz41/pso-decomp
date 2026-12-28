@@ -24,58 +24,7 @@
 #include "pso/system/MallocLoadFilePrc.h"
 #include "pso/quest/TQuestListVM.h"
 
-// This TU's .rodata, .sdata and .sbss: each sits between TPlyMotionCtrlGame's and
-// TWindowSnapShot's sections, padded to an 8-byte unit boundary.
-const char *player_motion_data_filename_ptr = "PlyMotionData.rlc";
-
 int ply_motion_ctrl_selector;
-
-void read_player_motion(s32 aram_addr, void *dest, s32 size) {
-    aram_dma_blocking(2, aram_addr, dest, size);
-}
-
-void get_player_motion_entry(s32 index, PlayerMotionAramEntry *entry) {
-    RlcDirectoryEntry *dir;
-    dir = (RlcDirectoryEntry *)((u8 *)player_motion_directory + player_motion_directory->get_directory_offset());
-    dir += index;
-    entry->set_aram_addr(player_motion_aram_addr + dir->get_offset());
-    entry->set_size(dir->get_size());
-}
-
-void alloc_player_motion_directory() {
-    s32 count;
-    s32 entries_size;
-    s32 size;
-    RlcHeader *directory;
-    s32 header_size;
-    if (player_motion_directory == NULL) {
-        count = get_player_motion_max_entries();
-        entries_size = get_rlc_directory_entry_size();
-        entries_size *= count;
-        header_size = get_rlc_header_size();
-        size = header_size + entries_size;
-        directory = (RlcHeader *)::operator new[](size);
-        player_motion_directory = directory;
-        if (directory != NULL) {
-            player_motion_directory_size = size;
-        }
-    }
-}
-
-s32 copy_player_motion_directory() {
-    if (player_motion_archive->get_chunk_count() >= 600) {
-        return 0;
-    }
-    memcpy(player_motion_directory, player_motion_archive->get_header(), player_motion_directory_size);
-    return 1;
-}
-
-void free_player_motion_directory() {
-    if (player_motion_directory != NULL) {
-        delete[] player_motion_directory;
-        player_motion_directory = NULL;
-    }
-}
 
 void PlayerMotionAramEntry::clear() {
     aram_addr = 0;

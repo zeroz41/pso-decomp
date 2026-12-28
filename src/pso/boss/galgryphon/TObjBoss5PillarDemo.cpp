@@ -1,6 +1,7 @@
 #include "pso/boss/galgryphon/TObjBoss5Common.h"
 #include "types.h"
 #include "pso/boss/galgryphon/TObjBoss5PillarDemo.h"
+#include "pso/boss/galgryphon/TObjBoss5FloorGrass.h"
 #include "pso/boss/galgryphon/TObjBoss5Pillar.h"
 #include <ginja/ModelDrawContext.h>
 

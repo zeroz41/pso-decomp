@@ -1520,7 +1520,3 @@ void init_fake_tec_texlist() {
     fake_tec_texlist.nbTexture = 16;
     fake_tec_texture = fake_tec_texlist.textures->texture->surface->id;
 }
-
-void reset_effect_count() {
-    fake_tec_texture = 0;
-}

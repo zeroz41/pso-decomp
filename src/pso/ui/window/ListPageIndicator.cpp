@@ -10,7 +10,7 @@
 #include "pso/ui/font/MenuFontGlyphs.h"
 #include <ginja/TextureState.h>
 #include "pso/ui/window/TWindowCtrl.h"
-#include "pso/quest/GlobalNewDelete.h"
+#include "pso/system/GlobalNewDelete.h"
 #include "pso/ui/window/PageIndicator.h"
 #include "pso/system/ControllerInput.h"
 #include "pso/ui/window/TextBuilder.h"

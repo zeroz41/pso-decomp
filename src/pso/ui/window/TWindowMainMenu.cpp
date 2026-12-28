@@ -30,7 +30,6 @@ struct TWindowSubItem;
 #include "pso/ui/chat/TWindowSubShortMail.h"
 #include "pso/ui/window/TWindowSubStatus.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
-#include "pso/ui/window/HelpWindowToggle.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/ui/charcreate/CharacterAppearance.h"
 #include "pso/ui/window/TWindowSubEquip.h"

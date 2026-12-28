@@ -6,6 +6,9 @@
 #include "pso/network/TLobby.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/render/GinjaTexture.h"
+#include "pso/render/psoLoadTexture.h"
+#include "pso/system/EnemyBmlResource.h"
+#include "pso/boss/dragon/TBoss1Dragon.h"
 
 const char *bm_obj_boss1_common_model_names[] = {
     "dokutu_hunkakou1.nj",
@@ -21,9 +24,22 @@ BmlResourceDescriptor dragon_ground_resource_descriptor = {
     "bm_obj_boss1_common.bml", bm_obj_boss1_common_model_names, bm_obj_boss1_common_motion_names, 6, 0,
 };
 
-extern const char dragon_common_texture_filename[] = "obj_boss1_common.gvm";
-extern const char dragon_common_alternate_bml_filename[] = "bm_obj_boss1_common_a.bml";
-extern const char dragon_common_alternate_texture_filename[] = "obj_boss1_common_a.gvm";
+BmlResource *TObjBoss1Common::model_archive;
+NJS_TEXLIST *TObjBoss1Common::texture_list;
+
+void load_dragon_ground_assets() {
+    switch (TBoss1Dragon::isV2Mode()) {
+    case 0:
+        TObjBoss1Common::model_archive = load_enemy_bml_resource(&dragon_ground_resource_descriptor);
+        TObjBoss1Common::texture_list = LoadPvmFileTls("obj_boss1_common.gvm");
+        break;
+    case 1:
+        TObjBoss1Common::model_archive =
+            load_enemy_bml_resource_named(&dragon_ground_resource_descriptor, "bm_obj_boss1_common_a.bml");
+        TObjBoss1Common::texture_list = LoadPvmFileTls("obj_boss1_common_a.gvm");
+        break;
+    }
+}
 
 void TObjBoss1Common::free_resources() {
     if (texture_list != NULL) {

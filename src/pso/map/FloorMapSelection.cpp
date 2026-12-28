@@ -8,205 +8,257 @@
 #include "pso/object/base/TObjAction.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/system/GameModeQueries.h"
-#include "pso/ui/hud/SplitScreenQuery.h"
 #include "pso/system/MainPhase.h"
+#include "pso/system/memory.h"
+#include "pso/map/FloorPopulation.h"
+#include "pso/map/MapSetArchive.h"
+#include "pso/network/FloorEventCommand.h"
+#include "pso/system/ResourceFile.h"
+#include "pso/network/protocol/protocol_types.h"
+#include "pso/map/FloorWaveEvents.h"
+#include "pso/object/base/TObjMotion.h"
+#include "pso/map/FloorLifecycleTables.h"
+#include "pso/ui/frontend/TAdStorySelectGC.h"
+#include "pso/system/THeap.h"
+#include "pso/network/TLobby.h"
+#include "pso/map/AreaEventSet.h"
+#include "pso/quest/TQuestVmDownLoadServer.h"
+#include "pso/system/scene/TScene.h"
+#include "ArrayCount.h"
+#include "pso/system/task/TObject.h"
+#include "pso/system/byteswap.h"
+#include "pso/system/MallocLoadFilePrc.h"
+#include "pso/ui/TLevelSelect.h"
+#include "pso/network/client_id.h"
+#include "pso/map/TSetManager.h"
+#include "pso/object/base/EntityId.h"
+#include "pso/system/Difficulty.h"
 
 FloorMapSelection floor_map_registry[FLOOR_COUNT];
 
-// File names of the floor maps: the per-floor map name lists (pointed to by the tables in
-// FloorWaveEvents.cpp).
-extern const char floor_map_name_city00[] = "map_city00";
-extern const char floor_map_name_city00_00[] = "map_city00_00";
-extern const char floor_map_name_forest01[] = "map_forest01";
-extern const char floor_map_name_forest02[] = "map_forest02";
-extern const char floor_map_name_cave01[] = "map_cave01";
-extern const char floor_map_name_cave01_00[] = "map_cave01_00";
-extern const char floor_map_name_cave01_01[] = "map_cave01_01";
-extern const char floor_map_name_cave01_02[] = "map_cave01_02";
-extern const char floor_map_name_cave01_03[] = "map_cave01_03";
-extern const char floor_map_name_cave01_04[] = "map_cave01_04";
-extern const char floor_map_name_cave01_05[] = "map_cave01_05";
-extern const char floor_map_name_cave02[] = "map_cave02";
-extern const char floor_map_name_cave02_00[] = "map_cave02_00";
-extern const char floor_map_name_cave02_01[] = "map_cave02_01";
-extern const char floor_map_name_cave02_02[] = "map_cave02_02";
-extern const char floor_map_name_cave02_03[] = "map_cave02_03";
-extern const char floor_map_name_cave02_04[] = "map_cave02_04";
-extern const char floor_map_name_cave03[] = "map_cave03";
-extern const char floor_map_name_cave03_00[] = "map_cave03_00";
-extern const char floor_map_name_cave03_01[] = "map_cave03_01";
-extern const char floor_map_name_cave03_02[] = "map_cave03_02";
-extern const char floor_map_name_cave03_03[] = "map_cave03_03";
-extern const char floor_map_name_cave03_04[] = "map_cave03_04";
-extern const char floor_map_name_cave03_05[] = "map_cave03_05";
-extern const char floor_map_name_machine01[] = "map_machine01";
-extern const char floor_map_name_machine01_00[] = "map_machine01_00";
-extern const char floor_map_name_machine01_01[] = "map_machine01_01";
-extern const char floor_map_name_machine01_02[] = "map_machine01_02";
-extern const char floor_map_name_machine01_03[] = "map_machine01_03";
-extern const char floor_map_name_machine01_04[] = "map_machine01_04";
-extern const char floor_map_name_machine01_05[] = "map_machine01_05";
-extern const char floor_map_name_machine02[] = "map_machine02";
-extern const char floor_map_name_machine02_00[] = "map_machine02_00";
-extern const char floor_map_name_machine02_01[] = "map_machine02_01";
-extern const char floor_map_name_machine02_02[] = "map_machine02_02";
-extern const char floor_map_name_machine02_03[] = "map_machine02_03";
-extern const char floor_map_name_machine02_04[] = "map_machine02_04";
-extern const char floor_map_name_machine02_05[] = "map_machine02_05";
-extern const char floor_map_name_ancient01[] = "map_ancient01";
-extern const char floor_map_name_ancient01_00[] = "map_ancient01_00";
-extern const char floor_map_name_ancient01_01[] = "map_ancient01_01";
-extern const char floor_map_name_ancient01_02[] = "map_ancient01_02";
-extern const char floor_map_name_ancient01_03[] = "map_ancient01_03";
-extern const char floor_map_name_ancient01_04[] = "map_ancient01_04";
-extern const char floor_map_name_ancient02[] = "map_ancient02";
-extern const char floor_map_name_ancient02_00[] = "map_ancient02_00";
-extern const char floor_map_name_ancient02_01[] = "map_ancient02_01";
-extern const char floor_map_name_ancient02_02[] = "map_ancient02_02";
-extern const char floor_map_name_ancient02_03[] = "map_ancient02_03";
-extern const char floor_map_name_ancient02_04[] = "map_ancient02_04";
-extern const char floor_map_name_ancient03[] = "map_ancient03";
-extern const char floor_map_name_ancient03_00[] = "map_ancient03_00";
-extern const char floor_map_name_ancient03_01[] = "map_ancient03_01";
-extern const char floor_map_name_ancient03_02[] = "map_ancient03_02";
-extern const char floor_map_name_ancient03_03[] = "map_ancient03_03";
-extern const char floor_map_name_ancient03_04[] = "map_ancient03_04";
-extern const char floor_map_name_boss01[] = "map_boss01";
-extern const char floor_map_name_boss02[] = "map_boss02";
-extern const char floor_map_name_boss03[] = "map_boss03";
-extern const char floor_map_name_darkfalz00[] = "map_darkfalz00";
-extern const char floor_map_name_lobby_01[] = "map_lobby_01";
-extern const char floor_map_name_lobby_02[] = "map_lobby_02";
-extern const char floor_map_name_lobby_03[] = "map_lobby_03";
-extern const char floor_map_name_lobby_04[] = "map_lobby_04";
-extern const char floor_map_name_lobby_05[] = "map_lobby_05";
-extern const char floor_map_name_lobby_06[] = "map_lobby_06";
-extern const char floor_map_name_lobby_07[] = "map_lobby_07";
-extern const char floor_map_name_lobby_08[] = "map_lobby_08";
-extern const char floor_map_name_lobby_09[] = "map_lobby_09";
-extern const char floor_map_name_lobby_10[] = "map_lobby_10";
-extern const char floor_map_name_lobby_red_be00[] = "map_lobby_red_be00";
-extern const char floor_map_name_lobby_yellow_be00[] = "map_lobby_yellow_be00";
-extern const char floor_map_name_lobby_green_be00[] = "map_lobby_green_be00";
-extern const char floor_map_name_soccer11[] = "map_soccer11";
-extern const char floor_map_name_soccer12[] = "map_soccer12";
-extern const char floor_map_name_vs01[] = "map_vs01";
-extern const char floor_map_name_vs01_00[] = "map_vs01_00";
-extern const char floor_map_name_vs01_01[] = "map_vs01_01";
-extern const char floor_map_name_vs01_02[] = "map_vs01_02";
-extern const char floor_map_name_vs02[] = "map_vs02";
-extern const char floor_map_name_vs02_00[] = "map_vs02_00";
-extern const char floor_map_name_vs02_01[] = "map_vs02_01";
-extern const char floor_map_name_vs02_02[] = "map_vs02_02";
-extern const char floor_map_name_labo00[] = "map_labo00";
-extern const char floor_map_name_labo00_00[] = "map_labo00_00";
-extern const char floor_map_name_space01[] = "map_space01";
-extern const char floor_map_name_space01_00[] = "map_space01_00";
-extern const char floor_map_name_space01_01[] = "map_space01_01";
-extern const char floor_map_name_space01_02[] = "map_space01_02";
-extern const char floor_map_name_space02[] = "map_space02";
-extern const char floor_map_name_space02_00[] = "map_space02_00";
-extern const char floor_map_name_space02_01[] = "map_space02_01";
-extern const char floor_map_name_space02_02[] = "map_space02_02";
-extern const char floor_map_name_ruins01[] = "map_ruins01";
-extern const char floor_map_name_ruins01_00[] = "map_ruins01_00";
-extern const char floor_map_name_ruins01_01[] = "map_ruins01_01";
-extern const char floor_map_name_ruins01_02[] = "map_ruins01_02";
-extern const char floor_map_name_ruins02[] = "map_ruins02";
-extern const char floor_map_name_ruins02_00[] = "map_ruins02_00";
-extern const char floor_map_name_ruins02_01[] = "map_ruins02_01";
-extern const char floor_map_name_ruins02_02[] = "map_ruins02_02";
-extern const char floor_map_name_jungle01[] = "map_jungle01";
-extern const char floor_map_name_jungle01_00[] = "map_jungle01_00";
-extern const char floor_map_name_jungle02[] = "map_jungle02";
-extern const char floor_map_name_jungle02_00[] = "map_jungle02_00";
-extern const char floor_map_name_jungle03[] = "map_jungle03";
-extern const char floor_map_name_jungle03_00[] = "map_jungle03_00";
-extern const char floor_map_name_jungle04[] = "map_jungle04";
-extern const char floor_map_name_jungle04_00[] = "map_jungle04_00";
-extern const char floor_map_name_jungle04_01[] = "map_jungle04_01";
-extern const char floor_map_name_jungle04_02[] = "map_jungle04_02";
-extern const char floor_map_name_jungle05[] = "map_jungle05";
-extern const char floor_map_name_jungle05_00[] = "map_jungle05_00";
-extern const char floor_map_name_jungle06[] = "map_jungle06";
-extern const char floor_map_name_jungle06_00[] = "map_jungle06_00";
-extern const char floor_map_name_jungle07[] = "map_jungle07";
-extern const char floor_map_name_jungle07_00[] = "map_jungle07_00";
-extern const char floor_map_name_jungle07_01[] = "map_jungle07_01";
-extern const char floor_map_name_jungle07_02[] = "map_jungle07_02";
-extern const char floor_map_name_jungle07_03[] = "map_jungle07_03";
-extern const char floor_map_name_jungle07_04[] = "map_jungle07_04";
-extern const char floor_map_name_seabed01[] = "map_seabed01";
-extern const char floor_map_name_seabed01_00[] = "map_seabed01_00";
-extern const char floor_map_name_seabed01_01[] = "map_seabed01_01";
-extern const char floor_map_name_seabed01_02[] = "map_seabed01_02";
-extern const char floor_map_name_seabed02[] = "map_seabed02";
-extern const char floor_map_name_seabed02_00[] = "map_seabed02_00";
-extern const char floor_map_name_seabed02_01[] = "map_seabed02_01";
-extern const char floor_map_name_seabed02_02[] = "map_seabed02_02";
-extern const char floor_map_name_boss05[] = "map_boss05";
-extern const char floor_map_name_boss06[] = "map_boss06";
-extern const char floor_map_name_boss07[] = "map_boss07";
-extern const char floor_map_name_boss08[] = "map_boss08";
-extern const char floor_map_name_acity00[] = "map_acity00";
-extern const char floor_map_name_acity00_00[] = "map_acity00_00";
-extern const char floor_map_name_aforest01[] = "map_aforest01";
-extern const char floor_map_name_aforest02[] = "map_aforest02";
-extern const char floor_map_name_acave01[] = "map_acave01";
-extern const char floor_map_name_acave01_00[] = "map_acave01_00";
-extern const char floor_map_name_acave01_01[] = "map_acave01_01";
-extern const char floor_map_name_acave01_02[] = "map_acave01_02";
-extern const char floor_map_name_acave01_03[] = "map_acave01_03";
-extern const char floor_map_name_acave01_04[] = "map_acave01_04";
-extern const char floor_map_name_acave01_05[] = "map_acave01_05";
-extern const char floor_map_name_acave02[] = "map_acave02";
-extern const char floor_map_name_acave02_00[] = "map_acave02_00";
-extern const char floor_map_name_acave02_01[] = "map_acave02_01";
-extern const char floor_map_name_acave02_02[] = "map_acave02_02";
-extern const char floor_map_name_acave02_03[] = "map_acave02_03";
-extern const char floor_map_name_acave02_04[] = "map_acave02_04";
-extern const char floor_map_name_acave03[] = "map_acave03";
-extern const char floor_map_name_acave03_00[] = "map_acave03_00";
-extern const char floor_map_name_acave03_01[] = "map_acave03_01";
-extern const char floor_map_name_acave03_02[] = "map_acave03_02";
-extern const char floor_map_name_acave03_03[] = "map_acave03_03";
-extern const char floor_map_name_acave03_04[] = "map_acave03_04";
-extern const char floor_map_name_acave03_05[] = "map_acave03_05";
-extern const char floor_map_name_amachine01[] = "map_amachine01";
-extern const char floor_map_name_amachine01_00[] = "map_amachine01_00";
-extern const char floor_map_name_amachine01_01[] = "map_amachine01_01";
-extern const char floor_map_name_amachine01_02[] = "map_amachine01_02";
-extern const char floor_map_name_amachine01_03[] = "map_amachine01_03";
-extern const char floor_map_name_amachine01_04[] = "map_amachine01_04";
-extern const char floor_map_name_amachine01_05[] = "map_amachine01_05";
-extern const char floor_map_name_amachine02[] = "map_amachine02";
-extern const char floor_map_name_amachine02_00[] = "map_amachine02_00";
-extern const char floor_map_name_amachine02_01[] = "map_amachine02_01";
-extern const char floor_map_name_amachine02_02[] = "map_amachine02_02";
-extern const char floor_map_name_amachine02_03[] = "map_amachine02_03";
-extern const char floor_map_name_amachine02_04[] = "map_amachine02_04";
-extern const char floor_map_name_amachine02_05[] = "map_amachine02_05";
-extern const char floor_map_name_aancient01[] = "map_aancient01";
-extern const char floor_map_name_aancient01_00[] = "map_aancient01_00";
-extern const char floor_map_name_aancient01_01[] = "map_aancient01_01";
-extern const char floor_map_name_aancient01_02[] = "map_aancient01_02";
-extern const char floor_map_name_aancient01_03[] = "map_aancient01_03";
-extern const char floor_map_name_aancient01_04[] = "map_aancient01_04";
-extern const char floor_map_name_aancient02[] = "map_aancient02";
-extern const char floor_map_name_aancient02_00[] = "map_aancient02_00";
-extern const char floor_map_name_aancient02_01[] = "map_aancient02_01";
-extern const char floor_map_name_aancient02_02[] = "map_aancient02_02";
-extern const char floor_map_name_aancient02_03[] = "map_aancient02_03";
-extern const char floor_map_name_aancient02_04[] = "map_aancient02_04";
-extern const char floor_map_name_aancient03[] = "map_aancient03";
-extern const char floor_map_name_aancient03_00[] = "map_aancient03_00";
-extern const char floor_map_name_aancient03_01[] = "map_aancient03_01";
-extern const char floor_map_name_aancient03_02[] = "map_aancient03_02";
-extern const char floor_map_name_aancient03_03[] = "map_aancient03_03";
-extern const char floor_map_name_aancient03_04[] = "map_aancient03_04";
-extern const char floor_map_name_aboss01[] = "map_aboss01";
-extern const char floor_map_name_aboss02[] = "map_aboss02";
-extern const char floor_map_name_aboss03[] = "map_aboss03";
+// The map files of each area: per variation the terrain name and the object set name.
+extern "C" {
+FloorSceneFiles floor_map_set_city00[1] = { { "map_city00", "map_city00_00" } };
+FloorSceneFiles floor_map_set_forest01[1] = { { "map_forest01", "map_forest01" } };
+FloorSceneFiles floor_map_set_forest02[1] = { { "map_forest02", "map_forest02" } };
+FloorSceneFiles floor_map_set_cave01[6] = { { "map_cave01", "map_cave01_00" }, { "map_cave01", "map_cave01_01" },
+                                            { "map_cave01", "map_cave01_02" }, { "map_cave01", "map_cave01_03" },
+                                            { "map_cave01", "map_cave01_04" }, { "map_cave01", "map_cave01_05" } };
+FloorSceneFiles floor_map_set_cave02[5] = { { "map_cave02", "map_cave02_00" },
+                                            { "map_cave02", "map_cave02_01" },
+                                            { "map_cave02", "map_cave02_02" },
+                                            { "map_cave02", "map_cave02_03" },
+                                            { "map_cave02", "map_cave02_04" } };
+FloorSceneFiles floor_map_set_cave03[6] = { { "map_cave03", "map_cave03_00" }, { "map_cave03", "map_cave03_01" },
+                                            { "map_cave03", "map_cave03_02" }, { "map_cave03", "map_cave03_03" },
+                                            { "map_cave03", "map_cave03_04" }, { "map_cave03", "map_cave03_05" } };
+FloorSceneFiles floor_map_set_machine01[6] = {
+    { "map_machine01", "map_machine01_00" }, { "map_machine01", "map_machine01_01" },
+    { "map_machine01", "map_machine01_02" }, { "map_machine01", "map_machine01_03" },
+    { "map_machine01", "map_machine01_04" }, { "map_machine01", "map_machine01_05" }
+};
+FloorSceneFiles floor_map_set_machine02[6] = {
+    { "map_machine02", "map_machine02_00" }, { "map_machine02", "map_machine02_01" },
+    { "map_machine02", "map_machine02_02" }, { "map_machine02", "map_machine02_03" },
+    { "map_machine02", "map_machine02_04" }, { "map_machine02", "map_machine02_05" }
+};
+FloorSceneFiles floor_map_set_ancient01[5] = { { "map_ancient01", "map_ancient01_00" },
+                                               { "map_ancient01", "map_ancient01_01" },
+                                               { "map_ancient01", "map_ancient01_02" },
+                                               { "map_ancient01", "map_ancient01_03" },
+                                               { "map_ancient01", "map_ancient01_04" } };
+FloorSceneFiles floor_map_set_ancient02[5] = { { "map_ancient02", "map_ancient02_00" },
+                                               { "map_ancient02", "map_ancient02_01" },
+                                               { "map_ancient02", "map_ancient02_02" },
+                                               { "map_ancient02", "map_ancient02_03" },
+                                               { "map_ancient02", "map_ancient02_04" } };
+FloorSceneFiles floor_map_set_ancient03[5] = { { "map_ancient03", "map_ancient03_00" },
+                                               { "map_ancient03", "map_ancient03_01" },
+                                               { "map_ancient03", "map_ancient03_02" },
+                                               { "map_ancient03", "map_ancient03_03" },
+                                               { "map_ancient03", "map_ancient03_04" } };
+FloorSceneFiles floor_map_set_boss01[1] = { { "map_boss01", "map_boss01" } };
+FloorSceneFiles floor_map_set_boss02[1] = { { "map_boss02", "map_boss02" } };
+FloorSceneFiles floor_map_set_boss03[1] = { { "map_boss03", "map_boss03" } };
+FloorSceneFiles floor_map_set_darkfalz00[1] = { { "map_darkfalz00", "map_darkfalz00" } };
+FloorSceneFiles floor_map_set_lobby_01[15] = { { "map_lobby_01", "map_lobby_01" },
+                                               { "map_lobby_02", "map_lobby_02" },
+                                               { "map_lobby_03", "map_lobby_03" },
+                                               { "map_lobby_04", "map_lobby_04" },
+                                               { "map_lobby_05", "map_lobby_05" },
+                                               { "map_lobby_06", "map_lobby_06" },
+                                               { "map_lobby_07", "map_lobby_07" },
+                                               { "map_lobby_08", "map_lobby_08" },
+                                               { "map_lobby_09", "map_lobby_09" },
+                                               { "map_lobby_10", "map_lobby_10" },
+                                               { "map_lobby_red_be00", "map_lobby_red_be00" },
+                                               { "map_lobby_yellow_be00", "map_lobby_yellow_be00" },
+                                               { "map_lobby_green_be00", "map_lobby_green_be00" },
+                                               { "map_soccer11", "map_soccer11" },
+                                               { "map_soccer12", "map_soccer12" } };
+FloorSceneFiles floor_map_set_vs01[3] = { { "map_vs01", "map_vs01_00" },
+                                          { "map_vs01", "map_vs01_01" },
+                                          { "map_vs01", "map_vs01_02" } };
+FloorSceneFiles floor_map_set_vs02[3] = { { "map_vs02", "map_vs02_00" },
+                                          { "map_vs02", "map_vs02_01" },
+                                          { "map_vs02", "map_vs02_02" } };
+FloorSceneFiles floor_map_set_labo00[1] = { { "map_labo00", "map_labo00_00" } };
+FloorSceneFiles floor_map_set_space01[3] = { { "map_space01", "map_space01_00" },
+                                             { "map_space01", "map_space01_01" },
+                                             { "map_space01", "map_space01_02" } };
+FloorSceneFiles floor_map_set_space02[3] = { { "map_space02", "map_space02_00" },
+                                             { "map_space02", "map_space02_01" },
+                                             { "map_space02", "map_space02_02" } };
+FloorSceneFiles floor_map_set_ruins01[3] = { { "map_ruins01", "map_ruins01_00" },
+                                             { "map_ruins01", "map_ruins01_01" },
+                                             { "map_ruins01", "map_ruins01_02" } };
+FloorSceneFiles floor_map_set_ruins02[3] = { { "map_ruins02", "map_ruins02_00" },
+                                             { "map_ruins02", "map_ruins02_01" },
+                                             { "map_ruins02", "map_ruins02_02" } };
+FloorSceneFiles floor_map_set_jungle01[1] = { { "map_jungle01", "map_jungle01_00" } };
+FloorSceneFiles floor_map_set_jungle02[1] = { { "map_jungle02", "map_jungle02_00" } };
+FloorSceneFiles floor_map_set_jungle03[1] = { { "map_jungle03", "map_jungle03_00" } };
+FloorSceneFiles floor_map_set_jungle04[3] = { { "map_jungle04", "map_jungle04_00" },
+                                              { "map_jungle04", "map_jungle04_01" },
+                                              { "map_jungle04", "map_jungle04_02" } };
+FloorSceneFiles floor_map_set_jungle05[1] = { { "map_jungle05", "map_jungle05_00" } };
+FloorSceneFiles floor_map_set_jungle06[1] = { { "map_jungle06", "map_jungle06_00" } };
+FloorSceneFiles floor_map_set_jungle07[5] = { { "map_jungle07", "map_jungle07_00" },
+                                              { "map_jungle07", "map_jungle07_01" },
+                                              { "map_jungle07", "map_jungle07_02" },
+                                              { "map_jungle07", "map_jungle07_03" },
+                                              { "map_jungle07", "map_jungle07_04" } };
+FloorSceneFiles floor_map_set_seabed01[3] = { { "map_seabed01", "map_seabed01_00" },
+                                              { "map_seabed01", "map_seabed01_01" },
+                                              { "map_seabed01", "map_seabed01_02" } };
+FloorSceneFiles floor_map_set_seabed02[3] = { { "map_seabed02", "map_seabed02_00" },
+                                              { "map_seabed02", "map_seabed02_01" },
+                                              { "map_seabed02", "map_seabed02_02" } };
+FloorSceneFiles floor_map_set_boss05[1] = { { "map_boss05", "map_boss05" } };
+FloorSceneFiles floor_map_set_boss06[1] = { { "map_boss06", "map_boss06" } };
+FloorSceneFiles floor_map_set_boss07[1] = { { "map_boss07", "map_boss07" } };
+FloorSceneFiles floor_map_set_boss08[1] = { { "map_boss08", "map_boss08" } };
+// {variant list, variant count} per area id: the normal maps.
+FloorSceneEntry normal_floor_scene_table[AREA_COUNT] = {
+    { floor_map_set_city00, ARRAY_COUNT(floor_map_set_city00) },
+    { floor_map_set_forest01, ARRAY_COUNT(floor_map_set_forest01) },
+    { floor_map_set_forest02, ARRAY_COUNT(floor_map_set_forest02) },
+    { floor_map_set_cave01, ARRAY_COUNT(floor_map_set_cave01) },
+    { floor_map_set_cave02, ARRAY_COUNT(floor_map_set_cave02) },
+    { floor_map_set_cave03, ARRAY_COUNT(floor_map_set_cave03) },
+    { floor_map_set_machine01, ARRAY_COUNT(floor_map_set_machine01) },
+    { floor_map_set_machine02, ARRAY_COUNT(floor_map_set_machine02) },
+    { floor_map_set_ancient01, ARRAY_COUNT(floor_map_set_ancient01) },
+    { floor_map_set_ancient02, ARRAY_COUNT(floor_map_set_ancient02) },
+    { floor_map_set_ancient03, ARRAY_COUNT(floor_map_set_ancient03) },
+    { floor_map_set_boss01, ARRAY_COUNT(floor_map_set_boss01) },
+    { floor_map_set_boss02, ARRAY_COUNT(floor_map_set_boss02) },
+    { floor_map_set_boss03, ARRAY_COUNT(floor_map_set_boss03) },
+    { floor_map_set_darkfalz00, ARRAY_COUNT(floor_map_set_darkfalz00) },
+    { floor_map_set_lobby_01, ARRAY_COUNT(floor_map_set_lobby_01) },
+    { floor_map_set_vs01, ARRAY_COUNT(floor_map_set_vs01) },
+    { floor_map_set_vs02, ARRAY_COUNT(floor_map_set_vs02) },
+    { floor_map_set_labo00, ARRAY_COUNT(floor_map_set_labo00) },
+    { floor_map_set_ruins01, ARRAY_COUNT(floor_map_set_ruins01) },
+    { floor_map_set_ruins02, ARRAY_COUNT(floor_map_set_ruins02) },
+    { floor_map_set_space01, ARRAY_COUNT(floor_map_set_space01) },
+    { floor_map_set_space02, ARRAY_COUNT(floor_map_set_space02) },
+    { floor_map_set_jungle01, ARRAY_COUNT(floor_map_set_jungle01) },
+    { floor_map_set_jungle02, ARRAY_COUNT(floor_map_set_jungle02) },
+    { floor_map_set_jungle03, ARRAY_COUNT(floor_map_set_jungle03) },
+    { floor_map_set_jungle04, ARRAY_COUNT(floor_map_set_jungle04) },
+    { floor_map_set_jungle05, ARRAY_COUNT(floor_map_set_jungle05) },
+    { floor_map_set_seabed01, ARRAY_COUNT(floor_map_set_seabed01) },
+    { floor_map_set_seabed02, ARRAY_COUNT(floor_map_set_seabed02) },
+    { floor_map_set_boss05, ARRAY_COUNT(floor_map_set_boss05) },
+    { floor_map_set_boss06, ARRAY_COUNT(floor_map_set_boss06) },
+    { floor_map_set_boss07, ARRAY_COUNT(floor_map_set_boss07) },
+    { floor_map_set_boss08, ARRAY_COUNT(floor_map_set_boss08) },
+    { floor_map_set_jungle06, ARRAY_COUNT(floor_map_set_jungle06) },
+    { floor_map_set_jungle07, ARRAY_COUNT(floor_map_set_jungle07) }
+};
+FloorSceneFiles floor_map_set_acity00[1] = { { "map_acity00", "map_acity00_00" } };
+FloorSceneFiles floor_map_set_aforest01[1] = { { "map_aforest01", "map_aforest01" } };
+FloorSceneFiles floor_map_set_aforest02[1] = { { "map_aforest02", "map_aforest02" } };
+FloorSceneFiles floor_map_set_acave01[6] = { { "map_acave01", "map_acave01_00" }, { "map_acave01", "map_acave01_01" },
+                                             { "map_acave01", "map_acave01_02" }, { "map_acave01", "map_acave01_03" },
+                                             { "map_acave01", "map_acave01_04" }, { "map_acave01", "map_acave01_05" } };
+FloorSceneFiles floor_map_set_acave02[5] = { { "map_acave02", "map_acave02_00" },
+                                             { "map_acave02", "map_acave02_01" },
+                                             { "map_acave02", "map_acave02_02" },
+                                             { "map_acave02", "map_acave02_03" },
+                                             { "map_acave02", "map_acave02_04" } };
+FloorSceneFiles floor_map_set_acave03[6] = { { "map_acave03", "map_acave03_00" }, { "map_acave03", "map_acave03_01" },
+                                             { "map_acave03", "map_acave03_02" }, { "map_acave03", "map_acave03_03" },
+                                             { "map_acave03", "map_acave03_04" }, { "map_acave03", "map_acave03_05" } };
+FloorSceneFiles floor_map_set_amachine01[6] = {
+    { "map_amachine01", "map_amachine01_00" }, { "map_amachine01", "map_amachine01_01" },
+    { "map_amachine01", "map_amachine01_02" }, { "map_amachine01", "map_amachine01_03" },
+    { "map_amachine01", "map_amachine01_04" }, { "map_amachine01", "map_amachine01_05" }
+};
+FloorSceneFiles floor_map_set_amachine02[6] = {
+    { "map_amachine02", "map_amachine02_00" }, { "map_amachine02", "map_amachine02_01" },
+    { "map_amachine02", "map_amachine02_02" }, { "map_amachine02", "map_amachine02_03" },
+    { "map_amachine02", "map_amachine02_04" }, { "map_amachine02", "map_amachine02_05" }
+};
+FloorSceneFiles floor_map_set_aancient01[5] = { { "map_aancient01", "map_aancient01_00" },
+                                                { "map_aancient01", "map_aancient01_01" },
+                                                { "map_aancient01", "map_aancient01_02" },
+                                                { "map_aancient01", "map_aancient01_03" },
+                                                { "map_aancient01", "map_aancient01_04" } };
+FloorSceneFiles floor_map_set_aancient02[5] = { { "map_aancient02", "map_aancient02_00" },
+                                                { "map_aancient02", "map_aancient02_01" },
+                                                { "map_aancient02", "map_aancient02_02" },
+                                                { "map_aancient02", "map_aancient02_03" },
+                                                { "map_aancient02", "map_aancient02_04" } };
+FloorSceneFiles floor_map_set_aancient03[5] = { { "map_aancient03", "map_aancient03_00" },
+                                                { "map_aancient03", "map_aancient03_01" },
+                                                { "map_aancient03", "map_aancient03_02" },
+                                                { "map_aancient03", "map_aancient03_03" },
+                                                { "map_aancient03", "map_aancient03_04" } };
+FloorSceneFiles floor_map_set_aboss01[1] = { { "map_aboss01", "map_aboss01" } };
+FloorSceneFiles floor_map_set_aboss02[1] = { { "map_aboss02", "map_aboss02" } };
+FloorSceneFiles floor_map_set_aboss03[1] = { { "map_aboss03", "map_aboss03" } };
+}
+// The same per area id with the Ultimate maps (is_ult_map).
+FloorSceneEntry ult_floor_scene_table[AREA_COUNT] = {
+    { floor_map_set_acity00, ARRAY_COUNT(floor_map_set_acity00) },
+    { floor_map_set_aforest01, ARRAY_COUNT(floor_map_set_aforest01) },
+    { floor_map_set_aforest02, ARRAY_COUNT(floor_map_set_aforest02) },
+    { floor_map_set_acave01, ARRAY_COUNT(floor_map_set_acave01) },
+    { floor_map_set_acave02, ARRAY_COUNT(floor_map_set_acave02) },
+    { floor_map_set_acave03, ARRAY_COUNT(floor_map_set_acave03) },
+    { floor_map_set_amachine01, ARRAY_COUNT(floor_map_set_amachine01) },
+    { floor_map_set_amachine02, ARRAY_COUNT(floor_map_set_amachine02) },
+    { floor_map_set_aancient01, ARRAY_COUNT(floor_map_set_aancient01) },
+    { floor_map_set_aancient02, ARRAY_COUNT(floor_map_set_aancient02) },
+    { floor_map_set_aancient03, ARRAY_COUNT(floor_map_set_aancient03) },
+    { floor_map_set_aboss01, ARRAY_COUNT(floor_map_set_aboss01) },
+    { floor_map_set_aboss02, ARRAY_COUNT(floor_map_set_aboss02) },
+    { floor_map_set_aboss03, ARRAY_COUNT(floor_map_set_aboss03) },
+    { floor_map_set_darkfalz00, ARRAY_COUNT(floor_map_set_darkfalz00) },
+    { floor_map_set_lobby_01, ARRAY_COUNT(floor_map_set_lobby_01) },
+    { floor_map_set_vs01, ARRAY_COUNT(floor_map_set_vs01) },
+    { floor_map_set_vs02, ARRAY_COUNT(floor_map_set_vs02) },
+    { floor_map_set_labo00, ARRAY_COUNT(floor_map_set_labo00) },
+    { floor_map_set_ruins01, ARRAY_COUNT(floor_map_set_ruins01) },
+    { floor_map_set_ruins02, ARRAY_COUNT(floor_map_set_ruins02) },
+    { floor_map_set_space01, ARRAY_COUNT(floor_map_set_space01) },
+    { floor_map_set_space02, ARRAY_COUNT(floor_map_set_space02) },
+    { floor_map_set_jungle01, ARRAY_COUNT(floor_map_set_jungle01) },
+    { floor_map_set_jungle02, ARRAY_COUNT(floor_map_set_jungle02) },
+    { floor_map_set_jungle03, ARRAY_COUNT(floor_map_set_jungle03) },
+    { floor_map_set_jungle04, ARRAY_COUNT(floor_map_set_jungle04) },
+    { floor_map_set_jungle05, ARRAY_COUNT(floor_map_set_jungle05) },
+    { floor_map_set_seabed01, ARRAY_COUNT(floor_map_set_seabed01) },
+    { floor_map_set_seabed02, ARRAY_COUNT(floor_map_set_seabed02) },
+    { floor_map_set_boss05, ARRAY_COUNT(floor_map_set_boss05) },
+    { floor_map_set_boss06, ARRAY_COUNT(floor_map_set_boss06) },
+    { floor_map_set_boss07, ARRAY_COUNT(floor_map_set_boss07) },
+    { floor_map_set_boss08, ARRAY_COUNT(floor_map_set_boss08) },
+    { floor_map_set_jungle06, ARRAY_COUNT(floor_map_set_jungle06) },
+    { floor_map_set_jungle07, ARRAY_COUNT(floor_map_set_jungle07) }
+};
 
 extern const s32 adventure_map_variation_count_table[AREA_COUNT][2] = {
     { 1, 1 }, { 1, 3 }, { 1, 3 }, { 3, 1 }, { 3, 1 }, { 3, 1 }, { 3, 2 },  { 3, 2 }, { 3, 2 },
@@ -237,6 +289,48 @@ int selected_episode;
 s32 pending_story_episode = EPISODE_NONE;
 // EPISODE_NONE until save_story_select saves one.
 int saved_story_episode = EPISODE_NONE;
+
+FloorSceneFiles *get_floor_scene_table(s32 area) {
+    if (area > AREA_COUNT - 1) {
+        return NULL;
+    }
+    if (is_ult_map()) {
+        return ult_floor_scene_table[area].variants;
+    }
+    return normal_floor_scene_table[area].variants;
+}
+
+s32 lookup_floor_map_selection(s32 floor, FloorMapSelection *selection) {
+    return get_floor_map_selection(floor, selection);
+}
+
+void randomize_offline_maps(void) {
+    randomize_adventure_maps();
+}
+
+void init_city_area_stub(void) {}
+
+void copy_game_variations(u32 *variations, s32 size) {
+    copy_table_entries(variations, size);
+}
+
+s32 is_scene_ready() {
+    s32 status;
+
+    if (get_current_floor_area() != AREA_LOBBY) {
+        return 0;
+    }
+    status = TScene::get_status();
+    if ((status >= 13) && (status < 15)) {
+        return 1;
+    }
+    return 0;
+}
+
+void reset_story_select() {
+    select_episode(EPISODE_1);
+    pending_story_episode = EPISODE_NONE;
+}
 
 void select_episode(s32 episode) {
     selected_episode = episode;

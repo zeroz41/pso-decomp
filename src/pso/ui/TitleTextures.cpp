@@ -16,18 +16,6 @@
 #include "pso/player/PrsTextureLoad.h"
 #include "pso/ui/window/WindowDrawContext.h"
 
-void bind_title_texture_list(void) {
-    set_texlist(&title_texture_list);
-}
-
-NJS_SPRITE *get_record(int index) {
-    return &lobby_record_table[index];
-}
-
-NJS_TEXLIST *get_title_texture_list(void) {
-    return &title_texture_list;
-}
-
 void load_title_texture_resources() {}
 
 void free_title_texture_resources() {}

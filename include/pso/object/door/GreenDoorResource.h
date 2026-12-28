@@ -45,6 +45,4 @@ void load_green_door_resources(void);
 
 void free_green_door_resources();
 
-void break_floor_grass_in_range(TObject *floor_grass, const Vec *pos, const DragonAttackParams *params);
-
 #endif

@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include "pso/system/MainPhase.h"
+#include "pso/system/MainPhaseState.h"
 
 void run_end_of_render_tasks(void);
 
@@ -43,5 +44,7 @@ void shutdown_and_reset_system(void);
 extern s32 memcard_access_active;
 
 void run_tasks();
+
+s32 is_game_scene_phase(MainPhaseState *state);
 
 #endif

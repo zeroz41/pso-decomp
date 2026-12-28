@@ -105,6 +105,8 @@ LAYOUT_ASSERT(THunterGuildSeqOnline_Server_size, sizeof(THunterGuildSeqOnline_Se
 // The live counter of each side; set by its ctor, cleared by its dtor.
 extern THunterGuildSeqOnline_Server *hunter_guild_seq_online_server_instance;
 extern THunterGuildSeqOnline_Client *hunter_guild_seq_online_client_instance;
+// The state of the online guild counter's client sequence, or -1 when there is none.
+s32 get_online_client_state(void);
 extern s32 quest_download_active;
 // Per-player slot flags, set by each class's ctor and cleared by its dtor.
 extern s32 hunter_guild_online_server_instance_table[4];
