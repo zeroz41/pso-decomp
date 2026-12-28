@@ -71,12 +71,8 @@ inline int TObjPlayer::has_lobby_pose_hold() {
     return (this->state_flags & STATE_FLAG_LOBBY_POSE_HOLD) != 0;
 }
 
-inline G_IntraMapWarp_6x55 &G_IntraMapWarp_6x55::operator=(G_IntraMapWarp_6x55 &src) {
-    G_ClientIDHeader::operator=(src);
-    angle_y = src.angle_y;
-    __memcpy(&from_pos, &src.from_pos, sizeof(Vec));
-    __memcpy(&pos, &src.pos, sizeof(Vec));
-    return *this;
+inline s32 TObjPlayer::test_action_mask(s32 bits) {
+    return (u8)((mode_mask & bits) != 0);
 }
 
 inline short TObjPlayer::get_stand_up_action() {

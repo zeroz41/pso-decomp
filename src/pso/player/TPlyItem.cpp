@@ -963,11 +963,6 @@ void start_placement_search(TPutPosCtrl *queue, Vec *pos, TObjBase *source) {
     queue->increment_count();
 }
 
-PlacementSlot &PlacementSlot::operator=(const PlacementSlot &other) {
-    state = other.state;
-    return *this;
-}
-
 void TPutItemCtrl::add_drops(Vec *position, TObjPlayer *owner, PendingItemDrop *drops, s32 count) {
     s32 i;
     PlacementSlot *slot;

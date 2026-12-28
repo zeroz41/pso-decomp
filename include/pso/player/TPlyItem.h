@@ -19,7 +19,6 @@ class TObjBase;
 struct PlacementSlot {
     s32 state;
     PlacementSlot();
-    PlacementSlot &operator=(const PlacementSlot &other);
     void reserve();
     s32 is_free();
 
@@ -32,16 +31,15 @@ struct PlacementSlot {
     void clear();
 };
 
-struct PlacementPosition {
-    PlacementSlot head;
+// A slot and the position its search found.
+struct PlacementPosition : PlacementSlot {
     Vec pos;
     PlacementPosition();
     void set_position(const Vec *v);
 };
 
-// A pending drop: the inventory item ID it came from (-1 for meseta) and the item.
-struct PendingItemDrop {
-    PlacementSlot head;
+// A slot and its pending drop: the inventory item ID it came from (-1 for meseta) and the item.
+struct PendingItemDrop : PlacementSlot {
     s32 source_id;
     TItemData item;
     PendingItemDrop();
@@ -140,7 +138,6 @@ struct InventorySortEntry {
     TItem *val;
     InventorySortEntry();
     void set_key(TItem *item);
-    // Non-const source: the original reloads other.val after storing key.
 };
 
 // The 8-byte list TPlyItem::sort_items allocates with new and frees with

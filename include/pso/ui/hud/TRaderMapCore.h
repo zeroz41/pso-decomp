@@ -126,8 +126,7 @@ struct TRaderMapCore : public TObjBase {
     void reset_marker_scale();
     static s32 block_region_by_id(s16 id);
     static s32 reveal_region_by_id(s16 id);
-    void set_marker_shown(s32 slot, s32 shown);
-    void set_target_flag();
+    void set_target_marker_shown(s32 slot, s32 shown);
     void draw_player_markers();
     void setup_overhead_projection(NJS_CAMERA *view);
     void begin_map_view(radar_view_mode_id mode);

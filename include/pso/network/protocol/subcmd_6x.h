@@ -787,7 +787,6 @@ struct G_IntraMapWarp_6x55 : G_ClientIDHeader {
     void init();
     void bswap();
     void send();
-    G_IntraMapWarp_6x55 &operator=(G_IntraMapWarp_6x55 &src);
 };
 
 LAYOUT_ASSERT(G_IntraMapWarp_6x55_size, sizeof(G_IntraMapWarp_6x55) == 0x20);

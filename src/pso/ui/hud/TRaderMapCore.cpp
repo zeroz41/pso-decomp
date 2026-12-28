@@ -374,7 +374,7 @@ void TRaderMapCore::advance_scroll() {
 #pragma fp_contract reset
 
 // The view_flags bit update_target sets while get_map_direction_option holds for the
-// target's entity id. A const object, not a literal: update_target and set_target_flag load it (lwz).
+// target's entity id.
 static const u32 radar_view_target_flag = 1;
 
 void TRaderMapCore::update_target() {
@@ -903,20 +903,15 @@ void TRaderMapCore::gather_player_markers() {
     }
 }
 
-// Dead-stripped from the DOL: no code of it survives, only its literals 10.0f and -10.0f,
-// pooled in that order between the target-flag constant and gather_player_markers'
-// 15.4f. gather_player_markers lifts a shown player's marker to 10.0f; this reconstruction drops
-// a hidden one below the map. Name inferred.
-void TRaderMapCore::set_marker_shown(s32 slot, s32 shown) {
-    player_marker_records[slot].position.y = shown ? 10.0f : -10.0f;
-}
-
-// Dead-stripped from the DOL. The target-flag constant is a static const, emitted where its first user is compiled,
-// and it sits between reveal_region_by_id's -1.0f and set_marker_shown's 10.0f:
-// update_target is compiled much later, so a function compiled here read it first.
-// This reconstruction sets the bit as update_target does. Name inferred.
-void TRaderMapCore::set_target_flag() {
+// Dead-stripped from the DOL: no code of it survives, only the target-flag constant (a static const,
+// emitted where its first user is compiled) and the literals 10.0f and -10.0f, pooled together in
+// that order between reveal_region_by_id's -1.0f and gather_player_markers' 15.4f. update_target
+// is compiled much later, so one function compiled here named all three. This reconstruction sets
+// the bit as update_target does and lifts a shown player's marker to 10.0f as gather_player_markers
+// does, dropping a hidden one below the map. Name inferred.
+void TRaderMapCore::set_target_marker_shown(s32 slot, s32 shown) {
     view_flags |= radar_view_target_flag;
+    player_marker_records[slot].position.y = shown ? 10.0f : -10.0f;
 }
 
 void TRaderMapCore::update_radar_auto_discovery(s32 unused, Vec *pos) {
