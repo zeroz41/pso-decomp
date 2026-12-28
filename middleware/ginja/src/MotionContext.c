@@ -78,8 +78,6 @@ s32 blend_motion_poses(NJS_OBJECT *node, f32 *pos, s32 *ang, f32 *scl, f32 *quat
 }
 #pragma pop
 
-#pragma push
-#pragma opt_common_subs off
 // Applies node's blended pose (bind_motion_blend_channels) to the current
 // matrix.
 void apply_motion_node_transform(NJS_OBJECT *node) {
@@ -148,7 +146,6 @@ void select_motion_sampler(const NJS_MOTION *motion, f32 frame) {
     }
     current_motion_context->sample_value_keys = motion_key_sampler_table[0];
 }
-#pragma pop
 
 void select_motion_context(s32 index) {
     current_motion_context = &motion_contexts[index];

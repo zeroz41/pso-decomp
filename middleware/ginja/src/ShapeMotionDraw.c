@@ -11,9 +11,6 @@
 
 ShapeMotionContext *current_shape_motion_context;
 
-#pragma push
-#pragma opt_common_subs off
-
 void draw_shape_motion_tree(NJS_OBJECT *model, NJS_MOTION *motion, NJS_MOTION *shape, f32 frame, ModelDrawCallback draw_model) {
     ModelDrawContext *p = model_draw_context;
     bind_motion_context(motion, frame);
@@ -59,8 +56,6 @@ void draw_shape_motion_node_tree(NJS_OBJECT *node) {
     } while (node != NULL);
 }
 
-#pragma push
-#pragma opt_common_subs on
 // Stores in *dst the vertex list src blended by the current row's vertex and
 // normal keys, or src itself when the row has neither.
 void sample_shape_vertices(void **src, void **dst) {
@@ -98,8 +93,6 @@ void sample_shape_vertices(void **src, void **dst) {
     }
     *dst = *src;
 }
-
-#pragma pop
 
 #pragma push
 #pragma use_lmw_stmw off
@@ -242,7 +235,6 @@ void set_shape_motion_row_stride(s32 channels) {
     current_shape_motion_context->key_counts = (u32 *)(row + current_shape_motion_context->key_list_size);
     current_shape_motion_context->channel = 0;
 }
-#pragma pop
 
 // Moves to the next node's row.
 void advance_shape_motion_row(void) {

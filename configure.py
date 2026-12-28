@@ -892,9 +892,10 @@ cflags_musyx = _switch(cflags_pso, "-O4,p", "-inline off", "-str reuse", "-sdata
 # Unlike the game code, they keep writable string literals (-str reuse) and the default -sdata 8.
 cflags_middleware = _switch(cflags_pso, "-O4,p", "-inline off", "-str reuse", drop=("-sdata", "-sdata2", "-sym"))
 # CRI built its libraries with -inline auto (the RE4 decomp builds every CRI file with it).
-cflags_cri = _switch(cflags_middleware, "-inline auto")
+# Their string literals are read-only: .sdata2 and .rodata.
+cflags_cri = _switch(cflags_middleware, "-inline auto", "-str reuse,readonly")
 cflags_ginja = _switch(cflags_middleware, "-O3,p", "-opt nopeephole", "-inline on")
-cflags_mcfs = _switch(cflags_middleware, "-inline on")
+cflags_mcfs = _switch(cflags_middleware, "-inline on", "-str reuse,readonly")
 cflags_ask = _switch(cflags_middleware, "-inline on", "-str reuse,readonly")
 cflags_avetcp = _switch(cflags_middleware, "-inline on,level=3")
 MIDDLEWARE: List[Tuple[str, int, str, List[str], Dict[str, Dict[str, Any]]]] = [
@@ -902,27 +903,7 @@ MIDDLEWARE: List[Tuple[str, int, str, List[str], Dict[str, Dict[str, Any]]]] = [
     ("musyx", 0x803A3858, "GC/1.2.5n", _switch(cflags_musyx, "-opt nocse"), {}),
     ("musyx_hw", 0x803BAC70, "GC/1.2.5n", _switch(cflags_musyx, "-inline auto"), {}),
     # CRI ADX, LSC, SJ, MFCI and GCRNA ("Build:Jun 13 2002").
-    ("cri", 0x803BFE50, "GC/2.6", cflags_cri, {
-        # These files pool their string literals (-str reuse,readonly).
-        "adx/Adxf.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
-        "cvfs/CvFs.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
-        "cvfs/Gcci.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
-        "svm/CriSvm.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
-        # -str reuse,readonly: the TU's 17 string literals sit in .rodata 0x8047DF90-0x8047E220.
-        "mfci/Mfci.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
-        "lsc/LscInit.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
-        # Their strings (chunk tags, error messages, the build string) are read-only data: .sdata2 and .rodata.
-        "adx/AdxAiff.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
-        "adx/AdxAu.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
-        "adx/AdxBsc.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
-        "adx/AdxSpsd.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
-        "adx/AdxtInit.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
-        "adx/AdxEncoder.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
-        "adx/AdxTalk.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
-        "adx/AdxtStart.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
-        "adx/AdxtServer.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
-        "adx/AdxManager.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
-    }),
+    ("cri", 0x803BFE50, "GC/2.6", cflags_cri, {}),
     # Sega's Ginja model library, built with -inline on.
     ("ginja", 0x803D6214, "GC/2.6", cflags_ginja, {
         # deferred: its named .sdata2 constants (0x805E0E18-0x805E0E3C), defined after the one function,
@@ -948,8 +929,7 @@ MIDDLEWARE: List[Tuple[str, int, str, List[str], Dict[str, Dict[str, Any]]]] = [
     ("mcfs", 0x803F18B8, "GC/1.2.5", cflags_mcfs, {
         # Its loops keep base + index offsets instead of walking pointers
         # (0x803F2F1C, 0x803F31D8); the rest of the file is the same either way.
-        # -str reuse,readonly: the version banner and sprintf format strings sit in .rodata.
-        "McFsGc.cpp": {"cflags": _switch(cflags_mcfs, "-opt nostrength", "-str reuse,readonly")},
+        "McFsGc.cpp": {"cflags": _switch(cflags_mcfs, "-opt nostrength")},
     }),
     # ntInf ("Ver 1.17.00 Build:Jul 9 2002"). GC/1.3: its buffer pointers sit on 32-byte boundaries
     # (.sbss 0x805D79C0, 0x805D79E0) and the two entry points taking the caller's buffer 32-align their

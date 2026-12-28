@@ -99,8 +99,6 @@ inline void adxt_stat_playend(AdxtPlayer *adxt) {
     }
 }
 // One server step of a handle, by its state.
-#pragma push
-#pragma opt_common_subs off
 void adxt_exec_handle(AdxtPlayer *adxt) {
     s8 stat = adxt->stat;
     if (stat == 3) {
@@ -121,7 +119,6 @@ void adxt_exec_handle(AdxtPlayer *adxt) {
         adxt->stat = 6;
     }
 }
-#pragma pop
 
 
 

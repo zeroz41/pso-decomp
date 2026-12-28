@@ -1454,21 +1454,17 @@ s32 calc_ask_entry_cost(const AskEntryNode *a, const AskEntryNode *b) {
 }
 
 
-#pragma push
-#pragma opt_common_subs off
 void reset_slot_chain_timers(s32 pos) {
     AskEntryNode *n;
     const AskItemNode *l;
     AskSlot *t = &ask_slot_chain_table[pos];
     for (n = t->head; n != NULL; n = n->next) {
         n->base = 0;
-        l = n->prefix.source;
-        if (l != NULL && l->a == 0x19 && l->off == 0) {
+        if ((l = n->prefix.source) != NULL && l->a == 0x19 && l->off == 0) {
             n->base = 10;
         }
     }
 }
-#pragma pop
 
 inline AskEntryNode *slot_chain_head(s32 i) {
     return ask_slot_chain_table[i].head;
@@ -1522,9 +1518,6 @@ s32 compute_entry_cost(AskEntryNode *e, s32 idx, s32 max) {
     return 0;
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 inline s32 has_special_source(AskEntryNode *e) {
     if (e->prefix.source != NULL && (e->prefix.source->a == 0x28 || e->prefix.source->a == 0x29)) {
         return 1;
@@ -1538,8 +1531,7 @@ inline void rescore_next_entries(AskEntryNode *best, s32 idx, s32 max) {
     if (best->prefix.a == 0xFF || idx + n >= max) {
         return;
     }
-    q = ask_slot_chain_table[idx + n].head;
-    if (q == NULL) {
+    if ((q = ask_slot_chain_table[idx + n].head) == NULL) {
         return;
     }
     for (; q != NULL; q = q->next) {
@@ -1576,7 +1568,6 @@ s32 select_best_slot_entry(s32 idx, s32 max, s32 want) {
     rescore_next_entries(best, idx, max);
     return best->prefix.off;
 }
-#pragma pop
 
 s32 ask_char_is_closing_mark(u8 ch) {
     return romaji_kana_char_class_table[ch] & 0x20;

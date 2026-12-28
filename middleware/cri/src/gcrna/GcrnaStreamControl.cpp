@@ -13,8 +13,6 @@
 #include <dolphin/os/OSTime.h>
 #include <cri/gcrna/GcrnaError.h>
 #include <dolphin/os/OSAlloc.h>
-#pragma readonly_strings on
-
 #pragma push
 #pragma auto_inline off
 void gcrna_interrupt_lock_leave(void) {

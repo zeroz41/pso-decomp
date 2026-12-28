@@ -1,9 +1,6 @@
 #include <ginja/GinjaView.h>
 #include "types.h"
 
-#pragma push
-#pragma opt_common_subs off
-
 void update_projection_params(const ScreenProjection *view) {
     f32 center_y, center_x, distance;
     screen_projection.distance = distance = view->distance;
@@ -18,4 +15,3 @@ void update_projection_params(const ScreenProjection *view) {
     camera_clip_parameters[4] = camera_clip_parameters[9] - center_y;
     camera_clip_parameters[5] = camera_clip_parameters[7] - center_y;
 }
-#pragma pop
