@@ -360,7 +360,7 @@ void TObjSoccer::render() {
     matrix_mult_vec(0, &dir, &dir);
     pop_matrices(1);
     saved_model_render_flags = model_render_flags;
-    copy_argb(&saved_model_draw_color, &model_material_color);
+    saved_model_draw_color = model_material_color;
     saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
     saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
     model_render_flags |= 0x821;
@@ -429,7 +429,7 @@ void TObjSoccer::render() {
     pop_matrices(1);
     chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
     chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
-    copy_argb(&model_material_color, &saved_model_draw_color);
+    model_material_color = saved_model_draw_color;
     model_render_flags = saved_model_render_flags;
     draw_shadow_on_ground();
 }
@@ -525,13 +525,13 @@ void TObjSoccer::draw_shadow_on_ground() {
         scale.x = s;
         scale.y = s;
         scale.z = s;
-        copy_argb(&saved_model_draw_color, &model_material_color);
+        saved_model_draw_color = model_material_color;
         k = FUSED_MUL_ADD(2.0f, t, 0.5f);
         if (k >= 1.0f) {
             k = 1.0f;
         }
         draw_shadow_quads(&ground.point, &ground.normal, 0, &scale, k);
-        copy_argb(&model_material_color, &saved_model_draw_color);
+        model_material_color = saved_model_draw_color;
     }
 }
 

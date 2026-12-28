@@ -82,12 +82,11 @@ struct extended_game_command {
 
 TMenuListEntry(GameListEntry,
                GameListEntry();
-               GameListEntry & operator=(const GameListEntry &other);
 
                s8 difficulty_tag; // the difficulty + 0x22
                u8 num_players; char name[16]; u8 episode; s8 flags;);
 
-TMenuListEntry(LobbyListEntry, LobbyListEntry(); LobbyListEntry & operator=(const LobbyListEntry &other);
+TMenuListEntry(LobbyListEntry, LobbyListEntry();
 
                u32 smth;);
 

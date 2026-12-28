@@ -78,11 +78,6 @@ TBoss6Mag *TBoss6Type2::create_mag(TBoss6MagSpawnParams *params) {
     return new TBoss6Mag(new TObjControl(tl_04), params);
 }
 
-void copy_mag_target(TBoss6MagTarget *dst, TBoss6MagTarget *src) {
-    dst->client_id = src->client_id;
-    dst->on_shoulder = src->on_shoulder;
-}
-
 TBoss6Mag::TBoss6Mag(TObject *parent, TBoss6MagSpawnParams *params) : TObjEnemy(parent) {
     EnemyStateRecord record;
     f32 *tuning;
@@ -125,7 +120,7 @@ TBoss6Mag::TBoss6Mag(TObject *parent, TBoss6MagSpawnParams *params) : TObjEnemy(
     init_segment_angle_range();
     init_motion_state();
     capture = ModelNodePositionCapture::create(boss6_mag_capture_nodes, node_positions);
-    copy_mag_target(&chase_target, (TBoss6MagTarget *)&boss6_mag_initial_target);
+    chase_target = boss6_mag_initial_target;
     tuning = (f32 *)get_battle_movement_params(46);
     dead_duration = (s32)tuning[0];
     if ((f32)dead_duration <= 0.0f) {
@@ -402,27 +397,27 @@ void TBoss6Mag::decay_glow_and_calc_hp_ratio() {
 void TBoss6Mag::init_segment_angle_range() {
     ActorParamBlock *params = param_block;
     s32 lo;
-    s32 hi = params->values[1];
+    s32 hi = params->efr;
     lo = hi;
-    if (lo > params->values[2]) {
-        lo = params->values[2];
-    } else if (hi < params->values[2]) {
-        hi = params->values[2];
+    if (lo > params->eic) {
+        lo = params->eic;
+    } else if (hi < params->eic) {
+        hi = params->eic;
     }
-    if (lo > params->values[3]) {
-        lo = params->values[3];
-    } else if (hi < params->values[3]) {
-        hi = params->values[3];
+    if (lo > params->eth) {
+        lo = params->eth;
+    } else if (hi < params->eth) {
+        hi = params->eth;
     }
-    if (lo > params->values[4]) {
-        lo = params->values[4];
-    } else if (hi < params->values[4]) {
-        hi = params->values[4];
+    if (lo > params->elt) {
+        lo = params->elt;
+    } else if (hi < params->elt) {
+        hi = params->elt;
     }
-    if (lo > params->values[5]) {
-        lo = params->values[5];
-    } else if (hi < params->values[5]) {
-        hi = params->values[5];
+    if (lo > params->edk) {
+        lo = params->edk;
+    } else if (hi < params->edk) {
+        hi = params->edk;
     }
     value_min = lo;
     value_max = hi;
@@ -433,33 +428,33 @@ void TBoss6Mag::init_segment_angle_range() {
 
 void TBoss6Mag::update_segment_angles() {
     s16 value = value_max;
-    param_copy.values[5] = value;
-    param_copy.values[4] = value;
-    param_copy.values[3] = value;
-    param_copy.values[2] = value;
-    param_copy.values[1] = value;
+    param_copy.edk = value;
+    param_copy.elt = value;
+    param_copy.eth = value;
+    param_copy.eic = value;
+    param_copy.efr = value;
     switch (segment_variant) {
     case ATTACK_KIND_FIRE:
-        param_copy.values[1] = value_min;
+        param_copy.efr = value_min;
         break;
     case ATTACK_KIND_ICE:
-        param_copy.values[2] = value_min;
+        param_copy.eic = value_min;
         break;
     case ATTACK_KIND_THUNDER:
-        param_copy.values[3] = value_min;
+        param_copy.eth = value_min;
         break;
     case ATTACK_KIND_LIGHT:
-        param_copy.values[4] = value_min;
+        param_copy.elt = value_min;
         break;
     case ATTACK_KIND_DARK:
-        param_copy.values[5] = value_min;
+        param_copy.edk = value_min;
         break;
     }
-    element_resist[ELEMENT_FIRE] = param_copy.values[1];
-    element_resist[ELEMENT_THUNDER] = param_copy.values[3];
-    element_resist[ELEMENT_ICE] = param_copy.values[2];
-    element_resist[ELEMENT_DARK] = param_copy.values[5];
-    element_resist[ELEMENT_LIGHT] = param_copy.values[4];
+    element_resist[ELEMENT_FIRE] = param_copy.efr;
+    element_resist[ELEMENT_THUNDER] = param_copy.eth;
+    element_resist[ELEMENT_ICE] = param_copy.eic;
+    element_resist[ELEMENT_DARK] = param_copy.edk;
+    element_resist[ELEMENT_LIGHT] = param_copy.elt;
 }
 
 s32 TBoss6Mag::snap_to_shoulder() {
@@ -669,13 +664,8 @@ void TBoss6Mag::spawn_mag_mines() {
     }
 }
 
-void copy_mag_ramp(TBoss6MagRamp *dst, TBoss6MagRamp *src) {
-    dst->aim = src->aim;
-    dst->charge = src->charge;
-}
-
 void TBoss6Mag::init_with_global_table() {
-    copy_mag_ramp(&ramp, (TBoss6MagRamp *)&boss6_mag_zero_ramp);
+    ramp = boss6_mag_zero_ramp;
 }
 
 void TBoss6Mag::update_rotation_ramp() {

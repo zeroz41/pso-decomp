@@ -11,7 +11,7 @@
 #include "pso/object/door/TObjDoor.h"
 #include "pso/object/warp/ForestWarpResources.h"
 
-// Quest, door and camera state accessors, defined here and compiled only by OfflineGameScene.cpp, which includes this
+// Quest and door state accessors, defined here and compiled only by OfflineGameScene.cpp, which includes this
 // before reset_quest_state.
 
 void TLobby::reset_door_state() {
@@ -28,22 +28,6 @@ void TLobby::set_cleanup_flag() {
 
 void TLobby::restore_warp_dest_floor() {
     warp_dest_floor_overridden = 0;
-}
-
-inline void TCameraCtrl::reset_mode() {
-    camera_mode = 0;
-}
-
-inline void TCameraCtrl::set_camera_view_count(int count) {
-    camera_view_count = count;
-}
-
-inline void TCameraCtrl::set_mode(int mode) {
-    camera_mode = mode;
-}
-
-inline s8 TCameraCtrl::get_view_state() {
-    return active_view;
 }
 
 #endif

@@ -243,13 +243,13 @@ s32 get_episode() {
 }
 
 void player_stats::bswap() {
-    bswap_16(reinterpret_cast<u16 *>(&stats.atp));
-    bswap_16(reinterpret_cast<u16 *>(&stats.mst));
-    bswap_16(reinterpret_cast<u16 *>(&stats.evp));
-    bswap_16(reinterpret_cast<u16 *>(&stats.hp));
-    bswap_16(reinterpret_cast<u16 *>(&stats.dfp));
-    bswap_16(reinterpret_cast<u16 *>(&stats.ata));
-    bswap_16(reinterpret_cast<u16 *>(&stats.lck));
+    bswap_16(reinterpret_cast<u16 *>(&atp));
+    bswap_16(reinterpret_cast<u16 *>(&mst));
+    bswap_16(reinterpret_cast<u16 *>(&evp));
+    bswap_16(reinterpret_cast<u16 *>(&hp));
+    bswap_16(reinterpret_cast<u16 *>(&dfp));
+    bswap_16(reinterpret_cast<u16 *>(&ata));
+    bswap_16(reinterpret_cast<u16 *>(&lck));
     bswap_16(reinterpret_cast<u16 *>(&esp));
     bswap_32(reinterpret_cast<u32 *>(&proportions));
     bswap_32(reinterpret_cast<u32 *>(&knockback_resist));
@@ -266,28 +266,28 @@ void AttackParams::byteswap_packet() {
     bswap_32(reinterpret_cast<u32 *>(&attack_range));
     bswap_32(reinterpret_cast<u32 *>(&attack_angle));
     bswap_32(reinterpret_cast<u32 *>(&damage_radius));
-    bswap_16(reinterpret_cast<u16 *>(&pad_14[0]));
-    bswap_16(reinterpret_cast<u16 *>(&pad_14[1]));
-    bswap_16(reinterpret_cast<u16 *>(&pad_14[2]));
-    bswap_16(reinterpret_cast<u16 *>(&pad_14[3]));
-    bswap_32(reinterpret_cast<u32 *>(&pad_1c[0]));
-    bswap_32(reinterpret_cast<u32 *>(&pad_1c[1]));
-    bswap_32(reinterpret_cast<u32 *>(&pad_1c[2]));
-    bswap_32(reinterpret_cast<u32 *>(&pad_1c[3]));
-    bswap_32(reinterpret_cast<u32 *>(&pad_1c[4]));
+    bswap_16(reinterpret_cast<u16 *>(&pad_14));
+    bswap_16(reinterpret_cast<u16 *>(&pad_16));
+    bswap_16(reinterpret_cast<u16 *>(&pad_18));
+    bswap_16(reinterpret_cast<u16 *>(&pad_1a));
+    bswap_32(reinterpret_cast<u32 *>(&pad_1c));
+    bswap_32(reinterpret_cast<u32 *>(&pad_20));
+    bswap_32(reinterpret_cast<u32 *>(&pad_24));
+    bswap_32(reinterpret_cast<u32 *>(&pad_28));
+    bswap_32(reinterpret_cast<u32 *>(&pad_2c));
 }
 
 void ActorParamBlock::swap_endian() {
-    bswap_16(reinterpret_cast<u16 *>(&values[0]));
-    bswap_16(reinterpret_cast<u16 *>(&values[1]));
-    bswap_16(reinterpret_cast<u16 *>(&values[2]));
-    bswap_16(reinterpret_cast<u16 *>(&values[3]));
-    bswap_16(reinterpret_cast<u16 *>(&values[4]));
-    bswap_16(reinterpret_cast<u16 *>(&values[5]));
-    bswap_32(reinterpret_cast<u32 *>(&pad_c[0]));
-    bswap_32(reinterpret_cast<u32 *>(&pad_c[1]));
-    bswap_32(reinterpret_cast<u32 *>(&pad_c[2]));
-    bswap_32(reinterpret_cast<u32 *>(&pad_c[3]));
+    bswap_16(reinterpret_cast<u16 *>(&evp));
+    bswap_16(reinterpret_cast<u16 *>(&efr));
+    bswap_16(reinterpret_cast<u16 *>(&eic));
+    bswap_16(reinterpret_cast<u16 *>(&eth));
+    bswap_16(reinterpret_cast<u16 *>(&elt));
+    bswap_16(reinterpret_cast<u16 *>(&edk));
+    bswap_32(reinterpret_cast<u32 *>(&pad_c));
+    bswap_32(reinterpret_cast<u32 *>(&pad_10));
+    bswap_32(reinterpret_cast<u32 *>(&pad_14));
+    bswap_32(reinterpret_cast<u32 *>(&pad_18));
     bswap_32(reinterpret_cast<u32 *>(&value_1c));
 }
 
@@ -389,23 +389,6 @@ s32 is_valid_battle_param_index(s32 index) {
     return (index >= 0) && (index < 96);
 }
 
-player_stats &player_stats::operator=(player_stats &src) {
-    stats.atp = src.stats.atp;
-    stats.mst = src.stats.mst;
-    stats.evp = src.stats.evp;
-    stats.hp = src.stats.hp;
-    stats.dfp = src.stats.dfp;
-    stats.ata = src.stats.ata;
-    stats.lck = src.stats.lck;
-    esp = src.esp;
-    proportions = src.proportions;
-    knockback_resist = src.knockback_resist;
-    level = src.level;
-    exp = src.exp;
-    meseta = src.meseta;
-    return *this;
-}
-
 void set_battle_param_stats(s32 index, player_stats *src) {
     s32 i;
 
@@ -418,26 +401,6 @@ void set_battle_param_stats(s32 index, player_stats *src) {
     }
 }
 
-AttackParams &AttackParams::operator=(AttackParams &src) {
-    atp_min = src.atp_min;
-    atp_max = src.atp_max;
-    ata = src.ata;
-    pad_6 = src.pad_6;
-    attack_range = src.attack_range;
-    attack_angle = src.attack_angle;
-    damage_radius = src.damage_radius;
-    pad_14[0] = src.pad_14[0];
-    pad_14[1] = src.pad_14[1];
-    pad_14[2] = src.pad_14[2];
-    pad_14[3] = src.pad_14[3];
-    pad_1c[0] = src.pad_1c[0];
-    pad_1c[1] = src.pad_1c[1];
-    pad_1c[2] = src.pad_1c[2];
-    pad_1c[3] = src.pad_1c[3];
-    pad_1c[4] = src.pad_1c[4];
-    return *this;
-}
-
 void set_battle_param_attack(s32 index, AttackParams *src) {
     s32 i;
 
@@ -448,21 +411,6 @@ void set_battle_param_attack(s32 index, AttackParams *src) {
             i += 1;
         } while (i < 4);
     }
-}
-
-ActorParamBlock &ActorParamBlock::operator=(ActorParamBlock &src) {
-    values[0] = src.values[0];
-    values[1] = src.values[1];
-    values[2] = src.values[2];
-    values[3] = src.values[3];
-    values[4] = src.values[4];
-    values[5] = src.values[5];
-    pad_c[0] = src.pad_c[0];
-    pad_c[1] = src.pad_c[1];
-    pad_c[2] = src.pad_c[2];
-    pad_c[3] = src.pad_c[3];
-    value_1c = src.value_1c;
-    return *this;
 }
 
 void set_battle_param_resistance(s32 index, ActorParamBlock *src) {

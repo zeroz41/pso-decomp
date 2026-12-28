@@ -113,7 +113,7 @@ void TBoss2Joint::init_params() {
     color = 0xFFFFFFFF;
     pad_3a4 = 1.0f;
     flash = 0.0f;
-    copy_argb(&flash_color, (NJS_ARGB *)joint_flash_colors);
+    flash_color = *(NJS_ARGB *)joint_flash_colors;
 }
 
 TBoss2Joint::~TBoss2Joint() {
@@ -202,7 +202,7 @@ void TBoss2Joint::break_shell() {
 
 void TBoss2Joint::start_flash(s32 kind) {
     flash = 1.0f;
-    copy_argb(&flash_color, (NJS_ARGB *)&joint_flash_colors[kind]);
+    flash_color = joint_flash_colors[kind];
 }
 
 void TBoss2Joint::update_flash_color() {

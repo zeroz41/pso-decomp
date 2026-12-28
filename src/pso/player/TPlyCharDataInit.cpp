@@ -20,14 +20,14 @@ void PlayerGuildCardTag::clear() {
 }
 
 void player_stats::clear() {
-    stats.dfp = 0;
-    stats.hp = 0;
-    stats.evp = 0;
-    stats.mst = 0;
-    stats.atp = 0;
+    dfp = 0;
+    hp = 0;
+    evp = 0;
+    mst = 0;
+    atp = 0;
     esp = 0;
-    stats.lck = 0;
-    stats.ata = 0;
+    lck = 0;
+    ata = 0;
     proportions = 0.0f;
     knockback_resist = 0.0f;
     meseta = 0;
@@ -87,7 +87,7 @@ void TPlyCharData::initialize_player_data() {
 void PlayerCharDataEntry::copy_from_player(TObjPlayer *player) {
     flags.set(1);
     role = player->get_control_role();
-    lobby_header.copy_from(&player->guild_card_tag);
+    lobby_header = player->guild_card_tag;
     player->export_character_data(&char_data);
 }
 

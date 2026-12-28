@@ -406,17 +406,17 @@ void init_new_character_stats(TPlyCharData *character) {
 void init_character_stats_for_level(s8 cls, TPlyCharData *c, s32 level) {
     struct stats st;
     level = TObjPlayer::clamp_index_to_max(level);
-    copy_stats(&st, get_class_base_stats(cls));
+    st = *get_class_base_stats(cls);
     if (level != 0) {
         apply_class_level_growth(cls, level, &st);
     }
-    c->m_stats.stats.atp = st.atp;
-    c->m_stats.stats.mst = st.mst;
-    c->m_stats.stats.evp = st.evp;
-    c->m_stats.stats.hp = st.hp;
-    c->m_stats.stats.dfp = st.dfp;
-    c->m_stats.stats.ata = st.ata;
-    c->m_stats.stats.lck = st.lck;
+    c->m_stats.atp = st.atp;
+    c->m_stats.mst = st.mst;
+    c->m_stats.evp = st.evp;
+    c->m_stats.hp = st.hp;
+    c->m_stats.dfp = st.dfp;
+    c->m_stats.ata = st.ata;
+    c->m_stats.lck = st.lck;
     c->m_stats.esp = 40;
     c->m_stats.knockback_resist = 10.0f;
     c->m_stats.level = level;

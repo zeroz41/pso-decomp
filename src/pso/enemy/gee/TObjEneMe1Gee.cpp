@@ -264,7 +264,7 @@ void TObjEneMe1Gee::init_state() {
     this->work_point.z = 0.0f;
     this->eff_line = 0;
     this->particle_emitter = 0;
-    copy_argb(&this->core_color, (NJS_ARGB *)&me1_gee_map_core_default_vec4);
+    this->core_color = me1_gee_map_core_default_vec4;
     this->core_color.a = 0.0f;
     this->fade_mode = FADE_NONE;
     this->core_color_packed = 0;
@@ -616,7 +616,7 @@ void TObjEneMe1Gee::update_fade_sequence() {
                 break;
             case 'c':
                 this->fade_mode = FADE_NONE;
-                copy_argb(&this->core_color, (NJS_ARGB *)&gee_formation_reset_vec4);
+                this->core_color = gee_formation_reset_vec4;
                 break;
             case 'a':
                 this->core_color.a = 1.0f;
@@ -637,7 +637,7 @@ void TObjEneMe1Gee::start_fade_sequence(s32 sequence) {
 }
 
 void TObjEneMe1Gee::set_core_color(const NJS_ARGB *color) {
-    copy_argb(&this->core_color, (NJS_ARGB *)color);
+    this->core_color = *(NJS_ARGB *)color;
     this->update_packed_color();
 }
 
@@ -2037,7 +2037,7 @@ void TObjEneMe1GeeLeader::update_formation_state() {
         if (this->fade_mode == FADE_NONE) {
             this->formation_state = FORMATION_STATE_FIRST_WAVE_OUT;
             this->status_flags &= ~8;
-            copy_argb(&this->core_color, (NJS_ARGB *)&gee_formation_reset_vec4);
+            this->core_color = gee_formation_reset_vec4;
             for (i = 0; i < this->member_count; i++) {
                 if (this->members[i]->has_status_flag(0x200)) {
                     this->members[i]->order_attack();
@@ -2056,7 +2056,7 @@ void TObjEneMe1GeeLeader::update_formation_state() {
         break;
     case FORMATION_STATE_ORDER_SECOND_WAVE:
         if (this->fade_mode == FADE_NONE) {
-            copy_argb(&this->core_color, (NJS_ARGB *)&gee_formation_reset_vec4);
+            this->core_color = gee_formation_reset_vec4;
             this->formation_state = FORMATION_STATE_SECOND_WAVE_OUT;
             for (i = 0; i < this->member_count; i++) {
                 if (this->members[i]->has_status_flag(0x100)) {
@@ -2072,7 +2072,7 @@ void TObjEneMe1GeeLeader::update_formation_state() {
     case FORMATION_STATE_RELEASE:
         if (this->fade_mode == FADE_NONE) {
             this->formation_state = FORMATION_STATE_RELEASED;
-            copy_argb(&this->core_color, (NJS_ARGB *)&gee_formation_reset_vec4);
+            this->core_color = gee_formation_reset_vec4;
             for (j = 0; j < this->member_count; j++) {
                 this->members[j]->release_from_formation();
             }

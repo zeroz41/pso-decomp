@@ -669,20 +669,13 @@ TObjBase *call_area_set_factory(TSetManager *, FloorObjectSetRow *row) {
     return NULL;
 }
 
-void copy_object_factory_entry(ObjectFactoryEntry *out, ObjectFactoryEntry *entry) {
-    out->type = entry->type;
-    out->create = entry->create;
-    out->creation_distance_squared = entry->creation_distance_squared;
-    out->extra_object_ids = entry->extra_object_ids;
-}
-
 s32 find_set_factory_index(FloorObjectSetRow *row, ObjectFactoryEntry *out) {
     s32 index = 0;
     ObjectFactoryEntry *table = floor_object_factory_tables[get_current_floor_area()];
     ObjectFactoryEntry *entry = table;
     while (table != NULL && entry->type != -1) {
         if (entry->type == row->type) {
-            copy_object_factory_entry(out, entry);
+            *out = *entry;
             return index;
         }
         entry++;
@@ -763,20 +756,13 @@ TObjEnemy *construct_enemy_from_set_row(EnemySetRecord *row) {
     return NULL;
 }
 
-void copy_enemy_factory_entry(EnemyFactoryEntry *out, EnemyFactoryEntry *entry) {
-    out->type = entry->type;
-    out->create = entry->create;
-    out->creation_distance_squared = entry->creation_distance_squared;
-    out->child_count = entry->child_count;
-}
-
 s32 find_enemy_factory_entry(EnemySetRecord *row, EnemyFactoryEntry *out) {
     s32 index = 0;
     EnemyFactoryEntry *table = enemy_factory_area_table[get_current_floor_area()];
     EnemyFactoryEntry *entry = table;
     while (table != NULL && entry->type != -1) {
         if (entry->type == row->type) {
-            copy_enemy_factory_entry(out, entry);
+            *out = *entry;
             return index;
         }
         entry++;

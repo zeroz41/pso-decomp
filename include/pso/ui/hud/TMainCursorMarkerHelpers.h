@@ -15,7 +15,7 @@ SHARED_INLINE MarkerColor::MarkerColor() {
 inline MarkerColor::~MarkerColor() {}
 
 void MarkerColor::set_color(NJS_ARGB *src) {
-    copy_argb(&color, src);
+    color = *src;
 }
 
 void MarkerColor::set_alpha(f32 alpha) {

@@ -13,7 +13,6 @@ struct QuestObjectEntry {
     s16 flags;
     u16 drop_id_base;
 
-    void copy_from(QuestObjectEntry *src);
     void bswap();
 };
 

@@ -3969,7 +3969,7 @@ void TBoss7DeRolLeC::render() {
         saved_model_render_flags = model_render_flags;
         saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
         saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
-        copy_argb(&saved_model_draw_color, &model_material_color);
+        saved_model_draw_color = model_material_color;
         enable_model_depth_write();
         begin_effect_render();
         push_matrix();
@@ -3984,7 +3984,7 @@ void TBoss7DeRolLeC::render() {
         }
         pop_matrix();
         end_effect_render();
-        copy_argb(&model_material_color, &saved_model_draw_color);
+        model_material_color = saved_model_draw_color;
         chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
         chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
         model_render_flags = saved_model_render_flags;

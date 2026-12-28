@@ -320,16 +320,6 @@ void clear_pointer_buffer(PointerBuffer *buffer) {
     buffer->count = 0;
 }
 
-void EnemyStateRecord::copy_header(const EnemyStateRecord *source) {
-    flags = source->flags;
-    drop_id = source->drop_id;
-    damage = source->damage;
-    attack_status = source->attack_status;
-    attack_status_level = source->attack_status_level;
-    defense_status = source->defense_status;
-    defense_status_level = source->defense_status_level;
-}
-
 s32 TObjEnemy::exchange_object_state(EnemyStateRecord *record, s16 mode) {
     s16 index;
     index = this->set_index;
@@ -337,10 +327,10 @@ s32 TObjEnemy::exchange_object_state(EnemyStateRecord *record, s16 mode) {
         return 0;
     }
     if (mode == 0) {
-        enemy_state_records[index].copy_header(record);
+        enemy_state_records[index] = *record;
     }
     if (mode == 1) {
-        record->copy_header(&enemy_state_records[index]);
+        *record = enemy_state_records[index];
     }
     return 1;
 }
@@ -1698,7 +1688,7 @@ void TBoss1Dragon::apply_foot_attack_pair_1() {
 
 void TBoss1Dragon::apply_landing_attack() {
     DragonAttackParams stack;
-    copy_dragon_attack_params(&stack, &boss1_dragon_attack_sphere_params);
+    stack = boss1_dragon_attack_sphere_params;
     stack.radius = boss1_dragon_movement_params[0]->landing_attack_radius;
     this->reload_stats_for_phase(boss1_dragon_movement_params[0]);
     switch (isV2Mode()) {
@@ -1796,12 +1786,6 @@ void TBoss1Dragon::apply_ground_impact_attack() {
     reload_difficulty_stats();
 }
 
-void copy_dragon_attack_params(DragonAttackParams *destination, const DragonAttackParams *source) {
-    __memcpy(&destination->attack, &source->attack, sizeof(DirectAttackPayload));
-    destination->radius = source->radius;
-    __memcpy(&destination->contact, &source->contact, sizeof(AreaAttackContact));
-}
-
 void TBoss1Dragon::sweep_death_body_attack() {
     Vec *pts[8];
     Vec pos;
@@ -1810,7 +1794,7 @@ void TBoss1Dragon::sweep_death_body_attack() {
     s32 off;
     reset_hp(NULL, boss1_dragon_part_attack_params[4], NULL);
     clear_pointer_buffer(this->attack_history);
-    copy_dragon_attack_params(&params, &boss1_dragon_head_fall_attack_params);
+    params = boss1_dragon_head_fall_attack_params;
     VecCopy(&pos, &this->node_positions[12]);
     params.radius = 15.0f;
     switch (isV2Mode()) {

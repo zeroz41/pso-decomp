@@ -21,8 +21,6 @@ struct DepthAlphaState {
     u8 z_update;             // GXSetZMode update enable
     u8 alpha_ref;            // reference for the material alpha compare
     u32 draw_list_mask;      // Ginja draw-list mask
-
-    void copy(DepthAlphaState *src);
 };
 
 extern DepthAlphaState depth_buffer_settings;

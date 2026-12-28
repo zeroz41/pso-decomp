@@ -44,14 +44,8 @@ inline u32 NpcPlayerView::get_status() {
     return status;
 }
 
-inline void NpcPlayerViewTarget::copy(NpcPlayerViewTarget *src) {
-    entity_id = src->entity_id;
-    collider = src->collider;
-    distance_sq = src->distance_sq;
-}
-
 inline void NpcPlayerView::copy_target(NpcPlayerViewTarget *src, NpcPlayerViewTarget *dst) {
-    dst->copy(src);
+    *dst = *src;
 }
 
 inline u32 NpcPlayerView::get_condition() {

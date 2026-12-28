@@ -326,7 +326,7 @@ TObjPlayer *create_player_object(s32 slot, s32 role, TPlyCharData *record) {
 
 TObjPlayer *TObjPlayer::create_player_instance(s32 slot, PlayerCharDataEntry *player) {
     TObjPlayer *p = new TObjPlayer(tl_03, slot & 0xFFFF, player->get_role(), player->get_char_data());
-    p->guild_card_tag.copy_from(player->get_lobby_header());
+    p->guild_card_tag = *player->get_lobby_header();
     p->reset_motion_fields();
     return p;
 }
@@ -335,7 +335,7 @@ TObjPlayer *TObjPlayer::create(u32 slot, PlayerCharDataEntry *entry) {
     TObjPlayer *created;
 
     created = new TObjPlayer(tl_03, slot & 0xFFFF, entry->get_role(), entry->get_char_data());
-    created->guild_card_tag.copy_from(entry->get_lobby_header());
+    created->guild_card_tag = *entry->get_lobby_header();
     return created;
 }
 
@@ -835,7 +835,7 @@ void TObjPlayer::init_from_data(PlayerSyncRecord *record) {
     copy_xyz(&rotation, record->angle);
     mode = record->phase;
     hp = record->current_hp;
-    guild_card_tag.copy_from(&record->guild_card_tag);
+    guild_card_tag = record->guild_card_tag;
     pk_state = record->pk_state;
     telepipe = record->telepipe;
     death_flags = record->death_flags;
@@ -1935,17 +1935,17 @@ s32 TObjPlayer::preview_equip_stats(PlayerRequirementStats *out, u8 *incoming) {
             }
         }
         ((TItemData *)incoming)->apply_equip_effects(this, &a, &d, &b, NULL);
-        b.stats.atp = clamp_s32(b.stats.atp, 0, ((s16 *)get_class_stat_entry())[0]);
-        b.stats.mst = clamp_s32(b.stats.mst, 0, ((s16 *)get_class_stat_entry())[1]);
-        b.stats.evp = clamp_s32(b.stats.evp, 0, ((s16 *)get_class_stat_entry())[2]);
-        b.stats.dfp = clamp_s32(b.stats.dfp, 0, ((s16 *)get_class_stat_entry())[4]);
-        b.stats.ata = clamp_s32(b.stats.ata, 0, ((s16 *)get_class_stat_entry())[5]);
-        b.stats.lck = clamp_s32(b.stats.lck, 0, ((s16 *)get_class_stat_entry())[6]);
+        b.atp = clamp_s32(b.atp, 0, ((s16 *)get_class_stat_entry())[0]);
+        b.mst = clamp_s32(b.mst, 0, ((s16 *)get_class_stat_entry())[1]);
+        b.evp = clamp_s32(b.evp, 0, ((s16 *)get_class_stat_entry())[2]);
+        b.dfp = clamp_s32(b.dfp, 0, ((s16 *)get_class_stat_entry())[4]);
+        b.ata = clamp_s32(b.ata, 0, ((s16 *)get_class_stat_entry())[5]);
+        b.lck = clamp_s32(b.lck, 0, ((s16 *)get_class_stat_entry())[6]);
         out->set(this, &b, &a, &d);
         rate = this->get_status_effect_amount(STATUS_SLOT_ATTACK);
         {
             s16 range;
-            slot = b.stats.atp;
+            slot = b.atp;
             {
                 s16 sl = slot;
                 atp = (s32)__fmadds((f32)sl, rate, (f32)(sl + a.get_atp_min()));
@@ -1994,7 +1994,7 @@ s32 TObjPlayer::preview_unequip_stats(PlayerRequirementStats *out, s32 key) {
     }
     out->set(this, &c, &a, &b);
     k = this->get_status_effect_amount(STATUS_SLOT_ATTACK);
-    i = c.stats.atp;
+    i = c.atp;
     {
         s16 sl = i;
         base = (s32)__fmadds((f32)sl, k, (f32)(sl + a.get_atp_min()));
@@ -3115,12 +3115,12 @@ void TObjPlayer::send_6x30_change_player_level() {
         m.init();
         m.entity_id = this->get_entity_id();
         stats = this->stat_block;
-        m.atp = stats->stats.atp;
-        m.mst = stats->stats.mst;
-        m.evp = stats->stats.evp;
-        m.hp = stats->stats.hp;
-        m.dfp = stats->stats.dfp;
-        m.ata = stats->stats.ata;
+        m.atp = stats->atp;
+        m.mst = stats->mst;
+        m.evp = stats->evp;
+        m.hp = stats->hp;
+        m.dfp = stats->dfp;
+        m.ata = stats->ata;
         m.level = this->clamp_nested_index();
         m.is_level_down = 0;
         m.send();
@@ -3145,12 +3145,12 @@ void handle_6x30_change_player_level(game_subcommand *subcommand) {
     if (!pl->is_item_area_enabled_here()) {
         return;
     }
-    pl->stat_block->stats.atp = pkt.atp;
-    pl->stat_block->stats.mst = pkt.mst;
-    pl->stat_block->stats.evp = pkt.evp;
-    pl->stat_block->stats.hp = pkt.hp;
-    pl->stat_block->stats.dfp = pkt.dfp;
-    pl->stat_block->stats.ata = pkt.ata;
+    pl->stat_block->atp = pkt.atp;
+    pl->stat_block->mst = pkt.mst;
+    pl->stat_block->evp = pkt.evp;
+    pl->stat_block->hp = pkt.hp;
+    pl->stat_block->dfp = pkt.dfp;
+    pl->stat_block->ata = pkt.ata;
     pl->stat_block->level = pkt.level;
     f = pl->get_tp_class_factor();
     pl->recalc_combat_stats(pl->stat_block, NULL, NULL, (f32)(pl->get_class_hp_factor()), f);
@@ -3176,12 +3176,12 @@ void TObjPlayer::send_6x30_level_down() {
         m.init();
         m.entity_id = this->get_entity_id();
         stats = this->stat_block;
-        m.atp = stats->stats.atp;
-        m.mst = stats->stats.mst;
-        m.evp = stats->stats.evp;
-        m.hp = stats->stats.hp;
-        m.dfp = stats->stats.dfp;
-        m.ata = stats->stats.ata;
+        m.atp = stats->atp;
+        m.mst = stats->mst;
+        m.evp = stats->evp;
+        m.hp = stats->hp;
+        m.dfp = stats->dfp;
+        m.ata = stats->ata;
         m.level = this->clamp_nested_index();
         m.is_level_down = 1;
         m.send();
@@ -3208,16 +3208,6 @@ void TObjPlayer::notify_volopt_if_ready() {
     }
 }
 
-void copy_stats(stats *out, const stats *source) {
-    out->atp = source->atp;
-    out->mst = source->mst;
-    out->evp = source->evp;
-    out->hp = source->hp;
-    out->dfp = source->dfp;
-    out->ata = source->ata;
-    out->lck = source->lck;
-}
-
 // Base stats of the class plus the growth of every level row up to `level`, each clamped to the class caps.
 void apply_class_level_growth(s8 cls, s32 level, stats *st) {
     s32 n;
@@ -3226,18 +3216,18 @@ void apply_class_level_growth(s8 cls, s32 level, stats *st) {
     const player_stats *caps;
 
     n = TObjPlayer::clamp_index_to_max(level);
-    copy_stats(st, get_class_base_stats(cls));
+    *st = *get_class_base_stats(cls);
     row = get_ply_level_table_row(cls, 0);
     if (row != NULL) {
         caps = get_class_stat_caps(cls);
         for (i = 0; i < n; i++) {
             ++row;
-            TObjPlayer::add_stat_clamped(row->get_atp_growth(), &st->atp, caps->stats.atp);
-            TObjPlayer::add_stat_clamped(row->get_mst_growth(), &st->mst, caps->stats.mst);
-            TObjPlayer::add_stat_clamped(row->get_evp_growth(), &st->evp, caps->stats.evp);
-            TObjPlayer::add_stat_clamped(row->get_hp_growth(), &st->hp, caps->stats.hp);
-            TObjPlayer::add_stat_clamped(row->get_dfp_growth(), &st->dfp, caps->stats.dfp);
-            TObjPlayer::add_stat_clamped(row->get_ata_growth(), &st->ata, caps->stats.ata);
+            TObjPlayer::add_stat_clamped(row->get_atp_growth(), &st->atp, caps->atp);
+            TObjPlayer::add_stat_clamped(row->get_mst_growth(), &st->mst, caps->mst);
+            TObjPlayer::add_stat_clamped(row->get_evp_growth(), &st->evp, caps->evp);
+            TObjPlayer::add_stat_clamped(row->get_hp_growth(), &st->hp, caps->hp);
+            TObjPlayer::add_stat_clamped(row->get_dfp_growth(), &st->dfp, caps->dfp);
+            TObjPlayer::add_stat_clamped(row->get_ata_growth(), &st->ata, caps->ata);
         }
     }
 }
@@ -3268,24 +3258,24 @@ void TObjPlayer::apply_battle_level_reset(s32 level) {
     inventory_objects->set_flag_and_update(this);
     s8 cls = get_class_index();
     const stats *base = get_class_base_stats(cls);
-    stat_block->stats.atp = base->atp;
-    stat_block->stats.mst = base->mst;
-    stat_block->stats.evp = base->evp;
-    stat_block->stats.hp = base->hp;
-    stat_block->stats.dfp = base->dfp;
-    stat_block->stats.ata = base->ata;
-    stat_block->stats.lck = base->lck;
+    stat_block->atp = base->atp;
+    stat_block->mst = base->mst;
+    stat_block->evp = base->evp;
+    stat_block->hp = base->hp;
+    stat_block->dfp = base->dfp;
+    stat_block->ata = base->ata;
+    stat_block->lck = base->lck;
     PlayerLevelTableRow *row = get_ply_level_table_row(cls, 0);
     if (row != 0) {
         const player_stats *caps = get_class_stat_caps(cls);
         for (i = 0; i < level; i++) {
             ++row;
-            add_stat_clamped(row->get_atp_growth(), &stat_block->stats.atp, caps->stats.atp);
-            add_stat_clamped(row->get_mst_growth(), &stat_block->stats.mst, caps->stats.mst);
-            add_stat_clamped(row->get_evp_growth(), &stat_block->stats.evp, caps->stats.evp);
-            add_stat_clamped(row->get_hp_growth(), &stat_block->stats.hp, caps->stats.hp);
-            add_stat_clamped(row->get_dfp_growth(), &stat_block->stats.dfp, caps->stats.dfp);
-            add_stat_clamped(row->get_ata_growth(), &stat_block->stats.ata, caps->stats.ata);
+            add_stat_clamped(row->get_atp_growth(), &stat_block->atp, caps->atp);
+            add_stat_clamped(row->get_mst_growth(), &stat_block->mst, caps->mst);
+            add_stat_clamped(row->get_evp_growth(), &stat_block->evp, caps->evp);
+            add_stat_clamped(row->get_hp_growth(), &stat_block->hp, caps->hp);
+            add_stat_clamped(row->get_dfp_growth(), &stat_block->dfp, caps->dfp);
+            add_stat_clamped(row->get_ata_growth(), &stat_block->ata, caps->ata);
         }
     }
     stat_block->level = level;
@@ -3339,31 +3329,31 @@ void TObjPlayer::recalc_stats() {
 }
 
 s16 TObjPlayer::add_stat(s32 amount) {
-    return add_stat_clamped(amount, &this->stat_block->stats.atp, get_class_stat_entry()->stats.atp);
+    return add_stat_clamped(amount, &this->stat_block->atp, get_class_stat_entry()->atp);
 }
 
 s16 TObjPlayer::add_dfp(s32 amount) {
-    return add_stat_clamped(amount, &this->stat_block->stats.dfp, get_class_stat_entry()->stats.dfp);
+    return add_stat_clamped(amount, &this->stat_block->dfp, get_class_stat_entry()->dfp);
 }
 
 s16 TObjPlayer::add_hp(s32 amount) {
-    return add_stat_clamped(amount, &this->stat_block->stats.hp, get_class_stat_entry()->stats.hp);
+    return add_stat_clamped(amount, &this->stat_block->hp, get_class_stat_entry()->hp);
 }
 
 s16 TObjPlayer::add_mst(s32 amount) {
-    return add_stat_clamped(amount, &this->stat_block->stats.mst, get_class_stat_entry()->stats.mst);
+    return add_stat_clamped(amount, &this->stat_block->mst, get_class_stat_entry()->mst);
 }
 
 s16 TObjPlayer::add_ata(s32 amount) {
-    return add_stat_clamped(amount, &this->stat_block->stats.ata, get_class_stat_entry()->stats.ata);
+    return add_stat_clamped(amount, &this->stat_block->ata, get_class_stat_entry()->ata);
 }
 
 s16 TObjPlayer::add_evp(s32 amount) {
-    return add_stat_clamped(amount, &this->stat_block->stats.evp, get_class_stat_entry()->stats.evp);
+    return add_stat_clamped(amount, &this->stat_block->evp, get_class_stat_entry()->evp);
 }
 
 s16 TObjPlayer::add_lck(s32 amount) {
-    return add_stat_clamped(amount, &this->stat_block->stats.lck, get_class_stat_entry()->stats.lck);
+    return add_stat_clamped(amount, &this->stat_block->lck, get_class_stat_entry()->lck);
 }
 
 s16 TObjPlayer::add_stat_clamped(s32 amount, s16 *stat, s16 max) {
@@ -3908,7 +3898,7 @@ void TObjPlayer::fill_player_record(PlayerSyncRecord *record) {
     for (i = 0; i < ARRAY_COUNT(record->status_effects); i++) {
         record->status_effects[i] = status_effects[i];
     }
-    record->guild_card_tag.copy_from(&guild_card_tag);
+    record->guild_card_tag = guild_card_tag;
     record->pk_state = pk_state;
     record->telepipe = telepipe;
     record->death_flags = death_flags;
@@ -6111,69 +6101,69 @@ void TObjPlayer::clamp_stats(player_stats *out, player_stats *class_stats) {
 
     stats = get_stats();
     caps = get_class_stat_caps(get_class_index());
-    if (stats->stats.atp < 0) {
-        out->stats.atp = 1;
+    if (stats->atp < 0) {
+        out->atp = 1;
         mark_stat_clamped();
-    } else if (stats->stats.atp > caps->stats.atp) {
-        out->stats.atp = caps->stats.atp;
-        mark_stat_clamped();
-    } else {
-        out->stats.atp = stats->stats.atp;
-    }
-    if (stats->stats.mst < 0) {
-        out->stats.mst = 1;
-        mark_stat_clamped();
-    } else if (stats->stats.mst > caps->stats.mst) {
-        out->stats.mst = caps->stats.mst;
+    } else if (stats->atp > caps->atp) {
+        out->atp = caps->atp;
         mark_stat_clamped();
     } else {
-        out->stats.mst = stats->stats.mst;
+        out->atp = stats->atp;
     }
-    if (stats->stats.evp < 0) {
-        out->stats.evp = 1;
+    if (stats->mst < 0) {
+        out->mst = 1;
         mark_stat_clamped();
-    } else if (stats->stats.evp > caps->stats.evp) {
-        out->stats.evp = caps->stats.evp;
+    } else if (stats->mst > caps->mst) {
+        out->mst = caps->mst;
         mark_stat_clamped();
     } else {
-        out->stats.evp = stats->stats.evp;
+        out->mst = stats->mst;
     }
-    if (stats->stats.hp < 0) {
-        out->stats.hp = 1;
+    if (stats->evp < 0) {
+        out->evp = 1;
         mark_stat_clamped();
-    }
-    if (stats->stats.hp > caps->stats.hp) {
-        out->stats.hp = caps->stats.hp;
+    } else if (stats->evp > caps->evp) {
+        out->evp = caps->evp;
         mark_stat_clamped();
     } else {
-        out->stats.hp = stats->stats.hp;
+        out->evp = stats->evp;
     }
-    if (stats->stats.dfp < 0) {
-        out->stats.dfp = 1;
+    if (stats->hp < 0) {
+        out->hp = 1;
         mark_stat_clamped();
-    } else if (stats->stats.dfp > caps->stats.dfp) {
-        out->stats.dfp = caps->stats.dfp;
+    }
+    if (stats->hp > caps->hp) {
+        out->hp = caps->hp;
         mark_stat_clamped();
     } else {
-        out->stats.dfp = stats->stats.dfp;
+        out->hp = stats->hp;
     }
-    if (stats->stats.ata < 0) {
-        out->stats.ata = 1;
+    if (stats->dfp < 0) {
+        out->dfp = 1;
         mark_stat_clamped();
-    } else if (stats->stats.ata > caps->stats.ata) {
-        out->stats.ata = caps->stats.ata;
+    } else if (stats->dfp > caps->dfp) {
+        out->dfp = caps->dfp;
         mark_stat_clamped();
     } else {
-        out->stats.ata = stats->stats.ata;
+        out->dfp = stats->dfp;
     }
-    if (stats->stats.lck < 0) {
-        out->stats.lck = 1;
+    if (stats->ata < 0) {
+        out->ata = 1;
         mark_stat_clamped();
-    } else if (stats->stats.lck > caps->stats.lck) {
-        out->stats.lck = caps->stats.lck;
+    } else if (stats->ata > caps->ata) {
+        out->ata = caps->ata;
         mark_stat_clamped();
     } else {
-        out->stats.lck = stats->stats.lck;
+        out->ata = stats->ata;
+    }
+    if (stats->lck < 0) {
+        out->lck = 1;
+        mark_stat_clamped();
+    } else if (stats->lck > caps->lck) {
+        out->lck = caps->lck;
+        mark_stat_clamped();
+    } else {
+        out->lck = stats->lck;
     }
     extra = stats->esp;
     if (extra < 0) {

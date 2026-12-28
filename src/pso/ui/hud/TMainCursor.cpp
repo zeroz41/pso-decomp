@@ -1238,11 +1238,6 @@ void LockOnActionSlot::reset_state() {
     target_records.clear();
 }
 
-void copy_action_entry(ActionPriorityEntry *dst, ActionPriorityEntry *src) {
-    dst->priority = src->priority;
-    dst->index = src->index;
-}
-
 s32 ActionPriorityList::sort_actions_by_priority() {
     s32 k;
     s32 n;
@@ -1260,9 +1255,9 @@ s32 ActionPriorityList::sort_actions_by_priority() {
             q = p + 1;
             k = q->get_priority();
             if (p->get_priority() > k) {
-                copy_action_entry(&tmp, p);
-                copy_action_entry(p, q);
-                copy_action_entry(q, &tmp);
+                tmp = *p;
+                *p = *q;
+                *q = tmp;
             }
         }
     }

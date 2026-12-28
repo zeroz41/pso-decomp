@@ -6,9 +6,7 @@
 #include "pso/weapon/SpecialProjectileWeapons.h"
 #include "types.h"
 
-static const StarLightParameters weapon_star_light_parameters[] = {
-    { 3.0f, 7.0f, { { 0xB4, 0xFF, 0x00, 0x19 } }, 0, 20.0f }
-};
+static const StarLightParameters weapon_star_light_parameters[] = { { 3.0f, 7.0f, 0xB4, 0xFF, 0x00, 0x19, 0, 20.0f } };
 
 void spawn_item_follow_star_light(TObject *parent, s32 item_id, s32 joint) {
     if (parent != NULL) {

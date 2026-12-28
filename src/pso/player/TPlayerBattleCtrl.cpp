@@ -882,12 +882,6 @@ void handle_6x7F_battle_scores(game_subcommand *subcommand) {
     battle_scores_received = 1;
 }
 
-void copy_battle_ranking(BattleRanking *dst, BattleRanking *src) {
-    dst->client_id = src->client_id;
-    dst->place = src->place;
-    dst->score = src->score;
-}
-
 s32 TPlayerBattleCtrl::calc_player_rankings() {
     s32 n;
     s32 i;
@@ -938,8 +932,8 @@ s32 TPlayerBattleCtrl::calc_player_rankings() {
                 if (duel_result_table[j].client_id != NO_ENTITY_ID &&
                     duel_result_table[i].score < duel_result_table[j].score) {
                     BattleRanking tmp = duel_result_table[i];
-                    copy_battle_ranking(&duel_result_table[i], &duel_result_table[j]);
-                    copy_battle_ranking(&duel_result_table[j], &tmp);
+                    duel_result_table[i] = duel_result_table[j];
+                    duel_result_table[j] = tmp;
                 }
             }
         }

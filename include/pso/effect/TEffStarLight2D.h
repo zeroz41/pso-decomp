@@ -17,10 +17,12 @@ union StarLightColor {
 struct StarLightParameters {
     f32 width;
     f32 speed;
-    StarLightColor color;
+    u8 a;
+    u8 r;
+    u8 g;
+    u8 b;
     s32 blend_mode;
     f32 alpha_step;
-    void copy_from(StarLightParameters *source);
 };
 
 class TEffStarLight2D : public TObject {

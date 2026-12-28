@@ -189,9 +189,6 @@ struct TBoss6MagAction {
 
 extern TBoss6MagAction boss6_type2_action_table[TBoss6Mag::ACTION_COUNT];
 
-void copy_mag_ramp(TBoss6MagRamp *dst, TBoss6MagRamp *src);
-void copy_mag_target(TBoss6MagTarget *dst, TBoss6MagTarget *src);
-
 // Motion table row: the play mode, the row change_motion moves to when a BOSS6_MOTION_MODE_CHAIN motion ends, the
 // motion's index in the scene archive and its speed.
 struct TBoss6MagMotionEntry {

@@ -19,14 +19,14 @@ void TFadeInOut::set_flags_and_apply_damage_color() {
     saved_model_render_flags = model_render_flags;
     saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
     saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
-    copy_argb(&saved_model_draw_color, &model_material_color);
+    saved_model_draw_color = model_material_color;
     model_render_flags |= 0x8021;
     set_constant_material(&color);
     set_color_blend_mode(1, 4, 5, 0);
 }
 
 void TFadeInOut::clear_flag_and_notify() {
-    copy_argb(&model_material_color, &saved_model_draw_color);
+    model_material_color = saved_model_draw_color;
     chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
     chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
     model_render_flags = saved_model_render_flags;

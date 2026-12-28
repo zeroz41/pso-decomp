@@ -195,17 +195,9 @@ BmlResource *load_enemy_bml_resource(BmlResourceDescriptor *descriptor) {
     return new BmlResource(1, descriptor, 0, 0, NULL);
 }
 
-void BmlResourceDescriptor::copy_from(const BmlResourceDescriptor &other) {
-    archive_filename = other.archive_filename;
-    model_filenames = other.model_filenames;
-    motion_filenames = other.motion_filenames;
-    model_count = other.model_count;
-    motion_count = other.motion_count;
-}
-
 BmlResource *load_enemy_bml_resource_named(BmlResourceDescriptor *descriptor, const char *archive_filename) {
     BmlResourceDescriptor copy;
-    copy.copy_from(*descriptor);
+    copy = *descriptor;
     copy.archive_filename = archive_filename;
     return load_enemy_bml_resource(&copy);
 }
@@ -312,11 +304,6 @@ u16 TObjEneDD::enemy_find_nearest_player_in_range(f32 range) {
     return this->enemy_nearest_visible_player_sq(range * range);
 }
 
-void copy_target_candidate(TargetCandidate *dst, TargetCandidate *src) {
-    dst->id = src->id;
-    dst->dist = src->dist;
-}
-
 s32 TObjEneDD::collect_enemy_target_candidates(TargetCandidate *out, f32 range) {
     s32 n;
     s32 cnt;
@@ -364,9 +351,9 @@ s32 TObjEneDD::collect_enemy_target_candidates(TargetCandidate *out, f32 range) 
                 }
             }
             if (mi != k) {
-                copy_target_candidate(&tmp, &out[mi]);
-                copy_target_candidate(&out[mi], &out[k]);
-                copy_target_candidate(&out[k], &tmp);
+                tmp = out[mi];
+                out[mi] = out[k];
+                out[k] = tmp;
             }
         }
     }

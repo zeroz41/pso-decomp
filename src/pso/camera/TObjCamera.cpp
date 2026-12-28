@@ -42,7 +42,7 @@ const CameraSoundEvent camera_sound_events[8] = {
 
 const char *obj_camera_class_name = "TObjCamera";
 
-const StarLightParameters camera_lamp_params = { 2.5f, 15.0f, { { 0x00, 0xFF, 0x00, 0x00 } }, 0, 10.0f };
+const StarLightParameters camera_lamp_params = { 2.5f, 15.0f, 0x00, 0xFF, 0x00, 0x00, 0, 10.0f };
 
 Vec camera_lamp_positions[8];
 BmlResource *TObjCamera::model_resource;

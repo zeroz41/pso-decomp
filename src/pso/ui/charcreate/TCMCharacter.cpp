@@ -301,18 +301,13 @@ void TCMCharacter::update_pair() {
     load_model_parts();
 }
 
-void copy_creation_model_part(CreationModelPart *dst, CreationModelPart *src) {
-    dst->present = src->present;
-    dst->model = src->model;
-}
-
 void TCMCharacter::init_entry_tables() {
     for (s32 i = 0; i < ARRAY_COUNT(creation_hair_model_parts); i++) {
-        copy_creation_model_part(&creation_hair_model_parts[i], &empty_creation_model_part);
-        copy_creation_model_part(&creation_cap_model_parts[i], &empty_creation_model_part);
+        creation_hair_model_parts[i] = empty_creation_model_part;
+        creation_cap_model_parts[i] = empty_creation_model_part;
     }
     for (s32 i = 0; i < ARRAY_COUNT(creation_head_model_parts); i++) {
-        copy_creation_model_part(&creation_head_model_parts[i], &empty_creation_model_part);
+        creation_head_model_parts[i] = empty_creation_model_part;
     }
 }
 
@@ -373,13 +368,8 @@ int get_char_creation_figure_draw_flag(void) {
     return char_creation_figure_draw_flag;
 }
 
-extern "C" void copy_creation_model_node(NodeFlagEntry *dst, NodeFlagEntry *src) {
-    dst->object = src->object;
-    dst->flags = src->flags;
-}
-
 void reset_creation_shape_set(NodeFlagEntry *node) {
-    copy_creation_model_node(node, &creation_empty_model_node);
+    *node = creation_empty_model_node;
 }
 
 void reset_creation_head_shapes() {

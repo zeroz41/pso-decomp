@@ -147,14 +147,5 @@ void TChCrCharSelect::reset_proportions() {
 }
 
 void reset_creation_input_state() {
-    copy_creation_input_state(&creation_input_state, &default_creation_input_state);
-}
-
-void copy_creation_input_state(CreationInputState *dst, CreationInputState *src) {
-    dst->reserved_0 = src->reserved_0;
-    dst->repeat_direction = src->repeat_direction;
-    dst->repeat_frames = src->repeat_frames;
-    dst->held_buttons = src->held_buttons;
-    dst->pressed_buttons = src->pressed_buttons;
-    dst->repeated_buttons = src->repeated_buttons;
+    creation_input_state = default_creation_input_state;
 }

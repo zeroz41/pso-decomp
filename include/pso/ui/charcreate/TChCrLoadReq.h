@@ -20,8 +20,6 @@ struct CharacterPreviewLoadArgs {
     NJS_TEXLIST *body_textures;
     NJS_TEXLIST *other_textures;
     NJS_TEXLIST *head_textures;
-
-    void copy_from(const CharacterPreviewLoadArgs *source);
 };
 
 LAYOUT_ASSERT(CharacterPreviewLoadArgs_size, sizeof(CharacterPreviewLoadArgs) == 0x20);

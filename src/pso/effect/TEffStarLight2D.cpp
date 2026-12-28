@@ -92,7 +92,7 @@ void TEffStarLightChild::render() {}
 TEffStarLight2D::TEffStarLight2D(Vec *start, StarLightParameters *source, TObject *parent) : TObject(parent) {
     NJS_POINT2 screen;
     m_name = class_name;
-    parameters.copy_from(source);
+    parameters = *source;
     VecCopy(&position, start);
     project_world_to_screen(NULL, &position, &screen.x);
     previous_screen_position.x = screen.x;
@@ -103,19 +103,8 @@ TEffStarLight2D::TEffStarLight2D(Vec *start, StarLightParameters *source, TObjec
 
 TEffStarLight2D::~TEffStarLight2D() {}
 
-void StarLightParameters::copy_from(StarLightParameters *source) {
-    width = source->width;
-    speed = source->speed;
-    color.channels.a = source->color.channels.a;
-    color.channels.r = source->color.channels.r;
-    color.channels.g = source->color.channels.g;
-    color.channels.b = source->color.channels.b;
-    blend_mode = source->blend_mode;
-    alpha_step = source->alpha_step;
-}
-
 void TEffStarLight2D::set_parameters(StarLightParameters *source) {
-    parameters.copy_from(source);
+    parameters = *source;
 }
 
 void TEffStarLight2D::run_task() {
@@ -180,7 +169,7 @@ void TEffStarLight2D::draw_segment(NJS_POINT2 *a, NJS_POINT2 *b, NJS_POINT2 *c, 
     NJS_COLOR colors[4];
     StarLightColor start_color;
     StarLightColor end_color;
-    u8 alpha = parameters.color.channels.a;
+    u8 alpha = parameters.a;
     f32 step = parameters.alpha_step;
     f32 start_alpha = __fmadds((f32)index, step, (f32)alpha);
     f32 end_alpha = __fmadds(index + 1, step, (f32)alpha);
@@ -189,9 +178,9 @@ void TEffStarLight2D::draw_segment(NJS_POINT2 *a, NJS_POINT2 *b, NJS_POINT2 *c, 
     if (parameters.blend_mode == 0) {
         set_additive_blend();
     }
-    u8 r = parameters.color.channels.r;
-    u8 g = parameters.color.channels.g;
-    u8 b_color = parameters.color.channels.b;
+    u8 r = parameters.r;
+    u8 g = parameters.g;
+    u8 b_color = parameters.b;
     start_color.channels.a = clamped_start;
     polygon.p = vertices;
     polygon.col = colors;
@@ -228,10 +217,10 @@ TEffStarLight2D_Base::TEffStarLight2D_Base(TObject *parent, ObjectSetData *set_d
     apply_object_set_data(set_data);
     parameters.width = scale.x;
     parameters.speed = scale.y;
-    parameters.color.channels.a = scale.z;
-    parameters.color.channels.r = set_params[0];
-    parameters.color.channels.g = set_params[1];
-    parameters.color.channels.b = set_params[2];
+    parameters.a = scale.z;
+    parameters.r = set_params[0];
+    parameters.g = set_params[1];
+    parameters.b = set_params[2];
     parameters.blend_mode = 0;
     light = new TEffStarLight2D(&position, &parameters, tl_particle);
 }
@@ -251,10 +240,10 @@ void TEffStarLight2D_Base::run_task() {
     light->copy_position(&position);
     parameters.width = scale.x;
     parameters.speed = scale.y;
-    parameters.color.channels.a = scale.z;
-    parameters.color.channels.r = (f32)set_params[0];
-    parameters.color.channels.g = (f32)set_params[1];
-    parameters.color.channels.b = (f32)set_params[2];
+    parameters.a = scale.z;
+    parameters.r = (f32)set_params[0];
+    parameters.g = (f32)set_params[1];
+    parameters.b = (f32)set_params[2];
     parameters.blend_mode = 0;
     light->set_parameters(&parameters);
 }

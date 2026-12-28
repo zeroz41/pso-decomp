@@ -242,7 +242,7 @@ void TPlayerLobbyMarker::render() {
     push_matrix();
     begin_effect_render();
     saved_model_render_flags = model_render_flags;
-    copy_argb(&saved_model_draw_color, &model_material_color);
+    saved_model_draw_color = model_material_color;
     set_texture_list(&shared_effect_texture_list);
     model_render_flags |= 0x11;
     translate_matrix_vec3(0, get_marker_position(&player->marker_position));
@@ -250,7 +250,7 @@ void TPlayerLobbyMarker::render() {
     scale_matrix(NULL, 1.3f, 1.3f, 1.3f);
     set_constant_material(&player_lobby_marker_color_table[get_material_index()]);
     draw_chunk_object(TMainCursor::get_cursor_model());
-    copy_argb(&model_material_color, &saved_model_draw_color);
+    model_material_color = saved_model_draw_color;
     model_render_flags = saved_model_render_flags;
     end_effect_render();
     pop_matrix();
@@ -552,18 +552,18 @@ void PlayerRequirementStats::set(TObjPlayer *player, player_stats *base_stats, A
                                  ActorParamBlock *resistance_stats) {
     s16 defense;
 
-    atp = base_stats->stats.atp + attack_stats->get_atp_max();
-    defense = base_stats->stats.dfp;
+    atp = base_stats->atp + attack_stats->get_atp_max();
+    defense = base_stats->dfp;
     dfp = defense + resistance_stats->value_1c;
-    mst = base_stats->stats.mst;
-    ata = 0.1f * (f32)(base_stats->stats.ata + attack_stats->get_ata());
-    evp = base_stats->stats.evp + resistance_stats->values[0];
-    lck = base_stats->stats.lck;
-    resist[0] = resistance_stats->values[1];
-    resist[1] = resistance_stats->values[2];
-    resist[2] = resistance_stats->values[3];
-    resist[3] = resistance_stats->values[4];
-    resist[4] = resistance_stats->values[5];
+    mst = base_stats->mst;
+    ata = 0.1f * (f32)(base_stats->ata + attack_stats->get_ata());
+    evp = base_stats->evp + resistance_stats->evp;
+    lck = base_stats->lck;
+    resist[0] = resistance_stats->efr;
+    resist[1] = resistance_stats->eic;
+    resist[2] = resistance_stats->eth;
+    resist[3] = resistance_stats->elt;
+    resist[4] = resistance_stats->edk;
 }
 
 void PlayerLevelStats::set(TObjPlayer *player, player_stats *base_stats, AttackParams *attack_stats,
@@ -646,7 +646,7 @@ void RenderMaterialState::save() {
     render_flags = model_render_flags;
     polygon_and_mask = chunk_polygon_flags_and_mask;
     polygon_or_mask = chunk_polygon_flags_or_mask;
-    copy_argb(&color, &model_material_color);
+    color = model_material_color;
 }
 
 void RenderMaterialState::restore() {

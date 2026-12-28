@@ -138,13 +138,7 @@ void TItemWpnCard::init_weapon_effect_descriptor(WeaponEffectDescriptor *desc) {
     desc->scale = effect_scale;
     desc->spin[2] = ANGLE_DEGREES(270);
     desc->flags |= ATTACK_COL_FLAG_STAR_LIGHT;
-    // copy_argb reads the color get_weapon_color returns, with no named copy.
-#ifdef __MWERKS__
-    copy_argb(&desc->color, &get_weapon_color());
-#else
-    NJS_ARGB color = get_weapon_color();
-    copy_argb(&desc->color, &color);
-#endif
+    desc->color = get_weapon_color();
     desc->hit_effect = hit_effect;
     desc->wall_effect = wall_effect;
 }

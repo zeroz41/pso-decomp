@@ -1171,27 +1171,27 @@ void TBoss6Type2::init_segment_range() {
     ActorParamBlock *e = this->param_block;
     s32 min;
     s32 max;
-    max = e->values[1];
+    max = e->efr;
     min = max;
-    if (min > e->values[2]) {
-        min = e->values[2];
-    } else if (max < e->values[2]) {
-        max = e->values[2];
+    if (min > e->eic) {
+        min = e->eic;
+    } else if (max < e->eic) {
+        max = e->eic;
     }
-    if (min > e->values[3]) {
-        min = e->values[3];
-    } else if (max < e->values[3]) {
-        max = e->values[3];
+    if (min > e->eth) {
+        min = e->eth;
+    } else if (max < e->eth) {
+        max = e->eth;
     }
-    if (min > e->values[4]) {
-        min = e->values[4];
-    } else if (max < e->values[4]) {
-        max = e->values[4];
+    if (min > e->elt) {
+        min = e->elt;
+    } else if (max < e->elt) {
+        max = e->elt;
     }
-    if (min > e->values[5]) {
-        min = e->values[5];
-    } else if (max < e->values[5]) {
-        max = e->values[5];
+    if (min > e->edk) {
+        min = e->edk;
+    } else if (max < e->edk) {
+        max = e->edk;
     }
     segment_min = min;
     segment_max = max;
@@ -1204,33 +1204,33 @@ void TBoss6Type2::update_segments() {
     s16 max;
 
     max = segment_max;
-    params_copy.values[5] = max;
-    params_copy.values[4] = max;
-    params_copy.values[3] = max;
-    params_copy.values[2] = max;
-    params_copy.values[1] = max;
+    params_copy.edk = max;
+    params_copy.elt = max;
+    params_copy.eth = max;
+    params_copy.eic = max;
+    params_copy.efr = max;
     switch (variant) {
     case ATTACK_KIND_FIRE:
-        params_copy.values[1] = segment_min;
+        params_copy.efr = segment_min;
         break;
     case ATTACK_KIND_ICE:
-        params_copy.values[2] = segment_min;
+        params_copy.eic = segment_min;
         break;
     case ATTACK_KIND_THUNDER:
-        params_copy.values[3] = segment_min;
+        params_copy.eth = segment_min;
         break;
     case ATTACK_KIND_LIGHT:
-        params_copy.values[4] = segment_min;
+        params_copy.elt = segment_min;
         break;
     case ATTACK_KIND_DARK:
-        params_copy.values[5] = segment_min;
+        params_copy.edk = segment_min;
         break;
     }
-    element_resist[ELEMENT_FIRE] = params_copy.values[1];
-    element_resist[ELEMENT_THUNDER] = params_copy.values[3];
-    element_resist[ELEMENT_ICE] = params_copy.values[2];
-    element_resist[ELEMENT_DARK] = params_copy.values[5];
-    element_resist[ELEMENT_LIGHT] = params_copy.values[4];
+    element_resist[ELEMENT_FIRE] = params_copy.efr;
+    element_resist[ELEMENT_THUNDER] = params_copy.eth;
+    element_resist[ELEMENT_ICE] = params_copy.eic;
+    element_resist[ELEMENT_DARK] = params_copy.edk;
+    element_resist[ELEMENT_LIGHT] = params_copy.elt;
 }
 
 void TBoss6Type2::copy_vec_array() {

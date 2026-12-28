@@ -824,11 +824,6 @@ void TObjEneGyaranzo::spawn_missile_volley() {
     play_sound_effect(remap_sound_for_area(0x4003AD0A), &position, 0, 0);
 }
 
-void EnemyTargetCandidate::copy_from(const EnemyTargetCandidate *source) {
-    id = source->id;
-    distance_squared = source->distance_squared;
-}
-
 void TObjEneGyaranzo::select_targets() {
     s32 count;
     s32 n;
@@ -878,17 +873,17 @@ void TObjEneGyaranzo::select_targets() {
         switch (n) {
         case 0:
             for (i = 0; i < ARRAY_COUNT(TObjGyaranzoMissile_target_slots); i++) {
-                TObjGyaranzoMissile_target_slots[i].copy_from(&def);
+                TObjGyaranzoMissile_target_slots[i] = def;
             }
             break;
         case 2:
             for (i = n; i < ARRAY_COUNT(TObjGyaranzoMissile_target_slots); i++) {
-                TObjGyaranzoMissile_target_slots[i].copy_from(&TObjGyaranzoMissile_target_slots[i % n]);
+                TObjGyaranzoMissile_target_slots[i] = TObjGyaranzoMissile_target_slots[i % n];
             }
             break;
         default:
             for (i = n; i < ARRAY_COUNT(TObjGyaranzoMissile_target_slots); i++) {
-                TObjGyaranzoMissile_target_slots[i].copy_from(&TObjGyaranzoMissile_target_slots[best]);
+                TObjGyaranzoMissile_target_slots[i] = TObjGyaranzoMissile_target_slots[best];
             }
             break;
         }
@@ -899,9 +894,9 @@ void TObjEneGyaranzo::select_targets() {
             if (TObjGyaranzoMissile_target_slots[i].distance_squared >
                 TObjGyaranzoMissile_target_slots[j].distance_squared) {
                 EnemyTargetCandidate tmp;
-                tmp.copy_from(&TObjGyaranzoMissile_target_slots[i]);
-                TObjGyaranzoMissile_target_slots[i].copy_from(&TObjGyaranzoMissile_target_slots[j]);
-                TObjGyaranzoMissile_target_slots[j].copy_from(&tmp);
+                tmp = TObjGyaranzoMissile_target_slots[i];
+                TObjGyaranzoMissile_target_slots[i] = TObjGyaranzoMissile_target_slots[j];
+                TObjGyaranzoMissile_target_slots[j] = tmp;
             }
         }
     }

@@ -1714,7 +1714,7 @@ void TObjEneMe3SinowZoa::render() {
         saved_model_render_flags = model_render_flags;
         saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
         saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
-        copy_argb(&saved_model_draw_color, &model_material_color);
+        saved_model_draw_color = model_material_color;
         if (!(this->floor_flags & 0x4000)) {
             this->update_player_state_default();
             enable_model_depth_write();
@@ -1757,7 +1757,7 @@ void TObjEneMe3SinowZoa::render() {
         if (this->try_run_effect_m7() == 0 && this->fade.has_partial_opacity()) {
             this->fade.clear_flag_and_notify();
         }
-        copy_argb(&model_material_color, &saved_model_draw_color);
+        model_material_color = saved_model_draw_color;
         chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
         chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
         model_render_flags = saved_model_render_flags;

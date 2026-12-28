@@ -279,13 +279,7 @@ inline s32 LockOnActionSlot::get_actor_include_mask() {
 }
 
 inline void LockOnActionSlot::store_sorted_record(TargetCursorRecord *src, TargetCursorRecord *dst) {
-    dst->copy_from(src);
-}
-
-inline void TargetCursorRecord::copy_from(TargetCursorRecord *src) {
-    id = src->id;
-    flag = src->flag;
-    value = src->value;
+    *dst = *src;
 }
 
 inline void TLockOnCursor::init_slot(s32 i) {

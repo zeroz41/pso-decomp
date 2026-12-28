@@ -140,18 +140,8 @@ void init_depth_alpha_state() {
     depth_buffer_settings.z_update = 1;
     depth_buffer_settings.alpha_ref = 0xBF;
     depth_buffer_settings.draw_list_mask = 1;
-    depth_buffer_config_copy.copy(&depth_buffer_settings);
-    saved_depth_alpha_scene_state.copy(&depth_buffer_settings);
-}
-
-void DepthAlphaState::copy(DepthAlphaState *src) {
-    alpha_compare = src->alpha_compare;
-    z_before_tex = src->z_before_tex;
-    z_compare = src->z_compare;
-    z_func = src->z_func;
-    z_update = src->z_update;
-    alpha_ref = src->alpha_ref;
-    draw_list_mask = src->draw_list_mask;
+    depth_buffer_config_copy = depth_buffer_settings;
+    saved_depth_alpha_scene_state = depth_buffer_settings;
 }
 
 void install_depth_alpha_state() {
@@ -162,8 +152,8 @@ void install_depth_alpha_state() {
     depth_buffer_settings.z_update = 1;
     depth_buffer_settings.alpha_ref = 0xBF;
     depth_buffer_settings.draw_list_mask = 1;
-    depth_buffer_config_copy.copy(&depth_buffer_settings);
-    saved_depth_alpha_scene_state.copy(&depth_buffer_settings);
+    depth_buffer_config_copy = depth_buffer_settings;
+    saved_depth_alpha_scene_state = depth_buffer_settings;
     set_chunk_draw_end_callback(restore_saved_depth_alpha_state);
     set_ginja_draw_end_callback(restore_saved_depth_alpha_state);
 }
@@ -178,11 +168,11 @@ void set_draw_list_mask(u32 mask) {
 }
 
 void restore_depth_buffer_settings() {
-    depth_buffer_settings.copy(&saved_depth_alpha_scene_state);
+    depth_buffer_settings = saved_depth_alpha_scene_state;
 }
 
 void save_depth_buffer_settings() {
-    saved_depth_alpha_scene_state.copy(&depth_buffer_settings);
+    saved_depth_alpha_scene_state = depth_buffer_settings;
 }
 
 void restore_alpha_ref() {
@@ -243,7 +233,7 @@ void set_depth_buffer_settings_3() {
 }
 
 void restore_saved_depth_alpha_state(void) {
-    depth_buffer_settings.copy(&saved_depth_alpha_scene_state);
+    depth_buffer_settings = saved_depth_alpha_scene_state;
     GXSetAlphaCompare(depth_buffer_settings.alpha_compare, 0, GX_AOP_AND, GX_ALWAYS, 0);
     GXSetZCompLoc(depth_buffer_settings.z_before_tex);
     GXSetZMode(depth_buffer_settings.z_compare, depth_buffer_settings.z_func, depth_buffer_settings.z_update);

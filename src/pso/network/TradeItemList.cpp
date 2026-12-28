@@ -208,11 +208,6 @@ s32 TradeItemList::get_item_count(u32 id) {
     return 0;
 }
 
-inline void TradeItemEntry::copy_from(TradeItemEntry *src) {
-    id = src->id;
-    count = src->count;
-}
-
 void TradeItemList::remove_trade_entry(u32 id) {
     TradeItemEntry *p;
     s32 i;
@@ -233,7 +228,7 @@ void TradeItemList::remove_trade_entry(u32 id) {
         if ((p->id + 0x10000) == 0xFF01) {
             break;
         }
-        p[-1].copy_from(p);
+        p[-1] = *p;
         p->id = 0xFFFFFFFF;
         i++;
         p->count = 0;

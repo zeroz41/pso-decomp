@@ -418,9 +418,9 @@ void TWindowSubStatusDisp::vt12() {
         q = pl->get_stats();
         if (q != NULL) {
             e = (TWindowItemNumber *)get_array_entry(14);
-            e->value = q->stats.mst;
+            e->value = q->mst;
             e = (TWindowItemNumber *)get_array_entry(32);
-            e->value = q->stats.lck;
+            e->value = q->lck;
         }
     }
     if (pl->build_player_equipment_requirement_stats(&cur) != 0) {

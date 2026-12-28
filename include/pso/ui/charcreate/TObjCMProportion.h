@@ -23,6 +23,4 @@ public:
     static void poll_pad_buttons();
 };
 
-void copy_creation_input_state(CreationInputState *dst, CreationInputState *src);
-
 #endif

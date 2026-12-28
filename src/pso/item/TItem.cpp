@@ -259,9 +259,9 @@ void TItem::render_shadows() {
             saved_model_render_flags = model_render_flags;
             saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
             saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
-            copy_argb(&saved_model_draw_color, &model_material_color);
+            saved_model_draw_color = model_material_color;
             render_equipped_shadow();
-            copy_argb(&model_material_color, &saved_model_draw_color);
+            model_material_color = saved_model_draw_color;
             chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
             chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
             model_render_flags = saved_model_render_flags;
@@ -899,7 +899,7 @@ void TItem::begin_offset_material_color(const NJS_ARGB *color) {
 
 void TItem::end_material_color() {
     if (item_render_state.test_flags_any(ITEM_RENDER_MATERIAL)) {
-        copy_argb(&model_material_color, &saved_model_draw_color);
+        model_material_color = saved_model_draw_color;
         model_render_flags = saved_model_render_flags;
         item_render_state.clear(ITEM_RENDER_MATERIAL);
     }
@@ -1355,7 +1355,7 @@ void TItem::render_present_box() {
         saved_model_render_flags = model_render_flags;
         saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
         saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
-        copy_argb(&saved_model_draw_color, &model_material_color);
+        saved_model_draw_color = model_material_color;
         model_render_flags |= 0x10;
         set_draw_list_mask(3);
         ::begin_effect_render();
@@ -1371,7 +1371,7 @@ void TItem::render_present_box() {
         ::end_effect_render();
         set_default_alpha_blend();
         restore_draw_list_mask();
-        copy_argb(&model_material_color, &saved_model_draw_color);
+        model_material_color = saved_model_draw_color;
         chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
         chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
         model_render_flags = saved_model_render_flags;

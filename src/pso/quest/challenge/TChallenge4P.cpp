@@ -341,7 +341,7 @@ void rebuild_players_for_stage(s32 stage) {
         if (p != NULL) {
             VecCopy(&pos, &p->position);
             info = *(disp_data_part2 *)&p->appearance;
-            hdr.copy_from(&p->guild_card_tag);
+            hdr = p->guild_card_tag;
             map = (p)->get_controller_port();
             delete p;
             switch (info.v1_flags & CLASS_FLAG_TYPE_MASK) {
@@ -368,7 +368,7 @@ void rebuild_players_for_stage(s32 stage) {
                     return;
                 }
             }
-            p->guild_card_tag.copy_from(&hdr);
+            p->guild_card_tag = hdr;
             p->set_position_from(&pos);
             p->save_previous_position();
             p->reset_motion_fields();
@@ -718,21 +718,9 @@ void save_challenge_tombstone_spot(s32 client) {
             spot->floor = challenge4p_mode_state.current_floor;
             VecCopy(&spot->position, &p->position);
             TObjTombstoneSpot *saved = &get_character_save_record(client)->challenge.tombstone_spot;
-            copy_tombstone_spot(saved, spot);
+            *saved = *spot;
         }
     }
-}
-
-void copy_tombstone_spot(TObjTombstoneSpot *destination, const TObjTombstoneSpot *source) {
-    destination->phase = source->phase;
-    destination->layout = source->layout;
-    destination->floor = source->floor;
-    destination->pad_3 = source->pad_3;
-#ifdef __MWERKS__
-    __memcpy(&destination->position, &source->position, sizeof(Vec));
-#else
-    destination->position = source->position;
-#endif
 }
 
 void spawn_player_tombstones2() {

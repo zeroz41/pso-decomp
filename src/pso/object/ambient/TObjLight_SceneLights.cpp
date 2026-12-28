@@ -103,7 +103,7 @@ void register_actor_light(s32 id, TObjLight *light) {
     if (actor_light_count < ARRAY_COUNT(actor_light_table)) {
         actor_light_table[actor_light_count].id = id;
         VecCopy(&actor_light_table[actor_light_count].direction, &light->actor_direction);
-        copy_argb(&actor_light_table[actor_light_count].color, &light->actor_color);
+        actor_light_table[actor_light_count].color = light->actor_color;
         actor_light_count += 1;
     }
 }
@@ -118,7 +118,7 @@ void publish_light_direction_color(u32 id, const Vec *dir, NJS_ARGB *color) {
             if (id == e->id) {
                 light_table[i].id = id;
                 VecCopy(&e->direction, dir);
-                copy_argb(&e->color, color);
+                e->color = *color;
                 add = 0;
                 light_table[i].flags |= 2;
                 break;
@@ -130,7 +130,7 @@ void publish_light_direction_color(u32 id, const Vec *dir, NJS_ARGB *color) {
         if (add) {
             light_table[light_count].id = id;
             VecCopy(&light_table[light_count].direction, dir);
-            copy_argb(&light_table[light_count].color, color);
+            light_table[light_count].color = *color;
             light_table[light_count].flags |= 2;
             light_count++;
         }
@@ -173,11 +173,11 @@ void TObjLight::find_light_params(Vec *dir, NJS_ARGB *color, u32 id) {
         ActorLight *e = &actor_light_table[i];
         if (id == e->id) {
             VecCopy(dir, &e->direction);
-            copy_argb(color, &e->color);
+            *color = e->color;
             return;
         }
     }
-    copy_argb(color, &scene_light_state.color);
+    *color = scene_light_state.color;
     VecCopy(dir, &scene_light_state.view_direction);
 }
 

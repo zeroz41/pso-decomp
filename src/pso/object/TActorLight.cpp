@@ -50,7 +50,7 @@ void TTecLight::run_task() {
         amb1 = __fmadds(frac, peak - scene_light_state.ambient, scene_light_state.ambient);
         inten1 = __fmadds(frac, intensity - scene_light_state.intensity, scene_light_state.intensity);
         publish_actor_light_scalars(source->get_entity_id(), inten1, amb1);
-        copy_argb(&unused, &baseColor);
+        unused = baseColor;
         approach_vector_fixed_distance(&direction, &desired, &direction, step);
         approach_rgb_clamped(&unused, &color, 0.1f);
     } else {
@@ -76,7 +76,7 @@ TTecLight::TTecLight(f32 step, f32 peak, f32 intensity, NJS_ARGB *color, Vec *de
                      TObject *parent)
     : TObject(parent) {
     NJS_ARGB scene_color;
-    copy_argb(&this->color, color);
+    this->color = *color;
     VecCopy(&this->desired, desired);
     this->duration = duration;
     age = 0;
@@ -92,7 +92,7 @@ TTecLight::TTecLight(f32 step, f32 peak, f32 intensity, NJS_ARGB *color, Vec *de
 TTecLight::TTecLight(f32 step, NJS_ARGB *color, Vec *desired, s32 duration, TObjBase *source, TObject *parent)
     : TObject(parent) {
     NJS_ARGB scene_color;
-    copy_argb(&this->color, color);
+    this->color = *color;
     VecCopy(&this->desired, desired);
     this->duration = duration;
     age = 0;

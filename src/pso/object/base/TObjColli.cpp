@@ -56,10 +56,10 @@ s32 TObjColli::access_object_saved_state(QuestObjectEntry *saved_state, s16 load
         return 0;
     }
     if (load == 0) {
-        quest_object_entries[index].copy_from(saved_state);
+        quest_object_entries[index] = *saved_state;
     }
     if (load == 1) {
-        saved_state->copy_from(&quest_object_entries[index]);
+        *saved_state = quest_object_entries[index];
     }
     return 1;
 }
@@ -944,7 +944,7 @@ void TObjColli::send_object_state_update(QuestObjectEntry *source) {
     QuestObjectEntry state;
     FloorObjectSetRow *entry;
     if (source != NULL) {
-        state.copy_from(source);
+        state = *source;
     } else {
         access_object_saved_state(&state, 1);
     }

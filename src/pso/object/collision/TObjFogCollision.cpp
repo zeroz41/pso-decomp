@@ -134,7 +134,7 @@ void TObjFogCollision::draw_volume() {
         NJS_ARGB c3 = { 0.2f, 0.5f, 0.5f, 0.5f };
         NJS_ARGB cd = { 0.5f, 0.5f, 1.0f, 1.0f };
         saved_model_render_flags = model_render_flags;
-        copy_argb(&saved_model_draw_color, &model_material_color);
+        saved_model_draw_color = model_material_color;
         saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
         saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
         model_render_flags |= 0x810;
@@ -161,7 +161,7 @@ void TObjFogCollision::draw_volume() {
         pop_matrix();
         chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
         chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
-        copy_argb(&model_material_color, &saved_model_draw_color);
+        model_material_color = saved_model_draw_color;
         model_render_flags = saved_model_render_flags;
     }
 }

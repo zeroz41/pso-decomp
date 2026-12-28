@@ -916,7 +916,7 @@ void TBoss5Gryphon::run_default_state() {
 
 void TBoss5Gryphon::emit_landing_impact() {
     DragonAttackParams stack;
-    copy_dragon_attack_params(&stack, &boss5_gryphon_params_b);
+    stack = boss5_gryphon_params_b;
     stack.radius = boss5_gryphon_battle_movement_params[2]->attack.landing_radius;
     reload_stats_for_phase(boss5_gryphon_battle_movement_params[2]);
     boss5_attack_floor_in_range(&position, &stack);
@@ -934,7 +934,7 @@ void TBoss5Gryphon::emit_wing_attacks() {
     Vec pts[10];
     Vec *p;
     s32 i;
-    copy_dragon_attack_params(&fx, &gryphon_effect_param_block);
+    fx = gryphon_effect_param_block;
     clear_pointer_buffer(attack_history);
     p = pts;
     VecCopy(p++, &bone_positions[3]);
@@ -975,7 +975,7 @@ void TBoss5Gryphon::emit_wing_attacks() {
 void TBoss5Gryphon::emit_flight_body_attacks() {
     DragonAttackParams prm;
     Vec *point;
-    copy_dragon_attack_params(&prm, &boss8_dragon_attack_params);
+    prm = boss8_dragon_attack_params;
     clear_pointer_buffer(attack_history);
     reset_hp(NULL, boss5_gryphon_attack_params[3], NULL);
     point = &bone_positions[11];

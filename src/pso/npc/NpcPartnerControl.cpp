@@ -558,7 +558,7 @@ s32 is_active(TObjBase *obj) {
 }
 
 void TNpcPlayer::AiParams::copy_entry_by_index(s32 index) {
-    npc_player_ai_templates[index].copy(this);
+    npc_player_ai_templates[index] = *this;
 }
 
 // Where prepare_hospital_return sends the NPC partners; indexed by get_episode(). The same spot in

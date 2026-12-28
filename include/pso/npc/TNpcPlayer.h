@@ -10,8 +10,6 @@ class TObjPlayer;
 
 // One entry of NpcPlayerView's sorted list of nearby targets.
 struct NpcPlayerViewTarget {
-    void copy(NpcPlayerViewTarget *src);
-
     u32 entity_id;
     s32 collider;    // collision body index
     f32 distance_sq; // squared horizontal distance
@@ -180,7 +178,6 @@ struct TNpcPlayer : public TObject {
         u8 attack_probability;
         u8 attack_technique_probability;
         f32 escort_keep_distance; // inferred: calc_follow_goal holds an escort partner this far short of its goal
-        void copy(AiParams *src);
         void copy_entry_by_index(s32 index);
     };
 

@@ -16,8 +16,6 @@ struct TextureUvAnimation {
     u16 id;
     u16 texture;
     f32 u, v, du, dv;
-
-    void copy_from(TextureUvAnimation *src);
 };
 
 // One entry of the material info file: the indirect-texture effect of a material id.

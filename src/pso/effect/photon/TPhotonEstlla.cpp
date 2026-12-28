@@ -180,7 +180,7 @@ void TPhotonEstlla::render() {
         rotate_matrix_y(0, rotation.y);
         set_photon_blast_joint_callback();
         saved_model_render_flags = model_render_flags;
-        copy_argb(&saved_model_draw_color, &model_material_color);
+        saved_model_draw_color = model_material_color;
         saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
         saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
         model_render_flags |= 0x200820;
@@ -191,7 +191,7 @@ void TPhotonEstlla::render() {
         clear_motion_packed_rotation();
         chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
         chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
-        copy_argb(&model_material_color, &saved_model_draw_color);
+        model_material_color = saved_model_draw_color;
         model_render_flags = saved_model_render_flags;
         clear_photon_blast_joint_callback();
         pop_matrix();

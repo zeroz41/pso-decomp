@@ -292,4 +292,20 @@ void set_active_camera_pose(Vec *position, Vec *target);
 void set_active_camera_pose_from_params(CameraParams *params);
 void start_camera_shake(s32 frames, f32 amplitude);
 
+inline void TCameraCtrl::reset_mode() {
+    camera_mode = 0;
+}
+
+inline void TCameraCtrl::set_camera_view_count(int count) {
+    camera_view_count = count;
+}
+
+inline void TCameraCtrl::set_mode(int mode) {
+    camera_mode = mode;
+}
+
+inline s8 TCameraCtrl::get_view_state() {
+    return active_view;
+}
+
 #endif

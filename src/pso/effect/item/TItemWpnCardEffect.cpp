@@ -67,7 +67,7 @@ TItemWpnCardEffect::TItemWpnCardEffect(TObject *parent, ActorBodyHit *hit, Vec *
     : TObject(parent) {
     target_id = hit->target->get_entity_id();
     this->item_id = item_id;
-    copy_actor_body_hit(&hit_target, hit);
+    hit_target = *hit;
     VecCopy(&this->direction, direction);
     VecCopy(&position, &hit->target->bodies[hit->body].center);
     rotation.y = RADIANS_TO_ANGLE * atan2_float(direction->x, direction->z);
@@ -251,7 +251,7 @@ void TItemWpnCardEffectModel::render() {
             model = ((TItemEquipBase *)equipped_item)->second_model;
             if (model != NULL) {
                 saved_model_render_flags = model_render_flags;
-                copy_argb(&saved_model_draw_color, &model_material_color);
+                saved_model_draw_color = model_material_color;
                 model_render_flags |= 0x20;
                 set_constant_material(&color);
                 set_texlist(equipped_item->get_texlist());
@@ -261,7 +261,7 @@ void TItemWpnCardEffectModel::render() {
                 scale_current_matrix(&scale.x);
                 draw_ginja_object(model);
                 pop_matrix();
-                copy_argb(&model_material_color, &saved_model_draw_color);
+                model_material_color = saved_model_draw_color;
                 model_render_flags = saved_model_render_flags;
             }
         }

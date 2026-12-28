@@ -39,7 +39,6 @@ public:
     static void show_creation_icon(s32 index);
     static void show_only_creation_icons(s32 count, const s32 *ids);
     static void init_icon_table();
-    static void copy_icon_state(CreationIconState *dst, CreationIconState *src);
 
     static CreationIconGroup icon_group_table[7];
     static f32 horizontal_scroll_offset;

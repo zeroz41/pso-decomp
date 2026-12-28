@@ -16,10 +16,16 @@ struct AttackParams {
     f32 attack_range;
     s32 attack_angle;
     f32 damage_radius;
-    s16 pad_14[4];
-    s32 pad_1c[5];
+    s16 pad_14;
+    s16 pad_16;
+    s16 pad_18;
+    s16 pad_1a;
+    s32 pad_1c;
+    s32 pad_20;
+    s32 pad_24;
+    s32 pad_28;
+    s32 pad_2c;
 
-    AttackParams &operator=(AttackParams &src);
     s16 get_atp_min();
     s16 get_atp_max();
     s16 get_ata();
@@ -45,14 +51,20 @@ LAYOUT_ASSERT(AttackParamsSize, sizeof(AttackParams) == 0x30);
 // An actor's parameter block (TObjAction at 0x31C); an equipped item keeps
 // its own bonus in the same layout and adds it to it.
 struct ActorParamBlock {
-    s16 values[6];
-    s32 pad_c[4];
+    s16 evp;
+    s16 efr;
+    s16 eic;
+    s16 eth;
+    s16 elt;
+    s16 edk;
+    s32 pad_c;
+    s32 pad_10;
+    s32 pad_14;
+    s32 pad_18;
     s32 value_1c;
 
-    ActorParamBlock &operator=(ActorParamBlock &src);
     void swap_endian();
-    // An equipped item's bonus to one value: values[0] EVP, [1] EFR,
-    // [2] EIC, [3] ETH, [4] ELT, [5] EDK, value_1c DFP.
+    // An equipped item's bonus to one value (value_1c is DFP).
     void add_evp(s32 amount);
     void add_efr(s32 amount);
     void add_eic(s32 amount);

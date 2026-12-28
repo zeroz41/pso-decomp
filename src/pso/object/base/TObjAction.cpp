@@ -281,26 +281,24 @@ s32 TObjAction::recalc_combat_stats(player_stats *base_stats, AttackParams *atta
                                     ActorParamBlock *resistance_stats, f32 xscale, f32 yscale) {
     if (base_stats != NULL) {
         this->stat_block = base_stats;
-        this->hpmax =
-            (s16)__fmadds(xscale, (f32)(this->stat_block->stats.hp + this->stat_block->level), (f32)this->hp_bonus);
+        this->hpmax = (s16)__fmadds(xscale, (f32)(this->stat_block->hp + this->stat_block->level), (f32)this->hp_bonus);
         this->hp = this->hpmax;
         if (this->has_target_attribute(TARGET_ATTRIBUTE_MACHINE)) {
             this->tpmax = 0;
             this->tp = 0;
         } else {
-            this->tpmax = (s16)__fmadds(yscale, (f32)(this->stat_block->stats.mst + this->stat_block->level),
-                                        (f32)this->tp_bonus);
+            this->tpmax =
+                (s16)__fmadds(yscale, (f32)(this->stat_block->mst + this->stat_block->level), (f32)this->tp_bonus);
             this->tp = this->tpmax;
         }
     } else if (this->stat_block != NULL) {
-        this->hpmax =
-            (s16)__fmadds(xscale, (f32)(this->stat_block->stats.hp + this->stat_block->level), (f32)this->hp_bonus);
+        this->hpmax = (s16)__fmadds(xscale, (f32)(this->stat_block->hp + this->stat_block->level), (f32)this->hp_bonus);
         if (this->has_target_attribute(TARGET_ATTRIBUTE_MACHINE)) {
             this->tpmax = 0;
             this->tp = 0;
         } else {
-            this->tpmax = (s16)__fmadds(yscale, (f32)(this->stat_block->stats.mst + this->stat_block->level),
-                                        (f32)this->tp_bonus);
+            this->tpmax =
+                (s16)__fmadds(yscale, (f32)(this->stat_block->mst + this->stat_block->level), (f32)this->tp_bonus);
         }
     } else {
         return 0;
@@ -315,17 +313,17 @@ s32 TObjAction::recalc_combat_stats(player_stats *base_stats, AttackParams *atta
     } else if (this->param_block == NULL) {
         return 0;
     }
-    this->base_atp = this->atp = this->stat_block->stats.atp;
+    this->base_atp = this->atp = this->stat_block->atp;
     this->base_atp_range = this->atp_range = this->get_stats_atp_max() - this->get_actor_attack_params_atp_min();
-    this->base_evp = this->evp = this->stat_block->stats.evp + this->param_block->values[0];
-    this->base_dfp = this->dfp = this->stat_block->stats.dfp + this->param_block->value_1c;
-    this->ata = (s16)(0.1f * (f32)(this->stat_block->stats.ata + get_attack_params_ata()));
-    this->lck = this->stat_block->stats.lck;
-    this->element_resist[ELEMENT_FIRE] = this->param_block->values[1];
-    this->element_resist[ELEMENT_THUNDER] = this->param_block->values[3];
-    this->element_resist[ELEMENT_ICE] = this->param_block->values[2];
-    this->element_resist[ELEMENT_LIGHT] = this->param_block->values[4];
-    this->element_resist[ELEMENT_DARK] = this->param_block->values[5];
+    this->base_evp = this->evp = this->stat_block->evp + this->param_block->evp;
+    this->base_dfp = this->dfp = this->stat_block->dfp + this->param_block->value_1c;
+    this->ata = (s16)(0.1f * (f32)(this->stat_block->ata + get_attack_params_ata()));
+    this->lck = this->stat_block->lck;
+    this->element_resist[ELEMENT_FIRE] = this->param_block->efr;
+    this->element_resist[ELEMENT_THUNDER] = this->param_block->eth;
+    this->element_resist[ELEMENT_ICE] = this->param_block->eic;
+    this->element_resist[ELEMENT_LIGHT] = this->param_block->elt;
+    this->element_resist[ELEMENT_DARK] = this->param_block->edk;
     this->adjust_atp((f32)this->get_base_atp() * this->get_status_effect_amount(STATUS_SLOT_ATTACK));
     this->adjust_atp_range((f32)this->get_base_atp_range() * this->get_status_effect_amount(STATUS_SLOT_ATTACK));
     this->adjust_dfp((f32)this->get_base_dfp() * this->get_status_effect_amount(STATUS_SLOT_DEFENSE));
@@ -335,22 +333,22 @@ s32 TObjAction::recalc_combat_stats(player_stats *base_stats, AttackParams *atta
 s32 TObjAction::set_motion_params(player_stats *base_stats) {
     if (base_stats != NULL) {
         this->stat_block = base_stats;
-        this->hpmax = this->stat_block->stats.hp + this->stat_block->level + this->hp_bonus;
-        this->tpmax = this->stat_block->stats.mst + this->stat_block->level + this->tp_bonus;
+        this->hpmax = this->stat_block->hp + this->stat_block->level + this->hp_bonus;
+        this->tpmax = this->stat_block->mst + this->stat_block->level + this->tp_bonus;
         this->hp = this->hpmax;
         this->tp = this->tpmax;
     } else if (this->stat_block != NULL) {
-        this->hpmax = this->stat_block->stats.hp + this->stat_block->level + this->hp_bonus;
-        this->tpmax = this->stat_block->stats.mst + this->stat_block->level + this->tp_bonus;
+        this->hpmax = this->stat_block->hp + this->stat_block->level + this->hp_bonus;
+        this->tpmax = this->stat_block->mst + this->stat_block->level + this->tp_bonus;
     } else {
         return 0;
     }
-    this->base_atp = this->atp = this->stat_block->stats.atp;
+    this->base_atp = this->atp = this->stat_block->atp;
     this->base_atp_range = this->atp_range = 0;
-    this->base_evp = this->evp = this->stat_block->stats.evp;
-    this->base_dfp = this->dfp = this->stat_block->stats.dfp;
-    this->ata = (s16)(0.1f * (f32)this->stat_block->stats.ata);
-    this->lck = this->stat_block->stats.lck;
+    this->base_evp = this->evp = this->stat_block->evp;
+    this->base_dfp = this->dfp = this->stat_block->dfp;
+    this->ata = (s16)(0.1f * (f32)this->stat_block->ata);
+    this->lck = this->stat_block->lck;
     this->element_attack[ELEMENT_DARK] = 0;
     this->element_attack[ELEMENT_LIGHT] = 0;
     this->element_attack[ELEMENT_ICE] = 0;
@@ -1221,14 +1219,9 @@ WeaponAttribute *TObjPlayer::get_attribute_entry(s32 i) {
     return 0;
 }
 
-void WeaponAttribute::copy(WeaponAttribute *src) {
-    area = src->area;
-    percent = src->percent;
-}
-
 void TObjPlayer::set_attribute_entry(s32 i, WeaponAttribute *attribute) {
     if (i < ARRAY_COUNT(attack_attributes)) {
-        attack_attributes[i].copy(attribute);
+        attack_attributes[i] = *attribute;
     }
 }
 
@@ -1808,7 +1801,7 @@ f32 TObjAction::receive_direct_attack(TObjBase *att, DirectAttackPayload payload
         immune = 0;
     }
     if (this->attacker_id < FIRST_OBJECT_ID) {
-        mst = attacker->stat_block->stats.mst;
+        mst = attacker->stat_block->mst;
         if (mst < 0.0f) {
             mst = 0.0f;
         }

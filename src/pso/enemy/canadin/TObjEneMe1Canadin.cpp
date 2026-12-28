@@ -270,7 +270,7 @@ void TObjEneMe1Canadin::setup_enemy() {
     work_point.z = 0.0f;
     eff_line = 0;
     particle_emitter = 0;
-    copy_argb(&core_color, (NJS_ARGB *)&me1_canadin_map_core_default_vec4);
+    core_color = me1_canadin_map_core_default_vec4;
     core_color.a = 0.0f;
     fade_mode = FADE_NONE;
     core_color_packed = 0;
@@ -589,7 +589,7 @@ void TObjEneMe1Canadin::update_fade_sequence() {
                 break;
             case 'c':
                 this->fade_mode = FADE_NONE;
-                copy_argb(&this->core_color, (NJS_ARGB *)&canadin_formation_reset_vec4);
+                this->core_color = canadin_formation_reset_vec4;
                 break;
             case 'a':
                 this->core_color.a = 1.0f;
@@ -610,7 +610,7 @@ void TObjEneMe1Canadin::start_fade_sequence(s32 sequence) {
 }
 
 void TObjEneMe1Canadin::set_core_color(const NJS_ARGB *color) {
-    copy_argb(&core_color, (NJS_ARGB *)color);
+    core_color = *(NJS_ARGB *)color;
     pack_color_rgba();
 }
 
@@ -2052,7 +2052,7 @@ void TObjEneMe1CanadinLeader::update_formation_state() {
         if (this->fade_mode == FADE_NONE) {
             this->formation_state = FORMATION_STATE_FIRST_WAVE_OUT;
             this->status_flags &= ~8;
-            copy_argb(&this->core_color, (NJS_ARGB *)&canadin_formation_reset_vec4);
+            this->core_color = canadin_formation_reset_vec4;
             for (i = 0; i < this->member_count; i++) {
                 if (this->members[i]->has_status_flag(0x200)) {
                     this->members[i]->order_attack();
@@ -2072,7 +2072,7 @@ void TObjEneMe1CanadinLeader::update_formation_state() {
         break;
     case FORMATION_STATE_ORDER_SECOND_WAVE:
         if (this->fade_mode == FADE_NONE) {
-            copy_argb(&this->core_color, (NJS_ARGB *)&canadin_formation_reset_vec4);
+            this->core_color = canadin_formation_reset_vec4;
             this->formation_state = FORMATION_STATE_SECOND_WAVE_OUT;
             for (i = 0; i < this->member_count; i++) {
                 if (this->members[i]->has_status_flag(0x100)) {
@@ -2091,7 +2091,7 @@ void TObjEneMe1CanadinLeader::update_formation_state() {
     case FORMATION_STATE_RELEASE:
         if (this->fade_mode == FADE_NONE) {
             this->formation_state = FORMATION_STATE_RELEASED;
-            copy_argb(&this->core_color, (NJS_ARGB *)&canadin_formation_reset_vec4);
+            this->core_color = canadin_formation_reset_vec4;
             for (j = 0; j < this->member_count; j++) {
                 this->members[j]->release_from_formation();
             }

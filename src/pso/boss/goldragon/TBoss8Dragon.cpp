@@ -1399,7 +1399,7 @@ void TBoss8Dragon::apply_foot_attack_pair_1() {
 
 void TBoss8Dragon::apply_landing_attack() {
     DragonAttackParams stack;
-    copy_dragon_attack_params(&stack, &boss8_dragon_attack_sphere_params);
+    stack = boss8_dragon_attack_sphere_params;
     stack.radius = boss8_dragon_battle_movement_params[0]->values[3];
     reload_stats_for_phase();
     this->get_state_flags(&stack);
@@ -1474,7 +1474,7 @@ void TBoss8Dragon::sweep_death_body_attack() {
     s32 i;
     reset_hp(NULL, boss8_dragon_part_attack_params[4], NULL);
     clear_pointer_buffer(this->attack_history);
-    copy_dragon_attack_params(&e, &boss8_dragon_head_fall_attack_params);
+    e = boss8_dragon_head_fall_attack_params;
     VecCopy(&v, &this->node_positions[12]);
     e.radius = 15.0f;
     emit_effect(&v, &e, this->attack_history);

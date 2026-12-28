@@ -518,11 +518,6 @@ void TBoss4Type3::draw_model_set(const s32 *tbl, f32 weight) {
     }
 }
 
-void ModelFadeEntry::copy_pair(ModelFadeEntry *from) {
-    p = from->p;
-    f = from->f;
-}
-
 void TBoss4Type3::draw_faded_models() {
     ModelFadeEntry b;
     ModelFadeEntry a;
@@ -533,8 +528,8 @@ void TBoss4Type3::draw_faded_models() {
     b.f = 1.0f - a.f;
     if (a.f < 0.5f) {
         ModelFadeEntry tmp = a;
-        a.copy_pair(pb);
-        pb->copy_pair(&tmp);
+        a = *pb;
+        *pb = tmp;
     }
     this->draw_model_set((const s32 *)a.p, a.f);
     this->draw_model_set((const s32 *)b.p, b.f);

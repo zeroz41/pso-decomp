@@ -691,8 +691,8 @@ void TWindowHelpItem::update_stat_comparison() {
     e3->set_value(pl->get_ata());
     e1->set_value(pl->get_dfp());
     e4->set_value(pl->get_evp());
-    e2->set_value(q->stats.mst);
-    e5->set_value(q->stats.lck);
+    e2->set_value(q->mst);
+    e5->set_value(q->lck);
     if (primary_item == 0) {
         return;
     }

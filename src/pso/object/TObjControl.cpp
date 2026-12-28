@@ -91,7 +91,7 @@ s32 TObjEnemy::apply_by_index(s16 index, const EnemyStateRecord *record) {
     if (index > ENEMY_STATE_RECORD_COUNT - 1) {
         return 0;
     }
-    enemy_state_records[index].copy_header(record);
+    enemy_state_records[index] = *record;
     return 1;
 }
 
@@ -150,14 +150,14 @@ s32 TObjEnemy::bind_enemy_combat_stats(player_stats *base_stats, AttackParams *a
     if (base_stats != NULL) {
         stat_block = base_stats;
         bound_stats_for_hp = stat_block;
-        this->hpmax = bound_stats_for_hp->stats.hp + bound_stats_for_hp->level;
+        this->hpmax = bound_stats_for_hp->hp + bound_stats_for_hp->level;
         this->hp = this->hpmax;
         if (has_target_attribute(TARGET_ATTRIBUTE_MACHINE)) {
             this->tpmax = 0;
             this->tp = 0;
         } else {
             bound_stats_for_tp = stat_block;
-            this->tpmax = bound_stats_for_tp->stats.mst + bound_stats_for_tp->level;
+            this->tpmax = bound_stats_for_tp->mst + bound_stats_for_tp->level;
             this->tp = this->tpmax;
         }
     } else if (stat_block == NULL) {
@@ -173,26 +173,26 @@ s32 TObjEnemy::bind_enemy_combat_stats(player_stats *base_stats, AttackParams *a
     } else if (param_block == NULL) {
         return 0;
     }
-    atp = stat_block->stats.atp;
+    atp = stat_block->atp;
     this->atp = atp;
     this->base_atp = atp;
     attack_params_atp_max = attack_params->get_atp_max();
     atp_range = attack_params_atp_max - attack_params->get_atp_min();
     this->atp_range = atp_range;
     this->base_atp_range = atp_range;
-    evp = stat_block->stats.evp + param_block->values[0];
+    evp = stat_block->evp + param_block->evp;
     this->evp = evp;
     this->base_evp = evp;
-    dfp = stat_block->stats.dfp + param_block->value_1c;
+    dfp = stat_block->dfp + param_block->value_1c;
     this->dfp = dfp;
     this->base_dfp = dfp;
-    this->ata = stat_block->stats.ata + attack_params->get_ata();
-    this->lck = stat_block->stats.lck;
-    this->element_resist[ELEMENT_FIRE] = param_block->values[1];
-    this->element_resist[ELEMENT_THUNDER] = param_block->values[3];
-    element_resist[ELEMENT_ICE] = param_block->values[2];
-    this->element_resist[ELEMENT_DARK] = param_block->values[5];
-    element_resist[ELEMENT_LIGHT] = param_block->values[4];
+    this->ata = stat_block->ata + attack_params->get_ata();
+    this->lck = stat_block->lck;
+    this->element_resist[ELEMENT_FIRE] = param_block->efr;
+    this->element_resist[ELEMENT_THUNDER] = param_block->eth;
+    element_resist[ELEMENT_ICE] = param_block->eic;
+    this->element_resist[ELEMENT_DARK] = param_block->edk;
+    element_resist[ELEMENT_LIGHT] = param_block->elt;
     this->adjust_atp((s32)((f32)this->get_base_atp() * this->get_status_effect_amount(STATUS_SLOT_ATTACK)));
     this->adjust_atp_range((s32)((f32)this->get_base_atp_range() * this->get_status_effect_amount(STATUS_SLOT_ATTACK)));
     this->adjust_dfp((s32)((f32)this->get_base_dfp() * this->get_status_effect_amount(STATUS_SLOT_DEFENSE)));
@@ -671,7 +671,7 @@ void TObjEnemy::send_6x0A_enemy_state(EnemyStateRecord *state_in) {
     G_UpdateEnemyState_6x0A msg;
     u32 new_flags;
     if (state_in != NULL) {
-        state.copy_header(state_in);
+        state = *state_in;
     } else if (this->exchange_object_state(&state, 1) == 0) {
         return;
     }
@@ -700,7 +700,7 @@ void handle_6x0A_update_enemy_state(game_subcommand *subcommand) {
     TObjEnemy *e;
     command->bswap();
     idx = command->enemy_index;
-    sp.copy_header(&enemy_state_records[idx]);
+    sp = enemy_state_records[idx];
     sp.damage = command->total_damage;
     if (game_difficulty_selection == DIFFICULTY_ULTIMATE) {
         sp.flags &= ACTOR_STATUS_AILMENT_MASK;

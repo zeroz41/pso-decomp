@@ -441,7 +441,7 @@ void TItemMagSub::set_model(NJS_OBJECT *model_arg, NJS_TEXLIST *textures_arg, NJ
 void TItemMagSub::set_material_node(s32 node, NJS_ARGB *parameters) {
     node_ids[0] = node;
     if (parameters != 0) {
-        copy_argb((NJS_ARGB *)material_parameters, parameters);
+        *(NJS_ARGB *)material_parameters = *parameters;
     }
 }
 

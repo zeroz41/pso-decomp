@@ -35,16 +35,11 @@ s32 build_item_id_mode;
 s32 *item_sync_counter_table;
 s32 *item_id_counter_table;
 
-void QuestObjectEntry::copy_from(QuestObjectEntry *src) {
-    flags = src->flags;
-    drop_id_base = src->drop_id_base;
-}
-
 s32 set_quest_object_entry(s16 index, QuestObjectEntry *entry) {
     if (index > SET_OBJECT_ROW_COUNT - 1) {
         return 0;
     }
-    quest_object_entries[index].copy_from(entry);
+    quest_object_entries[index] = *entry;
     return 1;
 }
 

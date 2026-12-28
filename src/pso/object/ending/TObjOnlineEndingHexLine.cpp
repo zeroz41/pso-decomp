@@ -301,7 +301,7 @@ TObjOnlineEndingHexLine::TObjOnlineEndingHexLine(TObject *parent, EndingHexPoint
         }
     }
     for (i = 0; i < ARRAY_COUNT(points); i++) {
-        copy_ending_hex_point(&points[i], &pos);
+        points[i] = pos;
     }
     progress = 1.0f;
 }
@@ -347,11 +347,6 @@ void TObjOnlineEndingHexLine::render() {
     draw_color_lines(&d, n, 0x15, -117.0f);
 }
 
-void copy_ending_hex_point(EndingHexPoint *point, const EndingHexPoint *source) {
-    point->x = source->x;
-    point->y = source->y;
-}
-
 void TObjOnlineEndingHexLine::step_line() {
     s16 dx;
     s16 dy;
@@ -369,7 +364,7 @@ void TObjOnlineEndingHexLine::step_line() {
     dy = points[1].y - points[0].y;
     progress = 0.0f;
     for (i = ARRAY_COUNT(points) - 1; i >= 1; i--) {
-        copy_ending_hex_point(&points[i], &points[i - 1]);
+        points[i] = points[i - 1];
     }
     base = ((s16)(points[0].x % 3) + (s16)(points[0].y & 1) * 3) * 3;
     dirs = &online_ending_hex_direction_table[base];

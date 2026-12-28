@@ -692,15 +692,6 @@ void TScene::cleanup_fmt2_materials() {
     }
 }
 
-void TextureUvAnimation::copy_from(TextureUvAnimation *src) {
-    id = src->id;
-    texture = src->texture;
-    u = src->u;
-    v = src->v;
-    du = src->du;
-    dv = src->dv;
-}
-
 s32 TScene::find_uv_animation(TextureUvAnimation *uv) {
     s16 *p;
     s16 n = 0;
@@ -720,7 +711,7 @@ s32 TScene::find_uv_animation(TextureUvAnimation *uv) {
     }
     while (n > 0) {
         if (rec->id == uv->id) {
-            uv->copy_from(rec);
+            *uv = *rec;
             return 1;
         }
         rec++;

@@ -15,7 +15,6 @@ struct EnemyStateRecord {
     u8 attack_status_level;
     u8 defense_status; // 10 or 12, applied by apply_defense_stat_status
     u8 defense_status_level;
-    void copy_header(const EnemyStateRecord *source);
     void bswap();
 };
 

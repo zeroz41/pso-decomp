@@ -288,7 +288,7 @@ void TODoorCave01::send_state(QuestObjectEntry *saved_state) {
     QuestObjectEntry state;
     FloorObjectSetRow *entry;
     if (saved_state != NULL) {
-        state.copy_from(saved_state);
+        state = *saved_state;
     } else {
         access_object_saved_state(&state, 1);
     }

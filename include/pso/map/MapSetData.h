@@ -37,10 +37,8 @@ EventShuffleTable *construct_event_shuffle_table(EventShuffleTable *table, s32 c
 void select_event_shuffle_table(s16 id);
 void init_item_drop_rng(void);
 void bswap_event_table_entry(EventShuffleTableIndexEntry *entry);
-void copy_event_table_entry(EventShuffleTableIndexEntry *to, EventShuffleTableIndexEntry *from);
 void bswap_item_data_record(AppendRecord *record);
 void bswap_table_header(ItemDataTableHeader *header);
-void copy_challenge_random_event(ChallengeRandomEvent *dst, ChallengeRandomEvent *src);
 void load_floor_object_set(s32 player);
 s32 get_total_object_set_count(void);
 // --- end of C functions
@@ -64,7 +62,7 @@ struct EnemySetRecord;
 // Fills a challenge enemy's position and rotation from the next entry of the room's shuffle table.
 void pick_random_entry(EnemySetRecord *out);
 
-// The head of item_data_table_buffer: where its AppendRecord table (sorted by h[2], searched by
+// The head of item_data_table_buffer: where its AppendRecord table (sorted by key, searched by
 // lookup_item_data_record) and its PickWeightedEntryEntry table (pick_weighted_entry) start, and their counts.
 struct ItemDataTableHeader {
     s32 record_offset;
@@ -75,9 +73,12 @@ struct ItemDataTableHeader {
 
 struct AppendRecord {
     f32 f[5];
-    s16 h[6];
-
-    void copy_record_entry(const AppendRecord *src);
+    s16 state;
+    s16 variant;
+    s16 key;
+    s16 reserved;
+    s16 child_count_min;
+    s16 child_count_max;
 };
 
 // slot_index indexes lobby_random_slot_id_table (enemy set types, ENEMY_TYPE_*), record_key is the

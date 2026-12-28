@@ -274,7 +274,7 @@ void TItemMagSub::render() {
         drawing = NULL;
         if (test_flags(0x20)) {
             end_effect_render();
-            copy_argb(&model_material_color, &saved_model_draw_color);
+            model_material_color = saved_model_draw_color;
             model_render_flags = saved_model_render_flags;
             clear_flags(0x20);
         }
@@ -286,7 +286,7 @@ void TItemMagSub::render_shadows() {
     saved_model_render_flags = model_render_flags;
     saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
     saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
-    copy_argb(&saved_model_draw_color, &model_material_color);
+    saved_model_draw_color = model_material_color;
     if (model != NULL) {
         drawing = this;
         set_texlist(textures);
@@ -312,13 +312,13 @@ void TItemMagSub::render_shadows() {
         drawing = NULL;
         if (test_flags(0x20)) {
             end_effect_render();
-            copy_argb(&model_material_color, &saved_model_draw_color);
+            model_material_color = saved_model_draw_color;
             model_render_flags = saved_model_render_flags;
             clear_flags(0x20);
         }
     }
     set_default_alpha_blend();
-    copy_argb(&model_material_color, &saved_model_draw_color);
+    model_material_color = saved_model_draw_color;
     chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
     chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
     model_render_flags = saved_model_render_flags;
@@ -411,7 +411,7 @@ void TItemMagSub::apply_node_oscillation(void *node) {
         }
     } else if (test_flags(0x20)) {
         end_effect_render();
-        copy_argb(&model_material_color, &saved_model_draw_color);
+        model_material_color = saved_model_draw_color;
         model_render_flags = saved_model_render_flags;
         clear_flags(0x20);
     }

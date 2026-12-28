@@ -93,7 +93,7 @@ void TMotionModel::set_speed(f32 speed) {
 }
 
 void MarkerColor::get_color(NJS_ARGB *out) {
-    copy_argb(out, &color);
+    *out = color;
 }
 
 void TPlyPhotonChair::set_owner_id(s32 owner_id) {

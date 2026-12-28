@@ -227,8 +227,6 @@ LAYOUT_ASSERT(Type3Size, (sizeof(TBoss4Type3) == 0x530));
 struct ModelFadeEntry {
     void *p;
     f32 f;
-
-    void copy_pair(ModelFadeEntry *from);
 };
 
 #endif

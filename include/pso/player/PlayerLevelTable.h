@@ -35,5 +35,4 @@ s32 get_class_max_exp(TObjPlayer *player);
 const stats *get_class_base_stats(s8 class_index);
 const player_stats *get_class_stat_caps(s8 class_index);
 void apply_class_level_growth(s8 class_index, s32 level, stats *out);
-void copy_stats(stats *out, const stats *source);
 #endif

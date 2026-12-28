@@ -63,13 +63,7 @@ void TItemWeaponRappysFan::emit_marker_effects() {
     launch.attack_kind = owner->attack_state.get_validated_attack_kind();
     launch.combo_stage = owner->attack_state.get_validated_attack_stage();
     launch.damage_multiplier = owner->get_attack_damage_scale();
-    // copy_argb reads the color get_weapon_color returns, with no named copy.
-#ifdef __MWERKS__
-    copy_argb(&launch.color, &get_weapon_color());
-#else
-    NJS_ARGB color = get_weapon_color();
-    copy_argb(&launch.color, &color);
-#endif
+    launch.color = get_weapon_color();
     launch.facing = owner->rotation.y;
     launch.spin_velocity = 0;
     get_joint_position(3, &launch.first_joint);

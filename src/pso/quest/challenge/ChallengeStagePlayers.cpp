@@ -42,7 +42,7 @@ void TObjPlayer::rebuild_players_for_stage(s32 stage) {
             }
             VecCopy(&pos, &p->position);
             chr = *(disp_data_part2 *)&p->appearance;
-            hdr.copy_from(&p->guild_card_tag);
+            hdr = p->guild_card_tag;
             delete p;
             switch (chr.v1_flags & CLASS_FLAG_TYPE_MASK) {
             case CLASS_FLAG_HUNTER:
@@ -72,7 +72,7 @@ void TObjPlayer::rebuild_players_for_stage(s32 stage) {
                     return;
                 }
             }
-            p->guild_card_tag.copy_from(&hdr);
+            p->guild_card_tag = hdr;
             p->set_position_from(&pos);
             p->save_previous_position();
             p->reset_motion_fields();
@@ -94,7 +94,7 @@ void TObjPlayer::rebuild_players_for_stage(s32 stage) {
 void release_stage_player_record(TObjPlayer *player, TPlyCharData *record, disp_data_part2 *visual,
                                  PlayerGuildCardTag *tag) {
     *visual = record->m_disp_part2;
-    tag->copy_from(&player->guild_card_tag);
+    *tag = player->guild_card_tag;
     TPlyDispConfig config;
     delete record;
 }

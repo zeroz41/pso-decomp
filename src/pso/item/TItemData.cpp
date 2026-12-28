@@ -91,7 +91,7 @@ s16 MagStats::get_mind_level() const {
 }
 
 void ActorParamBlock::sub_evp(s32 amount) {
-    values[0] -= amount;
+    evp -= amount;
 }
 
 void ActorParamBlock::sub_dfp(s16 amount) {
@@ -103,27 +103,27 @@ void ActorParamBlock::add_dfp(s16 amount) {
 }
 
 void ActorParamBlock::add_evp(s32 amount) {
-    values[0] += amount;
+    evp += amount;
 }
 
 void ActorParamBlock::add_efr(s32 amount) {
-    values[1] = values[1] + amount;
+    efr = efr + amount;
 }
 
 void ActorParamBlock::add_eic(s32 amount) {
-    values[2] = values[2] + amount;
+    eic = eic + amount;
 }
 
 void ActorParamBlock::add_eth(s32 amount) {
-    values[3] = values[3] + amount;
+    eth = eth + amount;
 }
 
 void ActorParamBlock::add_edk(s32 amount) {
-    values[5] = values[5] + amount;
+    edk = edk + amount;
 }
 
 void ActorParamBlock::add_elt(s32 amount) {
-    values[4] = values[4] + amount;
+    elt = elt + amount;
 }
 
 void TItemData::set_stack_count(u8 count) {
@@ -919,7 +919,7 @@ s32 TItemData::calc_action_flags(s32 mask, TObjPlayer *player) {
             lvl = data1.data_u8[2];
             tech = calc_technique_parameters(data1.data_u8[4], lvl, NO_ENTITY_ID);
             if (tech != 0) {
-                if (player->get_stats()->stats.mst < tech->mental) {
+                if (player->get_stats()->mst < tech->mental) {
                     result |= 0x10001;
                 }
                 cur = player->technique_state.get_cast_technique_level((s32)data1.data_u8[4]);
@@ -953,19 +953,19 @@ s32 TItemData::calc_action_flags(s32 mask, TObjPlayer *player) {
                 hit = 0;
                 switch (data1.data_u8[2]) {
                 case MATERIAL_POWER:
-                    if ((player->get_class_stat_entry()->stats.atp <= stats->stats.atp) ||
+                    if ((player->get_class_stat_entry()->atp <= stats->atp) ||
                         player->can_use_more_materials_for_class()) {
                         hit = 1;
                     }
                     break;
                 case MATERIAL_MIND:
-                    if ((player->get_class_stat_entry()->stats.mst <= stats->stats.mst) ||
+                    if ((player->get_class_stat_entry()->mst <= stats->mst) ||
                         player->can_use_more_materials_for_class()) {
                         hit = 1;
                     }
                     break;
                 case MATERIAL_EVADE:
-                    if ((player->get_class_stat_entry()->stats.evp <= stats->stats.evp) ||
+                    if ((player->get_class_stat_entry()->evp <= stats->evp) ||
                         player->can_use_more_materials_for_class()) {
                         hit = 1;
                     }
@@ -981,13 +981,13 @@ s32 TItemData::calc_action_flags(s32 mask, TObjPlayer *player) {
                     }
                     break;
                 case MATERIAL_DEF:
-                    if ((player->get_class_stat_entry()->stats.dfp <= stats->stats.dfp) ||
+                    if ((player->get_class_stat_entry()->dfp <= stats->dfp) ||
                         player->can_use_more_materials_for_class()) {
                         hit = 1;
                     }
                     break;
                 case MATERIAL_LUCK:
-                    if ((player->get_class_stat_entry()->stats.lck <= stats->stats.lck) ||
+                    if ((player->get_class_stat_entry()->lck <= stats->lck) ||
                         player->can_use_more_materials_for_class()) {
                         hit = 1;
                     }
@@ -1417,7 +1417,7 @@ void TItemData::add_weapon_stat_bonuses(TObjPlayer *player, AttackParams *attack
             }
         }
         if (stats != 0) {
-            stats->stats.mst += parm->mst;
+            stats->mst += parm->mst;
         }
     }
 }
@@ -1488,16 +1488,16 @@ void TItemData::apply_unit_stat_bonus(TObjPlayer *player, AttackParams *attack, 
     amount = parm->stat_amount + get_unit_modifier(this);
     switch (kind) {
     case UNIT_EFFECT_ATP:
-        stats->stats.atp += amount;
+        stats->atp += amount;
         break;
     case UNIT_EFFECT_MST:
-        stats->stats.mst += amount;
+        stats->mst += amount;
         break;
     case UNIT_EFFECT_ATA:
-        stats->stats.ata += amount * 10;
+        stats->ata += amount * 10;
         break;
     case UNIT_EFFECT_EVP:
-        stats->stats.evp += amount;
+        stats->evp += amount;
         break;
     case UNIT_EFFECT_HP:
         if (hp_tp != NULL) {
@@ -1510,18 +1510,18 @@ void TItemData::apply_unit_stat_bonus(TObjPlayer *player, AttackParams *attack, 
         }
         break;
     case UNIT_EFFECT_DFP:
-        stats->stats.dfp += amount;
+        stats->dfp += amount;
         break;
     case UNIT_EFFECT_LCK:
-        stats->stats.lck += amount;
+        stats->lck += amount;
         break;
     case UNIT_EFFECT_ALL_STATS:
-        stats->stats.atp += amount;
-        stats->stats.mst += amount;
-        stats->stats.ata += amount;
-        stats->stats.evp += amount;
-        stats->stats.dfp += amount;
-        stats->stats.lck += amount;
+        stats->atp += amount;
+        stats->mst += amount;
+        stats->ata += amount;
+        stats->evp += amount;
+        stats->dfp += amount;
+        stats->lck += amount;
         break;
     case UNIT_EFFECT_EFR:
         params->add_efr(amount);
@@ -1555,10 +1555,10 @@ void TItemData::add_mag_stat_bonuses(TObjPlayer *player, AttackParams *attack, A
     mag.init();
     deserialize_mag(&mag);
     if (stats != NULL && stats != NULL) {
-        stats->stats.atp += (s16)(mag_stat_bonus_scale[0] * (f32)mag.get_pow_level());
-        stats->stats.ata += (s16)(mag_stat_bonus_scale[1] * (f32)(mag.get_dex_level() * 10));
-        stats->stats.dfp += (s16)(mag_stat_bonus_scale[2] * (f32)mag.get_def_level());
-        stats->stats.mst += (s16)(mag_stat_bonus_scale[3] * (f32)mag.get_mind_level());
+        stats->atp += (s16)(mag_stat_bonus_scale[0] * (f32)mag.get_pow_level());
+        stats->ata += (s16)(mag_stat_bonus_scale[1] * (f32)(mag.get_dex_level() * 10));
+        stats->dfp += (s16)(mag_stat_bonus_scale[2] * (f32)mag.get_def_level());
+        stats->mst += (s16)(mag_stat_bonus_scale[3] * (f32)mag.get_mind_level());
     }
 }
 
@@ -1586,13 +1586,13 @@ void TItemData::apply_bonuses(TObjPlayer *player, AttackParams *attack, ActorPar
                 params->add_dfp(boost->amount);
                 break;
             case ITEM_STAT_BOOST_MST:
-                stats->stats.mst += boost->amount;
+                stats->mst += boost->amount;
                 break;
             case ITEM_STAT_BOOST_HP:
-                stats->stats.hp += boost->amount;
+                stats->hp += boost->amount;
                 break;
             case ITEM_STAT_BOOST_LCK:
-                stats->stats.lck += boost->amount;
+                stats->lck += boost->amount;
                 break;
             case ITEM_STAT_BOOST_ALL:
                 attack->add_atp_min(boost->amount);
@@ -1600,8 +1600,8 @@ void TItemData::apply_bonuses(TObjPlayer *player, AttackParams *attack, ActorPar
                 attack->add_ata(boost->amount * 10);
                 params->add_evp(boost->amount);
                 params->add_dfp(boost->amount);
-                stats->stats.mst += boost->amount;
-                stats->stats.lck += boost->amount;
+                stats->mst += boost->amount;
+                stats->lck += boost->amount;
                 break;
             case ITEM_STAT_LOWER_ATP:
                 attack->sub_atp_min(boost->amount);
@@ -1617,13 +1617,13 @@ void TItemData::apply_bonuses(TObjPlayer *player, AttackParams *attack, ActorPar
                 params->sub_dfp(boost->amount);
                 break;
             case ITEM_STAT_LOWER_MST:
-                stats->stats.mst -= boost->amount;
+                stats->mst -= boost->amount;
                 break;
             case ITEM_STAT_LOWER_HP:
-                stats->stats.hp -= boost->amount;
+                stats->hp -= boost->amount;
                 break;
             case ITEM_STAT_LOWER_LCK:
-                stats->stats.lck -= boost->amount;
+                stats->lck -= boost->amount;
                 break;
             case ITEM_STAT_LOWER_ALL:
                 attack->sub_atp_min(boost->amount);
@@ -1631,8 +1631,8 @@ void TItemData::apply_bonuses(TObjPlayer *player, AttackParams *attack, ActorPar
                 attack->sub_ata(boost->amount * 10);
                 params->sub_evp(boost->amount);
                 params->sub_dfp(boost->amount);
-                stats->stats.mst -= boost->amount;
-                stats->stats.lck -= boost->amount;
+                stats->mst -= boost->amount;
+                stats->lck -= boost->amount;
                 break;
             }
         break;
@@ -1656,7 +1656,7 @@ void TItemData::apply_custom_shield_bonus(TObjPlayer *player, AttackParams *atta
                 params->add_evp(amount);
                 break;
             case RING_SHIELD_BONUS_LCK:
-                stats->stats.lck += amount;
+                stats->lck += amount;
                 break;
             case RING_SHIELD_BONUS_ATA:
                 attack->add_ata(amount);
@@ -1666,7 +1666,7 @@ void TItemData::apply_custom_shield_bonus(TObjPlayer *player, AttackParams *atta
                 attack->add_atp_max(amount);
                 break;
             case RING_SHIELD_BONUS_MST:
-                stats->stats.mst += amount;
+                stats->mst += amount;
                 break;
             case RING_SHIELD_BONUS_RESISTANCES:
                 params->add_efr(amount);

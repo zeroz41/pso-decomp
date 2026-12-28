@@ -21,8 +21,6 @@ struct PhotonBlastTarget {
     s16 index;
 };
 
-void copy_tech_params(PhotonBlastTarget *dst, PhotonBlastTarget *src);
-
 // The photon blast donation state at PhotonBlastGauge + 0x4C. donate_to_photon_blast
 // (the 6x38 donate path) sets state to 8 and adds one to count; is_ready needs
 // count below 3.

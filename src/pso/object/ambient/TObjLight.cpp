@@ -57,7 +57,7 @@ TObjLight::TObjLight(TObject *parent, ObjectSetData *set_data) : TObjBase(parent
     light->actor_direction.y = 0.0f;
     light->actor_direction.z = 0.0f;
     light->phase = 0;
-    copy_argb(&light->scene_color, &scene_light_state.color);
+    light->scene_color = scene_light_state.color;
     VecCopy(&light->scene_direction, &scene_light_state.view_direction);
     light->actor_color.a = 0.5f;
     light->actor_color.r = 0.0f;

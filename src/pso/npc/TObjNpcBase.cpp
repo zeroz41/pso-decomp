@@ -57,7 +57,7 @@
 
 const char *TObjNpcBase::class_name = "TObjNpcBase";
 
-player_stats npc_default_battle_stats = { { 0 }, 0, 20.0f, 0.0f, 0, 0, 0 };
+player_stats npc_default_battle_stats = { 0, 0, 0, 0, 0, 0, 0, 0, 20.0f, 0.0f, 0, 0, 0 };
 EnemyMoveParams npc_movement_parameters = { 100.0f, 0.5f, 0x400 };
 CollisionBody npc_base_collision_body_desc = { { 0.0f, 10.0f, 0.0f },
                                                5.0f,

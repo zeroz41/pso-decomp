@@ -432,7 +432,7 @@ force_active:
   - pick_walk_target__11TBoss6Type2FP14Boss6GridBytes
   - clear_particle_emitters__9TBoss6MagFv
   - apply_direction_sign__9TBoss6MagFl
-  - copy_mag_ramp__FP13TBoss6MagRampP13TBoss6MagRamp
+  - __as__13TBoss6MagRampFRC13TBoss6MagRamp
   - init_motion_state__9TBoss6MagFv
   - shared_resource__14TBoss7Crawfish
   - TBoss7LaserLight_name
@@ -461,7 +461,7 @@ force_active:
   - send_target_update__13TBoss5GryphonFv
   - play_run_footsteps__13TBoss5GryphonFv
   - play_walk_footsteps__13TBoss5GryphonFv
-  - copy_target_candidate__FP15TargetCandidateP15TargetCandidate
+  - __as__15TargetCandidateFRC15TargetCandidate
   - get_part_set_index__22TBoss8DragonLeaderPartFl
   - is_hiding_camera_target__12TBoss8DragonFv
   - get_player_target__18TObjLiveCameraCtrlFv
@@ -707,7 +707,7 @@ force_active:
   - is_adx_logo_done__FP10TAdADXlogo
   - is_answered__13TAdVIConfigGCFv
   - is_logo_clear_flag_set__Fv
-  - copy_action_entry__FP19ActionPriorityEntryP19ActionPriorityEntry
+  - __as__19ActionPriorityEntryFRC19ActionPriorityEntry
   - set_published_target_dist__19LockOnNearestTargetFf
   - get_candidate_target_dist__19LockOnNearestTargetFv
   - set_published_target_id__19LockOnNearestTargetFUs
@@ -902,7 +902,7 @@ force_active:
   - __ct__18TObjButterflyLobbyFP7TObjectP13ObjectSetData
   - TObjCGrass_bml_resource
   - horizontal_scroll_offset__10TObjCMIcon
-  - copy_icon_state__10TObjCMIconFP17CreationIconStateP17CreationIconState
+  - __as__17CreationIconStateFRC17CreationIconState
   - get_sprite_id__10TObjCMIconFl
   - enable_dressing_room_mode__Fv
   - clear_creation_name_buffer__Fv
@@ -1366,7 +1366,7 @@ force_active:
   - shared_model_resource__16TObjNpcSoutokufu
   - online_ending_hex_direction_table
   - hex_line_params__23TObjOnlineEndingHexLine
-  - copy_ending_hex_point__FP14EndingHexPointPC14EndingHexPoint
+  - __as__14EndingHexPointFRC14EndingHexPoint
   - online_ending_hex_corner_offsets
   - __ct__23TObjOnlineEndingHexMoveFP7TObject
   - online_ending_hex_move_default_params
@@ -5059,9 +5059,9 @@ force_active:
   - copySavedX__12TBoss1DragonFPi
   - copy_4word_struct
   - copy__15BreakUpParamRowFP15BreakUpParamRow
-  - copy_from__24CharacterPreviewLoadArgsFPC24CharacterPreviewLoadArgs
+  - __as__24CharacterPreviewLoadArgsFRC24CharacterPreviewLoadArgs
   - __as__14QuestVmContextFRC14QuestVmContext
-  - copy__15DepthAlphaStateFP15DepthAlphaState
+  - __as__15DepthAlphaStateFRC15DepthAlphaState
   - copy__13ActionPaletteFP13ActionPalette
   - copy__14MovieFrameInfoFP14MovieFrameInfo
   - set_battle_param_stats__FlP12player_stats
@@ -5080,12 +5080,12 @@ force_active:
   - __as__8FogEntryFRC8FogEntry
   - copy_from__12CursorTargetFP12CursorTarget
   - copy_from__16DelayedWeaponHitFP16DelayedWeaponHit
-  - copy_from__14TechniqueBoostFP14TechniqueBoost
-  - copy_from__19StarLightParametersFP19StarLightParameters
+  - __as__14TechniqueBoostFRC14TechniqueBoost
+  - __as__19StarLightParametersFRC19StarLightParameters
   - copy_from__23MagNodeOscillationStateFP23MagNodeOscillationState
   - set_parameters__15TEffStarLight2DFP19StarLightParameters
   - pop_fade_color__23TEquippedWeaponDrawTaskFv
-  - copy_from__18TextureUvAnimationFP18TextureUvAnimation
+  - __as__18TextureUvAnimationFRC18TextureUvAnimation
   - copy_matrix__22TObjTombstoneDropRatesFPC22TObjTombstoneDropRates
   - __as__18TPlyJoinLobbyEntryFR18TPlyJoinLobbyEntry
   - __as__14BmlMotionEntryFRC14BmlMotionEntry
@@ -5093,8 +5093,8 @@ force_active:
   - copy_network_info_cipher_block__FPUlPUl
   - copy_network_info_config_string__FPcPcUlUl
   - __as__18IndirectDrawRecordFRC18IndirectDrawRecord
-  - copy_pair__14ModelFadeEntryFP14ModelFadeEntry
-  - copy_env_sound_row__18TObjEnvSoundGlobalFP11EnvSoundRowP11EnvSoundRow
+  - __as__14ModelFadeEntryFRC14ModelFadeEntry
+  - __as__11EnvSoundRowFRC11EnvSoundRow
   - __as__Q220BattleMovementParams6ValuesFRCQ220BattleMovementParams6Values
   - copy_params__12TBoss1DragonFP29G_DragonBossActions_6x10_6x11
   - copy_pos__10TBoss6MineFv
@@ -5107,7 +5107,7 @@ force_active:
   - copy_pos_with_height_offset__18TObjEneMe3SinowZoaFv
   - copy_position__15TObjEneSlimeOneFv
   - copy_positions_to_parts__11TBoss4Type3Fv
-  - copy_from__21BmlResourceDescriptorFRC21BmlResourceDescriptor
+  - __as__21BmlResourceDescriptorFRC21BmlResourceDescriptor
   - copy_ring_buffer_window__15TObjBoss2TunnelFv
   - copy_rotation_to_current_matrix
   - __as__13CharacterFileFR13CharacterFile
@@ -5117,10 +5117,10 @@ force_active:
   - __as__14GoGoBallConfigFRC14GoGoBallConfig
   - __as__22ControllerInputContextFRC22ControllerInputContext
   - __as__14GuildCardEntryFRC14GuildCardEntry
-  - copy_tombstone_spot__FP17TObjTombstoneSpotPC17TObjTombstoneSpot
+  - __as__17TObjTombstoneSpotFRC17TObjTombstoneSpot
   - __as__13TradeItemListFRC13TradeItemList
-  - copy_from__18TargetCursorRecordFP18TargetCursorRecord
-  - copy__19NpcPlayerViewTargetFP19NpcPlayerViewTarget
+  - __as__18TargetCursorRecordFRC18TargetCursorRecord
+  - __as__19NpcPlayerViewTargetFRC19NpcPlayerViewTarget
   - copy_target__13NpcPlayerViewFP19NpcPlayerViewTargetP19NpcPlayerViewTarget
   - __as__20UdpSocketEventRecordFRC20UdpSocketEventRecord
   - __as__15TBoss6MagMotionFRC15TBoss6MagMotion
@@ -6018,7 +6018,7 @@ force_active:
   - state_action_noop__13TBoss5GryphonFl
   - set_tombstone_position
   - __as__22ChoiceSearchResultListFRC22ChoiceSearchResultList
-  - copy_graph_sample__FP14TDLGraphSampleP14TDLGraphSample
+  - __as__14TDLGraphSampleFRC14TDLGraphSample
   - draw_digit_quad__17TDuelEffectNumberFP14QuadSpriteRectPffff
   - canadin_capture_node_points__FP10NJS_OBJECT
   - order_activation_now__17TObjEneMe1CanadinFv

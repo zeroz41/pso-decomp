@@ -45,13 +45,7 @@ void TItemWpnBazooka::emit_marker_effects() {
 void TItemWpnBazooka::init_weapon_effect_descriptor(WeaponEffectDescriptor *desc) {
     desc->flags |= ATTACK_COL_FLAG_DAMAGE_FALLOFF | ATTACK_COL_FLAG_REFRACTION_PARTICLE |
                    ATTACK_COL_FLAG_EXTRA_NODE_TRANSFORM | ATTACK_COL_FLAG_ROLL;
-    // copy_argb reads the color get_weapon_color returns, with no named copy.
-#ifdef __MWERKS__
-    copy_argb(&desc->color, &get_weapon_color());
-#else
-    NJS_ARGB color = get_weapon_color();
-    copy_argb(&desc->color, &color);
-#endif
+    desc->color = get_weapon_color();
     desc->model = second_model;
     desc->hits = 4;
     desc->scale = 2.0f;

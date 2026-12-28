@@ -13,7 +13,6 @@ struct TechniqueBoost {
 
     TechniqueBoost();
     void clear();
-    void copy_from(TechniqueBoost *src);
 };
 
 // A technique boost as an item's parameter table gives it (three per item).

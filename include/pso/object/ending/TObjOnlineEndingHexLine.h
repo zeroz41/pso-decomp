@@ -51,7 +51,6 @@ public:
 LAYOUT_ASSERT(EndingHexLineSize, sizeof(TObjOnlineEndingHexLine) == 0xA0);
 LAYOUT_ASSERT(EndingHexProgressOffset, offsetof(TObjOnlineEndingHexLine, progress) == 0x9C);
 
-void copy_ending_hex_point(EndingHexPoint *point, const EndingHexPoint *source);
 extern EndingHexLineParams online_ending_hex_line_state;
 void reset_hex_line_params(void);
 

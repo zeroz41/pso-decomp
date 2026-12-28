@@ -81,7 +81,7 @@ TTecSlicer::TTecSlicer(SlicerLaunchState *launch, TObjPlayer *player, Vec *posit
     attackKind = launch->attack_kind;
     comboStage = launch->combo_stage;
     damageMultiplier = launch->damage_multiplier;
-    copy_argb(&argb, &launch->color);
+    argb = launch->color;
     spinVelocity = launch->spin_velocity;
     useColorOverride = 1;
     direction.x = sin_table_lookup(angle);
@@ -306,7 +306,7 @@ TSlicerHistory::TSlicerHistory(TTecSlicer *slicer, NJS_TEXLIST *texlist, NJS_ARG
     this->texlist = texlist;
     if (color != NULL) {
         has_color = 1;
-        copy_argb(&this->color, color);
+        this->color = *color;
     } else {
         has_color = 0;
         this->color.a = 1.0f;

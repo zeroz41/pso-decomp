@@ -43,7 +43,7 @@ void MarkerColor::restore_model_render_flags() {
 }
 
 void MarkerColor::restore_model_material_color() {
-    copy_argb(&model_material_color, &color_draw_saved_color);
+    model_material_color = color_draw_saved_color;
 }
 
 void MarkerColor::restore_chunk_polygon_masks() {
@@ -57,7 +57,7 @@ void MarkerColor::save_chunk_polygon_masks() {
 }
 
 void MarkerColor::save_model_material_color() {
-    copy_argb(&color_draw_saved_color, &model_material_color);
+    color_draw_saved_color = model_material_color;
 }
 
 void MarkerColor::save_model_render_flags() {

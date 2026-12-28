@@ -73,7 +73,7 @@ void TTitleMenu::render() {
         begin_effect_render();
         TCameraCtrl::restore_full_screen_view();
         saved_model_render_flags = model_render_flags;
-        copy_argb(&saved_model_draw_color, &model_material_color);
+        saved_model_draw_color = model_material_color;
         if (state == TITLE_MENU_PROMPT) {
             model_render_flags |= 0x10;
             set_constant_material(&color);
@@ -102,7 +102,7 @@ void TTitleMenu::render() {
             }
             set_default_alpha_blend();
         }
-        copy_argb(&model_material_color, &saved_model_draw_color);
+        model_material_color = saved_model_draw_color;
         model_render_flags = saved_model_render_flags;
         TCameraCtrl::restore_saved_view();
         end_effect_render();

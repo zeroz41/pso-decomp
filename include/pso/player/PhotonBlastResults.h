@@ -68,7 +68,6 @@ struct PhotonBlastRequest {
     s16 get_kind();
     void set_kind(s16 kind);
     void set_client_id(u16 client_id);
-    PhotonBlastRequest &operator=(PhotonBlastRequest &other);
     // Frees every donor slot.
     void clear_slots();
     int get_slot_count();

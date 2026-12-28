@@ -137,18 +137,12 @@ s32 TObjCMIcon::get_sprite_id(s32 sprite_id) {
     return sprite_id;
 }
 
-void TObjCMIcon::copy_icon_state(CreationIconState *dst, CreationIconState *src) {
-    dst->hidden = src->hidden;
-    dst->fade = src->fade;
-    dst->x = src->x;
-}
-
 void TObjCMIcon::init_icon_table() {
     CreationIconState *entry;
     s32 i = 0;
     entry = creation_icon_states;
     do {
-        copy_icon_state(entry, &creation_initial_icon_state);
+        *entry = creation_initial_icon_state;
         i += 1;
         entry++;
     } while (i < ARRAY_COUNT(creation_icon_states));

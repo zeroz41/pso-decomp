@@ -882,8 +882,8 @@ NJS_ARGB TItemWeapon::get_weapon_color() {
     if (photon_color_id != -1) {
         descriptor = get_photon_color_record(photon_color_id);
         if (descriptor->mode == 1) {
-            copy_argb(&first, &descriptor->first);
-            copy_argb(&second, &descriptor->second);
+            first = descriptor->first;
+            second = descriptor->second;
             first.a = FUSED_MUL_ADD(photon_phase, second.a - first.a, first.a);
             first.r = __fmadds(photon_phase, second.r - first.r, first.r);
             first.g = __fmadds(photon_phase, second.g - first.g, first.g);
@@ -912,7 +912,7 @@ void TItemWeapon::write_item_data(TItemData *data) {
     u8 t;
     s32 ok;
     for (i = 0, off = 0; i != 3; i++, off += 2) {
-        ((WeaponAttribute *)(data->data1.data_u8 + 6 + off))->copy((WeaponAttribute *)&attributes[off]);
+        *((WeaponAttribute *)(data->data1.data_u8 + 6 + off)) = *(WeaponAttribute *)&attributes[off];
     }
     ok = 1;
     data->data1.data_u8[3] = grind;

@@ -99,17 +99,6 @@ FloorResourceCallbacks photon_blast_load_callback_table[10] = {
     { load_photon_laser_resources, release_photon_laser_resources },
 };
 
-PhotonBlastRequest &PhotonBlastRequest::operator=(PhotonBlastRequest &other) {
-    client_id = other.client_id;
-    kind = other.kind;
-    flags.bits = other.flags.bits;
-    slots[0] = other.slots[0];
-    slots[1] = other.slots[1];
-    slots[2] = other.slots[2];
-    slots[3] = other.slots[3];
-    return *this;
-}
-
 u16 PhotonBlastRequestSlot::get_client_id() {
     return client_id;
 }

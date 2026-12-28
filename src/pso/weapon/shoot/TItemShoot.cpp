@@ -39,7 +39,7 @@ const char *TItemShootModel::class_name = "TItemShootModel";
 const char *item_shoot_particle_class_name = "TItemShootParticle";
 const char *item_shoot_gun_class_name = "TItemShootGun";
 // The gun shot's star light; the colour is filled from the weapon's colour.
-const StarLightParameters gun_shot_star_light_parameters = { 3.0f, 7.0f, { { 0, 0, 0, 0 } }, 0, 20.0f };
+const StarLightParameters gun_shot_star_light_parameters = { 3.0f, 7.0f, 0, 0, 0, 0, 0, 20.0f };
 const char *item_shoot_model_rot_z_class_name = "TItemShootModelRotZ";
 
 TItemShootGun::~TItemShootGun() {}
@@ -256,9 +256,9 @@ TItemShootGun::TItemShootGun(TItem *owner, const Vec *pos, const Vec *endpoint, 
     m_name = item_shoot_gun_class_name;
     NJS_ARGB color = weapon->get_weapon_color();
     StarLightParameters params = gun_shot_star_light_parameters;
-    params.color.channels.r = (u8)(255.0f * color.r);
-    params.color.channels.g = (u8)(255.0f * color.g);
-    params.color.channels.b = (u8)(255.0f * color.b);
+    params.r = (u8)(255.0f * color.r);
+    params.g = (u8)(255.0f * color.g);
+    params.b = (u8)(255.0f * color.b);
     star_light = spawn_star_light_2d(&m_pos, &params, tl_07);
     TItemLoad::get_item_model(0, &model);
     TItemLoad::get_item_texture_list(0, &texture_list);

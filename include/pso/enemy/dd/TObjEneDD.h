@@ -166,7 +166,6 @@ void project_sound_origin_from_camera(const Vec *source, Vec *out, f32 distance)
 // The class flags of a target that is a player.
 int is_target_android(TObjAction *target);
 int is_target_ranger(TObjAction *target);
-void copy_target_candidate(TargetCandidate *dst, TargetCandidate *src);
 
 void set_collider_contact_high(CollisionBody *body);
 void set_collider_contact_low(CollisionBody *body);

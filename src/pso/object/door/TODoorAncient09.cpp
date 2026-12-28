@@ -332,7 +332,7 @@ void TODoorAncient09::door_ancient09_sync_state(QuestObjectEntry *source) {
     QuestObjectEntry state;
     FloorObjectSetRow *entry;
     if (source != NULL) {
-        state.copy_from(source);
+        state = *source;
     } else {
         access_object_saved_state(&state, 1);
     }

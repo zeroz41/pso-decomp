@@ -3681,20 +3681,13 @@ void derolle_capture_node_points(NJS_OBJECT *) {
 
 void TBoss2DeRolLe::derolle_begin_node_capture() {
     derolle_capture_node_index = 0;
-    copy_argb(&derolle_capture_color, &body_color);
+    derolle_capture_color = body_color;
     derolle_capture_flags = state_flags;
     derolle_capture_position_index = 0;
     derolle_capture_positions = node_positions;
     derolle_capture_tentacle_matrices = tentacle_matrices;
     derolle_capture_node_matrices = node_matrices;
     derolle_capture_part_points = part_points;
-}
-
-void copy_argb(NJS_ARGB *dst, NJS_ARGB *src) {
-    dst->a = src->a;
-    dst->r = src->r;
-    dst->g = src->g;
-    dst->b = src->b;
 }
 
 void TBoss2DeRolLe::render() {
@@ -3737,7 +3730,7 @@ void TBoss2DeRolLe::render() {
     {
         NJS_ARGB saved;
         col = &scene_light_state.color;
-        copy_argb(&saved, col);
+        saved = *col;
         if (TObjBoss2Tunnel::is_fog_on()) {
             scene_light_state.color.r = 0.3f;
             scene_light_state.color.g = 0.4f;
@@ -3746,7 +3739,7 @@ void TBoss2DeRolLe::render() {
             ambient_light_instance->update_stub();
         }
         this->draw();
-        copy_argb(col, &saved);
+        *col = saved;
     }
     set_chunk_model_node_callback(NULL);
     current_scene_light->debug_scene_light_hook();

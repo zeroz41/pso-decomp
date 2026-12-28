@@ -1794,7 +1794,7 @@ void TObjPlayer::request_technique_cast() {
         src = technique_state.get_technique_data();
         dst = cmd.targets;
         for (i = 0; i < count; i++) {
-            copy_tech_params(dst++, src++);
+            *dst++ = *src++;
         }
         cmd.send();
     }
@@ -1863,7 +1863,7 @@ void handle_6x47_cast_technique(game_subcommand *subcommand) {
     d = p->technique_state.get_technique_data();
     s = cmd.targets;
     for (i = 0; i < lim; i++) {
-        copy_tech_params(d++, s++);
+        *d++ = *s++;
     }
     p->run_action_state_phase(PLAYER_ACTION_TECHNIQUE, PLAYER_ACTION_PHASE_ENTER);
 }
@@ -2220,16 +2220,11 @@ void TObjPlayer::prepare_photon_blast_action() {
             src = this->photon_blast_gauge.get_target(0);
             dst = cmd.targets;
             for (i = 0; i < n; i++) {
-                copy_tech_params(dst++, src++);
+                *dst++ = *src++;
             }
             cmd.send();
         }
     }
-}
-
-void copy_tech_params(PhotonBlastTarget *dst, PhotonBlastTarget *src) {
-    dst->entity_id = src->entity_id;
-    dst->index = src->index;
 }
 
 void handle_6x49_execute_photon_blast(game_subcommand *subcommand) {
@@ -2255,7 +2250,7 @@ void handle_6x49_execute_photon_blast(game_subcommand *subcommand) {
                 dst = p->photon_blast_gauge.get_target(0);
                 src = cmd.targets;
                 for (i = 0; i < count; i++) {
-                    copy_tech_params(dst++, src++);
+                    *dst++ = *src++;
                 }
                 p->run_action_state_phase(PLAYER_ACTION_PHOTON_BLAST, PLAYER_ACTION_PHASE_ENTER);
             }

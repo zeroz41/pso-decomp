@@ -272,10 +272,10 @@ void draw_ui_sprite_tinted(s32 sprite_id, vec2f *position, vec2f *scale, NJS_ARG
         sprite.sy = ui_sprite_scale * scale->y;
         sprite.tlist = &creation_sprite_table;
         resolve_creation_sprite_table(&sprite.tanim, &sprite_id);
-        copy_argb(&saved_model_draw_color, &model_material_color);
+        saved_model_draw_color = model_material_color;
         set_constant_material(tint);
         draw_with_camera(&sprite, sprite_id, 0x22, depth);
-        copy_argb(&model_material_color, &saved_model_draw_color);
+        model_material_color = saved_model_draw_color;
     }
 }
 

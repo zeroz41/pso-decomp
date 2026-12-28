@@ -65,20 +65,9 @@ TChCrLoadReq::TChCrLoadReq(TObjPlayer *player) : TObject(player) {
     reset_request();
 }
 
-void CharacterPreviewLoadArgs::copy_from(const CharacterPreviewLoadArgs *source) {
-    appearance = source->appearance;
-    completion_flags = source->completion_flags;
-    load_slot = source->load_slot;
-    body_model = source->body_model;
-    part_models = source->part_models;
-    body_textures = source->body_textures;
-    other_textures = source->other_textures;
-    head_textures = source->head_textures;
-}
-
 TChCrLoadReq::TChCrLoadReq(TObject *parent, const CharacterPreviewLoadArgs *args) : TObject(parent) {
     m_name = name;
-    inputs.copy_from(args);
+    inputs = *args;
     reset_request();
 }
 

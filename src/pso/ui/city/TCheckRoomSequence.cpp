@@ -113,9 +113,9 @@ void TCheckRoomSequence::copy_item_to_bank_entry(BankItemRecord *entry, TItemDat
     entry->item.data1.data_u8[3] = item->data1.data_u8[3];
     entry->item.data1.data_u8[4] = item->data1.data_u8[4];
     entry->item.data1.data_u8[5] = item->data1.data_u8[5];
-    entry->item.data1.weapon.attributes[0].copy(&item->data1.weapon.attributes[0]);
-    entry->item.data1.weapon.attributes[1].copy(&item->data1.weapon.attributes[1]);
-    entry->item.data1.weapon.attributes[2].copy(&item->data1.weapon.attributes[2]);
+    entry->item.data1.weapon.attributes[0] = item->data1.weapon.attributes[0];
+    entry->item.data1.weapon.attributes[1] = item->data1.weapon.attributes[1];
+    entry->item.data1.weapon.attributes[2] = item->data1.weapon.attributes[2];
     entry->item.id = item->id;
     entry->item.data2.data_u32 = item->data2.data_u32;
     entry->amount = 1;
@@ -129,9 +129,9 @@ void TCheckRoomSequence::copy_data(BankItemRecord *record, TItemData *dst) {
     dst->data1.data_u8[3] = record->item.data1.data_u8[3];
     dst->data1.data_u8[4] = record->item.data1.data_u8[4];
     dst->data1.data_u8[5] = record->item.data1.data_u8[5];
-    dst->data1.weapon.attributes[0].copy(&record->item.data1.weapon.attributes[0]);
-    dst->data1.weapon.attributes[1].copy(&record->item.data1.weapon.attributes[1]);
-    dst->data1.weapon.attributes[2].copy(&record->item.data1.weapon.attributes[2]);
+    dst->data1.weapon.attributes[0] = record->item.data1.weapon.attributes[0];
+    dst->data1.weapon.attributes[1] = record->item.data1.weapon.attributes[1];
+    dst->data1.weapon.attributes[2] = record->item.data1.weapon.attributes[2];
     dst->id = record->item.id;
     dst->data2.data_u32 = record->item.data2.data_u32;
 }

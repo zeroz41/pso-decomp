@@ -35,13 +35,6 @@ SHARED_INLINE void gc_tag::init() {
     tag2 = 0;
 }
 
-SHARED_INLINE void PlayerGuildCardTag::copy_from(PlayerGuildCardTag *src) {
-    tag0 = src->tag0;
-    tag1 = src->tag1;
-    tag2 = src->tag2;
-    guildcard_number = src->guildcard_number;
-}
-
 SHARED_INLINE TPlyCharData::TPlyCharData() {
     init_inventory_items();
 }

@@ -193,9 +193,6 @@ void send_battle_mode_params(s8 command, s32 value, s32 extra);
 void apply_battle_rules_to_players(void);
 s32 get_battle_ctrl_default(void);
 
-// Copies one ranking row; the ranking sorts swap rows through it.
-void copy_battle_ranking(BattleRanking *dst, BattleRanking *src);
-
 // Final places and scores of the current network battle.
 extern BattleRanking duel_result_table[4];
 

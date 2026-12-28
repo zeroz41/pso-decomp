@@ -880,8 +880,8 @@ s32 TPlayerBattleCtrl4P::calculate_rankings() {
                 if (split_screen_battle_rankings[j].client_id != NO_ENTITY_ID &&
                     split_screen_battle_rankings[i].score < split_screen_battle_rankings[j].score) {
                     BattleRanking tmp = split_screen_battle_rankings[i];
-                    copy_battle_ranking(&split_screen_battle_rankings[i], &split_screen_battle_rankings[j]);
-                    copy_battle_ranking(&split_screen_battle_rankings[j], &tmp);
+                    split_screen_battle_rankings[i] = split_screen_battle_rankings[j];
+                    split_screen_battle_rankings[j] = tmp;
                 }
             }
         }

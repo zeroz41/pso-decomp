@@ -1635,7 +1635,7 @@ void TObjEneMe3Stelth::render() {
         toggle_particle_effect();
         saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
         saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
-        copy_argb(&saved_model_draw_color, &model_material_color);
+        saved_model_draw_color = model_material_color;
         if (is_split_screen()) {
             s32 i;
             for (i = 0; i < 3; i++) {
@@ -1739,7 +1739,7 @@ void TObjEneMe3Stelth::render() {
                 reset_particle_tev();
             }
         }
-        copy_argb(&model_material_color, &saved_model_draw_color);
+        model_material_color = saved_model_draw_color;
         chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
         chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
         end_effect_render();

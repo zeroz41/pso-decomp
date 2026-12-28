@@ -1291,16 +1291,6 @@ void TProtocol::RcvRoomInfo(packet &pkt) {
     }
 };
 
-LobbyListEntry &LobbyListEntry::operator=(const LobbyListEntry &other) {
-#ifdef __MWERKS__
-    __memcpy(&tag, &other.tag, sizeof(tag));
-#else
-    tag = other.tag;
-#endif
-    smth = other.smth;
-    return *this;
-}
-
 void TProtocol::RcvGenerateID(packet &pkt) {
     TRecvGenerateID tmp = as(TRecvGenerateID &, pkt);
     tmp.bswap();
@@ -1516,24 +1506,6 @@ void TProtocol::RcvTextList(packet &pkt) {
         m_recv_handlers.handle_1F_recv_text_list(m_entry_count, m_game_entries, tmp.pad_entries[0]);
     }
 };
-
-GameListEntry &GameListEntry::operator=(const GameListEntry &other) {
-#ifdef __MWERKS__
-    __memcpy(&tag, &other.tag, sizeof(tag));
-#else
-    tag = other.tag;
-#endif
-    difficulty_tag = other.difficulty_tag;
-    num_players = other.num_players;
-#ifdef __MWERKS__
-    __memcpy(name, other.name, sizeof(name));
-#else
-    memmove(name, other.name, sizeof(name));
-#endif
-    episode = other.episode;
-    flags = other.flags;
-    return *this;
-}
 
 void TProtocol::RcvGameList(packet &pkt) {
     typedef TMenuList<GameListEntry, 64, 1> game_list;

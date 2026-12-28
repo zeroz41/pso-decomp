@@ -4,6 +4,7 @@
 
 #include "types.h"
 #include "pso/map/MapSetData.h"
+#include "pso/map/MapSetDataInline.h"
 #include "pso/enemy/EnemyFactoryTables.h"
 #include "pso/system/memory.h"
 #include "pso/network/TLobby.h"
@@ -92,105 +93,6 @@ u32 item_drop_server_seed;
 EventShuffleTable *destroy_event_shuffle_table(EventShuffleTable *table, s16 delete_storage);
 void lookup_item_data_record(EnemySetRecord *out, s32 key);
 
-void ChallengeEventHeader::swap_endian() {
-    bswap_32(reinterpret_cast<u32 *>(&commandOffset));
-    bswap_32(reinterpret_cast<u32 *>(&eventOffset));
-    bswap_32(reinterpret_cast<u32 *>(&eventCount));
-}
-
-void copy_challenge_random_event(ChallengeRandomEvent *dst, ChallengeRandomEvent *src) {
-    dst->id = src->id;
-    dst->flags = src->flags;
-    dst->eventType = src->eventType;
-    dst->room = src->room;
-    dst->wave = src->wave;
-    dst->minDelay = src->minDelay;
-    dst->maxDelay = src->maxDelay;
-    dst->minEnemies = src->minEnemies;
-    dst->maxEnemies = src->maxEnemies;
-    dst->maxWaves = src->maxWaves;
-    dst->commandOffset = src->commandOffset;
-}
-
-void ChallengeRandomEvent::swap_endian() {
-    bswap_32(reinterpret_cast<u32 *>(&id));
-    bswap_16(reinterpret_cast<u16 *>(&flags));
-    bswap_16(reinterpret_cast<u16 *>(&eventType));
-    bswap_16(reinterpret_cast<u16 *>(&room));
-    bswap_16(reinterpret_cast<u16 *>(&wave));
-    bswap_16(reinterpret_cast<u16 *>(&minDelay));
-    bswap_16(reinterpret_cast<u16 *>(&maxDelay));
-    bswap_16(reinterpret_cast<u16 *>(&maxWaves));
-    bswap_32(reinterpret_cast<u32 *>(&commandOffset));
-}
-
-void bswap_table_header(ItemDataTableHeader *header) {
-    bswap_32((u32 *)&header->record_offset);
-    bswap_32((u32 *)&header->weighted_offset);
-    bswap_32((u32 *)&header->record_count);
-    bswap_32((u32 *)&header->weighted_count);
-}
-
-void AppendRecord::copy_record_entry(const AppendRecord *src) {
-    __memcpy(f, src->f, sizeof(f));
-    h[0] = src->h[0];
-    h[1] = src->h[1];
-    h[2] = src->h[2];
-    h[3] = src->h[3];
-    h[4] = src->h[4];
-    h[5] = src->h[5];
-}
-
-void bswap_item_data_record(AppendRecord *record) {
-    bswap_32((u32 *)&record->f[0]);
-    bswap_32((u32 *)&record->f[1]);
-    bswap_32((u32 *)&record->f[2]);
-    bswap_32((u32 *)&record->f[3]);
-    bswap_32((u32 *)&record->f[4]);
-    bswap_16((u16 *)&record->h[0]);
-    bswap_16((u16 *)&record->h[1]);
-    bswap_16((u16 *)&record->h[2]);
-    bswap_16((u16 *)&record->h[3]);
-    bswap_16((u16 *)&record->h[4]);
-    bswap_16((u16 *)&record->h[5]);
-}
-
-void DestroyEventShuffleTableEntry::bswap() {
-    bswap_32((u32 *)&a);
-    bswap_32((u32 *)&b);
-    bswap_32((u32 *)&c);
-    bswap_32(&d);
-    bswap_32(&e);
-    bswap_32(&f);
-    bswap_16(&g);
-    bswap_16(&h);
-}
-
-void EventShuffleTableHeader::bswap() {
-    bswap_32((u32 *)&table);
-    bswap_32((u32 *)&data);
-    bswap_32((u32 *)&count);
-}
-
-void copy_event_table_entry(EventShuffleTableIndexEntry *to, EventShuffleTableIndexEntry *from) {
-    to->id = from->id;
-    to->count = from->count;
-    to->offset = from->offset;
-}
-
-void bswap_event_table_entry(EventShuffleTableIndexEntry *entry) {
-    bswap_16((u16 *)&entry->id);
-    bswap_16((u16 *)&entry->count);
-    bswap_32((u32 *)&entry->offset);
-}
-
-void QuestChunkHeader::bswap() {
-    bswap_32((u32 *)&type);
-    bswap_32((u32 *)&size);
-    bswap_32((u32 *)&id);
-    bswap_32((u32 *)&data_size);
-}
-
 void init_item_drop_rng(void) {
     static const f32 seed_scale = 4294967296.0f;
     static const f32 rand_reciprocal = (1.0f / 32768.0f);
@@ -270,7 +172,7 @@ void build_challenge_enemy_set(s32 floor) {
     enemyCount = 0;
     ChallengeRandomEvent event;
     for (eventIndex = 0; eventIndex < input.eventCount; ++eventIndex) {
-        copy_challenge_random_event(&event, nextEvent);
+        event = *nextEvent;
         event.swap_endian();
         waves = TLobby::clamp_min_drop(1, event.maxWaves + 1);
         wave = event.wave;
@@ -314,7 +216,7 @@ void build_challenge_enemy_set(s32 floor) {
         }
 
         // The final wave uses the original event's action stream.
-        copy_challenge_random_event(&event, nextEvent);
+        event = *nextEvent;
         event.swap_endian();
         challenge_event_buffer[challenge_event_count].id = id;
         challenge_event_buffer[challenge_event_count].flags = event.flags;
@@ -453,9 +355,9 @@ void lookup_item_data_record(EnemySetRecord *out, s32 key) {
         out->placement.parameters[2] = r.f[2];
         out->placement.parameters[3] = r.f[3];
         out->placement.parameters[4] = r.f[4];
-        out->placement.variant = r.h[1];
-        out->placement.state = r.h[0];
-        out->placement.child_count = TLobby::clamp_min_drop(r.h[4], r.h[5] + 1);
+        out->placement.variant = r.variant;
+        out->placement.state = r.state;
+        out->placement.child_count = TLobby::clamp_min_drop(r.child_count_min, r.child_count_max + 1);
     }
 }
 
@@ -469,18 +371,18 @@ AppendRecord *bsearch_record(AppendRecord *records, int n, int key) {
     lo = 0;
     while (lo < hi) {
         mid = (lo + hi) / 2;
-        t.copy_record_entry(&records[mid]);
+        t = records[mid];
         bswap_item_data_record(&t);
-        if (t.h[2] < key) {
+        if (t.key < key) {
             lo = mid + 1;
         } else {
             hi = mid;
         }
     }
     e = &records[lo];
-    t.copy_record_entry(e);
+    t = *e;
     bswap_item_data_record(&t);
-    if (t.h[2] == key) {
+    if (t.key == key) {
         return e;
     }
     return NULL;
@@ -512,7 +414,7 @@ void select_event_shuffle_table(s16 id) {
     hi = hdr.count - 1;
     while (lo < hi) {
         mid = (lo + hi) / 2;
-        copy_event_table_entry(&e, &table[mid]);
+        e = table[mid];
         bswap_event_table_entry(&e);
         if (e.id < id) {
             lo = mid + 1;
@@ -520,7 +422,7 @@ void select_event_shuffle_table(s16 id) {
             hi = mid;
         }
     }
-    copy_event_table_entry(&e, &table[lo]);
+    e = table[lo];
     bswap_event_table_entry(&e);
     if (e.id == id) {
         destroy_event_entries = (DestroyEventShuffleTableEntry *)((uaddr)destroy_event_data + hdr.data + e.offset);

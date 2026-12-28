@@ -599,7 +599,7 @@ void TBoss4Type2::choose_action_after_move() {
 }
 
 void TBoss4Type2::apply_resta_heal() {
-    s16 power = stat_block->stats.mst;
+    s16 power = stat_block->mst;
     drain_player_hp(target_player,
                     (power / 5) + (s32)TTecResta::calc_heal_amount(get_battle_movement_params(55)->values.integers[1]));
 }

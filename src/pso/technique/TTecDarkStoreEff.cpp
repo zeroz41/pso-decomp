@@ -46,14 +46,8 @@ void TechniqueBoostTable::clear() {
     }
 }
 
-void TechniqueBoost::copy_from(TechniqueBoost *src) {
-    technique = src->technique;
-    flags = src->flags;
-    amount = src->amount;
-}
-
 void TechniqueBoostTable::set(s32 index, TechniqueBoost *boost) {
     if (index < ARRAY_COUNT(boosts)) {
-        boosts[index].copy_from(boost);
+        boosts[index] = *boost;
     }
 }

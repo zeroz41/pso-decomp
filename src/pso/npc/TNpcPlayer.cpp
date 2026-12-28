@@ -915,29 +915,12 @@ TNpcPlayer::TNpcPlayer(u16 leader_id, u16 self_id, int template_id, TObject *par
     still_frames = 0;
     leader_view = new NpcPlayerView(leader_id);
     self_view = new NpcPlayerView(self_id);
-    ai_params.copy(&npc_player_ai_templates[template_index]);
+    ai_params = npc_player_ai_templates[template_index];
     if (self_view != 0 && self_view->player != 0) {
         VecCopy(&goal, &self_view->player->position);
         init_equipment();
     }
     escort_leader = 0;
-}
-
-void TNpcPlayer::AiParams::copy(AiParams *src) {
-    npc_id = src->npc_id;
-    base_level = src->base_level;
-    technique_flags = src->technique_flags;
-    enemy_lock_on_range = src->enemy_lock_on_range;
-    min_distance_from_player = src->min_distance_from_player;
-    max_distance_from_player = src->max_distance_from_player;
-    enemy_unlock_range = src->enemy_unlock_range;
-    block_range = src->block_range;
-    attack_range = src->attack_range;
-    attack_technique_level = src->attack_technique_level;
-    support_technique_level = src->support_technique_level;
-    attack_probability = src->attack_probability;
-    attack_technique_probability = src->attack_technique_probability;
-    escort_keep_distance = src->escort_keep_distance;
 }
 
 TNpcPlayer::TNpcPlayer(u16 leader_id, u16 self_id, int template_id, s32 escort, TObject *parent) : TObject(parent) {
@@ -967,7 +950,7 @@ TNpcPlayer::TNpcPlayer(u16 leader_id, u16 self_id, int template_id, s32 escort, 
     still_frames = 0;
     leader_view = new NpcPlayerView(leader_id);
     self_view = new NpcPlayerView(self_id);
-    ai_params.copy(&npc_player_ai_templates[template_index]);
+    ai_params = npc_player_ai_templates[template_index];
     if (self_view != 0 && self_view->player != 0) {
         VecCopy(&goal, &self_view->player->position);
         init_equipment();

@@ -163,7 +163,7 @@ TBoss3VoloptMonitor::~TBoss3VoloptMonitor() {
 
 void TBoss3VoloptMonitor::init_params() {
     movementParameters = &volopt_monitor_movement;
-    volopt_monitor_stats_params->stats.hp = get_monitor_hp(slot % VOLOPT_WALL_MONITOR_COUNT ? 1 : 0);
+    volopt_monitor_stats_params->hp = get_monitor_hp(slot % VOLOPT_WALL_MONITOR_COUNT ? 1 : 0);
     recalc_combat_stats(volopt_monitor_stats_params, volopt_monitor_attack_params, volopt_monitor_resistance_params,
                         1.0f, 1.0f);
     hp = hpmax;

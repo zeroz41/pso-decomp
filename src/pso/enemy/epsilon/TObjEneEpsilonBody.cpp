@@ -130,7 +130,7 @@ TObjEneEpsilonBody::TObjEneEpsilonBody(TObject *parent, EnemyPlacement *set_data
     enemy_init_acquire_period(30);
     enemy_init_validate_period(30);
     color_index = (s32)((f32)ARRAY_COUNT(epsilon_body_colors) * random_ratio()) % ARRAY_COUNT(epsilon_body_colors);
-    copy_argb(&color, (NJS_ARGB *)&epsilon_body_colors[color_index]);
+    color = epsilon_body_colors[color_index];
     fire_phase_timer = fire_phase_frames;
     guard_phase_timer = guard_phase_frames;
     attack_pattern_timer = epsilon_body_battle_movement_params->attack_pattern_frames;
@@ -717,7 +717,7 @@ void TObjEneEpsilonBody::handle_warp_state(s32 reason) {
                 effect_scale = 1.0f;
                 action_step = WARP_STEP_CHANGE_COLOR;
                 action_timer = 30;
-                copy_argb(&color, (NJS_ARGB *)&epsilon_body_colors[color_index]);
+                color = epsilon_body_colors[color_index];
                 color_index = (color_index + 1) % ARRAY_COUNT(epsilon_body_colors);
                 color_step.r = (epsilon_body_colors[color_index].r - color.r) / 30.0f;
                 color_step.g = (epsilon_body_colors[color_index].g - color.g) / 30.0f;
@@ -731,7 +731,7 @@ void TObjEneEpsilonBody::handle_warp_state(s32 reason) {
             color.g += color_step.g;
             color.b += color_step.b;
             if (action_timer <= 0) {
-                copy_argb(&color, (NJS_ARGB *)&epsilon_body_colors[color_index]);
+                color = epsilon_body_colors[color_index];
                 effect_scale = 1.0f;
                 action_step = WARP_STEP_SHRINK;
             }
@@ -1195,15 +1195,15 @@ u32 TObjEneEpsilonBody::select_slot_target(s32 slot) {
         for (i = 0; i < n - 1; i++) {
             for (j = i + 1; j < n; j++) {
                 if (list[i].distance_squared > list[j].distance_squared) {
-                    tmp.copy_from(&list[i]);
-                    list[i].copy_from(&list[j]);
-                    list[j].copy_from(&tmp);
+                    tmp = list[i];
+                    list[i] = list[j];
+                    list[j] = tmp;
                 }
             }
         }
     }
     for (k = n; k < ARRAY_COUNT(list); k++) {
-        list[k].copy_from(&list[k % n]);
+        list[k] = list[k % n];
     }
     return list[order.v[slot % ARRAY_COUNT(order.v)]].id;
 }
