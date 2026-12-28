@@ -95,9 +95,6 @@ struct VaCallPair {
     s32 b;
 };
 
-// Size of the window disp_msg_qb opens.
-extern NJS_POINT2 qb_message_window_size[];
-
 struct QuestNpcVisualRecord {
     s32 value;
     u8 remaining[76];

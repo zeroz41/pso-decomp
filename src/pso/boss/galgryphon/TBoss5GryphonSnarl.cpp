@@ -19,11 +19,9 @@
 #include "pso/system/task/TObject.h"
 #include "ArrayCount.h"
 
-extern "C" {
-__declspec(section ".rodata") s32 boss5_gryphon_snarl_effect_id_table[4] = { 521, 539, 540, 538 };
-}
+const s32 boss5_gryphon_snarl_effect_id_table[4] = { 521, 539, 540, 538 };
 const char *TBoss5GryphonSnarl::name = "TBoss5GryphonSnarl";
-s32 *TBoss5GryphonSnarl::effect_table;
+const s32 *TBoss5GryphonSnarl::effect_table;
 
 void free_boss5_common_assets(void) {
     if (TObjBoss5Common::texture_list != NULL) {

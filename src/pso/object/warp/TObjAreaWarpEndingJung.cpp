@@ -121,7 +121,7 @@ BmlResourceDescriptor forest_warp_resource_descriptor = {
     "fs_obj_warp.bml", fs_obj_warp_model_names, fs_obj_warp_motion_names, 6, 3,
 };
 
-extern __declspec(section ".data") const Vec map_warp_destination_offsets[4] = {
+Vec map_warp_destination_offsets[4] = {
     { 10.0f, 0.0f, 10.0f },
     { 10.0f, 0.0f, -10.0f },
     { -10.0f, 0.0f, 10.0f },
@@ -130,7 +130,7 @@ extern __declspec(section ".data") const Vec map_warp_destination_offsets[4] = {
 
 // Screen position of the warp id string: one entry for a single screen, then the
 // split-screen views of camera 2 (1 entry), 3 (2) and 4 (4), see TObjWarpString::get_screen_position.
-extern __declspec(section ".data") const WarpStringScreenPosition warp_string_screen_position_table[10] = {
+WarpStringScreenPosition warp_string_screen_position_table[10] = {
     { { 320.0f }, { 200.0f } }, { { 320.0f }, { 120.0f } }, { { 320.0f }, { 260.0f } }, { { 160.0f }, { 120.0f } },
     { { 480.0f }, { 120.0f } }, { { 320.0f }, { 260.0f } }, { { 160.0f }, { 120.0f } }, { { 480.0f }, { 120.0f } },
     { { 160.0f }, { 260.0f } }, { { 480.0f }, { 260.0f } },

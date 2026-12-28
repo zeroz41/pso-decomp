@@ -26,7 +26,7 @@ public:
 
 public:
     static const char *name;
-    static s32 *effect_table;
+    static const s32 *effect_table;
 };
 
 LAYOUT_ASSERT(TBoss5GryphonSnarlChildren20, offsetof(TBoss5GryphonSnarl, children_20) == 0x20);

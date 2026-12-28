@@ -240,12 +240,7 @@ void TItemWeaponDancingHitogata::update_weapon() {
     update_orbit_points();
 }
 
-__declspec(section ".rodata") Vec ring_point_template = { 0 };
-__declspec(section ".rodata") Vec player_pb_zero_vec_block = { 0 };
-
 void TItemWeaponDancingHitogata::update_orbit_points() {
-    Vec *axis_base;
-    Vec *point_base;
     Vec *origin;
     f32 *center;
     s32 tilt;
@@ -259,15 +254,13 @@ void TItemWeaponDancingHitogata::update_orbit_points() {
         count = n;
         origin = orbit_points;
         center = &owner->body_center.x;
-        point_base = &ring_point_template;
-        axis_base = &player_pb_zero_vec_block;
         tilt = ANGLE_DEGREES(70);
         step = ANGLE_DEGREES(360) / n;
         tilt_step = ANGLE_DEGREES(50) / n;
         while (count != 0) {
-            Vec point = *point_base;
+            Vec point = { 0 };
             point.z = orbit_radius;
-            Vec axis = *axis_base;
+            Vec axis = { 0 };
             axis.x = cos_table_lookup(tilt);
             axis.y = sin_table_lookup(tilt);
             push_matrix();

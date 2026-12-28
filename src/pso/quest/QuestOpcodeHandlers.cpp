@@ -175,8 +175,6 @@ const s32 quest_sound_effect_ids[29] = {
 };
 const char *qst_bgm_filename_table[2] = { "clear.adx", "miniclear.adx" };
 
-__declspec(section ".rodata") NJS_POINT2 qb_message_window_size[1] = { { 394.0f, 80.0f } };
-
 QuestOpcodeEntry qst_opcode_table[QUEST_OPCODE_COUNT] = {
     { qst_getargs_void, qst_op_nop },
     { qst_getargs_void, qst_op_return },
@@ -997,52 +995,6 @@ void append_challenge_title(void);
 s32 parse_f_index(const char *a0);
 void append_hero_name(void);
 void append_hero_class_name(void);
-
-const BaInitialFloorTable ba_initial_floor_table = { { 16, 17, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 } };
-
-// inferred names: each qst_op_ba_* setter maps its argument through its own table into the battle_rules field
-// The name gives (trap_count_slots maps qst_op_ba_set_trap_count's slot to the battle_rules.trap_counts index).
-const s32 tech_disk_mode_values[3] = { TECH_DISK_MODE_FORBID_ALL, TECH_DISK_MODE_ALLOW, TECH_DISK_MODE_LIMIT_LEVEL };
-const s32 lobby_menu_byte_1_map[4] = { WEAPON_AND_ARMOR_MODE_FORBID_ALL, WEAPON_AND_ARMOR_MODE_ALLOW,
-                                       WEAPON_AND_ARMOR_MODE_CLEAR_AND_ALLOW, WEAPON_AND_ARMOR_MODE_FORBID_RARES };
-const s32 mag_mode_values[2] = { MAG_MODE_FORBID, MAG_MODE_ALLOW };
-const s32 tool_mode_values[3] = { TOOL_MODE_FORBID_ALL, TOOL_MODE_ALLOW, TOOL_MODE_CLEAR_AND_ALLOW };
-const s32 trap_mode_values[2] = { TRAP_MODE_DEFAULT, TRAP_MODE_ALL_PLAYERS };
-const s32 unused_F817_values[2] = { 0, 1 };
-const s32 respawn_mode_values[3] = { RESPAWN_MODE_FORBID, RESPAWN_MODE_ALLOW, RESPAWN_MODE_LIMIT_LIVES };
-const s32 replace_char_values[2] = { 0, 1 };
-const s32 drop_weapon_values[2] = { 1, 0 };
-const s32 teams_values[2] = { 0, 1 };
-const s32 trap_count_slots[4] = { 0, 2, 3, 1 };
-const s32 meseta_mode_values[3] = { MESETA_MODE_ALLOW, MESETA_MODE_FORBID_ALL, MESETA_MODE_CLEAR_AND_ALLOW };
-const s32 enable_sonar_values[2] = { 0, 1 };
-
-// qst_op_ba_forbid_scape_dolls maps its 0/1 argument through it
-const s32 forbid_scape_dolls_values[2] = { 0, 1 };
-
-const StartOrUpdateGbaJoybootTable lobby_index_identity_table_a = { { 0, 1, 2, 3, 4 } };
-
-// The position qst_op_open_pack_select opens the equip kind window at
-const NJS_POINT2 pack_select_window_pos = { 308.0f, 184.0f };
-
-const InitialFloorTable lobby_index_identity_table_b = { { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16,
-                                                           17 } };
-
-// The <tag> names the message parser replaces, and their handlers.
-const QuestCommandTable message_substitution_handlers = { {
-    { "hero name", append_hero_name },
-    { "hero job", append_hero_class_name },
-    { "time", append_episode_progress_string },
-    { "award item", append_entered_item_name_pair },
-    { "challenge title", append_challenge_title },
-    { "pl_name", append_player_name },
-    { "pl_job", append_default_string },
-    { "last_word", append_card_window_text },
-    { "team_name", append_team_name },
-    { "last_chat", append_unit_list_name },
-    { "name hero", append_hero_name },
-    { "name job", append_hero_class_name },
-} };
 
 s8 *quest_script_read_ptr;
 
@@ -2065,7 +2017,7 @@ void qst_op_window(void) {
 
 void qst_op_window_board(void) {
     const char *text = qst_args[0].str;
-    NJS_POINT2 size = qb_message_window_size[0];
+    NJS_POINT2 size = { 394.0f, 80.0f };
     if (qst_message_window_qb != 0) {
         qst_message_window_qb->close();
         qst_message_window_qb = 0;
@@ -3485,6 +3437,8 @@ void qst_op_enable_weapon_drop(void) {
     }
 }
 
+const BaInitialFloorTable ba_initial_floor_table = { { 16, 17, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 } };
+
 void qst_op_ba_initial_floor(void) {
     BaInitialFloorTable t = ba_initial_floor_table;
     if ((u32)qst_args[0].i <= (u32)(FLOOR_COUNT - 1)) {
@@ -3496,6 +3450,10 @@ void qst_op_clear_ba_rules() {
     memset(&battle_rules, 0, sizeof(BattleRules));
 }
 
+// inferred names: each qst_op_ba_* setter maps its argument through its own table into the battle_rules field
+// The name gives (trap_count_slots maps qst_op_ba_set_trap_count's slot to the battle_rules.trap_counts index).
+const s32 tech_disk_mode_values[3] = { TECH_DISK_MODE_FORBID_ALL, TECH_DISK_MODE_ALLOW, TECH_DISK_MODE_LIMIT_LEVEL };
+
 void qst_op_ba_set_tech_disk_mode() {
     s8 tech_disk_mode;
     if ((u32)qst_args[0].i <= 2U) {
@@ -3506,6 +3464,9 @@ void qst_op_ba_set_tech_disk_mode() {
     battle_rules.tech_disk_mode = tech_disk_mode;
 }
 
+const s32 lobby_menu_byte_1_map[4] = { WEAPON_AND_ARMOR_MODE_FORBID_ALL, WEAPON_AND_ARMOR_MODE_ALLOW,
+                                       WEAPON_AND_ARMOR_MODE_CLEAR_AND_ALLOW, WEAPON_AND_ARMOR_MODE_FORBID_RARES };
+
 void qst_op_ba_set_weapon_and_armor_mode() {
     if ((u32)qst_args[0].i <= 3U) {
         battle_rules.weapon_and_armor_mode = (s8)lobby_menu_byte_1_map[(u32)qst_args[0].i];
@@ -3513,6 +3474,8 @@ void qst_op_ba_set_weapon_and_armor_mode() {
     }
     battle_rules.weapon_and_armor_mode = (s8)lobby_menu_byte_1_map[0];
 }
+
+const s32 mag_mode_values[2] = { MAG_MODE_FORBID, MAG_MODE_ALLOW };
 
 void qst_op_ba_set_forbid_mags() {
     if ((u32)qst_args[0].i <= 1U) {
@@ -3522,6 +3485,8 @@ void qst_op_ba_set_forbid_mags() {
     battle_rules.mag_mode = (s8)mag_mode_values[0];
 }
 
+const s32 tool_mode_values[3] = { TOOL_MODE_FORBID_ALL, TOOL_MODE_ALLOW, TOOL_MODE_CLEAR_AND_ALLOW };
+
 void qst_op_ba_set_tool_mode(void) {
     if ((u32)qst_args[0].i <= 2U) {
         battle_rules.tool_mode = (s8)tool_mode_values[(u32)qst_args[0].i];
@@ -3529,6 +3494,8 @@ void qst_op_ba_set_tool_mode(void) {
     }
     battle_rules.tool_mode = (s8)tool_mode_values[0];
 }
+
+const s32 trap_mode_values[2] = { TRAP_MODE_DEFAULT, TRAP_MODE_ALL_PLAYERS };
 
 void qst_op_ba_set_trap_mode(void) {
     if ((u32)qst_args[0].i <= 1U) {
@@ -3538,6 +3505,8 @@ void qst_op_ba_set_trap_mode(void) {
     battle_rules.trap_mode = (s8)trap_mode_values[0];
 }
 
+const s32 unused_F817_values[2] = { 0, 1 };
+
 void qst_op_ba_set_unused_F817(void) {
     if ((u32)qst_args[0].i <= 1U) {
         battle_rules.unused_F817 = (s8)unused_F817_values[(u32)qst_args[0].i];
@@ -3545,6 +3514,8 @@ void qst_op_ba_set_unused_F817(void) {
     }
     battle_rules.unused_F817 = (s8)unused_F817_values[0];
 }
+
+const s32 respawn_mode_values[3] = { RESPAWN_MODE_FORBID, RESPAWN_MODE_ALLOW, RESPAWN_MODE_LIMIT_LIVES };
 
 void qst_op_ba_set_respawn(void) {
     if ((u32)qst_args[0].i <= 2U) {
@@ -3554,6 +3525,8 @@ void qst_op_ba_set_respawn(void) {
     battle_rules.respawn_mode = (s8)respawn_mode_values[2];
 }
 
+const s32 replace_char_values[2] = { 0, 1 };
+
 void qst_op_ba_set_replace_char() {
     if ((u32)qst_args[0].i <= 1U) {
         battle_rules.replace_char = (s8)replace_char_values[(u32)qst_args[0].i];
@@ -3562,6 +3535,8 @@ void qst_op_ba_set_replace_char() {
     battle_rules.replace_char = (s8)replace_char_values[1];
 }
 
+const s32 drop_weapon_values[2] = { 1, 0 };
+
 void qst_op_ba_dropwep() {
     if ((u32)qst_args[0].i <= 1U) {
         battle_rules.drop_weapon = (s8)drop_weapon_values[(u32)qst_args[0].i];
@@ -3569,6 +3544,8 @@ void qst_op_ba_dropwep() {
     }
     battle_rules.drop_weapon = (s8)drop_weapon_values[0];
 }
+
+const s32 teams_values[2] = { 0, 1 };
 
 void qst_op_ba_teams() {
     if ((u32)qst_args[0].i <= 1U) {
@@ -3890,6 +3867,8 @@ void qst_op_ba_meseta_score(s32 a) {
     battle_meseta_score = v;
 }
 
+const s32 trap_count_slots[4] = { 0, 2, 3, 1 };
+
 void qst_op_ba_set_trap_count(u8 reg) {
     s32 slot = qst_registers[reg++].i;
     s32 value = qst_registers[reg].i;
@@ -3943,6 +3922,8 @@ void qst_op_ba_set_time_limit(void) {
 void qst_op_ba_death_lvl_up(void) {
     battle_rules.death_level_up = (s8)qst_args[0].i;
 }
+
+const s32 meseta_mode_values[3] = { MESETA_MODE_ALLOW, MESETA_MODE_FORBID_ALL, MESETA_MODE_CLEAR_AND_ALLOW };
 
 void qst_op_ba_set_meseta_drop_mode(void) {
     if ((u32)qst_args[0].i <= 2U) {
@@ -4017,6 +3998,8 @@ void qst_op_p_talk_guild_local(void) {
 void qst_op_set_allow_item_flags(void) {
     TItemMenuCtrl::open_menu(qst_args[0].i);
 }
+
+const s32 enable_sonar_values[2] = { 0, 1 };
 
 void qst_op_ba_enable_sonar() {
     if ((u32)qst_args[0].i <= 1U) {
@@ -4793,6 +4776,9 @@ void qst_op_chl_create_retry_menu() {
     create_challenge_retry_menu();
 }
 
+// qst_op_ba_forbid_scape_dolls maps its 0/1 argument through it
+const s32 forbid_scape_dolls_values[2] = { 0, 1 };
+
 void qst_op_ba_forbid_scape_dolls() {
     u32 v = (u32)qst_args[0].i;
     if (v < 2) {
@@ -5105,6 +5091,8 @@ void qst_op_prepare_gba_rom_from_download() {
     gba_download_load_from_aram(0);
     gba_joyboot_set_send_buffer(gba_download_data_buffer, static_cast<s32>(gba_download_data_size));
 }
+
+const StartOrUpdateGbaJoybootTable lobby_index_identity_table_a = { { 0, 1, 2, 3, 4 } };
 
 void qst_op_start_or_update_gba_joyboot(u8 idx) {
     StartOrUpdateGbaJoybootTable tbl = lobby_index_identity_table_a;
@@ -5957,6 +5945,9 @@ void qst_op_prepare_gba_rom_from_disk(void) {
     clear_quest_vm_flag();
 }
 
+// The position qst_op_open_pack_select opens the equip kind window at
+const NJS_POINT2 pack_select_window_pos = { 308.0f, 184.0f };
+
 void qst_op_open_pack_select() {
     qst_pack_select_window = (TWindowMenuIconLine *)create_equip_kind_window(get_window_layout_position(3),
                                                                              &pack_select_window_pos, local_client_id);
@@ -6229,6 +6220,9 @@ void qst_op_get_item_stackability() {
     qst_registers[dest_reg].i = -1;
 }
 
+const InitialFloorTable lobby_index_identity_table_b = { { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16,
+                                                           17 } };
+
 void qst_op_initial_floor(void) {
     InitialFloorTable t = lobby_index_identity_table_b;
     if (qst_args[0].i <= (u32)(FLOOR_COUNT - 1)) {
@@ -6410,6 +6404,22 @@ void append_unit_list_name() {
     }
     append_string(s);
 }
+
+// The <tag> names the message parser replaces, and their handlers.
+const QuestCommandTable message_substitution_handlers = { {
+    { "hero name", append_hero_name },
+    { "hero job", append_hero_class_name },
+    { "time", append_episode_progress_string },
+    { "award item", append_entered_item_name_pair },
+    { "challenge title", append_challenge_title },
+    { "pl_name", append_player_name },
+    { "pl_job", append_default_string },
+    { "last_word", append_card_window_text },
+    { "team_name", append_team_name },
+    { "last_chat", append_unit_list_name },
+    { "name hero", append_hero_name },
+    { "name job", append_hero_class_name },
+} };
 
 void parse_message_tag() {
     char buf[64];

@@ -96,18 +96,14 @@ TObjMotionAction wolf_action_table[19] = {
 const char *bm5_wolf_class_name = "TObjEneBm5Wolf";
 
 static const NpcAnimationBinding bm5_wolf_spawn_descriptor = { NULL, wolf_action_table, 0, 1, 19 };
+}
 
-extern player_stats *wolf_stats_params[];
 player_stats *wolf_stats_params[2];
-extern AttackParams *wolf_attack_params[];
 AttackParams *wolf_attack_params[2];
-extern ActorParamBlock *wolf_resistance_params[];
 ActorParamBlock *wolf_resistance_params[2];
-extern BattleMovementParams *wolf_movement_params[];
 BattleMovementParams *wolf_movement_params[2];
 s32 bm5_wolf_render_node_index;
 s32 bm5_wolf_render_joint_y_rotation;
-}
 #include <stddef.h>
 #include "pso/boss/volopt/EnemyEffectHelpers.h"
 #include "pso/object/TDeadSpot.h"

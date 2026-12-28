@@ -28,7 +28,7 @@ int should_show_controller_plate() {
     return is_multi_chr_select_slot_chosen();
 }
 
-__declspec(section ".rodata") CreationInputState default_creation_input_state = { 0 };
+const CreationInputState default_creation_input_state = { 0 };
 
 static s32 cm_proportion_pad_button_masks[4] = { BUTTON_UP, BUTTON_DOWN, BUTTON_LEFT, BUTTON_RIGHT };
 static s32 creation_direction_priority_masks[4] = { BUTTON_UP, BUTTON_DOWN, BUTTON_LEFT, BUTTON_RIGHT };

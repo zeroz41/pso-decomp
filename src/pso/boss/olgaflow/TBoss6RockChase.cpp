@@ -29,13 +29,12 @@
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/object/base/AttackKind.h"
 
-__declspec(section ".rodata") char TBoss6RockChase::class_name_string[] = "TBoss6RockChase";
+const char *TBoss6RockChase::name = "TBoss6RockChase";
 extern const TBoss6RockChaseKind boss6_rock_chase_model_radius_table[2];
 const TBoss6RockChaseKind boss6_rock_chase_model_radius_table[2] = {
     { 4, 20.0f },
     { 0, 30.0f },
 };
-const char *TBoss6RockChase::name = TBoss6RockChase::class_name_string;
 
 TBoss6RockChase *TBoss6RockChase::spawn(TObject *parent, const Vec *position) {
     Vec point;

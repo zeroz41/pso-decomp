@@ -464,7 +464,6 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     # Not deferred by default (it turns deferral on with `#pragma defer_codegen on` for one stretch): with the
     # default on, the compiler-made gc_tag::operator= would be inlined into ActionPalette::operator= even
     # inside the file's `#pragma defer_codegen off` stretch.
-    "pso/network/TLobby.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/ui/frontend/TAdPlayerLoadGC_MemCard.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     # GC/1.3: the const vfunc_79 overrides load through const this in source
     # order; 1.3.2 hoists those loads above the stores (whole unit exact on 1.3).

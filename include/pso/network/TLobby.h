@@ -308,7 +308,7 @@ extern TObject *lobby_player_construction_window;
 
 struct gc_tag;
 
-// Defined near the end of TLobby.cpp (its included TLobbyHelpers.h); the code before calls them.
+// Defined in TLobbyHelpers.h, which TLobby.cpp compiles.
 void init_6x6F_quest_flags_packet(G_SetQuestFlags_V2_V3_6x6F *packet);
 void init_6x72_resume_packet(G_ResumeGame_6x72 *packet);
 void bswap_and_send_extended_subcommand(void *p, u32 client_id);

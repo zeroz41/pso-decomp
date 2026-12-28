@@ -30,14 +30,4 @@ LAYOUT_ASSERT(TDialCut_size, sizeof(TDialCut) == 0x2C);
 // The idle time allowed for the client, from its character's idle timeout setting.
 s32 get_idle_timeout_limit(u32 client_id);
 
-// CodeWarrior: TLobby.cpp lays out the vtable and the destructor by hand, so the class's methods are
-// also declared by their linker names for the table.
-#ifdef __MWERKS__
-extern "C" {
-void *__dt__8TDialCutFv(void *object, s16 dtor_flags);
-void run_task__8TDialCutFv();
-void render__8TDialCutFv();
-}
-#endif
-
 #endif

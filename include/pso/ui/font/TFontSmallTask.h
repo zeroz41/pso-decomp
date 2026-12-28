@@ -44,6 +44,6 @@ struct LeaderSelection {
     void find_leader_section_id(s32 client_id);
 };
 
-__declspec(section ".data") extern LeaderSelection leader_selection;
+extern LeaderSelection leader_selection;
 
 #endif

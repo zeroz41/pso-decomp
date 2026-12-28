@@ -18,7 +18,7 @@ struct CreationIconGroup {
 extern CreationIconState creation_icon_states[7];
 extern const CreationIconState creation_initial_icon_state;
 
-__declspec(section ".data") extern vec2f cm_icon_screen_position;
+extern vec2f cm_icon_screen_position;
 
 LAYOUT_ASSERT(CreationIconStateSize, sizeof(CreationIconState) == 12);
 LAYOUT_ASSERT(CreationIconGroupSize, sizeof(CreationIconGroup) == 0x14);

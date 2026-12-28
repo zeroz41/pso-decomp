@@ -206,6 +206,12 @@ extern const u32 wolf_attack_param_ids[2];
 extern const u32 wolf_resistance_param_ids[2];
 extern const u32 wolf_movement_param_ids[2];
 
+// The rows themselves, looked up by load_resources (normal, leader).
+extern player_stats *wolf_stats_params[];
+extern AttackParams *wolf_attack_params[];
+extern ActorParamBlock *wolf_resistance_params[];
+extern BattleMovementParams *wolf_movement_params[];
+
 LAYOUT_ASSERT(WolfOffset_current_target, offsetof(TObjEneBm5Wolf, current_target) == 0x390);
 LAYOUT_ASSERT(WolfOffset_destination, offsetof(TObjEneBm5Wolf, destination) == 0x394);
 LAYOUT_ASSERT(WolfOffset_destination_direction, offsetof(TObjEneBm5Wolf, destination_direction) == 0x3A0);

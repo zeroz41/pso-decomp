@@ -56,8 +56,6 @@ const char *bm_obj_ruins_turiten_motion_names[] = { "fe_obj_gc_turiten_moto.njm"
 BmlResourceDescriptor turiten_singo_resource_descriptor = { "bm_obj_ruins_turiten.bml",
                                                             bm_obj_ruins_turiten_model_names,
                                                             bm_obj_ruins_turiten_motion_names, 1, 1 };
-__declspec(section ".rodata") extern HangCeilingCaveDamageScale hang_ceiling_cave_scale_params = { 1.0f, 2.0f, 3.0f,
-                                                                                                   6.0f };
 CollisionBody hangceiling_cave01_collision_body_parts = { { 0.0f, 80.0f, 0.0f },
                                                           17.0f,
                                                           17.0f,
@@ -66,10 +64,6 @@ CollisionBody hangceiling_cave01_collision_body_parts = { { 0.0f, 80.0f, 0.0f },
                                                               COLLISION_BODY_OBJECT,
                                                           { 0.0f, 0.0f, 0.0f },
                                                           0.0f };
-
-const char *hangceiling_cave01_normal_class_name = "TOHangceilingCave01Normal";
-const char *hangceiling_cave01_key_class_name = "TOHangceilingCave01Key";
-const char *hangceiling_cave01_key_quick_class_name = "TOHangceilingCave01KeyQuick";
 
 static const s32 hang_ignore_player_flag = COLLISION_BODY_IGNORE_PLAYER;
 
@@ -393,9 +387,11 @@ void TOHangceilingCaveBase::advance_frame() {
 }
 
 f32 TOHangceilingCaveBase::calc_damage(f32 power) {
-    HangCeilingCaveDamageScale scale = hang_ceiling_cave_scale_params;
+    HangCeilingCaveDamageScale scale = { 1.0f, 2.0f, 3.0f, 6.0f };
     return power * scale.by_difficulty[game_difficulty_selection];
 }
+
+const char *hangceiling_cave01_normal_class_name = "TOHangceilingCave01Normal";
 
 TOHangceilingCave01Normal::TOHangceilingCave01Normal(TObject *parent, ObjectSetData *set_data)
     : TOHangceilingCaveBase(parent, set_data) {
@@ -450,6 +446,8 @@ void TOHangceilingCave01Normal::begin_wait() {
     frame_count = (f32)current_motion->nbFrame - 1.0f;
 }
 
+const char *hangceiling_cave01_key_class_name = "TOHangceilingCave01Key";
+
 TOHangceilingCave01Key::TOHangceilingCave01Key(TObject *parent, ObjectSetData *set_data)
     : TOHangceilingCaveBase(parent, set_data) {
     m_name = hangceiling_cave01_key_class_name;
@@ -498,6 +496,8 @@ void TOHangceilingCave01Key::begin_wait() {
     frame_count = (f32)current_motion->nbFrame - 1.0f;
     clear_hit_players();
 }
+
+const char *hangceiling_cave01_key_quick_class_name = "TOHangceilingCave01KeyQuick";
 
 TOHangceilingCave01KeyQuick::TOHangceilingCave01KeyQuick(TObject *parent, ObjectSetData *set_data)
     : TOHangceilingCaveBase(parent, set_data) {

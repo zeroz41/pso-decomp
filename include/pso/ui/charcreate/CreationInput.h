@@ -15,7 +15,7 @@ struct CreationInputState {
 LAYOUT_ASSERT(CreationInputState_size, sizeof(CreationInputState) == 0x18);
 
 extern CreationInputState creation_input_state;
-extern CreationInputState default_creation_input_state;
+extern const CreationInputState default_creation_input_state;
 
 __declspec(section ".sdata2") extern const f32 creation_stick_range;
 __declspec(section ".sdata2") extern const f32 creation_stick_dead_zone;

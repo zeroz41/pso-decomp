@@ -26,8 +26,8 @@ extern "C" {
 extern BmlResourceDescriptor forest_warp_resource_descriptor;
 extern BmlResource *forest_warp_bml_resource;
 extern NJS_TEXLIST *forest_warp_texture_list;
-extern const Vec map_warp_destination_offsets[4];
-extern const WarpStringScreenPosition warp_string_screen_position_table[10];
+extern Vec map_warp_destination_offsets[4];
+extern WarpStringScreenPosition warp_string_screen_position_table[10];
 extern s32 quest_warp_enabled;
 extern s32 warp_dest_floor_overridden;
 }

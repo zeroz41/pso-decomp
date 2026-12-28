@@ -109,7 +109,7 @@ u8 lobby_font_texture_prs_data[11072] ATTRIBUTE_ALIGN(32) = {
 NJS_TEXNAME er_mes_texnames[5] = {
     { "er_mes01", 0, 0 }, { "er_mes02", 0, 0 }, { "er_mes03", 0, 0 }, { "er_mes04", 0, 0 }, { "er_mes05", 0, 0 },
 };
-__declspec(section ".data") NJS_TEXLIST er_mes_texlist = { er_mes_texnames, 5 };
+NJS_TEXLIST er_mes_texlist = { er_mes_texnames, 5 };
 
 void clear_load_reset_request() {
     load_reset_pending = 0;
