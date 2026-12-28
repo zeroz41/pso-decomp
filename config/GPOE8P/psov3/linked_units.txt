@@ -230,7 +230,6 @@ pso/boss/volopt/EnemyEffectHelpers.cpp
 pso/render/reflection.cpp
 pso/render/TFadeBase.cpp
 pso/animation/SampledMotionPoints.cpp
-pso/boss/darkfalz/ModelNodeTables.cpp
 pso/boss/darkfalz/TBoss4CheckEmpty.cpp
 pso/boss/darkfalz/TBoss4DarkFalz_States.cpp
 pso/boss/darkfalz/TBoss4Fade.cpp
@@ -343,7 +342,6 @@ pso/enemy/bringer/TObjEneDf2Bringer_Eff_TpAbsorb1.cpp
 pso/enemy/canadin/TObjEneMe1Canadin_EffLight.cpp
 pso/enemy/darkgunner/TObjEneDarkGunner.cpp
 pso/enemy/deldepth/DelDepthMotion.cpp
-pso/enemy/EnemyFactoryTables.cpp
 pso/enemy/saver/TObjEneSaver.cpp
 pso/enemy/TEnemyTaskList.cpp
 pso/enemy/balclaw/TObjEneBalClaw.cpp
@@ -560,8 +558,6 @@ pso/item/TItemToolRandomItem.cpp
 pso/item/TItemToolQuestBgm.cpp
 pso/item/TItemToolKillCounter.cpp
 pso/weapon/TItemWeaponSRankLauncher.cpp
-pso/weapon/WeaponSpecialSelection.cpp
-pso/map/FloorLifecycleTables.cpp
 pso/map/AreaEventSet.cpp
 MatrixTransforms.c
 MatrixVector.c
@@ -657,7 +653,6 @@ adx/AdxUiBridge.cpp
 KBDXfer.c
 pso/effect/TKomorebi.cpp
 pso/system/TLanguageFontPalette.cpp
-pso/object/container/TContainerAncient01R.cpp
 pso/ui/TLevelSelect.cpp
 pso/system/TLoadCtrl.cpp
 pso/ui/frontend/TAdSinglePlyChrSelectGC_SelectState.cpp
@@ -1297,7 +1292,6 @@ pso/player/PlayerAttackController.cpp
 pso/player/DamageStatSlot.cpp
 pso/player/TObjEndingPlayer.cpp
 pso/player/PlayerClassParams.cpp
-pso/player/PlayerTechniqueStateLevels.cpp
 pso/player/TObjPlayerTechniqueLevels.cpp
 pso/render/GinjaMotionDraw.cpp
 pso/player/PrsTextureLoad.cpp
@@ -1486,7 +1480,6 @@ pso/system/Lzss.cpp
 pso/network/NetworkSettings.cpp
 pso/ui/frontend/TAdDialingSelectGC.cpp
 pso/player/ZeroedGlobalObject.cpp
-pso/player/TechniqueLevelLearn.cpp
 pso/quest/QuestFlagSync.cpp
 pso/quest/QuestStoryFlags.cpp
 pso/player/OtherPlayersHold.cpp

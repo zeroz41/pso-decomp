@@ -67,4 +67,17 @@ int test_keyboard_card_flag_16(s32 client);
 // TWindowSubOption).
 
 LAYOUT_ASSERT(TWindowKeyBoardHard_size, sizeof(TWindowKeyBoardHard) == 0x74);
+
+inline int TWindowKeyBoardHard::is_key_held() {
+    return (input_flags & 0x100) != 0;
+}
+
+inline void TWindowKeyBoardHard::resume_input() {
+    input_flags &= ~0x200;
+}
+
+inline void TWindowKeyBoardHard::pause_input() {
+    input_flags |= 0x200;
+}
+
 #endif

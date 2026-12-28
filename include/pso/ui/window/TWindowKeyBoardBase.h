@@ -142,4 +142,20 @@ struct CandidateRecord {
     char str[1];
 };
 
+inline void TWindowKeyBoardBase::set_flag62_bit8() {
+    request_flags |= 0x8;
+}
+
+inline int TWindowKeyBoardBase::is_confirmed() {
+    return state_flags & 0x1;
+}
+
+inline int TWindowKeyBoardBase::is_cancelled() {
+    return (state_flags & 0x20) != 0;
+}
+
+inline void TWindowKeyBoardBase::set_flag62_bit2() {
+    request_flags |= 0x2;
+}
+
 #endif

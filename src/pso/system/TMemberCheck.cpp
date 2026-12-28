@@ -164,11 +164,3 @@ s32 is_near_designated_player(void) {
     }
     return 1;
 }
-
-s32 get_offline_instance(s32 client_id) {
-    return THunterGuildSeqOffline::instance_table[client_id];
-}
-
-THunterGuildSeqOffline *THunterGuildSeqOffline::create(TObjPlayer *player) {
-    return new THunterGuildSeqOffline(tl_05, player);
-}

@@ -140,7 +140,6 @@ struct TLobby : public TObject {
     static void free_boss4rock();
     static int rebuild_entry();
     static int init_sub_state();
-    static TShopSequence *create_tl05_object(TObjPlayer *player);
     static void clear_flag_bit2();
     static int get_com_card_data();
     static s32 get_clamped_time_limit();

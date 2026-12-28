@@ -3,9 +3,9 @@
 #include "types.h"
 #include "pso/enemy/TObjEnemy.h"
 #include "pso/render/TCloseUpAlpha.h"
+#include "pso/system/BmlResource.h"
 
 class TAttackTrace_Polygon;
-struct BmlResource;
 
 extern BmlResource *moja_bml_resource;
 
@@ -123,6 +123,11 @@ LAYOUT_ASSERT(MojaSize, sizeof(TObjEneMoja) == 0x40C);
 
 // The Moja model archive, shared with the town NPC TObjNpcMoja.
 extern BmlResource *moja_bml_resource;
+
+inline void TObjEneMoja::bindModel(int index) {
+    model = moja_bml_resource->models[index].model;
+    texlist = moja_bml_resource->models[index].texlist;
+}
 
 #include <stddef.h>
 #define MOJA_OFFSET(field, offset) LAYOUT_ASSERT(MojaOffset_##field, offsetof(TObjEneMoja, field) == offset)

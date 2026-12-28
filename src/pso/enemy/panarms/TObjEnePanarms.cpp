@@ -1,4 +1,3 @@
-#define TOBJENEPANARMS_CPP
 #include "pso/enemy/EnemyPlacement.h"
 #include "pso/object/base/ActorFlags.h"
 #include "pso/system/BmlAccessors.h"
@@ -132,7 +131,6 @@ TObjEnemy *TObjEnePanarms::create(EnemyPlacement *set_data) {
     return new TObjEnePanarms(new TObjControl(tl_04), set_data);
 }
 
-#include "pso/enemy/panarms/TObjEnePanarmsHelpers.h"
 #include "fused.h"
 
 void TObjEnePanarms::load_and_spawn_npc() {

@@ -114,11 +114,3 @@ TBoss5GryphonColli::~TBoss5GryphonColli() {
         }
     }
 }
-
-void TBoss5GryphonColli::enable_blocking_bodies(Vec *pos, s32 angle) {
-    this->objects[0]->enable_at(pos, angle);
-}
-
-void TBoss5GryphonColli::disable_blocking_bodies() {
-    this->objects[0]->disable();
-}

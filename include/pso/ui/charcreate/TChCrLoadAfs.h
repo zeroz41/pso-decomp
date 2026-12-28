@@ -42,6 +42,17 @@ public:
     static TChCrLoadAfs *create(TObject *parent, u32 archive, u32 entry);
 };
 
+inline s32 TChCrLoadAfs::is_load_complete() {
+    return load_state == LOAD_STATE_DONE;
+}
+
+inline u8 *TChCrLoadAfs::get_load_buffer() {
+    if (is_load_complete() != 0) {
+        return buffer_address;
+    }
+    return 0;
+}
+
 LAYOUT_ASSERT(TChCrLoadAfs_size, sizeof(TChCrLoadAfs) == 0x38);
 LAYOUT_ASSERT(TChCrLoadAfs_load_handle_offset, offsetof(TChCrLoadAfs, load_handle) == 0x1c);
 LAYOUT_ASSERT(TChCrLoadAfs_buffer_address_offset, offsetof(TChCrLoadAfs, buffer_address) == 0x28);

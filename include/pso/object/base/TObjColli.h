@@ -195,4 +195,8 @@ inline TObjPlayer *TObjColli::get_player_data(int index) {
 inline void TObjColli::set_hit_receive_state() {
     hit_receive_state = 1;
 }
+
+inline s32 TObjColli::get_cursor_action() {
+    return cursor_action.get();
+}
 #endif

@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include "pso/ui/city/TShopSequence.h"
+#include "pso/system/task/TMainTask.h"
 
 class TQuestThread;
 class TWindowBase;
@@ -51,6 +52,7 @@ enum hunter_guild_check_step_id {
 struct THunterGuildSeqOnline_Client : public TShopSequence {
     THunterGuildSeqOnline_Client(TObject *parent, TObjPlayer *player);
     virtual ~THunterGuildSeqOnline_Client();
+    static TShopSequence *create(TObjPlayer *player);
     void update_state();
     void restore_player_state();
     void close_window();
@@ -73,6 +75,7 @@ LAYOUT_ASSERT(THunterGuildSeqOnline_Client_size, sizeof(THunterGuildSeqOnline_Cl
 struct THunterGuildSeqOnline_Server : public TShopSequence {
     THunterGuildSeqOnline_Server(TObject *parent, TObjPlayer *player);
     virtual ~THunterGuildSeqOnline_Server();
+    static TShopSequence *create(TObjPlayer *player);
     void update_state();
     void restore_player_state();
     void close_window();
@@ -113,6 +116,14 @@ inline s32 get_online_server_instance(s32 client_id) {
 
 inline s32 get_online_client_instance(s32 client_id) {
     return hunter_guild_online_client_instance_table[client_id];
+}
+
+inline TShopSequence *THunterGuildSeqOnline_Client::create(TObjPlayer *player) {
+    return new THunterGuildSeqOnline_Client(tl_05, player);
+}
+
+inline TShopSequence *THunterGuildSeqOnline_Server::create(TObjPlayer *player) {
+    return new THunterGuildSeqOnline_Server(tl_05, player);
 }
 
 void start_online_quest(TObject *fade);

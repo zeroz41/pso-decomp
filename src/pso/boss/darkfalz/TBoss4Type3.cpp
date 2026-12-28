@@ -1412,17 +1412,3 @@ void TBoss4Type3::update_libera() {
         set_action_from_table(STATE_WAITNEXT);
     }
 }
-
-void TBoss4Type2::clear_harmful_statuses() {}
-
-void TBoss4Type2::apply_shock_status() {}
-
-void TBoss4Type2::apply_movement_ailment(CollisionBody *) {}
-
-void TBoss4Type2::apply_confusion_status() {}
-
-void TBoss4Type2::apply_slow_status() {}
-
-void TBoss4Type2::apply_paralysis() {}
-
-void TBoss4Type2::apply_poison_status() {}

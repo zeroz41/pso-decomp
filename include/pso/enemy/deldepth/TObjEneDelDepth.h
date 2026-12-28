@@ -200,6 +200,14 @@ inline f32 TObjEneDelDepth::get_bomb_speed() {
     return bombSpeed;
 }
 
+inline int TObjEneDelDepth::find_nearest_enemy_with_flag(Vec *direction, f32 range) {
+    s32 target_id;
+    this->actorFlags |= ACTOR_FLAG_HIDDEN;
+    target_id = find_nearest_hittable_enemy(direction, range);
+    this->actorFlags &= ~ACTOR_FLAG_HIDDEN;
+    return static_cast<u16>(target_id);
+}
+
 inline BmlResource *TObjEneDelDepth::get_data() {
     return shared_resource;
 }

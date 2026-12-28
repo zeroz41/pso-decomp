@@ -63,13 +63,21 @@ public:
     virtual void render();
     virtual void run_hit_reaction();
     virtual void run_death_reaction();
-    virtual void clear_harmful_statuses();
-    virtual void apply_shock_status();
-    virtual void apply_movement_ailment(CollisionBody *);
-    virtual void apply_confusion_status();
-    virtual void apply_slow_status();
-    virtual void apply_paralysis();
-    virtual void apply_poison_status();
+
+    virtual void apply_poison_status() {}
+
+    virtual void apply_paralysis() {}
+
+    virtual void apply_slow_status() {}
+
+    virtual void apply_confusion_status() {}
+
+    virtual void apply_movement_ailment(CollisionBody *) {}
+
+    virtual void apply_shock_status() {}
+
+    virtual void clear_harmful_statuses() {}
+
     static TBoss4Type2 *create(TBoss4FormSetData *set_data);
     static TBoss4Zanzo *create_zanzo(TObject *parent, TBoss4ZanzoParams *params);
     static TObjDFJisin *create_jisin(TObject *parent, s32 angle);

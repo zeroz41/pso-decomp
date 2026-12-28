@@ -1219,11 +1219,3 @@ void TObjEnePanarms::spawn_npc_pair() {
     models = panarms_entry_params_resource->models;
     TObjNpcEnemy::register_animated_chunk(0x25, models[2].model, models[2].texlist, &binding_b, 7.5f, 0.0f);
 }
-
-int TObjEnePanarms::find_nearest_enemy_with_flag(Vec *direction, f32 range) {
-    s32 target_id;
-    this->actorFlags |= ACTOR_FLAG_HIDDEN;
-    target_id = find_nearest_hittable_enemy(direction, range);
-    this->actorFlags &= ~ACTOR_FLAG_HIDDEN;
-    return static_cast<u16>(target_id);
-}

@@ -128,14 +128,3 @@ u8 *advance_character_load_buffer(s32 slot, s32 size) {
     }
     return p;
 }
-
-u8 *TChCrLoadAfs::get_load_buffer() {
-    if (is_load_complete() != 0) {
-        return buffer_address;
-    }
-    return 0;
-}
-
-s32 TChCrLoadAfs::is_load_complete() {
-    return load_state == LOAD_STATE_DONE;
-}

@@ -19,6 +19,10 @@
 #include "pso/system/NinjaTypes.h"
 #include "pso/network/TLobby.h"
 
+void load_keyboard_resources(void) {}
+
+void free_keyboard_resources(void) {}
+
 const char *keyboard_control_class_name = "TKeyBoardControl";
 
 TKeyBoardControl::TKeyBoardControl(TObject *parent, u32 width, u32 lines, u8 mode, s32 client) : TObject(parent) {

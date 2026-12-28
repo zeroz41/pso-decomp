@@ -749,3 +749,7 @@ void TContainerAncient01R::attack_nearby_players(f32 range) {
         }
     }
 }
+
+void TContainerAncient01R::trigger_spawn(const Vec *position, s32 effect_id) {
+    spawn_particle_effect(position, effect_id);
+}

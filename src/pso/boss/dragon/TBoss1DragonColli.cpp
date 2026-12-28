@@ -137,17 +137,3 @@ TBoss1DragonColli::~TBoss1DragonColli() {
         }
     }
 }
-
-void TBoss1DragonColli::enable_blocking_bodies(Vec *pos, s32 angle) {
-    s32 i;
-    for (i = 0; i < ARRAY_COUNT(this->objects); i++) {
-        this->objects[i]->enable_at(pos, angle);
-    }
-}
-
-void TBoss1DragonColli::disable_blocking_bodies() {
-    s32 i;
-    for (i = 0; i < ARRAY_COUNT(this->objects); i++) {
-        this->objects[i]->disable();
-    }
-}

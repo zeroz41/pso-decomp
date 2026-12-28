@@ -203,11 +203,3 @@ void TLogo::run_task() {
 }
 
 void TLogo::render() {}
-
-s32 CursorAction::get() {
-    return kind;
-}
-
-s32 TObjColli::get_cursor_action() {
-    return cursor_action.get();
-}

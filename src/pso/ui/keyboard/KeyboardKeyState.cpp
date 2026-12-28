@@ -303,35 +303,3 @@ s32 KeyboardKeyState::append_char(s8 port_index) {
     port = port_index;
     return 1;
 }
-
-void TWindowKeyBoardBase::set_flag62_bit8() {
-    request_flags |= 0x8;
-}
-
-int TWindowKeyBoardBase::is_confirmed() {
-    return state_flags & 0x1;
-}
-
-int TWindowKeyBoardBase::is_cancelled() {
-    return (state_flags & 0x20) != 0;
-}
-
-void TWindowKeyBoardBase::set_flag62_bit2() {
-    request_flags |= 0x2;
-}
-
-int TWindowKeyBoardHard::is_key_held() {
-    return (input_flags & 0x100) != 0;
-}
-
-void TWindowKeyBoardHard::resume_input() {
-    input_flags &= ~0x200;
-}
-
-void TWindowKeyBoardHard::pause_input() {
-    input_flags |= 0x200;
-}
-
-void load_keyboard_resources(void) {}
-
-void free_keyboard_resources(void) {}

@@ -1145,12 +1145,3 @@ void TObjEneBm3Fly::render_demo() {
         pop_matrix();
     }
 }
-
-void TObjEneMoja::bindModel(int index) {
-    model = moja_bml_resource->models[index].model;
-    texlist = moja_bml_resource->models[index].texlist;
-}
-
-f32 AttackParams::get_damage_radius() {
-    return damage_radius;
-}

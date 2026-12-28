@@ -3459,7 +3459,7 @@ KEPT_FORMS: dict[str, dict[str, dict[str, str]]] = {
             "src/pso/ui/chat/SymbolChatPreset.cpp": "210",
             "src/pso/ui/chat/TWindowChat.cpp": "476",
             "src/pso/ui/chat/TWindowSubSymbolChat.cpp": "1052",
-            "src/pso/ui/city/THunterGuildWarning.cpp": "115",
+            "src/pso/ui/city/THunterGuildWarning.cpp": "107",
             "src/pso/ui/city/TShopWindowBase.cpp": "47",
             "src/pso/ui/font/TNECFontEORFunction.cpp": "383",
             "src/pso/ui/frontend/TAdChrSelASlotGC.cpp": "852",

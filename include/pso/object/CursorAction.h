@@ -25,4 +25,8 @@ struct CursorAction {
     s32 get();
 };
 
+inline s32 CursorAction::get() {
+    return kind;
+}
+
 #endif

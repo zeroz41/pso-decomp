@@ -150,4 +150,24 @@ struct PanBARAState {
     PanBARAStateFn update;
 };
 
+inline s32 TObjEnePanBARA::is_dead() {
+    return (u8)(state == STATE_VANISHED);
+}
+
+inline s32 TObjEnePanBARA::is_attacking() {
+    return (u8)(state == STATE_ATTACK);
+}
+
+inline int TObjEnePanBARA::is_slide_in_done() {
+    return state == STATE_SLIDE_IN && action_timer < 0;
+}
+
+inline int TObjEnePanBARA::get_state_flag() {
+    return (this->actorFlags >> 4) & 0x1;
+}
+
+inline s32 TObjEnePanBARA::is_dying() {
+    return state == STATE_DEAD || state == STATE_VANISHED;
+}
+
 #endif

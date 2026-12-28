@@ -199,21 +199,3 @@ void TObjGyaranzoMine::update_ground_fall(Vec *ground, f32 height) {
     }
     actorFlags &= ~ACTOR_FLAG_ON_GROUND;
 }
-
-s32 get_gyaranzo_missile_int_parameter(s32 i) {
-    return gyaranzo_missile_param_table->ints[i];
-}
-
-f32 get_gyaranzo_missile_float_parameter(s32 i) {
-    return gyaranzo_missile_param_table->floats[i];
-}
-
-void TObjEneGyaranzo::run_idle_action() {}
-
-s32 TObjEneGyaranzo::is_target_in_attack_range() {
-    return 0;
-}
-
-void TObjEneGyaranzo::run_move_action() {}
-
-void TObjEneGyaranzo::run_miss_reaction() {}

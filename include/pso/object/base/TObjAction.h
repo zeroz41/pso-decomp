@@ -550,6 +550,10 @@ inline f32 AttackParams::get_attack_range() {
     return attack_range;
 }
 
+inline f32 AttackParams::get_damage_radius() {
+    return damage_radius;
+}
+
 inline s32 TObjAction::add_status_effect_timer(s32 i, s32 frames) {
     return this->status_effects[i].timer += frames;
 }

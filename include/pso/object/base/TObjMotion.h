@@ -194,4 +194,10 @@ inline int TObjMotion::is_motion_blending() {
     return (motion_flags & MOTION_BLENDING) != 0;
 }
 
+inline void TObjMotion::init(s16 action) {
+    disable_motion_blend();
+    change_action(action);
+    enable_motion_blend();
+}
+
 #endif

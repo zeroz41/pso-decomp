@@ -1727,4 +1727,8 @@ inline s32 get_player_status_color(TObjPlayer *player) {
     return player->appearance.nameColor;
 }
 
+inline s32 TObjPlayer::get_control_role() {
+    return control_role;
+}
+
 #endif

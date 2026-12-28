@@ -8,10 +8,6 @@
 #include "pso/item/TItem.h"
 #include "pso/player/PlayerGuildCardTag.h"
 
-s32 TObjPlayer::get_control_role() {
-    return control_role;
-}
-
 void PlayerGuildCardTag::clear() {
     tag0 = 0;
     tag1 = 0;

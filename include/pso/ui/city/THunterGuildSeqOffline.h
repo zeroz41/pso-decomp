@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include "pso/ui/city/TShopSequence.h"
+#include "pso/system/task/TMainTask.h"
 
 class TObjPlayer;
 class TQuestThread;
@@ -93,7 +94,14 @@ void set_quest_exit_callback(s32 quest_exit_callback);
 void set_quest_success_callback(s32 quest_success_callback);
 
 // Nonzero while a THunterGuildSeqOnline (client or server side) or a THunterGuildSeqOffline runs for the client.
-s32 get_offline_instance(s32 client_id);
+inline s32 get_offline_instance(s32 client_id) {
+    return THunterGuildSeqOffline::instance_table[client_id];
+}
+
+inline THunterGuildSeqOffline *THunterGuildSeqOffline::create(TObjPlayer *player) {
+    return new THunterGuildSeqOffline(tl_05, player);
+}
+
 s32 is_near_designated_player(void);
 
 #endif
