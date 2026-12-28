@@ -7056,7 +7056,7 @@ pso/network/TradeModeQuery.cpp:
 	.text       start:0x802E03C8 end:0x802E03D0
 
 pso/ui/frontend/TAdChrSelPlayerGC.cpp:
-	.text       start:0x802E03D0 end:0x802E1128
+	.text       start:0x802E03D0 end:0x802E11BC
 	.rodata     start:0x804728D0 end:0x80472920
 	.data       start:0x804E2F68 end:0x804E3040
 	.sdata      start:0x805D3F78 end:0x805D3F80
@@ -7064,7 +7064,7 @@ pso/ui/frontend/TAdChrSelPlayerGC.cpp:
 	.sdata2     start:0x805DE8A8 end:0x805DE8E8
 
 pso/ui/frontend/TAdTimeSetGC.cpp:
-	.text       start:0x802E1128 end:0x802E3AF4
+	.text       start:0x802E11BC end:0x802E3AF4
 	.ctors      start:0x80433FD0 end:0x80433FD4
 	.rodata     start:0x80472920 end:0x80472998
 	.data       start:0x804E3040 end:0x804E3530

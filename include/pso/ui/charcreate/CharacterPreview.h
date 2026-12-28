@@ -19,13 +19,33 @@ public:
     // Nonzero once no part is still pending (completion_flags all clear).
     int is_unloaded();
 
-    NJS_OBJECT *get_hair_model();
-    NJS_TEXLIST *get_chara_making_data();
-    NJS_OBJECT *get_head_model();
-    NJS_OBJECT *get_attachment_model();
-    NJS_TEXLIST *get_status_data();
-    NJS_OBJECT *get_body_model();
-    NJS_TEXLIST *get_status_sub();
+    NJS_OBJECT *get_hair_model() {
+        return part_models[0];
+    }
+
+    NJS_TEXLIST *get_chara_making_data() {
+        return &head_textures.list;
+    }
+
+    NJS_OBJECT *get_head_model() {
+        return part_models[1];
+    }
+
+    NJS_OBJECT *get_attachment_model() {
+        return part_models[2];
+    }
+
+    NJS_TEXLIST *get_status_data() {
+        return &other_textures.list;
+    }
+
+    NJS_OBJECT *get_body_model() {
+        return body_model;
+    }
+
+    NJS_TEXLIST *get_status_sub() {
+        return &body_textures.list;
+    }
 
     TChCrLoadReq *request;
     CharacterAppearanceFields appearance;

@@ -257,11 +257,6 @@ void init_pad_state() {
     controller_polling_enabled = 1;
 }
 
-ControllerInputContext *copy_controller_input(ControllerInputContext *destination, ControllerInputContext *source) {
-    *destination = *source;
-    return destination;
-}
-
 void reset_controller_input_state(void) {
     s32 i;
     s32 j;
@@ -288,7 +283,7 @@ void reset_controller_input_state(void) {
         pad->pressed_with_sticks = 0;
         pad++;
     }
-    copy_controller_input(&controller_input_state.keyboard, controller_input_state.controllers);
+    controller_input_state.keyboard = *controller_input_state.controllers;
     clear_controller_reset_request();
 }
 

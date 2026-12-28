@@ -5074,12 +5074,12 @@ force_active:
   - copy_angle_state__13TBoss5GryphonFP23Boss5GryphonMotionEntryP22Boss5GryphonActionStep
   - copy_bank_from_card_window__Fl
   - copy_bone_positions__13TBoss5GryphonFv
-  - copy_challenge_result_record__FP21ChallengeResultRecordPC21ChallengeResultRecord
+  - __as__21ChallengeResultRecordFRC21ChallengeResultRecord
   - __as__17CharacterFileSlotFR17CharacterFileSlot
   - __as__23Pso3CharacterSaveRecordFR23Pso3CharacterSaveRecord
   - copy_character_to_slot__23TAdSinglePlyChrSelectGCFP13CharacterFileiP13CharacterFilei
   - copy_data__18TCheckRoomSequenceFP14BankItemRecordP9TItemData
-  - copy_debris_params__8TObjChipFP14TObjChipParamsPC14TObjChipParams
+  - __as__14TObjChipParamsFRC14TObjChipParams
   - copy_effect_data__18TAdChrMoveEffectGCFPvPv
   - copy_fog_entry__FP8FogEntryP8FogEntry
   - copy_from__12CursorTargetFP12CursorTarget
@@ -5120,7 +5120,7 @@ force_active:
   - copy_stat_block__16PlayerLevelStatsFPC16PlayerLevelStats
   - copy_state__20TBoss6MagMotionTrackFP20TBoss6MagMotionTrack
   - copy_state__14GoGoBallConfigFP14GoGoBallConfig
-  - copy_controller_input__FP22ControllerInputContextP22ControllerInputContext
+  - __as__22ControllerInputContextFRC22ControllerInputContext
   - copy_choice_search_block__FP22ChoiceSearchSelectionsPC22ChoiceSearchSelections
   - __as__14GuildCardEntryFRC14GuildCardEntry
   - copy_tombstone_spot__FP17TObjTombstoneSpotPC17TObjTombstoneSpot
@@ -5132,8 +5132,8 @@ force_active:
   - copy_udp_socket_event_record
   - copy_from__15TBoss6MagMotionFPC15TBoss6MagMotion
   - copy_vec_array__11TBoss6Type2Fv
-  - copy_view_params__11TCameraCtrlFP12CameraMatrixPC12CameraMatrix
-  - copy_view_state__16CameraViewParamsFPC16CameraViewParams
+  - __as__12CameraMatrixFRC12CameraMatrix
+  - __as__16CameraViewParamsFRC16CameraViewParams
   - __ct__22TPlyGuildCardTagPacketFRC22TPlyGuildCardTagPacket
   - countModelNodes__12TBoss1DragonFP10NJS_OBJECT
   - count_active_players__14TBoss4DarkFalzFv

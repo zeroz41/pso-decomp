@@ -15,11 +15,6 @@
 
 SymbolChatPreset symbol_chat_receive_buffer;
 
-SymbolChatPayload *TLobby::copy_symbol_chat_entry(SymbolChatPayload *dst, SymbolChatPayload *src) {
-    *dst = *src;
-    return dst;
-}
-
 void handle_6x07_symbol_chat(game_subcommand *subcommand) {
     G_SymbolChat_6x07 *command = static_cast<G_SymbolChat_6x07 *>(subcommand);
     SymbolChatPayload *p;
@@ -34,7 +29,7 @@ void handle_6x07_symbol_chat(game_subcommand *subcommand) {
             for (; static_cast<s8>(pending_symbol_chat_count) >= 1; pending_symbol_chat_count--) {
             }
             pending_symbol_chat_count++;
-            TLobby::copy_symbol_chat_entry(symbol_chat_receive_buffer.get_data_ptr(), p);
+            *symbol_chat_receive_buffer.get_data_ptr() = *p;
         }
     }
 }

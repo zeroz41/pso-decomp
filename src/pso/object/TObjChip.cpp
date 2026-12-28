@@ -50,7 +50,7 @@ TObjChipSpawnParams *TObjChip::copy_transform(TObjChipSpawnParams *spawn, TObjCh
 
 TObjChip::TObjChip(TObject *parent, const TObjChipParams *params) : TObject(parent) {
     m_name = obj_chip_class_name_ptr;
-    copy_debris_params(&this->params, params);
+    this->params = *params;
     view_depth = 200.0f;
     view_radius = 40.0f;
     alive = 1;
@@ -59,13 +59,9 @@ TObjChip::TObjChip(TObject *parent, const TObjChipParams *params) : TObject(pare
     }
 }
 
-void TObjChip::copy_debris_params(TObjChipParams *dst, const TObjChipParams *src) {
-    *dst = *src;
-}
-
 TObjChip::TObjChip(TObject *parent, TObjChipSpawnParams *params) : TObject(parent) {
     m_name = obj_chip_class_name_ptr;
-    copy_debris_params(&this->params, &params->chip);
+    this->params = params->chip;
     view_depth = 200.0f;
     view_radius = 40.0f;
     alive = 1;

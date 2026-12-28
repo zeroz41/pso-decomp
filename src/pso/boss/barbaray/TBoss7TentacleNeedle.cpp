@@ -61,14 +61,14 @@ void TBoss7Tentacle::load_static_resource() {
     get_boss7_motion(17);
     dst = boss7_tentacle_model_nodes;
     for (i = 0; i < 12; i++) {
-        copy_model_node(dst, src);
+        *dst = *src;
         dst->child = dst + 1;
         dst++;
         src = src->child;
     }
-    copy_model_node(dst, src);
+    *dst = *src;
     dst->sibling = dst + 1;
-    copy_model_node(&dst[1], src->sibling);
+    dst[1] = *src->sibling;
     for (i = 0; i < ARRAY_COUNT(boss7_tentacle_model_nodes); i++) {
         boss7_tentacle_model_nodes[i].evalflags &= ~(NJD_EVAL_UNIT_POS | NJD_EVAL_UNIT_ANG);
         segment_offsets[i].x = (f64)boss7_tentacle_model_nodes[i].pos[0];

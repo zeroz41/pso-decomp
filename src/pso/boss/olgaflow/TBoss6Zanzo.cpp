@@ -136,10 +136,6 @@ void TBoss6Zanzo::draw_trail() {
     }
 }
 
-void copy_boss6_trail_point(Boss6TrailPoint *dest, const Boss6TrailPoint *source) {
-    *dest = *source;
-}
-
 void TBoss6Zanzo::copy_trail_buffer(Boss6TrailFrame *dest, Boss6TrailFrame *source) {
     Boss6TrailPoint *src;
     Boss6TrailPoint *dst;
@@ -151,7 +147,7 @@ void TBoss6Zanzo::copy_trail_buffer(Boss6TrailFrame *dest, Boss6TrailFrame *sour
         end = dst + count;
         src = source->points;
         for (; dst < end; ++dst, ++src)
-            copy_boss6_trail_point(dst, src);
+            *dst = *src;
     }
 }
 

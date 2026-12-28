@@ -222,7 +222,6 @@ struct TLobby : public TObject {
     static void show_lobby_message(int msg);
     static void close_current_dialog();
     static void request_block_list();
-    static SymbolChatPayload *copy_symbol_chat_entry(SymbolChatPayload *dst, SymbolChatPayload *src);
     static void open_team_menu();
     static void destroy_all_objects();
     static void destroy_child_recursive(TObject *task, TObject *object);

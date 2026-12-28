@@ -36,7 +36,6 @@ s32 is_keyboard_control_held(void);
 s32 is_keyboard_shift_held(void);
 s32 is_keyboard_key_pressed(u8 key);
 // Copies all of source into destination; returns destination.
-ControllerInputContext *copy_controller_input(ControllerInputContext *destination, ControllerInputContext *source);
 void set_stick_button_bits(ControllerInputContext *pad, u32 mask, u32 previous);
 void map_c_stick_to_buttons(ControllerInputContext *pad, s16 x, s16 y, s32 previous);
 void map_main_stick_to_buttons(ControllerInputContext *pad, s16 x, s16 y, s32 previous);

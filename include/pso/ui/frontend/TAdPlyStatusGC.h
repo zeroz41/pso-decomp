@@ -4,8 +4,8 @@
 #include "types.h"
 #include "pso/system/task/TObject.h"
 #include "pso/ui/frontend/TAdGuideButtonGC.h"
+#include "pso/ui/window/TWindowBase.h"
 
-class TWindowBase;
 struct TWindowCallBack;
 struct WindowDrawContext;
 class CharacterPreview;
@@ -15,6 +15,13 @@ struct NJS_POINT2;
 struct StatusPortraitQuad {
     f32 values[8];
 };
+
+struct TAdPlyStatusGC;
+
+extern "C" TAdPlyStatusGC *ply_status_gc_instance;
+// The character the status window shows (set_status_param).
+extern "C" CharacterPreview *ply_status_preview;
+extern "C" u32 ply_status_index;
 
 struct TAdPlyStatusGC : public TObject {
     // run_task's handlers.
@@ -36,11 +43,28 @@ struct TAdPlyStatusGC : public TObject {
     state_id prev_state;
     GuideButtonSpec buttons[2];
     TWindowBase *window;
+
     // Shows preview's character in the status window once it has loaded.
-    void set_status_param(CharacterPreview *preview);
-    static TAdPlyStatusGC *get_index();
-    void set_status_index(int index);
-    void close_window(s32 index);
+    void set_status_param(CharacterPreview *preview) {
+        ply_status_preview = preview;
+    }
+
+    static TAdPlyStatusGC *get_index() {
+        return ply_status_gc_instance;
+    }
+
+    void set_status_index(int index) {
+        ply_status_index = index;
+    }
+
+    void close_window(s32 index) {
+        window_offset_index = index;
+        if (window != NULL) {
+            window->close();
+            window = NULL;
+        }
+    }
+
     void close_window();
     void update_shown();
     void update_hidden();
@@ -56,8 +80,4 @@ struct TAdPlyStatusGC : public TObject {
 
 LAYOUT_ASSERT(TAdPlyStatusGC_size, sizeof(TAdPlyStatusGC) == 0x70);
 
-extern "C" TAdPlyStatusGC *ply_status_gc_instance;
-// The character the status window shows (set_status_param).
-extern "C" CharacterPreview *ply_status_preview;
-extern "C" u32 ply_status_index;
 #endif

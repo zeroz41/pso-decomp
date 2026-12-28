@@ -734,14 +734,6 @@ s32 particle_pos_index_table[3] = { 0, 5, 9 };
 
 f32 boss7_derolle_c_particle_limits[3] = { 32.0f, 30.0f, 30.0f };
 
-extern "C" {
-
-static inline void add_crawfish_slot_base(CrawfishSlotOffset &offset) {
-    offset.value += 11;
-    offset.value = (s16)offset.value;
-}
-}
-
 NJS_OBJECT boss7_derolle_light_pool[11];
 
 BmlResource *boss7_derolle_c_bml_resource; // loaded by load_resources
@@ -4066,7 +4058,8 @@ void TBoss7DeRolLeC::spawn_crawfish_child(s16 slot, const Vec *position, Angle3 
         u16 base_id = this->get_entity_id();
         CrawfishSlotOffset offset;
         offset.value = slot;
-        add_crawfish_slot_base(offset);
+        offset.value += 11;
+        offset.value = (s16)offset.value;
         id = offset.value + base_id;
         for (child = crawfish_parent->m_down; child != NULL; child = child->m_next) {
             if (id == ((TObjBase *)child)->get_entity_id()) {

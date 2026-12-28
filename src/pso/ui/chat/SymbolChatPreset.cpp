@@ -289,6 +289,6 @@ void send_selected_symbol_chat(s32 *preset_index) {
     init_symbol_chat_header(&packet);
     preset = get_symbol_chat_preset(*preset_index);
     packet.client_id = local_client_id;
-    TLobby::copy_symbol_chat_entry(&packet.data, &preset->payload);
+    packet.data = preset->payload;
     packet.send();
 }

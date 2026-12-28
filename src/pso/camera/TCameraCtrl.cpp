@@ -268,11 +268,6 @@ void TCameraCtrl::setup_default_view(Vec *offset) {
     set_camera_look_at(&eye_pos, &at_pos, &TCameraCtrl::up_vector);
 }
 
-CameraMatrix *TCameraCtrl::copy_view_params(CameraMatrix *dst, const CameraMatrix *src) {
-    *dst = *src;
-    return dst;
-}
-
 void TCameraCtrl::run_task() {
     Vec dir;
     Vec *shake;
@@ -314,7 +309,7 @@ void TCameraCtrl::run_task() {
         if (view_state.controller == CAMERA_MODE_SCRIPTED) {
             store_inverse_current_matrix(&ninja_camera, &TCameraCtrl::view_matrices[get_camera_no()]);
             for (i = 1; i < ARRAY_COUNT(view_matrices); i++) {
-                copy_view_params(&TCameraCtrl::view_matrices[i], &TCameraCtrl::view_matrices[0]);
+                TCameraCtrl::view_matrices[i] = TCameraCtrl::view_matrices[0];
             }
         } else {
             store_inverse_current_matrix(&ninja_camera, &TCameraCtrl::view_matrices[get_camera_no()]);
@@ -1176,7 +1171,7 @@ u16 TCameraCtrl::get_camera_target_id(s32 view) {
 
 void TCameraCtrl::restore_full_screen_view() {
     if (!is_split_screen()) {
-        saved_view_params.copy_view_state(&TCameraCtrl::view_params);
+        saved_view_params = TCameraCtrl::view_params;
         set_screen_center(320.0f, 240.0f);
         GXSetScissorBoxOffset(0, 0);
         GXSetScissor(0, 0, 640, 480);
@@ -1184,15 +1179,11 @@ void TCameraCtrl::restore_full_screen_view() {
     }
 }
 
-void CameraViewParams::copy_view_state(const CameraViewParams *src) {
-    *this = *src;
-}
-
 void TCameraCtrl::restore_saved_view() {
     f32 offset_x;
     f32 offset_y;
     if (!is_split_screen()) {
-        view_params.copy_view_state(&TCameraCtrl::saved_view_params);
+        view_params = TCameraCtrl::saved_view_params;
         offset_x = -(view_params.screen.projection.center_x - 320.0f);
         offset_y = -(view_params.screen.projection.center_y - 240.0f);
         if (0.0f == offset_x && 0.0f == offset_y) {

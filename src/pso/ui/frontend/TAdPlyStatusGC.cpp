@@ -263,15 +263,11 @@ void TAdPlyStatusGC::format_status_strings(char (*text)[16]) {
 
 void TAdPlyStatusGC::draw_status_window(TWindowCallBack *window, WindowDrawContext *draw_context) {
     char text[3][16];
-    StatusPortraitQuad quad;
-    NJS_POINT2 labels[3];
-    NJS_POINT2 values[3];
-    s32 i;
 
     window->draw_window_frame(draw_context);
     if (ply_status_preview != NULL && ply_status_preview->is_unloaded() && is_shown != 0 &&
         ply_status_preview->get_status_sub()->textures->texture != NULL) {
-        quad = ply_status_portrait_quad;
+        StatusPortraitQuad quad = ply_status_portrait_quad;
         quad.values[0] = ply_status_portrait_quad.values[0] + ply_status_window_offset_table[window_offset_index].x;
         quad.values[2] = ply_status_portrait_quad.values[2] + ply_status_window_offset_table[window_offset_index].x;
         quad.values[1] = ply_status_portrait_quad.values[1] + ply_status_window_offset_table[window_offset_index].y;
@@ -282,6 +278,9 @@ void TAdPlyStatusGC::draw_status_window(TWindowCallBack *window, WindowDrawConte
         draw_textured_quad_at_depth(&quad.values[0], 0.8f);
         end_screen_draw();
     }
+    NJS_POINT2 labels[3];
+    NJS_POINT2 values[3];
+    s32 i;
     format_status_strings(text);
     set_text_draw_params(draw_context, 1, 1, 0.8f, 100000.0f);
     for (i = 0; i < ARRAY_COUNT(ply_status_window_points_first); i++) {

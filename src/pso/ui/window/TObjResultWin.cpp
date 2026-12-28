@@ -160,16 +160,10 @@ TObjResultWin::~TObjResultWin() {}
 TObjResultWin::TObjResultWin(TObject *parent, const ChallengeResultRecord *result) : TObject(parent) {
     m_name = class_name;
     m_window = 0;
-    copy_challenge_result_record(&m_result, result);
+    m_result = *result;
     m_countdown = 60;
     m_close_requested = 0;
     build_result_text();
-}
-
-ChallengeResultRecord *copy_challenge_result_record(ChallengeResultRecord *destination,
-                                                    const ChallengeResultRecord *source) {
-    *destination = *source;
-    return destination;
 }
 
 TObjResultWin *TObjResultWin::create(const ChallengeResultRecord *result) {

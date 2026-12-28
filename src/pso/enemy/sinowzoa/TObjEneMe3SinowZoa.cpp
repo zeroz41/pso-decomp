@@ -1946,26 +1946,6 @@ void TObjEneMe3SinowZoa::state_stealth_off(s32 mode) {
     }
 }
 
-inline s32 TObjEneMe3SinowZoa::approach_destination() {
-    copy_position_if_valid(this->body_center);
-    this->body_center.y += 5.0f;
-    return enemy_turn_toward_dest(this->movementParameters->turn_speed);
-}
-
-inline s32 TObjEneMe3SinowZoa::seek_destination(Vec *diff) {
-    s32 angle;
-    if (select_enemy_destination(this->destination, 1) != 0) {
-        angle = approach_destination();
-        enemy_set_heading_velocity(this->movementParameters->move_speed, this, this->rotation.y);
-        move_with_wall_slide();
-    } else {
-        VecCopy(diff, &this->destination);
-        subtract_vector(diff, &this->body_center);
-        angle = this->turn_toward_direction(this->movementParameters->turn_speed, diff);
-    }
-    return angle;
-}
-
 void TObjEneMe3SinowZoa::state_cast_barta(s32 mode) {
     s32 angle;
     Vec diff;
@@ -1995,7 +1975,17 @@ void TObjEneMe3SinowZoa::state_cast_barta(s32 mode) {
                 this->transition_enemy_state(MODE_CHASE_TARGET);
                 break;
             }
-            angle = seek_destination(&diff);
+            if (select_enemy_destination(this->destination, 1) != 0) {
+                copy_position_if_valid(this->body_center);
+                this->body_center.y += 5.0f;
+                angle = enemy_turn_toward_dest(this->movementParameters->turn_speed);
+                enemy_set_heading_velocity(this->movementParameters->move_speed, this, this->rotation.y);
+                move_with_wall_slide();
+            } else {
+                VecCopy(&diff, &this->destination);
+                subtract_vector(&diff, &this->body_center);
+                angle = this->turn_toward_direction(this->movementParameters->turn_speed, &diff);
+            }
             if (angle < 0x100) {
                 if (this->stealthed != 0) {
                     this->fade.set_rate(0.05f);

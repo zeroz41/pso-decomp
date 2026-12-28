@@ -34,7 +34,6 @@ public:
     virtual void render_chips();
     virtual void draw_ginja_chips();
     virtual void draw_chips();
-    static void copy_debris_params(TObjChipParams *dst, const TObjChipParams *src);
     static TObjChipSpawnParams *copy_transform(TObjChipSpawnParams *spawn, TObjChipParams *params);
 
     f32 view_depth;        // inferred name: 200, the max_depth is_in_view takes

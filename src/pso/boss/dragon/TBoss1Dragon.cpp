@@ -457,14 +457,10 @@ s32 TBoss1Dragon::countModelNodes(NJS_OBJECT *source) {
     return count;
 }
 
-void copy_model_node(NJS_OBJECT *dst, const NJS_OBJECT *src) {
-    *dst = *src;
-}
-
 NJS_OBJECT *TBoss1Dragon::cloneModelHierarchy(NJS_OBJECT *source, NJS_OBJECT *output, void *model) {
     NJS_OBJECT *current = output;
     ++output;
-    copy_model_node(current, source);
+    *current = *source;
     current->model = model;
     if (source->child != 0) {
         current->child = output;

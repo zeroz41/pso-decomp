@@ -472,7 +472,6 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     "pso/ui/frontend/TAdLoadQuestLineGC.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
     # place_model_for_mode reaches each .rodata object with its own lis/addi (no shared base): -pool off.
     "pso/ui/frontend/TAdChrSelPlayerGC.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    "pso/enemy/sorcerer/TObjEneRe4Sorcerer.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
     # Inline the generated row-position assignment to preserve its two word-pair copies.
     "pso/ui/window/TWindowMenuMainMenu.cpp": {"cflags": _switch(cflags_pso, "-inline noauto,level=1,deferred")},
     # ws_data_load reaches each .rodata object with its own lis/addi (no shared base): -pool off.
@@ -480,7 +479,6 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     # get_viewport_offset reaches each of its three .rodata viewport tables with its own lis/addi
     # (no shared .rodata base, though the tables precede the unit's pooled double): -pool off.
     "pso/ui/window/WindowDrawContext.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    "pso/enemy/sinowzoa/TObjEneMe3SinowZoa.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
     "pso/boss/derolle/TObjBoss2Tunnel_Snapshot.cpp": {"cflags": _switch(cflags_pso, "-opt nopropagation", "-pool off")},
     "pso/enemy/epsilon/TObjEneEpsilonGuard.cpp": {"mw_version": "GC/2.0"},
     "pso/object/door/TODoorLabo.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred", "-pool off")},
@@ -496,7 +494,7 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     "pso/ui/window/ChallengeWindow.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
     # update_stat_messages reaches its strings "LEVEL " 0x8044F534, "HP +" 0x8044F53C and "TP +" 0x8044F544
     # with a lis/addi each (no shared .rodata base): -pool off.
-    "pso/ui/window/TWindowSetLevelUp.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred", "-pool off")},
+    "pso/ui/window/TWindowSetLevelUp.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
     "pso/object/trap/TOTrapSeabed01.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
     "pso/system/movie/TMovie.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
     # run_task reaches now_loading_pos and both Vec templates with a lis/addi each: -pool off.
@@ -518,7 +516,7 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     # TAdTitleTexGC (+ former TLobby_802A5120): GC/1.3.2 for TLobby__sub_802A5154.
     "pso/ui/frontend/TAdTitleTexGC.cpp": {"mw_version": "GC/1.3.2"},
     # GC/2.0: sub_8031F1A8 schedules only under 2.0.
-    "pso/enemy/recon/TObjEneRecobox.cpp": {"mw_version": "GC/2.0", "cflags": _switch(cflags_pso, "-inline on,deferred")},
+    "pso/enemy/recon/TObjEneRecobox.cpp": {"mw_version": "GC/2.0"},
     # psoLoadTexturePvmFile reaches each .rodata object with its own lis/addi (no shared base): -pool off.
     "pso/render/psoLoadTexture.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
     # run_task reaches each of its four .rodata initialiser templates with its own lis/addi: -pool off.
@@ -534,7 +532,7 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     # TObjBgmColCtrl.cpp reaches each .rodata object with its own lis/addi: -pool off.
     "pso/object/collision/TObjBgmColCtrl.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
     # GC/1.3.2: copy_header, copy_model_node and copy_dragon_attack_params copy member by member unscheduled.
-    "pso/boss/dragon/TBoss1Dragon.cpp": {"mw_version": "GC/1.3.2", "cflags": _switch(cflags_pso, "-inline on,deferred")},
+    "pso/boss/dragon/TBoss1Dragon.cpp": {"mw_version": "GC/1.3.2"},
     # consume_telepipe_arrival reaches each .rodata object with its own lis/addi (no shared base): -pool off.
     "pso/technique/TTecLuker.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
     "pso/enemy/darkgunner/TObjEneDarkGunner.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
@@ -558,9 +556,7 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     "pso/boss/darkfalz/TObjDFJisin.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
     "pso/boss/darkfalz/TBoss4Zanzo.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
     "pso/object/TObjHMS_EZRope_Player.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
-    "pso/ui/frontend/TAdPlyStatusGC.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
     "pso/ui/frontend/TAdSinglePlyChrSelectGC_Accessors.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
-    "pso/ui/window/TWindowSubItem.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
     # GC/1.3.2, like TBoss1Dragon: copy_collision_body copies member by member unscheduled.
     "pso/boss/dragon/TBoss1DragonColli.cpp": {"mw_version": "GC/1.3.2", "cflags": _switch(cflags_pso, "-inline on,deferred")},
     "pso/boss/olgaflow/TBoss6Mag.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
@@ -575,12 +571,10 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     "pso/object/base/TObjColli.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
     "pso/object/cave/TOSignCave01.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
     "pso/object/cave/TOSignCave02.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
-    "pso/system/ControllerInput.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
     "pso/technique/TTecAnti.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
     "pso/ui/chat/ChatShortcuts.cpp": {"cflags": _switch(cflags_pso, "-inline on")},
-    "pso/ui/chat/SymbolChatCommand.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
     "pso/ui/font/TNECFontEORFunction.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
-    "pso/ui/window/TObjResultWin.cpp": {"cflags": _switch(cflags_pso, "-inline on")},
+    "pso/ui/window/TObjResultWin.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     # -inline on, not deferred: copy_player_visual_record inlines the compiler-made disp_data_part2 operator=, while
     # ~TPlyDispConfig calls ~ActionPalette, which the file defines out of line after it.
     "pso/player/TPlyCharData.cpp": {"cflags": _switch(cflags_pso, "-inline on")},
@@ -643,11 +637,11 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     # aggregate compiles the same under 1.3.2 and 2.0). TObjEneGyaranzo: EnemyTargetCandidate::copy_from
     # (its expanded struct copies compile the same under 1.3.2 and 2.0).
     "pso/weapon/TItemAttackCol.cpp": {"mw_version": "GC/1.3.2"},
-    "pso/enemy/gyaranzo/TObjEneGyaranzo.cpp": {"mw_version": "GC/1.3.2", "cflags": _switch(cflags_pso, "-inline on,deferred")},
-    "pso/boss/olgaflow/TBoss6Zanzo.cpp": {"mw_version": "GC/1.3.2", "cflags": _switch(cflags_pso, "-inline on,deferred")},
+    "pso/enemy/gyaranzo/TObjEneGyaranzo.cpp": {"mw_version": "GC/1.3.2"},
+    "pso/boss/olgaflow/TBoss6Zanzo.cpp": {"mw_version": "GC/1.3.2"},
     "pso/enemy/dd/TObjEneDD.cpp": {"mw_version": "GC/1.3.2"},
     "pso/map/CsnQuery.cpp": {"mw_version": "GC/1.3.2"},
-    "pso/object/TObjChip.cpp": {"mw_version": "GC/1.3.2", "cflags": _switch(cflags_pso, "-inline on,deferred")},
+    "pso/object/TObjChip.cpp": {"mw_version": "GC/1.3.2"},
     "pso/object/TObjTombstone.cpp": {"mw_version": "GC/1.3.2"},
     # -opt noloop: receive_physical_attack.
     "pso/object/base/TObjAction.cpp": {"mw_version": "GC/1.3.2", "cflags": _switch(cflags_pso, "-opt noloop")},
@@ -676,12 +670,11 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     "pso/object/container/TContainerAncient01.cpp": {"mw_version": "GC/1.3.2"},
     "pso/ui/frontend/TAdSinglePlyChrSelectGC_CardSequence.cpp": {"mw_version": "GC/1.3.2"},
     "pso/quest/TQuestVmDownLoadServer.cpp": {"mw_version": "GC/1.3.2", "cflags": _switch(cflags_pso, "-inline deferred")},
-    "pso/camera/TCameraCtrl.cpp": {"mw_version": "GC/1.3.2", "cflags": _switch(cflags_pso, "-inline on,deferred")},
+    "pso/camera/TCameraCtrl.cpp": {"mw_version": "GC/1.3.2"},
     "pso/ui/window/TWindowKeyBoardHard.cpp": {"mw_version": "GC/1.3.2"},
     "pso/ui/frontend/TAdMultiOkGC.cpp": {"mw_version": "GC/1.3.2"},
     # TLobby_80228154: its sprite draw keeps the frame size and flag tests only under 1.3.2.
     "pso/map/FloorTransition.cpp": {"mw_version": "GC/1.3.2", "cflags": _switch(cflags_pso, "-inline off")},
-    "pso/boss/barbaray/TBoss7DeRolLeC.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
     # TBoss7Crawfish: one GC/1.3.2 TU (the five former parts compile identically under 1.3.2, not under 2.6).
     "pso/boss/barbaray/TBoss7Crawfish.cpp": {"mw_version": "GC/1.3.2"},
     # Not deferred by default (it turns deferral on with `#pragma defer_codegen on` for one stretch): with the
