@@ -263,9 +263,6 @@ void TBoss2Tentacle::strike_arc_stub() {}
 
 void TBoss2Tentacle::run_task_stub() {}
 
-#pragma push
-#pragma pool_data off
-
 void TBoss2Tentacle::run_task() {
     if (next_state != state) {
         switch (next_state) {
@@ -400,8 +397,6 @@ void TBoss2Tentacle::run_task() {
         break;
     }
 }
-
-#pragma pop
 
 void TBoss2Tentacle::render() {
     s32 i;

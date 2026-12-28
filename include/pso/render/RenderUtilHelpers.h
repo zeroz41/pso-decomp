@@ -16,9 +16,6 @@
 extern unsigned int __float_nan[];
 extern unsigned int __float_huge[];
 
-#pragma push
-#pragma pool_data off
-
 f64 sqrt_double(f64 x) {
     if (x > 0.0) {
         f64 guess = __frsqrte(x);
@@ -36,8 +33,6 @@ f64 sqrt_double(f64 x) {
     }
     return *(f32 *)__float_huge;
 }
-
-#pragma pop
 
 void MarkerColor::set_global_draw_flag_bits(u32 bits) {
     model_render_flags |= bits;

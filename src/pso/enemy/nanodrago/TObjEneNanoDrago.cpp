@@ -1147,9 +1147,6 @@ void TObjEneNanoDrago::update_attack_parameters() {
     nano_drago_beam_power = get_int_parameter(1);
 }
 
-#pragma push
-// pool_data off: find_open_direction reaches its two Vecs and the angle double with a lis/addi each.
-#pragma pool_data off
 // The probe step and the zeroed offset find_open_direction rotates around the drago.
 const Vec find_open_direction_probe_step = { 200.0f, 0.0f, 0.0f };
 const Vec find_open_direction_zero_vec = { 0.0f, 0.0f, 0.0f };
@@ -1199,8 +1196,6 @@ void TObjEneNanoDrago::find_open_direction(Vec *direction) {
         pop_matrix();
     }
 }
-
-#pragma pop
 
 s32 TObjEneNanoDrago::update_action_hold_status() {
     if (TObjAction::update_action_hold_status() != 0) {

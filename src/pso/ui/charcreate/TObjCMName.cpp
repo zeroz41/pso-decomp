@@ -1310,8 +1310,6 @@ const f32 hair_bar_widths[4] = { 0.0f, 244.0f, 244.0f, 244.0f };
 const vec2f hair_bar_corners[4] = { { 107.0f, 210.0f }, { 99.0f, 224.0f }, { 241.0f, 224.0f }, { 249.0f, 210.0f } };
 const HairBarColor hair_bar_colors[4] = { { 0xFF000000 }, { 0x00FF0000 }, { 0x0000FF00 }, { 0x80808000 } };
 
-// render reaches each of the four hair arrays with its own lis/addi (no shared base): pool_data off
-#pragma pool_data off
 #pragma fp_contract on
 
 void TObjCMHairMenu::render() {

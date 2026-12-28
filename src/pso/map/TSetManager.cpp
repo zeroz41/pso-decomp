@@ -66,9 +66,6 @@
 #include <ginja/MatrixTransforms.h>
 #include <ginja/MatrixReflect.h>
 
-#pragma push
-#pragma pool_data off
-
 struct DestroyEventShuffleTableEntry;
 
 SubtractiveRng *item_drop_rng;
@@ -1156,8 +1153,6 @@ void swap_floor_set_flags_header(FloorSetFlagsHeader *header) {
     bswap_32(&header->enemy_offset);
     bswap_32(reinterpret_cast<u32 *>(&header->enemy_count));
 }
-
-#pragma pop
 
 s32 active_set_floor_area;
 s32 active_set_floor;

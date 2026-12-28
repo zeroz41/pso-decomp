@@ -558,9 +558,6 @@ void TObjNpcBase::setup_common() {
     apply_set_params(0, 1);
 }
 
-#pragma push
-#pragma pool_data off
-
 void TObjNpcBase::draw_debug_info() {
     home_rotation_y = rotation.y;
     uses_area_flags = 0;
@@ -589,5 +586,3 @@ void TObjNpcBase::draw_debug_info() {
 void TObjNpcBase::vfunc_91() {}
 
 void TObjNpcBase::vfunc_92() {}
-
-#pragma pop

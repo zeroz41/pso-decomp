@@ -3934,9 +3934,6 @@ void TBoss1Dragon::update_emergence_state(u32 reason) {
     }
 }
 
-#pragma push
-#pragma pool_data off
-
 void TBoss1Dragon::update_death_state(u32 reason) {
     CameraPlayback cam;
     Angle3 rot;
@@ -4080,8 +4077,6 @@ void TBoss1Dragon::update_death_state(u32 reason) {
         break;
     }
 }
-
-#pragma pop
 
 void TBoss1Dragon::update_fade_state(u32 reason) {
     s32 i;

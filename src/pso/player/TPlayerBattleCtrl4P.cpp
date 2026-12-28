@@ -993,9 +993,6 @@ void TPlayerBattleCtrl4P::request_timed_event() {
     timed_event_state = BATTLE_TIMED_EVENT_COLLECT_SCORES;
 }
 
-// show_score_results' strings are not pooled: each is addressed on its own.
-#pragma pool_data off
-
 void TPlayerBattleCtrl4P::show_score_results() {
     char buf[64];
     BattleRanking *e;
@@ -1014,8 +1011,6 @@ void TPlayerBattleCtrl4P::show_score_results() {
     }
     notify_lobby("start.adx", 60);
 }
-
-#pragma pool_data reset
 
 void TPlayerBattleCtrl4P::update_players() {
     s32 i;

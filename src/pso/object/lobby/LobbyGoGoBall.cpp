@@ -650,8 +650,6 @@ void TGoGoBallGame::render() {
     gogo_ball_sync_state.goal_flags &= ~GOGO_BALL_GOAL_THREE_POINT_TEAM1;
 }
 
-#pragma pool_data off
-
 void load_lobby_textures() {
     s32 *scores = gogo_ball_team_scores;
     GoGoBallSyncState *sync = &gogo_ball_sync_state;
@@ -676,8 +674,6 @@ void load_lobby_textures() {
     lobby_gvm_texture_handles[7] = LoadPvmFileTls("fd_obj804_gorl03.gvm");
     lobby_gvm_texture_handles[8] = LoadPvmFileTls("fd_obj804_gorl03_b.gvm");
 }
-
-#pragma pool_data reset
 
 void free_lobby_textures() {
     s32 off;

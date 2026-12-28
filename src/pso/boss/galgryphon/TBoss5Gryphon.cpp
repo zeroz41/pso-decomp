@@ -1500,9 +1500,6 @@ void TBoss5Gryphon::update_landing_attack(s32 event) {
     }
 }
 
-#pragma push
-#pragma pool_data off
-
 void TBoss5Gryphon::update_death_state(s32 event) {
     CameraPlayback cam;
     Vec v;
@@ -1603,10 +1600,6 @@ void TBoss5Gryphon::update_death_state(s32 event) {
     }
 }
 
-#pragma pop
-#pragma push
-#pragma pool_data off
-
 void TBoss5Gryphon::update_demo_state(s32 event) {
     s32 *demo_flag = &this->work.demo_flag;
     Vec pos;
@@ -1706,8 +1699,6 @@ void TBoss5Gryphon::update_demo_state(s32 event) {
         break;
     }
 }
-
-#pragma pop
 
 void TBoss5Gryphon::wait_for_players(s32 event) {
     switch (event) {
@@ -3010,9 +3001,6 @@ void TBoss5Gryphon::handle_message(s32 msg) {
     }
 }
 
-#pragma push
-#pragma pool_data off
-
 void TBoss5Gryphon::apply_velocity() {
     Vec shot;
     Vec v;
@@ -3037,8 +3025,6 @@ void TBoss5Gryphon::apply_velocity() {
                          gryphon_velocity_scale_z_table[this->flight_mode]);
     }
 }
-
-#pragma pop
 
 void TBoss5Gryphon::apply_position_correction() {
     position.x = position.x + position_correction.x;

@@ -1290,9 +1290,6 @@ void TBoss8Dragon::set_destination_to_position() {
     this->destinationZ = this->position.z;
 }
 
-#pragma push
-#pragma pool_data off
-
 void TBoss8Dragon::pick_next_action() {
     s32 index;
     const s32 *table;
@@ -1332,8 +1329,6 @@ void TBoss8Dragon::pick_next_action() {
     } while (restart != 0);
     this->send_action_packet(action);
 }
-
-#pragma pop
 
 void TBoss8Dragon::remap_sequence_after_recovery() {
     if (this->player_controlled != 0) {
@@ -3438,9 +3433,6 @@ void TBoss8Dragon::handle_leap_state(s32 event) {
     }
 }
 
-#pragma push
-#pragma pool_data off
-
 void TBoss8Dragon::update_death_state(s32 event) {
     CameraPlayback cam;
     Angle3 r;
@@ -3567,8 +3559,6 @@ void TBoss8Dragon::update_death_state(s32 event) {
         break;
     }
 }
-
-#pragma pop
 
 void TBoss8Dragon::update_fade_state(s32 event) {
     f32 width;
@@ -4879,9 +4869,6 @@ f32 TBoss8Dragon::receive_direct_attack(TObjBase *attacker, DirectAttackPayload 
     return TObjAction::receive_direct_attack(attacker, payload, collision, tech, flags);
 }
 
-#pragma push
-#pragma pool_data off
-
 void TBoss8Dragon::set_mode_params(s8 mode) {
     this->effect_mode = mode;
     switch (this->effect_mode) {
@@ -4899,5 +4886,3 @@ void TBoss8Dragon::set_mode_params(s8 mode) {
         return;
     }
 }
-
-#pragma pop

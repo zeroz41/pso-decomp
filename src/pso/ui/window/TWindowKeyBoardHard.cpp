@@ -115,9 +115,6 @@ void TWindowKeyBoardHard::render() {
     }
 }
 
-#pragma push
-#pragma pool_data off
-
 void TWindowKeyBoardHard::draw_status_text(WindowDrawContext *ctx) {
     s32 flags;
     if (m_control != NULL && current_language == LANGUAGE_JAPANESE) {
@@ -146,8 +143,6 @@ void TWindowKeyBoardHard::draw_status_text(WindowDrawContext *ctx) {
         }
     }
 }
-
-#pragma pop
 
 void TWindowKeyBoardHard::release_keyboard() {
     if (m_control != NULL) {

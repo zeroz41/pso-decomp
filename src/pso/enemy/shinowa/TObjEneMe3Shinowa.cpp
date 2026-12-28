@@ -1611,9 +1611,6 @@ void TObjEneMe3Shinowa::update_mirage() {
     }
 }
 
-#pragma push
-#pragma pool_data off
-
 // Debug viewer: the mirage and gold-texture switches, then the model posed in
 // action parameters[2] at frame parameters[3] (unposed when mode is not 0).
 void TObjEneMe3Shinowa::render_demo() {
@@ -1691,8 +1688,6 @@ void TObjEneMe3Shinowa::render_demo() {
         end_effect_render();
     }
 }
-
-#pragma pop
 
 TObjEneMe3ShinowaReal *TObjEneMe3ShinowaReal::create(EnemyPlacement *set_data) {
     return new TObjEneMe3ShinowaReal(tl_04, set_data);

@@ -1227,8 +1227,6 @@ void TObjEneMe1GiGue::load_params() {
     attackDuration = get_gigue_int_parameter(4);
 }
 
-#pragma pool_data off
-
 void TObjEneMe1GiGue::find_open_direction(Vec *dir) {
     f32 best;
     s32 ang = (s32)(RADIANS_TO_ANGLE * atan2_float(dir->x, dir->z));
@@ -1266,8 +1264,6 @@ void TObjEneMe1GiGue::find_open_direction(Vec *dir) {
     vec3_add_to(&moveDestination, &body_center);
     pop_matrix();
 }
-
-#pragma pool_data reset
 
 s32 TObjEneMe1GiGue::update_action_hold_status() {
     if (TObjAction::update_action_hold_status() != 0) {

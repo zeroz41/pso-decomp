@@ -1557,8 +1557,6 @@ void TObjEneDellBiter::run_demo_task() {
     }
 }
 
-#pragma pool_data off
-
 void TObjEneDellBiter::render_demo() {
     if (this->get_target_info() != 0) {
         debug_printf_at(pack_debug_text_position(0, 2), "HOWL PER(+0.3f)");
@@ -1588,8 +1586,6 @@ void TObjEneDellBiter::render_demo() {
         end_effect_render();
     }
 }
-
-#pragma pool_data reset
 
 s32 TObjEneDellBiter::render_model_if_visible() {
     if (main_task.get_task_flags() & 0x20) {

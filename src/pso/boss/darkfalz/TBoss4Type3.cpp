@@ -905,9 +905,6 @@ void TBoss4Type3::update_target_effect_timer() {
     rumble_timer += 1;
 }
 
-#pragma push
-#pragma pool_data off
-
 void TBoss4Type3::request_follow_camera_default_offsets() {
     if (camera_mode == CAMERA_CLOSE) {
         Vec target = { 0.0f, 3.0f, 32.0f };
@@ -919,8 +916,6 @@ void TBoss4Type3::request_follow_camera_default_offsets() {
     Vec position = { 0.0f, 19.8f, -5.0f };
     request_follow_camera_offsets(&position, &target, CAMERA_ALL_VIEWS);
 }
-
-#pragma pop
 
 void TBoss4Type3::enter_appear() {
     state_timer = 147;

@@ -1101,9 +1101,6 @@ void TObjEneMe1Gee::state_formation(s32 msg) {
     }
 }
 
-#pragma push
-#pragma pool_data off
-
 void TObjEneMe1Gee::state_ranged_attack(s32 mode) {
     Vec *dir = &this->work_point;
     switch (mode) {
@@ -1415,8 +1412,6 @@ void TObjEneMe1Gee::state_melee_attack(s32 mode) {
         break;
     }
 }
-
-#pragma pop
 
 void TObjEneMe1Gee::state_orbit(s32 mode) {
     Vec *dir = &this->work_point;
@@ -1850,10 +1845,6 @@ void TObjEneMe1Gee::run_demo_task() {
     }
 }
 
-#pragma push
-// pool_data off: render_demo reaches each debug string with its own lis/addi.
-#pragma pool_data off
-
 void TObjEneMe1Gee::render_demo() {
     if (this->get_target_info() != 0) {
         if (this->kind == 0) {
@@ -1888,8 +1879,6 @@ void TObjEneMe1Gee::render_demo() {
         end_effect_render();
     }
 }
-
-#pragma pop
 
 TObjEneMe1GeeLeader::~TObjEneMe1GeeLeader() {}
 

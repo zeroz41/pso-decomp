@@ -330,8 +330,6 @@ void TObjContainerBase::render() {
     }
 }
 
-#pragma pool_data off
-
 void TObjContainerBase::debug_print_item_box_info() {
     ObjectSetData set_data;
     if (this->scale.x > container_item_zero) {
@@ -353,8 +351,6 @@ void TObjContainerBase::debug_print_item_box_info() {
     }
     set_debug_text_color(0xF0F0F0FF);
 }
-
-#pragma pool_data reset
 
 void play_container_break_sound(const TObjContainerBase *container) {
     u32 area;

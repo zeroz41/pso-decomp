@@ -304,9 +304,6 @@ void TWindowKeyBoardSoft::draw_key_area_borders(WindowDrawContext *ctx) {
     draw_color_lines(&d, 5, 0x14, depth);
 }
 
-#pragma push
-#pragma pool_data off
-
 void TWindowKeyBoardSoft::draw_key_labels(WindowDrawContext *ctx) {
     u32 tab_color;
     u32 page;
@@ -434,8 +431,6 @@ void TWindowKeyBoardSoft::draw_key_labels(WindowDrawContext *ctx) {
     }
     end_screen_draw();
 }
-
-#pragma pop
 
 void TWindowKeyBoardSoft::spawn_key_effect(s32 col, s32 row) {
     s32 type;

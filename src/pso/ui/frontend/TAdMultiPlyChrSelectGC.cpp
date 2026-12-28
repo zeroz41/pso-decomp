@@ -322,9 +322,6 @@ void TAdMultiPlyChrSelectGC::handle_event(game_mode_scene_id previous_scene) {
     }
 }
 
-#pragma push
-#pragma pool_data off
-
 void TAdMultiPlyChrSelectGC::create_widgets() {
     new TAdBackGC(this);
     new TAdBackTxtGC(this);
@@ -356,8 +353,6 @@ void TAdMultiPlyChrSelectGC::create_widgets() {
     player_plate = TAdChrSelPlyPlateGC::create_singleton(tl_02, (vec2f *)&v);
     get_move_effect(tl_clipout);
 }
-
-#pragma pop
 
 void TAdMultiPlyChrSelectGC::run_task() {
     TAdMultiChgGameModeGC::set_default_camera();

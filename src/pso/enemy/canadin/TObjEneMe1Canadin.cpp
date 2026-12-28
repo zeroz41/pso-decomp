@@ -1856,8 +1856,6 @@ void TObjEneMe1Canadin::run_demo_task() {
     }
 }
 
-#pragma pool_data off
-
 void TObjEneMe1Canadin::render_demo() {
     if ((get_target_info() != 0) && (kind == 0)) {
         if (status_flags & 0x100) {
@@ -1881,8 +1879,6 @@ void TObjEneMe1Canadin::render_demo() {
         end_effect_render();
     }
 }
-
-#pragma pool_data reset
 
 TObjEnemy *TObjEneMe1CanadinLeader::create(EnemyPlacement *set_data) {
     return new TObjEneMe1CanadinLeader(tl_04, set_data);

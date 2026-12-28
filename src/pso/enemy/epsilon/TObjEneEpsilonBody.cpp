@@ -934,8 +934,6 @@ void TObjEneEpsilonBody::render() {
     }
 }
 
-#pragma pool_data off
-
 void TObjEneEpsilonBody::update_guard_anchor(s32 i) {
     // Joint index per guard slot.
     EpsilonGuardSlotValues t = { { 28, 38, 48, 58 } };
@@ -961,8 +959,6 @@ void TObjEneEpsilonBody::update_guard_anchor(s32 i) {
     guard_rotation_y[i] =
         (s32)(RADIANS_TO_ANGLE * atan2_float(guard_position[i].x - position.x, guard_position[i].z - position.z));
 }
-
-#pragma pool_data reset
 
 void TObjEneEpsilonBody::draw_debug_line() {
     VecCopy(&epsilon_body_debug_line_points[0], &body_center);

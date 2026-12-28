@@ -1898,9 +1898,6 @@ void TObjEneBm5Wolf::update_state() {
     }
 }
 
-#pragma push
-#pragma pool_data off
-
 void TObjEneBm5Wolf::render_debug() {
     f32 frame;
     s32 idx;
@@ -1958,5 +1955,3 @@ void TObjEneBm5Wolf::render_debug() {
         debug_draw_line(&this->body_center, &v, 0xFFC0C0C0, 0xFF6060FF);
     }
 }
-
-#pragma pop

@@ -2190,9 +2190,6 @@ void TObjEneBm5GibonU::run_demo_task() {
     }
 }
 
-#pragma push
-#pragma pool_data off
-
 void TObjEneBm5GibonU::render_debug() {
     Vec v;
     s32 idx;
@@ -2256,8 +2253,6 @@ void TObjEneBm5GibonU::render_debug() {
     v.y += 50.0f;
     debug_draw_line(&body_center, &v, 0xFFC0C0C0, 0xFF6060FF);
 }
-
-#pragma pop
 
 void TObjEneBm5GibonU::play_walk_footsteps() {
     if (this->is_passing_frame(12.0f) || this->is_passing_frame(28.0f)) {

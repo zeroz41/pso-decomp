@@ -1019,8 +1019,6 @@ T_ATS_DrawCalendar::T_ATS_DrawCalendar(TObject *parent) : TObject(parent) {
 
 T_ATS_DrawCalendar::~T_ATS_DrawCalendar() {}
 
-#pragma pool_data off
-
 void T_ATS_DrawCalendar::render() {
     char buf[36];
     DateStamp date;
@@ -1055,8 +1053,6 @@ void T_ATS_DrawCalendar::render() {
         draw_menu_font_string_white(buf, __fnmsubs(0.5f, (f32)calc_text_width(buf), p.x), p.y);
     }
 }
-
-#pragma pool_data reset
 
 void T_ATS_DrawCalendar::enable_calendar_draw() {
     visible = 1;

@@ -1072,8 +1072,6 @@ void TObjEneBm3FlyNest::render() {
     VecCopy(&body_center, &attachment_points[0]);
 }
 
-#pragma pool_data off
-
 void TObjEneBm3FlyNest::render_with_state_debug() {
     f32 motion_frame;
     NJS_MOTION *motion;
@@ -1131,5 +1129,3 @@ void TObjEneBm3FlyNest::render_with_state_debug() {
     draw_chunk_object(debug_chunk_object);
     pop_matrix();
 }
-
-#pragma pool_data reset

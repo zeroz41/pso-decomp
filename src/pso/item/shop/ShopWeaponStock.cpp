@@ -26,9 +26,6 @@ s32 shop_weapon_stock_counts[4];
 s32 shop_weapon_stock_generated_flags[4];
 TItemData *shop_weapon_stock_buffers[4]; // each stock table's generated items, 16 of 0x14 bytes
 
-#pragma push
-#pragma pool_data off
-
 void load_weapon_random_tables(void) {
     s32 i;
     s32 j;
@@ -61,8 +58,6 @@ void load_weapon_random_tables(void) {
     }
     shop_weapon_stock_level = 0;
 }
-
-#pragma pop
 
 void free_weapon_random_tables(void) {
     s32 i;

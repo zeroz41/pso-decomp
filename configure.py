@@ -457,76 +457,11 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     # stride shifts and leaves invariant hoisting to the backend. The frame-buffer
     # functions after it (flush_cache..flush_framebuffer, same TU) match under these too.
     "pso/system/movie/MovieFramePack.cpp": {"cflags": _switch(cflags_pso, "-opt nolifetimes,nocse,noprop,noloop")},
-    # run_task and get_target_position reach each .rodata object with its own lis/addi: -pool off.
-    "pso/camera/TCamSetEditor.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    # setup_photon_blast_camera reaches its four .rodata camera offsets with a lis/addi each: -pool off.
-    "pso/effect/photon/PhotonBlastSummon.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    # render reaches each of its .rodata vectors and angles with its own lis/addi (no shared base): -pool off.
-    "pso/effect/particle/TParticleEmit.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    # TPhotonMylla__ct reaches its packet template with its own lis/addi (no shared .rodata base): -pool off.
-    "pso/effect/photon/TPhotonMylla.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    # the TAdStorySelectGC ctor reaches each of its .rodata initialisers with its own lis/addi (no shared base): -pool off.
-    "pso/ui/frontend/TAdStorySelectGC.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    # TObjLight::run_task reaches the forward vector's initialiser with its own lis/addi (no shared base): -pool off.
-    "pso/object/ambient/TObjLight.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    # draw_banner_lines reaches each .rodata rectangle group with its own lis/addi (no shared base): -pool off.
-    "pso/ui/frontend/TAdLoadQuestLineGC.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    # place_model_for_mode reaches each .rodata object with its own lis/addi (no shared base): -pool off.
-    "pso/ui/frontend/TAdChrSelPlayerGC.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    # ws_data_load reaches each .rodata object with its own lis/addi (no shared base): -pool off.
-    "pso/ui/window/TWindowDD_WordSelect.cpp": {"cflags": _switch(cflags_pso, "-inline on", "-pool off")},
-    # get_viewport_offset reaches each of its three .rodata viewport tables with its own lis/addi
-    # (no shared .rodata base, though the tables precede the unit's pooled double): -pool off.
-    "pso/ui/window/WindowDrawContext.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    "pso/boss/derolle/TObjBoss2Tunnel_Snapshot.cpp": {"cflags": _switch(cflags_pso, "-opt nopropagation", "-pool off")},
-    "pso/object/door/TODoorLabo.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
+    "pso/ui/window/TWindowDD_WordSelect.cpp": {"cflags": _switch(cflags_pso, "-inline on")},
+    "pso/boss/derolle/TObjBoss2Tunnel_Snapshot.cpp": {"cflags": _switch(cflags_pso, "-opt nopropagation")},
     # -opt nolifetimes: TObjCityMainWarp::open_confirm_window.
-    "pso/object/warp/TObjLaboMapWarp.cpp": {"cflags": _switch(cflags_pso, "-pool off", "-opt nolifetimes")},
-    # TLobby__sub_8034DAA0 addresses its four .rodata parameter records with a lis/addi each (no shared
-    # .rodata base): built -pool off.
-    "pso/npc/NpcPartnerControl.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    # The TLevelSelect ctor reaches each .rodata object with its own lis/addi (no shared base): -pool off.
-    "pso/ui/TLevelSelect.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    # Its ctor reaches each .rodata object with its own lis/addi (no shared base): -pool off.
-    "pso/ui/frontend/TAdMultiChgGameModeGC.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    "pso/ui/window/ChallengeWindow.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    # update_stat_messages reaches its strings "LEVEL " 0x8044F534, "HP +" 0x8044F53C and "TP +" 0x8044F544
-    # with a lis/addi each (no shared .rodata base): -pool off.
-    "pso/ui/window/TWindowSetLevelUp.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    "pso/system/movie/TMovie.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    # run_task reaches now_loading_pos and both Vec templates with a lis/addi each: -pool off.
-    # The 1-byte chr_select_state at 0x805D4A78 is followed by 7 pad bytes, so 0x805D4A80 starts a new TU: 0x8001C5F8 cuts the unit.
-    "pso/system/TLoadCtrl.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    # draw_char_info_sprites reaches each .rodata position template with its own lis/addi: -pool off.
-    "pso/ui/charcreate/TChCrTagInformation.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    # the ctor loads each .rodata table with its own lis/addi: -pool off.
-    "pso/ui/frontend/TAdSelectGameModeGC.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    # -pool off: vfunc_13 reaches each of its debug strings by symbol (lis/addi per string).
-    "pso/object/city/TObjCity_Season_Base.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    # TEnding: start_ending_scene reaches each .rodata object with its own lis/addi.
-    "pso/system/scene/TEnding.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    # TAdEnterBaseGC (+5 folded parts): draw_masked_password_field reaches each .rodata object with its own lis/addi.
-    "pso/ui/frontend/TAdEnterBaseGC.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    # debug_draw_label reaches the QUEST/RICO label names and its formats each with its own lis/addi
-    # (no shared base): -pool off.
-    "pso/object/TObjMesBase.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    # psoLoadTexturePvmFile reaches each .rodata object with its own lis/addi (no shared base): -pool off.
-    "pso/render/psoLoadTexture.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    # run_task reaches each of its four .rodata initialiser templates with its own lis/addi: -pool off.
-    "pso/ui/frontend/TAdDialingSelectGC.cpp": {"cflags": _switch(cflags_pso, "-inline off", "-pool off")},
-    # prepare_offline_quest_filenames reaches each language suffix string with its own lis/addi: -pool off.
-    "pso/quest/QuestFlagSync.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    # TTecGiFoie.cpp reaches each .rodata object with its own lis/addi: -pool off.
-    "pso/technique/TTecGiFoie.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    # The warp debug printers reach each .rodata object with their own lis/addi (no shared base): -pool off.
-    "pso/object/warp/TObjAreaWarpEndingJung.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    # TObjWarpJungMain.cpp reaches each .rodata object with its own lis/addi: -pool off.
-    "pso/object/warp/TObjWarpJungMain.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    # TObjBgmColCtrl.cpp reaches each .rodata object with its own lis/addi: -pool off.
-    "pso/object/collision/TObjBgmColCtrl.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    # consume_telepipe_arrival reaches each .rodata object with its own lis/addi (no shared base): -pool off.
-    "pso/technique/TTecLuker.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    "pso/ui/frontend/TAdChrMoveEffectGC.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
+    "pso/object/warp/TObjLaboMapWarp.cpp": {"cflags": _switch(cflags_pso, "-opt nolifetimes")},
+    "pso/ui/frontend/TAdDialingSelectGC.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     # -inline on: these units inline their own small helpers and the compiler-made copies (operator=) into
     # their copy functions; TObject's flag helpers stay calls, since they are defined out of line
     # (TOBJECT_OUT_OF_LINE_HELPERS). ChatShortcuts, TObjPlayerActions, TObjPlayerAccessors and
@@ -548,19 +483,8 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     # -inline on, not deferred: copy_player_visual_record inlines the compiler-made disp_data_part2 operator=, while
     # ~TPlyDispConfig calls ~ActionPalette, which the file defines out of line after it.
     "pso/ui/window/TWindowDD_WS_ScrollBar.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
-    "pso/boss/derolle/TObjBoss2CeilJunk.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    # Each string is reached by its own lis/addi: -pool off.
-    "pso/player/TPlayerBattleCtrl.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    # -pool off: create_technique_charge_light loads each case's colour and direction templates by their own
-    # lis/addi; pooled data would share one .rodata base instead.
-    "pso/technique/TTecCtrl.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    # TTecReverser.cpp reaches each .rodata object with its own lis/addi: -pool off.
-    "pso/technique/TTecReverser.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    # run_task reaches the TU's own .rodata (the attack and push templates, the two doubles) each with its own
-    # lis/addi: -pool off.
-    "pso/boss/volopt/TObjVoloptPillar.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
     # -opt nolifetimes: TOTrapAncient01::render.
-    "pso/object/trap/TOTrapAncient01.cpp": {"cflags": _switch(cflags_pso, "-pool off", "-opt nolifetimes")},
+    "pso/object/trap/TOTrapAncient01.cpp": {"cflags": _switch(cflags_pso, "-opt nolifetimes")},
     "pso/enemy/flower/TObjEneRe2Flower_Render.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/boss/darkfalz/TObjDFDemo4.cpp": {"cflags": _switch(cflags_pso, "-inline deferred")},
     # Inlining on: the ctor's three .rodata tables are local statics of inline helpers, addressed by symbol, not
@@ -577,49 +501,15 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     # inside the file's `#pragma defer_codegen off` stretch.
     "pso/network/TLobby.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/ui/frontend/TAdPlayerLoadGC_MemCard.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
-    "pso/enemy/TObjEnemyCustom.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
     # -opt nolifetimes: shuffle_p01_order.
     "pso/boss/volopt/TBoss3Volopt.cpp": {"cflags": _switch(cflags_pso, "-opt nolifetimes")},
-    # load_container_fragment_textures reaches each .rodata object with its own lis/addi: -pool off.
     # GC/1.3: the const vfunc_79 overrides load through const this in source
     # order; 1.3.2 hoists those loads above the stores (whole unit exact on 1.3).
-    "pso/object/container/TOContainerAncientEnemy.cpp": {"mw_version": "GC/1.3", "cflags": _switch(cflags_pso, "-pool off")},
-    # -pool off: the TBoss6Type2 ctor reaches each table by its own symbol, not off the unit's pooled .rodata
-    # base; every other function of the unit compiles the same either way.
-    "pso/boss/olgaflow/TBoss6Type2.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    # sub_802B59CC and the other users reach each of TBoss6Type1's .rodata tables with their own lis/addi
-    # (no shared .rodata base): -pool off.
-    "pso/boss/olgaflow/TBoss6Type1.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    # Kurage addresses each debug label on its own (no shared .rodata base).
-    "pso/object/ambient/TOKurage.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    # The TBinModel ctor (0x8002058C) inlines its list helpers and
-    # every literal gets its own lis/addi (no pool base).
-    "pso/system/BmlResource.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred", "-pool off")},
-    # TOKeyAncient01 addresses each of its texture names on its own
-    # (no shared .rodata base): built -pool off.
-    "pso/object/key/TOKeyAncient01.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    # TObjFish::run_task reaches its .rodata frame tables, the int->float magic and 10430.38 with a lis/addi each
-    # (no shared .rodata base): built -pool off.
-    "pso/object/ambient/TObjFish.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    # TObjRoomId.cpp reaches each .rodata object with its own lis/addi: -pool off.
-    "pso/object/TObjRoomId.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    "pso/object/switch/TOSensorAncient01.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    # Inlining stays on so copy_fog_entry's block copies fold in instead of becoming out-of-line operator= calls.
-    # The quest list's titles and window sizes are addressed one by one (no shared .rodata base): -pool off.
-    "pso/quest/TQuestListVM.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    "pso/enemy/BattleParamTables.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    # TItemData.cpp reaches each .rodata object with its own lis/addi: -pool off.
-    "pso/item/TItemData.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    # TObjNpcEnemy.cpp reaches each .rodata object with its own lis/addi: -pool off.
-    "pso/npc/TObjNpcEnemy.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    # TObjFogCollision.cpp: draw_volume reaches each colour template with its own lis/addi: -pool off.
-    "pso/object/collision/TObjFogCollision.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    # TLobby_801F3A24.cpp reaches each .rodata object with its own lis/addi: -pool off.
-    "pso/quest/QuestFloorDesignation.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    # TWindowChatSymbolCtrl.cpp's ctor reaches each .rodata point with its own lis/addi: -pool off.
-    "pso/ui/chat/TWindowChatSymbolCtrl.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    # The TAdSnAkPassConfirmGC constructor reaches each of its three .rodata window rects with its own lis/addi: -pool off.
-    "pso/ui/frontend/TAdSnAkPassConfirmGC.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
+    "pso/object/container/TOContainerAncientEnemy.cpp": {"mw_version": "GC/1.3", "cflags": _switch(cflags_pso)},
+    # send_subordinate_actions loads its two flag bytes from .sdata2 ahead of its float literals: constant references
+    # break_rocks_in_wave loads the bitmap length from .sdata2 ahead of run_task's float literals: a constant reference
+    # The TBinModel ctor (0x8002058C) inlines its list helpers.
+    "pso/system/BmlResource.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
     # -sdata 8: these units keep an 8-byte variable in small data, in the order below: lbl_805D5DD8 and
     # shared_state_flags in .sbss; biri_ball_motion_names, particle_texture_lists, ad_game_start_name_ptr and
     # game_start_sub_class_name in .sdata.
@@ -646,8 +536,7 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     "pso/enemy/panarms/TObjEnePanarmsAtkColli.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/enemy/shark/TObjEneShark.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/enemy/TNeedleShoot.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
-    # TItemDrop::load_drop_tables loads each string with its own lis/addi: -pool off.
-    "pso/item/drop/TItemDrop.cpp": {"cflags": _switch(cflags_pso, "-inline off", "-pool off")},
+    "pso/item/drop/TItemDrop.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/network/PSOV3Encryption.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/network/TProtocol.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/network/TradeItemList.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
@@ -683,9 +572,8 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     "pso/weapon/TItemWeaponMorningGlory.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     # Optimizer switches for the whole unit: each file compiles identically with the switch on its command
     # line, and the function named matches only with it.
-    # -opt nolifetimes: the TBoss6Demo20_TYPE2_APPEAR ctor. -pool off: the ctor reaches each .rodata table with its
-    # own lis/addi (no shared base); the unit's other functions compile the same either way.
-    "pso/boss/olgaflow/TBoss6Demo20_TYPE2_APPEAR.cpp": {"cflags": _switch(cflags_pso, "-opt nolifetimes", "-pool off")},
+    # -opt nolifetimes: the TBoss6Demo20_TYPE2_APPEAR ctor.
+    "pso/boss/olgaflow/TBoss6Demo20_TYPE2_APPEAR.cpp": {"cflags": _switch(cflags_pso, "-opt nolifetimes")},
     # -opt nolifetimes: run_task.
     "pso/object/switch/TOSwitchAttack.cpp": {"cflags": _switch(cflags_pso, "-opt nolifetimes")},
     # -opt nolifetimes: prs_decompress.
@@ -721,16 +609,6 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     "pso/ui/keyboard/KeyboardKeyState.cpp": {"cflags": _switch(cflags_pso, "-bool off")},
     # -bool off: has_text returns its test as int.
     "pso/ui/window/TWindowKeyBoardBase.cpp": {"cflags": _switch(cflags_pso, "-bool off")},
-    # The TBoss6Demo21_TYPE2_DEAD ctor and run_task reach each .rodata object with its own lis/addi: -pool off.
-    "pso/boss/olgaflow/TBoss6Demo21_TYPE2_DEAD.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    # init_disc_error_messages reaches each .rodata object with its own lis/addi: -pool off.
-    "pso/system/SwitcherLaunch.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    # The TAdFloorLoadPrtGC ctor reaches each .rodata object with its own lis/addi: -pool off.
-    "pso/ui/frontend/TAdFloorLoadPrtGC.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    # The TBoss8DragonEffBullet ctor reaches each .rodata object with its own lis/addi: -pool off.
-    "pso/boss/goldragon/TBoss8DragonEffBullet.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    # load_bg_multi_textures reaches each .rodata object with its own lis/addi: -pool off.
-    "pso/ui/window/TBGMulti.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
 }
 
 # MusyX (Factor 5). Its objects carry extab/extabindex for every non-leaf

@@ -216,10 +216,6 @@ void musyx_free_hook(void *p) {
     xfree(p);
 }
 
-#pragma push
-// snd_hooks is addressed by its own symbol here, not off a pooled .rodata base.
-#pragma pool_data off
-
 void init_adx_audio_system(void) {
     s32 i;
 
@@ -266,8 +262,6 @@ void init_adx_audio_system(void) {
     music_slot_entries[0][0] = 0;
     bgm_stream_active = 0;
 }
-
-#pragma pop
 
 void shutdown_buffers() {
     s32 i;

@@ -614,9 +614,6 @@ void TObjEneRecobox::state_death(s32 reason) {
     }
 }
 
-#pragma push
-#pragma pool_data off
-
 // Called from state_death: breaks the box into three
 // debris chips (models 3-5 of the Recobox archive, textures of model 3).
 void TObjEneRecobox::spawn_debris_chips() {
@@ -671,8 +668,6 @@ void TObjEneRecobox::spawn_debris_chips() {
     new TObjChip(tl_05, &chip1);
     new TObjChip(tl_05, &chip2);
 }
-
-#pragma pop
 
 s32 TObjEneRecobox::is_below_child_limit(u16 id) {
     s32 n = 0;
@@ -878,10 +873,6 @@ void TObjEneRecobox::render() {
     VecCopy(&body_center, &position);
 }
 
-// pool_data off: each debug string is reached with its own lis/addi.
-#pragma push
-#pragma pool_data off
-
 void TObjEneRecobox::draw_with_debug_info() {
     if (get_target_info() != 0) {
         switch (this->mount_type) {
@@ -925,8 +916,6 @@ void TObjEneRecobox::draw_with_debug_info() {
     draw_chunk_object(debug_chunk_object);
     pop_matrix();
 }
-
-#pragma pop
 
 s32 TObjEneRecobox::render_trap_model_if_visible() {
     if ((s32)main_task.get_task_flags() & 0x20) {

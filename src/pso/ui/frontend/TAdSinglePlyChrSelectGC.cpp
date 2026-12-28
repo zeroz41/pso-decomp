@@ -80,10 +80,6 @@ void TAdSelectCurGC::set_selection_state(command_id v) {
     pending_command = v;
 }
 
-#pragma push
-// pool_data off: the cursor rects and the title positions are each reached with their own lis/addi.
-#pragma pool_data off
-
 TAdSinglePlyChrSelectGC::TAdSinglePlyChrSelectGC(TObject *parent) : TObject(parent) {
     m_name = class_name;
     clear_members();
@@ -99,8 +95,6 @@ TAdSinglePlyChrSelectGC::TAdSinglePlyChrSelectGC(TObject *parent) : TObject(pare
     TitleTexPositions t = single_chr_select_position_table;
     set_title_tex_positions(title_tex, &t.p[0], &t.p[1], &t.p[2]);
 }
-
-#pragma pop
 
 TAdSinglePlyChrSelectGC::~TAdSinglePlyChrSelectGC() {
     if (this->chr_menu != NULL) {
@@ -336,10 +330,6 @@ void TAdSinglePlyChrSelectGC::run_state_4() {
     this->state = STATE_SELECT_SLOT;
 }
 
-#pragma push
-// pool_data off: each window position is reached with its own lis/addi.
-#pragma pool_data off
-
 void TAdSinglePlyChrSelectGC::handle_slot_selection() {
     s32 flag_notice_shown;
     if (this->chr_menu != NULL) {
@@ -415,8 +405,6 @@ void TAdSinglePlyChrSelectGC::handle_slot_selection() {
         this->state = STATE_CREATE_CHARACTER_PROMPT;
     }
 }
-
-#pragma pop
 
 void TAdSinglePlyChrSelectGC::handle_menu_selection() {
     if (this->slot_window->get_state() == TAdChrSelASlotGC::STATE_NO_CARD) {

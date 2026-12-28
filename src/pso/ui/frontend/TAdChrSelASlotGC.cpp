@@ -541,9 +541,6 @@ void TAdChrSelASlotGC::update_pso12_character_file() {
     }
 }
 
-#pragma push
-#pragma pool_data off
-
 void TAdChrSelASlotGC::push_plate_positions() {
     if (this->player_load->get_card_check_state() >= CARD_CHECK_STATE_A_READY) {
         switch (this->mode) {
@@ -617,8 +614,6 @@ void TAdChrSelASlotGC::populate_slot_entries() {
     }
 }
 
-#pragma pop
-
 void TAdChrSelASlotGC::update_ready() {}
 
 void TAdChrSelASlotGC::start_save() {
@@ -652,9 +647,6 @@ void TAdChrSelASlotGC::update_wait_checked_save() {
 void TAdChrSelASlotGC::update_save_failed() {}
 
 void TAdChrSelASlotGC::update_save_done() {}
-
-#pragma push
-#pragma pool_data off
 
 TWindowBase *TAdChrSelASlotGC::create_slot_message_window(s32 kind, s32 text) {
     NJS_POINT2 pos;
@@ -829,8 +821,6 @@ TWindowBase *TAdChrSelASlotGC::create_format_failed_window(s32 kind) {
     w->calc_layout_height(190.0f);
     return w;
 }
-
-#pragma pop
 
 PlayerSlotLabel *TAdChrSelASlotGC::build_slot_entry(s32 index, s32 slot, const CharacterSlotPosition *pos) {
     CardSlotSummary *e = get_card_slot_summary(slot);

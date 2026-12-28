@@ -266,8 +266,6 @@ s32 TAdMultiSelGameModeGC::get_max_difficulty_for_party_level() {
 
 TAdMultiSelGameModeGC::~TAdMultiSelGameModeGC() {}
 
-#pragma pool_data off
-
 TAdMultiSelGameModeGC::TAdMultiSelGameModeGC(TObject *parent, mode_id mode) : TObject(parent) {
     m_name = name;
     state = STATE_INIT;
@@ -326,8 +324,6 @@ TAdMultiSelGameModeGC::TAdMultiSelGameModeGC(TObject *parent, mode_id mode) : TO
     guide = new TAdGuideTxtGC(this);
     create_draw_line_ctrl(this, 16, 0.0f);
 }
-
-#pragma pool_data reset
 
 __declspec(section ".rodata") Point3 multi_sel_game_mode_position = { 364.0f, 145.0f, 340.0f, 197.0f, 318.0f, 250.0f };
 __declspec(section ".rodata") Int3 multi_sel_game_mode_entry_ids = { 0 };

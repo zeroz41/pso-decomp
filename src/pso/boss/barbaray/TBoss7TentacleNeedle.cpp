@@ -276,10 +276,6 @@ void TBoss7Tentacle::shape_strike_arc(f32 length) {
     }
 }
 
-// The original reaches each table here by its own symbol, not off the unit's pooled .rodata base.
-#pragma push
-#pragma pool_data off
-
 void TBoss7Tentacle::run_task() {
     switch_state();
     switch (state) {
@@ -394,8 +390,6 @@ void TBoss7Tentacle::run_task() {
     }
     update_extend_amount();
 }
-
-#pragma pop
 
 void TBoss7Tentacle::switch_state() {
     state_id state = next_state;

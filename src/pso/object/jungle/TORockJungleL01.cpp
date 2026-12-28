@@ -61,11 +61,6 @@ NJS_TEXLIST *rock_jungle_s01_texture_resource;
 
 const char *rock_jungle_s01_name = "TORockJungleS01";
 
-// The original reaches each texture-list name with its own lis/addi while the
-// L01 constructor reaches its .rodata from one pooled base: pool_data is off
-// for this function only.
-#pragma pool_data off
-
 void TORockJungleS01::load_resources() {
     BmlResource *resource;
 
@@ -85,8 +80,6 @@ void TORockJungleS01::load_resources() {
     }
     TObjNpcEnemy::register_ginja(0x3E, get_model(0), get_jungle_rock_texture_resource(0), 5.0f, 0.0f);
 }
-
-#pragma pool_data reset
 
 void TORockJungleS01::free_globals() {
     if (rock_jungle_s01_texture_resource != NULL) {

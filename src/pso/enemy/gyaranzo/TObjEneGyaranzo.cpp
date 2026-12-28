@@ -663,9 +663,6 @@ void TObjEneGyaranzo::spawn_missile() {
     play_sound_effect(this->remap_sound_for_area(0x4003B20D), &position, 0, 0);
 }
 
-// pool_data off: each chip's initializer template is reached with its own lis/addi.
-#pragma pool_data off
-
 void TObjEneGyaranzo::spawn_hit_fragments() {
     Vec pos = position;
     pos.y += 25.0f;
@@ -720,8 +717,6 @@ void TObjEneGyaranzo::spawn_hit_fragments() {
     new TObjChip(tl_05, &third);
 }
 
-#pragma pool_data reset
-
 void TObjEneGyaranzo::break_off_parts() {
     s32 start;
     s32 end;
@@ -773,8 +768,6 @@ void TObjEneGyaranzo::break_off_parts() {
         }
     }
 }
-
-#pragma pool_data off
 
 void TObjEneGyaranzo::spawn_missile_volley() {
     Vec pos;
@@ -830,8 +823,6 @@ void TObjEneGyaranzo::spawn_missile_volley() {
     }
     play_sound_effect(remap_sound_for_area(0x4003AD0A), &position, 0, 0);
 }
-
-#pragma pool_data reset
 
 void EnemyTargetCandidate::copy_from(const EnemyTargetCandidate *source) {
     id = source->id;
