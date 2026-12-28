@@ -65,42 +65,42 @@ s16 PP_chap_monitor(PppFsm *c, s32 timeout) {
     return 0;
 }
 
-struct PppChapAuthenticationState;
-PppChapAuthenticationState ppp_chap_authentication_state;
+static char chap_name_buffer[128];
+static char chap_secret_buffer[128];
+static PppChap chap_option_values;
+static PppFsmProtocol chap_protocol;
 PppAuthState chap_state;
 /* The challenge length and the response reader's scratch byte, in reverse definition order. */
 u16 chap_challenge_length;
 u8 chap_read_byte_buffer;
-#pragma push
-#pragma opt_common_subs off
 void PP_chap_init(PppProtoBlocks *connection) {
     PppFsm *fsm = &connection->chap;
     PppFsmTimer *timer;
 
     if (fsm->opts == NULL) {
         timer = &fsm->timer;
-        ppp_chap_authentication_state.proto.name = chap_protocol_name;
-        ppp_chap_authentication_state.proto.proto = 0xC223;
-        ppp_chap_authentication_state.proto.code_mask = 0x70;
-        ppp_chap_authentication_state.proto.tx_counter_index = 3;
-        ppp_chap_authentication_state.proto.max_terminate_attempts = 0;
-        ppp_chap_authentication_state.proto.max_request_attempts = chap_state.max_request_attempts;
-        ppp_chap_authentication_state.proto.max_peer_attempts = chap_state.max_peer_attempts;
-        ppp_chap_authentication_state.proto.timeout = chap_state.timeout_secs * 1000;
-        ppp_chap_authentication_state.proto.release_resources = fsm_noop_action;
-        ppp_chap_authentication_state.proto.reset_options = fsm_noop_action;
-        ppp_chap_authentication_state.proto.start_negotiation = fsm_noop_action;
-        ppp_chap_authentication_state.proto.link_opened = fsm_noop_action;
-        ppp_chap_authentication_state.proto.link_closed = fsm_noop_action;
-        ppp_chap_authentication_state.proto.finish_termination = fsm_noop_action;
-        ppp_chap_authentication_state.proto.build_config_request = build_avetcp_net_buffer;
-        ppp_chap_authentication_state.proto.check_config_request = fsm_noop_check;
-        ppp_chap_authentication_state.proto.check_config_ack = fsm_noop_check;
-        ppp_chap_authentication_state.proto.check_config_nak = fsm_noop_check;
-        ppp_chap_authentication_state.proto.check_config_reject = fsm_noop_check;
+        chap_protocol.name = chap_protocol_name;
+        chap_protocol.proto = 0xC223;
+        chap_protocol.code_mask = 0x70;
+        chap_protocol.tx_counter_index = 3;
+        chap_protocol.max_terminate_attempts = 0;
+        chap_protocol.max_request_attempts = chap_state.max_request_attempts;
+        chap_protocol.max_peer_attempts = chap_state.max_peer_attempts;
+        chap_protocol.timeout = chap_state.timeout_secs * 1000;
+        chap_protocol.release_resources = fsm_noop_action;
+        chap_protocol.reset_options = fsm_noop_action;
+        chap_protocol.start_negotiation = fsm_noop_action;
+        chap_protocol.link_opened = fsm_noop_action;
+        chap_protocol.link_closed = fsm_noop_action;
+        chap_protocol.finish_termination = fsm_noop_action;
+        chap_protocol.build_config_request = build_avetcp_net_buffer;
+        chap_protocol.check_config_request = fsm_noop_check;
+        chap_protocol.check_config_ack = fsm_noop_check;
+        chap_protocol.check_config_nak = fsm_noop_check;
+        chap_protocol.check_config_reject = fsm_noop_check;
         fsm->blocks = connection;
-        fsm->proto = &ppp_chap_authentication_state.proto;
-        fsm->opts = &ppp_chap_authentication_state.options;
+        fsm->proto = &chap_protocol;
+        fsm->opts = &chap_option_values;
         fsm->max_request_attempts = fsm->proto->max_request_attempts;
         fsm->max_peer_attempts = fsm->proto->max_peer_attempts;
         fsm->max_terminate_attempts = fsm->proto->max_terminate_attempts;
@@ -112,7 +112,6 @@ void PP_chap_init(PppProtoBlocks *connection) {
         lobby_timer_add(timer, fsm->proto->timeout);
     }
 }
-#pragma pop
 
 s32 PP_chap_remote(PppProtoBlocks *blocks) {
     blocks->chap.state = PPP_FSM_REQ_SENT;
@@ -197,8 +196,6 @@ void chap_input(PppFsm *self, PppFrame *source) {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
 s32 chap_set_secret(char *source, char *chap_secret, PppFsm *fsm) {
     PppChap *options = fsm->chap;
 
@@ -208,13 +205,12 @@ s32 chap_set_secret(char *source, char *chap_secret, PppFsm *fsm) {
     if (NetStringLength(chap_secret) >= 128) {
         chap_secret[127] = 0;
     }
-    NetCopyString(ppp_chap_authentication_state.peer_id, source);
-    NetCopyString(ppp_chap_authentication_state.secret, chap_secret);
-    options->name = ppp_chap_authentication_state.peer_id;
-    options->secret = ppp_chap_authentication_state.secret;
+    NetCopyString(chap_name_buffer, source);
+    NetCopyString(chap_secret_buffer, chap_secret);
+    options->name = chap_name_buffer;
+    options->secret = chap_secret_buffer;
     return 0;
 }
-#pragma pop
 
 void chap_request_timeout(PppFsm *c) {
     PppFrame *buf;

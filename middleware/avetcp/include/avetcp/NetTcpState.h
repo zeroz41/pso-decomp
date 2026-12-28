@@ -195,7 +195,7 @@ extern "C" {
 extern TcpState tcp_protocol_state;
 
 s16 AT_TCP_Rawsend(TcpTcb *tcb);
-/* NetTcp.c's socket calls behind the TCP API (NetApi.c); tcp_start_send queues a packet for sending on nh.
+/* NetTcpInput.c's socket calls behind the TCP API (NetApi.c); tcp_start_send queues a packet for sending on nh.
  * CodeWarrior: they are K&R definitions, so callers pass promoted ints and each one narrows its handle (and
  * tcp_start_send its urgent flag) on entry; elsewhere these prototypes narrow them at the call. */
 #ifdef __MWERKS__
@@ -215,9 +215,9 @@ s32 abort_tcp_connection(s16 nh);
 void tcp_set_ip_options(s16 nh, void *ip4_opts, void *ip6_opts);
 s16 tcp_start_send(s16 nh, NetPacket *req, TcpCompletion completion, u8 urgent);
 #endif
-/* NetTcp.c: claim a free TCB, else the state-10 one with the smallest timers[3]; returns its index or -0x103. */
+/* NetTcpInput.c: claim a free TCB, else the state-10 one with the smallest timers[3]; gives its index or -0x103. */
 s16 tcp_alloc_tcb(void);
-/* NetTcp.c: account the resent range [first, last) against the retransmit scoreboard (segs[]). */
+/* NetTcpInput.c: account the resent range [first, last) against the retransmit scoreboard (segs[]). */
 void tcp_sack_mark_rexmit(TcpTcb *tp, s32 first, s32 last);
 
 /* SocketProtocolRuntime.c: the TCP send and receive queues. */

@@ -10395,8 +10395,11 @@ NetDispatcher.c:
 	.bss        start:0x805C1C50 end:0x805C1D48
 
 NetTcp.c:
-	.text       start:0x8041A1D8 end:0x8041ED8C
+	.text       start:0x8041A1D8 end:0x8041B974
 	.bss        start:0x805C1D48 end:0x805C1DF0
+
+NetTcpInput.c:
+	.text       start:0x8041B974 end:0x8041ED8C
 
 SocketProtocolRuntime.c:
 	.text       start:0x8041ED8C end:0x80420C5C

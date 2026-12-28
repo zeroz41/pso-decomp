@@ -1703,6 +1703,7 @@ pso/boss/dragon/TObjBoss1MokoHill.cpp
 pso/boss/barbaray/TBoss7DeRolLeC.cpp
 AskDicLookup.cpp
 NetTcp.c
+NetTcpInput.c
 NetFragment.c
 NetIpv6Route.c
 PppFraming.c
