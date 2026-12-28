@@ -118,7 +118,7 @@ GuildCardRecord *get_selected_guild_card_record(void) {
 }
 
 void TWindowSubComCard::set_choice_search_disabled(s32 client_id, s32 disabled) {
-    set_card_window_flags(client_id, disabled << 18, (s32)0xFFFBFFFF);
+    set_saved_option_bits(client_id, disabled << 18, ~SAVED_OPTION_CHOICE_SEARCH_DISABLED);
 }
 
 TWindowSubComCard::TWindowSubComCard(TObject *parent, s32 client) : TObject(parent) {
@@ -704,7 +704,7 @@ void TWindowSubComCard::run_task() {
         if (this->entry_list_window == NULL) {
             this->entry_list_window = this->create_choice_search_window();
         }
-        this->entry_list_window->begin_scroll(148.0f);
+        this->entry_list_window->expand_to_height(148.0f);
         this->entry_list_window->clear_decided();
         this->state = STATE_CHOICE_SEARCH_LIST;
     case STATE_CHOICE_SEARCH_LIST:
@@ -713,7 +713,7 @@ void TWindowSubComCard::run_task() {
             return;
         }
         if (this->entry_list_window->is_decided()) {
-            if (this->entry_list_window->update_selected_entry() == 0) {
+            if (this->entry_list_window->get_selected_entry_id() == 0) {
                 this->state = STATE_SEND_CHOICE_SEARCH;
                 return;
             }
@@ -724,7 +724,7 @@ void TWindowSubComCard::run_task() {
     case STATE_OPEN_CHOICE_SEARCH_OPTION_LIST:
         this->entry_list_window->shrink_to_selected_entry();
         this->com_card_menu = this->create_option_list_window(choice_selections.entries,
-                                                              this->entry_list_window->update_selected_entry());
+                                                              this->entry_list_window->get_selected_entry_id());
         this->state = STATE_CHOICE_SEARCH_OPTION_LIST;
     case STATE_CHOICE_SEARCH_OPTION_LIST:
         if (this->com_card_menu->is_cancelled()) {
@@ -733,7 +733,7 @@ void TWindowSubComCard::run_task() {
         }
         if (this->com_card_menu->is_decided()) {
             this->set_choice_search_option(choice_selections.entries,
-                                           (this->entry_list_window->update_selected_entry()),
+                                           (this->entry_list_window->get_selected_entry_id()),
                                            (this->com_card_menu->get_selected_value()));
             this->state = STATE_OPEN_CHOICE_SEARCH_LIST;
             return;
@@ -813,7 +813,7 @@ void TWindowSubComCard::run_task() {
         if (this->entry_list_window == NULL) {
             this->entry_list_window = this->create_entry_list_window();
         }
-        this->entry_list_window->begin_scroll(148.0f);
+        this->entry_list_window->expand_to_height(148.0f);
         this->entry_list_window->clear_decided();
         this->state = STATE_CHOICE_SETTING_LIST;
     case STATE_CHOICE_SETTING_LIST:
@@ -830,7 +830,7 @@ void TWindowSubComCard::run_task() {
         this->entry_list_window->shrink_to_selected_entry();
         option_record = get_character_save_record(0xFFFF);
         this->com_card_menu = this->create_option_list_window(option_record->choice_search.entries,
-                                                              this->entry_list_window->update_selected_entry());
+                                                              this->entry_list_window->get_selected_entry_id());
         this->state = STATE_CHOICE_SETTING_OPTION_LIST;
     case STATE_CHOICE_SETTING_OPTION_LIST:
         if (this->com_card_menu->is_cancelled()) {
@@ -840,7 +840,7 @@ void TWindowSubComCard::run_task() {
         if (this->com_card_menu->is_decided()) {
             chosen_record = get_character_save_record(0xFFFF);
             this->set_choice_search_option(chosen_record->choice_search.entries,
-                                           (this->entry_list_window->update_selected_entry()),
+                                           (this->entry_list_window->get_selected_entry_id()),
                                            (this->com_card_menu->get_selected_value()));
             this->state = STATE_OPEN_CHOICE_SETTING_LIST;
             return;

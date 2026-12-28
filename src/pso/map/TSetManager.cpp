@@ -1012,7 +1012,7 @@ s32 TObjEnemy::send_entity_set_flags() {
     return 0;
 }
 
-s32 TSetManager::clear_record_flags_b() {
+s32 TSetManager::clear_object_set_row_flags() {
     s32 i;
     s32 j;
     s32 k;
@@ -1031,7 +1031,7 @@ s32 TSetManager::clear_record_flags_b() {
     return 1;
 }
 
-s32 TSetManager::clear_record_flags_a() {
+s32 TSetManager::clear_enemy_set_row_flags() {
     s32 i;
     s32 j;
     s32 k;

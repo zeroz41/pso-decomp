@@ -263,7 +263,7 @@ void TObjEneIllGill::run_task() {
     }
     if (this->target != NULL && (this->target->actorFlags & (ACTOR_FLAG_DEAD | ACTOR_FLAG_HIDDEN))) {
         this->actionTimer = 0;
-        this->actorFlags &= ~0x200000;
+        this->actorFlags &= ~ACTOR_FLAG_ATTACKING;
         this->target = NULL;
     }
     this->update_prev_position();
@@ -540,7 +540,7 @@ void TObjEneIllGill::update_idle() {
         break;
     }
     minimap_render_dot(&this->position, RADAR_ENEMY_COLOR, 1, 0);
-    this->clear_actor_flags(0x200000);
+    this->clear_actor_flags(ACTOR_FLAG_ATTACKING);
 }
 
 void TObjEneIllGill::update_forward_movement() {
@@ -727,7 +727,7 @@ void TObjEneIllGill::run_attack_action() {
         this->clear_charge_hits();
         break;
     }
-    this->actorFlags |= 0x200000;
+    this->actorFlags |= ACTOR_FLAG_ATTACKING;
     this->actorFlags &= ~ACTOR_FLAG_UNTARGETABLE;
 }
 
@@ -766,7 +766,7 @@ void TObjEneIllGill::update_weapon_attack() {
     case WEAPON_ATTACK_PHASE_TURN:
         chase_target = this->target;
         if (chase_target == NULL) {
-            this->actorFlags &= ~0x200000;
+            this->actorFlags &= ~ACTOR_FLAG_ATTACKING;
             this->actionTimer = 0;
         } else {
             Vec v = chase_target->body_center;
@@ -894,7 +894,7 @@ void TObjEneIllGill::update_weapon_attack() {
         apply_actor_gravity((s32 *)0, 0.0f);
         this->actionTimer = (this->actionTimer - 1);
         if (this->actionTimer < 0) {
-            this->actorFlags &= ~0x200000;
+            this->actorFlags &= ~ACTOR_FLAG_ATTACKING;
             this->actionTimer = 0;
         }
         break;
@@ -951,7 +951,7 @@ void TObjEneIllGill::run_hit_reaction() {
         this->free_resources();
     }
     this->actorFlags &= ~ACTOR_FLAG_UNTARGETABLE;
-    this->actorFlags &= ~0x200000;
+    this->actorFlags &= ~ACTOR_FLAG_ATTACKING;
 }
 
 void TObjEneIllGill::update_damage_recovery() {
@@ -1090,7 +1090,7 @@ void TObjEneIllGill::update_shadow_attack() {
     switch (this->phase) {
     case SHADOW_ATTACK_PHASE_TURN:
         if (this->target == NULL) {
-            this->actorFlags &= ~0x00200000;
+            this->actorFlags &= ~ACTOR_FLAG_ATTACKING;
             this->actionTimer = 0;
         } else {
             Vec v;
@@ -1156,7 +1156,7 @@ void TObjEneIllGill::update_shadow_attack() {
         apply_actor_gravity((s32 *)0, 0.0f);
         this->actionTimer -= 1;
         if (this->actionTimer < 0) {
-            this->actorFlags &= ~0x00200000;
+            this->actorFlags &= ~ACTOR_FLAG_ATTACKING;
             this->actionTimer = 0;
             this->free_resources();
         }
@@ -1373,7 +1373,7 @@ void TObjEneIllGill::update_charge_attack() {
         apply_actor_gravity(0, 0.0f);
         this->actionTimer--;
         if (this->actionTimer < 0) {
-            this->clear_actor_flags(0x200000);
+            this->clear_actor_flags(ACTOR_FLAG_ATTACKING);
             this->actionTimer = 0;
             this->targetId = NO_ENTITY_ID;
             this->target = NULL;

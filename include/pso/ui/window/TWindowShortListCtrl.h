@@ -32,7 +32,7 @@ struct TWindowShortListCtrl : public TObject {
     void cycle_list_page();
     void enter_page_first_state();
     virtual void run_task();
-    // Short list shown (0..3; saved in the card window flags bits 16-17); cycle_list_page steps it.
+    // Short list shown (0..3; saved in the saved options bits 16-17); cycle_list_page steps it.
     s8 page;
     // run_task state; enter_page_first_state sets the first state of the page (the OPEN_* states).
     u8 state;

@@ -274,7 +274,7 @@ void TShopArmorListWindow::open_menu_window() {
         this->choice_menu->add_text_entry(get_shop_text(SHOP_TEXT_BUY_CANCEL), 6, 1);
         choice_menu->calc_window_size();
         this->choice_menu->align_menu_entry_positions();
-        choice_menu->set_ready_flag();
+        choice_menu->disable_cursor_wrap();
         scale = get_scale();
         choice_menu->set_position_xy(get_scale(), scale);
     }

@@ -321,8 +321,8 @@ s32 load_area_object_set(s32 floor, s32 area, s32 terrain, s32 entities) {
     return 1;
 }
 
-int clear_set_record_flags_b() {
-    return TSetManager::clear_record_flags_b();
+int clear_all_object_set_row_flags() {
+    return TSetManager::clear_object_set_row_flags();
 }
 
 s32 load_area_enemy_set(s32 floor, s32 area, s32 terrain, s32 entities) {
@@ -378,8 +378,8 @@ s32 load_area_enemy_set(s32 floor, s32 area, s32 terrain, s32 entities) {
     return 1;
 }
 
-int clear_set_record_flags_a() {
-    return TSetManager::clear_record_flags_a();
+int clear_all_enemy_set_row_flags() {
+    return TSetManager::clear_enemy_set_row_flags();
 }
 
 void assign_object_ids(FloorObjectSetRow *rows, s32 count, s32 area) {
@@ -495,8 +495,8 @@ s32 load_enemy_set_file(s32 idx, const char *filename) {
 }
 
 void init_sub_objects() {
-    clear_set_record_flags_b();
-    clear_set_record_flags_a();
+    clear_all_object_set_row_flags();
+    clear_all_enemy_set_row_flags();
 }
 
 void load_floor_object_set(s32 player) {

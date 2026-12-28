@@ -1967,7 +1967,7 @@ void qst_op_select(void) {
     }
     qst_list_window->calc_window_size();
     qst_list_window->align_menu_entry_positions();
-    qst_list_window->set_ready_flag();
+    qst_list_window->disable_cursor_wrap();
     qst_list_window->set_depth(39000.0f);
     qst_registers[idx].i = 0;
     qst_result_register = idx;

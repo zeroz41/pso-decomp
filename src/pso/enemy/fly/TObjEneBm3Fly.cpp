@@ -322,7 +322,7 @@ void TObjEneBm3Fly::circle_destination(s32 angle) {
     this->destination.z = __fmadds(70.0f, cos_table_lookup(angle), this->destination.z);
 }
 
-void TObjEneBm3Fly::update_collide_flag() {
+void TObjEneBm3Fly::update_shadow_flag() {
     if (this->update_ground_contact() != NULL) {
         this->status_flags |= BM3_FLY_SHADOW;
         return;
@@ -524,7 +524,7 @@ void TObjEneBm3Fly::update_launch_state(s32 msg) {
             this->rotation.y = (s32)(RADIANS_TO_ANGLE * atan2_float(this->moveDir.x, this->moveDir.z));
             break;
         }
-        this->update_collide_flag();
+        this->update_shadow_flag();
         this->prev_position.x = this->body_center.x;
         this->prev_position.z = this->body_center.z;
         this->clamp_flight_height();
@@ -577,7 +577,7 @@ void TObjEneBm3Fly::update_orbit_state(s32 msg) {
         this->flightY = __fmadds(10.0f, sin_table_lookup(this->orbit_angle), this->hover_height);
         this->position.z = __fmadds(radius, cos_table_lookup(a), this->nest_position.z);
         this->rotation.y = a - ANGLE_DEGREES(90);
-        this->update_collide_flag();
+        this->update_shadow_flag();
         this->prev_position.x = this->body_center.x;
         this->prev_position.z = this->body_center.z;
         this->update_body_colliders();
@@ -769,7 +769,7 @@ void TObjEneBm3Fly::execute_action(s32 msg) {
                 this->step = ATTACK_STEP_STRIKE;
                 this->requested_action = 2;
             }
-            this->update_collide_flag();
+            this->update_shadow_flag();
             break;
         case ATTACK_STEP_STRIKE:
             if (is_passing_frame(9.0f)) {
@@ -794,7 +794,7 @@ void TObjEneBm3Fly::execute_action(s32 msg) {
                     this->step = ATTACK_STEP_APPROACH;
                 }
             }
-            this->update_collide_flag();
+            this->update_shadow_flag();
             break;
         }
         this->check_collisions();

@@ -65,7 +65,7 @@ extern const f32 main_menu_help_message_size[2] = { 206.0f, 140.0f };
 #include "pso/ui/window/TWindowCtrl.h"
 
 int get_cursor_position_option(s32 client_id) {
-    return test_card_flag(client_id, 4);
+    return test_saved_option(client_id, SAVED_OPTION_CURSOR_POSITION);
 }
 
 void TWindowMainMenu::on_submenu_closed() {}

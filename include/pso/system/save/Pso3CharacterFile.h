@@ -19,7 +19,7 @@ struct Pso3CharacterSaveRecord {
     s32 creation_seconds;
     u32 magic;
     s32 play_time;
-    s32 card_window_flags;
+    s32 saved_options;
     u32 save_count;
     u8 account[28];
     u8 user_name[16];

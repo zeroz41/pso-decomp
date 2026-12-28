@@ -132,7 +132,7 @@ void TWindowChoiceSetting::shrink_to_selected_entry() {
     }
 }
 
-void TWindowChoiceSetting::begin_scroll(f32 height) {
+void TWindowChoiceSetting::expand_to_height(f32 height) {
     u16 flags = choice_flags;
     if (flags & 1) {
         choice_flags = flags & 0xFFFE;

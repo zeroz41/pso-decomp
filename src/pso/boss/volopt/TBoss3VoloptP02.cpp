@@ -1703,7 +1703,7 @@ void TBoss3VoloptP02::distribute_part_damage() {
     s32 i;
     s32 dmg;
     u32 mask;
-    actorFlags &= ~0x200000;
+    actorFlags &= ~ACTOR_FLAG_ATTACKING;
     flags = behavior_flags;
     if (flags & BEHAVIOR_FLAG_HAS_PART_HP) {
         n = 0;

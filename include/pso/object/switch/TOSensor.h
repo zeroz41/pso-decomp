@@ -12,7 +12,7 @@ public:
     TOSensor(TObject *parent);
     virtual ~TOSensor();
     virtual void render();
-    // mode 1: any player carrying status flag 0x400000 in range; mode 2:
+    // mode 1: the local player in range while carrying ACTOR_FLAG_CASTING; mode 2:
     // the local player in range while it holds the window focus.
     virtual s32 is_confirm_pressed();
     virtual void update_switch_on();

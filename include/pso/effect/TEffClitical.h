@@ -16,8 +16,13 @@ public:
     static f32 alpha_approach_step;
     static const char *class_name;
 
+    enum phase_id {
+        PHASE_SPAWN_PARTICLES = 0, // the first frame: the four burst particles
+        PHASE_FADE = 1,
+    };
+
     s32 frame; // frame of the ring texture, 0..6
-    s32 phase; // 0 until the burst particles are spawned
+    s32 phase; // phase_id
 };
 
 LAYOUT_ASSERT(TEffCliticalSize, sizeof(TEffClitical) == 0x78);

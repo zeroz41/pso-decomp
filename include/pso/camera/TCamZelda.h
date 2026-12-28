@@ -27,6 +27,12 @@ enum follow_camera_flag {
 // eye_offset behind it, turned by yaw, and looks at target_offset in front of it.
 class TCamZelda : public TCamera {
 public:
+    // TCamera::state in run_task.
+    enum state_id {
+        STATE_START = 0, // the first frame: target and yaw are taken from the actor
+        STATE_FOLLOW = 1,
+    };
+
     // What update_follow_motion_state does with the camera (motion_state).
     enum motion_state_id {
         MOTION_STATE_STILL,
@@ -105,7 +111,7 @@ void request_follow_camera_recenter();
 void end_conversation_camera();
 void begin_conversation_camera();
 // The pad button that turns the follow camera back behind client_id's player; which of
-// the two depends on that player's card flag 2.
+// the two depends on that player's button config option.
 s32 get_camera_reset_button(s32 client_id);
 
 // client_id value that addresses the follow camera of every split-screen view.

@@ -311,7 +311,7 @@ void TShopGetItemWindow::handle_withdraw_list_input() {
                 return;
             }
             confirm_menu = create_yes_no_window(get_window_layout_position(43), player->get_entity_id(), NULL, NULL);
-            confirm_menu->set_ready_flag();
+            confirm_menu->disable_cursor_wrap();
             scale = get_scale();
             ((TWindowAddition *)confirm_menu)->set_position_xy(get_scale(), scale);
             set_state(SHOP_GET_ITEM_CONFIRM);
@@ -325,7 +325,7 @@ void TShopGetItemWindow::update_input_number() {
     if (w != NULL && w->is_confirmed()) {
         if (confirm_menu == NULL) {
             confirm_menu = create_yes_no_window(get_window_layout_position(43), player->get_entity_id(), NULL, NULL);
-            confirm_menu->set_ready_flag();
+            confirm_menu->disable_cursor_wrap();
             ((TWindowAddition *)confirm_menu)->set_position_xy(get_scale(), get_scale());
         }
         withdraw_count = number_input->get_value();

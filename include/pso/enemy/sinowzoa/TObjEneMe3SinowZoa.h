@@ -150,8 +150,8 @@ struct TObjEneMe3SinowZoa : public TObjEneDD_ST {
     virtual s32 is_target_in_range();
     virtual void select_next_attack_state();
     virtual void update_player_state_default();
-    virtual s32 begin_fade_draw();
-    virtual s32 end_fade_draw();
+    virtual s32 begin_fade_render();
+    virtual s32 end_fade_render();
     virtual void on_target_lost();
     virtual void apply_effect_pair();
     // MODE_RESET (the ctor enters it, state_vanish ends in it): back at home_position, intangible,
@@ -220,8 +220,6 @@ struct TObjEneMe3SinowZoa : public TObjEneDD_ST {
     // Ground effects on motion frames 12 and 28 (state_chase_target, state_sword).
     void spawn_footstep_effects();
     void spawn_ground_effect_on_frame_23();
-    // Turns toward destination from the raised body center; returns the turn step.
-    // Moves toward a reachable destination, else turns toward it (diff gets the direction).
     void state_cast_barta(s32 mode);
     void state_stealth_off(s32 mode);
     void state_stealth_on(s32 mode);

@@ -132,8 +132,8 @@ struct TObjEneMe3Stelth : public TObjEneDD_ST {
     virtual s32 check_target_in_range();
     virtual void select_next_attack_state();
     virtual void update_player_state_default();
-    virtual s32 apply_fade_if_flag_4();
-    virtual s32 end_fade_draw();
+    virtual s32 begin_fade_render();
+    virtual s32 end_fade_render();
     virtual void on_target_lost();
     virtual void apply_effect_pair();
     // MODE_RESET (the ctor enters it, state_vanish ends in it): back at home_position, intangible,

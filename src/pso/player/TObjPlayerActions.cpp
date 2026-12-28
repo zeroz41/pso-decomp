@@ -1861,7 +1861,7 @@ void TObjPlayer::enter_technique_cast() {
             target_heading = calc_angle_to(get_position_ptr(), photon_blast_aim.get_position());
         }
     }
-    set_actor_flags(0x400000);
+    set_actor_flags(ACTOR_FLAG_CASTING);
     clear_velocity();
     phase = TECHNIQUE_CAST_PHASE_START;
     if (is_remotely_controlled()) {
@@ -1935,7 +1935,7 @@ void TObjPlayer::update_technique_cast() {
 void TObjPlayer::exit_technique_cast() {
     this->motion_flags &= ~MOTION_PAUSED;
     clear_state_flags(STATE_FLAG_CHARGING);
-    clear_actor_flags(0x400000);
+    clear_actor_flags(ACTOR_FLAG_CASTING);
     resume_motion();
     if (lock_on_cursor != NULL) {
         lock_on_cursor->target_part.actor_id = NO_ENTITY_ID;
@@ -2253,7 +2253,7 @@ void TObjPlayer::enter_photon_blast_action() {
     } else {
         this->target_heading = calc_angle_to(this->get_position_ptr(), photon_blast_aim.get_position());
     }
-    this->set_actor_flags(0x400000);
+    this->set_actor_flags(ACTOR_FLAG_CASTING);
     clear_velocity();
     if (this->is_remotely_controlled()) {
         this->play_sound_if_on_floor(0x22824);
@@ -2317,7 +2317,7 @@ void TObjPlayer::exit_photon_blast_action() {
     TLockOnCursor *lock_on_cursor;
     this->motion_flags &= ~MOTION_PAUSED;
     this->clear_state_flags(STATE_FLAG_CHARGING);
-    this->clear_actor_flags(0x400000);
+    this->clear_actor_flags(ACTOR_FLAG_CASTING);
     lock_on_cursor = this->lock_on_cursor;
     if (lock_on_cursor != NULL) {
         lock_on_cursor->target_part.actor_id = NO_ENTITY_ID;

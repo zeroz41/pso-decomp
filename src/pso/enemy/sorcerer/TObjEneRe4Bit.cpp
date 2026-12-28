@@ -146,7 +146,7 @@ void TObjEneRe4Bit::init() {
     homing_velocity.x = 0.0f;
     homing_velocity.y = 0.0f;
     homing_velocity.z = 0.0f;
-    cast_state = 0;
+    cast_state = CAST_STATE_NONE;
     state_step = 0;
     pad_40c = 0;
     hide();
@@ -182,7 +182,7 @@ void TObjEneRe4Bit::run_death_reaction() {
     if (m != MODE_DEATH) {
         if (m == MODE_RAISE) {
             transition_enemy_state(MODE_DEATH);
-            cast_state = 3;
+            cast_state = CAST_STATE_KILLED;
             return;
         }
         transition_enemy_state(MODE_DEATH);
@@ -241,7 +241,7 @@ s32 TObjEneRe4Bit::can_cast() {
     return (m != MODE_DAMAGE) && (m != MODE_DEATH);
 }
 
-s32 TObjEneRe4Bit::get_state() {
+s32 TObjEneRe4Bit::get_cast_state() {
     return cast_state;
 }
 
@@ -409,7 +409,7 @@ void TObjEneRe4Bit::update_raise_state(s32 reason) {
         this->set_next_mode(MODE_LOWER);
         this->behavior_flags |= 0x1000;
         this->state_step = RAISE_STEP_RISE;
-        this->cast_state = 1;
+        this->cast_state = CAST_STATE_RISING;
         this->texture_index = this->technique_texture;
         return;
     case ENEMY_STATE_DECIDE:
@@ -428,7 +428,7 @@ void TObjEneRe4Bit::update_raise_state(s32 reason) {
             if (this->lift_height > 20.0f) {
                 this->lift_height = 20.0f;
                 this->state_step = RAISE_STEP_HOLD;
-                this->cast_state = 2;
+                this->cast_state = CAST_STATE_RAISED;
             }
             this->rotation.y += 0x1800;
             break;
@@ -437,7 +437,7 @@ void TObjEneRe4Bit::update_raise_state(s32 reason) {
         this->update_position_flag();
         return;
     case ENEMY_STATE_LEAVE:
-        this->cast_state = 0;
+        this->cast_state = CAST_STATE_NONE;
         break;
     }
 }

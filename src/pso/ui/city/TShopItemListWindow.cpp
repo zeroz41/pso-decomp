@@ -283,7 +283,7 @@ void TShopItemListWindow::prepare_tool_purchase() {
         confirm_menu->add_text_entry(get_shop_text(SHOP_TEXT_BUY_CANCEL), 6, 1);
         confirm_menu->calc_window_size();
         confirm_menu->align_menu_entry_positions();
-        confirm_menu->set_ready_flag();
+        confirm_menu->disable_cursor_wrap();
         f32 scale = get_scale();
         confirm_menu->set_position_xy(get_scale(), scale);
         purchase_count = 1;
@@ -306,7 +306,7 @@ void TShopItemListWindow::handle_amount_confirm() {
                 confirm_menu->add_text_entry(get_shop_text(SHOP_TEXT_BUY_CANCEL), 6, 1);
                 confirm_menu->calc_window_size();
                 confirm_menu->align_menu_entry_positions();
-                confirm_menu->set_ready_flag();
+                confirm_menu->disable_cursor_wrap();
                 f32 scale = get_scale();
                 confirm_menu->set_position_xy(get_scale(), scale);
             }

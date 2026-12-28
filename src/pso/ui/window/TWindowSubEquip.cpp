@@ -79,7 +79,7 @@ void TWindowSubEquip::run_task() {
         this->shown_kind_item_id = -1;
         equip_list->refresh_equipment_list();
         this->equip_list->clear_decided();
-        equip_list->start_scroll(188.0f);
+        equip_list->expand_to_height(188.0f);
         this->state = STATE_EQUIP_LIST;
     case STATE_EQUIP_LIST:
         update();

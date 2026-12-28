@@ -61,8 +61,8 @@ struct TObjEneRe2Flower : public TObjEneDD_ST {
     void notify_bomb_hit();
     void start_hit_cooldown();
     s32 check_hit_flag();
-    void clear_child_flags();
-    void set_child_flags();
+    void disable_collision_body();
+    void enable_collision_body();
     TObjPlayer *find_target_in_range();
     static void destroy_instance();
     static TObjEnemy *create(EnemyPlacement *set_data);

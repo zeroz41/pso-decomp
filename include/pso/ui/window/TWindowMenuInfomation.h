@@ -38,7 +38,7 @@ public:
     }
 
     void set_cursor_ignores_main_stick();
-    s32 update_selected_entry();
+    s32 get_selected_entry_id();
     char *find_entry_value_by_id(s32 key);
     void mark_entry_by_id(s32 entry_id);
     void disable_entry_by_id(s32 id);

@@ -81,7 +81,7 @@ s16 TWindowMenu::get_cursor_pos() {
 }
 
 void TWindowShortListCtrl::set_saved_page(s32 client_id, s32 page) {
-    ::set_card_window_flags(client_id, page << 16, (s32)0xFFFCFFFF);
+    ::set_saved_option_bits(client_id, page << 16, ~SAVED_OPTION_SHORT_LIST_PAGE_MASK);
 }
 
 TWindowShortListCtrl::TWindowShortListCtrl(TObject *parent, s32 client_id) : TObject(parent) {

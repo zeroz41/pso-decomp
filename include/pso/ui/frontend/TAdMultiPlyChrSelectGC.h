@@ -140,6 +140,13 @@ struct TAdMultiPlyChrSelectGC : public TObject {
         GUIDE_READY = 2,               // the cursor's own guide text
     };
 
+    // select_mode: who moves a cursor on the player plates (TAdChrSelPlyPlateGC::set_select_mode).
+    enum select_mode_id {
+        SELECT_MODE_PLATES = 0, // every ready player picks a slot (handle_dpad_input)
+        SELECT_MODE_SLOT_B =
+            1, // open_windows .. update_close_slot_b_window: the captured player alone (update_option_cursor)
+    };
+
     static const char *name;
     static TAdMultiPlyChrSelectGC *instance;
     static s32 captured_active_player;

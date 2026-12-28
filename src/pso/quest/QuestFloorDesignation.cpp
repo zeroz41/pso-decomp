@@ -233,8 +233,8 @@ void populate_quest_floor_sets(void) {
             break;
         }
     }
-    clear_set_record_flags_b();
-    clear_set_record_flags_a();
+    clear_all_object_set_row_flags();
+    clear_all_enemy_set_row_flags();
     free_map_set_file();
 }
 
@@ -287,11 +287,11 @@ void set_quest_floor_designation_ex(s16 mode, s32 floor, s32 area, s32 layout, s
 void load_quest_floor_data(u8 *quest) {
     quest_dat_buffer = quest;
     load_quest_object_sets_of_quest_floors();
-    clear_set_record_flags_b();
+    clear_all_object_set_row_flags();
     init_item_drop_rng();
     init_floor_encounter_sections();
     free_challenge_event_shuffle();
-    clear_set_record_flags_a();
+    clear_all_enemy_set_row_flags();
     init_set_drop_ids();
     floor_set_flags = 1;
     quest_dat_buffer = NULL;

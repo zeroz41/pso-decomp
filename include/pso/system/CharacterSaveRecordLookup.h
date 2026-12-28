@@ -43,9 +43,9 @@ struct CharacterSaveRecord {
     u32 magic;            // 0xA205B064 once the slot holds a character
     // Seconds played; update_elapsed_time adds the time since the character was selected.
     s32 play_time;
-    s32 card_window_flags; // test_card_flag/set_card_window_flags
-    u32 save_count;        // raised before every save; the copy with the higher count is newer
-    u8 account[28];        // the account's entry, copied in when the character is created
+    s32 saved_options; // saved_option_id; test_saved_option/set_saved_option_bits
+    u32 save_count;    // raised before every save; the copy with the higher count is newer
+    u8 account[28];    // the account's entry, copied in when the character is created
     u8 user_name[16];
     // The story flags of each difficulty; save_quest_story_flags and load_quest_story_flags copy
     // quest_story_flags_by_difficulty to and from here.

@@ -84,7 +84,7 @@ void TWindowMakeTeam::run_task() {
             this->flags |= 2;
             this->state = STATE_DONE;
         } else if (m_menu->is_decided()) {
-            open_entry(m_menu->update_selected_entry());
+            open_entry(m_menu->get_selected_entry_id());
         }
         break;
     case STATE_OPEN_TEAM_NAME_KEYBOARD: {

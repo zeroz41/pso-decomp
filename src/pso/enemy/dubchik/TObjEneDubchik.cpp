@@ -587,7 +587,7 @@ void TObjEneDubchik::update_knockback() {
             play_sound_effect(remap_sound_for_area(0x4003A806), &position, 0, 0);
             knockback_timer = get_int_parameter(2);
         }
-        actorFlags &= ~0x200000;
+        actorFlags &= ~ACTOR_FLAG_ATTACKING;
         break;
     case KNOCKBACK_STEP_SLIDE:
         advance_animation();
@@ -651,7 +651,7 @@ void TObjEneDubchik::update_fall_apart() {
     }
     switch ((s32)state) {
     case STATE_ENTER:
-        actorFlags &= ~0x200000;
+        actorFlags &= ~ACTOR_FLAG_ATTACKING;
         behavior_flags &= ~0x800000;
         set_invuln_flags();
         requested_action = 4;
@@ -782,7 +782,7 @@ void TObjEneDubchik::update_scratch() {
             a = 12;
         }
         requested_action = a;
-        actorFlags |= 0x200000;
+        actorFlags |= ACTOR_FLAG_ATTACKING;
         saver->clear_segments();
         state = STATE_RUN;
     }
@@ -837,7 +837,7 @@ void TObjEneDubchik::update_scratch() {
         }
         break;
     case STATE_LEAVE:
-        actorFlags &= ~0x200000;
+        actorFlags &= ~ACTOR_FLAG_ATTACKING;
         break;
     }
 }

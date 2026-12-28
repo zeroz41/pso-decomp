@@ -936,7 +936,7 @@ void TAdMultiPlyChrSelectGC::update_open_slot_b_window_for_return() {
 
 void TAdMultiPlyChrSelectGC::open_windows() {
     game_start->destroy_windows();
-    player_plate->set_select_mode(1);
+    player_plate->set_select_mode(SELECT_MODE_SLOT_B);
     player_preview->set_layout_mode(CHR_SEL_PLAYER_LAYOUT_ENTRY_CENTER);
     this->a_slot = get_or_create_slot_window(this, CHR_SEL_A_SLOT_MODE_PLATE_B);
     this->b_slot = TAdChrSelBSlotGC::create(this);
@@ -978,7 +978,7 @@ void TAdMultiPlyChrSelectGC::update_close_slot_b_window() {
     }
     this->move_requested = 0;
     this->a_slot = get_or_create_slot_window(this, CHR_SEL_A_SLOT_MODE_PLATES_A_AND_B);
-    player_plate->set_select_mode(0);
+    player_plate->set_select_mode(SELECT_MODE_PLATES);
     player_plate->set_state_ready();
     if (!game_start->is_active() && (count_selected_slots() > 1) && is_multiplayer_character_slot_selected(0)) {
         ready_count = count_ready();

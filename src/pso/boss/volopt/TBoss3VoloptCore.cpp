@@ -334,7 +334,7 @@ void TBoss3VoloptCore::update_grabbed_state() {
         if (test_actor_flags(ACTOR_FLAG_HIDDEN)) {
             behavior_flags |= 0x40000;
         }
-        clear_actor_flags(0x02200200);
+        clear_actor_flags(ACTOR_FLAG_HIT | ACTOR_FLAG_ATTACKING | ACTOR_FLAG_HIDDEN);
         referenceHp = hp;
         this->requested_action = 3;
         play_sound_effect(0x4003A81F, NULL, 0, 0);

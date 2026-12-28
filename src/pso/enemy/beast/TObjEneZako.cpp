@@ -351,7 +351,7 @@ void TObjEneZako::beast_idle_update() {
     }
     refresh_collision_body_centers(this);
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
-    clear_actor_flags(0x04240000);
+    clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_ATTACKING | ACTOR_FLAG_INVULNERABLE);
     clear_collision_body_flags(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
 }
 
@@ -482,7 +482,7 @@ void TObjEneZako::beast_update_approach() {
     }
     update_collisions();
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
-    clear_actor_flags(0x200000);
+    clear_actor_flags(ACTOR_FLAG_ATTACKING);
 }
 
 void TObjEneZako::beast_update_group_chase() {
@@ -570,7 +570,7 @@ void TObjEneZako::run_attack_action() {
         } else {
             requested_action = 4;
         }
-        set_actor_flags(0x200000);
+        set_actor_flags(ACTOR_FLAG_ATTACKING);
         clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
         clear_collision_body_flags(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
         break;
@@ -612,7 +612,7 @@ void TObjEneZako::beast_update_attack() {
     case ATTACK_PHASE_REST:
         timer--;
         if (timer < 0) {
-            clear_actor_flags(0x200000);
+            clear_actor_flags(ACTOR_FLAG_ATTACKING);
             timer = 0;
             select_post_attack_mode();
         }
@@ -635,7 +635,7 @@ void TObjEneZako::run_hit_reaction() {
         mode = MODE_HURT;
         requested_action = 6;
     }
-    clear_actor_flags(0x240000);
+    clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_ATTACKING);
 }
 
 void TObjEneZako::beast_update_hurt() {

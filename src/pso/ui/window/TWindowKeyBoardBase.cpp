@@ -53,19 +53,19 @@ u16 soft_keyboard_conversion_exclusions[20] = {
 };
 
 int test_keyboard_japanese_input_flag(s32 client) {
-    return test_card_flag(client, 16);
+    return test_saved_option(client, SAVED_OPTION_KEYBOARD_JAPANESE_INPUT);
 }
 
 int test_keyboard_full_width_alnum_flag(s32 client) {
-    return test_card_flag(client, 32);
+    return test_saved_option(client, SAVED_OPTION_KEYBOARD_FULL_WIDTH_ALNUM);
 }
 
 int test_keyboard_romaji_flag(s32 client) {
-    return test_card_flag(client, 64);
+    return test_saved_option(client, SAVED_OPTION_KEYBOARD_ROMAJI);
 }
 
 int test_keyboard_katakana_flag(s32 client) {
-    return test_card_flag(client, 128);
+    return test_saved_option(client, SAVED_OPTION_KEYBOARD_KATAKANA);
 }
 
 int TWindowKeyBoardBase::is_state_flag_8_set() {

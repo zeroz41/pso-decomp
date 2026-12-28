@@ -412,7 +412,7 @@ void TPlayerBattleCtrl4P::update_rematch_menu() {
             menu_window->add_text_entry(message_table[3], 6, BATTLE_REMATCH_EXIT);
             menu_window->calc_window_size();
             menu_window->align_menu_entry_positions();
-            menu_window->set_ready_flag();
+            menu_window->disable_cursor_wrap();
         }
         if (menu_window != NULL) {
             if (menu_window->is_decided()) {

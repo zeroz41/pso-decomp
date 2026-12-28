@@ -4,7 +4,7 @@
 #include "pso/ui/font/TFontSmallHelp.h"
 
 // What build_status_text writes for a player (get_player_status_text_mode: bits 13-15 of the character save record's
-// card window flags; advance_player_status_text_mode steps through them).
+// saved options; advance_player_status_text_mode steps through them).
 enum player_status_text_mode {
     PLAYER_STATUS_TEXT_NAME = 0,
     PLAYER_STATUS_TEXT_NAME_AND_LEVEL = 1,

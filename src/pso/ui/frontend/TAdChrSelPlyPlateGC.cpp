@@ -114,7 +114,7 @@ TAdChrSelPlyPlateGC::TAdChrSelPlyPlateGC(TObject *parent, vec2f *pos) : TObject(
     m_name = name;
     chr_sel_plate_texlist = get_player_tex_texture_list();
     chr_sel_plate_cursor_texture_list = get_cursor_texture_list();
-    TAdMultiPlyChrSelectGC::select_mode = 0;
+    TAdMultiPlyChrSelectGC::select_mode = TAdMultiPlyChrSelectGC::SELECT_MODE_PLATES;
     copy_vec2(&this->pos, pos);
     frame_counter = -1;
     captured_card_index = 0;
@@ -157,9 +157,9 @@ void TAdChrSelPlyPlateGC::run_task() {
         ready_count < TAdMultiPlyChrSelectGC::count_ready()) {
         multi_ply_chr_select_active_player = find_active_slot();
         switch (TAdMultiPlyChrSelectGC::select_mode) {
-        case 1:
+        case TAdMultiPlyChrSelectGC::SELECT_MODE_SLOT_B:
             break;
-        case 0: {
+        case TAdMultiPlyChrSelectGC::SELECT_MODE_PLATES: {
             u32 buf[2];
             find_first_open_cell(buf);
             cursor_col = buf[1] - 1;
@@ -175,7 +175,7 @@ void TAdChrSelPlyPlateGC::run_task() {
     }
     if (accepting_input != 0) {
         switch (TAdMultiPlyChrSelectGC::select_mode) {
-        case 0:
+        case TAdMultiPlyChrSelectGC::SELECT_MODE_PLATES:
             handle_dpad_input();
             if (TAdMultiPlyChrSelectGC::get_clamped_cursor() == 3 && is_multiplayer_character_slot_selected(3)) {
                 s32 n = TAdMultiPlyChrSelectGC::count_ready();
@@ -184,7 +184,7 @@ void TAdChrSelPlyPlateGC::run_task() {
                 }
             }
             break;
-        case 1:
+        case TAdMultiPlyChrSelectGC::SELECT_MODE_SLOT_B:
             update_option_cursor();
             break;
         }
@@ -411,9 +411,9 @@ s32 get_status_window_port() {
         return 0;
     }
     switch ((s32)TAdMultiPlyChrSelectGC::select_mode) {
-    case 0:
+    case TAdMultiPlyChrSelectGC::SELECT_MODE_PLATES:
         return active_player;
-    case 1:
+    case TAdMultiPlyChrSelectGC::SELECT_MODE_SLOT_B:
         return (s32)TAdMultiPlyChrSelectGC::captured_active_player;
     default:
         return 0;
@@ -764,10 +764,10 @@ void TAdChrSelPlyPlateGC::render() {
     if (TMainTask::get_render_pass() != 1) {
         draw_selection_cursors();
         switch ((s32)TAdMultiPlyChrSelectGC::select_mode) {
-        case 0:
+        case TAdMultiPlyChrSelectGC::SELECT_MODE_PLATES:
             draw_slot_tags();
             return;
-        case 1:
+        case TAdMultiPlyChrSelectGC::SELECT_MODE_SLOT_B:
             draw_slot_tags_shifted();
             break;
         }
@@ -779,14 +779,14 @@ void TAdChrSelPlyPlateGC::draw_selection_cursors() {
     u32 j;
     s32 n;
     s32 m;
-    if (TAdMultiPlyChrSelectGC::select_mode == 0) {
+    if (TAdMultiPlyChrSelectGC::select_mode == TAdMultiPlyChrSelectGC::SELECT_MODE_PLATES) {
         n = TAdMultiPlyChrSelectGC::count_ready();
         m = TAdMultiPlyChrSelectGC::count_selected_slots();
         if (m == n) {
             return;
         }
     }
-    if (TAdMultiPlyChrSelectGC::select_mode == 1) {
+    if (TAdMultiPlyChrSelectGC::select_mode == TAdMultiPlyChrSelectGC::SELECT_MODE_SLOT_B) {
         TAdMultiPlyChrSelectGC::get_instance();
         if (TAdMultiPlyChrSelectGC::get_instance()->get_current_state() <
             TAdMultiPlyChrSelectGC::STATE_ADD_SLOT_B_POSITIONS) {

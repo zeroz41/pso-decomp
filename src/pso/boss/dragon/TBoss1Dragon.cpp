@@ -401,7 +401,7 @@ void TFadeBase::set_speed(f32 v) {
 }
 
 s32 TWindowKeyBoardHard::get_button_config_option(s32 client_id) {
-    return test_card_flag(client_id, 2);
+    return test_saved_option(client_id, SAVED_OPTION_BUTTON_CONFIG);
 }
 
 s32 get_palette_button(s32 client_id) {

@@ -292,7 +292,7 @@ void TBoss3VoloptP01::update_hit() {
 
     switch (state) {
     case STATE_ENTER:
-        actorFlags &= ~0x00200200;
+        actorFlags &= ~(ACTOR_FLAG_HIT | ACTOR_FLAG_ATTACKING);
         referenceHp = hp;
         if (is_primary != 0) {
             volopt_breakup_flag = 1;

@@ -26,7 +26,7 @@ struct TWindowMenu : public TWindowAddition {
     void calc_window_size();
     void update_layout_height(f32 width);
     void calc_layout_height(f32 width);
-    void set_ready_flag();
+    void disable_cursor_wrap();
     void clear_transition_flag();
     void open();
     void set_loss_flag();
@@ -54,7 +54,7 @@ struct TWindowMenu : public TWindowAddition {
     s32 add_text_entry(const char *text, s32 flags, s32 id, s32 color);
     s32 add_text_entry(const char *text, s32 flags, s32 id);
     virtual void render();
-    // Flag bits: 1 ready (set_ready_flag), 2 decided, 4 cancelled, 8 no cancel, 0x200 loss, 0x400 silent cancel.
+    // Flag bits: 1 no cursor wrap (disable_cursor_wrap), 2 decided, 4 cancelled, 8 no cancel, 0x200 loss, 0x400 silent cancel.
     u16 menu_flags;
     s16 entry_count;
     s16 row_cursor;
@@ -68,7 +68,7 @@ struct TWindowMenu : public TWindowAddition {
     WindowHeading *heading;      // type-1 heading made by create_titled_window_menu
     void set_active_flag();
     void confirm_selection();
-    void select_next_item();
+    void move_cursor_next();
     void move_cursor_prev();
     virtual void run_task();
 

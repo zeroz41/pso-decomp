@@ -6705,8 +6705,8 @@ force_active:
   - is_entry_valid__13CharacterFileFi
   - is_entry_valid__Fl
   - is_far_from_origin__10TBoss6MineFv
-  - is_field88_zero__15TObjCityMapWarpFv
-  - is_field88_zero__15TObjLaboMapWarpFv
+  - is_model_type_zero__15TObjCityMapWarpFv
+  - is_model_type_zero__15TObjLaboMapWarpFv
   - is_swaying_negative_x__15TObjBoss2TunnelFv
   - is_active__14ShortMailEntryFv
   - buttons_enabled__16PlayerPadBindingFv
@@ -9985,7 +9985,7 @@ force_active:
   - select_melee_contact_body__19TContainerAncient01FP10TObjActionf
   - select_models__18TObjLazerFenceNormFv
   - select_next__26TWindowSubQuestBoardSelectFv
-  - select_next_item__11TWindowMenuFv
+  - move_cursor_next__11TWindowMenuFv
   - select_path_waypoint__10TNpcPlayerFv
   - select_phase1_attack__12TBoss3VoloptFv
   - select_phase2_attack__12TBoss3VoloptFv
@@ -11228,7 +11228,7 @@ force_active:
   - update_closing__15TODoorVS2Door01Fv
   - update_closing__17TOBarrierEnergy01Fv
   - update_collapse_and_destroy__12TObjEneSaverFv
-  - update_collide_flag__13TObjEneBm3FlyFv
+  - update_shadow_flag__13TObjEneBm3FlyFv
   - update_collider_from_table__13TBoss5GryphonFv
   - update_collision__22TObjBoss7TunnelSegmentFv
   - update_collision_center__14TObjEneBm5WolfFv

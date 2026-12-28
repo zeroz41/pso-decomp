@@ -80,7 +80,7 @@ int TWindowMenuIconLine::is_decided() {
     return (this->state_flags & STATE_FLAG_DECIDED) != 0;
 }
 
-void TWindowMenu::set_ready_flag() {
+void TWindowMenu::disable_cursor_wrap() {
     menu_flags |= 0x1;
 }
 
@@ -310,7 +310,7 @@ void bswap_player_data(PlayerSyncRecord *record) {
 }
 
 s32 is_choice_search_disabled(s32 client_id) {
-    return test_card_flag(client_id, 0x40000);
+    return test_saved_option(client_id, SAVED_OPTION_CHOICE_SEARCH_DISABLED);
 }
 
 void GameStateSyncScratch::bswap() {

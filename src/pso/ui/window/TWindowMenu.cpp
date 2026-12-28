@@ -125,7 +125,7 @@ void TWindowMenu::run_task() {
             }
             if (test_buttons_press_or_repeat_with_cstick(input, BUTTON_DOWN, 6, 1) ||
                 test_keyboard_press_or_repeat(BUTTON_DOWN)) {
-                select_next_item();
+                move_cursor_next();
             }
         } else {
             pad = &controller_input_state.controllers[player_idx];
@@ -135,7 +135,7 @@ void TWindowMenu::run_task() {
             }
             if (test_buttons_press_or_repeat_with_sticks(pad, BUTTON_DOWN, 6, 1) ||
                 test_keyboard_press_or_repeat(BUTTON_DOWN)) {
-                select_next_item();
+                move_cursor_next();
             }
         }
         context = &controller_input_state.controllers[player_idx];
@@ -246,7 +246,7 @@ TWindowMenu *create_yes_no_window(const NJS_POINT2 *position, s32 id, const char
         window_menu->update_layout_height(104.0f);
     }
     window_menu->align_menu_entry_positions();
-    window_menu->set_ready_flag();
+    window_menu->disable_cursor_wrap();
     window_menu->set_depth(50030.0f);
     return window_menu;
 }
@@ -561,7 +561,7 @@ void TWindowMenu::move_cursor_prev() {
     }
 }
 
-void TWindowMenu::select_next_item() {
+void TWindowMenu::move_cursor_next() {
     s16 candidate;
 
     play_sound_effect(0x54100, 0, 0, 0);

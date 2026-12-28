@@ -339,7 +339,7 @@ void TObjEneBalClawClaw::update_chase() {
 void TObjEneBalClawClaw::update_damage() {
     switch (state) {
     case STATE_ENTER:
-        actorFlags &= ~0x200000;
+        actorFlags &= ~ACTOR_FLAG_ATTACKING;
         requested_action = 3;
         state = STATE_RUN;
     case STATE_RUN: {

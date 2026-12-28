@@ -12,7 +12,7 @@ struct TObjLaboMapWarp : public TObjMapWarp {
     virtual void draw_debug_destinations();
     virtual void run_task();
     virtual void render();
-    int is_field88_zero();
+    int is_model_type_zero();
     void clamp_index();
     static void release_static_resource();
     static void load_static_resource();

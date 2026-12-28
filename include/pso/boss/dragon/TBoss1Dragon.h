@@ -540,7 +540,7 @@ struct DragonModelState {
 };
 
 // The shoulder button that switches the action palette (and pages and modes in menus): BUTTON_L when the
-// player's card flag 2 is set, else BUTTON_R.
+// player's button config option is set, else BUTTON_R.
 s32 get_palette_button(s32 client_id);
 
 #endif

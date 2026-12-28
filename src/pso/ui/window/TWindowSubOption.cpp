@@ -22,27 +22,27 @@
 static const NJS_POINT2 option_value_window_size = { 302.0f, 148.0f };
 
 void set_map_direction_option(s32 client_id, s32 value) {
-    set_card_window_flags(client_id, value, ~1);
+    set_saved_option_bits(client_id, value, ~SAVED_OPTION_MAP_DIRECTION);
 }
 
 void set_button_config_option(s32 client_id, s32 value) {
-    set_card_window_flags(client_id, value * 2, ~2);
+    set_saved_option_bits(client_id, value * 2, ~SAVED_OPTION_BUTTON_CONFIG);
 }
 
 void set_cursor_position_option(s32 client_id, s32 value) {
-    set_card_window_flags(client_id, value * 4, ~4);
+    set_saved_option_bits(client_id, value * 4, ~SAVED_OPTION_CURSOR_POSITION);
 }
 
 void set_rumble_option(s32 client_id, s32 value) {
-    set_card_window_flags(client_id, value * 8, ~8);
+    set_saved_option_bits(client_id, value * 8, ~SAVED_OPTION_RUMBLE);
 }
 
 void set_message_speed_option(s32 client_id, s32 value) {
-    set_card_window_flags(client_id, value << 8, ~0x300);
+    set_saved_option_bits(client_id, value << 8, ~SAVED_OPTION_MESSAGE_SPEED_MASK);
 }
 
 void set_auto_disconnect_option(s32 client_id, s32 value) {
-    set_card_window_flags(client_id, value << 10, ~0x1C00);
+    set_saved_option_bits(client_id, value << 10, ~SAVED_OPTION_AUTO_DISCONNECT_MASK);
 }
 
 TWindowSubOption::TWindowSubOption(TWindowMainMenu *parent, s32 client) : TObject(parent) {

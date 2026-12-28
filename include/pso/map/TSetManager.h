@@ -37,10 +37,10 @@ public:
     static s32 load_floor_enemy_group_entries(s32 idx, FloorObjectSetRow *src, u32 size);
 
 public:
-    static s32 clear_record_flags_a();
+    static s32 clear_enemy_set_row_flags();
 
 public:
-    static s32 clear_record_flags_b();
+    static s32 clear_object_set_row_flags();
 };
 
 LAYOUT_ASSERT(TSetManagerSize, sizeof(TSetManager) == 0x20);

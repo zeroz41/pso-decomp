@@ -602,7 +602,7 @@ void TObjCityMapWarp::clamp_destination_index() {
     this->set_params[2] = dest_index;
 }
 
-int TObjCityMapWarp::is_field88_zero() {
+int TObjCityMapWarp::is_model_type_zero() {
     return set_params[1] == 0;
 }
 
@@ -626,7 +626,7 @@ void TObjCityMapWarp::render() {
         push_matrix();
         post_translate_matrix(&this->position.x);
         rotate_matrix_y(NULL, this->rotation.y);
-        if (is_field88_zero()) {
+        if (is_model_type_zero()) {
             draw_ginja_object(model_archive->models[13].model);
             begin_effect_render();
             draw_ginja_model_with_motion(model_archive->models[3].model, model_archive->motions[7].motion,
@@ -704,7 +704,7 @@ void TObjLaboMapWarp::clamp_index() {
     this->set_params[2] = dest_index;
 }
 
-int TObjLaboMapWarp::is_field88_zero() {
+int TObjLaboMapWarp::is_model_type_zero() {
     return set_params[1] == 0;
 }
 
@@ -727,7 +727,7 @@ void TObjLaboMapWarp::render() {
         push_matrix();
         post_translate_matrix(&this->position.x);
         rotate_matrix_y(NULL, this->rotation.y);
-        if (is_field88_zero()) {
+        if (is_model_type_zero()) {
             draw_ginja_object(get_bml_model(labo_map_warp_resource_bundle, 1));
             begin_effect_render();
             draw_ginja_model_with_motion(get_bml_model(labo_map_warp_resource_bundle, 0),

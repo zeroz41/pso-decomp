@@ -555,7 +555,7 @@ void TObjEneDolmOlm::update_retreat() {
     }
     update_collisions();
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
-    clear_actor_flags(0x200000);
+    clear_actor_flags(ACTOR_FLAG_ATTACKING);
 }
 
 // TObjEneDolmOlm::MODE_SPECIAL_ATTACK: turns to the player, plays action 12 (the odori motion) and hits a player in front of
@@ -580,7 +580,7 @@ void TObjEneDolmOlm::update_special_attack() {
     switch (phase) {
     case 0:
         if (target == 0 || target->get_entity_id() >= FIRST_ENEMY_ID) {
-            actorFlags &= ~0x200000;
+            actorFlags &= ~ACTOR_FLAG_ATTACKING;
             phase = 2;
             requested_action = 2;
         } else {
@@ -598,7 +598,7 @@ void TObjEneDolmOlm::update_special_attack() {
                     mode = MODE_APPROACH;
                     phase = 1;
                     requested_action = 2;
-                    actorFlags &= ~0x200000;
+                    actorFlags &= ~ACTOR_FLAG_ATTACKING;
                     clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
                     clear_collision_body_flags(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
                 }
@@ -655,7 +655,7 @@ void TObjEneDolmOlm::update_special_attack() {
         break;
     case 2:
         apply_actor_gravity(NULL, 0.0f);
-        actorFlags &= ~0x200000;
+        actorFlags &= ~ACTOR_FLAG_ATTACKING;
         mode = MODE_APPROACH;
         phase = 1;
         requested_action = 2;
@@ -785,7 +785,7 @@ void TObjEneDolmOlm::run_attack_action() {
         if (start_special == 1) {
             mode = MODE_SPECIAL_ATTACK;
             phase = 0;
-            set_actor_flags(0x200000);
+            set_actor_flags(ACTOR_FLAG_ATTACKING);
             clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
             clear_collision_body_flags(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
             return;
@@ -798,7 +798,7 @@ void TObjEneDolmOlm::run_attack_action() {
             } else {
                 requested_action = 4;
             }
-            set_actor_flags(0x200000);
+            set_actor_flags(ACTOR_FLAG_ATTACKING);
             clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
             clear_collision_body_flags(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
         }

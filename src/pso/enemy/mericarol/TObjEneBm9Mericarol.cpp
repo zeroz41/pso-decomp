@@ -425,9 +425,9 @@ void TObjEneBm9Mericarol::update_body_colliders() {
     bodies->offset.y = body_center.y - position.y;
 }
 
-void TObjEneBm9Mericarol::set_child_flags() {}
+void TObjEneBm9Mericarol::enable_collision_body() {}
 
-void TObjEneBm9Mericarol::clear_child_flags() {}
+void TObjEneBm9Mericarol::disable_collision_body() {}
 
 s32 TObjEneBm9Mericarol::check_hit_flag() {
     if (this->flags & 2) {
@@ -504,7 +504,7 @@ void TObjEneBm9Mericarol::state_fade_in(s32 reason) {
     case ENEMY_STATE_ENTER:
         requested_action = 2;
         set_intangible();
-        clear_child_flags();
+        disable_collision_body();
         flags |= 0x28;
         flags &= ~0x10;
         set_next_mode(STATE_WAIT);
@@ -534,7 +534,7 @@ void TObjEneBm9Mericarol::state_wait(s32 reason) {
     case ENEMY_STATE_ENTER:
         requested_action = 2;
         clear_intangible();
-        clear_child_flags();
+        disable_collision_body();
         flags &= ~0x28;
         set_next_mode(STATE_WAIT);
         this->enemy_clear_target();
@@ -566,7 +566,7 @@ void TObjEneBm9Mericarol::state_chase_target(s32 reason) {
             requested_action = 3;
         }
         clear_intangible();
-        set_child_flags();
+        enable_collision_body();
         flags &= ~0x28;
         set_next_mode(STATE_CHASE_TARGET);
         state_timer = 0;
@@ -631,7 +631,7 @@ void TObjEneBm9Mericarol::state_shoot(s32 reason) {
     case ENEMY_STATE_ENTER:
         requested_action = 0;
         clear_intangible();
-        set_child_flags();
+        enable_collision_body();
         flags &= ~8;
         flags |= 0x20;
         set_next_mode(STATE_CHASE_TARGET);
@@ -684,7 +684,7 @@ void TObjEneBm9Mericarol::state_attack(s32 reason) {
     case ENEMY_STATE_ENTER:
         requested_action = 8;
         clear_intangible();
-        set_child_flags();
+        enable_collision_body();
         flags &= ~8;
         flags |= 0x20;
         set_next_mode(STATE_CHASE_TARGET);
@@ -910,7 +910,7 @@ void TObjEneBm9Mericarol::state_curse(s32 reason) {
         requested_action = 2;
         clear_intangible();
         set_invulnerable();
-        clear_child_flags();
+        disable_collision_body();
         flags &= ~8;
         flags |= 0x20;
         state_step = 0;
@@ -954,7 +954,7 @@ void TObjEneBm9Mericarol::state_damaged(s32 reason) {
     case ENEMY_STATE_ENTER:
         requested_action = 5;
         clear_intangible();
-        clear_child_flags();
+        disable_collision_body();
         flags &= ~0x28;
         debug_effect_hook(242);
         play_sound_effect(remap_sound_for_area(0x3AA0C), &position, 0, 0);
@@ -995,7 +995,7 @@ void TObjEneBm9Mericarol::state_die(s32 reason) {
     case ENEMY_STATE_ENTER:
         requested_action = 6;
         clear_intangible();
-        clear_child_flags();
+        disable_collision_body();
         flags &= ~0x28;
         refresh_and_send_entity_flags();
         debug_effect_hook(242);
@@ -1052,7 +1052,7 @@ void TObjEneBm9Mericarol::state_laugh(s32 reason) {
     case ENEMY_STATE_ENTER:
         requested_action = 7;
         clear_intangible();
-        clear_child_flags();
+        disable_collision_body();
         flags &= ~0x28;
         set_next_mode(STATE_CHASE_TARGET);
         state_step = 0;

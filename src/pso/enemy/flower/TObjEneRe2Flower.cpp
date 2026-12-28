@@ -331,7 +331,7 @@ void TObjEneRe2Flower::update_body_colliders() {
     set_part_local_pos(node_points, 0);
 }
 
-void TObjEneRe2Flower::set_child_flags() {
+void TObjEneRe2Flower::enable_collision_body() {
     if (is_tower_variant()) {
         bodies[0].flags |= COLLISION_BODY_ENABLED;
         return;
@@ -339,7 +339,7 @@ void TObjEneRe2Flower::set_child_flags() {
     bodies[1].flags |= COLLISION_BODY_ENABLED;
 }
 
-void TObjEneRe2Flower::clear_child_flags() {
+void TObjEneRe2Flower::disable_collision_body() {
     if (is_tower_variant()) {
         bodies[0].flags &= ~COLLISION_BODY_ENABLED;
         return;
@@ -441,7 +441,7 @@ void TObjEneRe2Flower::state_fade_in(s32 reason) {
     case ENEMY_STATE_ENTER:
         requested_action = 1;
         set_intangible();
-        clear_child_flags();
+        disable_collision_body();
         flags |= 8;
         set_next_mode(STATE_WAIT);
         enemy_clear_target();
@@ -474,7 +474,7 @@ void TObjEneRe2Flower::state_wait(s32 reason) {
     case ENEMY_STATE_ENTER:
         requested_action = 1;
         clear_intangible();
-        clear_child_flags();
+        disable_collision_body();
         flags &= ~8;
         set_next_mode(STATE_WAIT);
         enemy_clear_target();
@@ -509,7 +509,7 @@ void TObjEneRe2Flower::state_chase_target(s32 reason) {
             requested_action = 2;
         }
         clear_intangible();
-        set_child_flags();
+        enable_collision_body();
         flags &= ~8;
         set_next_mode(STATE_CHASE_TARGET);
         state_timer = 0;
@@ -570,7 +570,7 @@ void TObjEneRe2Flower::state_shoot(s32 reason) {
     case ENEMY_STATE_ENTER:
         requested_action = 0;
         clear_intangible();
-        set_child_flags();
+        enable_collision_body();
         flags &= ~8;
         set_next_mode(STATE_CHASE_TARGET);
         charge_effect = NULL;
@@ -626,7 +626,7 @@ void TObjEneRe2Flower::state_attack(s32 reason) {
     case ENEMY_STATE_ENTER:
         requested_action = 7;
         clear_intangible();
-        set_child_flags();
+        enable_collision_body();
         flags &= ~8;
         set_next_mode(STATE_CHASE_TARGET);
         state_step = 0;
@@ -682,7 +682,7 @@ void TObjEneRe2Flower::state_curse(s32 reason) {
         requested_action = 1;
         clear_intangible();
         set_invulnerable();
-        clear_child_flags();
+        disable_collision_body();
         flags &= ~8;
         state_step = 0;
         state_timer = 0;
@@ -730,7 +730,7 @@ void TObjEneRe2Flower::state_damaged(s32 reason) {
     case ENEMY_STATE_ENTER:
         requested_action = 4;
         clear_intangible();
-        clear_child_flags();
+        disable_collision_body();
         flags &= ~8;
         debug_effect_hook(242);
         play_sound_effect(remap_sound_for_variant(0x4003AB13), &position, 0, 0);
@@ -770,7 +770,7 @@ void TObjEneRe2Flower::state_die(s32 reason) {
     case ENEMY_STATE_ENTER:
         requested_action = 5;
         clear_intangible();
-        clear_child_flags();
+        disable_collision_body();
         flags &= ~8;
         refresh_and_send_entity_flags();
         debug_effect_hook(242);
@@ -841,7 +841,7 @@ void TObjEneRe2Flower::state_laugh(s32 reason) {
     case ENEMY_STATE_ENTER:
         requested_action = 6;
         clear_intangible();
-        clear_child_flags();
+        disable_collision_body();
         flags &= ~8;
         set_next_mode(STATE_CHASE_TARGET);
         state_step = 0;
@@ -874,7 +874,7 @@ void TObjEneRe2Flower::state_self_destruct(s32 reason) {
     case ENEMY_STATE_ENTER:
         requested_action = 1;
         clear_intangible();
-        clear_child_flags();
+        disable_collision_body();
         flags &= ~8;
         set_next_mode(STATE_SELF_DESTRUCT);
         if (!(flags & 4)) {

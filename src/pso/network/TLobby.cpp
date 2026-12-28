@@ -1035,7 +1035,7 @@ void TLobby::open_lobby_warp_menu() {
     }
     TLobby_warp_menu_window->calc_window_size();
     TLobby_warp_menu_window->align_menu_entry_positions();
-    TLobby_warp_menu_window->set_ready_flag();
+    TLobby_warp_menu_window->disable_cursor_wrap();
     hold_local_player();
     lobby_state = LOBBY_STATE_WARP_MENU;
 }
@@ -1108,7 +1108,7 @@ void TLobby::open_team_menu() {
                                          LOBBY_TEAM_MENU_CREATE);
     lobby_submenu_window->calc_window_size();
     lobby_submenu_window->align_menu_entry_positions();
-    lobby_submenu_window->set_ready_flag();
+    lobby_submenu_window->disable_cursor_wrap();
     lobby_state = LOBBY_STATE_TEAM_MENU;
 }
 
@@ -1137,7 +1137,7 @@ void TLobby::open_make_team_menu() {
     lobby_make_team_menu_window->add_text_entry(get_online_message(TEXT_ONLINE_MESSAGES_EPISODE_2), 6, EPISODE_2);
     lobby_make_team_menu_window->calc_window_size();
     lobby_make_team_menu_window->align_menu_entry_positions();
-    lobby_make_team_menu_window->set_ready_flag();
+    lobby_make_team_menu_window->disable_cursor_wrap();
     lobby_make_team_menu_window->set_selected_index(0);
     lobby_state = LOBBY_STATE_MAKE_TEAM_MENU;
 }
@@ -1162,7 +1162,7 @@ void TLobby::open_transport_menu() {
                                          LOBBY_TRANSPORT_MENU_CHANGE_BLOCK);
     lobby_submenu_window->calc_window_size();
     lobby_submenu_window->align_menu_entry_positions();
-    lobby_submenu_window->set_ready_flag();
+    lobby_submenu_window->disable_cursor_wrap();
     lobby_state = LOBBY_STATE_SHIP_BLOCK_MENU;
 }
 
@@ -1265,7 +1265,7 @@ void TLobby::open_marker_menu() {
     lobby_submenu_window->add_text_entry(get_online_message(TEXT_ONLINE_MESSAGES_MARKER_YELLOW), 6, 4);
     lobby_submenu_window->calc_window_size();
     lobby_submenu_window->align_menu_entry_positions();
-    lobby_submenu_window->set_ready_flag();
+    lobby_submenu_window->disable_cursor_wrap();
     lobby_state = LOBBY_STATE_ARROW_MENU;
 }
 

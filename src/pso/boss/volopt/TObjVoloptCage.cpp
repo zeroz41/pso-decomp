@@ -226,7 +226,7 @@ void TObjVoloptCage::update_hit() {
     case STATE_LEAVE:
         break;
     case STATE_ENTER:
-        actorFlags &= ~0x200000;
+        actorFlags &= ~ACTOR_FLAG_ATTACKING;
         timer = 30;
         state = STATE_RUN;
     case STATE_RUN:

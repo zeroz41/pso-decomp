@@ -28,6 +28,15 @@ struct TObjEneRe4Bit : public TObjEneDD_ST, public TObjEneRe4SorcererDefine {
         RAISE_STEP_HOLD = 1,
     };
 
+    // cast_state: how far the raise the Sorcerer asked for has come (get_cast_state). The Sorcerer casts its
+    // technique when it reads RAISED and gives the cast up when it reads KILLED.
+    enum cast_state_id {
+        CAST_STATE_NONE = 0,   // not in MODE_RAISE
+        CAST_STATE_RISING = 1, // update_raise_state entered
+        CAST_STATE_RAISED = 2, // at its full height
+        CAST_STATE_KILLED = 3, // run_death_reaction during MODE_RAISE
+    };
+
     TObjEneRe4Bit(TObject *parent, TObjEneRe4Sorcerer *owner, Vec *anchor, s32 enabled, u16 id, s32 set_index);
     virtual ~TObjEneRe4Bit();
     virtual void update_body_colliders();
@@ -48,7 +57,7 @@ struct TObjEneRe4Bit : public TObjEneDD_ST, public TObjEneRe4SorcererDefine {
     void set_state_flag_and_mode(s32 kind);
     void reset_texture();
     Vec *get_spell_data();
-    s32 get_state();
+    s32 get_cast_state();
     s32 can_cast();
     void clear_state_flags_when_done();
     void run_death_reaction();

@@ -257,7 +257,7 @@ void TShopEquipmentSellWindow::handle_selection() {
             this->confirm_menu->add_text_entry(get_shop_text(SHOP_TEXT_SELL_CANCEL), 6, 1);
             this->confirm_menu->calc_window_size();
             this->confirm_menu->align_menu_entry_positions();
-            this->confirm_menu->set_ready_flag();
+            this->confirm_menu->disable_cursor_wrap();
             this->confirm_menu->set_position_xy(get_scale(), get_scale());
             set_state(SHOP_SELL_SELL_CONFIRM);
         }
@@ -279,7 +279,7 @@ void TShopEquipmentSellWindow::handle_input_window_result() {
             this->confirm_menu->add_text_entry(get_shop_text(SHOP_TEXT_SELL_CANCEL), 6, 1);
             this->confirm_menu->calc_window_size();
             this->confirm_menu->align_menu_entry_positions();
-            this->confirm_menu->set_ready_flag();
+            this->confirm_menu->disable_cursor_wrap();
             this->confirm_menu->set_position_xy(get_scale(), get_scale());
         }
         this->sell_count = this->number_input->get_value();

@@ -342,7 +342,7 @@ void TBoss3VoloptMonitor::update_hit() {
         break;
     case STATE_RUN:
         if (--timer <= 0) {
-            clear_actor_flags(0x200200);
+            clear_actor_flags(ACTOR_FLAG_HIT | ACTOR_FLAG_ATTACKING);
             this->update_if_active(MODE_WAIT);
             behavior_flags &= ~1;
         }

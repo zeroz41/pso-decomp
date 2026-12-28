@@ -129,7 +129,7 @@ char *TWindowMenuInfomation::find_entry_value_by_id(s32 key) {
     return 0;
 }
 
-s32 TWindowMenuInfomation::update_selected_entry() {
+s32 TWindowMenuInfomation::get_selected_entry_id() {
     return ((TWindowItemWriteMessage *)get_array_entry(index))->get_entry_id();
 }
 
@@ -174,7 +174,7 @@ void TWindowMenuIconLine::run_task() {
             input = &controller_input_state.controllers[controller_index];
             if (test_buttons_press_or_repeat_with_cstick(input, BUTTON_UP, 6, 1) ||
                 test_buttons_press_or_repeat_with_cstick(&controller_input_state.keyboard, BUTTON_UP, 6, 1)) {
-                this->move_cursor();
+                this->move_cursor_prev();
             }
             if (test_buttons_press_or_repeat_with_cstick(input, BUTTON_DOWN, 6, 1) ||
                 test_buttons_press_or_repeat_with_cstick(&controller_input_state.keyboard, BUTTON_DOWN, 6, 1)) {
@@ -184,7 +184,7 @@ void TWindowMenuIconLine::run_task() {
             pad = &controller_input_state.controllers[controller_index];
             if (test_buttons_press_or_repeat_with_sticks(pad, BUTTON_UP, 6, 1) ||
                 test_buttons_press_or_repeat_with_cstick(&controller_input_state.keyboard, BUTTON_UP, 6, 1)) {
-                this->move_cursor();
+                this->move_cursor_prev();
             }
             if (test_buttons_press_or_repeat_with_sticks(pad, BUTTON_DOWN, 6, 1) ||
                 test_buttons_press_or_repeat_with_cstick(&controller_input_state.keyboard, BUTTON_DOWN, 6, 1)) {
@@ -342,7 +342,7 @@ void TWindowMenuIconLine::shrink_to_selected_entry() {
     }
 }
 
-void TWindowMenuIconLine::start_scroll(f32 height) {
+void TWindowMenuIconLine::expand_to_height(f32 height) {
     u16 flags = state_flags;
     if (flags & STATE_FLAG_FITTED_TO_SELECTED_ROW) {
         state_flags = flags & ~STATE_FLAG_FITTED_TO_SELECTED_ROW;
@@ -387,7 +387,7 @@ void TWindowMenuIconLine::set_cursor_index(s16 index) {
     }
 }
 
-void TWindowMenuIconLine::move_cursor() {
+void TWindowMenuIconLine::move_cursor_prev() {
     s16 candidate;
 
     play_sound_effect(0x54100, 0, 0, 0);

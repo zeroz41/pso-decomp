@@ -52,7 +52,7 @@ void TWindowCheckBox::run_task() {
             input = &controller_input_state.controllers[controller_index];
             if (test_buttons_press_or_repeat_with_cstick(input, BUTTON_UP, 6, 1) ||
                 test_buttons_press_or_repeat_with_cstick(&controller_input_state.keyboard, BUTTON_UP, 6, 1)) {
-                this->move_cursor();
+                this->move_cursor_prev();
             }
             if (test_buttons_press_or_repeat_with_cstick(input, BUTTON_DOWN, 6, 1) ||
                 test_buttons_press_or_repeat_with_cstick(&controller_input_state.keyboard, BUTTON_DOWN, 6, 1)) {
@@ -62,7 +62,7 @@ void TWindowCheckBox::run_task() {
             input2 = &controller_input_state.controllers[controller_index];
             if (test_buttons_press_or_repeat_with_sticks(input2, BUTTON_UP, 6, 1) ||
                 test_buttons_press_or_repeat_with_cstick(&controller_input_state.keyboard, BUTTON_UP, 6, 1)) {
-                this->move_cursor();
+                this->move_cursor_prev();
             }
             if (test_buttons_press_or_repeat_with_sticks(input2, BUTTON_DOWN, 6, 1) ||
                 test_buttons_press_or_repeat_with_cstick(&controller_input_state.keyboard, BUTTON_DOWN, 6, 1)) {

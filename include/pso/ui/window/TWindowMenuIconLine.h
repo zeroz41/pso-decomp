@@ -29,7 +29,7 @@ public:
     void center_list_selection();
     void ensure_status_display(const char *);
     void create_menu_scroll_bar();
-    void move_cursor();
+    void move_cursor_prev();
     void move_cursor_next();
     void decide();
     void cancel();
@@ -48,7 +48,7 @@ public:
     void clear_decided();
     void reset_list();
     void set_cursor_ignores_main_stick();
-    void start_scroll(f32 height);
+    void expand_to_height(f32 height);
     // Grows the window to fit the row under the cursor, once.
     void shrink_to_selected_entry();
     void add_status_entry(s8 flags, const char *src, s32 item);
@@ -120,7 +120,7 @@ public:
         STATE_FLAG_CANCEL_DISABLED = 0x8, // B does nothing
         STATE_FLAG_CURSOR_IGNORES_MAIN_STICK = 0x10,
         STATE_FLAG_FITTED_TO_SELECTED_ROW =
-            0x20, // shrink_to_selected_entry: only the row under the cursor shows, until start_scroll
+            0x20, // shrink_to_selected_entry: only the row under the cursor shows, until expand_to_height
         STATE_FLAG_INPUT_DISABLED = 0x40,
         STATE_FLAG_SELECTION_BAR_HIDDEN = 0x80,
         STATE_FLAG_DECIDE_SOUND_OFF = 0x100,

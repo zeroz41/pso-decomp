@@ -573,7 +573,7 @@ void TObjEneDarkGunner::update_move() {
 void TObjEneDarkGunner::update_attack() {
     switch ((s32)state) {
     case STATE_ENTER:
-        actorFlags |= 0x200000;
+        actorFlags |= ACTOR_FLAG_ATTACKING;
         behavior_flags &= ~0x480000;
         attack_count = 0;
         requested_action = 3;
@@ -654,7 +654,7 @@ void TObjEneDarkGunner::update_attack() {
         break;
     case STATE_LEAVE:
         behavior_flags &= ~0x200000;
-        actorFlags &= ~0x200000;
+        actorFlags &= ~ACTOR_FLAG_ATTACKING;
         {
             s32 i;
             for (i = 0; i < ARRAY_COUNT(children); i++) {
@@ -693,7 +693,7 @@ void TObjEneDarkGunner::update_damage() {
     f32 speed;
     switch ((s32)state) {
     case STATE_ENTER:
-        actorFlags &= ~0x200000;
+        actorFlags &= ~ACTOR_FLAG_ATTACKING;
         if (behavior_flags & 0x800000) {
             requested_action = 9;
         } else {
@@ -898,7 +898,7 @@ void TObjEneDarkGunner::update_miss() {
         clear_actor_flags(ACTOR_FLAG_ATTACK_MISSED);
         timer = resetTimer;
         requested_action = 0;
-        actorFlags &= ~0x600000;
+        actorFlags &= ~(ACTOR_FLAG_ATTACKING | ACTOR_FLAG_CASTING);
         state = STATE_RUN;
     case STATE_RUN:
         advance_animation();

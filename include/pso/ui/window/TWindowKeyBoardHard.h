@@ -21,6 +21,23 @@ struct TWindowKeyBoardHard : public TWindowBase {
     u16 lookup_key_char(u8);
     int is_uppercase_only();
     int is_ascii_only();
+
+    // Bits of input_flags (0x100, which reset_status_text sets and the next typed key clears, has no name).
+    enum input_flag_id {
+        INPUT_FLAG_FR_DE_LAYOUT = 0x1, // the keyboard has the French or the German layout: Shift releases the caps lock
+        INPUT_FLAG_CONTROL_HELD = 0x2, // no key is typed while it is held
+        INPUT_FLAG_ALT_HELD = 0x4,
+        INPUT_FLAG_MENU_KEY_HELD = 0x8,
+        INPUT_FLAG_CAPS_LOCK = 0x10, // control key 30 sets or toggles it
+        INPUT_FLAG_UPPERCASE = 0x20, // Shift or the caps lock, not both
+        INPUT_FLAG_ASCII_ONLY = 0x40,
+        INPUT_FLAG_SHIFT_HELD = 0x80,
+        INPUT_FLAG_PAUSED = 0x200, // pause_input / resume_input
+        INPUT_FLAG_UPPERCASE_ONLY = 0x400,
+        INPUT_FLAG_ALNUM_ONLY = 0x800,
+        INPUT_FLAG_DIGITS_ONLY = 0x1000,
+    };
+
     u32 input_flags;
     u32 m_64;
     s32 mode_label_timer; // frames the input-mode label stays drawn after a key press (60 in Japanese)
@@ -72,11 +89,11 @@ inline int TWindowKeyBoardHard::is_key_held() {
 }
 
 inline void TWindowKeyBoardHard::resume_input() {
-    input_flags &= ~0x200;
+    input_flags &= ~INPUT_FLAG_PAUSED;
 }
 
 inline void TWindowKeyBoardHard::pause_input() {
-    input_flags |= 0x200;
+    input_flags |= INPUT_FLAG_PAUSED;
 }
 
 #endif

@@ -954,16 +954,16 @@ void TObjEneRe4Sorcerer::update_attack_state(s32 reason) {
         case ATTACK_STEP_CAST:
             if ((this->frame >= 11.0f) && (step == ATTACK_STEP_CAST)) {
                 if (bit != NULL) {
-                    state = bit->get_state();
+                    state = bit->get_cast_state();
                 } else {
-                    state = 3;
+                    state = TObjEneRe4Bit::CAST_STATE_KILLED;
                 }
                 switch (state) {
-                case 2:
+                case TObjEneRe4Bit::CAST_STATE_RAISED:
                     this->state_step = ATTACK_STEP_FINISH;
                     this->cast_technique();
                     break;
-                case 3:
+                case TObjEneRe4Bit::CAST_STATE_KILLED:
                     this->state_step = ATTACK_STEP_FINISH;
                     break;
                 }
@@ -1150,16 +1150,16 @@ void TObjEneRe4Sorcerer::update_cure_state(s32 reason) {
         case CURE_STEP_CAST:
             if ((this->frame >= 11.0f) && (step == CURE_STEP_CAST)) {
                 if (bit != NULL) {
-                    state = bit->get_state();
+                    state = bit->get_cast_state();
                 } else {
-                    state = 3;
+                    state = TObjEneRe4Bit::CAST_STATE_KILLED;
                 }
                 switch (state) {
-                case 2:
+                case TObjEneRe4Bit::CAST_STATE_RAISED:
                     this->state_step = CURE_STEP_FINISH;
                     this->cast_resta();
                     break;
-                case 3:
+                case TObjEneRe4Bit::CAST_STATE_KILLED:
                     this->state_step = CURE_STEP_FINISH;
                     break;
                 }

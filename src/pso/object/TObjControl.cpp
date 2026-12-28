@@ -824,7 +824,7 @@ void TObjControl::run_task() {
             enemy->run_miss_reaction();
             return;
         }
-        if (!(enemy->actorFlags & 0x600000)) {
+        if (!(enemy->actorFlags & (ACTOR_FLAG_ATTACKING | ACTOR_FLAG_CASTING))) {
             if (enemy->controller_input != NULL) {
                 m_decision_mode = DECISION_MODE_CONTROLLER_INPUT;
             } else {

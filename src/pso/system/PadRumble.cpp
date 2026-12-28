@@ -16,7 +16,7 @@ static PadRumbleEffect pad_rumble_effect_slots[PAD_RUMBLE_EFFECT_COUNT];
 static PadRumbleChannel pad_rumble_channel_states[PAD_RUMBLE_CHANNEL_COUNT];
 
 s32 get_rumble_option(s32 client_id) {
-    return test_card_flag(client_id, 8);
+    return test_saved_option(client_id, SAVED_OPTION_RUMBLE);
 }
 
 void init_pad_rumble() {

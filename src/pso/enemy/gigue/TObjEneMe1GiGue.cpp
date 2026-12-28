@@ -942,7 +942,7 @@ void TObjEneMe1GiGue::update_hit_reaction() {
     switch (state) {
     case STATE_ENTER:
         action = 4;
-        actorFlags &= ~0x200000;
+        actorFlags &= ~ACTOR_FLAG_ATTACKING;
         if (actorFlags & 0x01000000) {
             action = 5;
         }

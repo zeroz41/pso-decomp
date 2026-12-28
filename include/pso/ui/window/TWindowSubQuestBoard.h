@@ -36,7 +36,7 @@ struct TWindowSubQuestBoard : public TObject {
 LAYOUT_ASSERT(TWindowSubQuestBoard_size, sizeof(TWindowSubQuestBoard) == 0x30);
 
 // The option setters TWindowSubOption::apply_option_value calls, one per GAME_OPTION_*: each stores
-// value into one bit field of client_id's CharacterSaveRecord::card_window_flags.
+// value into one bit field of client_id's CharacterSaveRecord::saved_options.
 void set_auto_disconnect_option(s32 client_id, s32 value);
 void set_message_speed_option(s32 client_id, s32 value);
 void set_rumble_option(s32 client_id, s32 value);

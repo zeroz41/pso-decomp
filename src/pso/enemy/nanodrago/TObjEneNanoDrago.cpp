@@ -855,7 +855,7 @@ void TObjEneNanoDrago::update_knockback_state() {
     switch (state) {
     case STATE_ENTER:
         animation = 3;
-        actorFlags &= ~0x200000;
+        actorFlags &= ~ACTOR_FLAG_ATTACKING;
         if (actorFlags & 0x01000000) {
             animation = 10;
         }

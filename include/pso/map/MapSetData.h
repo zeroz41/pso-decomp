@@ -34,7 +34,8 @@ QuestChunkHeader *find_type5_header(QuestChunkHeader *chunks, s32 id);
 // entity id and set index, and reserves the extra ids its object type spawns.
 void assign_object_ids(FloorObjectSetRow *rows, s32 count, s32 area);
 
-// --- C functions defined in TSetManager.cpp ---
+// The loaders are in MapSetData.cpp, the event shuffle and item drop RNG functions in ChallengeEnemySet.cpp; the
+// bswap_* functions are inline below.
 EventShuffleTable *construct_event_shuffle_table(EventShuffleTable *table, s32 capacity);
 void select_event_shuffle_table(s16 id);
 void init_item_drop_rng(void);
@@ -43,7 +44,6 @@ void bswap_item_data_record(AppendRecord *record);
 void bswap_table_header(ItemDataTableHeader *header);
 void load_floor_object_set(s32 player);
 s32 get_total_object_set_count(void);
-// --- end of C functions
 
 // Id counters of the map set loaders; setup_quest_list resets them.
 extern s32 map_set_object_id_counter;
@@ -144,9 +144,9 @@ void free_map_set_file();
 s32 init_handle(s32 size);
 s32 sum_floor_enemy_counts();
 
-int clear_set_record_flags_a();
+int clear_all_enemy_set_row_flags();
 
-int clear_set_record_flags_b();
+int clear_all_object_set_row_flags();
 
 s32 init_floor_enemy_count(s32 floor, EnemySetRecord *source, s32 size);
 

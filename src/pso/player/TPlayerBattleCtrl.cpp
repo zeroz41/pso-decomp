@@ -473,7 +473,7 @@ void TPlayerBattleCtrl::update_duel_result() {
                     window_50->add_text_entry(text[3], 6, BATTLE_REMATCH_EXIT);
                     window_50->calc_window_size();
                     window_50->align_menu_entry_positions();
-                    window_50->set_ready_flag();
+                    window_50->disable_cursor_wrap();
                 }
                 if (window_50 != NULL) {
                     if (window_50->is_decided()) {

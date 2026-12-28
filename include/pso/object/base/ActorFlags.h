@@ -50,6 +50,14 @@ enum actor_flag_id {
     // cone; TObjEneZako::update_target_near_flag by the distance to its
     // target (it picks the near move speed).
     ACTOR_FLAG_TARGET_NEAR = 0x100000,
+    // An enemy is in its attack: set where its attack action starts, cleared
+    // where it ends or is broken off. TObjControl's AI decides nothing while it
+    // or CASTING is set.
+    ACTOR_FLAG_ATTACKING = 0x200000,
+    // A player casts a technique or runs a photon blast (set on entering either
+    // action, cleared on leaving it). A TOSensor of mode 1 switches on when the
+    // local player has it in range.
+    ACTOR_FLAG_CASTING = 0x400000,
     // Set and cleared by the ground snap of the enemies (the actor rests on the
     // ground).
     ACTOR_FLAG_ON_GROUND = 0x800000,

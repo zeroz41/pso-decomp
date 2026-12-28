@@ -167,14 +167,14 @@ void TCamZelda::run_task() {
         return;
     }
     switch (state) {
-    case 0:
+    case STATE_START:
         target.x = this->actor->position.x;
         target.y = 19.8f + this->actor->position.y;
         target.z = this->actor->position.z;
         yaw = this->actor->rotation.y + ANGLE_DEGREES(180);
-        state = 1;
+        state = STATE_FOLLOW;
         break;
-    case 1:
+    case STATE_FOLLOW:
         i = TCameraCtrl::get_nth_view_player_id(TCameraCtrl::get_camera_no());
         player = get_player_by_client_id(i);
         if ((player != NULL && !player->is_controls_locked()) || TWindowCtrl::is_short_list_open() == 1) {

@@ -326,7 +326,7 @@ void TObjEneSaver::run_task() {
     }
     if (target != NULL && (target->actorFlags & (ACTOR_FLAG_DEAD | ACTOR_FLAG_HIDDEN))) {
         step_counter = 0;
-        actorFlags &= ~0x200000;
+        actorFlags &= ~ACTOR_FLAG_ATTACKING;
         state_flags &= 0xFFFF0000;
         state_flags |= 0x40;
         target = NULL;
@@ -573,7 +573,8 @@ s32 TObjEneSaver::update_action_hold_status() {
                 mode = MODE_MOVE_TOWARD_TARGET;
                 phase = MOVE_TOWARD_TARGET_PHASE_PICK_DESTINATION;
                 requested_action = 1;
-                clear_actor_flags(0x06240000);
+                clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_ATTACKING | ACTOR_FLAG_HIDDEN |
+                                  ACTOR_FLAG_INVULNERABLE);
             }
             break;
         }
@@ -595,7 +596,8 @@ s32 TObjEneSaver::update_movement_status() {
                 mode = MODE_MOVE_TOWARD_TARGET;
                 phase = MOVE_TOWARD_TARGET_PHASE_PICK_DESTINATION;
                 requested_action = 1;
-                clear_actor_flags(0x06240000);
+                clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_ATTACKING | ACTOR_FLAG_HIDDEN |
+                                  ACTOR_FLAG_INVULNERABLE);
             }
             break;
         }
@@ -611,7 +613,7 @@ void TObjEneSaver::run_idle_action() {
             mode = MODE_DISAPPEAR;
             phase = DISAPPEAR_PHASE_WAIT;
             requested_action = 0;
-            clear_actor_flags(0x200000);
+            clear_actor_flags(ACTOR_FLAG_ATTACKING);
             set_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_HIDDEN | ACTOR_FLAG_INVULNERABLE);
             state_flags &= 0xFFFF0000;
             state_flags |= 0x40;
@@ -628,7 +630,7 @@ void TObjEneSaver::run_idle_action() {
         mode = MODE_DISAPPEAR;
         phase = DISAPPEAR_PHASE_WAIT;
         requested_action = 0;
-        clear_actor_flags(0x200000);
+        clear_actor_flags(ACTOR_FLAG_ATTACKING);
         set_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_HIDDEN | ACTOR_FLAG_INVULNERABLE);
         state_flags &= 0xFFFF0000;
         state_flags |= 0x40;
@@ -639,13 +641,13 @@ void TObjEneSaver::run_idle_action() {
 void TObjEneSaver::state_hidden() {
     set_position_from(&home_position);
     refresh_collision_body_centers(this);
-    actorFlags &= ~0x200000;
+    actorFlags &= ~ACTOR_FLAG_ATTACKING;
     actorFlags |= ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_HIDDEN | ACTOR_FLAG_INVULNERABLE;
     bodies->flags &= ~COLLISION_BODY_ENABLED;
 }
 
 void TObjEneSaver::state_disappear() {
-    actorFlags &= ~0x200000;
+    actorFlags &= ~ACTOR_FLAG_ATTACKING;
     actorFlags |= ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_HIDDEN | ACTOR_FLAG_INVULNERABLE;
     state_flags &= ~7;
     bodies->flags &= ~COLLISION_BODY_ENABLED;
@@ -734,7 +736,7 @@ void TObjEneSaver::run_move_action() {
 }
 
 void TObjEneSaver::state_wait_for_target() {
-    actorFlags &= ~0x200000;
+    actorFlags &= ~ACTOR_FLAG_ATTACKING;
     actorFlags |= ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_HIDDEN | ACTOR_FLAG_INVULNERABLE;
     bodies->flags &= ~COLLISION_BODY_ENABLED;
     switch (phase) {
@@ -755,7 +757,7 @@ void TObjEneSaver::state_wait_for_target() {
 }
 
 void TObjEneSaver::state_appear() {
-    actorFlags &= ~0x200000;
+    actorFlags &= ~ACTOR_FLAG_ATTACKING;
     actorFlags |= ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_HIDDEN | ACTOR_FLAG_INVULNERABLE;
     bodies->flags &= ~COLLISION_BODY_ENABLED;
     advance_animation();
@@ -785,7 +787,7 @@ void TObjEneSaver::update_move_toward_target() {
     f32 dist;
     TObjAction *t;
     bodies->flags |= COLLISION_BODY_ENABLED;
-    actorFlags &= ~(ACTOR_FLAG_UNTARGETABLE | 0x200000 | ACTOR_FLAG_HIDDEN | ACTOR_FLAG_INVULNERABLE);
+    actorFlags &= ~(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_ATTACKING | ACTOR_FLAG_HIDDEN | ACTOR_FLAG_INVULNERABLE);
     t = target;
     if (t != NULL) {
         switch (phase) {
@@ -907,7 +909,7 @@ void TObjEneSaver::run_attack_action() {
     bind_enemy_combat_stats(NULL, saver_attack_params[attack_index], NULL);
     bodies->flags |= COLLISION_BODY_ENABLED;
     actorFlags &= ~(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_HIDDEN | ACTOR_FLAG_INVULNERABLE);
-    actorFlags |= 0x200000;
+    actorFlags |= ACTOR_FLAG_ATTACKING;
 }
 
 // Hits every player (and, when 0x10 is set in actorFlags, every enemy) the blades reach.
@@ -954,7 +956,7 @@ void TObjEneSaver::state_attack() {
     case ATTACK_PHASE_TURN:
         if (target == NULL) {
             phase = ATTACK_PHASE_TURN;
-            actorFlags &= ~0x200000;
+            actorFlags &= ~ACTOR_FLAG_ATTACKING;
             resetTimer = 0;
         } else {
             Vec d;
@@ -1040,7 +1042,7 @@ void TObjEneSaver::state_attack() {
     case ATTACK_PHASE_REST:
         if (--resetTimer < 0) {
             phase = ATTACK_PHASE_TURN;
-            actorFlags &= ~0x200000;
+            actorFlags &= ~ACTOR_FLAG_ATTACKING;
             resetTimer = 0;
         }
         break;
@@ -1124,7 +1126,7 @@ void TObjEneSaver::state_nail() {
             step_counter = 0;
             state_flags &= ~8;
         }
-        actorFlags &= ~0x200000;
+        actorFlags &= ~ACTOR_FLAG_ATTACKING;
         break;
     }
     check_player_collisions();
@@ -1210,7 +1212,7 @@ void TObjEneSaver::state_jump_attack() {
         }
         if (action_flags != 4) {
             enemy_set_heading_velocity(0.0f, this, rotation.y);
-            actorFlags &= ~0x06200000;
+            actorFlags &= ~(ACTOR_FLAG_ATTACKING | ACTOR_FLAG_HIDDEN | ACTOR_FLAG_INVULNERABLE);
             bodies->flags |= COLLISION_BODY_ENABLED;
         }
         break;
@@ -1261,7 +1263,8 @@ void TObjEneSaver::run_miss_reaction() {
         requested_action = 5;
     }
     bodies->flags |= COLLISION_BODY_ENABLED;
-    actorFlags &= ~0x06640000;
+    actorFlags &= ~(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_ATTACKING | ACTOR_FLAG_CASTING | ACTOR_FLAG_HIDDEN |
+                    ACTOR_FLAG_INVULNERABLE);
 }
 
 // Guard (action 5, motion 6 "defence").
@@ -1313,7 +1316,7 @@ void TObjEneSaver::state_defence() {
     check_player_collisions();
     check_enemy_body_collisions();
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
-    actorFlags &= ~0x200000;
+    actorFlags &= ~ACTOR_FLAG_ATTACKING;
 }
 
 void TObjEneSaver::run_hit_reaction() {
@@ -1339,7 +1342,7 @@ void TObjEneSaver::run_hit_reaction() {
         phase = 0;
     }
     bodies->flags |= COLLISION_BODY_ENABLED;
-    actorFlags &= ~0x06240000;
+    actorFlags &= ~(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_ATTACKING | ACTOR_FLAG_HIDDEN | ACTOR_FLAG_INVULNERABLE);
 }
 
 void TObjEneSaver::update_knockback_state() {
@@ -1376,7 +1379,7 @@ void TObjEneSaver::update_knockback_state() {
     check_enemy_body_collisions();
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     submit_cursor_candidate(this, -1);
-    actorFlags &= ~0x200000;
+    actorFlags &= ~ACTOR_FLAG_ATTACKING;
 }
 
 void TObjEneSaver::update_entry_motion() {
@@ -1408,7 +1411,7 @@ void TObjEneSaver::update_entry_motion() {
     check_enemy_body_collisions();
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     submit_cursor_candidate(this, -1);
-    actorFlags &= ~0x200000;
+    actorFlags &= ~ACTOR_FLAG_ATTACKING;
 }
 
 void TObjEneSaver::run_death_reaction() {

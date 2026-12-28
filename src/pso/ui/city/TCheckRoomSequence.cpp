@@ -533,7 +533,7 @@ void TCheckRoomSequence::handle_root_choice() {
                 choice_menu->add_text_entry(get_shop_text(SHOP_TEXT_TAKE), 6, 1);
                 choice_menu->calc_window_size();
                 choice_menu->align_menu_entry_positions();
-                choice_menu->set_ready_flag();
+                choice_menu->disable_cursor_wrap();
                 choice_menu->set_position_xy(get_scale(), get_scale());
             }
             menu_step = CHECK_ROOM_MENU_STEP_WAIT;
@@ -571,7 +571,7 @@ void TCheckRoomSequence::handle_root_choice() {
                 choice_menu->add_text_entry(get_shop_text(SHOP_TEXT_DELETE), 6, 1);
                 choice_menu->calc_window_size();
                 choice_menu->align_menu_entry_positions();
-                choice_menu->set_ready_flag();
+                choice_menu->disable_cursor_wrap();
                 choice_menu->set_position_xy(get_scale(), get_scale());
             }
             menu_step = CHECK_ROOM_MENU_STEP_WAIT;
@@ -613,7 +613,7 @@ void TCheckRoomSequence::handle_deposit_choice() {
             choice_menu->add_text_entry(get_shop_text(SHOP_TEXT_ITEM), 6, 1);
             choice_menu->calc_window_size();
             choice_menu->align_menu_entry_positions();
-            choice_menu->set_ready_flag();
+            choice_menu->disable_cursor_wrap();
             choice_menu->set_position_xy(get_scale(), get_scale());
         }
         display_shop_message(SHOP_TEXT_CHECK_ROOM_WHAT_TO_DEPOSIT, 1);
@@ -655,7 +655,7 @@ void TCheckRoomSequence::handle_withdraw_choice() {
             choice_menu->add_text_entry(get_shop_text(SHOP_TEXT_ITEM), 6, 1);
             choice_menu->calc_window_size();
             choice_menu->align_menu_entry_positions();
-            choice_menu->set_ready_flag();
+            choice_menu->disable_cursor_wrap();
             choice_menu->set_position_xy(get_scale(), get_scale());
         }
         display_shop_message(SHOP_TEXT_CHECK_ROOM_WHAT_TO_TAKE, 1);

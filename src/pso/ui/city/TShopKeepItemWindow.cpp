@@ -221,7 +221,7 @@ void TShopKeepItemWindow::handle_deposit_list_select() {
     if (this->confirm_window == NULL) {
         this->confirm_window =
             create_yes_no_window(get_window_layout_position(43), this->player->get_entity_id(), NULL, NULL);
-        this->confirm_window->set_ready_flag();
+        this->confirm_window->disable_cursor_wrap();
         f32 scale = get_scale();
         this->confirm_window->set_position_xy(get_scale(), scale);
         set_state(SHOP_KEEP_ITEM_CONFIRM);
@@ -236,7 +236,7 @@ void TShopKeepItemWindow::update_number_input() {
         if (this->confirm_window == NULL) {
             entity_id = this->player->get_entity_id();
             this->confirm_window = create_yes_no_window(get_window_layout_position(43), entity_id, NULL, NULL);
-            this->confirm_window->set_ready_flag();
+            this->confirm_window->disable_cursor_wrap();
             scale = get_scale();
             this->confirm_window->set_position_xy(get_scale(), scale);
         }

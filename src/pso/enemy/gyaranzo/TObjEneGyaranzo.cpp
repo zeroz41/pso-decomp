@@ -517,14 +517,14 @@ void TObjEneGyaranzo::run_hit_reaction() {
             behavior_flags |= 1;
             return;
         }
-        clear_actor_flags(0x200200);
+        clear_actor_flags(ACTOR_FLAG_HIT | ACTOR_FLAG_ATTACKING);
     }
 }
 
 void TObjEneGyaranzo::update_damaged() {
     switch ((s32)state) {
     case STATE_ENTER:
-        actorFlags &= ~0x200000;
+        actorFlags &= ~ACTOR_FLAG_ATTACKING;
         requested_action = 3;
         state = STATE_RUN;
     case STATE_RUN: {

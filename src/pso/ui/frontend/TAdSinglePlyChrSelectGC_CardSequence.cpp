@@ -747,7 +747,7 @@ void init_fresh_character_card(void) {
         card->bank_items[i].init();
     }
     card->load_symbol_chat_data();
-    set_default_card_window_flags(card);
+    set_default_saved_options(card);
     init_default_short_list_order(card->short_list_order);
 }
 

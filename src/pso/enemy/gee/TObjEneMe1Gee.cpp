@@ -838,7 +838,7 @@ void TObjEneMe1Gee::state_appear(s32 msg) {
         set_next_mode(STATE_HOVER);
         this->status_flags &= ~STATUS_NOT_DRAWN;
         this->set_intangible();
-        this->actorFlags = (this->actorFlags & 0xFEFFFFFF);
+        this->actorFlags &= ~0x1000000;
         this->fade_mode = FADE_OUT;
         fade.start_fade_in();
         play_area_sound_effect(&this->position);

@@ -749,7 +749,7 @@ void TObjEneLappy::run_move_action() {
                     this->down_timer = 0;
                     this->idle_mode = IDLE_WANDER;
                     this->mode = MODE_MOVING;
-                    this->actorFlags &= ~0x240000;
+                    this->actorFlags &= ~(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_ATTACKING);
                 }
             }
         }
@@ -879,7 +879,7 @@ void TObjEneLappy::run_attack_action() {
     this->mode = MODE_ATTACKING;
     this->requested_action = 5;
     this->phase = ATTACKING_PHASE_TURN;
-    this->actorFlags |= 0x200000;
+    this->actorFlags |= ACTOR_FLAG_ATTACKING;
     if (this->last_attack_target != (s32)(id = this->targetId)) {
         this->last_attack_target = (s16)id;
         this->attack_streak = 0;
@@ -934,7 +934,7 @@ void TObjEneLappy::update_attacking() {
         apply_actor_gravity(NULL, 0.0f);
         if (action_flags != 4U) {
             velocity.x = velocity.y = velocity.z = 0.0f;
-            actorFlags &= ~0x200000;
+            actorFlags &= ~ACTOR_FLAG_ATTACKING;
             run_move_action();
             timer = 0;
         }
@@ -947,7 +947,7 @@ void TObjEneLappy::run_miss_reaction() {
     if (this->mode != MODE_MISS) {
         this->mode = MODE_MISS;
         this->requested_action = 1;
-        this->actorFlags &= ~0x600000;
+        this->actorFlags &= ~(ACTOR_FLAG_ATTACKING | ACTOR_FLAG_CASTING);
     }
 }
 
@@ -966,7 +966,7 @@ void TObjEneLappy::update_miss() {
 
 void TObjEneLappy::run_hit_reaction() {
     TObjPlayer *attacker;
-    this->actorFlags &= ~0x200000;
+    this->actorFlags &= ~ACTOR_FLAG_ATTACKING;
     if (this->lappy_flags & LAPPY_FLEEING) {
         this->clear_actor_flags(ACTOR_FLAG_HIT | ACTOR_STATUS_AILMENT_MASK);
         return;

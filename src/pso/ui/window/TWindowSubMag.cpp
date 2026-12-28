@@ -149,7 +149,7 @@ void TWindowSubMag::run_task() {
         help->unlock_page_flip();
         list->refresh_equip_list_by_type(2);
         list->clear_decided();
-        list->start_scroll(188.0f);
+        list->expand_to_height(188.0f);
         state = STATE_MAG_LIST;
     case STATE_MAG_LIST:
         update_displayed_item();
@@ -181,7 +181,7 @@ void TWindowSubMag::run_task() {
             help->enable_help_toggle();
             call_if_split_screen(help, client_id);
         }
-        list->start_scroll(188.0f);
+        list->expand_to_height(188.0f);
         if (card == NULL) {
             card = (TWindowMenu *)create_action_menu(list->get_cursor_value());
         }

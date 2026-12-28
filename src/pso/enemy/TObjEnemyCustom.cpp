@@ -163,7 +163,7 @@ void TObjEnemyCustom::update() {
     switch (state) {
     case STATE_ENTER:
         this->requested_action = 2;
-        actorFlags |= 0x200000;
+        actorFlags |= ACTOR_FLAG_ATTACKING;
         state = STATE_RUN;
     case STATE_RUN:
         enemy_turn_toward_dest(movementParameters->turn_speed);
@@ -181,7 +181,7 @@ void TObjEnemyCustom::update() {
         return;
     case STATE_LEAVE:
         next_action = MODE_MOVE;
-        actorFlags &= ~0x200000;
+        actorFlags &= ~ACTOR_FLAG_ATTACKING;
         break;
     }
 }
@@ -193,7 +193,7 @@ void TObjEnemyCustom::update_miss() {
     switch ((s32)state) {
     case STATE_ENTER:
         this->requested_action = 0;
-        actorFlags &= ~0x600000;
+        actorFlags &= ~(ACTOR_FLAG_ATTACKING | ACTOR_FLAG_CASTING);
         state = STATE_RUN;
     case STATE_RUN:
         advance_animation();
@@ -224,7 +224,7 @@ void TObjEnemyCustom::run_hit_reaction() {
 void TObjEnemyCustom::update_knockback_state() {
     switch (state) {
     case STATE_ENTER:
-        actorFlags &= ~0x200000;
+        actorFlags &= ~ACTOR_FLAG_ATTACKING;
         this->requested_action = 3;
         state = STATE_RUN;
     case STATE_RUN:
