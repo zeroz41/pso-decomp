@@ -107,8 +107,6 @@ u32 adsrSetup(ADSR_VARS *adsr) {
     adsr->state = 0;
     return salChangeADSRState(adsr);
 }
-#pragma push
-#pragma opt_common_subs on
 
 u32 adsrStartRelease(ADSR_VARS *adsr, u32 rtime) {
     switch (adsr->mode) {
@@ -141,8 +139,6 @@ u32 adsrStartRelease(ADSR_VARS *adsr, u32 rtime) {
 
     return 0;
 }
-
-#pragma pop
 
 u32 adsrRelease(ADSR_VARS *adsr) {
     switch (adsr->mode) {

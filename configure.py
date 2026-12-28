@@ -884,7 +884,7 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
 
 # MusyX (Factor 5). Its objects carry extab/extabindex for every non-leaf
 # function: C++ with exceptions on reproduces them and leaves .text alone.
-cflags_musyx = _switch(cflags_pso, "-O4,p", "-inline off", "-str reuse", "-sdata2 8", "-Cpp_exceptions on", drop=("-sdata", "-sym")) + ["-lang=c++"]
+cflags_musyx = _switch(cflags_pso, "-O4,p", "-inline auto", "-bool off", "-str reuse", "-sdata2 8", "-Cpp_exceptions on", drop=("-sdata", "-sym")) + ["-lang=c++"]
 
 # Prebuilt middleware after MusyX, in link order: (name, first .text address,
 # compiler, flags, per-file exceptions). Each library runs to the next one's
@@ -902,8 +902,8 @@ cflags_ask = _switch(cflags_middleware, "-inline on", "-str reuse,readonly")
 cflags_avetcp = _switch(cflags_middleware, "-inline on,level=3", "-str reuse,readonly")
 MIDDLEWARE: List[Tuple[str, int, str, List[str], Dict[str, Dict[str, Any]]]] = [
     # MusyX's synthesizer core, then its service, hardware and effect files.
-    ("musyx", 0x803A3858, "GC/1.2.5n", _switch(cflags_musyx, "-opt nocse"), {}),
-    ("musyx_hw", 0x803BAC70, "GC/1.2.5n", _switch(cflags_musyx, "-inline auto"), {}),
+    ("musyx", 0x803A3858, "GC/1.2.5n", cflags_musyx, {}),
+    ("musyx_hw", 0x803BAC70, "GC/1.2.5n", cflags_musyx, {}),
     # CRI ADX, LSC, SJ, MFCI and GCRNA ("Build:Jun 13 2002").
     ("cri", 0x803BFE50, "GC/2.6", cflags_cri, {}),
     # Sega's Ginja model library, built with -inline on.

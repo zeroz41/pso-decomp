@@ -56,9 +56,6 @@ u16 dataLayerNum;
 u16 dataMacTotal;
 u16 dataFXGroupNum;
 
-#pragma push
-#pragma opt_common_subs on
-
 s32 dataInsertKeymap(u16 cid, void *keymapdata) {
     long i;
     long j;
@@ -96,10 +93,6 @@ s32 dataInsertKeymap(u16 cid, void *keymapdata) {
     return 1;
 }
 
-#pragma pop
-
-#pragma push
-#pragma opt_common_subs on
 s32 dataRemoveKeymap(u16 sid) {
     long i;
     long j;
@@ -122,10 +115,6 @@ s32 dataRemoveKeymap(u16 sid) {
     return 0;
 }
 
-#pragma pop
-
-#pragma push
-#pragma opt_common_subs on
 s32 dataInsertLayer(u16 cid, void *layerdata, u16 size) {
     long i;
     long j;
@@ -165,10 +154,6 @@ s32 dataInsertLayer(u16 cid, void *layerdata, u16 size) {
     return 1;
 }
 
-#pragma pop
-
-#pragma push
-#pragma opt_common_subs on
 s32 dataRemoveLayer(u16 sid) {
     long i;
     long j;
@@ -190,11 +175,6 @@ s32 dataRemoveLayer(u16 sid) {
     hwEnableIrq();
     return 0;
 }
-
-#pragma pop
-
-#pragma push
-#pragma opt_common_subs on
 
 s32 dataInsertCurve(u16 cid, void *curvedata) {
     long i;
@@ -234,10 +214,6 @@ s32 dataInsertCurve(u16 cid, void *curvedata) {
     return 1;
 }
 
-#pragma pop
-
-#pragma push
-#pragma opt_common_subs on
 s32 dataRemoveCurve(u16 sid) {
     long i;
     long j;
@@ -259,11 +235,6 @@ s32 dataRemoveCurve(u16 sid) {
     hwEnableIrq();
     return 0;
 }
-
-#pragma pop
-
-#pragma push
-#pragma opt_common_subs on
 
 u32 dataInsertSDir(SynthSDirData *sdir, void *smp_data) {
     s32 i;
@@ -310,11 +281,6 @@ u32 dataInsertSDir(SynthSDirData *sdir, void *smp_data) {
 
     return 1;
 }
-
-#pragma pop
-
-#pragma push
-#pragma opt_common_subs on
 
 s32 dataRemoveSDir(SynthSDirData *sdir) {
     long i;
@@ -374,11 +340,6 @@ s32 dataRemoveSDir(SynthSDirData *sdir) {
     return 0;
 }
 
-#pragma pop
-
-#pragma push
-#pragma opt_common_subs on
-
 s32 dataAddSampleReference(u16 sid) {
     u32 i;
     SynthSampleHeader *header;
@@ -407,8 +368,6 @@ done:
     return 1;
 }
 
-#pragma pop
-
 s32 dataRemoveSampleReference(u16 id) {
     u32 i;
 
@@ -428,10 +387,6 @@ s32 dataRemoveSampleReference(u16 id) {
     return 0;
 }
 
-#pragma push
-#pragma opt_common_subs on
-#pragma dont_inline off
-#pragma inline_depth(4)
 s32 dataInsertFX(u16 gid, FX_TAB *fx, u16 fxNum) {
     long i;
 
@@ -457,10 +412,6 @@ s32 dataInsertFX(u16 gid, FX_TAB *fx, u16 fxNum) {
     return 0;
 }
 
-#pragma pop
-
-#pragma push
-#pragma opt_common_subs on
 s32 dataRemoveFX(u16 gid) {
     long i;
     long j;
@@ -481,10 +432,6 @@ s32 dataRemoveFX(u16 gid) {
     return 0;
 }
 
-#pragma pop
-
-#pragma push
-#pragma opt_common_subs on
 s32 dataInsertMacro(u16 mid, void *macroaddr) {
     long main;
     long pos;
@@ -538,11 +485,6 @@ s32 dataInsertMacro(u16 mid, void *macroaddr) {
     return 0;
 }
 
-#pragma pop
-
-#pragma push
-#pragma opt_common_subs on
-
 s32 dataRemoveMacro(u16 mid) {
     s32 main;
     s32 base;
@@ -578,14 +520,9 @@ s32 dataRemoveMacro(u16 mid) {
     return 0;
 }
 
-#pragma pop
-
 s32 maccmp(void *key, void *entry) {
     return ((SynthMacSubTab *)key)->id - ((SynthMacSubTab *)entry)->id;
 }
-
-#pragma push
-#pragma opt_common_subs on
 
 SynthMacroStep *dataGetMacro(u16 mid) {
     static s32 base;
@@ -607,14 +544,10 @@ SynthMacroStep *dataGetMacro(u16 mid) {
     return NULL;
 }
 
-#pragma pop
-
 s32 smpcmp(void *key, void *entry) {
     return ((SynthSDirData *)key)->id - ((SynthSDirData *)entry)->id;
 }
 
-#pragma push
-#pragma opt_common_subs on
 s32 dataGetSample(s16 sid, SAMPLE_INFO *newsmp) {
     static SynthSDirData key;
     static SynthSDirData *result;
@@ -646,8 +579,6 @@ s32 dataGetSample(s16 sid, SAMPLE_INFO *newsmp) {
 
     return -1;
 }
-
-#pragma pop
 
 s32 curvecmp(void *key, void *entry) {
     return ((SynthDataTab *)key)->id - ((SynthDataTab *)entry)->id;

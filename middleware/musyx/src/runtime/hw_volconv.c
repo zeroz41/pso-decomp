@@ -60,12 +60,6 @@ static f32 pan_tab_dpl2[4] = {
     1.f,
 };
 
-
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
-#pragma auto_inline on
-#pragma opt_common_subs on
 #pragma exceptions off
 inline f32 volFmodf(f32 x, f32 m) {
     f32 a = __fabsf(m);
@@ -166,6 +160,5 @@ void salCalcVolume(u8 voltab_index, SAL_VOLINFO *vi, f32 vol, u32 pan, u32 span,
         vi->volAuxBS = 0.f;
     }
 }
-#pragma pop
 
 }

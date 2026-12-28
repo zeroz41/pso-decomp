@@ -1,7 +1,6 @@
 #include <string.h>
 #include <musyx/musyx.h>
 #include <musyx/runtime/musyx_internal.h>
-#pragma bool off
 
 extern "C" {
 
@@ -116,8 +115,6 @@ body:
     svoice->curAddr = svoice->addr + (op->para[1] & 0xFFFF);
 }
 
-#pragma push
-#pragma opt_common_subs on
 void mcmdPlayMacro(SynthVoice *svoice, SynthMacroStep *step) {
     s32 key;
     u32 new_child;
@@ -151,10 +148,7 @@ void mcmdPlayMacro(SynthVoice *svoice, SynthMacroStep *step) {
         svoice->lastVID = 0xFFFFFFFF;
     }
 }
-#pragma pop
 
-#pragma push
-#pragma opt_common_subs on
 void mcmdStartSample(SynthVoice *svoice, SynthMacroStep *step) {
     static SAMPLE_INFO newsmp;
     u16 smp = step->para[0] >> 8;
@@ -193,7 +187,6 @@ void mcmdStartSample(SynthVoice *svoice, SynthMacroStep *step) {
     svoice->cFlags |= 0x20;
     synthKeyStateUpdate(svoice);
 }
-#pragma pop
 
 void mcmdVibrato(SynthVoice *svoice, SynthMacroStep *op) {
     u32 v;
@@ -244,8 +237,6 @@ void mcmdVibrato(SynthVoice *svoice, SynthMacroStep *op) {
     }
 }
 
-#pragma push
-#pragma opt_common_subs on
 void DoSetPitch(SynthVoice *svoice) {
     u32 f;
     u32 of;
@@ -311,10 +302,7 @@ void DoSetPitch(SynthVoice *svoice) {
         }
     }
 }
-#pragma pop
 
-#pragma push
-#pragma opt_common_subs on
 void mcmdSetADSR(SynthVoice *svoice, SynthMacroStep *step) {
     SynthADSRInfo adsr;
     SynthADSRInfo *adsr_ptr;
@@ -357,10 +345,7 @@ void mcmdSetADSR(SynthVoice *svoice, SynthMacroStep *step) {
         svoice->cFlags |= 0x100;
     }
 }
-#pragma pop
 
-#pragma push
-#pragma opt_common_subs on
 void mcmdSetPitchADSR(SynthVoice *svoice, SynthMacroStep *step) {
     SynthADSRInfo adsr;
     SynthADSRInfo *adsr_ptr;
@@ -412,10 +397,7 @@ void mcmdSetPitchADSR(SynthVoice *svoice, SynthMacroStep *step) {
     adsrSetup(&svoice->pitchADSR);
     svoice->cFlags |= 0x20000000000;
 }
-#pragma pop
 
-#pragma push
-#pragma opt_common_subs on
 void DoPanningSetup(SynthVoice *svoice, SynthMacroStep *step, u8 pi) {
     u32 mstime;
     s32 width = (u16)(step->para[0] >> 16);
@@ -432,39 +414,8 @@ void DoPanningSetup(SynthVoice *svoice, SynthMacroStep *step, u8 pi) {
 
     svoice->cFlags |= 0x200000000000;
 }
-#pragma pop
 
-#pragma push
-#pragma opt_common_subs on
 u32 TranslateVolume(u32 volume, u16 curve) {
-    u8 *ptr;
-    u32 vlow;
-    u32 vhigh;
-    s32 d;
-
-    if (curve != 0xFFFF) {
-        if ((ptr = (u8 *)dataGetCurve(curve))) {
-            vhigh = (volume >> 16) & 0xFFFF;
-            vlow = volume & 0xFFFF;
-
-            if (vhigh < 0x7f) {
-                d = vlow * (ptr[vhigh + 1] - ptr[vhigh]);
-                volume = d + (ptr[vhigh] << 16);
-            } else {
-                volume = ptr[vhigh] << 16;
-            }
-        }
-    }
-
-    return volume;
-}
-#pragma pop
-
-#pragma push
-#pragma opt_common_subs on
-#pragma dont_inline off
-#pragma inline_depth(4)
-static inline u32 TranslateVolumeInline(u32 volume, u16 curve) {
     u8 *ptr;
     u32 vlow;
     u32 vhigh;
@@ -515,19 +466,14 @@ void DoEnvelopeCalculation(SynthVoice *svoice, SynthMacroStep *step, s32 start_v
 
     curve = (u16)(u8)(step->para[0] >> 0x18);
     curve |= (((u16)(u8)step->para[1]) << 8);
-    tvol = TranslateVolumeInline(tvol, curve);
+    tvol = TranslateVolume(tvol, curve);
     svoice->envTarget = tvol;
     svoice->envCurrent = start_vol;
     svoice->envDelta = (s32)(tvol - start_vol) / mstime;
     svoice->volume = start_vol;
     svoice->cFlags |= 0x8000;
 }
-#pragma pop
 
-#pragma push
-#pragma opt_common_subs on
-#pragma dont_inline off
-#pragma inline_depth(4)
 static inline u32 mcmdSetKeyInline(SynthVoice *svoice, SynthMacroStep *step) {
     svoice->curNote = (u8)(step->para[0] >> 8) & 0x7f;
     svoice->curDetune = (s8)(step->para[0] >> 0x10);
@@ -572,7 +518,6 @@ void mcmdRandomKey(SynthVoice *svoice, SynthMacroStep *step) {
     step->para[1] = 0;
     mcmdSetKeyInline(svoice, step);
 }
-#pragma pop
 
 void SelectSource(SynthVoice *svoice, CtrlDest *ch, SynthMacroStep *op, u64 mask, u32 flag) {
     u8 x;
@@ -640,11 +585,8 @@ s32 varGet32(SynthVoice *svoice, u32 isExCtrl, u8 index) {
     if (isExCtrl != 0) {
         return inpGetExCtrl(svoice, index);
     }
-    index = index & 0x1F;
-    if (index < 0x10) {
-        return svoice->local_vars[index];
-    }
-    return synthGlobalVariable[index - 16];
+    index &= 0x1f;
+    return index < 16 ? svoice->local_vars[index] : synthGlobalVariable[index - 16];
 }
 
 s16 varGet(SynthVoice *svoice, u32 isExCtrl, u8 index) {
@@ -674,11 +616,6 @@ void varSet32(SynthVoice *svoice, u32 isExCtrl, u8 index, s32 val) {
     }
     synthGlobalVariable[index - 16] = val;
 }
-
-#pragma push
-#pragma opt_common_subs on
-#pragma dont_inline off
-#pragma inline_depth(4)
 
 static inline s16 varGetInline(SynthVoice *svoice, u32 ctrl, u8 index) {
     return varGet32(svoice, ctrl, index);
@@ -718,12 +655,7 @@ void mcmdVarCalculation(SynthVoice *svoice, SynthMacroStep *step, u8 op) {
     varSetInline(svoice, (u8)(step->para[0] >> 8), (u8)(step->para[0] >> 0x10),
                  (t < -0x8000 ? -0x8000 : t > 0x7FFF ? 0x7FFF : t));
 }
-#pragma pop
 
-#pragma push
-#pragma opt_common_subs on
-#pragma dont_inline off
-#pragma inline_depth(4)
 static inline s32 varGetLocal32(SynthVoice *svoice, u32 ctrl, u8 index) {
     index &= 0x1f;
     return index < 16 ? svoice->local_vars[index] : synthGlobalVariable[index - 16];
@@ -780,10 +712,7 @@ void mcmdSendMessage(SynthVoice *svoice, SynthMacroStep *step) {
         macPostMessage(varGetLocal32(svoice, 0, (u8)step->para[1]), mesg);
     }
 }
-#pragma pop
 
-#pragma push
-#pragma opt_common_subs on
 void mcmdSetKeyGroup(SynthVoice *svoice, SynthMacroStep *step) {
     u32 i;
     u8 kg;
@@ -807,12 +736,7 @@ void mcmdSetKeyGroup(SynthVoice *svoice, SynthMacroStep *step) {
         svoice->keyGroup = kg;
     }
 }
-#pragma pop
 
-#pragma push
-#pragma opt_common_subs on
-#pragma dont_inline off
-#pragma inline_depth(4)
 static inline int SendSingleKeyOff(u32 voiceid) {
     u32 i;
     if (voiceid != 0xFFFFFFFF) {
@@ -1269,21 +1193,13 @@ static inline void mcmdAuxBFXSelect(SynthVoice *svoice, SynthMacroStep *step) {
     SelectSource(svoice, &inpAuxB[svoice->studio][i], step, mask[i], dirty[i]);
 }
 
-static inline s32 varGet32Inline(SynthVoice *svoice, u32 ctrl, u8 index) {
-    if (ctrl != 0) {
-        return inpGetExCtrl(svoice, index);
-    }
-    index &= 0x1f;
-    return index < 16 ? svoice->local_vars[index] : synthGlobalVariable[index - 16];
-}
-
 static inline void mcmdSetVarImmediate(SynthVoice *svoice, SynthMacroStep *step) {
     varSetInline(svoice, (u8)(step->para[0] >> 8), (u8)(step->para[0] >> 0x10), (s16)step->para[1]);
 }
 
 static inline void mcmdIfVarCompare(SynthVoice *svoice, SynthMacroStep *step, u8 cmp) {
-    s32 a = varGet32Inline(svoice, (u8)(step->para[0] >> 8), (u8)(step->para[0] >> 0x10));
-    s32 b = varGet32Inline(svoice, (u8)(step->para[0] >> 0x18), (u8)step->para[1]);
+    s32 a = varGet32(svoice, (u8)(step->para[0] >> 8), (u8)(step->para[0] >> 0x10));
+    s32 b = varGet32(svoice, (u8)(step->para[0] >> 0x18), (u8)step->para[1]);
     u8 result;
     switch (cmp) {
     case 0:
@@ -1661,12 +1577,6 @@ void macHandleActive(SynthVoice *svoice) {
         }
     } while (!ex);
 }
-#pragma pop
-
-#pragma push
-#pragma opt_common_subs on
-#pragma dont_inline off
-#pragma inline_depth(4)
 
 static inline u32 HasHWEventTrap(SynthVoice *svoice) {
     if (svoice->trapEventAny != 0) {
@@ -1703,7 +1613,6 @@ void macHandle(u32 deltaTime) {
     }
     macRealTime += deltaTime;
 }
-#pragma pop
 
 void macSampleEndNotify(SynthVoice *svoice) {
     u32 done;
@@ -1823,22 +1732,7 @@ void UnYieldMacro(SynthVoice *svoice, u32 noForceUpdate) {
 
 void macMakeActive(SynthVoice *svoice) {
     if (svoice->macState != 0) {
-        if (svoice->wait != 0) {
-            if (svoice->wait != 0xFFFFFFFFFFFFFFFFULL) {
-                if (svoice->prevTimeQueueMacro == NULL) {
-                    macTimeQueue = svoice->nextTimeQueueMacro;
-                } else {
-                    svoice->prevTimeQueueMacro->nextTimeQueueMacro = svoice->nextTimeQueueMacro;
-                }
-                if (svoice->nextTimeQueueMacro != NULL) {
-                    svoice->nextTimeQueueMacro->prevTimeQueueMacro = svoice->prevTimeQueueMacro;
-                }
-            }
-            synthForceLowPrecisionUpdate(svoice);
-            svoice->wait = 0;
-            svoice->waitTime = macRealTime;
-            svoice->cFlags &= ~0x40004ULL;
-        }
+        UnYieldMacro(svoice, 0);
         if ((svoice->nextMacActive = macActiveList) != NULL) {
             macActiveList->prevMacActive = svoice;
         }
@@ -1863,21 +1757,7 @@ void macMakeInactive(SynthVoice *svoice, s32 state) {
         }
     }
     if (state == 2) {
-        if (svoice->wait != 0) {
-            if (svoice->wait != (u64)-1) {
-                if (svoice->prevTimeQueueMacro == NULL) {
-                    macTimeQueue = svoice->nextTimeQueueMacro;
-                } else {
-                    svoice->prevTimeQueueMacro->nextTimeQueueMacro = svoice->nextTimeQueueMacro;
-                }
-                if (svoice->nextTimeQueueMacro != NULL) {
-                    svoice->nextTimeQueueMacro->prevTimeQueueMacro = svoice->prevTimeQueueMacro;
-                }
-            }
-            svoice->wait = 0;
-            svoice->waitTime = macRealTime;
-            svoice->cFlags &= ~0x40004ULL;
-        }
+        UnYieldMacro(svoice, 1);
     }
     svoice->macState = state;
 }
@@ -1904,20 +1784,7 @@ u32 macStart(u16 macid, u8 priority, u8 maxVoices, u16 allocId, u8 key, u8 vol, 
         if (id != 0xFFFFFFFF) {
             v = &synthVoice[id];
             vidRemoveVoiceReferences(v);
-            if (v->macState != 2) {
-                if (v->macState == 0) {
-                    if (v->prevMacActive == NULL) {
-                        macActiveList = v->nextMacActive;
-                    } else {
-                        v->prevMacActive->nextMacActive = v->nextMacActive;
-                    }
-                    if (v->nextMacActive != NULL) {
-                        v->nextMacActive->prevMacActive = v->prevMacActive;
-                    }
-                }
-                UnYieldMacro(v, 1);
-                v->macState = 2;
-            }
+            macMakeInactive(v, 2);
             v->cFlags = (v->cFlags & 0x10) | 2;
             if (hwIsActive(id)) {
                 v->cFlags |= 1;
@@ -1964,15 +1831,7 @@ u32 macStart(u16 macid, u8 priority, u8 maxVoices, u16 allocId, u8 key, u8 vol, 
             voiceSetPriority(v, priority);
             vid = vidMakeNew(v, new_vid);
             if (vid != 0xFFFFFFFF) {
-                if (v->macState != 0) {
-                    UnYieldMacro(v, 0);
-                    if ((v->nextMacActive = macActiveList) != NULL) {
-                        macActiveList->prevMacActive = v;
-                    }
-                    v->prevMacActive = NULL;
-                    macActiveList = v;
-                    v->macState = 0;
-                }
+                macMakeActive(v);
                 return vid;
             }
             if (hwIsActive(id)) {

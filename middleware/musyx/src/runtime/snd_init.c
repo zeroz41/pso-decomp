@@ -2,10 +2,6 @@
 
 extern "C" {
 
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
-#pragma opt_common_subs on
 static inline s32 DoInit(u32 mixFrq, u32 aramSize, u32 numVoices, u32 flags) {
     u32 ret = 0;
     dataInitStack();
@@ -41,6 +37,5 @@ s32 sndInit(u8 voices, u8 music, u8 sfx, u8 studios, u32 flags, u32 aramSize) {
     }
     return ret;
 }
-#pragma pop
 
 }

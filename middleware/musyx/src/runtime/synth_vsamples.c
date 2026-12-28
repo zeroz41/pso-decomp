@@ -37,11 +37,6 @@ typedef struct VS {
 
 static VS vs;
 
-#pragma push
-#pragma opt_common_subs on
-#pragma dont_inline off
-#pragma inline_depth(4)
-
 void vsInit(void) {
     u32 i;
     vs.numBuffers = 0;
@@ -244,7 +239,5 @@ void vsSampleUpdates(void) {
         }
     }
 }
-
-#pragma pop
 
 }

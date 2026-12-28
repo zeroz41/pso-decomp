@@ -1,6 +1,5 @@
 #include <string.h>
 #include <musyx/runtime/musyx_internal.h>
-#pragma dont_inline on
 
 extern "C" {
 
@@ -40,8 +39,6 @@ void inpSetGlobalMIDIDirtyFlag(u8 chan, u8 midiSet, u32 flag) {
     inpGlobalMIDIDirtyFlags[midiSet][chan] |= flag;
 }
 
-#pragma push
-#pragma dont_inline off
 static inline void inpSetRPNHi(u8 set, u8 channel, u8 value) {
     u16 rpn;
     u32 i;
@@ -175,7 +172,6 @@ void inpSetMidiCtrl(u8 ctrl, u8 channel, u8 set, u8 value) {
         }
     }
 }
-#pragma pop
 
 void inpSetMidiCtrl14(u8 ctrl, u8 channel, u8 set, u16 value) {
     if (channel == 0xFF) {
@@ -565,9 +561,6 @@ u16 inpGetTremolo(SynthVoice *svoice) {
     return _GetInputValue(svoice, &svoice->inpTremolo, svoice->midi, svoice->midiSet);
 }
 
-#pragma push
-#pragma bool off
-#pragma dont_inline off
 static inline u32 inpResetGlobalMIDIDirtyFlag(u8 chan, u8 midiSet, u32 flag) {
     u32 ret;
     if ((ret = (flag & inpGlobalMIDIDirtyFlags[midiSet][chan]) != 0) != 0) {
@@ -592,10 +585,7 @@ u16 inpGetAuxB(u8 studio, u8 index, u8 midi, u8 midiSet) {
     static u32 dirtyMask[4] = {0x80000010, 0x80000020, 0x80000040, 0x80000080};
     return GetGlobalInputValue(&inpAuxB[studio][index], dirtyMask[index], midi, midiSet);
 }
-#pragma pop
 
-#pragma push
-#pragma dont_inline off
 static inline void inpResetGlobalMIDIDirtyFlags(void) {
     u32 i, j;
     for (i = 0; i < 8; ++i) {
@@ -671,31 +661,37 @@ void inpInit(SynthVoice *svoice) {
     }
 }
 
-#pragma pop
-
 u8 inpTranslateExCtrl(u8 ctrl) {
     switch (ctrl) {
     case 0x80:
-        return 0x80U;
+        ctrl = 0x80;
+        break;
     case 0x81:
-        return 0x82U;
+        ctrl = 0x82;
+        break;
     case 0x82:
-        return 0xA0U;
+        ctrl = 0xA0;
+        break;
     case 0x83:
-        return 0xA1U;
+        ctrl = 0xA1;
+        break;
     case 0x84:
-        return 0x83U;
+        ctrl = 0x83;
+        break;
     case 0x85:
-        return 0x84U;
+        ctrl = 0x84;
+        break;
     case 0x86:
-        return 0xA2U;
+        ctrl = 0xA2;
+        break;
     case 0x87:
-        return 0xA3U;
+        ctrl = 0xA3;
+        break;
     case 0x88:
-        return 0xA4U;
-    default:
-        return ctrl;
+        ctrl = 0xA4;
+        break;
     }
+    return ctrl;
 }
 
 u16 inpGetExCtrl(SynthVoice *svoice, u8 ctrl) {

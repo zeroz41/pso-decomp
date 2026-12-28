@@ -42,10 +42,6 @@ void dataInitStack(void) {
     sp = 0;
 }
 
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
-
 static inline SynthPoolMemData *GetPoolAddr(u16 id, SynthPoolMemData *m) {
     while (m->nextOff != 0xFFFFFFFF) {
         if (m->id == id) {
@@ -143,8 +139,6 @@ void InsertData(u16 id, void *data, u8 dataType, u32 remove) {
     }
 }
 
-#pragma pop
-
 void ScanIDList(u16 *p, void *data, u8 dataType, u32 remove) {
     u16 i;
     u16 v;
@@ -192,10 +186,6 @@ void ScanIDListReverse(u16 *start, void *data, u8 dataType, u32 remove) {
 }
 
 static SynthGroupStack gs[128];
-#pragma push
-#pragma opt_common_subs on
-#pragma dont_inline off
-#pragma inline_depth(4)
 static inline void InsertSamples(u16 *ref, void *samples, SynthSDirData *sdir) {
     samples = hwTransAddr(samples);
     if (dataInsertSDir(sdir, samples)) {
@@ -233,12 +223,6 @@ u32 sndPushGroup(void *prj_data, u16 gid, void *samples, void *sdir, void *pool)
     }
     return 0;
 }
-#pragma pop
-
-#pragma push
-#pragma opt_common_subs on
-#pragma dont_inline off
-#pragma inline_depth(4)
 
 static inline void RemoveMacros(u16 *ref) { ScanIDList(ref, NULL, 0, 1); }
 static inline void RemoveCurves(u16 *ref) { ScanIDList(ref, NULL, 4, 1); }
@@ -280,8 +264,6 @@ u32 sndPopGroup(void) {
     }
     return 1;
 }
-
-#pragma pop
 
 u32 seqPlaySong(u16 sgid, u16 sid, void *arrfile, SynthPlayPara *para, u8 irq_call, s32 studio) {
     SynthGroupStack *tbl = gs;

@@ -15,9 +15,6 @@ u8 startGroupNum;
 u8 startListNum;
 u8 runListNum;
 
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
 void UpdateRoomDistances(void) {
     SND_FVECTOR d;
     SND_ROOM *r;
@@ -41,13 +38,7 @@ void UpdateRoomDistances(void) {
         }
     }
 }
-#pragma pop
 
-
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
-#pragma opt_common_subs on
 void CheckRoomStatus(void) {
     SND_LISTENER *li;
     SND_EMITTER *em;
@@ -173,12 +164,7 @@ void CheckRoomStatus(void) {
         }
     }
 }
-#pragma pop
 
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
-#pragma opt_common_subs on
 static inline void CalcDoorParameters_S3D(SND_DOOR *door) {
     f32 f;
     f32 v = door->open;
@@ -219,12 +205,7 @@ void CheckDoorStatus(void) {
         }
     }
 }
-#pragma pop
 
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
-#pragma opt_common_subs on
 static inline f32 sqrtf_S3D(f32 x) {
     static const f64 _half = .5;
     static const f64 _three = 3.0;
@@ -327,12 +308,7 @@ void CalcEmitter(SND_EMITTER *em, f32 *vol, f32 *doppler, f32 *xPan, f32 *yPan, 
         *zPan = pan.z / n;
     }
 }
-#pragma pop
 
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
-#pragma opt_common_subs on
 static inline u8 clip127_S3D(u8 v) {
     if (v > 0x7f) {
         return 0x7f;
@@ -374,7 +350,6 @@ void SetFXParameters(SND_EMITTER *const em, f32 vol, f32 xPan, f32 yPan, f32 zPa
         }
     }
 }
-#pragma pop
 
 void EmitterShutdown(SND_EMITTER *em) {
     if (em->next != 0) {
@@ -391,6 +366,16 @@ void EmitterShutdown(SND_EMITTER *em) {
     }
 }
 
+static inline void RemoveEmitter_S3D(SND_EMITTER *em) {
+    if (sndActive != 0) {
+        hwDisableIrq();
+        if (em->flags & 0x10000) {
+            EmitterShutdown(em);
+        }
+        hwEnableIrq();
+    }
+}
+
 void s3dKillEmitterByFXID(FX_TAB *fxTab, u32 num) {
     SND_EMITTER *n;
     SND_EMITTER *next;
@@ -400,13 +385,7 @@ void s3dKillEmitterByFXID(FX_TAB *fxTab, u32 num) {
         next = n->next;
         for (i = 0; i < num; i++) {
             if (n->fxid == fxTab[i].id) {
-                if (sndActive != 0) {
-                    hwDisableIrq();
-                    if (n->flags & 0x10000) {
-                        EmitterShutdown(n);
-                    }
-                    hwEnableIrq();
-                }
+                RemoveEmitter_S3D(n);
                 break;
             }
         }
@@ -442,9 +421,6 @@ static START_LIST startList[64];
 static RUN_LIST runList[64];
 SND_EMITTER default_em_S3D;
 
-
-#pragma push
-#pragma opt_common_subs on
 void AddRunningEmitter(SND_EMITTER *em, f32 vol) {
     s32 i;
     RUN_LIST *rl;
@@ -484,10 +460,7 @@ void AddRunningEmitter(SND_EMITTER *em, f32 vol) {
     runList[runListNum].em = em;
     runList[runListNum++].vol = vol;
 }
-#pragma pop
 
-#pragma push
-#pragma opt_common_subs on
 u32 AddStartingEmitter(SND_EMITTER *em, f32 vol, f32 xPan, f32 yPan, f32 zPan, f32 pitch) {
     s32 i;
     START_LIST *sl;
@@ -536,11 +509,7 @@ u32 AddStartingEmitter(SND_EMITTER *em, f32 vol, f32 xPan, f32 yPan, f32 zPan, f
 
     return 1;
 }
-#pragma pop
 
-#pragma push
-#pragma opt_common_subs on
-#pragma bool off
 void StartContinousEmitters(void) {
     s32 i;
     START_LIST *sl;
@@ -593,34 +562,11 @@ void StartContinousEmitters(void) {
         }
     }
 }
-#pragma pop
 
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
-#pragma opt_common_subs on
-#pragma bool off
 static inline void ClearStartList_S3D(void) {
     startGroupNum = 0;
     startListNum = 0;
     runListNum = 0;
-}
-
-static inline void EmitterShutdown_S3D(SND_EMITTER *em) {
-    if (em->next != 0) {
-        em->next->prev = em->prev;
-    }
-
-    if (em->prev != 0) {
-        em->prev->next = em->next;
-    } else {
-        s3dEmitterRoot = em->next;
-    }
-
-    em->flags &= 0xFFFF;
-    if (em->vid != -1) {
-        synthSendKeyOff(em->vid);
-    }
 }
 
 void s3dHandle(void) {
@@ -642,7 +588,7 @@ void s3dHandle(void) {
     for (; em != 0; em = nem) {
         nem = em->next;
         if ((em->flags & 0x40000) != 0) {
-            EmitterShutdown_S3D(em);
+            EmitterShutdown(em);
             continue;
         }
         if ((em->flags & 0x20001) != 0) {
@@ -656,7 +602,7 @@ void s3dHandle(void) {
                     em->flags &= ~0x20000;
                     goto found_emitter;
                 } else if (vol == 0.f && em->flags & 0x40) {
-                    EmitterShutdown_S3D(em);
+                    EmitterShutdown(em);
                     continue;
                 }
 
@@ -718,7 +664,6 @@ void s3dHandle(void) {
     CheckRoomStatus();
     CheckDoorStatus();
 }
-#pragma pop
 
 void s3dInit(s32 flags) {
     s3dEmitterRoot = 0;

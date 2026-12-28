@@ -45,7 +45,7 @@ s32 sndPitchUpOne(u16 current) {
 }
 
 u32 sndGetPitch(u8 note, u32 r) {
-    u32 base;
+    u8 base;
     f32 v;
     if (r == 0xFFFFFFFF) {
         r = 0x40005622;
