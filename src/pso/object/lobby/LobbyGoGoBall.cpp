@@ -607,10 +607,6 @@ TGoGoBallGame::~TGoGoBallGame() {
     close_gogo_ball_timer();
 }
 
-void GoGoBallConfig::copy_state(GoGoBallConfig *src) {
-    *this = *src;
-}
-
 void TGoGoBallGame::run_task() {
     ControllerInputContext *pad;
     s32 m;
@@ -637,7 +633,7 @@ void TGoGoBallGame::run_task() {
         } else if (idx < 0) {
             idx = 0;
         }
-        gogo_ball_configuration.copy_state(&gogo_ball_configs[idx]);
+        gogo_ball_configuration = gogo_ball_configs[idx];
         new TObjSoccer(tl_03);
         new TGoGoBallGoal(&gogo_ball_configuration.team0_goal, 1, gogo_ball_configuration.lifetime, tl_04);
         new TGoGoBallGoal(&gogo_ball_configuration.team1_goal, 0, gogo_ball_configuration.lifetime, tl_04);

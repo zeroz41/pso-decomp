@@ -94,14 +94,10 @@ void TAdChrMoveEffectGC::run_task() {
     }
 }
 
-void TAdChrMoveEffectGC::copy_effect_data(void *dest, void *source) {
-    *static_cast<ChrMoveEffectParams *>(dest) = *static_cast<ChrMoveEffectParams *>(source);
-}
-
 void TAdChrMoveEffectGC::start_move_effect(ChrMoveEffectParams *params) {
     s32 i;
     for (i = 0; i < ARRAY_COUNT(entries); i++) {
-        copy_effect_data(&entries[i], params);
+        static_cast<ChrMoveEffectParams &>(entries[i]) = *params;
     }
     reset_effect_entries();
     active = 1;

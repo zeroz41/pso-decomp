@@ -111,16 +111,6 @@ void TQuestListChallenge::handle_confirm_select() {
     }
 }
 
-static inline TWindowMenu *create_quest_confirmation_menu(const NJS_POINT2 *position, u16 client, const char *yes_text,
-                                                          const char *no_text) {
-    return create_yes_no_window(position, client, yes_text, no_text);
-}
-
-static inline TWindowMessage *create_quest_detail_window(const NJS_POINT2 *position, const f32 *size, u32 rows,
-                                                         u16 client) {
-    return TWindowMessage::create(position, size, rows, client);
-}
-
 void TQuestListChallenge::update_selection() {
     s32 sel;
     s32 id;
@@ -150,7 +140,7 @@ void TQuestListChallenge::update_selection() {
         if (info_window == NULL) {
             ChallengeWindowExtent p = quest_list_challenge_window_extent[0].extent;
             id = (u16)player->get_entity_id();
-            info_window = create_quest_detail_window(get_window_layout_position(46), p.dimensions, 1, id);
+            info_window = TWindowMessage::create(get_window_layout_position(46), p.dimensions, 1, (u16)id);
             text2 = get_quest_list_text(text_group, entries[sel].confirm_text);
             info_window->append_line(text2, 0x80);
             info_window->set_depth(37000.0f);
@@ -160,7 +150,7 @@ void TQuestListChallenge::update_selection() {
         }
         if (confirmation == NULL) {
             id = (u16)player->get_entity_id();
-            confirmation = create_quest_confirmation_menu(get_window_layout_position(43), id, NULL, NULL);
+            confirmation = create_yes_no_window(get_window_layout_position(43), (u16)id, NULL, NULL);
             confirmation->set_position_xy(get_scale(), get_scale());
             if (sequence != NULL) {
                 sequence->display_guild_message(GUILD_TEXT_TAKE_OFFER, 0x80);

@@ -481,7 +481,7 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     # (no shared .rodata base, though the tables precede the unit's pooled double): -pool off.
     "pso/ui/window/WindowDrawContext.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
     "pso/boss/derolle/TObjBoss2Tunnel_Snapshot.cpp": {"cflags": _switch(cflags_pso, "-opt nopropagation", "-pool off")},
-    "pso/object/door/TODoorLabo.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred", "-pool off")},
+    "pso/object/door/TODoorLabo.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
     # -opt nolifetimes: TObjCityMainWarp::open_confirm_window.
     "pso/object/warp/TObjLaboMapWarp.cpp": {"cflags": _switch(cflags_pso, "-pool off", "-opt nolifetimes")},
     # TLobby__sub_8034DAA0 addresses its four .rodata parameter records with a lis/addi each (no shared
@@ -495,7 +495,6 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     # update_stat_messages reaches its strings "LEVEL " 0x8044F534, "HP +" 0x8044F53C and "TP +" 0x8044F544
     # with a lis/addi each (no shared .rodata base): -pool off.
     "pso/ui/window/TWindowSetLevelUp.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    "pso/object/trap/TOTrapSeabed01.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
     "pso/system/movie/TMovie.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
     # run_task reaches now_loading_pos and both Vec templates with a lis/addi each: -pool off.
     # The 1-byte chr_select_state at 0x805D4A78 is followed by 7 pad bytes, so 0x805D4A80 starts a new TU: 0x8001C5F8 cuts the unit.
@@ -530,46 +529,35 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     # consume_telepipe_arrival reaches each .rodata object with its own lis/addi (no shared base): -pool off.
     "pso/technique/TTecLuker.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
     "pso/enemy/darkgunner/TObjEneDarkGunner.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
-    # -inline on: copy_effect_data inlines the compiler-made ChrMoveEffectParams operator=.
-    "pso/ui/frontend/TAdChrMoveEffectGC.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred", "-pool off")},
+    "pso/ui/frontend/TAdChrMoveEffectGC.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
     # -inline on: copy_set_entry inlines the compiler-made EnemyPlacement operator=.
     "pso/boss/darkfalz/TBoss4DarkFalz.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
     # -inline on: these units inline their own small helpers and the compiler-made copies (operator=) into
     # their copy functions; TObject's flag helpers stay calls, since they are defined out of line
-    # (TOBJECT_OUT_OF_LINE_HELPERS). So do TBoss5Gryphon, TBoss6Zanzo, TObjChip, TParticleEmit, TODoorLabo,
-    # LobbyGoGoBall, TAdPlayerLoadGC_MemCard, TCameraCtrl, TObjEneGyaranzo and TObjEneRecobox, listed with their other
-    # switches. TSetManager, TQuestListChallenge, TUdpSocket, ChatShortcuts, TObjResultWin, TAdPlayerLoadGC_MemCard,
-    # TObjPlayerActions, TObjPlayerAccessors and TWindowDD_WordSelect are not deferred (see the files built without
-    # deferred code generation below).
+    # (TOBJECT_OUT_OF_LINE_HELPERS). So do TBoss5Gryphon, TParticleEmit and TTecCtrl, listed with their other
+    # switches. ChatShortcuts, TObjPlayerActions, TObjPlayerAccessors and TWindowDD_WordSelect are not deferred, and
+    # neither are TQuestListChallenge, TUdpSocket and TAdPlayerLoadGC_MemCard, which inline nothing
+    # (see the files built without deferred code generation below).
     "pso/map/TSetManager.cpp": {"cflags": _switch(cflags_pso, "-inline on")},
-    "pso/quest/TQuestListChallenge.cpp": {"cflags": _switch(cflags_pso, "-inline on")},
+    "pso/quest/TQuestListChallenge.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/player/TObjPlayerActions.cpp": {"cflags": _switch(cflags_pso, "-inline on")},
     # Not deferred, except for the stretch the file turns on with `#pragma defer_codegen on`.
     "pso/player/TObjPlayerAccessors.cpp": {"cflags": _switch(cflags_pso, "-inline on")},
     "pso/ui/window/TWindowDD.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
     "pso/boss/darkfalz/TObjDFJisin.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
     "pso/ui/frontend/TAdSinglePlyChrSelectGC_Accessors.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
-    "pso/boss/olgaflow/TBoss6Mag.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
     "pso/effect/particle/TParticleSpairal.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
     "pso/effect/particle/TParticleVacuum.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
-    "pso/effect/photon/TPhotonEstlla.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
-    "pso/effect/TIndirectEffectDrawTask.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
     "pso/enemy/dubchik/TObjEneDubchik.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
-    "pso/item/FloorItemSync.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
     "pso/item/RelocatedFileRoot.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
-    "pso/network/TUdpSocket.cpp": {"cflags": _switch(cflags_pso, "-inline on")},
-    "pso/object/cave/TOSignCave01.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
-    "pso/object/cave/TOSignCave02.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
+    "pso/network/TUdpSocket.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/technique/TTecAnti.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
     "pso/ui/chat/ChatShortcuts.cpp": {"cflags": _switch(cflags_pso, "-inline on")},
-    "pso/ui/font/TNECFontEORFunction.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
     "pso/ui/window/TObjResultWin.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     # -inline on, not deferred: copy_player_visual_record inlines the compiler-made disp_data_part2 operator=, while
     # ~TPlyDispConfig calls ~ActionPalette, which the file defines out of line after it.
     "pso/player/TPlyCharData.cpp": {"cflags": _switch(cflags_pso, "-inline on")},
     "pso/ui/window/TWindowDD_WS_ScrollBar.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
-    "pso/weapon/TItemWpnSunShade.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
-    "pso/weapon/TItemWpnUmbrella.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
     "pso/boss/derolle/TObjBoss2CeilJunk.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
     # Each string is reached by its own lis/addi: -pool off.
     "pso/player/TPlayerBattleCtrl.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
@@ -586,7 +574,6 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     "pso/boss/volopt/TObjVoloptPillar.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
     # -opt nolifetimes: TOTrapAncient01::render.
     "pso/object/trap/TOTrapAncient01.cpp": {"cflags": _switch(cflags_pso, "-pool off", "-opt nolifetimes")},
-    "pso/enemy/slime/TObjEneSlimeTailAttack.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
     "pso/enemy/flower/TObjEneRe2Flower_Render.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/boss/darkfalz/TObjDFDemo4.cpp": {"cflags": _switch(cflags_pso, "-inline deferred")},
     # Inlining on: the ctor's three .rodata tables are local statics of inline helpers, addressed by symbol, not
@@ -597,28 +584,21 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     # Not deferred, like the files built without deferred code generation below.
     "pso/quest/challenge/TChallenge4P.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     # One file for both container classes: both constructors read their vtables from the pooled .data base.
-    "pso/quest/TQuestVmDownLoadServer.cpp": {"cflags": _switch(cflags_pso, "-inline deferred")},
     "pso/map/FloorTransition.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     # Not deferred by default (it turns deferral on with `#pragma defer_codegen on` for one stretch): with the
     # default on, the compiler-made gc_tag::operator= would be inlined into ActionPalette::operator= even
     # inside the file's `#pragma defer_codegen off` stretch.
     "pso/network/TLobby.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
-    "pso/ui/frontend/TAdPlayerLoadGC_MemCard.cpp": {"cflags": _switch(cflags_pso, "-inline on")},
-    "pso/ui/city/TMedicalCenterSequence.cpp": {"cflags": _switch(cflags_pso, "-inline deferred")},
-    "pso/boss/barbaray/TBoss7LaserLight.cpp": {"cflags": _switch(cflags_pso, "-inline deferred")},
-    "pso/enemy/TObjEnemyCustom.cpp": {"cflags": _switch(cflags_pso, "-inline deferred", "-pool off")},
-    "pso/boss/volopt/TBoss3VoloptCore.cpp": {"cflags": _switch(cflags_pso, "-inline deferred")},
-    "pso/boss/volopt/TBoss3VoloptP01.cpp": {"cflags": _switch(cflags_pso, "-inline deferred")},
+    "pso/ui/frontend/TAdPlayerLoadGC_MemCard.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
+    "pso/enemy/TObjEnemyCustom.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
     "pso/enemy/nanodrago/TObjEneNanoDrago.cpp": {"cflags": _switch(cflags_pso, "-inline deferred")},
     "pso/boss/volopt/TBoss3VoloptP02.cpp": {"cflags": _switch(cflags_pso, "-inline deferred")},
     # -opt nolifetimes: shuffle_p01_order.
-    "pso/boss/volopt/TBoss3Volopt.cpp": {"cflags": _switch(cflags_pso, "-inline deferred", "-opt nolifetimes")},
-    "pso/boss/volopt/TBoss3VoloptMonitor.cpp": {"cflags": _switch(cflags_pso, "-inline deferred")},
+    "pso/boss/volopt/TBoss3Volopt.cpp": {"cflags": _switch(cflags_pso, "-opt nolifetimes")},
     # load_container_fragment_textures reaches each .rodata object with its own lis/addi: -pool off.
     # GC/1.3: the const vfunc_79 overrides load through const this in source
     # order; 1.3.2 hoists those loads above the stores (whole unit exact on 1.3).
     "pso/object/container/TOContainerAncientEnemy.cpp": {"mw_version": "GC/1.3", "cflags": _switch(cflags_pso, "-pool off")},
-    "pso/boss/darkfalz/TOBoss4.cpp": {"cflags": _switch(cflags_pso, "-inline deferred")},
     # Inlining stays on: copy_block's struct assignment and the two motion-track constant
     # references are inlined, and the constants come out at their first user inside the literal pool.
     # -pool off: the TBoss6Type2 ctor reaches each table by its own symbol, not off the unit's pooled .rodata
@@ -649,11 +629,6 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     "pso/object/TObjRoomId.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
     "pso/object/switch/TOSensorAncient01.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
     # Inlining stays on so copy_fog_entry's block copies fold in instead of becoming out-of-line operator= calls.
-    "pso/render/TFogCtrl.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
-    # -inline on: copy_ginja_texture_entry inlines the compiler-made NJS_TEXNAME operator=.
-    "pso/render/GinjaTextureEntryCopy.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
-    "pso/quest/QuestOpcodeHandlers.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
-    "pso/quest/TQuestThread.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
     # The quest list's titles and window sizes are addressed one by one (no shared .rodata base): -pool off.
     "pso/quest/TQuestListVM.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
     "pso/enemy/BattleParamTables.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
@@ -674,7 +649,7 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     # game_start_sub_class_name in .sdata.
     "pso/player/ZeroedGlobalObject.cpp": {"cflags": _switch(cflags_pso, "-sdata 8")},
     "pso/player/TObjPlayer.cpp": {"cflags": _switch(cflags_pso, "-sdata 8")},
-    "pso/object/lobby/LobbyGoGoBall.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred", "-sdata 8")},
+    "pso/object/lobby/LobbyGoGoBall.cpp": {"cflags": _switch(cflags_pso, "-sdata 8")},
     "pso/effect/particle/ParticleDefinition.cpp": {"cflags": _switch(cflags_pso, "-sdata 8")},
     "pso/ui/frontend/TAdGameStartGC.cpp": {"cflags": _switch(cflags_pso, "-sdata 8")},
     "pso/ui/frontend/TAdGameStartSubGC.cpp": {"cflags": _switch(cflags_pso, "-sdata 8")},

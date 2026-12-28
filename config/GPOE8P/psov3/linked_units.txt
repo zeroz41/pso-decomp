@@ -1323,7 +1323,6 @@ pso/enemy/dubchik/TObjEneDubLaser.cpp
 pso/enemy/dubchik/TObjDubParts.cpp
 pso/enemy/flower/TObjEneRe2Flower_Bomb.cpp
 pso/enemy/nanodrago/TObjEneNanoDragoLaser.cpp
-pso/render/GinjaTextureEntryCopy.cpp
 pso/render/AltModel.cpp
 pso/object/TObjHMS_EZRope_Player.cpp
 pso/object/base/TObjColli.cpp

@@ -467,7 +467,6 @@ void free_labo_door_resources(void) {
 }
 
 TODoorLabo::TODoorLabo(TObject *parent, ObjectSetData *set_data) : TODoorFourLightBase(parent, set_data) {
-    FourLightNodeTable tbl;
     s32 i;
 
     m_name = odoor_labo_class_name;
@@ -478,10 +477,12 @@ TODoorLabo::TODoorLabo(TObject *parent, ObjectSetData *set_data) : TODoorFourLig
     motion = get_bml_motion(labo_door_bml_resource, 0);
     animation_end_frame = (f32)motion->nbFrame - 1.0f;
     animation_step = 0.5f;
-    tbl = door_labo_link_table;
-    for (i = 0; i < ARRAY_COUNT(tbl.node); i++) {
-        if (tbl.node[i] != -1) {
-            light_nodes[i] = find_object_node(model, tbl.node[i]);
+    {
+        FourLightNodeTable tbl = door_labo_link_table;
+        for (i = 0; i < ARRAY_COUNT(tbl.node); i++) {
+            if (tbl.node[i] != -1) {
+                light_nodes[i] = find_object_node(model, tbl.node[i]);
+            }
         }
     }
     light_count = 1;

@@ -49,7 +49,4 @@ struct TObjEneSlime : public TObjEnemy {
 
 LAYOUT_ASSERT(TObjEneSlime_size, sizeof(TObjEneSlime) == 0x3D8);
 
-// Copies a child slot; init_slots empties the slots from slime_empty_child_slot.
-void copy_child_slot(SlimeChildSlot *dst, SlimeChildSlot *src);
-
 #endif

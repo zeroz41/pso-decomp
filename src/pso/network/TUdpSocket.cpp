@@ -19,9 +19,6 @@
 OBJECT_NAME(TTcpSocket)
 OBJECT_NAME(TUdpSocket)
 
-extern "C" {
-UdpSocketEventRecord *copy_udp_socket_event_record(UdpSocketEventRecord *dst, UdpSocketEventRecord *src);
-}
 TTcpSocket *tcp_socket_table[16] = { 0 };
 TUdpSocket *udp_socket_slots[16] = { 0 };
 const char *sock_status_names[17] = {
@@ -122,7 +119,7 @@ s16 TUdpSocket::handle_socket_event(s16 received, NetworkReceivePrefix *event) {
     }
     if (received == 0) {
         event->buf = socket->m_packet_buffer;
-        copy_udp_socket_event_record(&socket->m_event, (UdpSocketEventRecord *)event);
+        socket->m_event = *(UdpSocketEventRecord *)event;
         event->len = 2048;
     } else {
         socket->m_buffer_cleared = false;
@@ -133,15 +130,4 @@ s16 TUdpSocket::handle_socket_event(s16 received, NetworkReceivePrefix *event) {
         }
     }
     return 0;
-}
-
-extern "C" {
-
-UdpSocketEventRecord *copy_udp_socket_event_record(UdpSocketEventRecord *dst, UdpSocketEventRecord *src) {
-    dst->ab = src->ab;
-    dst->c = src->c;
-    dst->d = src->d;
-    dst->e = src->e;
-    return dst;
-}
 }

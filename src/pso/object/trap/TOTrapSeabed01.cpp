@@ -157,35 +157,42 @@ TObjBase *TOTrapSeabed01::create(ObjectSetData *set_data) {
     return new TOTrapSeabed01(tl_05, set_data);
 }
 
-inline f32 clamp_f32(f32 lo, f32 hi, f32 v) {
-    f32 r;
-    if (lo > v) {
-        r = lo;
-    } else if (hi < v) {
-        r = hi;
-    } else {
-        r = v;
-    }
-    return r;
-}
-
-inline s32 CLAMPI(s32 v, s32 lo, s32 hi) {
-    s32 r;
-    if (v < lo) {
-        r = lo;
-    } else {
-        r = hi;
-        if (v <= hi) {
-            r = v;
-        }
-    }
-    return r;
-}
-
 void TOTrapSeabed01::clamp_params_and_init() {
-    scale.x = clamp_f32(0.1f, 10.0f, scale.x);
-    set_params[0] = CLAMPI(set_params[0], 1, 60);
-    set_params[1] = CLAMPI(set_params[1], 0, 1);
+    f32 speed;
+    if (0.1f > scale.x) {
+        speed = 0.1f;
+    } else if (10.0f < scale.x) {
+        speed = 10.0f;
+    } else {
+        speed = scale.x;
+    }
+    scale.x = speed;
+    {
+        s32 r;
+        s32 v = set_params[0];
+        if (v < 1) {
+            r = 1;
+        } else {
+            r = 60;
+            if (v <= 60) {
+                r = v;
+            }
+        }
+        set_params[0] = r;
+    }
+    {
+        s32 r;
+        s32 v = set_params[1];
+        if (v < 0) {
+            r = 0;
+        } else {
+            r = 1;
+            if (v <= 1) {
+                r = v;
+            }
+        }
+        set_params[1] = r;
+    }
     mode = MODE_FIND_TARGET;
     range = 15.0f;
     dist = 15.0f;
@@ -200,7 +207,19 @@ void TOTrapSeabed01::clamp_params_and_init() {
         scale.y = 0.0f;
     }
     payload.power = scale_by_table_value(scale.y);
-    set_params[2] = CLAMPI(set_params[2], 0, 5);
+    {
+        s32 r;
+        s32 v = set_params[2];
+        if (v < 0) {
+            r = 0;
+        } else {
+            r = 5;
+            if (v <= 5) {
+                r = v;
+            }
+        }
+        set_params[2] = r;
+    }
     payload.kind = trap_seabed01_param_index_table[set_params[2]];
 }
 

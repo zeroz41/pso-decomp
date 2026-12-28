@@ -50,7 +50,6 @@ struct PhotonBlastRequestSlot {
     u16 get_client_id();
     void set_client_id(u16 id);
     void add_amount(s32 n);
-    PhotonBlastRequestSlot &operator=(PhotonBlastRequestSlot &other);
 };
 
 // A player's pending photon blast: who fires it, which blast, and the

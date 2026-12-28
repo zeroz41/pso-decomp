@@ -1,4 +1,3 @@
-#include "pso/render/GinjaTextureEntryCopy.h"
 #include "pso/object/base/ActorFlags.h"
 #include "pso/system/memory.h"
 #include "pso/system/EnemyBmlResource.h"
@@ -177,7 +176,7 @@ void load_shinowa_mirage_resources() {
     TObjEneMe3ShinowaMirage::alternate_texture_list.nbTexture = n;
     TObjEneMe3ShinowaMirage::alternate_texture_list.textures = new NJS_TEXNAME[n];
     for (i = 0; i < n; i++) {
-        copy_ginja_texture_entry(&TObjEneMe3ShinowaMirage::alternate_texture_list.textures[i], &src->textures[i]);
+        TObjEneMe3ShinowaMirage::alternate_texture_list.textures[i] = src->textures[i];
     }
     for (i = 0; i < 3; i++) {
         TObjEneMe3ShinowaMirage::alternate_texture_list.textures[i + 3].texture =

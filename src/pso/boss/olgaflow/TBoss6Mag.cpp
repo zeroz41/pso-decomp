@@ -295,25 +295,10 @@ void TBoss6Mag::set_action(s32 action) {
     }
 }
 
-TBoss6MagMotion *TBoss6MagMotion::copy_from(const TBoss6MagMotion *src) {
-    *this = *src;
-    return this;
-}
-
-void TBoss6MagMotionTrack::copy_state(TBoss6MagMotionTrack *src) {
-    motion = src->motion;
-    frame = src->frame;
-    speed = src->speed;
-    blend = src->blend;
-    blend_step = src->blend_step;
-    prev_motion = src->prev_motion;
-    prev_frame = src->prev_frame;
-}
-
 void TBoss6Mag::init_motion_state() {
     NJS_MOTION *bml_motion;
-    motion_state.copy_from(&boss6_type2_zero_vec3_block);
-    motion_state.track.copy_state((TBoss6MagMotionTrack *)&boss6_type2_initial_state);
+    motion_state = boss6_type2_zero_vec3_block;
+    motion_state.track = boss6_type2_initial_state;
     bml_motion = get_bml_motion(scene_archive, boss6_type2_motion_table[0].motion);
     motion_state.track.prev_motion = bml_motion;
     motion_state.track.motion = bml_motion;

@@ -635,7 +635,7 @@ void TQuestThread::clear_floor_handler(s32 floor) {
 
 TQuestThread::TQuestThread(TQuestTask *root, s32 label) : TObject(root) {
     m_name = quest_thread_class_name;
-    ctx.copy(&root->ctx);
+    ctx = root->ctx;
     ctx.pc = ctx.function_table[label];
     state = QST_RUNNING;
     if (ctx.pc == -1) {
@@ -792,14 +792,9 @@ void TQuestThread::destroy_all_in(TObject *parent) {
     }
 }
 
-QuestVmContext *QuestVmContext::copy(QuestVmContext *src) {
-    *this = *src;
-    return this;
-}
-
 TQuestThreadBoard::TQuestThreadBoard(TQuestTask *root, s32 label) : TObject(NULL) {
     m_name = quest_thread_board_class_name;
-    ctx.copy(&root->ctx);
+    ctx = root->ctx;
     ctx.pc = ctx.function_table[label];
     state = QST_RUNNING;
     quest_thread_board = this;

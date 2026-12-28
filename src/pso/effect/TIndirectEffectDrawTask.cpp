@@ -115,8 +115,8 @@ void TIndirectEffectDrawTask::render() {
         set_depth_buffer_settings_1();
         set_draw_list_mask(3);
         push_matrix();
-        post_translate_matrix(&this->entries[i].placement.position.x);
-        rotate_matrix_by_node_angles(&this->entries[i].placement.angles.x, 1);
+        post_translate_matrix(&this->entries[i].position.x);
+        rotate_matrix_by_node_angles(&this->entries[i].angles.x, 1);
         play_indirect_effect_recipe(this->entries[i].effect_kind, 1, 1);
         bind_capture_texture();
         setup_projection_tex_matrix();
@@ -126,16 +126,6 @@ void TIndirectEffectDrawTask::render() {
         reset_indirect_tev(1);
         reset_projection_tex_matrix();
     }
-}
-
-IndirectDrawRecord &IndirectDrawRecord::operator=(IndirectDrawRecord &other) {
-    placement = other.placement;
-    texlist = other.texlist;
-    model = other.model;
-    scene = other.scene;
-    effect_kind = other.effect_kind;
-    reserved = other.reserved;
-    return *this;
 }
 
 void TIndirectEffectDrawTask::store_record(IndirectDrawRecord *record) {

@@ -4,7 +4,6 @@
 #include "pso/system/EnemyBmlResource.h"
 #include "pso/effect/particle/ParticleFactory.h"
 #include <ginja/GinjaMaterialState.h>
-#include "pso/render/GinjaTextureEntryCopy.h"
 #include "pso/effect/GroundContactSound.h"
 #include <stddef.h>
 #include <ginja/TextureState.h>
@@ -191,7 +190,7 @@ void TObjEneMe3Stelth::load_shared_resources() {
     me3_stelth_alternate_texture_list.nbTexture = n;
     me3_stelth_alternate_texture_list.textures = new NJS_TEXNAME[n];
     for (i = 0; i < n; i++) {
-        copy_ginja_texture_entry(&me3_stelth_alternate_texture_list.textures[i], &src->textures[i]);
+        me3_stelth_alternate_texture_list.textures[i] = src->textures[i];
     }
     for (i = 0; i < 3; i++) {
         me3_stelth_alternate_texture_list.textures[i].texture =

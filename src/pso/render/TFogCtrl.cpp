@@ -71,7 +71,7 @@ void init_scene_fog_system(void) {
     fog_default_entry.waves[6] = fog_range_adjust_max_width;
     fog_entry_array = new FogEntry[128];
     for (i = 0; i < 128; i++) {
-        copy_fog_entry(&fog_entry_array[i], &fog_default_entry);
+        fog_entry_array[i] = fog_default_entry;
     }
     read_disc_file(fog_entry_file_name, fog_entry_array);
     for (i = 0; i < ARRAY_COUNT(TFogCtrl::fog_instance_table); i++) {
@@ -155,7 +155,7 @@ TFogCtrl::TFogCtrl(TObject *parent, s32 index) : TObject(parent) {
     zero = FOG_ZERO;
     for (i = 0; i < ARRAY_COUNT(slot_storage); i++) {
         slot_storage[i].entry = 0;
-        copy_fog_entry(&slot_storage[i].params, &fog_default_entry);
+        slot_storage[i].params = fog_default_entry;
         slot_storage[i].scroll = zero;
         slots[i] = &slot_storage[i];
     }
@@ -277,7 +277,7 @@ void TFogCtrl::load_entry_into_slot(s32 i, s32 entry) {
     s32 k;
     FogSlot *f = slots[i];
     f->entry = entry;
-    copy_fog_entry(&f->params, get_entry(entry));
+    f->params = *get_entry(entry);
     f->scroll = FOG_ZERO;
     for (k = 0; k < ARRAY_COUNT(f->pad_48); k++) {
         f->pad_48[k] = 0;
@@ -474,9 +474,10 @@ FogEntry *TFogCtrl::get_entry(int a0) {
     return &fog_entry_array[a0];
 }
 
-FogEntry *copy_fog_entry(FogEntry *dst, FogEntry *src) {
-    *dst = *src;
-    return dst;
+// Dead-stripped: only the FogEntry copy the compiler made for it survives, here between get_entry and
+// get_current_entry. No function left in the game copies an entry before this point of the file.
+void TFogCtrl::set_entry(int index, FogEntry *entry) {
+    fog_entry_array[index] = *entry;
 }
 
 s32 TFogCtrl::get_current_entry() {

@@ -133,7 +133,6 @@ struct InventorySortEntry {
     InventorySortEntry();
     void set_key(TItem *item);
     // Non-const source: the original reloads other.val after storing key.
-    InventorySortEntry &operator=(InventorySortEntry &other);
 };
 
 // The 8-byte list TPlyItem::sort_items allocates with new and frees with

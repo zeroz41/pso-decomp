@@ -32,16 +32,12 @@ struct TBoss6MagMotionTrack {
     f32 blend_step;
     NJS_MOTION *prev_motion;
     f32 prev_frame;
-
-    void copy_state(TBoss6MagMotionTrack *src);
 };
 
 struct TBoss6MagMotion {
     s32 index;
     s32 mode;
     TBoss6MagMotionTrack track;
-
-    TBoss6MagMotion *copy_from(const TBoss6MagMotion *src);
 };
 
 struct TBoss6MagRamp {

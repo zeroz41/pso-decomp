@@ -116,12 +116,6 @@ TPlyMotionCtrl::TPlyMotionCtrl() {}
 
 TPlyMotionCtrl::~TPlyMotionCtrl() {}
 
-BmlMotionEntry &BmlMotionEntry::operator=(BmlMotionEntry &other) {
-    unknown = other.unknown;
-    motion = other.motion;
-    return *this;
-}
-
 s32 TPlyMotionCtrl::load_action_motion_pairs(s32 set, s32 body_type, s32 motion_type) {
     PlayerMotionAramEntry entry;
     const s32 *slots;

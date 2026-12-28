@@ -546,12 +546,6 @@ s32 TPlyItem::swap_items(s32 item_id, s32 other_id) {
     return 1;
 }
 
-InventorySortEntry &InventorySortEntry::operator=(InventorySortEntry &other) {
-    key = other.key;
-    val = other.val;
-    return *this;
-}
-
 void InventorySortBuffer::sort_by_key() {
     InventorySortEntry t;
     s32 n = count;

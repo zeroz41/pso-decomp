@@ -62,56 +62,7 @@ LAYOUT_ASSERT(SyncItemHeaderPlayerIds, offsetof(G_SyncItemState_6x6D_Decompresse
 LAYOUT_ASSERT(SyncItemHeaderFloorCounts,
               offsetof(G_SyncItemState_6x6D_Decompressed, floor_item_count_per_floor) == 0x50);
 
-void bswap_sync_item_state_header(G_SyncItemState_6x6D_Decompressed *header) {
-    for (s32 i = 0; i < ARRAY_COUNT(header->next_drop_number_per_floor); ++i) {
-        bswap_16(&header->next_drop_number_per_floor[i]);
-    }
-    for (s32 i = 0; i < CLIENT_SLOT_COUNT; ++i) {
-        bswap_32(&header->next_item_id_per_player[i]);
-    }
-    for (s32 i = 0; i < ARRAY_COUNT(header->floor_item_count_per_floor); ++i) {
-        bswap_32(&header->floor_item_count_per_floor[i]);
-    }
-}
-
-FloorItem *copy_floor_item_entry(FloorItem *dst, FloorItem *src) {
-    *dst = *src;
-    return dst;
-}
-
-void bswap_item(FloorItem *item) {
-    bswap_16(reinterpret_cast<u16 *>(&item->entity_index));
-    bswap_32(reinterpret_cast<u32 *>(&item->x));
-    bswap_32(reinterpret_cast<u32 *>(&item->z));
-    bswap_16(reinterpret_cast<u16 *>(&item->room_id));
-    bswap_16(&item->drop_number);
-    item->item.bswap();
-}
-
-void set_floor_items_synced_flag(void) {
-    floor_items_synced_flag.set(1);
-}
-
-void build_6x63_packet(G_DestroyFloorItem_6x63 *destroy) {
-    destroy->item_id = -1;
-    destroy->header.subcommand = SUBCMD_6x63_DESTROY_FLOOR_ITEM;
-    destroy->header.size = sizeof(G_DestroyFloorItem_6x63) / 4;
-}
-
-void G_DestroyFloorItem_6x63::send() {
-    bswap();
-    send_subcommand(this);
-}
-
-void G_DestroyFloorItem_6x63::bswap() {
-    header.bswap();
-    bswap_32(&item_id);
-    bswap_32(&floor);
-}
-
-int TLobby::get_lobby_flag() {
-    return entity_table_count;
-}
+#include "pso/item/FloorItemSyncHelpers.h"
 
 void alloc_objects() {
     floor_item_entry_pool = new FloorItem[3456];
@@ -210,7 +161,7 @@ s32 insert_item_condition(FloorItem *item) {
                 if (floor_item_next_sort_keys[item->floor] != 0xFFFF) {
                     floor_item_next_sort_keys[item->floor]++;
                 }
-                copy_floor_item_entry(&list[lo], item);
+                list[lo] = *item;
                 counts[idx]++;
                 return 1;
             }
@@ -360,7 +311,7 @@ s32 G_SyncItemState_6x6D_Decompressed::write() {
         count = floor_item_counts_by_floor[j];
         p = floor_item_row_table[j];
         for (n = 0; n != count; n++, p++, k++) {
-            copy_floor_item_entry(d, p);
+            *d = *p;
             d->item.encode_for_network();
             bswap_item(d);
             d++;
@@ -397,7 +348,7 @@ void G_SyncItemState_6x6D_Decompressed::apply() {
         count = floor_item_counts_by_floor[j];
         p = floor_item_row_table[j];
         for (n = 0; n != count; n++, p++) {
-            copy_floor_item_entry(p, &items[k++]);
+            *p = items[k++];
             bswap_item(p);
             p->item.decode_from_network();
         }

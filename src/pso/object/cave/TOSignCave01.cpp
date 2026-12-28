@@ -1,5 +1,6 @@
 #include "types.h"
-#include "pso/object/cave/CaveSignRender.h"
+#include "pso/object/base/TOBase.h"
+#include <ginja/TextureState.h>
 #include <stdlib.h>
 #include "pso/system/task/TMainTask.h"
 #include "pso/effect/particle/TParticleCtrl.h"
@@ -48,5 +49,61 @@ TObjBase *TOSignCave01::create(ObjectSetData *set_data) {
 }
 
 void TOSignCave01::render() {
-    render_cave_sign(this);
+    NJS_OBJECT *node;
+    if (update_object_view_visibility(view_range, model_radius) != 0) {
+        set_texture_list(texlist);
+        push_matrix();
+        post_translate_matrix(&position.x);
+        rotate_matrix_y(NULL, rotation.y);
+        node = model;
+        translate_matrix(0, node->pos[0], node->pos[1], node->pos[2]);
+        draw_ginja_model(node->model);
+        push_matrix();
+        node = node->child;
+        translate_matrix(0, node->pos[0], node->pos[1], node->pos[2]);
+        draw_ginja_model(node->model);
+        begin_effect_render();
+        push_matrix();
+        node = node->child;
+        translate_matrix(0, node->pos[0], node->pos[1], node->pos[2]);
+        draw_ginja_model(node->model);
+        push_matrix();
+        node = node->child;
+        translate_matrix(0, node->pos[0], node->pos[1], node->pos[2]);
+        draw_ginja_model(node->model);
+        pop_matrix();
+        pop_matrix();
+        end_effect_render();
+        pop_matrix();
+        push_matrix();
+        node = model->child->sibling;
+        translate_matrix(0, node->pos[0], node->pos[1], node->pos[2]);
+        draw_ginja_model(node->model);
+        begin_effect_render();
+        push_matrix();
+        node = node->child;
+        translate_matrix(0, node->pos[0], node->pos[1], node->pos[2]);
+        draw_ginja_model(node->model);
+        pop_matrix();
+        end_effect_render();
+        pop_matrix();
+        push_matrix();
+        node = model->child->sibling->sibling;
+        translate_matrix(0, node->pos[0], node->pos[1], node->pos[2]);
+        draw_ginja_model(node->model);
+        begin_effect_render();
+        push_matrix();
+        node = node->child;
+        translate_matrix(0, node->pos[0], node->pos[1], node->pos[2]);
+        draw_ginja_model(node->model);
+        push_matrix();
+        node = node->child;
+        translate_matrix(0, node->pos[0], node->pos[1], node->pos[2]);
+        draw_ginja_model(node->model);
+        pop_matrix();
+        pop_matrix();
+        end_effect_render();
+        pop_matrix();
+        pop_matrix();
+    }
 }

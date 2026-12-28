@@ -435,7 +435,7 @@ BOOL TObjEnemyCustom::find_target_in_range(f32 radius) {
     }
     targetId = find_nearest_visible_player(NULL, radius);
     target = get_player_by_client_id(targetId);
-    return has_target();
+    return target != NULL;
 }
 
 BOOL TObjEnemyCustom::select_nearest_target(f32 radius) {

@@ -4693,11 +4693,10 @@ void qst_op_set_enemy_resist_data(u16 label) {
 }
 
 void qst_op_set_enemy_movement_data(u16 label) {
-    BattleMovementParams params;
     const BattleMovementParams *data;
     data = (const BattleMovementParams *)qst_label_address(label);
     if (data != NULL) {
-        params = *data;
+        BattleMovementParams params = *data;
         params.bswap();
         set_enemy_movement_data(&params);
     }
@@ -5110,13 +5109,12 @@ void qst_op_prepare_gba_rom_from_download() {
 }
 
 void qst_op_start_or_update_gba_joyboot(u8 idx) {
-    s32 tbl[5];
+    StartOrUpdateGbaJoybootTable tbl = lobby_index_identity_table_a;
     s32 n;
-    *(StartOrUpdateGbaJoybootTable *)tbl = lobby_index_identity_table_a;
     update_gba_joyboot_transfer();
     n = get_gba_download_state();
-    if (n >= 0 && n < ARRAY_COUNT(tbl)) {
-        qst_registers[idx].i = tbl[n];
+    if (n >= 0 && n < ARRAY_COUNT(tbl.w)) {
+        qst_registers[idx].i = tbl.w[n];
     } else {
         qst_registers[idx].i = 2;
     }

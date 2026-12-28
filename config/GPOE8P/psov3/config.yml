@@ -1251,7 +1251,7 @@ force_active:
   - __ct__21TObjEneSlimeWaterBombFP15TObjEneSlimeOneP15TObjEneSlimeOne
   - slime_attack_param_by_variant
   - __ct__12TObjEneSlimeFP7TObjectP14EnemyPlacement
-  - copy_child_slot__FP14SlimeChildSlotP14SlimeChildSlot
+  - __as__14SlimeChildSlotFRC14SlimeChildSlot
   - __ct__14TObjEnvSoundExFP7TObjectP13ObjectSetData
   - __ct__12TObjEnvSoundFP7TObjectP13ObjectSetData
   - __dt__24ModelNodePositionCaptureFv
@@ -1410,7 +1410,7 @@ force_active:
   - spawn_dead_spot_dark__FPC3Vecllf
   - run_task_stub__12TObjEneLappyFv
   - get_slime_tail_pose__FP13SlimeTailPose
-  - copy_slime_tail_pose__FP13SlimeTailPoseP13SlimeTailPose
+  - __as__13SlimeTailPoseFRC13SlimeTailPose
   - capture_slime_tail_node__FP10NJS_OBJECT
   - reset_slime_tail_node_index__Fv
   - begin_alt_model_draw__Fv
@@ -1434,7 +1434,7 @@ force_active:
   - __dt__16TObjCityDoorBaseFv
   - draw_shadow_quads__10TObjSoccerFP3VecP3VeclP3Vecf
   - __ct__22PhotonBlastRequestSlotFv
-  - __as__22PhotonBlastRequestSlotFR22PhotonBlastRequestSlot
+  - __as__22PhotonBlastRequestSlotFRC22PhotonBlastRequestSlot
   - init_body_parts__10TObjPlayerFP15disp_data_part2
   - get_grass_contact_point__21PlayerFollowParticlesFv
   - set_timer__19ContactSurfaceStateFl
@@ -1454,7 +1454,7 @@ force_active:
   - __dt__19InventorySortBufferFv
   - __ct__19InventorySortBufferFl
   - __ct__18InventorySortEntryFv
-  - __as__18InventorySortEntryFR18InventorySortEntry
+  - __as__18InventorySortEntryFRC18InventorySortEntry
   - __ct__17EndingMotionStartFv
   - set_technique_cap__20PlayerTechniqueStateFsUc
   - advance_chunk_plist__FPPs
@@ -5063,7 +5063,7 @@ force_active:
   - copy_4word_struct
   - copy__15BreakUpParamRowFP15BreakUpParamRow
   - copy_from__24CharacterPreviewLoadArgsFPC24CharacterPreviewLoadArgs
-  - copy__14QuestVmContextFP14QuestVmContext
+  - __as__14QuestVmContextFRC14QuestVmContext
   - copy__15DepthAlphaStateFP15DepthAlphaState
   - copy__13ActionPaletteFP13ActionPalette
   - copy__14MovieFrameInfoFP14MovieFrameInfo
@@ -5080,8 +5080,8 @@ force_active:
   - copy_character_to_slot__23TAdSinglePlyChrSelectGCFP13CharacterFileiP13CharacterFilei
   - copy_data__18TCheckRoomSequenceFP14BankItemRecordP9TItemData
   - __as__14TObjChipParamsFRC14TObjChipParams
-  - copy_effect_data__18TAdChrMoveEffectGCFPvPv
-  - copy_fog_entry__FP8FogEntryP8FogEntry
+  - __as__19ChrMoveEffectParamsFRC19ChrMoveEffectParams
+  - __as__8FogEntryFRC8FogEntry
   - copy_from__12CursorTargetFP12CursorTarget
   - copy_from__16DelayedWeaponHitFP16DelayedWeaponHit
   - copy_from__14TechniqueBoostFP14TechniqueBoost
@@ -5092,11 +5092,11 @@ force_active:
   - copy_from__18TextureUvAnimationFP18TextureUvAnimation
   - copy_matrix__22TObjTombstoneDropRatesFPC22TObjTombstoneDropRates
   - __as__18TPlyJoinLobbyEntryFR18TPlyJoinLobbyEntry
-  - __as__14BmlMotionEntryFR14BmlMotionEntry
+  - __as__14BmlMotionEntryFRC14BmlMotionEntry
   - copy_move_params__23TObjOnlineEndingHexMoveFP19EndingHexLineParamsPC19EndingHexLineParams
   - copy_network_info_cipher_block__FPUlPUl
   - copy_network_info_config_string__FPcPcUlUl
-  - __as__18IndirectDrawRecordFR18IndirectDrawRecord
+  - __as__18IndirectDrawRecordFRC18IndirectDrawRecord
   - copy_pair__14ModelFadeEntryFP14ModelFadeEntry
   - copy_env_sound_row__18TObjEnvSoundGlobalFP11EnvSoundRowP11EnvSoundRow
   - __as__Q220BattleMovementParams6ValuesFRCQ220BattleMovementParams6Values
@@ -5118,8 +5118,8 @@ force_active:
   - __as__13CharacterFileFR13CharacterFile
   - copy_spawn_params__13TBoss5GryphonFP28G_GalGryphonBossActions_6xA0
   - copy_stat_block__16PlayerLevelStatsFPC16PlayerLevelStats
-  - copy_state__20TBoss6MagMotionTrackFP20TBoss6MagMotionTrack
-  - copy_state__14GoGoBallConfigFP14GoGoBallConfig
+  - __as__20TBoss6MagMotionTrackFRC20TBoss6MagMotionTrack
+  - __as__14GoGoBallConfigFRC14GoGoBallConfig
   - __as__22ControllerInputContextFRC22ControllerInputContext
   - copy_choice_search_block__FP22ChoiceSearchSelectionsPC22ChoiceSearchSelections
   - __as__14GuildCardEntryFRC14GuildCardEntry
@@ -5129,8 +5129,8 @@ force_active:
   - copy__19NpcPlayerViewTargetFP19NpcPlayerViewTarget
   - copy_from__22TBoss6Type2MotionTrackFP22TBoss6Type2MotionTrack
   - copy_target__13NpcPlayerViewFP19NpcPlayerViewTargetP19NpcPlayerViewTarget
-  - copy_udp_socket_event_record
-  - copy_from__15TBoss6MagMotionFPC15TBoss6MagMotion
+  - __as__20UdpSocketEventRecordFRC20UdpSocketEventRecord
+  - __as__15TBoss6MagMotionFRC15TBoss6MagMotion
   - copy_vec_array__11TBoss6Type2Fv
   - __as__12CameraMatrixFRC12CameraMatrix
   - __as__16CameraViewParamsFRC16CameraViewParams

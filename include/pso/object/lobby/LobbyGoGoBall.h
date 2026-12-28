@@ -78,7 +78,6 @@ struct GoGoBallConfig {
     u16 ball_type;               // gogo_ball_type_id: selects the ball's model and textures
     f32 throw_forward_speed_alt; // used instead when the sync state's mode is GOGO_BALL_THROW_ALT
     f32 throw_up_speed_alt;
-    void copy_state(GoGoBallConfig *src);
 };
 
 LAYOUT_ASSERT(GoGoBallConfig_size, sizeof(GoGoBallConfig) == 0x54);

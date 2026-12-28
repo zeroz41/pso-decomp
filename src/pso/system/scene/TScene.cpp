@@ -1011,13 +1011,13 @@ void TScene::render_static_map_section(SceneMaterialSection *scene_material_sect
                 SceneIndirectRecord *m = e->indirect;
                 if (m != NULL && TMainTask::get_render_pass() == 1) {
                     IndirectDrawRecord l;
-                    l.placement.position.x = node->pos[0];
-                    l.placement.position.y = node->pos[1];
-                    l.placement.position.z = node->pos[2];
-                    vec3_add_to(&l.placement.position, &scene_material_section->position);
-                    l.placement.angles.x = node->ang[0] + scene_material_section->angles[0];
-                    l.placement.angles.y = node->ang[1] + scene_material_section->angles[1];
-                    l.placement.angles.z = node->ang[2] + scene_material_section->angles[2];
+                    l.position.x = node->pos[0];
+                    l.position.y = node->pos[1];
+                    l.position.z = node->pos[2];
+                    vec3_add_to(&l.position, &scene_material_section->position);
+                    l.angles.x = node->ang[0] + scene_material_section->angles[0];
+                    l.angles.y = node->ang[1] + scene_material_section->angles[1];
+                    l.angles.z = node->ang[2] + scene_material_section->angles[2];
                     l.texlist = scene_material_root->texlist;
                     l.model = node;
                     l.scene = scene_material_root->flags;

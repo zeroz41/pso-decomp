@@ -215,8 +215,12 @@ void TPhotonEstlla::spawn_line() {
     pop_matrices(1);
     {
         PhotonLineParams packet = photon_estlla_line_packet_init;
-        packet.pos = position;
-        packet.dir = direction;
+        packet.pos.x = position.x;
+        packet.pos.y = position.y;
+        packet.pos.z = position.z;
+        packet.dir.x = direction.x;
+        packet.dir.y = direction.y;
+        packet.dir.z = direction.z;
         packet.power = power;
         new TPhotonLine(&packet, this, owner_id);
     }

@@ -68,8 +68,6 @@ struct QuestVmContext {
     u16 statistic_arg2;
 
     quest_suspend_reason dispatch();
-    // Copies all of src into this context; returns this.
-    QuestVmContext *copy(QuestVmContext *src);
     void save_globals();
     void load_globals();
 };

@@ -75,6 +75,7 @@ struct TFogCtrl : public TObject {
     static s32 select_fog_for_viewport(s32 view, s32 entry, s32 flags);
     static s32 restore_fog_for_player(s32 owner_client_id, s32 player);
     static FogEntry *get_entry(int a0);
+    static void set_entry(int index, FogEntry *entry);
     static void clear_split_screen_fog();
     static void update_all();
     void clear_active_flag();
@@ -109,5 +110,4 @@ LAYOUT_ASSERT(TFogCtrl_size, sizeof(TFogCtrl) == 0x1C8);
 void init_scene_fog_system(void);
 // Creates the fog controller of the current floor area.
 void create_area_fog_ctrl(void);
-FogEntry *copy_fog_entry(FogEntry *dst, FogEntry *src);
 #endif

@@ -340,14 +340,10 @@ void TObjEneSlime::render() {
     }
 }
 
-void copy_child_slot(SlimeChildSlot *dst, SlimeChildSlot *src) {
-    *dst = *src;
-}
-
 void TObjEneSlime::init_slots() {
     s32 i;
     for (i = 0; i < ARRAY_COUNT(child_slots); i++) {
-        copy_child_slot(&child_slots[i], (SlimeChildSlot *)&slime_empty_child_slot);
+        child_slots[i] = slime_empty_child_slot;
     }
     this->spawn_slime_in_slot(0, NULL, NULL);
 }
@@ -377,13 +373,12 @@ s32 TObjEneSlime::has_no_active_slot() {
 }
 
 s32 TObjEneSlime::spawn_slime_in_slot(s32 index, Vec *position, Vec *velocity) {
-    SlimeSpawnTemplate t;
     SlimeChildSlot *slot;
     s32 n;
     if (index < 0 || index >= this->child_limit || this->child_slots[index].state != SlimeChildSlot::STATE_EMPTY) {
         return 0;
     }
-    t = this->spawn_template;
+    SlimeSpawnTemplate t = this->spawn_template;
     n = index + 1;
     t.entry.enemy_index = this->spawn_template.entry.enemy_index + n;
     t.entry.child_count = 0;
@@ -1319,8 +1314,8 @@ TObjEneSlimeWaterBomb::TObjEneSlimeWaterBomb(TObjEneSlimeOne *parent, TObjEneSli
     f32 c;
     m_name = slime_water_bomb_name;
     this->owner = owner;
-    this->rotation.y = parent_slime()->rotation.y;
-    VecCopy(&position, &parent_slime()->position);
+    this->rotation.y = ((TObjEneSlimeOne *)m_up)->rotation.y;
+    VecCopy(&position, &((TObjEneSlimeOne *)m_up)->position);
     s = sin_table_lookup(this->rotation.y);
     c = cos_table_lookup(this->rotation.y);
     position.x = __fmadds(15.0f, s, position.x);
@@ -1671,11 +1666,6 @@ void capture_slime_tail_node(NJS_OBJECT *) {
     slime_tail_node_index += 1;
 }
 
-SlimeTailPose *copy_slime_tail_pose(SlimeTailPose *dst, SlimeTailPose *src) {
-    *dst = *src;
-    return dst;
-}
-
 void get_slime_tail_pose(SlimeTailPose *dst) {
-    copy_slime_tail_pose(dst, &slime_tail_node_capture.pose);
+    *dst = slime_tail_node_capture.pose;
 }

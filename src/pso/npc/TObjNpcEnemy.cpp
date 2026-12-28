@@ -286,15 +286,6 @@ void TObjNpcEnemy::register_ginja(s16 id, NJS_OBJECT *model, NJS_TEXLIST *texlis
     }
 }
 
-NpcAnimationBinding &NpcAnimationBinding::operator=(const NpcAnimationBinding &other) {
-    motions = other.motions;
-    actions = other.actions;
-    default_action = other.default_action;
-    mode2_action = other.mode2_action;
-    debug_action_limit = other.debug_action_limit;
-    return *this;
-}
-
 void TObjNpcEnemy::register_animated_ginja(s16 id, NJS_OBJECT *model, NJS_TEXLIST *texlist,
                                            const NpcAnimationBinding *animation, f32 radius, f32 y_offset) {
     TObjNpcEnemyEntry *entry = insert_slot_by_id(id);

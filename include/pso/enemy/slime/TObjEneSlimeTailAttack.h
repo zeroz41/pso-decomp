@@ -49,7 +49,6 @@ struct TObjEneSlimeWaterBomb;
 void capture_slime_tail_node(NJS_OBJECT *);
 void reset_slime_tail_node_index(void);
 void get_slime_tail_pose(SlimeTailPose *dst);
-SlimeTailPose *copy_slime_tail_pose(SlimeTailPose *dst, SlimeTailPose *src);
 
 // The node callback's scratch pose; draw_body copies it into pose (get_slime_tail_pose).
 struct SlimeTailNodeCapture {

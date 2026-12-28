@@ -1,6 +1,5 @@
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include <ginja/GinjaMaterialState.h>
-#include "pso/render/GinjaTextureEntryCopy.h"
 #include "pso/system/memory.h"
 #include "pso/enemy/EnemyMovement.h"
 #include "pso/system/memory.h"
@@ -176,7 +175,7 @@ void TObjEneMe3SinowZoa::load_resources() {
     me3_sinow_zoa_alternate_texture_list.nbTexture = count;
     me3_sinow_zoa_alternate_texture_list.textures = new NJS_TEXNAME[count];
     for (i = 0; i < count; i++) {
-        copy_ginja_texture_entry(&me3_sinow_zoa_alternate_texture_list.textures[i], &src->textures[i]);
+        me3_sinow_zoa_alternate_texture_list.textures[i] = src->textures[i];
     }
     for (i = 0; i < 3; i++) {
         me3_sinow_zoa_alternate_texture_list.textures[i].texture =
