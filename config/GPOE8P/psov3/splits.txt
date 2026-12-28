@@ -929,13 +929,13 @@ pso/map/CsnQuery.cpp:
 	.sdata2     start:0x805D91F0 end:0x805D9210
 
 pso/ui/window/TWindowSubComCard_CardSlots.cpp:
-	.text       start:0x8007A810 end:0x8007B73C
+	.text       start:0x8007A810 end:0x8007B858
 	.ctors      start:0x80433F50 end:0x80433F54
 	.bss        start:0x80500158 end:0x80500398
 	.sbss       start:0x805D4E80 end:0x805D4E84
 
 pso/network/TLobby_Session.cpp:
-	.text       start:0x8007B73C end:0x8007BF8C
+	.text       start:0x8007B858 end:0x8007BF8C
 	.data       start:0x8048D4C0 end:0x8048D5C8
 
 pso/network/PSOV3EncryptionTCP.cpp:
@@ -4454,7 +4454,7 @@ pso/effect/photon/TPhotonYoulla.cpp:
 	.sdata2     start:0x805DC260 end:0x805DC278
 
 pso/player/TObjPlayer.cpp:
-	.text       start:0x801AEB84 end:0x801BE210
+	.text       start:0x801AEB84 end:0x801BEDC0
 	.ctors      start:0x80433F8C end:0x80433F90
 	.rodata     start:0x80446F20 end:0x80446F78
 	.data       start:0x804C3BA8 end:0x804C3E38
@@ -4464,7 +4464,7 @@ pso/player/TObjPlayer.cpp:
 	.sdata2     start:0x805DC278 end:0x805DC2E0
 
 pso/player/TObjPlayerAccessors.cpp:
-	.text       start:0x801BE210 end:0x801C23A8
+	.text       start:0x801BEDC0 end:0x801C23A8
 	.data       start:0x804C3E38 end:0x804C3E60
 
 pso/player/TBattleMusicGainTask.cpp:

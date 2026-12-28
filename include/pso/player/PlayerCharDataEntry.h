@@ -14,8 +14,6 @@ class TObjPlayer;
 struct PlayerCharDataEntry {
     PlayerCharDataEntry();
 
-    ~PlayerCharDataEntry() {}
-
     int has_character();
     PlayerGuildCardTag *get_lobby_header();
     TPlyCharData *get_char_data();

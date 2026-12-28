@@ -23,9 +23,16 @@ struct ShortMailEntry {
     s8 flags;
     u8 padding[3];
 
-    s32 get_sender_card_id();
+    s32 get_sender_card_id() {
+        return sender_card_id;
+    }
+
     u32 get_id();
-    char *get_sender_name();
+
+    char *get_sender_name() {
+        return sender_name;
+    }
+
     char *get_body();
     s8 get_flags();
     void set_replied();

@@ -166,6 +166,8 @@
 #include "pso/object/collision/TObjBgmColCtrl.h"
 #include "pso/object/base/AttackKind.h"
 #include "pso/object/base/ActorStatusFlags.h"
+#include "pso/player/TObjPlayerInline.h"
+#include "pso/player/TObjPlayerInline2.h"
 
 extern "C" {
 TObjPlayerSet *find_player_arrival_set(TObjPlayer *player, s32 slot);

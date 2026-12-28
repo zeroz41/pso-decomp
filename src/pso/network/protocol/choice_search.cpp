@@ -167,5 +167,3 @@ void reset_choice_search_data() {
     choice_search_options = NULL;
     choice_search_results = NULL;
 }
-
-TPlyGuildCardTag::TPlyGuildCardTag() {}

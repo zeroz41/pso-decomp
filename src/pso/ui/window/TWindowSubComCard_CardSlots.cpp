@@ -18,6 +18,7 @@
 #include "pso/player/TPlyPhotonChair.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/player/TObjPlayer.h"
+#include "pso/player/TObjPlayerInline2.h"
 #include "pso/network/TProtocol.h"
 #include "pso/ui/Language.h"
 #include "pso/system/CharacterSaveRecordLookup.h"

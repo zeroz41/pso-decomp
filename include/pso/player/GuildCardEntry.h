@@ -4,6 +4,8 @@
 #include <stddef.h>
 #include "types.h"
 #include "pso/player/TPlyGuildCardTag.h"
+#include "pso/network/protocol/protocol_types.h"
+#include "pso/ui/window/TWindowSubComCard.h"
 
 // One guild card: the owner's tag and card number, name, description and flags.
 struct GuildCardEntry {
@@ -45,7 +47,9 @@ struct GuildCardEntry {
     // Updates the matching card of the guild card file (update_matching_card); 1 if the file has it.
     s32 update_in_card_file();
 
-    void bswap();
+    void bswap() {
+        tag.bswap();
+    }
 
     TPlyGuildCardTag tag;
     char name[24];
@@ -82,6 +86,36 @@ struct GuildCardSlot : public GuildCardSlotBase {
 
 LAYOUT_ASSERT(GuildCardSlotSize, sizeof(GuildCardSlot) == 0x100);
 LAYOUT_ASSERT(GuildCardSlotNoteOffset, offsetof(GuildCardSlot, note) == 0x94);
+
+// 6x06: one player's guild card, sent to another client (handle_6x06_send_guild_card stores it).
+struct G_SendGuildCard_6x06 : G_ClientIDHeader {
+    GuildCardEntry card;
+
+    // Fills in the subcommand and size, in words.
+    G_SendGuildCard_6x06() {
+        subcommand = SUBCMD_6x06_SEND_GUILD_CARD;
+        size = sizeof(G_SendGuildCard_6x06) / 4;
+    }
+
+    void bswap() {
+        bswap_header();
+        card.bswap();
+    }
+
+    void send_to(u32 client) {
+        bswap();
+        send_to_client(client);
+    }
+};
+
+LAYOUT_ASSERT(SendGuildCardPacketSize, sizeof(G_SendGuildCard_6x06) == 0x94);
+
+// The local player's own card (set by TObjPlayer::set_com_card_window).
+extern GuildCardEntry *own_guild_card;
+
+inline GuildCardEntry *TWindowSubComCard::get_own_guild_card() {
+    return own_guild_card;
+}
 
 // Fills a GuildCardEntry with the name, section id, class and language of the player of
 // client; 0 when there is none or it has no guild card number.

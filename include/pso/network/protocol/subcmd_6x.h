@@ -1365,7 +1365,6 @@ LAYOUT_ASSERT(G_SetPlayerPositionAndAngle_6x56Size, sizeof(G_SetPlayerPositionAn
 struct G_SetPlayerInvisible_6x22 : G_ClientIDHeader {
     void init();
     void send();
-    G_SetPlayerInvisible_6x22 &operator=(const G_SetPlayerInvisible_6x22 &src);
 };
 
 LAYOUT_ASSERT(G_SetPlayerInvisible_6x22Size, sizeof(G_SetPlayerInvisible_6x22) == 0x4);

@@ -22,6 +22,4 @@ extern "C" {
 void __as__16TPlyGuildCardTagFRC16TPlyGuildCardTag(void *dst, void *src);
 }
 
-extern GuildCardEntry *own_guild_card;
-
 #endif

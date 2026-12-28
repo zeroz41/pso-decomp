@@ -608,7 +608,6 @@ struct TObjPlayer : public TObjAction {
     virtual void reset_motion_fields();
     virtual ~TObjPlayer();
     s32 calc_joint_matrices(NJS_MOTION *with, f32 at_frame, Mtx34 *matrices);
-    virtual const char *get_name();
     CsnHit *apply_wall_response();
     void apply_battle_level_reset(s32 level);
     void set_action_provider_variant(s16);
@@ -642,8 +641,12 @@ struct TObjPlayer : public TObjAction {
     virtual s32 update_flag30_timer();
     virtual s32 update_movement_status();
     virtual s32 update_shock_clock();
+    void gain_photon_blast_charge(f32);
+    void spend_photon_blast_charge(f32 charge);
+    void gain_photon_blast_chain_charge(f32 amount);
     virtual void send_status_effect_add(DirectAttackPayload effect);
     virtual s32 vfunc_79();
+    virtual const char *get_name();
     void set_floor(s32);
     void set_input_mode(s32);
     void set_move_mode(s32);
@@ -686,9 +689,6 @@ struct TObjPlayer : public TObjAction {
     void init_model_and_idle_pose();
     void init_model_buffer_and_actions(void *data);
     s32 is_local_or_split_screen();
-    void gain_photon_blast_chain_charge(f32 amount);
-    void spend_photon_blast_charge(f32 charge);
-    void gain_photon_blast_charge(f32);
     int deliver_attack_hits(f32 damage_scale);
     void render_shadows();
     void render();

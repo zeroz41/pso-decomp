@@ -305,4 +305,8 @@ inline int TAdSinglePlyChrSelectGC::get_flag_count() {
     return character_save_file_block_count;
 }
 
+inline GuildCardSaveData *TAdSinglePlyChrSelectGC::get_state() {
+    return guild_card_save_payload;
+}
+
 #endif
