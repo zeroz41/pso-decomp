@@ -12,6 +12,7 @@
 #include "pso/ui/window/TWindowMenuIconLine.h"
 #include "pso/ui/window/TWindowMessage.h"
 #include "pso/network/TLobby.h"
+#include "pso/system/MallocLoadFilePrc.h"
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/quest/QuestFlagCommand.h"
 #include "pso/quest/QuestStoryFlags.h"

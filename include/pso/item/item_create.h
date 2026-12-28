@@ -85,4 +85,6 @@ void cleanup_game_objects();
 void free_item_globals();
 void init_game_resources();
 
+s32 get_item_data_value(TItem *item);
+
 #endif

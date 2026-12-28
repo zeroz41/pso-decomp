@@ -263,7 +263,7 @@ void broadcast_subcommand(void *cmd) {
     TObject *client;
     game_subcommand *subcommand = static_cast<game_subcommand *>(cmd);
 
-    if ((s32)TLobby::join_state_flag == 1) {
+    if ((s32)TLobby::udp_disabled == 1) {
         send_subcommand(subcommand);
         return;
     }

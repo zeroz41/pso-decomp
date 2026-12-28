@@ -19,6 +19,7 @@
 #include "pso/player/TPlayerBattleCtrl4P.h"
 #include "pso/quest/BattleRules.h"
 #include "pso/network/TLobby.h"
+#include "pso/quest/QuestActiveFlag.h"
 #include "pso/player/TPlayBgmDelay.h"
 #include "pso/object/trap/TOMineTrap.h"
 #include "pso/ui/window/TWindowCtrl.h"

@@ -5,6 +5,7 @@
 #include "pso/ui/window/TObjCHTimeWin.h"
 #include "pso/system/CharacterSaveRecordLookup.h"
 #include "pso/npc/TNpcPlayer.h"
+#include "pso/player/PlayerCharacterRecord.h"
 #include "pso/object/TObjWarnChime.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/vector.h"

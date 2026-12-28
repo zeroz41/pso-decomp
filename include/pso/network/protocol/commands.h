@@ -17,7 +17,7 @@
  *   02        TRecvPsoRegistConnect handle_cmd_02 (lobby server greeting; answered with 9E)
  *   03        packet_header         RcvRegist -> TLobby::handle_register_name_result (flags)
  *   04        TPlyRecvLogin         RcvLogin -> TLobby::handle_login_result (flags: error code)
- *   05        packet_header         RcvLogOut -> TLobby::queue_static_object_destruction
+ *   05        packet_header         RcvLogOut -> TLobby::handle_logout
  *   06        TMessageBox           RcvChat -> TWindowCtrl::handle_recv_chat
  *   07 A0 A1  TMenuList<GameListEntry, 64, 1>  RcvDirList -> TLobby::open_ship_block_select_menu
  *   08        TMenuList<GameListEntry, 64, 1>  RcvGameList -> handle_game_list
@@ -59,7 +59,7 @@
  *   AB        TRecvQuestStats       handle_cmd_AB -> the lobby's AB handler
  *   AC        packet_header         handle_cmd_AC -> handle_quest_ready (flags 0)
  *   B0        TMessageBox           RcvEmergencyCall -> append_local_client_message
- *   B1        TRecvServerTime       RcvServerTime -> TLobby::reset_lobby_state
+ *   B1        TRecvServerTime       RcvServerTime -> TLobby::handle_server_time
  *   C0        TRecvChoiceSearchOptions  handle_cmd_C0 -> handle_choice_search_options
  *   C4        ChoiceSearchResultList    handle_cmd_C4 -> handle_choice_search_results
  *   C5        TRecvChallengeData    handle_cmd_C5 -> store_lobby_player_status_records

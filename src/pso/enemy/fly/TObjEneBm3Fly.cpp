@@ -4,7 +4,7 @@
 #include "pso/npc/TObjNpcEnemy.h"
 #include "pso/npc/NpcAnimationBinding.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
-#include "pso/boss/derolle/TObjBoss2Tunnel_Snapshot.h"
+#include "pso/system/GameUtil.h"
 #include "pso/enemy/dd/TObjEneDD.h"
 #include "pso/system/GameModeQueries.h"
 #include <ginja/TextureState.h>

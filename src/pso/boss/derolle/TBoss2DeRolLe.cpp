@@ -115,6 +115,7 @@ struct NJS_OBJECT;
 #include "pso/boss/derolle/TObjBoss2CeilJunk.h"
 
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
+#include "pso/system/GameUtil.h"
 #include "pso/boss/derolle/TObjBoss2RaftSplash.h"
 
 #include "pso/enemy/berura/TObjEneRe7Berura.h"

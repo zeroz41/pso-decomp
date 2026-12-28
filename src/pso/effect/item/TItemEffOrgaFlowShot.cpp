@@ -12,6 +12,7 @@
 #include "pso/boss/olgaflow/TBoss6Type2.h"
 #include "pso/boss/olgaflow/TBoss6Mag.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
+#include "pso/system/GameUtil.h"
 #include "pso/weapon/TItemAttackCol.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/task/TObject.h"

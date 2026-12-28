@@ -22,6 +22,7 @@
 #include "pso/quest/TQuestVmDownLoadServer.h"
 #include "pso/system/scene/TScene.h"
 #include "pso/network/TLobby.h"
+#include "pso/system/scene/AreaResourceLoad.h"
 #include "pso/system/scene/OfflineGameScene.h"
 #include "pso/map/AreaEventSet.h"
 #include "pso/network/TLobbyAutoReply.h"
@@ -75,7 +76,7 @@
 #include "pso/object/key/TOKeyJungleMain.h"
 #include "pso/network/TradeProposalCmd.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
-#include "pso/boss/derolle/TObjBoss2Tunnel_Snapshot.h"
+#include "pso/system/GameUtil.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/ui/font/TFontSmallTask.h"
 #include "pso/map/area/AreaScene.h"
@@ -278,7 +279,7 @@ void run_online_lobby_scene(void) {
         lobby = new TLobby(tl_su);
         new TGameProtocol(tl_su);
         online_lobby_frame_stub();
-        TLobby::reset_state_flags();
+        TLobby::suspend_packet_handling();
         if (online_lobby_check_stub() != 0) {
             load_set_gsl_files();
             floor_transition_state.init_range(0);
@@ -362,7 +363,7 @@ void run_online_non_quest_frame() {
     if (lobby_floor_reload_pending == 1) {
         reload_lobby_floor_scene();
     }
-    if ((static_cast<s8>(poll_reset_request()) != 0) || ((s32)TLobby::idle_timeout_active == 1)) {
+    if ((static_cast<s8>(poll_reset_request()) != 0) || ((s32)TLobby::idle_timeout_expired == 1)) {
         init_chr_select();
     }
     if (is_ready() != 0) {
@@ -400,7 +401,7 @@ void run_online_quest_frame() {
         }
     }
     update_periodic_tick();
-    if ((static_cast<s8>(poll_reset_request()) != 0) || ((s32)TLobby::idle_timeout_active == 1)) {
+    if ((static_cast<s8>(poll_reset_request()) != 0) || ((s32)TLobby::idle_timeout_expired == 1)) {
         reset_to_chr_select();
     }
     if (is_ready() != 0) {
@@ -459,7 +460,7 @@ void change_floor_reload_area(void) {
     void *q;
     TObjPlayer *p;
     TObject holder(NULL);
-    TLobby::reset_state_flags();
+    TLobby::suspend_packet_handling();
     TObjPlayer::send_local_player_invisible();
     stop_audio_streams();
     process_pending_resources();
@@ -528,7 +529,7 @@ void start_quest_mission(void) {
     TQuestThread *q;
     TObjPlayer *p;
     TObject holder(NULL);
-    TLobby::reset_state_flags();
+    TLobby::suspend_packet_handling();
     TObjPlayer::send_local_player_invisible();
     stop_audio_streams();
     update_lobby_subsystems();
@@ -605,7 +606,7 @@ void reload_floor_scene() {
     s32 i;
     TObjPlayer *p;
     s32 j;
-    TLobby::reset_state_flags();
+    TLobby::suspend_packet_handling();
     TObjPlayer::send_local_player_invisible();
     stop_audio_streams();
     update_lobby_subsystems();
@@ -681,7 +682,7 @@ void send_and_handle() {
 void reload_lobby_floor_scene(void) {
     TObject holder(NULL);
     TLobby::clear_game_join_handlers();
-    TLobby::reset_state_flags();
+    TLobby::suspend_packet_handling();
     TObjPlayer::send_local_player_invisible();
     stop_audio_streams();
     process_pending_resources();

@@ -2,6 +2,7 @@
 #include "types.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
+#include "pso/system/GameUtil.h"
 #include "pso/render/render_util.h"
 #include "pso/ui/frontend/TAdDrawLineTask.h"
 #include "pso/effect/TAttackTrace.h"

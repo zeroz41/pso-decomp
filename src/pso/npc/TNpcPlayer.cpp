@@ -9,6 +9,7 @@
 #include "pso/network/TGameProtocol.h"
 #include "pso/object/base/TObjAction.h"
 #include "pso/npc/TNpcPlayer.h"
+#include "pso/player/PlayerCharacterRecord.h"
 #include "pso/technique/TechniqueId.h"
 #include "types.h"
 #include "pso/network/protocol/subcmd_6x.h"

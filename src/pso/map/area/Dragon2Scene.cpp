@@ -3,6 +3,7 @@
 #include "pso/map/FloorArea.h"
 #include "pso/boss/olgaflow/TBoss6EmptyWarp.h"
 #include "pso/network/TLobby.h"
+#include "pso/system/scene/AreaResourceLoad.h"
 #include "pso/audio/MusicControl.h"
 #include "pso/object/base/TObjAction.h"
 #include "pso/system/task/TMainTask.h"

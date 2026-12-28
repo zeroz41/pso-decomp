@@ -1,4 +1,5 @@
 #include "pso/npc/TNpcPlayer.h"
+#include "pso/player/PlayerCharacterRecord.h"
 #include "pso/player/PlayerClassFlags.h"
 #include "pso/quest/challenge/ChallengeStageLoadouts.h"
 #include "pso/quest/challenge/ChallengeMode.h"

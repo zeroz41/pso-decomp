@@ -63,6 +63,7 @@ struct NJS_OBJECT;
 #include "pso/boss/goldragon/TBoss8Dragon.h"
 
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
+#include "pso/system/GameUtil.h"
 #include "pso/map/FloorResourceCallbacks.h"
 #include "pso/boss/barbaray/TObjBoss7Tunnel.h"
 #include "pso/boss/barbaray/TObjBoss7RaftSplash.h"

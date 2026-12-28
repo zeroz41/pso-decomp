@@ -2,6 +2,7 @@
 #include "pso/item/TItemData.h"
 #include "pso/ui/window/TWindowQuantity.h"
 #include "pso/ui/city/TShopEquipmentSellWindow.h"
+#include "pso/item/item_create.h"
 #include "pso/ui/window/TWindowMenuIconLine.h"
 #include "pso/ui/window/TWindowBase.h"
 #include "types.h"

@@ -21,7 +21,7 @@
 #include "pso/ui/frontend/TAdPlayerLoadGC_MemCard.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
-#include "pso/boss/derolle/TObjBoss2Tunnel_Snapshot.h"
+#include "pso/system/GameUtil.h"
 #include "pso/boss/derolle/AccelerationCurve.h"
 #include "pso/render/TDLGraph.h"
 #include "pso/network/TLobby.h"
@@ -107,9 +107,9 @@ NJS_OBJECT *debug_cylinder_object = &debug_chunk_a_object;
 
 LAYOUT_ASSERT(ScreenSnapshot_size, sizeof(ScreenSnapshot) == 0x1818C);
 
-u8 boss2_tunnel_state_flag;
+u8 snapshot_capture_request;
 u16 ScreenSnapshotCard::snapshot_state;
-ScreenSnapshot *boss2_tunnel_snapshot_buffer;
+ScreenSnapshot *screen_snapshot_image;
 void *ScreenSnapshotCard::snapshot_buffer;
 s32 ScreenSnapshotCard::snapshot_file_corrupt;
 
@@ -526,7 +526,7 @@ s32 PiecewiseCurve::advance(f32 *out) {
 
 void ScreenSnapshotCard::reset_state() {
     snapshot_frame_center.x = 320.0f;
-    boss2_tunnel_state_flag = 0;
+    snapshot_capture_request = 0;
     snapshot_frame_center.y = 240.0f;
     snapshot_buffer = 0;
     snapshot_state = SNAPSHOT_STATE_IDLE;
@@ -715,23 +715,23 @@ s32 take_snapshot(void) {
     }
     pad = get_pad_slot(0x12);
     if (test_previous_buttons_packed(&controller_physical_port_bank.controllers[3], BUTTON_L)) {
-        if (boss2_tunnel_state_flag == 0) {
+        if (snapshot_capture_request == 0) {
             move_snapshot_frame();
             draw_snapshot_capture_overlay();
         }
-    } else if (boss2_tunnel_state_flag == 0) {
+    } else if (snapshot_capture_request == 0) {
         return 0;
     }
-    if (boss2_tunnel_state_flag == 0) {
+    if (snapshot_capture_request == 0) {
         if (pad->held & BUTTON_A) {
             if (memcard_check_snapshot(0, &err) == 0) {
                 show_snapshot_message_and_wait(err);
                 return 0;
             }
             if (run_snapshot_confirm_message_loop() != 0) {
-                boss2_tunnel_state_flag |= 1;
+                snapshot_capture_request |= 1;
             } else {
-                boss2_tunnel_state_flag = 0;
+                snapshot_capture_request = 0;
             }
         } else if (pad->held & BUTTON_X) {
             if (memcard_check_snapshot(0, &err2) == 0) {
@@ -739,17 +739,17 @@ s32 take_snapshot(void) {
                 return 0;
             }
             if (run_snapshot_confirm_message_loop() != 0) {
-                boss2_tunnel_state_flag |= 2;
+                snapshot_capture_request |= 2;
             } else {
-                boss2_tunnel_state_flag = 0;
+                snapshot_capture_request = 0;
             }
         } else {
-            boss2_tunnel_state_flag = 0;
+            snapshot_capture_request = 0;
         }
         return 0;
     }
-    mode = (boss2_tunnel_state_flag & 1) ^ 1;
-    boss2_tunnel_state_flag = 0;
+    mode = (snapshot_capture_request & 1) ^ 1;
+    snapshot_capture_request = 0;
     filter = get_display_copy_filter();
     set_display_copy_filter(0);
     copy_screen_to_texture(mode, &snapshot_frame_center);
@@ -824,7 +824,7 @@ s32 take_snapshot(void) {
                 t = 0.0f;
                 graph = TDLGraph::create();
                 if (get_main_phase() == MAIN_PHASE_ONLINE) {
-                    TLobby::reset_state_flags();
+                    TLobby::suspend_packet_handling();
                 }
                 limit = 60.0f;
                 do {
@@ -959,7 +959,7 @@ void load_data_buffers(void) {
     ScreenSnapshotCard::snapshot_state = ScreenSnapshotCard::SNAPSHOT_STATE_IDLE;
     init_capture_texture(0);
     buf = static_cast<ScreenSnapshot *>(xmalloc(sizeof(ScreenSnapshot)));
-    boss2_tunnel_snapshot_buffer = buf;
+    screen_snapshot_image = buf;
     if (buf != NULL) {
         memset(buf, 0, sizeof(*buf));
     }
@@ -967,8 +967,8 @@ void load_data_buffers(void) {
     if (size <= (s32)sizeof(ScreenSnapshot)) {
         file = load_disc_file(screen_binary_filename);
         if (file != 0) {
-            if (boss2_tunnel_snapshot_buffer != NULL) {
-                memmove(boss2_tunnel_snapshot_buffer, file, size);
+            if (screen_snapshot_image != NULL) {
+                memmove(screen_snapshot_image, file, size);
             }
             safe_free(file);
         }
@@ -977,9 +977,9 @@ void load_data_buffers(void) {
 
 void ScreenSnapshotCard::free_buffers() {
     snapshot_file_corrupt = 0;
-    if (boss2_tunnel_snapshot_buffer != NULL) {
-        xfree(boss2_tunnel_snapshot_buffer);
-        boss2_tunnel_snapshot_buffer = NULL;
+    if (screen_snapshot_image != NULL) {
+        xfree(screen_snapshot_image);
+        screen_snapshot_image = NULL;
     }
     release_capture_texture();
     if (snapshot_buffer != NULL) {
@@ -1029,13 +1029,13 @@ s32 ScreenSnapshotCard::start_snapshot_write() {
     memcpy(c.key, snapshot_card_icon, sizeof(c.key));
     set_card_banner_and_icon(&c, 4);
     c.pad_4c = 1;
-    checksum = &boss2_tunnel_snapshot_buffer->checksum;
+    checksum = &screen_snapshot_image->checksum;
     c.pad_4e = 1;
     c.pad_50 = 0;
     c.omit_title_space = 0;
     *checksum = 0;
-    *checksum = calc_crc32_bitwise(boss2_tunnel_snapshot_buffer, sizeof(ScreenSnapshot));
-    c.data = (u8 *)boss2_tunnel_snapshot_buffer;
+    *checksum = calc_crc32_bitwise(screen_snapshot_image, sizeof(ScreenSnapshot));
+    c.data = (u8 *)screen_snapshot_image;
     c.size = sizeof(ScreenSnapshot);
     TAdPlayerLoadGC::build_save_file_image(snapshot_buffer, &c);
     release_card_banner_and_icon(&c);
@@ -1131,7 +1131,7 @@ void show_snapshot_message_and_wait(s32 message) {
         win->complete_reveal();
     }
     if (get_main_phase() == MAIN_PHASE_ONLINE) {
-        TLobby::reset_state_flags();
+        TLobby::suspend_packet_handling();
     }
     frames = 0;
     for (;;) {
@@ -1184,7 +1184,7 @@ s32 run_snapshot_confirm_message_loop() {
     }
     frames = 0;
     if (get_main_phase() == MAIN_PHASE_ONLINE) {
-        TLobby::reset_state_flags();
+        TLobby::suspend_packet_handling();
     }
     pad = &controller_physical_port_bank.controllers[3];
     for (;;) {

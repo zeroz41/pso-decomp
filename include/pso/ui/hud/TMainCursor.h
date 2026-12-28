@@ -5,7 +5,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/system/data/FlagWord.h"
 #include "pso/ui/window/ActionPaletteTag.h"
-#include "pso/ui/hud/MarkerColor.h"
+#include "pso/render/ConstantColorDraw.h"
 
 struct NJS_OBJECT;
 class LockOnActionSlot;
@@ -72,7 +72,7 @@ struct TMainCursor : public TObject {
     f32 start_height;
     f32 m_3c;
     Vec position;
-    MarkerColor marker;
+    ConstantColorDraw color_draw;
     CursorTarget target;
     void update_position();
     void update_photon_chair();

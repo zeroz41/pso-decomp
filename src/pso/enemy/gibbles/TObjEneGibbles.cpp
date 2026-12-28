@@ -63,7 +63,7 @@ struct NJS_OBJECT;
 #include <ginja/DebugFont.h>
 #include "pso/network/client_id.h"
 
-#include "pso/boss/derolle/TObjBoss2Tunnel_Snapshot.h"
+#include "pso/system/GameUtil.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/object/TDeadSpot.h"
 #include "pso/enemy/BattleParamTables.h"

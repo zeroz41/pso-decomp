@@ -107,4 +107,8 @@ extern s32 challenge_mode_active_flag;
 
 s32 record_challenge_stage_clear(s32 seed, u16 card);
 
+// Four-player challenge clear times (ChallengeModeState.cpp).
+s32 get_clamped_time_limit();
+s32 is_challenge_4p_time_out_of_range(s32 seed);
+
 #endif

@@ -185,7 +185,7 @@ LAYOUT_ASSERT(TArrowColorListSize, sizeof(TArrowColorList) == 0xC4);
 
 // B1: the server's current time as text, the answer to TProtocol::send_server_time_request. The three
 // bytes after it carry the lobby state flags (lobby_state_flags). TProtocol::RcvServerTime passes the text
-// to TLobby::reset_lobby_state.
+// to TLobby::handle_server_time.
 struct TRecvServerTime {
     packet_header header;
     char time[25];

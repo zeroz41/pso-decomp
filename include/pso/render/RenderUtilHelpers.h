@@ -7,7 +7,7 @@
 
 #include "pso/render/model_render_state.h"
 #include "pso/render/render_util.h"
-#include "pso/ui/hud/MarkerColor.h"
+#include "pso/render/ConstantColorDraw.h"
 
 // MSL's double sqrt and the draw-state save and restore helpers, defined here and compiled only by
 // render_util.cpp, which includes this after set_tev_swap_channels.
@@ -34,33 +34,33 @@ f64 sqrt_double(f64 x) {
     return *(f32 *)__float_huge;
 }
 
-void MarkerColor::set_global_draw_flag_bits(u32 bits) {
+void ConstantColorDraw::set_global_draw_flag_bits(u32 bits) {
     model_render_flags |= bits;
 }
 
-void MarkerColor::restore_model_render_flags() {
+void ConstantColorDraw::restore_model_render_flags() {
     model_render_flags = color_draw_saved_render_flags;
 }
 
-void MarkerColor::restore_model_material_color() {
+void ConstantColorDraw::restore_model_material_color() {
     model_material_color = color_draw_saved_color;
 }
 
-void MarkerColor::restore_chunk_polygon_masks() {
+void ConstantColorDraw::restore_chunk_polygon_masks() {
     chunk_polygon_flags_and_mask = color_draw_saved_and_mask;
     chunk_polygon_flags_or_mask = color_draw_saved_or_mask;
 }
 
-void MarkerColor::save_chunk_polygon_masks() {
+void ConstantColorDraw::save_chunk_polygon_masks() {
     color_draw_saved_and_mask = chunk_polygon_flags_and_mask;
     color_draw_saved_or_mask = chunk_polygon_flags_or_mask;
 }
 
-void MarkerColor::save_model_material_color() {
+void ConstantColorDraw::save_model_material_color() {
     color_draw_saved_color = model_material_color;
 }
 
-void MarkerColor::save_model_render_flags() {
+void ConstantColorDraw::save_model_render_flags() {
     color_draw_saved_render_flags = model_render_flags;
 }
 

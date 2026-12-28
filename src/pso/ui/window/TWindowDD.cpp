@@ -21,6 +21,7 @@
 #include <stddef.h>
 #include <string.h>
 #include "pso/network/TLobby.h"
+#include "pso/system/MallocLoadFilePrc.h"
 #include "pso/ui/window/TWindowSubItem.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/map/FloorArea.h"

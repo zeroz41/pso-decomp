@@ -249,12 +249,12 @@ void TLockOnCursor::renderSecondaryCursor(CollisionBody *body, s16 mode, s32 tag
                 begin_effect_render();
                 push_matrix();
                 translate_matrix(0, cursor_float_zero, y, cursor_float_zero);
-                marker.save_model_draw_state();
-                marker.begin_constant_color_draw(&target_cursor_color_table[5]);
+                color_draw.save_model_draw_state();
+                color_draw.begin_constant_color_draw(&target_cursor_color_table[5]);
                 draw_chunk_object(TMainCursor::get_cursor_model());
-                marker.begin_constant_color_draw(&target_cursor_color_table[color_index]);
+                color_draw.begin_constant_color_draw(&target_cursor_color_table[color_index]);
                 draw_chunk_object(get_target_cursor_model());
-                marker.restore_model_draw_state();
+                color_draw.restore_model_draw_state();
                 pop_matrix();
                 end_effect_render();
                 pop_matrix();
@@ -970,10 +970,10 @@ void TMainCursor::refresh_target_marker() {
         this->set_unpickable_target();
     }
     if (this->is_unpickable_target()) {
-        marker.set_color(&target_cursor_color_table[4]);
+        color_draw.set_color(&target_cursor_color_table[4]);
         return;
     }
-    marker.set_color(&target_cursor_color_table[color_index]);
+    color_draw.set_color(&target_cursor_color_table[color_index]);
 }
 
 void TMainCursor::update_position() {
@@ -1010,9 +1010,9 @@ void TMainCursor::run_task() {
     case MAIN_CURSOR_STEADY:
         return;
     case MAIN_CURSOR_FADING_OUT: {
-        f32 distance = marker.get_alpha() - 0.2f;
+        f32 distance = color_draw.get_alpha() - 0.2f;
         if (distance > cursor_float_zero) {
-            marker.set_alpha(distance);
+            color_draw.set_alpha(distance);
             return;
         }
         queue_destruction();
@@ -1195,18 +1195,18 @@ void TMainCursor::render_marker() {
 }
 
 void TMainCursor::update_chair() {
-    marker.save_model_draw_state();
-    marker.begin_constant_color_draw_self();
+    color_draw.save_model_draw_state();
+    color_draw.begin_constant_color_draw_self();
     draw_chunk_object(get_lock_on_cursor_model());
-    marker.restore_model_draw_state();
+    color_draw.restore_model_draw_state();
 }
 
 void TMainCursor::update_photon_chair() {
-    if (marker.get_alpha() > 0.99999f) {
-        marker.save_model_draw_state();
-        marker.begin_constant_color_draw_argb(1.0f, cursor_float_zero, cursor_float_zero, cursor_float_zero);
+    if (color_draw.get_alpha() > 0.99999f) {
+        color_draw.save_model_draw_state();
+        color_draw.begin_constant_color_draw_argb(1.0f, cursor_float_zero, cursor_float_zero, cursor_float_zero);
         draw_chunk_object(get_cursor_model());
-        marker.restore_model_draw_state();
+        color_draw.restore_model_draw_state();
     }
 }
 

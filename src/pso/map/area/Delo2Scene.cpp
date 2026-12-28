@@ -2,6 +2,7 @@
 #include "pso/map/FloorResourceCallbacks.h"
 #include "pso/map/FloorArea.h"
 #include "pso/network/TLobby.h"
+#include "pso/system/scene/AreaResourceLoad.h"
 #include "pso/map/area/AreaScene.h"
 #include "pso/audio/MusicControl.h"
 #include "pso/object/base/TObjAction.h"

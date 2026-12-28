@@ -589,8 +589,8 @@ force_active:
   - class_name__13TLazerFenceSw
   - gvm_read_cursor
   - battle_alive_table
-  - card_list_selected_index__6TLobby
-  - card_list_window__6TLobby
+  - described_entry_index__6TLobby
+  - info_window__6TLobby
   - current_dialog_window__6TLobby
   - lobby_debug_delete_player_format
   - TLobby__data_80513D10
@@ -601,11 +601,11 @@ force_active:
   - deferred_player_setup_state__6TLobby
   - disk_error_msg_last
   - disk_error_msg_table
-  - download_list_window__6TLobby
-  - join_entry_window_obj__6TLobby
-  - join_lobby_controller__6TLobby
-  - join_lobby_idle_timer__6TLobby
-  - list_window__6TLobby
+  - description_window__6TLobby
+  - message_window__6TLobby
+  - instance__6TLobby
+  - connection_lost_timer__6TLobby
+  - selection_list_window__6TLobby
   - lobby_entered_flag__6TLobby
   - login_pending_flag__6TLobby
   - pending_member_count__6TLobby
@@ -634,7 +634,7 @@ force_active:
   - handle_lobby_text__FPCc
   - handle_server_message__FPCcUc
   - handle_error__FPCc
-  - queue_join_entry_exit_on_input__6TLobbyFv
+  - update_connection_lost__6TLobbyFv
   - show_join_entry_message__Fl
   - show_dialog_value_line__FPCc
   - lobby_init_hook__Fv
@@ -717,7 +717,7 @@ force_active:
   - get_target_id__12CursorTargetFv
   - set_client_id__11CursorOwnerFUs
   - deactivate_action_channel__16LockOnActionSlotFv
-  - clear_marker_color__11MarkerColorFv
+  - clear_color__17ConstantColorDrawFv
   - clear_bodies_collision_flag__FP13CollisionBodyl
   - set_bodies_collision_flag__FP13CollisionBodyl
   - is_body_flag_valid__9TObjColliFlUs
@@ -4256,10 +4256,10 @@ force_active:
   - boss2_tunnel_effect_name_table
   - boss2_tunnel_model_index_table
   - boss2_tunnel_model_order_table
-  - boss2_tunnel_snapshot_buffer
+  - screen_snapshot_image
   - boss2_tunnel_spawn_timer_table
   - boss2_tunnel_spawn_timer_table_b
-  - boss2_tunnel_state_flag
+  - snapshot_capture_request
   - boss2_tunnel_state_flags
   - beast_resistance_params
   - beast_battle_movement_params
@@ -4804,8 +4804,8 @@ force_active:
   - close_and_destroy__12TQuestListVMFv
   - close_and_dispatch__12TAdTimeSetGCFPCclPCcPCc
   - close_and_next__12TAdTimeSetGCFllll
-  - close_and_send_text_list__6TLobbyFv
-  - enter_action_sent__6TLobbyFv
+  - request_text_list__6TLobbyFv
+  - wait_for_action_reply__6TLobbyFv
   - show_lobby_message__6TLobbyFi
   - close_child__20TWindowSubSymbolChatFP15TWindowCallBackP17WindowDrawContext
   - close_current_dialog__6TLobbyFv
@@ -6374,7 +6374,7 @@ force_active:
   - handle_selection__24TShopEquipmentListWindowFv
   - handle_selection__24TShopEquipmentSellWindowFv
   - handle_sell_confirm__24TShopEquipmentSellWindowFv
-  - handle_short_list_input__6TLobbyFv
+  - update_lobby_text_window__6TLobbyFv
   - handle_socket_event__10TUdpSocketFsP20NetworkReceivePrefix
   - handle_state__12TAdDialingGCFv
   - handle_state__12TBoss1DragonFUl
@@ -8713,7 +8713,7 @@ force_active:
   - queue_destruction__18TChallenge4PResultFv
   - queue_destruction__20TObjEneMe1Gee_NEEDLEFv
   - queue_destruction__7TVMSaveFv
-  - queue_static_object_destruction__6TLobbyFv
+  - handle_logout__6TLobbyFv
   - sort_targets__13NpcPlayerViewFP19NpcPlayerViewTargetll
   - quick_sort__16LockOnActionSlotFP18TargetCursorRecordll
   - quick_sort_partition__16LockOnActionSlotFP18TargetCursorRecordll
@@ -9070,7 +9070,7 @@ force_active:
   - render__15TObjLazerFence4Fv
   - render__15TObjLiveMonitorFv
   - render__15TObjSuisouLobbyFv
-  - get_color__11MarkerColorFP8NJS_ARGB
+  - get_color__17ConstantColorDrawFP8NJS_ARGB
   - render__15TPlyPhotonChairFv
   - render__15TWindowCtrlMainFv
   - render__16TAdChrSelASlotGCFv
@@ -11186,7 +11186,7 @@ force_active:
   - update__20TShopArmorListWindowFv
   - update__23TShopJudgmentItemWindowFv
   - update__24TShopEquipmentSellWindowFv
-  - update__6TLobbyFv
+  - update_message_window__6TLobbyFv
   - update__9TObjGrassFv
   - update_action_hold_status__12TObjEneLappyFv
   - update_action_hold_status__12TObjEneSaverFv
@@ -11274,7 +11274,7 @@ force_active:
   - update_capture__14TObjVoloptCageFv
   - update_format_prompt__16TAdChrSelBSlotGCFv
   - update_notice_page_2__20TAdSystemFileCheckGCFv
-  - update_card_list_window__6TLobbyFv
+  - update_download_list_window__6TLobbyFv
   - update_format_confirm__16TAdChrSelBSlotGCFv
   - update_center_position__16TObjEneBm5GibonUFv
   - update_center_position__19TObjEneEpsilonGuardFv
@@ -11693,7 +11693,7 @@ force_active:
   - update_saving__9TSaveChCrFv
   - update_shrink__15TObjEneDelDepthFv
   - update_scale_sound__11TBoss4Type3Fv
-  - update_scroll_close__6TLobbyFv
+  - update_scroll_text_window__6TLobbyFv
   - update_scroll_mode__16TEffIndirectCtrlFv
   - update_scroll_offset__19TWindowMenuIconLineFv
   - update_scroll_target_position__11TWindowMenuFv
@@ -11715,7 +11715,7 @@ force_active:
   - update_shifta_deband_action__8TItemMagFv
   - update_ship_select_window__6TLobbyFv
   - update_short_action__8TItemMagFv
-  - update_short_list__6TLobbyFv
+  - update_error_message_window__6TLobbyFv
   - update_short_list_request__17TWindowCtrlPlayerFv
   - update_shown__14TAdPlyStatusGCFv
   - update_shutter_slide__17TObjVoloptShutterFv
@@ -11764,7 +11764,7 @@ force_active:
   - update_state__20TOTrapChainSawDamageFv
   - update_state__20TWindowSubSymbolChatFv
   - update_state__25TObjCityMainWarpChallengeFv
-  - update_state__6TLobbyFv
+  - on_connection_lost__6TLobbyFv
   - update_state__8TOKurageFv
   - update_state__8TObjDoorFv
   - state_reveal__18TObjEneMe3SinowZoaFl

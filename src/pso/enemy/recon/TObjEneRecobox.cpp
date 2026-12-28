@@ -83,6 +83,7 @@
 #include <ginja/ChunkModelDraw.h>
 #include "pso/object/base/ActorCollision.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
+#include "pso/system/GameUtil.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
@@ -90,7 +91,7 @@
 #include "pso/enemy/EnemyStateEvent.h"
 #include "pso/enemy/EnemyRtIndex.h"
 
-// TObjBoss2Tunnel_Snapshot.cpp's debug chunk model.
+// GameUtil.cpp's debug chunk model.
 
 // TObjEneDD.cpp's view-detail distances.
 

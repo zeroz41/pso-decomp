@@ -9,7 +9,7 @@
 #include <ginja/AngleLookup.h>
 #include "pso/map/CsnQuery.h"
 #include "pso/enemy/dd/TObjEneDD.h"
-#include "pso/boss/derolle/TObjBoss2Tunnel_Snapshot.h"
+#include "pso/system/GameUtil.h"
 #include "pso/object/base/TObjBase.h"
 #include "AngleUnits.h"
 #include "pso/object/base/AttackKind.h"

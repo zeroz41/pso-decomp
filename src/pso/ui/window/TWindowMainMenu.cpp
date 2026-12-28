@@ -6,6 +6,7 @@
 #include "pso/ui/window/TWindowSubTradeMessage.h"
 #include "types.h"
 #include "pso/network/TLobby.h"
+#include "pso/ui/chat/ShortMail.h"
 #include "pso/ui/window/TWindowMessage.h"
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/map/FloorArea.h"

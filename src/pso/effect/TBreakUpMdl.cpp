@@ -16,6 +16,7 @@
 
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
+#include "pso/system/GameUtil.h"
 #include "pso/enemy/dd/TObjEneDD.h"
 #include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"

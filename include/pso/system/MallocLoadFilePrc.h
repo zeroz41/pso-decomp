@@ -81,4 +81,7 @@ void clear_reset_callback();
 
 void set_reset_callback(void (*callback)());
 
+// Frees the resource files loaded under root.
+void free_resource_files_with_root(const void *root);
+
 #endif

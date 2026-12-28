@@ -90,7 +90,7 @@ void TMotionModel::set_speed(f32 speed) {
     this->speed = speed;
 }
 
-void MarkerColor::get_color(NJS_ARGB *out) {
+void ConstantColorDraw::get_color(NJS_ARGB *out) {
     *out = color;
 }
 
@@ -117,7 +117,7 @@ TPlyPhotonChair::TPlyPhotonChair(s32 owner_id, TObject *parent) : TObjBase(paren
         queue_destruction();
         return;
     }
-    marker.set_color(const_cast<NJS_ARGB *>(&section_id_color_table[player->get_section_id()]));
+    color_draw.set_color(const_cast<NJS_ARGB *>(&section_id_color_table[player->get_section_id()]));
     texlist = get_bml_texlist(shared_model_resource, 1);
     lobby_seat.set_model(get_bml_model(shared_model_resource, 1));
     lobby_seat.set_motion(get_bml_motion(shared_model_resource, 1));
@@ -183,7 +183,7 @@ void TPlyPhotonChair::render() {
     NJS_ARGB half_color;
     TObjPlayer *player = get_player_by_client_id(get_owner_id());
     if (player != NULL) {
-        marker.get_color(&color);
+        color_draw.get_color(&color);
         {
             half_color.a = color.a;
             half_color.r = 0.5f * color.r;
@@ -196,21 +196,21 @@ void TPlyPhotonChair::render() {
         position.z = node_pos.z;
         copy_xyz(&rotation, &player->rotation);
         if (player->is_inactive()) {
-            marker.save_model_draw_state();
+            color_draw.save_model_draw_state();
             set_texture_list(texlist);
             push_matrix();
             post_translate_matrix(&position.x);
             rotate_matrix_y(NULL, rotation.y);
             scale_current_matrix(&scale.x);
             if (TMainTask::get_render_pass() != 0) {
-                marker.begin_constant_color_draw(&color);
+                color_draw.begin_constant_color_draw(&color);
                 lobby_seat.draw_model();
             } else {
-                marker.begin_constant_color_draw(&half_color);
+                color_draw.begin_constant_color_draw(&half_color);
                 meka_seat.draw_model();
             }
             pop_matrix();
-            marker.restore_model_draw_state();
+            color_draw.restore_model_draw_state();
         }
     }
 }

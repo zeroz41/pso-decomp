@@ -16,6 +16,7 @@
 #include "pso/system/memory.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
+#include "pso/system/GameUtil.h"
 #include "pso/object/base/TObjAction.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/effect/TBreakUpMdl.h"

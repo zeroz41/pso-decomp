@@ -10,6 +10,7 @@
 #include "pso/audio/SoundRequestVoice.h"
 #include "pso/network/GuildCardRecord.h"
 #include "pso/network/TLobby.h"
+#include "pso/ui/chat/ShortMail.h"
 #include "pso/network/TPlyJoinLobbyEntry.h"
 #include "pso/audio/TSeSound.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"

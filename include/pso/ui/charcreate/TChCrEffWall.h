@@ -14,6 +14,5 @@ public:
 };
 
 TChCrEffWall *create_TChCrEffWall(TObject *parent);
-void draw_default_sprite(s32 sprite_id, const vec2f *position, f32 depth);
 
 #endif

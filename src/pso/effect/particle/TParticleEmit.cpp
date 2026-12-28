@@ -2,7 +2,7 @@
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/effect/particle/ParticleDefinition.h"
 #include "pso/effect/sprite/TQuadSprite.h"
-#include "pso/boss/derolle/TObjBoss2Tunnel_Snapshot.h"
+#include "pso/system/GameUtil.h"
 #include "pso/render/render_util.h"
 #include <ginja/MatrixOps.h>
 #include <ginja/MatrixStack.h>

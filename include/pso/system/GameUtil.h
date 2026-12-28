@@ -1,7 +1,73 @@
-#ifndef PSO_BOSS_DEROLLE_TOBJBOSS2TUNNEL_SNAPSHOT_H
-#define PSO_BOSS_DEROLLE_TOBJBOSS2TUNNEL_SNAPSHOT_H
+#ifndef PSO_SYSTEM_GAMEUTIL_H
+#define PSO_SYSTEM_GAMEUTIL_H
 
 #include "types.h"
+
+// The game's general utility file (file name ours): the screen snapshot and its memory card file, vector, angle
+// and ground helpers, model node counts and the 6xB2 sound packet helpers. The two motion curves it also defines
+// are in AccelerationCurve.h.
+
+struct NJS_OBJECT;
+
+// Two debug chunk models other units draw with draw_chunk_object: debug_chunk_object (TObjEneBm3FlyNest,
+// TObjEneRecobox, and TObjHMS_EZRope_Player through debug_chunk_b_object) and debug_cylinder_object, an 8-sided
+// cylinder (radius 2, y -5..5) that TBoss1Dragon, TBoss2Mine, TObjFogCollision and TBoss8Dragon draw scaled to show
+// hit volumes. Each is a strip list and an NJD_CV_VN vertex list (extracted from the DOL at build time), an
+// NJS_CNK_MODEL and its NJS_OBJECT.
+extern NJS_OBJECT *debug_chunk_object;
+extern NJS_OBJECT *debug_cylinder_object;
+extern NJS_OBJECT debug_chunk_b_object;
+
+struct DebugChunkVertexVN {
+    f32 pos[3];
+    f32 nrm[3];
+};
+
+struct DebugChunkVertices16 {
+    s32 head;  // NJD_CV_VN chunk header
+    s32 range; // index offset 0, vertex count
+    DebugChunkVertexVN vertex[16];
+    s32 end; // NJD_CE
+};
+
+struct DebugChunkVertices58 {
+    s32 head;
+    s32 range;
+    DebugChunkVertexVN vertex[58];
+    s32 end;
+};
+
+struct ScreenQuad {
+    f32 x0;
+    f32 y0;
+    f32 x1;
+    f32 y1;
+    f32 u0;
+    f32 v0;
+    f32 u1;
+    f32 v1;
+};
+
+// screen.bin / the PSO_SCREEN card file: a 256x192 capture and who was in the room.
+struct ScreenSnapshot {
+    u32 checksum;
+    u16 width;
+    u16 height;
+    u8 pixels[0x18000];
+    u8 bits_per_pixel;
+    u8 format;
+    u16 player_count;
+    u32 class_flags[12];
+    u32 levels[12];
+    char names[12][24];
+};
+
+// The "GetFrameBuffer" temp buffer: the snapshot, then its card file image at the next 32-byte boundary.
+struct SnapshotFrameBuffer {
+    ScreenSnapshot snapshot;
+    u8 pad_1818C[0x14];
+    u8 save_image[0x1E000];
+};
 
 // The screen snapshot's memory card file: its image buffer, the card access in progress and the checks
 // around it (class name ours).
@@ -63,5 +129,15 @@ void store_inverse_current_matrix(NJS_CAMERA *camera, CameraMatrix *view);
 s32 turn_toward_angle_limited(s32 angle, s32 cur, s32 target, s32 step, s32 limit);
 
 f32 calc_scaled_value(s32 angle, f32 length);
+s32 decrement_packed_timer(u32 *packed, s32 step);
+s32 adjust_to_ground_with_normal(const Vec *from, Vec *out, Vec *normal);
+s32 adjust_to_ground(const Vec *from, Vec *out);
+
+// The number of nodes in the model tree under `node` (itself, children and siblings).
+s32 count_tree_nodes(NJS_OBJECT *node);
+
+// The nodes of that tree that are drawn: NJD_EVAL_HIDE (8) skips a node, NJD_EVAL_BREAK
+// (0x10) its children.
+s32 count_visible_nodes(NJS_OBJECT *node);
 
 #endif

@@ -8,6 +8,7 @@
 #include "pso/object/lobby/TGoGoBallGame.h"
 #include "pso/map/TSetManager.h"
 #include "pso/network/TLobby.h"
+#include "pso/system/scene/AreaResourceLoad.h"
 #include "pso/network/TProtocol.h"
 #include "pso/object/lobby/TLobbyEventTheme.h"
 #include "pso/quest/TQuestColCtrl.h"

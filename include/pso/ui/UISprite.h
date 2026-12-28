@@ -40,4 +40,6 @@ LAYOUT_ASSERT(UISpriteScaleSize, sizeof(vec2f) == 8);
 
 s32 get_creation_sprite_id(s32 sprite_id);
 
+void draw_default_sprite(s32 sprite_id, const vec2f *position, f32 depth);
+
 #endif

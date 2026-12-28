@@ -5,7 +5,7 @@
 #error "TMainCursorMiscHelpers.h holds definitions of TMainCursor.cpp; include it only there"
 #endif
 
-// TCameraCtrl::get_mode, PhotonBlastGauge::get_blast_level, get_empty_action_entry and clear_marker_color;
+// TCameraCtrl::get_mode, PhotonBlastGauge::get_blast_level, get_empty_action_entry and clear_color;
 // TMainCursor.cpp includes this before TMainCursor's constructor.
 
 int TCameraCtrl::get_mode() {
@@ -20,7 +20,7 @@ int get_empty_action_entry(void) {
     return -1;
 }
 
-void MarkerColor::clear_marker_color() {
+void ConstantColorDraw::clear_color() {
     color.b = cursor_float_zero;
     color.g = cursor_float_zero;
     color.r = cursor_float_zero;

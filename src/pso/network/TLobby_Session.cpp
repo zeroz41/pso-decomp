@@ -65,7 +65,7 @@ s32 TWindowSubComCard::init_card() {
     return has_free_card_slot(get_card_slot(0), 28);
 }
 
-void TLobby::send_status_packet() {
+void TLobby::send_blocked_senders() {
     TBlockedSenders packet;
 
     packet.collect_active_card_ids();

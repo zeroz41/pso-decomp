@@ -7,6 +7,7 @@
 #include "pso/effect/item/TItemEffOrgaFlowShot.h"
 #include "pso/math/ClampedStep.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
+#include "pso/system/GameUtil.h"
 #include "pso/effect/item/TItemEffectWeapon.h"
 #include "pso/object/base/TObjAction.h"
 #include "pso/effect/TEffStarLight2D.h"

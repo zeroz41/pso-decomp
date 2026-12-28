@@ -12,6 +12,7 @@
 #include <ginja/ProjectedStripDraw.h>
 
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
+#include "pso/system/GameUtil.h"
 #include "pso/boss/derolle/TBoss2DeRolLe.h"
 #include "pso/enemy/dd/TObjEneDD.h"
 #include "pso/camera/TCameraCtrl.h"

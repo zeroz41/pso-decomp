@@ -1,6 +1,6 @@
 #define RENDER_UTIL_CPP
 #include "pso/render/render_util.h"
-#include "pso/ui/hud/MarkerColor.h"
+#include "pso/render/ConstantColorDraw.h"
 #include <dolphin/gx.h>
 #include <ginja/AngleLookup.h>
 #include <ginja/MatrixVector.h>
@@ -491,7 +491,7 @@ s32 vec_has_nonfinite(Vec *v) {
     return is_float_nonfinite(v->x) || is_float_nonfinite(v->y) || is_float_nonfinite(v->z);
 }
 
-void MarkerColor::begin_constant_color_draw_argb(f32 a, f32 r, f32 g, f32 b) {
+void ConstantColorDraw::begin_constant_color_draw_argb(f32 a, f32 r, f32 g, f32 b) {
     NJS_ARGB draw_color;
     draw_color.a = a;
     draw_color.r = r;
@@ -502,25 +502,25 @@ void MarkerColor::begin_constant_color_draw_argb(f32 a, f32 r, f32 g, f32 b) {
     set_constant_material(&draw_color);
 }
 
-void MarkerColor::begin_constant_color_draw(const NJS_ARGB *draw_color) {
+void ConstantColorDraw::begin_constant_color_draw(const NJS_ARGB *draw_color) {
     set_global_draw_flag_bits(0x810);
     set_chunk_material_override_pair(-1, NJD_FST_UA);
     set_constant_material(draw_color);
 }
 
-void MarkerColor::begin_constant_color_draw_self() {
+void ConstantColorDraw::begin_constant_color_draw_self() {
     set_global_draw_flag_bits(0x810);
     set_chunk_material_override_pair(-1, NJD_FST_UA);
     set_constant_material(&color);
 }
 
-void MarkerColor::restore_model_draw_state() {
+void ConstantColorDraw::restore_model_draw_state() {
     restore_chunk_polygon_masks();
     restore_model_material_color();
     restore_model_render_flags();
 }
 
-void MarkerColor::save_model_draw_state() {
+void ConstantColorDraw::save_model_draw_state() {
     save_model_render_flags();
     save_model_material_color();
     save_chunk_polygon_masks();

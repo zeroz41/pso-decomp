@@ -3,6 +3,7 @@
 #include "pso/map/FloorArea.h"
 #include "pso/map/FloorResourceCallbacks.h"
 #include "pso/network/TLobby.h"
+#include "pso/system/scene/AreaResourceLoad.h"
 #include "pso/audio/SoundPlayback.h"
 #include "pso/audio/SoundRequests.h"
 #include "pso/object/ambient/TObjLight_SceneLights.h"

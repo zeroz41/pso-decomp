@@ -1,5 +1,6 @@
 #include "pso/render/ColorLineList.h"
 #include "pso/ui/charcreate/TChCrEffWall.h"
+#include "pso/ui/UISprite.h"
 #include "pso/render/render_util.h"
 
 #include "pso/ui/window/TWindowCtrlMain.h"

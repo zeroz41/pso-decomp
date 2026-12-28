@@ -25,4 +25,7 @@ inline int on_local_player_created(TObjPlayer *player) {
 
 void init_battle_selection(void);
 
+// Gives character the count items of source and the stats of class cls at level (PlayerCharacterRecord.cpp).
+s32 init_character_items_and_stats(s8 cls, s32 count, TPlyInventoryItem *source, s32 level, TPlyCharData *character);
+
 #endif

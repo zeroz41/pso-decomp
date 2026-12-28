@@ -34,5 +34,6 @@ struct UdpTestGameEntry {
 void set_new_game_setup_ready();
 
 void free_floor_game_state();
+void clear_challenge_task_created();
 
 #endif

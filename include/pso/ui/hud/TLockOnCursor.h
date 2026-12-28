@@ -8,7 +8,7 @@
 #include "pso/ui/hud/TMainCursor.h"
 #include "pso/player/TargetCursorList.h"
 #include "pso/ui/hud/LockOnPaletteOverride.h"
-#include "pso/ui/hud/MarkerColor.h"
+#include "pso/render/ConstantColorDraw.h"
 
 // A priority and an index into the player's action palette.
 struct CollisionBody;
@@ -225,7 +225,7 @@ struct TLockOnCursor : public TObject {
     u16 target_id; // read by get_target_id()
     ActionPriorityList action_list;
     LockOnTasks tasks;
-    MarkerColor marker;
+    ConstantColorDraw color_draw;
     LockOnActionSlot action_slots[4]; // inferred: one action palette tag and its targets each (find_by_palette_tag)
     LockOnSelection selection;
     LockOnTargetPart target_part;

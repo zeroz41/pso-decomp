@@ -4,5 +4,6 @@
 #include "types.h"
 
 void set_quest_active_flag();
+void clear_quest_active_flag();
 
 #endif

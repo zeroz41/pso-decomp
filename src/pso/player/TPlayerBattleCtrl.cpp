@@ -21,6 +21,7 @@
 #include "pso/quest/BattleRules.h"
 #include "pso/ui/city/TCheckRoomSequence.h"
 #include "pso/network/TLobby.h"
+#include "pso/quest/QuestActiveFlag.h"
 #include "pso/object/trap/TOMineTrap.h"
 #include "pso/player/TPlayerBattleCtrl4P.h"
 #include "pso/ui/hud/TRaderMapCore.h"

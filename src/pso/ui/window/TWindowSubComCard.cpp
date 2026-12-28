@@ -1697,7 +1697,7 @@ void TWindowSubComCard::send_state_if_dirty() {
 
 void TWindowSubComCard::handle_close_flag() {
     if (this->dirty_flags & 2) {
-        TLobby::send_status_packet();
+        TLobby::send_blocked_senders();
         this->dirty_flags &= ~2;
     }
 }

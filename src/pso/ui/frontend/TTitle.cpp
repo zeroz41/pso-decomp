@@ -2,6 +2,7 @@
 #include "pso/system/TFadeIn.h"
 #include "types.h"
 #include "pso/network/TLobby.h"
+#include "pso/system/scene/OnlineLobbyScene.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/ui/city/THunterGuildSeqOffline.h"
 #include "pso/camera/CameraViewParams.h"

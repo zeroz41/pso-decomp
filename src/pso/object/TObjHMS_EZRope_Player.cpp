@@ -22,6 +22,7 @@
 #include <ginja/MatrixStack.h>
 #include "pso/render/model_render_state.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
+#include "pso/system/GameUtil.h"
 #include "AngleUnits.h"
 
 const char *ez_rope_base_name = "TObjEZRopeBase";

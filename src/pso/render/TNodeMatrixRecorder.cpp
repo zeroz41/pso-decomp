@@ -2,6 +2,7 @@
 #include "pso/render/TNodeMatrixRecorder.h"
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
+#include "pso/system/GameUtil.h"
 #include <ginja/ChunkModelDraw.h>
 #include <ginja/MatrixStack.h>
 #include "pso/system/NinjaTypes.h"

@@ -21,7 +21,7 @@
 #include "pso/enemy/bringer/TObjEneDf2Bringer.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
-#include "pso/boss/derolle/TObjBoss2Tunnel_Snapshot.h"
+#include "pso/system/GameUtil.h"
 #include "pso/effect/TBreakUpMdl.h"
 #include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"

@@ -7,6 +7,7 @@
 #include "pso/boss/derolle/TBoss2Mine2.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
+#include "pso/system/GameUtil.h"
 #include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
 #include "pso/render/AltModel.h"

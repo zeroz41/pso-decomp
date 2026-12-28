@@ -52,6 +52,7 @@
 #include "pso/player/GuildCardSaveData.h"
 #include "pso/item/drop/TItemDropSub.h"
 #include "pso/network/TLobby.h"
+#include "pso/quest/QuestActiveFlag.h"
 #include "pso/system/scene/OfflineGameScene.h"
 #include "pso/map/FloorPopulation.h"
 #include "pso/quest/challenge/ChallengeMode.h"

@@ -5,24 +5,24 @@
 #error "TMainCursorMarkerHelpers.h holds definitions of TMainCursor.cpp; include it only there"
 #endif
 
-// MarkerColor's methods and the TargetCursorList/TargetCursorRecord accessors; TMainCursor.cpp includes this
+// ConstantColorDraw's methods and the TargetCursorList/TargetCursorRecord accessors; TMainCursor.cpp includes this
 // after TMainCursor's destructor.
 
-SHARED_INLINE MarkerColor::MarkerColor() {
-    clear_marker_color();
+SHARED_INLINE ConstantColorDraw::ConstantColorDraw() {
+    clear_color();
 }
 
-inline MarkerColor::~MarkerColor() {}
+inline ConstantColorDraw::~ConstantColorDraw() {}
 
-void MarkerColor::set_color(NJS_ARGB *src) {
+void ConstantColorDraw::set_color(NJS_ARGB *src) {
     color = *src;
 }
 
-void MarkerColor::set_alpha(f32 alpha) {
+void ConstantColorDraw::set_alpha(f32 alpha) {
     color.a = alpha;
 }
 
-f32 MarkerColor::get_alpha() {
+f32 ConstantColorDraw::get_alpha() {
     return color.a;
 }
 

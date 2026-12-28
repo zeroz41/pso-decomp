@@ -20,7 +20,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/camera/TCamCharaMake.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/boss/derolle/TObjBoss2Tunnel_Snapshot.h"
+#include "pso/system/GameUtil.h"
 #include "pso/system/ControllerInput.h"
 #include <ginja/AngleLookup.h>
 #include "pso/system/ControllerInputState.h"
