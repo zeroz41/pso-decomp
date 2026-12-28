@@ -223,8 +223,6 @@ void get_render_mode_for_tv_format(GXRenderModeObj *render_mode, GXRenderModeObj
     GXAdjustForOverscan(render_mode, out, 0, 0);
 }
 
-#pragma push
-#pragma use_lmw_stmw off
 void init_sin_cos_table(void) {
     s32 j;
     SinCosPair *p;
@@ -241,7 +239,6 @@ void init_sin_cos_table(void) {
         p++;
     }
 }
-#pragma pop
 
 u32 lbl_8058D520[2];
 ScreenProjection screen_projection;

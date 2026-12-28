@@ -3406,7 +3406,7 @@ KEPT_FORMS: dict[str, dict[str, dict[str, str]]] = {
         "the plain test compiles to other bytes: CW branches over li 1/li 0 for the ?:, and a returned test goes through bool (clrlwi)": {
             "middleware/avetcp/src/NetDhcp.c": "1016",
             "middleware/avetcp/src/PppVj.c": "108",
-            "middleware/ginja/src/MotionContext.c": "300 311 325 350",
+            "middleware/ginja/src/MotionContext.c": "289 300 314 339",
             "middleware/musyx/src/runtime/hw_aramdma.c": "44",
             "middleware/musyx/src/runtime/hw_dspctrl.c": "646 653",
             "middleware/musyx/src/runtime/synthmacros.c": "1323 1324 1903 1959",
@@ -3536,7 +3536,7 @@ KEPT_FORMS: dict[str, dict[str, dict[str, str]]] = {
             "middleware/avetcp/src/NetUdp.c": "132 263",
             "middleware/avetcp/src/PppFraming.c": "1218 1245 1299 1326",
             "middleware/eth/src/eth.c": "513 517 561 585 691",
-            "middleware/ginja/src/BoxSphereContact.c": "106 108",
+            "middleware/ginja/src/BoxSphereContact.c": "102 104",
             "middleware/ginja/src/ChunkModelDraw.c": "597 603",
             "middleware/modem/src/mdm.c": "260 285 668 851",
             "middleware/musyx/src/runtime/seq.c": "1050 1056",

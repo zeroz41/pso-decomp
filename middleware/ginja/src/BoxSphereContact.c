@@ -6,8 +6,6 @@
 #include <ginja/GinjaDrawUtil.h>
 #include "ArrayCount.h"
 
-#pragma push
-
 inline const BoxFaces *box_faces(void) {
     static const BoxFaces box_face_vertex_index_table = {
         {{0, 1, 2, 3}, {4, 7, 6, 5}, {0, 3, 7, 4}, {2, 1, 5, 6}, {0, 4, 5, 1}, {3, 2, 6, 7}}};
@@ -22,8 +20,6 @@ inline const FaceEdgeLoop *box_order(void) {
     static const FaceEdgeLoop box_edge_order_table = {{0, 1, 2, 3, 0}};
     return &box_edge_order_table;
 }
-
-#pragma use_lmw_stmw off
 
 #pragma push
 #pragma opt_loop_invariants off
@@ -154,8 +150,6 @@ s32 test_box_sphere_contact(Vec *corners, CollisionSphere *sphere) {
     }
     return 0;
 }
-#pragma pop
-
 #pragma pop
 
 s32 spheres_overlap(CollisionSphere *a, CollisionSphere *b) {

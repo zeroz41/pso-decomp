@@ -94,8 +94,6 @@ void sample_shape_vertices(void **src, void **dst) {
     *dst = *src;
 }
 
-#pragma push
-#pragma use_lmw_stmw off
 // Copies the chunk vertex list src into shape_vertex_buffer with its
 // positions and normals interpolated between the keys around frame, and
 // stores the copy in *out.
@@ -221,7 +219,6 @@ void interpolate_shape_vertices(void *vertex_keys, u32 vertex_key_count, void *n
         p += size + 1;
     }
 }
-#pragma pop
 
 // Starts the first row of the current shape motion; each row holds
 // `channels` key pointers and then `channels` key counts.
@@ -271,8 +268,6 @@ void sample_shape_node_vertices(void **src, void **dst) {
     advance_shape_motion_row();
 }
 
-#pragma push
-#pragma use_lmw_stmw off
 void draw_chunk_color_tex_strips(s16 *list, ChunkCachedVertex *verts, u32 flags, s32 big) {
     s32 draw;
     u32 count;
@@ -330,4 +325,3 @@ void draw_chunk_color_tex_strips(s16 *list, ChunkCachedVertex *verts, u32 flags,
         } while (--n != 0);
     } while (--count != 0);
 }
-#pragma pop

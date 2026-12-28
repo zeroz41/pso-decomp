@@ -29,8 +29,6 @@ void bind_motion_blend_channels(NJS_MOTION_LINK *motion, f32 blend_factor) {
     motion_blend_factor = blend_factor;
 }
 
-#pragma push
-#pragma use_lmw_stmw off
 // Samples node in both contexts and blends the two poses; the rotation always
 // comes out as a quaternion.
 s32 blend_motion_poses(NJS_OBJECT *node, f32 *pos, s32 *ang, f32 *scl, f32 *quat) {
@@ -76,7 +74,6 @@ s32 blend_motion_poses(NJS_OBJECT *node, f32 *pos, s32 *ang, f32 *scl, f32 *quat
     blend_quaternions_nlerp(quat_b, quat_a, t, quat);
     return 2;
 }
-#pragma pop
 
 // Applies node's blended pose (bind_motion_blend_channels) to the current
 // matrix.
@@ -177,8 +174,6 @@ u32 find_motion_key_partition_u16(const void *keys, u32 stride, u32 count, u32 f
     return lo;
 }
 
-#pragma push
-#pragma use_lmw_stmw off
 void find_motion_key_interval_u16(const void *keys, u32 stride, u32 count, f32 frame, void *key0, void *key1, f32 *rate) {
     u32 i = find_motion_key_partition_u16(keys, stride, count, (u32)frame);
     const u16 *a = (const u16 *)((const u8 *)keys + i * stride);
@@ -221,7 +216,6 @@ void find_motion_key_interval(const void *keys, u32 stride, u32 count, f32 frame
         *rate = frame - *a;
     }
 }
-#pragma pop
 
 void bind_motion_context(NJS_MOTION *motion, f32 frame) {
     select_motion_context(0);
@@ -278,8 +272,6 @@ void compose_motion_node_matrix(NJS_OBJECT *node) {
     scale_current_matrix(scl);
 }
 
-#pragma push
-#pragma use_lmw_stmw off
 // Samples node's pose from the current row (or takes the node's own for
 // channels without keys, and for NJD_EVAL_SKIP nodes, which take no row) and
 // returns how its rotation came out: 0 angles in X, Y, Z order, 1 angles in
@@ -349,7 +341,6 @@ s32 sample_motion_node_transform(NJS_OBJECT *node, f32 *pos, s32 *ang, f32 *scl,
     }
     return kind;
 }
-#pragma pop
 
 // The position and scale sampler of motions without those channels.
 s32 sample_absent_vector_channel(void *out) {

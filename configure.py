@@ -894,8 +894,10 @@ cflags_middleware = _switch(cflags_pso, "-O4,p", "-inline off", "-str reuse", dr
 # CRI built its libraries with -inline auto (the RE4 decomp builds every CRI file with it).
 # Their string literals are read-only: .sdata2 and .rodata.
 cflags_cri = _switch(cflags_middleware, "-inline auto", "-str reuse,readonly")
-cflags_ginja = _switch(cflags_middleware, "-O3,p", "-opt nopeephole", "-inline on")
+cflags_ginja = _switch(cflags_middleware, "-O3,p", "-opt nopeephole", "-inline on", "-use_lmw_stmw off")
 cflags_mcfs = _switch(cflags_middleware, "-inline on", "-str reuse,readonly")
+# ntInf was built at level 2 for speed, with neither the peephole pass nor lmw/stmw.
+cflags_ntinf = _switch(cflags_middleware, "-O2,p", "-opt nopeephole", "-use_lmw_stmw off")
 cflags_ask = _switch(cflags_middleware, "-inline on", "-str reuse,readonly")
 cflags_avetcp = _switch(cflags_middleware, "-inline on,level=3")
 MIDDLEWARE: List[Tuple[str, int, str, List[str], Dict[str, Dict[str, Any]]]] = [
@@ -911,8 +913,6 @@ MIDDLEWARE: List[Tuple[str, int, str, List[str], Dict[str, Dict[str, Any]]]] = [
         "GinjaPerspective.c": {"cflags": _switch(cflags_ginja, "-inline on,deferred")},
         # -sdata 4: its last .bss object (0x8058D520) is 8 bytes.
         "gjSystem.c": {"cflags": _switch(cflags_ginja, "-sdata 4")},
-        # Saves registers through _savegpr_N everywhere (no stmw in the unit).
-        "ChunkModelDraw.c": {"cflags": _switch(cflags_ginja, "-use_lmw_stmw off")},
     }),
     # ACCESS's kana-kanji conversion ("ASK Copyright (C) ACCESS CO.,LTD.", "ASKDIC:ARAM DMA Timeout!!"), built with
     # -inline on. -str reuse,readonly: its string literals sit in .sdata2 and .rodata.
@@ -934,9 +934,7 @@ MIDDLEWARE: List[Tuple[str, int, str, List[str], Dict[str, Dict[str, Any]]]] = [
     # ntInf ("Ver 1.17.00 Build:Jul 9 2002"). GC/1.3: its buffer pointers sit on 32-byte boundaries
     # (.sbss 0x805D79C0, 0x805D79E0) and the two entry points taking the caller's buffer 32-align their
     # frames; 1.3 honours aligned(32) on pointers, 1.3.2-2.7 drop it, and the rest of the code is the same.
-    ("ntinf", 0x803F3BF8, "GC/1.3", cflags_middleware, {
-        "NetworkInfoEntry.cpp": {"cflags": _switch(cflags_middleware, "-O2", "-use_lmw_stmw off")},
-    }),
+    ("ntinf", 0x803F3BF8, "GC/1.3", cflags_ntinf, {}),
     # ACCESS AVE-TCP ("avetcp.a Ver.1.16.1 Oct 23 2002"); its PPP files were
     # built without common subexpression elimination. -inline on,level=3: plain -inline on leaves nested inline helpers
     # in NetIpv6Route.c out of line. NetworkMessageTransport.c and SocketProtocolRuntime.c keep their inlining pragmas.

@@ -11,8 +11,6 @@
 
 
 
-#pragma push
-#pragma peephole off
 s32 get_network_config_login_user(char *dst, s32 len) {
     s16 i;
     if (get_network_config_mode() == 0) {
@@ -39,10 +37,7 @@ s32 get_network_config_login_user(char *dst, s32 len) {
     }
     return 0;
 }
-#pragma pop
 
-#pragma push
-#pragma peephole off
 s32 get_network_config_login_password(char *dst, s32 len) {
     s16 i;
     if (get_network_config_mode() == 0) {
@@ -69,10 +64,7 @@ s32 get_network_config_login_password(char *dst, s32 len) {
     }
     return 0;
 }
-#pragma pop
 
-#pragma push
-#pragma peephole off
 s32 get_network_config_dns_server1(void *dst) {
     NetworkInfoConfig *cfg;
     s16 i;
@@ -94,10 +86,7 @@ s32 get_network_config_dns_server1(void *dst) {
     memcpy(dst, &cfg->b[i].dns_server1, sizeof(cfg->b[i].dns_server1));
     return 0;
 }
-#pragma pop
 
-#pragma push
-#pragma peephole off
 s32 get_network_config_dns_server2(void *dst) {
     NetworkInfoConfig *cfg;
     s16 i;
@@ -119,10 +108,7 @@ s32 get_network_config_dns_server2(void *dst) {
     memcpy(dst, &cfg->b[i].dns_server2, sizeof(cfg->b[i].dns_server2));
     return 0;
 }
-#pragma pop
 
-#pragma push
-#pragma peephole off
 s32 get_network_config_dial_type(u8 *dst) {
     NetworkInfoConfig *cfg;
     s16 i;
@@ -147,10 +133,7 @@ s32 get_network_config_dial_type(u8 *dst) {
     *dst = cfg->b[i].dial_type;
     return 0;
 }
-#pragma pop
 
-#pragma push
-#pragma peephole off
 s32 get_network_config_outside_line_number(char *dst, s32 len) {
     s16 i;
     if (get_network_config_mode() == 0) {
@@ -180,11 +163,7 @@ s32 get_network_config_outside_line_number(char *dst, s32 len) {
     }
     return 0;
 }
-#pragma pop
 
-#pragma push
-#pragma optimize_for_size off
-#pragma peephole off
 s32 get_network_config_phone_number(s32 n, char *dst, s32 len) {
     s16 i;
     if (get_network_config_mode() == 0) {
@@ -217,10 +196,7 @@ s32 get_network_config_phone_number(s32 n, char *dst, s32 len) {
     }
     return 0;
 }
-#pragma pop
 
-#pragma push
-#pragma peephole off
 s32 get_network_config_modem_command(char *dst, s32 len) {
     s16 i;
     if (get_network_config_mode() == 0) {
@@ -250,10 +226,7 @@ s32 get_network_config_modem_command(char *dst, s32 len) {
     }
     return 0;
 }
-#pragma pop
 
-#pragma push
-#pragma peephole off
 s32 get_network_config_ip_set_type(u8 *dst) {
     NetworkInfoConfig *cfg;
     s16 i;
@@ -278,10 +251,7 @@ s32 get_network_config_ip_set_type(u8 *dst) {
     *dst = cfg->b[i].ip_set_type;
     return 0;
 }
-#pragma pop
 
-#pragma push
-#pragma peephole off
 s32 get_network_config_ip_address(void *dst) {
     NetworkInfoConfig *cfg;
     s16 i;
@@ -306,10 +276,7 @@ s32 get_network_config_ip_address(void *dst) {
     memcpy(dst, &cfg->b[i].ip_address, sizeof(cfg->b[i].ip_address));
     return 0;
 }
-#pragma pop
 
-#pragma push
-#pragma peephole off
 s32 get_network_config_subnet_mask(void *dst) {
     if (get_network_config_mode() == 0) return -1;
     if (get_network_config_backup_mode() == 0 && get_network_config_mode() == 1) return -5;
@@ -322,10 +289,7 @@ s32 get_network_config_subnet_mask(void *dst) {
     memcpy(dst, &s->b[i].subnet_mask, sizeof(s->b[i].subnet_mask));
     return 0;
 }
-#pragma pop
 
-#pragma push
-#pragma peephole off
 s32 get_network_config_default_gateway(void *dst) {
     NetworkInfoConfig *s;
     s16 i;
@@ -350,10 +314,7 @@ s32 get_network_config_default_gateway(void *dst) {
     memcpy(dst, &s->b[i].default_gateway, sizeof(s->b[i].default_gateway));
     return 0;
 }
-#pragma pop
 
-#pragma push
-#pragma peephole off
 s32 get_network_config_pc_name(char *buf, u32 n) {
     NetworkInfoConfig *s;
     s16 i;
@@ -382,10 +343,7 @@ s32 get_network_config_pc_name(char *buf, u32 n) {
     }
     return 0;
 }
-#pragma pop
 
-#pragma push
-#pragma peephole off
 s32 get_network_config_mail_name(char *buf, s32 n) {
     s16 i;
     if (get_network_config_mode() == 0) {
@@ -412,10 +370,7 @@ s32 get_network_config_mail_name(char *buf, s32 n) {
     }
     return 0;
 }
-#pragma pop
 
-#pragma push
-#pragma peephole off
 s32 get_network_config_mail_address(char *buf, s32 n) {
     s16 i;
     if (get_network_config_mode() == 0) {
@@ -442,10 +397,7 @@ s32 get_network_config_mail_address(char *buf, s32 n) {
     }
     return 0;
 }
-#pragma pop
 
-#pragma push
-#pragma peephole off
 s32 get_network_config_mail_server(char *buf, s32 n) {
     s16 i;
     if (get_network_config_mode() == 0) {
@@ -472,10 +424,7 @@ s32 get_network_config_mail_server(char *buf, s32 n) {
     }
     return 0;
 }
-#pragma pop
 
-#pragma push
-#pragma peephole off
 s32 get_network_config_pop_server(char *buf, s32 n) {
     s16 i;
     if (get_network_config_mode() == 0) {
@@ -502,10 +451,7 @@ s32 get_network_config_pop_server(char *buf, s32 n) {
     }
     return 0;
 }
-#pragma pop
 
-#pragma push
-#pragma peephole off
 s32 get_network_config_pop_id(char *buf, s32 n) {
     s16 i;
     if (get_network_config_mode() == 0) {
@@ -532,10 +478,7 @@ s32 get_network_config_pop_id(char *buf, s32 n) {
     }
     return 0;
 }
-#pragma pop
 
-#pragma push
-#pragma peephole off
 s32 get_network_config_pop_password(char *buf, s32 n) {
     s16 i;
     if (get_network_config_mode() == 0) {
@@ -562,10 +505,7 @@ s32 get_network_config_pop_password(char *buf, s32 n) {
     }
     return 0;
 }
-#pragma pop
 
-#pragma push
-#pragma peephole off
 s32 get_network_config_proxy_port(u16 *out) {
     NetworkInfoConfig *s;
     s16 i;
@@ -587,4 +527,3 @@ s32 get_network_config_proxy_port(u16 *out) {
     *out = s->b[i].proxy_port;
     return 0;
 }
-#pragma pop

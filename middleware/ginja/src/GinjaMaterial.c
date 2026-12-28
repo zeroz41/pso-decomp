@@ -108,8 +108,6 @@ void set_ginja_channel_ctrl(s32 channel, s32 flags) {
     GXSetChanCtrl((GXChannelID)(channel + 2), GX_FALSE, ambientSource, materialSource, gx_chan_ctrl_light_mask, GX_DF_CLAMP, GX_AF_NONE);
 }
 
-#pragma push
-#pragma use_lmw_stmw off
 void set_ginja_channel_counts(u32 flags, u32 mask) {
     s32 sum;
     s32 sum2;
@@ -179,7 +177,6 @@ void set_ginja_channel_counts(u32 flags, u32 mask) {
         ginja_material_cache.dirty[9] = -1;
     }
 }
-#pragma pop
 
 void set_ginja_material_color(u32 v, u32 changed) {
     GXColor fallback = {0, 0, 0, 0x7F};
@@ -284,8 +281,6 @@ void ginja_set_alpha_compare(u8 ref) {
     GXSetAlphaCompare(GX_GREATER, ref, GX_AOP_AND, GX_ALWAYS, 0);
 }
 
-#pragma push
-#pragma use_lmw_stmw off
 void apply_ginja_material_params(const GinjaDrawRecord *record) {
     GinjaSurfaceState *surface;
     const GinjaParameter *parameter = record->parameters;
@@ -414,7 +409,6 @@ void apply_ginja_material_params(const GinjaDrawRecord *record) {
         }
     }
 }
-#pragma pop
 void set_ginja_vertex_arrays(GinjaVertexArray *array) {
     while (array->attribute != 0xFF) {
         GXSetArray(ginja_vertex_attributes[array->attribute], array->data, array->stride);

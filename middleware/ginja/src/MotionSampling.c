@@ -4,8 +4,6 @@
 #include <ginja/NinjaTypes.h>
 
 
-#pragma push
-#pragma use_lmw_stmw off
 // Samples a camera motion at frame: position, target vector (stored relative
 // to the position), roll and angle, each from base when the motion has no keys
 // for it.
@@ -77,7 +75,6 @@ void sample_camera_motion(const CameraMotionPose *base, NJS_MOTION *motion, cons
         *angle = base->angle;
     }
 }
-#pragma pop
 
 s32 sample_motion_vector_channel(void *out) {
     if (current_motion_context->keys[current_motion_context->channel] != NULL) {
