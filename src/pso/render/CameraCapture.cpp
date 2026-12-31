@@ -116,7 +116,6 @@ int TObjPlayer::is_inactive() {
 
 // The SDK's GXPosition3f32, GXColor1u32 and GXTexCoord2f32 out of line: each
 // writes its vertex attribute straight into the GX write-gather FIFO.
-#ifdef __MWERKS__
 static void write_position(f32 x, f32 y, f32 z) {
     GXWGFifo.f32 = x;
     GXWGFifo.f32 = y;
@@ -131,19 +130,6 @@ static void write_tex_coord(f32 s, f32 t) {
     GXWGFifo.f32 = s;
     GXWGFifo.f32 = t;
 }
-#else
-static void write_position(f32 x, f32 y, f32 z) {
-    GXPosition3f32(x, y, z);
-}
-
-static void write_color(s32 color) {
-    GXColor1u32(color);
-}
-
-static void write_tex_coord(f32 s, f32 t) {
-    GXTexCoord2f32(s, t);
-}
-#endif
 
 f32 atan_float(f32 x) {
     return atan(x);

@@ -139,7 +139,6 @@ void TItemWpnCard::init_weapon_effect_descriptor(WeaponEffectDescriptor *desc) {
 
 void get_hit_surface_point(const ActorBodyHit *hit, Vec *out, Vec *direction) {
     // The output may be the direction itself.
-#ifdef __MWERKS__
     // This compiler interleaves the loads and stores of a structure copy; the original loads all three words first.
     Vec w;
     s32 *source = (s32 *)direction;
@@ -153,9 +152,6 @@ void get_hit_surface_point(const ActorBodyHit *hit, Vec *out, Vec *direction) {
     *(s32 *)&w.x = x;
     *(s32 *)&w.y = y;
     *(s32 *)&w.z = z;
-#else
-    Vec w = *direction;
-#endif
     normalize_vector(&w);
     const CollisionBody *body = &hit->target->bodies[hit->body];
     const f32 radius = body->radius;

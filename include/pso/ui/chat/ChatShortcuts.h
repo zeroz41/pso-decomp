@@ -16,12 +16,10 @@ void send_chat_shortcut(s32 index);
 ChatShortcut *store_chat_shortcut(s32 index, const ChatShortcut *src);
 void submit_chat_text(char *text);
 
-#ifdef __MWERKS__
 // A TPlyGuildCardTag as submit_chat_text copies it.
 struct SubmitChatTextTag {
     u32 a;
     u32 b;
 };
-#endif
 
 #endif

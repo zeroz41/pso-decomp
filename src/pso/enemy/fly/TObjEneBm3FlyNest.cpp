@@ -979,15 +979,12 @@ void TObjEneBm3FlyNest::capture_attachment(NJS_OBJECT *object) {
 void TObjEneBm3FlyNest::handle_attachment_sample(NJS_OBJECT *object) {
     Vec *pos;
     // The console compares the word after the table too once all are sampled; no node index equals it there.
-#ifndef __MWERKS__
-    if (bm3_fly_nest_attachment_index < (s32)ARRAY_COUNT(bm3_fly_nest_attachment_sample_table))
-#endif
-        if (bm3_fly_nest_node_index == bm3_fly_nest_attachment_sample_table[bm3_fly_nest_attachment_index]) {
-            pos = bm3_fly_nest_sample_cursor;
-            bm3_fly_nest_attachment_index += 1;
-            bm3_fly_nest_sample_cursor = pos + 1;
-            forward_transform_to_view(&bm3_fly_nest_attachment_sample_origin, pos);
-        }
+    if (bm3_fly_nest_node_index == bm3_fly_nest_attachment_sample_table[bm3_fly_nest_attachment_index]) {
+        pos = bm3_fly_nest_sample_cursor;
+        bm3_fly_nest_attachment_index += 1;
+        bm3_fly_nest_sample_cursor = pos + 1;
+        forward_transform_to_view(&bm3_fly_nest_attachment_sample_origin, pos);
+    }
     capture_attachment(object);
 }
 

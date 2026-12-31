@@ -70,15 +70,10 @@ void submit_chat_text(char *text) {
     if (player != NULL && *text != 0) {
         capture_chat_sensor(text);
         if (get_main_phase() == MAIN_PHASE_ONLINE) {
-#ifdef __MWERKS__
             // The tag is sent from a copy made as two words.
             const TPlyGuildCardTag &made = TPlyGuildCardTag(0, 0);
             SubmitChatTextTag tmp = *(SubmitChatTextTag *)&made;
             TLobby::protocol_instance->SndChat(*(TPlyGuildCardTag *)&tmp, text);
-#else
-            TPlyGuildCardTag tag(0, 0);
-            TLobby::protocol_instance->SndChat(tag, text);
-#endif
         } else {
             TWindowCtrl::open_text_balloon(player->get_entity_id(), text, 0xCB);
         }

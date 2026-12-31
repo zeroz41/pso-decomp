@@ -16,7 +16,6 @@
 #include <stdlib.h>
 #include <string.h>
 #include "pso/system/byteswap.h"
-#include "ByteOrder.h"
 #include "pso/network/FloorEventCommand.h"
 #include "pso/map/FloorTransition.h"
 #include "pso/quest/TQuestTask.h"
@@ -1258,11 +1257,7 @@ void init_quest_script_context(QuestBinHeader *h, QuestVmContext *c) {
     bswap_16(&h->unused[0]);
     bswap_16(&h->unused[1]);
     bswap_16((u16 *)&h->quest_number);
-#if PSO_LITTLE_ENDIAN
-    qst_statistic_id = h->episode; // the byte the console's swap of the pair leaves in quest_number
-#else
     qst_statistic_id = h->quest_number;
-#endif
     c->code = (u8 *)h + h->code_offset;
     c->function_table = (s32 *)((u8 *)h + h->function_table_offset);
     c->registers = (QuestValue *)((u8 *)h + h->size);
@@ -4417,11 +4412,7 @@ void qst_op_set_eventflag16() {
     s16 v = qst_args[1].i;
     SystemSaveData *w = TAdSinglePlyChrSelectGC::get_global_state();
     if (w != NULL && i < ARRAY_COUNT(w->event_flags) - (int)sizeof(v) + 1) {
-#if PSO_LITTLE_ENDIAN
-        pso_write_be16_bytes(&w->event_flags[i], (u16)v);
-#else
         move_data(&w->event_flags[i], &v, sizeof(v));
-#endif
     }
 }
 
@@ -4459,11 +4450,7 @@ void qst_op_set_eventflag32() {
     s32 v = qst_args[1].i;
     SystemSaveData *w = TAdSinglePlyChrSelectGC::get_global_state();
     if (w != NULL && i < ARRAY_COUNT(w->event_flags) - (int)sizeof(v) + 1) {
-#if PSO_LITTLE_ENDIAN
-        pso_write_be32_bytes(&w->event_flags[i], (u32)v);
-#else
         move_data(&w->event_flags[i], &v, sizeof(v));
-#endif
     }
 }
 
@@ -4703,11 +4690,7 @@ void qst_op_get_eventflag16(u8 a0, u8 a1) {
     if (w != NULL) {
         s32 i = qst_registers[a0].i;
         if (i >= 0 && i < ARRAY_COUNT(w->event_flags) - (int)sizeof(v) + 1) {
-#if PSO_LITTLE_ENDIAN
-            v = (s16)pso_read_be16_bytes(&w->event_flags[i]);
-#else
             memcpy(&v, &w->event_flags[i], sizeof(v));
-#endif
             qst_registers[a1].i = v;
         }
     }
@@ -4720,11 +4703,7 @@ void qst_op_get_eventflag32(u8 a0, u8 a1) {
     if (w != NULL) {
         s32 i = qst_registers[a0].i;
         if (i >= 0 && i < ARRAY_COUNT(w->event_flags) - (int)sizeof(v) + 1) {
-#if PSO_LITTLE_ENDIAN
-            v = (s32)pso_read_be32_bytes(&w->event_flags[i]);
-#else
             memcpy(&v, &w->event_flags[i], sizeof(v));
-#endif
             qst_registers[a1].i = v;
         }
     }
@@ -4870,11 +4849,7 @@ void qst_op_write_flag_buf_to_event_flags(u8 reg) {
     if (idx >= ARRAY_COUNT(w->event_flags) - (int)sizeof(qst_flag_buf) + 1) {
         return;
     }
-#if PSO_LITTLE_ENDIAN
-    pso_write_be32_bytes(&w->event_flags[idx], qst_flag_buf);
-#else
     move_data(&w->event_flags[idx], &qst_flag_buf, sizeof(qst_flag_buf));
-#endif
 }
 
 void qst_op_set_chat_callback_no_filter(u8 i) {
@@ -5016,7 +4991,6 @@ void qst_op_write4(void) {
 void qst_op_check_for_hacking(u8 out) {
     TObjPlayer *player;
     qst_registers[out].i = 0;
-#ifdef __MWERKS__
     // An address in the Dreamcast's RAM, kept from that version.
     u32 *p = (u32 *)0x8C007220;
     s16 i;
@@ -5025,7 +4999,6 @@ void qst_op_check_for_hacking(u8 out) {
             qst_registers[out].i |= 1;
         }
     }
-#endif
     if (quest_hack_check_a_stub() == 1) {
         qst_registers[out].i |= 2;
     }
@@ -6223,21 +6196,7 @@ void qst_op_get_recent_symbol_chat() {
     u8 idx;
     idx = (u8)qst_args[1].i;
     send_slot_entity_or_local((u16)qst_args[0].i, &buf);
-#ifdef __MWERKS__
     memcpy(&qst_registers[idx], &buf, sizeof(buf));
-#else
-    // One big-endian word of the payload to a register.
-    QuestValue *reg = &qst_registers[idx];
-    s32 i;
-    (reg++)->i = buf.appearance;
-    for (i = 0; i < ARRAY_COUNT(buf.object_parts); i += 2) {
-        (reg++)->i = ((u32)buf.object_parts[i] << 16) | buf.object_parts[i + 1];
-    }
-    for (i = 0; i < ARRAY_COUNT(buf.parts); i++) {
-        const SymbolChatPart &part = buf.parts[i];
-        (reg++)->i = ((u32)(u8)part.id << 24) | ((u32)part.x << 16) | ((u32)part.y << 8) | part.flags;
-    }
-#endif
 }
 
 void qst_op_create_symbol_chat_capture_buffer() {

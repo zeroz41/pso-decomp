@@ -21,11 +21,7 @@ NJS_POINT2 empty_warp_overlay_vertices[4] = {
     { 0.0f, 480.0f },
 };
 // draw_strip_swap_color rotates the colours in place and back, so they are const only where constants can be written.
-#ifdef __MWERKS__
 extern const NJS_COLOR empty_warp_overlay_colors[4] = { { 0 }, { 0 }, { 0 }, { 0 } };
-#else
-NJS_COLOR empty_warp_overlay_colors[4] = { { 0 }, { 0 }, { 0 }, { 0 } };
-#endif
 
 TBoss6EmptyWarp *TBoss6EmptyWarp::create() {
     return new TBoss6EmptyWarp(tl_02);

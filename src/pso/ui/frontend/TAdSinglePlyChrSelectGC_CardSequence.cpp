@@ -762,11 +762,7 @@ void TAdSinglePlyChrSelectGC::reset_save_header() {
     system_save_payload->udp_option = 0;
     system_save_payload->surround_sound = 0;
     TAdPlayerLoadGC::reset_load_state(0, &serial_number);
-#if PSO_LITTLE_ENDIAN
-    pso_write_be64_bytes(system_save_payload->serial_number, serial_number);
-#else
     memmove(&system_save_payload->serial_number, &serial_number, sizeof(serial_number));
-#endif
     getDateStamp(&now);
     DateToSeconds(&now, (int *)&system_save_payload->serial_seed);
 }

@@ -4,7 +4,6 @@
 #include "pso/network/NetworkConnect.h"
 #include <avetcp/NetStack.h>
 #include "types.h"
-#include "ByteOrder.h"
 #include "pso/system/byteswap.h"
 #include <string.h>
 #include "pso/macros.h"
@@ -41,13 +40,11 @@ const char *sock_status_names[17] = {
 
 char *get_sock_status_name(short code);
 
-// The number itself.
 u16 to_le_uint16_t(u16 val) {
     u8 *ptr = reinterpret_cast<u8 *>(&val);
-    return ptr[pso_be_byte_index(sizeof(val), 1)] + (ptr[pso_be_byte_index(sizeof(val), 0)] << 8);
+    return ptr[1] + (ptr[0] << 8);
 }
 
-// The number whose little-endian bytes val holds.
 u16 to_be_uint16_t(u16 val) {
     u8 *ptr = reinterpret_cast<u8 *>(&val);
     return ptr[0] + (ptr[1] << 8);
@@ -161,14 +158,12 @@ int TSocket::resolve_domain(const char *domain) {
     return 0;
 }
 
-// Stores addr's bytes from the least significant up: a number read from little-endian data gives the address's
-// network order.
 void TSocket::set_ip_address(u32 addr) {
     u8 *ptr = reinterpret_cast<u8 *>(&addr);
-    m_dst_addr.addr_bytes[3] = ptr[pso_be_byte_index(sizeof(addr), 0)];
-    m_dst_addr.addr_bytes[2] = ptr[pso_be_byte_index(sizeof(addr), 1)];
-    m_dst_addr.addr_bytes[1] = ptr[pso_be_byte_index(sizeof(addr), 2)];
-    m_dst_addr.addr_bytes[0] = ptr[pso_be_byte_index(sizeof(addr), 3)];
+    m_dst_addr.addr_bytes[3] = ptr[0];
+    m_dst_addr.addr_bytes[2] = ptr[1];
+    m_dst_addr.addr_bytes[1] = ptr[2];
+    m_dst_addr.addr_bytes[0] = ptr[3];
 }
 
 void TSocket::set_port(short port) {
@@ -461,8 +456,8 @@ int TUdpSocket::open() {
     }
     pa = m_src_port;
     pb = m_dst_port;
-    swap_bytes_16(&pa);
-    swap_bytes_16(&pb);
+    bswap_16(&pa);
+    bswap_16(&pb);
     m_sock_fd = udp_open(&src, pa, &dst, pb, 0, handle_socket_event);
     if (m_sock_fd < 0) {
         return -1;
@@ -496,7 +491,7 @@ short TUdpSocket::send(u8 *data) {
     buffer.buff = data;
     buffer.len = strlen((const char *)data);
     port = m_dst_port;
-    swap_bytes_16(&port);
+    bswap_16(&port);
     return udp_send(m_sock_fd, &src, &dst, port, &options, 1, &buffer);
 }
 
@@ -518,7 +513,7 @@ short TUdpSocket::send(void *data, size_t size) {
     buffer.buff = data;
     buffer.len = size;
     port = m_dst_port;
-    swap_bytes_16(&port);
+    bswap_16(&port);
     return udp_send(m_sock_fd, &src, &dst, port, &options, 1, &buffer);
 }
 

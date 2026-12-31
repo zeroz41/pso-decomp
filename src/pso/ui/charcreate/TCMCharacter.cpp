@@ -345,13 +345,9 @@ s32 TCMCharacter::bind_model_parts(NJS_OBJECT **selected, const char **names, Cr
         names++;
         parts++;
     }
-#ifdef __MWERKS__
     // The original indexes from the end of the parts just bound, past them; apply_character_appearance sets the node
     // again from the chosen head.
     chara_select_head_node = parts[appearance->appearance_data[part]].model;
-#else
-    chara_select_head_node = (parts - count)[appearance->appearance_data[part]].model;
-#endif
     return model_index;
 }
 

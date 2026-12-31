@@ -1,4 +1,3 @@
-#include "ByteOrder.h"
 #include "pso/ui/window/WindowVertexBufferAbi.h"
 #include <cri/adx/AdxUiBridge.h>
 #include <cri/adx/Adxf.h>
@@ -70,7 +69,6 @@ u32 *copy_u32(u32 *p, const u32 *q) {
     return p;
 }
 
-#ifdef __MWERKS__
 void gx_write_f32x2(f32 x, f32 y) {
     GXWGFifo.f32 = x;
     GXWGFifo.f32 = y;
@@ -85,19 +83,6 @@ void gx_write_f32x3(f32 x, f32 y, f32 z) {
 void gx_write_u32(s32 value) {
     GXWGFifo.s32 = value;
 }
-#else
-void gx_write_f32x2(f32 x, f32 y) {
-    GXTexCoord2f32(x, y);
-}
-
-void gx_write_f32x3(f32 x, f32 y, f32 z) {
-    GXPosition3f32(x, y, z);
-}
-
-void gx_write_u32(s32 value) {
-    GXColor1u32(value);
-}
-#endif
 
 void draw_2d_stub(void) {}
 
@@ -109,17 +94,13 @@ void start_duel_stub_b(void) {}
 void start_duel_stub_a(s32) {}
 
 void bswap_32(u32 *val) {
-#if !PSO_LITTLE_ENDIAN
     u32 v = *val;
     *val = (v >> 24) | ((v >> 8) & 0xFF00) | ((v << 8) & 0xFF0000) | (v << 24);
-#endif
 }
 
 void bswap_16(u16 *val) {
-#if !PSO_LITTLE_ENDIAN
     u32 v = *val;
     *val = (u16)(((v >> 8) & 0xFF) | ((v << 8) & 0xFF00));
-#endif
 }
 
 s32 open_afs_file_wait_render(s32 id, const char *name, void *buf, s32 size) {
@@ -195,10 +176,8 @@ void draw_motion(NJS_OBJECT *model, NJS_MOTION *motion, f32 frame) {
 }
 
 void bswap_u32_in_place(u32 *p) {
-#if !PSO_LITTLE_ENDIAN
     u32 v = *p;
     *p = (v >> 24) | ((v >> 8) & 0xFF00) | ((v << 8) & 0xFF0000) | (v << 24);
-#endif
 }
 
 // Reads one Ninja chunk (NJCM, NJTL, NMDM, ...) at file + *offset into dst (or a fresh
@@ -526,10 +505,6 @@ void set_viewport_scissor(int mode, const TileRect *r) {
     f32 w;
     f32 h;
     f32 oy;
-#ifndef __MWERKS__
-    // The game leaves adj unset when the centre is above 240 (the upper views of a split screen).
-    adj = 0.0f;
-#endif
     if (mode == 2) {
         x = 32.0f * r->x0;
         y = 32.0f * r->y0;

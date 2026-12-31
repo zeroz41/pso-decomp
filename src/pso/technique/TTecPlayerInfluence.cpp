@@ -138,9 +138,6 @@ void TTecPlayerInfluence::spawn_support_tec_range_effect() {
         VecCopy(&pos, &player->position);
         switch (params.effect_kind) {
         case ATTACK_KIND_REVIVE:
-#ifndef __MWERKS__
-            kind = TECHNIQUE_REVERSER; // the game leaves kind unset here
-#endif
             break;
         case ATTACK_KIND_HEAL:
             kind = TECHNIQUE_RESTA;

@@ -312,9 +312,7 @@ LAYOUT_ASSERT(TRecvDownloadHeadSize, sizeof(TRecvDownloadHead) == 0x3C);
 // TLobby::on_game_player_add and on_lobby_player_add.
 class TPlyJoinLobby {
 public:
-#ifdef __MWERKS__
-    TPlyJoinLobby(const TPlyJoinLobby &other); // TProtocolLateHelpers.h; elsewhere the compiler writes it
-#endif
+    TPlyJoinLobby(const TPlyJoinLobby &other); // TProtocolLateHelpers.h
     ~TPlyJoinLobby();
 
 public:

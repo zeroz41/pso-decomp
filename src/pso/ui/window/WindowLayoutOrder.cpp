@@ -88,12 +88,8 @@ void TWindowBase::bring_to_front() {
 }
 
 NJS_POINT2 *get_window_layout_position(s32 idx) {
-#ifdef __MWERKS__
     // The split-screen tables end at id 91; a later id (the break-in window's 170) reads past them.
     if (is_split_screen()) {
-#else
-    if (is_split_screen() && idx < ARRAY_COUNT(window_layout_position_table)) {
-#endif
         return const_cast<NJS_POINT2 *>((TCameraCtrl::get_camera_view_count() == 2)
                                             ? &window_layout_position_table_two_views[idx]
                                             : &window_layout_position_table[idx]);

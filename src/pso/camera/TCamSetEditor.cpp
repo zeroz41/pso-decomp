@@ -48,12 +48,7 @@ void TCamSetEditor::run_task() {
         }
     }
     // VecCopy reads the position get_demo_camera_position returns, with no named copy.
-#ifdef __MWERKS__
     VecCopy(&focus, &(const Vec &)get_demo_camera_position());
-#else
-    Vec demo_pos = get_demo_camera_position();
-    VecCopy(&focus, &demo_pos);
-#endif
     set_target_pos(&focus);
     if (test_held_buttons_with_cstick(pad, BUTTON_Y)) {
         if (test_held_buttons_with_cstick(pad, BUTTON_UP)) {

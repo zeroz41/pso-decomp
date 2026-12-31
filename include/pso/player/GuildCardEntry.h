@@ -2,9 +2,6 @@
 #define PSO_PLAYER_GUILDCARDENTRY_H
 
 #include <stddef.h>
-#ifndef __MWERKS__
-#include <new>
-#endif
 #include "types.h"
 #include "pso/player/TPlyGuildCardTag.h"
 #include "pso/network/protocol/protocol_types.h"
@@ -75,20 +72,14 @@ struct GuildCardNote {
 // has its own generated assignment and constructor between the slot's and the entry's.
 struct GuildCardSlotBase : public GuildCardEntry {};
 
-#ifdef __MWERKS__
 extern "C" void *__ct__14GuildCardEntryFv(void *card);
-#endif
 
 // Inferred name: the storage of the GuildCardEntry a character's save record keeps. The constructor makes the
 // card in it; a record is copied with the card's bytes as they are.
 struct SavedGuildCard {
     SavedGuildCard() {
-#ifdef __MWERKS__
         // Placement new would test the address for NULL first.
         __ct__14GuildCardEntryFv(this);
-#else
-        new (bytes) GuildCardEntry;
-#endif
     }
 
     u8 bytes[sizeof(GuildCardEntry)];

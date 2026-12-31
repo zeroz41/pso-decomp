@@ -60,7 +60,6 @@ inline void TPlyDispConfig::bswap() {
     m_secondary_palette.bswap();
 }
 
-#ifdef __MWERKS__
 // The copy constructor the compiler would write for TPlyJoinLobby, under its mangled name: it copies each entry with
 // the entry's copy constructor and constructs none first, which a constructor of the class cannot say, and CodeWarrior
 // places its own too early in the file.
@@ -90,7 +89,6 @@ extern "C" TPlyJoinLobby *__ct__13TPlyJoinLobbyFRC13TPlyJoinLobby(TPlyJoinLobby 
     } while (d < dst->entries + ARRAY_COUNT(dst->entries));
     return dst;
 }
-#endif
 
 inline TPlyJoinLobby::~TPlyJoinLobby() {}
 
