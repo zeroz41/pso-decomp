@@ -804,9 +804,9 @@ s32 take_snapshot(void) {
         strcpy(card.title, snapshot_card_title);
         memcpy(card.key, snapshot_card_icon, sizeof(card.key));
         set_card_banner_and_icon(&card, 4);
-        card.pad_4c = 1;
-        card.pad_4e = 1;
-        card.pad_50 = NULL;
+        card.icon_count = 1;
+        card.icon_speed = 1;
+        card.visual_data = NULL;
         card.omit_title_space = 0;
         card.data = (u8 *)snap;
         card.size = sizeof(ScreenSnapshot);
@@ -1029,10 +1029,10 @@ s32 ScreenSnapshotCard::start_snapshot_write() {
     strcpy(c.title, snapshot_card_title);
     memcpy(c.key, snapshot_card_icon, sizeof(c.key));
     set_card_banner_and_icon(&c, 4);
-    c.pad_4c = 1;
+    c.icon_count = 1;
     checksum = &screen_snapshot_image->checksum;
-    c.pad_4e = 1;
-    c.pad_50 = NULL;
+    c.icon_speed = 1;
+    c.visual_data = NULL;
     c.omit_title_space = 0;
     *checksum = 0;
     *checksum = calc_crc32_bitwise(screen_snapshot_image, sizeof(ScreenSnapshot));

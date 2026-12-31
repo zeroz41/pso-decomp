@@ -4,15 +4,18 @@
 #include "types.h"
 #include <stddef.h>
 
+// What a save file's header is built from. Every save sets icon_count and icon_speed to 1 and visual_data to NULL,
+// and nothing reads them. Their names are inferred from the order of the fields, which is that of the Dreamcast's
+// backup file header: two comments, a name, the icon, its count and speed, the visual comment, the data, its size.
 struct CardSaveDescriptor {
     char filename[18];
     char title[34];
     u8 key[16];
     const void *banner;
     const void *icon;
-    s16 pad_4c;
-    s16 pad_4e;
-    const void *pad_50;
+    s16 icon_count;
+    s16 icon_speed;
+    const void *visual_data;
     u16 omit_title_space;
     u8 *data;
     s32 size;

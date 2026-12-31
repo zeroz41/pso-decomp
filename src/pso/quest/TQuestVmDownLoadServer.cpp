@@ -799,9 +799,9 @@ void TQuestVmDownLoadServer::build_file_slot_image() {
                 memcpy(req.key, quest_memcard_key, sizeof(req.key));
                 req.banner = memcard_default_banner;
                 req.icon = memcard_default_icon;
-                req.pad_4c = 1;
-                req.pad_4e = 1;
-                req.pad_50 = NULL;
+                req.icon_count = 1;
+                req.icon_speed = 1;
+                req.visual_data = NULL;
                 req.omit_title_space = 1;
                 req.data = quest_download_file_slot.data;
                 req.size = quest_download_file_slot.size;
@@ -873,9 +873,9 @@ void TQuestVmDownLoadServer::write_memcard_file() {
                 memcpy(req.key, quest_memcard_key, sizeof(req.key));
                 req.banner = memcard_default_banner;
                 req.icon = memcard_default_icon;
-                req.pad_4c = 1;
-                req.pad_4e = 1;
-                req.pad_50 = NULL;
+                req.icon_count = 1;
+                req.icon_speed = 1;
+                req.visual_data = NULL;
                 req.omit_title_space = 1;
                 req.data = quest_download_file_state.data;
                 req.size = quest_download_file_state.size;
@@ -955,9 +955,9 @@ void TQuestVmDownLoadServer::build_file_info_image() {
                     memcpy(req.key, quest_memcard_key, sizeof(req.key));
                     req.banner = memcard_default_banner;
                     req.icon = memcard_default_icon;
-                    req.pad_4c = 1;
-                    req.pad_4e = 1;
-                    req.pad_50 = NULL;
+                    req.icon_count = 1;
+                    req.icon_speed = 1;
+                    req.visual_data = NULL;
                     req.omit_title_space = 1;
                     req.data = quest_download_file_info.data;
                     req.size = quest_download_file_info.size;

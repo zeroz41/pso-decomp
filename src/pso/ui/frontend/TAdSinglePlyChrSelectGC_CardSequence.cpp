@@ -1026,9 +1026,9 @@ void TAdSinglePlyChrSelectGC::save_character_file(int use_primary) {
     strcpy(f.title, pso_character_card_title);
     memcpy(f.key, pso_character_card_key, sizeof(f.key));
     set_card_banner_and_icon(&f, 2);
-    f.pad_4c = 1;
-    f.pad_4e = 1;
-    f.pad_50 = NULL;
+    f.icon_count = 1;
+    f.icon_speed = 1;
+    f.visual_data = NULL;
     f.omit_title_space = 0;
     if (use_primary != 0) {
         f.data = (u8 *)card_character_save_buffer;
@@ -1052,9 +1052,9 @@ void TAdSinglePlyChrSelectGC::build_default_save_file() {
     strcpy(f.title, pso_system_card_title);
     memcpy(f.key, pso_system_card_key, sizeof(f.key));
     set_card_banner_and_icon(&f, 0);
-    f.pad_4c = 1;
-    f.pad_4e = 1;
-    f.pad_50 = NULL;
+    f.icon_count = 1;
+    f.icon_speed = 1;
+    f.visual_data = NULL;
     f.omit_title_space = 0;
     f.data = (u8 *)system_save_payload;
     f.size = sizeof(SystemSaveData);
@@ -1069,9 +1069,9 @@ void TAdSinglePlyChrSelectGC::build_save_file() {
     strcpy(f.title, pso_guildcard_card_title);
     memcpy(f.key, pso_system_card_key, sizeof(f.key));
     set_card_banner_and_icon(&f, 1);
-    f.pad_4c = 1;
-    f.pad_4e = 1;
-    f.pad_50 = NULL;
+    f.icon_count = 1;
+    f.icon_speed = 1;
+    f.visual_data = NULL;
     f.omit_title_space = 0;
     f.data = (u8 *)guild_card_save_payload;
     f.size = sizeof(GuildCardSaveData);
