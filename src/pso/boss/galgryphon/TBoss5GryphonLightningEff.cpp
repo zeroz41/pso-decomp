@@ -113,7 +113,7 @@ void TBoss5GryphonLightningEff::render() {
 }
 
 s32 TBoss5GryphonLightningEff::calc_segment_uvs(NJS_TEXTURE_VTX *strip) {
-    LightningStripSegment *p = reinterpret_cast<LightningStripSegment *>(strip);
+    NJS_TEXTURE_VTX *p = strip;
     s32 i;
     s16 flags = this->frame;
     f32 base;
@@ -124,11 +124,11 @@ s32 TBoss5GryphonLightningEff::calc_segment_uvs(NJS_TEXTURE_VTX *strip) {
     base = 64.0f * (f32)(flags & 7);
     v0 = base / 512.0f;
     v1 = (64.0f + base) / 512.0f;
-    for (i = 0; i < this->point_count; i++, p++) {
-        p->upper.u = u / 512.0f;
-        p->upper.v = v0;
-        p->lower.u = u / 512.0f;
-        p->lower.v = v1;
+    for (i = 0; i < this->point_count; i++, p += 2) {
+        p[0].u = u / 512.0f;
+        p[0].v = v0;
+        p[1].u = u / 512.0f;
+        p[1].v = v1;
         u += step;
     }
     if (flags & 8) {

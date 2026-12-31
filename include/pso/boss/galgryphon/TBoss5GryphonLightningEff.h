@@ -6,13 +6,6 @@
 #include "pso/boss/galgryphon/TBoss5GryphonLightning.h"
 #include "types.h"
 
-// The strip's two vertices at one bolt point (upper gets the texture row's top v).
-// TTecZondeEff::build_lightning_strip fills the positions, calc_segment_uvs the texture coordinates.
-struct LightningStripSegment {
-    NJS_TEXTURE_VTX upper;
-    NJS_TEXTURE_VTX lower;
-};
-
 class TBoss5GryphonLightningEff : public TTecZondeEff {
 public:
     TBoss5GryphonLightningEff(TObject *parent, CurvePathPoint *segments, int segment_count, f32 from, f32 to,
@@ -23,6 +16,8 @@ public:
     virtual void render();
 
 public:
+    // The strip holds two vertices per bolt point, upper and lower: build_lightning_strip fills the positions, this
+    // the texture coordinates.
     s32 calc_segment_uvs(NJS_TEXTURE_VTX *strip);
     // The f512_inazuma.gvm bolt textures: load_boss5_gryphon_resources loads them, TBoss5Gryphon::cleanup frees them.
     static void load_texture();
