@@ -1,6 +1,7 @@
 #include "types.h"
 #include <ask/AskDicConvert.h>
 #include <ask/AskDicFile.h>
+#include <ask/AskMatchTables.h>
 #include <ask/AskShared.h>
 
 LAYOUT_ASSERT(AskPoolCellSize, sizeof(AskPoolCell) == 0x14);

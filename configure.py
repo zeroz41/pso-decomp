@@ -520,11 +520,7 @@ MIDDLEWARE: List[Tuple[str, int, str, List[str], Dict[str, Dict[str, Any]]]] = [
     }),
     # ACCESS's kana-kanji conversion ("ASK Copyright (C) ACCESS CO.,LTD.", "ASKDIC:ARAM DMA Timeout!!"), built with
     # -inline on. -str reuse,readonly: its string literals sit in .sdata2 and .rodata.
-    ("ask", 0x803E5668, "GC/1.2.5", cflags_ask, {
-        # -pool off: find_longest_match_entry (0x803E9DE0) and find_segments_at load the string, entry and index
-        # tables of the TU's own .rodata each with its own lis/addi.
-        "AskDicLookup.cpp": {"cflags": _switch(cflags_ask, "-pool off")},
-    }),
+    ("ask", 0x803E5668, "GC/1.2.5", cflags_ask, {}),
     # The keyboard driver: built with GC/1.2.5n (mtlr before the restores in its epilogues), unlike ASK and mcFsGc
     # on either side, and with -inline on (KBDXfer's helpers are declared inline). The disc's debug browser DOL
     # (iwanagaD.dol) names KBDXfer.c in an SDK-style assertion ("!(type & SI_ERROR_BUSY)").

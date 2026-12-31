@@ -574,8 +574,8 @@ pso/ui/charcreate/CharacterAppearanceTables.cpp
 pso/system/GbaDownloadRuntime.cpp
 pso/ui/keyboard/KeyboardCharacterMaps.cpp
 AskAramFile.cpp
-AskBuffers.cpp
 AskCharTables.c
+AskMatchTables.c
 pso/render/TCloseUpAlpha.cpp
 pso/item/shop/ShopArmorStock.cpp
 pso/item/shop/ShopToolStock.cpp

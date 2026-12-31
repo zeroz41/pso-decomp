@@ -2,6 +2,7 @@
 #include <ask/AskDicFile.h>
 #include <ask/AskDicConvert.h>
 #include <ask/AskAramFile.h>
+#include <ask/AskMatchTables.h>
 #include <ask/AskShared.h>
 #include "ArrayCount.h"
 

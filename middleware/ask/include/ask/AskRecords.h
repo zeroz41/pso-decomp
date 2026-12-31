@@ -4,7 +4,15 @@
 #include "types.h"
 #include <stddef.h>
 
-struct AskItemNode;
+typedef struct AskMatchToken AskMatchToken;
+typedef struct AskSegment AskSegment;
+typedef struct AskTextNode AskTextNode;
+typedef struct AskEntryPrefix AskEntryPrefix;
+typedef struct AskEntryNode AskEntryNode;
+typedef struct AskItemNode AskItemNode;
+typedef struct AskQueueNode AskQueueNode;
+typedef struct AskSlot AskSlot;
+
 struct AskMatchToken { u8 a; u8 b; u8 off; u8 d; };
 LAYOUT_ASSERT(AskMatchTokenSize, sizeof(AskMatchToken) == 4);
 
@@ -107,13 +115,15 @@ LAYOUT_ASSERT(AskSlotHeadOffset, offsetof(AskSlot, head) == 8);
 LAYOUT_ASSERT(AskSlotTextOffset, offsetof(AskSlot, chain) == 0xC);
 
 extern AskSlot ask_slot_chain_table[80];
+#ifdef __cplusplus
 extern "C" {
+#endif
 s32 count_ask_text_entries(const AskTextNode *chain);
 AskTextNode *advance_ask_text_entries(AskTextNode *chain, s32 count);
-}
-extern "C" {
 AskTextNode *detach_ask_text_tail(AskTextNode *chain);
 void free_ask_text_chain(AskTextNode *chain);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

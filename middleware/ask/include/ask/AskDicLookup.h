@@ -4,12 +4,13 @@
 #include "types.h"
 
 struct AskEntryNode;
+struct AskWorkspace;
 
 AskEntryNode *insert_ask_entry(AskEntryNode *head, AskEntryNode *entry);
 
 struct AskWorkspaceAddress {
-    size_t address;
-    AskWorkspaceAddress(size_t base) : address(base) {}
+    AskWorkspace *address;
+    AskWorkspaceAddress(AskWorkspace *base) : address(base) {}
 };
 
 #endif

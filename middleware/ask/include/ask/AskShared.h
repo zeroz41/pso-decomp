@@ -86,7 +86,6 @@ extern char ask_dictionary_file_info[68] ATTRIBUTE_ALIGN(4);
 extern s32 ask_dictionary_open_mode;
 extern AskNameCacheImage name_cache_image;
 extern u8 name_cache_dirty;
-extern const u8 romaji_kana_char_class_table[256];
 extern s32 ask_initialized;
 extern s32 ask_state;
 extern s32 lbl_805D7908;
