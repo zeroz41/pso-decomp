@@ -1,3 +1,4 @@
+#include "ByteOrder.h"
 #include "types.h"
 #include <ginja/GinjaModelQueue.h>
 #include <ginja/MatrixStack.h>
@@ -6,6 +7,7 @@
 #include <ginja/MemoryMove.h>
 #include <ginja/RenderSbssGlobals.h>
 #include <ginja/GinjaTexture.h>
+#include <ginja/TextureLoad.h>
 #include <ginja/TextureState.h>
 #include <ginja/GinjaTextureAlloc.h>
 #include <ginja/GinjaMaterialState.h>
@@ -140,8 +142,10 @@ asm void post_translate_matrix(const f32 *v) {
 }
 
 void swap_gvrt_word(u32 *p) {
+#if !PSO_LITTLE_ENDIAN
     u32 v = *p;
     *p = ((v & 0xFF000000) >> 24) | ((v & 0xFF0000) >> 8) | ((v & 0xFF00) << 8) | ((v & 0xFF) << 24);
+#endif
 }
 
 u32 *find_gvrt_texture_chunk(GvrTextureDesc *desc, u32 *out_id, u32 *data) {
@@ -156,6 +160,7 @@ u32 *find_gvrt_texture_chunk(GvrTextureDesc *desc, u32 *out_id, u32 *data) {
         switch (tag) {
         case FOURCC_LE('G', 'V', 'R', 'T'):
             move_data(desc, p + 2, sizeof(*desc));
+            gvr_texture_desc_to_cpu(desc);
             return p + 4;
         case FOURCC_LE('G', 'B', 'I', 'X'): {
             u32 len;
@@ -163,7 +168,7 @@ u32 *find_gvrt_texture_chunk(GvrTextureDesc *desc, u32 *out_id, u32 *data) {
             len = *p++;
             swap_gvrt_word(&len);
             if (out_id != NULL) {
-                *out_id = *p;
+                *out_id = pso_read_be32(p);
             }
             p += len >> 2;
             break;
@@ -193,7 +198,7 @@ s32 is_gvm_load_ok(void) {
 
 s32 resolve_texlist_entry(NJS_TEXLIST *texlist, u32 idx, s32 *out_surface, u32 *out_tlut) {
     GinjaTextureState *slot;
-    u32 j;
+    u32 previous_offset;
     GinjaSurfaceState *surface;
     GinjaSurfaceState *surface_hit;
     GinjaTextureState *state;
@@ -207,8 +212,8 @@ s32 resolve_texlist_entry(NJS_TEXLIST *texlist, u32 idx, s32 *out_surface, u32 *
     flags = entry->attr;
     if (((u32) (flags & 0x10000) != 0) && (idx != 0)) {
         *out_tlut = (entry->global_index & 0xFC000000) >> 26U;
-        j = idx - 1;
-        prev_entry = (GinjaTextureState *)((ResolveTexlistEntryTable *)table)->arr[j].p;
+        previous_offset = (idx - 1) * sizeof(*table);
+        prev_entry = ((NJS_TEXNAME *)((u8 *)table + previous_offset))->texture;
         *out_surface = prev_entry->surface->id;
         record_index = find_texture_by_surface_and_tlut((int) (*out_surface), (int) (*out_tlut));
         if (record_index < 0) {

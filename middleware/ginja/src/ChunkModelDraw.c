@@ -737,14 +737,14 @@ s32 draw_chunk_vertices_cached(void* arg) {
         }
         chunk_vertex_cache_state->index++;
     } else if (model->vertex_list != NULL) {
-        count = dispatch_chunk_vertex_list((u32 *)model->vertex_list, chunk_vertex_cache_buffer);
+        count = dispatch_chunk_vertex_list(model->vertex_list, chunk_vertex_cache_buffer);
     }
     if (chunk_vertex_cache_flags & 1) {
         if (chunk_vertex_cache_state) {
             if (chunk_vertex_cache_state->buffers[chunk_vertex_cache_state->index].vertices == 0) {
                 if (count) {
-                    chunk_vertex_cache_state->buffers[chunk_vertex_cache_state->index].vertices = xmalloc(count << 5);
-                    chunk_vertex_cache_state->buffers[chunk_vertex_cache_state->index].bytes = count << 5;
+                    chunk_vertex_cache_state->buffers[chunk_vertex_cache_state->index].vertices = xmalloc(count * sizeof(ChunkCachedVertex));
+                    chunk_vertex_cache_state->buffers[chunk_vertex_cache_state->index].bytes = count * sizeof(ChunkCachedVertex);
                 }
             } else {
                 OSReport(chunk_memory_assert_message);
@@ -753,12 +753,15 @@ s32 draw_chunk_vertices_cached(void* arg) {
         }
     } else {
         if (chunk_vertex_cache_flags & 2) {
-            if (count) memmove(chunk_vertex_cache_state->buffers[chunk_vertex_cache_state->index].vertices, chunk_vertex_cache_buffer, count << 5);
+            if (count) memmove(chunk_vertex_cache_state->buffers[chunk_vertex_cache_state->index].vertices, chunk_vertex_cache_buffer, count * sizeof(ChunkCachedVertex));
             chunk_vertex_cache_state->index++;
         }
         if (model->polygon_list) dispatch_chunk_polygon_list(model->polygon_list, cache);
         return 0;
     }
+#ifndef __MWERKS__
+    return 0; // the game leaves the value unset after recording
+#endif
 }
 
 void draw_chunk_model(void *model) {

@@ -9,7 +9,7 @@
 extern "C" {
 #endif
 
-// The matrix stack, set up in the locked cache by init_matrix_stack: its first
+// The matrix stack, set up by init_matrix_stack: its first
 // slot, the slot on top and the last slot a push may use.
 extern GC_Mtx *matrix_stack_base;
 extern GC_Mtx *current_matrix;

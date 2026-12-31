@@ -74,7 +74,7 @@ static DebugChunkVertices16 debug_chunk_a_vertices = {
 #include "assets/debug_chunk_a_vertices.inc"
 };
 static NJS_CNK_MODEL debug_chunk_a_model = {
-    &debug_chunk_a_vertices, debug_chunk_a_strips, { 0.0f, 0.0f, -0.0f }, 5.385165f
+    &debug_chunk_a_vertices.head, debug_chunk_a_strips, { 0.0f, 0.0f, -0.0f }, 5.385165f
 };
 static NJS_OBJECT debug_chunk_a_object = {
     NJD_EVAL_UNIT_POS | NJD_EVAL_UNIT_ANG | NJD_EVAL_UNIT_SCL | NJD_EVAL_BREAK,
@@ -92,7 +92,7 @@ static DebugChunkVertices58 debug_chunk_b_vertices = {
 #include "assets/debug_chunk_b_vertices.inc"
 };
 static NJS_CNK_MODEL debug_chunk_b_model = {
-    &debug_chunk_b_vertices, debug_chunk_b_strips, { 0.0f, 0.0f, 0.0f }, 7.071068f
+    &debug_chunk_b_vertices.head, debug_chunk_b_strips, { 0.0f, 0.0f, 0.0f }, 7.071068f
 };
 NJS_OBJECT debug_chunk_b_object = {
     NJD_EVAL_UNIT_POS | NJD_EVAL_UNIT_ANG | NJD_EVAL_UNIT_SCL | NJD_EVAL_BREAK,

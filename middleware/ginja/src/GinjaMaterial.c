@@ -473,6 +473,9 @@ s32 draw_ginja_model_lists(void *model_data) {
     }
     return 0;
   }
+#ifndef __MWERKS__
+  return 0; // the game leaves the value unset when drawing without lighting
+#endif
 }
 
 void prepare_ginja_model(void) {

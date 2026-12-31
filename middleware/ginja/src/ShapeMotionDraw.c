@@ -27,10 +27,10 @@ void draw_shape_motion_tree(NJS_OBJECT *model, NJS_MOTION *motion, NJS_MOTION *s
 // Draws node, its siblings and their children, each chunk model with its
 // vertex list replaced by the one the shape motion gives for the node.
 void draw_shape_motion_node_tree(NJS_OBJECT *node) {
-    void *vertices;
+    u32 *vertices;
     ModelDrawContext *ctx = model_draw_context;
     NJS_CNK_MODEL *model;
-    void *saved;
+    u32 *saved;
     do {
         push_matrix();
         compose_motion_node_matrix(node);
@@ -58,7 +58,7 @@ void draw_shape_motion_node_tree(NJS_OBJECT *node) {
 
 // Stores in *dst the vertex list src blended by the current row's vertex and
 // normal keys, or src itself when the row has neither.
-void sample_shape_vertices(void **src, void **dst) {
+void sample_shape_vertices(u32 **src, u32 **dst) {
     u32 normal_key_count;
     u32 vertex_key_count;
     void *vertex_keys;
@@ -88,7 +88,7 @@ void sample_shape_vertices(void **src, void **dst) {
     }
     if (vertex_keys != NULL || normal_keys != NULL) {
         interpolate_shape_vertices(vertex_keys, vertex_key_count, normal_keys, normal_key_count,
-                                   current_shape_motion_context->frame, (u32 *)*src, dst);
+                                   current_shape_motion_context->frame, *src, dst);
         return;
     }
     *dst = *src;
@@ -98,7 +98,7 @@ void sample_shape_vertices(void **src, void **dst) {
 // positions and normals interpolated between the keys around frame, and
 // stores the copy in *out.
 void interpolate_shape_vertices(void *vertex_keys, u32 vertex_key_count, void *normal_keys, u32 normal_key_count,
-                                f32 frame, u32 *src, void **out) {
+                                f32 frame, u32 *src, u32 **out) {
     f32 *vertex0;
     f32 *normal0;
     f32 *vertex1;
@@ -267,7 +267,7 @@ void set_shape_vertex_buffer(u32 *buffer) {
     shape_vertex_buffer = buffer;
 }
 
-void sample_shape_node_vertices(void **src, void **dst) {
+void sample_shape_node_vertices(u32 **src, u32 **dst) {
     sample_shape_vertices(src, dst);
     advance_shape_motion_row();
 }

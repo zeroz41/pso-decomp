@@ -143,7 +143,7 @@ struct NJS_ARGB {
 
 // Chunk model streams referenced by an NJS_OBJECT.
 struct NJS_CNK_MODEL {
-    void *vertex_list;
+    u32 *vertex_list;
     s16 *polygon_list;
     f32 center[3];
     f32 r;  // bounding radius around center
@@ -188,10 +188,11 @@ struct NJS_BGRA {
 #endif
 };
 
-// Ninja colour: one packed ARGB word or its bytes.
+// Ninja colour: one packed ARGB word, its bytes, or texture coordinates in its place.
 typedef union NJS_COLOR NJS_COLOR;
 union NJS_COLOR {
     u32 color;
+    NJS_TEX tex;
     NJS_BGRA argb;
 };
 

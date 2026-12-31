@@ -8,7 +8,8 @@
 extern "C" {
 #endif
 void set_chunk_material_override_pair(s32 strip_flags_and_mask, s32 strip_flags_or_mask);
-// Sets up the matrix stack of depth entries in the locked cache, its first entry the identity.
+// Sets up the matrix stack of depth entries, its first entry the identity. The console keeps it in the locked cache and
+// leaves buffer unused; elsewhere it is buffer, which holds depth matrices.
 void init_matrix_stack(void *buffer, s32 depth);
 // Sets the material colour the constant-material draw uses, each channel
 // clamped to [-1, 1] (njSetConstantMaterial).
