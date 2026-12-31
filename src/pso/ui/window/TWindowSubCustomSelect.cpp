@@ -31,8 +31,8 @@
 SubCustomSelectWindowLayout window_sub_custom_select_layout_entries = {
     3,
     1,
-    { LAYOUT_RECORD_SPRITE_PART, { 3.0f, 9.0f }, { 56.0f, 47.0f }, 196.0f, 0.0f, 0.2f, -1, &hud_texlist, 1, 4 },
-    { LAYOUT_RECORD_SPRITE_PART, { 6.0f, 11.0f }, { 50.0f, 43.0f }, 0.0f, 0.0f, 0.3f, -1, &hud_texlist, 3, 4 },
+    { LAYOUT_RECORD_SPRITE_PART, { 3.0f, 9.0f }, { 56.0f, 47.0f }, 196.0f, 0.0f, 0.2f, 0xFFFFFFFF, &hud_texlist, 1, 4 },
+    { LAYOUT_RECORD_SPRITE_PART, { 6.0f, 11.0f }, { 50.0f, 43.0f }, 0.0f, 0.0f, 0.3f, 0xFFFFFFFF, &hud_texlist, 3, 4 },
     { LAYOUT_RECORD_NUMBER, { 0.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 4, 0 },
 };
 WindowDescriptor TWindowSubCustomSelect::window_settings = {

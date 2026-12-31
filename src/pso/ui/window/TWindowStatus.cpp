@@ -28,7 +28,16 @@ const char *TWindowStatus::class_name = "TWindowStatus";
 StatusWindowLayout status_window_layout_entries = {
     15,
     1,
-    { LAYOUT_RECORD_SPRITE_PART, { 27.0f, 16.0f }, { 34.0f, 29.0f }, 112.0f, 84.0f, 0.5f, -1, &hud_texlist, 0, 4 },
+    { LAYOUT_RECORD_SPRITE_PART,
+      { 27.0f, 16.0f },
+      { 34.0f, 29.0f },
+      112.0f,
+      84.0f,
+      0.5f,
+      0xFFFFFFFF,
+      &hud_texlist,
+      0,
+      4 },
     { LAYOUT_RECORD_TEXT, { 124.0f, 67.0f }, 0.5f, 0xFFFFFFFF, 4, NULL },
     { LAYOUT_RECORD_NUMBER, { 82.0f, 59.0f }, 0.5f, 0xFFFFFFFF, 4, 1 },
     { { LAYOUT_RECORD_STATUS_GAUGE_FEEDBACK, { 90.0f, 24.0f }, 0.5f, 0xFF00FF15, 0x20, 120.0f, 0, 0 },
@@ -149,10 +158,10 @@ void TWindowStatus::update_hp_tp_values() {
     TWindowItemString *slash;
     s32 color;
     if (player != NULL) {
-        current = (TWindowItemNumber *)get_array_entry(7);
-        maximum = (TWindowItemNumber *)get_array_entry(9);
-        label = (TWindowItemString *)get_array_entry(6);
-        slash = (TWindowItemString *)get_array_entry(8);
+        current = static_cast<TWindowItemNumber *>(get_array_entry(7));
+        maximum = static_cast<TWindowItemNumber *>(get_array_entry(9));
+        label = static_cast<TWindowItemString *>(get_array_entry(6));
+        slash = static_cast<TWindowItemString *>(get_array_entry(8));
         maximum->value = player->get_hpmax();
         current->value = player->hp;
         color = update_hp_entry();
@@ -164,10 +173,10 @@ void TWindowStatus::update_hp_tp_values() {
         current->calc_size();
         current->x = maximum->x - maximum->width - 12.0f;
         slash->x = current->x;
-        current = (TWindowItemNumber *)get_array_entry(11);
-        maximum = (TWindowItemNumber *)get_array_entry(13);
-        label = (TWindowItemString *)get_array_entry(10);
-        slash = (TWindowItemString *)get_array_entry(12);
+        current = static_cast<TWindowItemNumber *>(get_array_entry(11));
+        maximum = static_cast<TWindowItemNumber *>(get_array_entry(13));
+        label = static_cast<TWindowItemString *>(get_array_entry(10));
+        slash = static_cast<TWindowItemString *>(get_array_entry(12));
         maximum->value = player->get_tpmax();
         current->value = player->tp;
         color = update_hp_gauge();

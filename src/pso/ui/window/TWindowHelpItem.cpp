@@ -67,7 +67,7 @@ HelpItemLayout TWindowHelpItem::item_layout_entries = {
       0.0f,
       132.0f,
       0.5f,
-      -1,
+      0xFFFFFFFF,
       &localized_alphabet_list,
       1,
       4 },
@@ -131,10 +131,46 @@ HelpItemSpritesLayout help_item_sprites_layout = {
     4,
     1,
     {
-        { LAYOUT_RECORD_SPRITE_PART, { 35.0f, 18.0f }, { 150.0f, 107.0f }, 0.0f, 0.0f, 0.6f, -1, &hud_texlist, 2, 4 },
-        { LAYOUT_RECORD_SPRITE_PART, { 85.0f, 50.0f }, { 50.0f, 43.0f }, 150.0f, 86.0f, 0.7f, -1, &hud_texlist, 4, 4 },
-        { LAYOUT_RECORD_SPRITE_PART, { 129.0f, 24.0f }, { 50.0f, 43.0f }, 150.0f, 86.0f, 0.7f, -1, &hud_texlist, 4, 4 },
-        { LAYOUT_RECORD_SPRITE_PART, { 41.0f, 76.0f }, { 50.0f, 43.0f }, 150.0f, 86.0f, 0.7f, -1, &hud_texlist, 4, 4 },
+        { LAYOUT_RECORD_SPRITE_PART,
+          { 35.0f, 18.0f },
+          { 150.0f, 107.0f },
+          0.0f,
+          0.0f,
+          0.6f,
+          0xFFFFFFFF,
+          &hud_texlist,
+          2,
+          4 },
+        { LAYOUT_RECORD_SPRITE_PART,
+          { 85.0f, 50.0f },
+          { 50.0f, 43.0f },
+          150.0f,
+          86.0f,
+          0.7f,
+          0xFFFFFFFF,
+          &hud_texlist,
+          4,
+          4 },
+        { LAYOUT_RECORD_SPRITE_PART,
+          { 129.0f, 24.0f },
+          { 50.0f, 43.0f },
+          150.0f,
+          86.0f,
+          0.7f,
+          0xFFFFFFFF,
+          &hud_texlist,
+          4,
+          4 },
+        { LAYOUT_RECORD_SPRITE_PART,
+          { 41.0f, 76.0f },
+          { 50.0f, 43.0f },
+          150.0f,
+          86.0f,
+          0.7f,
+          0xFFFFFFFF,
+          &hud_texlist,
+          4,
+          4 },
     },
 };
 HelpItemTextLayout window_help_item_layout_entries = {
@@ -153,7 +189,7 @@ HelpItemTechDiskLayout help_item_tech_disk_window_layout_table = {
       0.0f,
       132.0f,
       0.5f,
-      -1,
+      0xFFFFFFFF,
       &localized_alphabet_list,
       1,
       4 },
@@ -428,12 +464,12 @@ void TWindowHelpItem::show_weapon_requirements() {
     if (pl != NULL) {
         init_help_texts();
         m_callback = &TWindowHelpItem::update_requirements;
-        a = (TWindowItemTexture *)get_array_entry(6);
-        b = (TWindowItemString *)get_array_entry(7);
-        c = (TWindowItemNumber *)get_array_entry(8);
-        d = (TWindowItemString *)get_array_entry(9);
-        e = (TWindowItemNumber *)get_array_entry(10);
-        f = (TWindowItemString *)get_array_entry(11);
+        a = static_cast<TWindowItemTexture *>(get_array_entry(6));
+        b = static_cast<TWindowItemString *>(get_array_entry(7));
+        c = static_cast<TWindowItemNumber *>(get_array_entry(8));
+        d = static_cast<TWindowItemString *>(get_array_entry(9));
+        e = static_cast<TWindowItemNumber *>(get_array_entry(10));
+        f = static_cast<TWindowItemString *>(get_array_entry(11));
         pmt = (WeaponParams *)lookup_item_pmt_record(active_item->data1.data_u8);
         if (check_equip_requirements(pl, active_item, &flags) == 0 && (flags & 1)) {
             a->set_sprite_uv_from_pixels(0.0f, 132.0f);
@@ -479,7 +515,7 @@ void TWindowHelpItem::show_weapon_requirements() {
 
 void TWindowHelpItem::show_armor_requirements() {
     TObjPlayer *pl;
-    u8 *item;
+    ArmorPmtEntry *item;
     s32 flags;
     TWindowItemTexture *a;
     TWindowItemString *b;
@@ -492,13 +528,13 @@ void TWindowHelpItem::show_armor_requirements() {
     if (pl != NULL) {
         init_help_texts();
         m_callback = &TWindowHelpItem::update_level_requirement;
-        a = (TWindowItemTexture *)get_array_entry(6);
-        b = (TWindowItemString *)get_array_entry(7);
-        c = (TWindowItemNumber *)get_array_entry(8);
-        d = (TWindowItemString *)get_array_entry(9);
-        e = (TWindowItemNumber *)get_array_entry(10);
-        f = (TWindowItemString *)get_array_entry(11);
-        item = (u8 *)lookup_item_pmt_record(active_item->data1.data_u8);
+        a = static_cast<TWindowItemTexture *>(get_array_entry(6));
+        b = static_cast<TWindowItemString *>(get_array_entry(7));
+        c = static_cast<TWindowItemNumber *>(get_array_entry(8));
+        d = static_cast<TWindowItemString *>(get_array_entry(9));
+        e = static_cast<TWindowItemNumber *>(get_array_entry(10));
+        f = static_cast<TWindowItemString *>(get_array_entry(11));
+        item = (ArmorPmtEntry *)lookup_item_pmt_record(active_item->data1.data_u8);
         if (check_equip_requirements(pl, active_item, &flags) == 0 && (flags & 1)) {
             a->set_sprite_uv_from_pixels(0.0f, 132.0f);
             b->hide();
@@ -508,12 +544,12 @@ void TWindowHelpItem::show_armor_requirements() {
             f->hide();
             return;
         }
-        if (item[0x10] != 0) {
+        if (item->required_level != 0) {
             a->set_sprite_uv_from_pixels(0.0f, 232.0f);
             b->reveal_all();
             d->reveal_all();
             f->reveal_all();
-            c->value = item[0x10] + 1;
+            c->value = item->required_level + 1;
             return;
         }
         a->hide();
@@ -534,12 +570,12 @@ void TWindowHelpItem::show_mag_stats() {
     TWindowItemString *f;
     init_help_texts();
     m_callback = &TWindowHelpItem::update_stat_comparison;
-    a = (TWindowItemTexture *)get_array_entry(6);
-    b = (TWindowItemString *)get_array_entry(7);
-    c = (TWindowItemNumber *)get_array_entry(8);
-    d = (TWindowItemString *)get_array_entry(9);
-    e = (TWindowItemNumber *)get_array_entry(10);
-    f = (TWindowItemString *)get_array_entry(11);
+    a = static_cast<TWindowItemTexture *>(get_array_entry(6));
+    b = static_cast<TWindowItemString *>(get_array_entry(7));
+    c = static_cast<TWindowItemNumber *>(get_array_entry(8));
+    d = static_cast<TWindowItemString *>(get_array_entry(9));
+    e = static_cast<TWindowItemNumber *>(get_array_entry(10));
+    f = static_cast<TWindowItemString *>(get_array_entry(11));
     a->hide();
     b->hide();
     c->hide();
@@ -557,12 +593,12 @@ void TWindowHelpItem::init_help_texts() {
     TWindowItemParamItem *lck_row;
 
     init_window_layout_entries(&entry_list, &TWindowHelpItem::item_layout_entries, this->client_index);
-    atp_row = (TWindowItemParamItem *)(this->get_array_entry(0));
-    dfp_row = (TWindowItemParamItem *)(this->get_array_entry(1));
-    mst_row = (TWindowItemParamItem *)(this->get_array_entry(2));
-    ata_row = (TWindowItemParamItem *)(this->get_array_entry(3));
-    evp_row = (TWindowItemParamItem *)(this->get_array_entry(4));
-    lck_row = (TWindowItemParamItem *)(this->get_array_entry(5));
+    atp_row = static_cast<TWindowItemParamItem *>(this->get_array_entry(0));
+    dfp_row = static_cast<TWindowItemParamItem *>(this->get_array_entry(1));
+    mst_row = static_cast<TWindowItemParamItem *>(this->get_array_entry(2));
+    ata_row = static_cast<TWindowItemParamItem *>(this->get_array_entry(3));
+    evp_row = static_cast<TWindowItemParamItem *>(this->get_array_entry(4));
+    lck_row = static_cast<TWindowItemParamItem *>(this->get_array_entry(5));
     atp_row->set_help_text(TWindowSubStatusDisp::get_message_10(TEXT_MENU_ATP));
     dfp_row->set_help_text(TWindowSubStatusDisp::get_message_10(TEXT_MENU_DFP));
     mst_row->set_help_text(TWindowSubStatusDisp::get_message_10(TEXT_MENU_MST));
@@ -583,7 +619,7 @@ void TWindowHelpItem::update_requirements() {
         return;
     }
     update_stat_comparison();
-    entry = (TWindowItemNumber *)get_array_entry(10);
+    entry = static_cast<TWindowItemNumber *>(get_array_entry(10));
     pmt = (WeaponParams *)lookup_item_pmt_record(active_item->data1.data_u8);
     if (check_equip_requirements(pl, active_item, &flags) == 0 && (flags & 1)) {
         return;
@@ -611,7 +647,7 @@ void TWindowHelpItem::update_level_requirement() {
     if (player != NULL) {
         if (player->get_stats() != NULL) {
             update_stat_comparison();
-            level_value = (TWindowItemNumber *)get_array_entry(10);
+            level_value = static_cast<TWindowItemNumber *>(get_array_entry(10));
             item_pmt_record = (ArmorPmtEntry *)lookup_item_pmt_record(active_item->data1.data_u8);
             if (check_equip_requirements(player, active_item, &requirement) != 0 || !(requirement & 1)) {
                 if (item_pmt_record->required_level != 0) {
@@ -642,12 +678,12 @@ void TWindowHelpItem::update_stat_comparison() {
     if (q == NULL) {
         return;
     }
-    e0 = (TWindowItemParamItem *)get_array_entry(0);
-    e3 = (TWindowItemParamItem *)get_array_entry(3);
-    e1 = (TWindowItemParamItem *)get_array_entry(1);
-    e4 = (TWindowItemParamItem *)get_array_entry(4);
-    e2 = (TWindowItemParamItem *)get_array_entry(2);
-    e5 = (TWindowItemParamItem *)get_array_entry(5);
+    e0 = static_cast<TWindowItemParamItem *>(get_array_entry(0));
+    e3 = static_cast<TWindowItemParamItem *>(get_array_entry(3));
+    e1 = static_cast<TWindowItemParamItem *>(get_array_entry(1));
+    e4 = static_cast<TWindowItemParamItem *>(get_array_entry(4));
+    e2 = static_cast<TWindowItemParamItem *>(get_array_entry(2));
+    e5 = static_cast<TWindowItemParamItem *>(get_array_entry(5));
     e0->set_value(pl->get_atp() + pl->get_actor_attack_params_atp_min() + pl->get_atp_range());
     e3->set_value(pl->get_ata());
     e1->set_value(pl->get_dfp());
@@ -697,11 +733,11 @@ void TWindowHelpItem::show_weapon_attributes() {
     if (player != 0) {
         init_window_layout_entries(&entry_list, &help_item_lines_layout, client_index);
         m_callback = &TWindowHelpItem::update_stat_disp2;
-        a = (TWindowItemParamItem *)(get_array_entry(0));
-        b = (TWindowItemParamItem *)(get_array_entry(1));
-        c = (TWindowItemParamItem *)(get_array_entry(2));
-        d = (TWindowItemParamItem *)(get_array_entry(3));
-        e = (TWindowItemParamItem *)(get_array_entry(4));
+        a = static_cast<TWindowItemParamItem *>(get_array_entry(0));
+        b = static_cast<TWindowItemParamItem *>(get_array_entry(1));
+        c = static_cast<TWindowItemParamItem *>(get_array_entry(2));
+        d = static_cast<TWindowItemParamItem *>(get_array_entry(3));
+        e = static_cast<TWindowItemParamItem *>(get_array_entry(4));
         a->set_help_text("Native");
         b->set_help_text("A.Beast");
         c->set_help_text("Machine");
@@ -736,11 +772,11 @@ void TWindowHelpItem::update_stat_disp2() {
     if (player == 0) {
         return;
     }
-    native_row = (TWindowItemParamItem *)get_array_entry(0);
-    abeast_row = (TWindowItemParamItem *)get_array_entry(1);
-    machine_row = (TWindowItemParamItem *)get_array_entry(2);
-    dark_row = (TWindowItemParamItem *)get_array_entry(3);
-    hit_row = (TWindowItemParamItem *)get_array_entry(4);
+    native_row = static_cast<TWindowItemParamItem *>(get_array_entry(0));
+    abeast_row = static_cast<TWindowItemParamItem *>(get_array_entry(1));
+    machine_row = static_cast<TWindowItemParamItem *>(get_array_entry(2));
+    dark_row = static_cast<TWindowItemParamItem *>(get_array_entry(3));
+    hit_row = static_cast<TWindowItemParamItem *>(get_array_entry(4));
     item = primary_item;
     if (item != NULL) {
         if (check_equip_requirements(player, item, &requirement) != 0) {
@@ -767,11 +803,11 @@ void TWindowHelpItem::set_percentage_rows(WeaponAttribute *attributes, void (TWi
     TWindowItemParamItem *e3;
     TWindowItemParamItem *e4;
 
-    e0 = (TWindowItemParamItem *)get_array_entry(0);
-    e1 = (TWindowItemParamItem *)get_array_entry(1);
-    e2 = (TWindowItemParamItem *)get_array_entry(2);
-    e3 = (TWindowItemParamItem *)get_array_entry(3);
-    e4 = (TWindowItemParamItem *)get_array_entry(4);
+    e0 = static_cast<TWindowItemParamItem *>(get_array_entry(0));
+    e1 = static_cast<TWindowItemParamItem *>(get_array_entry(1));
+    e2 = static_cast<TWindowItemParamItem *>(get_array_entry(2));
+    e3 = static_cast<TWindowItemParamItem *>(get_array_entry(3));
+    e4 = static_cast<TWindowItemParamItem *>(get_array_entry(4));
     (e0->*set)(0);
     (e1->*set)(0);
     (e2->*set)(0);
@@ -803,8 +839,8 @@ void TWindowHelpItem::show_armor_resistances() {
     TWindowItemString *label;
     TWindowItemNumber *value_entry;
     update_resistance_rows();
-    label = (TWindowItemString *)get_array_entry(5);
-    value_entry = (TWindowItemNumber *)get_array_entry(6);
+    label = static_cast<TWindowItemString *>(get_array_entry(5));
+    value_entry = static_cast<TWindowItemNumber *>(get_array_entry(6));
     TWindowDuelResult::set_default_status(label, TWindowSubStatusDisp::get_message_10(TEXT_MENU_SLOT));
     label->reveal_all();
     value_entry->value = active_item->data1.data_u8[5];
@@ -814,8 +850,8 @@ void TWindowHelpItem::show_shield_resistances() {
     TWindowItemString *label;
     TWindowItemNumber *value_entry;
     update_resistance_rows();
-    label = (TWindowItemString *)get_array_entry(5);
-    value_entry = (TWindowItemNumber *)get_array_entry(6);
+    label = static_cast<TWindowItemString *>(get_array_entry(5));
+    value_entry = static_cast<TWindowItemNumber *>(get_array_entry(6));
     label->hide();
     value_entry->hide();
 }
@@ -833,11 +869,11 @@ void TWindowHelpItem::update_resistance_rows() {
     if (pl != NULL) {
         init_window_layout_entries(&entry_list, &TWindowHelpItem::resistance_layout_entries, client_index);
         m_callback = &TWindowHelpItem::update_stat_disp;
-        a = (TWindowItemParamItem *)(get_array_entry(0));
-        b = (TWindowItemParamItem *)(get_array_entry(1));
-        c = (TWindowItemParamItem *)(get_array_entry(2));
-        d = (TWindowItemParamItem *)(get_array_entry(3));
-        e = (TWindowItemParamItem *)(get_array_entry(4));
+        a = static_cast<TWindowItemParamItem *>(get_array_entry(0));
+        b = static_cast<TWindowItemParamItem *>(get_array_entry(1));
+        c = static_cast<TWindowItemParamItem *>(get_array_entry(2));
+        d = static_cast<TWindowItemParamItem *>(get_array_entry(3));
+        e = static_cast<TWindowItemParamItem *>(get_array_entry(4));
         a->set_help_text(TWindowSubStatusDisp::get_message_10(TEXT_MENU_EFR));
         b->set_help_text(TWindowSubStatusDisp::get_message_10(TEXT_MENU_EIC));
         c->set_help_text(TWindowSubStatusDisp::get_message_10(TEXT_MENU_ETH));
@@ -874,11 +910,11 @@ void TWindowHelpItem::update_stat_disp() {
 
     player = get_player_by_client_id(this->client_index);
     if (player != 0) {
-        a = (TWindowItemParamItem *)this->get_array_entry(0);
-        b = (TWindowItemParamItem *)this->get_array_entry(1);
-        c = (TWindowItemParamItem *)this->get_array_entry(2);
-        d = (TWindowItemParamItem *)this->get_array_entry(3);
-        e = (TWindowItemParamItem *)this->get_array_entry(4);
+        a = static_cast<TWindowItemParamItem *>(this->get_array_entry(0));
+        b = static_cast<TWindowItemParamItem *>(this->get_array_entry(1));
+        c = static_cast<TWindowItemParamItem *>(this->get_array_entry(2));
+        d = static_cast<TWindowItemParamItem *>(this->get_array_entry(3));
+        e = static_cast<TWindowItemParamItem *>(this->get_array_entry(4));
         if (this->primary_item != 0) {
             if (check_equip_requirements(player, this->primary_item, &requirement) != 0) {
                 a->set_compare_enabled(1);
@@ -912,10 +948,10 @@ void TWindowHelpItem::show_mag_growth() {
     init_window_layout_entries(&entry_list, &help_item_stats_layout, client_index);
     m_callback = &TWindowHelpItem::idle_update;
     active_item->deserialize_mag(&mag);
-    lv = (TWindowItemParamItem *)get_array_entry(0);
-    sy = (TWindowItemParamItem *)get_array_entry(1);
-    iq = (TWindowItemParamItem *)get_array_entry(2);
-    up = (TWindowItemString *)get_array_entry(15);
+    lv = static_cast<TWindowItemParamItem *>(get_array_entry(0));
+    sy = static_cast<TWindowItemParamItem *>(get_array_entry(1));
+    iq = static_cast<TWindowItemParamItem *>(get_array_entry(2));
+    up = static_cast<TWindowItemString *>(get_array_entry(15));
     lv->set_help_text(TWindowSubStatusDisp::get_message_10(TEXT_MENU_MAG_LEVEL));
     sy->set_help_text(TWindowSubStatusDisp::get_message_10(TEXT_MENU_MAG_SYNCHRO));
     iq->set_help_text(TWindowSubStatusDisp::get_message_10(TEXT_MENU_MAG_IQ));
@@ -926,30 +962,30 @@ void TWindowHelpItem::show_mag_growth() {
     measure_message_text_width_default(up);
     up->x = FUSED_SUB_MUL(110.0f, 0.5f, up->width);
     up->hide();
-    a = (TWindowItemString *)get_array_entry(3);
-    b = (TWindowItemNumber *)get_array_entry(4);
-    c = (TWindowItemBarDouble *)get_array_entry(5);
+    a = static_cast<TWindowItemString *>(get_array_entry(3));
+    b = static_cast<TWindowItemNumber *>(get_array_entry(4));
+    c = static_cast<TWindowItemBarDouble *>(get_array_entry(5));
     a->reveal_all();
     b->value = mag.get_def_level();
     c->target = (f32)mag.get_def_progress();
     c->calc_bar_width();
-    a = (TWindowItemString *)get_array_entry(6);
-    b = (TWindowItemNumber *)get_array_entry(7);
-    c = (TWindowItemBarDouble *)get_array_entry(8);
+    a = static_cast<TWindowItemString *>(get_array_entry(6));
+    b = static_cast<TWindowItemNumber *>(get_array_entry(7));
+    c = static_cast<TWindowItemBarDouble *>(get_array_entry(8));
     a->reveal_all();
     b->value = mag.get_pow_level();
     c->target = (f32)mag.get_pow_progress();
     c->calc_bar_width();
-    a = (TWindowItemString *)get_array_entry(9);
-    b = (TWindowItemNumber *)get_array_entry(10);
-    c = (TWindowItemBarDouble *)get_array_entry(11);
+    a = static_cast<TWindowItemString *>(get_array_entry(9));
+    b = static_cast<TWindowItemNumber *>(get_array_entry(10));
+    c = static_cast<TWindowItemBarDouble *>(get_array_entry(11));
     a->reveal_all();
     b->value = mag.get_dex_level();
     c->target = (f32)mag.get_dex_progress();
     c->calc_bar_width();
-    a = (TWindowItemString *)get_array_entry(12);
-    b = (TWindowItemNumber *)get_array_entry(13);
-    c = (TWindowItemBarDouble *)get_array_entry(14);
+    a = static_cast<TWindowItemString *>(get_array_entry(12));
+    b = static_cast<TWindowItemNumber *>(get_array_entry(13));
+    c = static_cast<TWindowItemBarDouble *>(get_array_entry(14));
     a->reveal_all();
     b->value = mag.get_mind_level();
     c->target = (f32)mag.get_mind_progress();
@@ -970,16 +1006,16 @@ s32 TWindowHelpItem::update_mag_status_gauges() {
     mag.init();
     changed = 0;
     active_item->deserialize_mag(&mag);
-    panel = (TWindowItem *)get_array_entry(0);
-    synchro = (TWindowItemParamItem *)get_array_entry(1);
-    iq = (TWindowItemParamItem *)get_array_entry(2);
-    growth = (TWindowItem *)get_array_entry(15);
+    panel = get_array_entry(0);
+    synchro = static_cast<TWindowItemParamItem *>(get_array_entry(1));
+    iq = static_cast<TWindowItemParamItem *>(get_array_entry(2));
+    growth = get_array_entry(15);
     panel->show();
     growth->hide();
     synchro->set_compare_color((s32)mag.get_synchro());
     iq->set_compare_color((s32)mag.get_iq());
-    level = (TWindowItemNumber *)get_array_entry(4);
-    gauge = (TWindowItemBarDouble *)get_array_entry(5);
+    level = static_cast<TWindowItemNumber *>(get_array_entry(4));
+    gauge = static_cast<TWindowItemBarDouble *>(get_array_entry(5));
     if (level->value < mag.get_def_level()) {
         changed = 1;
         gauge->target = 100.0f;
@@ -989,8 +1025,8 @@ s32 TWindowHelpItem::update_mag_status_gauges() {
         }
         gauge->target = (f32)mag.get_def_progress();
     }
-    level = (TWindowItemNumber *)get_array_entry(7);
-    gauge = (TWindowItemBarDouble *)get_array_entry(8);
+    level = static_cast<TWindowItemNumber *>(get_array_entry(7));
+    gauge = static_cast<TWindowItemBarDouble *>(get_array_entry(8));
     if (level->value < mag.get_pow_level()) {
         changed = 1;
         gauge->target = 100.0f;
@@ -1000,8 +1036,8 @@ s32 TWindowHelpItem::update_mag_status_gauges() {
         }
         gauge->target = (f32)mag.get_pow_progress();
     }
-    level = (TWindowItemNumber *)get_array_entry(10);
-    gauge = (TWindowItemBarDouble *)get_array_entry(11);
+    level = static_cast<TWindowItemNumber *>(get_array_entry(10));
+    gauge = static_cast<TWindowItemBarDouble *>(get_array_entry(11));
     if (level->value < mag.get_dex_level()) {
         changed = 1;
         gauge->target = 100.0f;
@@ -1011,8 +1047,8 @@ s32 TWindowHelpItem::update_mag_status_gauges() {
         }
         gauge->target = (f32)mag.get_dex_progress();
     }
-    level = (TWindowItemNumber *)get_array_entry(13);
-    gauge = (TWindowItemBarDouble *)get_array_entry(14);
+    level = static_cast<TWindowItemNumber *>(get_array_entry(13));
+    gauge = static_cast<TWindowItemBarDouble *>(get_array_entry(14));
     if (level->value < mag.get_mind_level()) {
         changed = 1;
         gauge->target = 100.0f;
@@ -1035,35 +1071,35 @@ s32 TWindowHelpItem::advance_mag_levels() {
     s32 count;
     mag.init();
     active_item->deserialize_mag(&mag);
-    level_row = (TWindowItemParamItem *)get_array_entry(0);
-    panel = (TWindowItem *)get_array_entry(15);
+    level_row = static_cast<TWindowItemParamItem *>(get_array_entry(0));
+    panel = get_array_entry(15);
     count = level_row->get_value();
-    num = (TWindowItemNumber *)get_array_entry(4);
-    bar = (TWindowItemBarDouble *)get_array_entry(5);
+    num = static_cast<TWindowItemNumber *>(get_array_entry(4));
+    bar = static_cast<TWindowItemBarDouble *>(get_array_entry(5));
     if (num->value < mag.get_def_level()) {
         num->value++;
         bar->target = 0.0f;
         count++;
         bar->calc_bar_width();
     }
-    num = (TWindowItemNumber *)get_array_entry(7);
-    bar = (TWindowItemBarDouble *)get_array_entry(8);
+    num = static_cast<TWindowItemNumber *>(get_array_entry(7));
+    bar = static_cast<TWindowItemBarDouble *>(get_array_entry(8));
     if (num->value < mag.get_pow_level()) {
         num->value++;
         count++;
         bar->target = 0.0f;
         bar->calc_bar_width();
     }
-    num = (TWindowItemNumber *)get_array_entry(10);
-    bar = (TWindowItemBarDouble *)get_array_entry(11);
+    num = static_cast<TWindowItemNumber *>(get_array_entry(10));
+    bar = static_cast<TWindowItemBarDouble *>(get_array_entry(11));
     if (num->value < mag.get_dex_level()) {
         num->value++;
         bar->target = 0.0f;
         count++;
         bar->calc_bar_width();
     }
-    num = (TWindowItemNumber *)get_array_entry(13);
-    bar = (TWindowItemBarDouble *)get_array_entry(14);
+    num = static_cast<TWindowItemNumber *>(get_array_entry(13));
+    bar = static_cast<TWindowItemBarDouble *>(get_array_entry(14));
     if (num->value < mag.get_mind_level()) {
         num->value++;
         bar->target = 0.0f;
@@ -1081,10 +1117,10 @@ s32 TWindowHelpItem::advance_mag_levels() {
 }
 
 s32 TWindowHelpItem::are_status_entries_ready() {
-    TWindowItemBarDouble *def_gauge = (TWindowItemBarDouble *)get_array_entry(5);
-    TWindowItemBarDouble *pow_gauge = (TWindowItemBarDouble *)get_array_entry(8);
-    TWindowItemBarDouble *dex_gauge = (TWindowItemBarDouble *)get_array_entry(11);
-    TWindowItemBarDouble *mind_gauge = (TWindowItemBarDouble *)get_array_entry(14);
+    TWindowItemBarDouble *def_gauge = static_cast<TWindowItemBarDouble *>(get_array_entry(5));
+    TWindowItemBarDouble *pow_gauge = static_cast<TWindowItemBarDouble *>(get_array_entry(8));
+    TWindowItemBarDouble *dex_gauge = static_cast<TWindowItemBarDouble *>(get_array_entry(11));
+    TWindowItemBarDouble *mind_gauge = static_cast<TWindowItemBarDouble *>(get_array_entry(14));
     s32 ready;
     if (!(def_gauge->flags & 4)) {
         ready = 0;
@@ -1101,19 +1137,19 @@ s32 TWindowHelpItem::are_status_entries_ready() {
 void TWindowHelpItem::refresh_copied_items() {
     s32 id = this->secondary_id;
     s32 displayed_id;
-    u8 *item;
-    u8 *displayed;
+    TItem *item;
+    TItem *displayed;
     if (id != -1) {
-        item = (u8 *)find_item_by_id(id);
+        item = find_item_by_id(id);
         if (item != NULL) {
-            ((TItem *)item)->copy_to_item_data(&this->item_copy);
+            item->copy_to_item_data(&this->item_copy);
         }
     }
     displayed_id = this->primary_id;
     if (displayed_id != -1) {
-        displayed = (u8 *)find_item_by_id(displayed_id);
+        displayed = find_item_by_id(displayed_id);
         if (displayed != NULL) {
-            ((TItem *)displayed)->copy_to_item_data(&this->displayed_item);
+            displayed->copy_to_item_data(&this->displayed_item);
         }
     }
 }
@@ -1129,10 +1165,11 @@ void TWindowHelpItem::show_mag_photon_blasts() {
     for (slot = 0; slot < 3; slot++) {
         blast = mag.get_photon_blast(slot);
         if (blast != -1) {
-            draw_action_palette_icon((TWindowItemTexture *)get_array_entry(slot + 1), ACTION_PALETTE_MODE_PHOTON_BLAST,
-                                     blast);
+            draw_action_palette_icon(static_cast<TWindowItemTexture *>(get_array_entry(slot + 1)),
+                                     ACTION_PALETTE_MODE_PHOTON_BLAST, blast);
         } else {
-            draw_action_palette_icon((TWindowItemTexture *)get_array_entry(slot + 1), ACTION_PALETTE_MODE_NONE, 0);
+            draw_action_palette_icon(static_cast<TWindowItemTexture *>(get_array_entry(slot + 1)),
+                                     ACTION_PALETTE_MODE_NONE, 0);
         }
     }
 }
@@ -1142,11 +1179,11 @@ void TWindowHelpItem::show_item_description() {
     TWindowItemRare *e2;
     init_window_layout_entries(&this->entry_list, &window_help_item_layout_entries, this->client_index);
     m_callback = &TWindowHelpItem::idle_update;
-    e = (TWindowItemString *)this->get_array_entry(0);
+    e = static_cast<TWindowItemString *>(this->get_array_entry(0));
     this->format_description_with_price();
     e->set_text_entry_string(get_shared_text_buffer(), 0x20);
     e->reveal_all();
-    e2 = (TWindowItemRare *)this->get_array_entry(1);
+    e2 = static_cast<TWindowItemRare *>(this->get_array_entry(1));
     e2->stars = (u8)active_item->calc_display_grade();
 }
 
@@ -1163,7 +1200,7 @@ void TWindowHelpItem::update_tech_disk_details() {
     if (player != 0) {
         init_window_layout_entries(&this->entry_list, &help_item_tech_disk_window_layout_table, this->client_index);
         m_callback = &TWindowHelpItem::update_tech_disk_stats;
-        e0 = (TWindowItemString *)this->get_array_entry(0);
+        e0 = static_cast<TWindowItemString *>(this->get_array_entry(0));
         text_builder_reset();
         text_builder_append(format_item_description(active_item));
         if (current_language == LANGUAGE_JAPANESE) {
@@ -1171,12 +1208,12 @@ void TWindowHelpItem::update_tech_disk_details() {
         }
         e0->set_text_entry_string(get_shared_text_buffer(), 0x20);
         e0->reveal_all();
-        e1 = (TWindowItemTexture *)this->get_array_entry(1);
-        e2 = (TWindowItemString *)this->get_array_entry(2);
-        e3 = (TWindowItemNumber *)this->get_array_entry(3);
-        e4 = (TWindowItemString *)this->get_array_entry(4);
-        e5 = (TWindowItemNumber *)this->get_array_entry(5);
-        e6 = (TWindowItemString *)this->get_array_entry(6);
+        e1 = static_cast<TWindowItemTexture *>(this->get_array_entry(1));
+        e2 = static_cast<TWindowItemString *>(this->get_array_entry(2));
+        e3 = static_cast<TWindowItemNumber *>(this->get_array_entry(3));
+        e4 = static_cast<TWindowItemString *>(this->get_array_entry(4));
+        e5 = static_cast<TWindowItemNumber *>(this->get_array_entry(5));
+        e6 = static_cast<TWindowItemString *>(this->get_array_entry(6));
         check_equip_requirements(player, active_item, &requirement);
         if (requirement & 1) {
             e1->set_sprite_uv_from_pixels(0.0f, 152.0f);
@@ -1207,7 +1244,7 @@ void TWindowHelpItem::update_tech_disk_stats() {
     if (player != NULL) {
         appearance = &player->appearance;
         if (appearance != NULL) {
-            mst_entry = (TWindowItemNumber *)get_array_entry(5);
+            mst_entry = static_cast<TWindowItemNumber *>(get_array_entry(5));
             if (!(appearance->class_flags & CLASS_FLAG_ANDROID) &&
                 (player->build_player_equipment_requirement_stats(&stats) != 0)) {
                 mst_entry->value = stats.mst;
@@ -1225,7 +1262,7 @@ void TWindowHelpItem::init_text(const char *str) {
     TWindowItemString *e;
     init_window_layout_entries(&this->entry_list, &TWindowHelpItem::description_text_layout, this->client_index);
     m_callback = &TWindowHelpItem::idle_update;
-    e = (TWindowItemString *)this->get_array_entry(0);
+    e = static_cast<TWindowItemString *>(this->get_array_entry(0));
     e->set_text_entry_string(str, 0x20);
     e->reveal_all();
 }

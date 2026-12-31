@@ -51,9 +51,8 @@ const char *get_message_text(s32 text) {
     return text_language_group_table[TEXT_GROUP_GAME_MESSAGES][text];
 }
 
-void *TObjBagWarnWin::create(TObject *bag_warn_win) {
-    void *o = (void *)new TObjBagWarnWin(bag_warn_win);
-    return o;
+TObjBagWarnWin *TObjBagWarnWin::create(TObject *bag_warn_win) {
+    return new TObjBagWarnWin(bag_warn_win);
 }
 
 TObjBagWarnWin::TObjBagWarnWin(TObject *parent) : TObject(parent) {

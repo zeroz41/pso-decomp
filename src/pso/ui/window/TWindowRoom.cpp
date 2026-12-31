@@ -30,7 +30,7 @@ const char *TWindowRoom::class_name = "TWindowRoom";
 TWindowRoom::TWindowRoom(char *title) : TWindowBase(&room_window_base_parameters, 4, get_window_layout_position(175)) {
     TWindowItemString *entry;
     m_name = class_name;
-    entry = (TWindowItemString *)this->get_array_entry(0);
+    entry = static_cast<TWindowItemString *>(this->get_array_entry(0));
     entry->set_text_entry_string(title, 0x60);
     measure_message_text_width_default(entry);
     target_size.x = 10.0f + (entry->x + entry->width);
@@ -57,9 +57,9 @@ void TWindowRoom::draw_tab(WindowDrawContext *context) {
 }
 
 void TWindowRoom::set_entry_display_value(const char *str) {
-    ((TWindowItemString *)(get_array_entry(0)))->set_text_entry_string(str, 0x60);
+    static_cast<TWindowItemString *>(get_array_entry(0))->set_text_entry_string(str, 0x60);
 }
 
-void *TWindowRoom::get_title_entry() {
-    return this->get_array_entry(0);
+TWindowItemString *TWindowRoom::get_title_entry() {
+    return static_cast<TWindowItemString *>(this->get_array_entry(0));
 }

@@ -169,11 +169,11 @@ void TWindowMainMenu1P::update_backdrop_transition() {
 #pragma pop
 
 void TWindowMainMenu1P::open_main_menu() {
-    u8 *player;
+    TObjPlayer *player;
     if (!(menu_flags & 1)) {
-        player = (u8 *)get_player_by_client_id(client_index);
+        player = get_player_by_client_id(client_index);
         if (player != NULL) {
-            if (((TObjPlayer *)player)->is_android()) {
+            if (player->is_android()) {
                 this->open(main_menu_1p_android_entries);
             } else {
                 this->open(main_menu_1p_entries);

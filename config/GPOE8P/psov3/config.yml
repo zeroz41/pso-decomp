@@ -1658,7 +1658,7 @@ force_active:
   - client_scan_index__17TWindowReturnCity
   - __ct__13TWindowStatusFPC10NJS_POINT2lP16WindowDescriptor
   - class_name__21TWindowSubComCardList
-  - update_matching_card
+  - update_matching_card__FP17GuildCardSlotBaseP13GuildCardSlotl
   - draw_window_scanline__11TWindowBaseFlP17WindowDrawContextf
   - set_popup_size__20TWindowChoiceSettingFPC10NJS_POINT2l
   - class_name__19TWindowSubEquipList

@@ -44,7 +44,7 @@ void TWindowMenuTeamStatus::init(u32 count, s32 id) {
     status_display = 0;
     scroll_bar = 0;
     for (i = 0; i < (s32)count; i++) {
-        row = (TWindowItemTeamStatus *)get_array_entry(i);
+        row = static_cast<TWindowItemTeamStatus *>(get_array_entry(i));
         row->y = i * 20;
     }
 }

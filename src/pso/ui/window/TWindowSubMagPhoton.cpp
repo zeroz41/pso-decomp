@@ -43,10 +43,46 @@ SubMagPhotonWindowLayout window_sub_mag_photon_layout_entries = {
     4,
     1,
     {
-        { LAYOUT_RECORD_SPRITE_PART, { 14.0f, 19.0f }, { 150.0f, 107.0f }, 0.0f, 0.0f, 0.2f, -1, &hud_texlist, 2, 4 },
-        { LAYOUT_RECORD_SPRITE_PART, { 64.0f, 51.0f }, { 50.0f, 43.0f }, 0.0f, 0.0f, 0.7f, -1, &hud_texlist, 3, 4 },
-        { LAYOUT_RECORD_SPRITE_PART, { 108.0f, 25.0f }, { 50.0f, 43.0f }, 0.0f, 0.0f, 0.7f, -1, &hud_texlist, 3, 4 },
-        { LAYOUT_RECORD_SPRITE_PART, { 20.0f, 77.0f }, { 50.0f, 43.0f }, 0.0f, 0.0f, 0.7f, -1, &hud_texlist, 3, 4 },
+        { LAYOUT_RECORD_SPRITE_PART,
+          { 14.0f, 19.0f },
+          { 150.0f, 107.0f },
+          0.0f,
+          0.0f,
+          0.2f,
+          0xFFFFFFFF,
+          &hud_texlist,
+          2,
+          4 },
+        { LAYOUT_RECORD_SPRITE_PART,
+          { 64.0f, 51.0f },
+          { 50.0f, 43.0f },
+          0.0f,
+          0.0f,
+          0.7f,
+          0xFFFFFFFF,
+          &hud_texlist,
+          3,
+          4 },
+        { LAYOUT_RECORD_SPRITE_PART,
+          { 108.0f, 25.0f },
+          { 50.0f, 43.0f },
+          0.0f,
+          0.0f,
+          0.7f,
+          0xFFFFFFFF,
+          &hud_texlist,
+          3,
+          4 },
+        { LAYOUT_RECORD_SPRITE_PART,
+          { 20.0f, 77.0f },
+          { 50.0f, 43.0f },
+          0.0f,
+          0.0f,
+          0.7f,
+          0xFFFFFFFF,
+          &hud_texlist,
+          3,
+          4 },
     },
 };
 WindowDescriptor TWindowSubMagPhoton::layout_descriptor = {
@@ -161,7 +197,7 @@ void TWindowSubMagPhoton::init_photon_blast_entries() {
     for (i = 0; i < 3; i++) {
         s32 blast = stats.get_photon_blast(i);
         photon_blasts[photon_blast_slot_order[i]] = blast;
-        TWindowItemTexture *e = (TWindowItemTexture *)this->get_array_entry(i + 1);
+        TWindowItemTexture *e = static_cast<TWindowItemTexture *>(this->get_array_entry(i + 1));
         if (blast != -1) {
             draw_action_palette_icon(e, ACTION_PALETTE_MODE_PHOTON_BLAST, blast);
         } else {

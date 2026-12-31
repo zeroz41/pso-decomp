@@ -46,7 +46,16 @@ TWindowDuelResult::RankingLayout TWindowDuelResult::layout_entries = {
         { LAYOUT_RECORD_TEXT, { 75.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, duel_result_time_separator },
         { LAYOUT_RECORD_TEXT, { 85.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
         { LAYOUT_RECORD_TEXT, { 380.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, NULL } } },
-    { LAYOUT_RECORD_SPRITE_PART, { 70.0f, 132.0f }, { 18.0f, 18.0f }, 178.0f, 203.0f, 0.5f, -1, &hud_texlist, 0, 0x14 },
+    { LAYOUT_RECORD_SPRITE_PART,
+      { 70.0f, 132.0f },
+      { 18.0f, 18.0f },
+      178.0f,
+      203.0f,
+      0.5f,
+      0xFFFFFFFF,
+      &hud_texlist,
+      0,
+      0x14 },
     { LAYOUT_RECORD_TEXT, { 88.0f, 132.0f }, 0.5f, 0xFFFFFFFF, 0x100, NULL },
 };
 TWindowDuelResult::StatsLayout duel_result_window_layout_table = {
@@ -66,7 +75,16 @@ TWindowDuelResult::StatsLayout duel_result_window_layout_table = {
       { { LAYOUT_RECORD_TEXT, { 0.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
         { LAYOUT_RECORD_TEXT, { 270.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, duel_result_time_separator },
         { LAYOUT_RECORD_NUMBER, { 380.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, 0 } } },
-    { LAYOUT_RECORD_SPRITE_PART, { 70.0f, 132.0f }, { 18.0f, 18.0f }, 178.0f, 203.0f, 0.5f, -1, &hud_texlist, 0, 0x14 },
+    { LAYOUT_RECORD_SPRITE_PART,
+      { 70.0f, 132.0f },
+      { 18.0f, 18.0f },
+      178.0f,
+      203.0f,
+      0.5f,
+      0xFFFFFFFF,
+      &hud_texlist,
+      0,
+      0x14 },
     { LAYOUT_RECORD_TEXT, { 88.0f, 132.0f }, 0.5f, 0xFFFFFFFF, 0x100, NULL },
 };
 WindowDescriptor window_duel_result_descriptor = {
@@ -142,9 +160,9 @@ void TWindowDuelResult::build_ranking_page() {
     TWindowItemString *c;
     TWindowItemString *d;
     init_window_layout_entries(&entry_list, &TWindowDuelResult::layout_entries, client_index);
-    a = (TWindowItemString *)get_array_entry(0);
+    a = static_cast<TWindowItemString *>(get_array_entry(0));
     set_default_status(a, get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, TEXT_BATTLE_MODE_BATTLE_RESULT));
-    b = (TWindowItemString *)get_array_entry(18);
+    b = static_cast<TWindowItemString *>(get_array_entry(18));
     set_default_status(b, get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, TEXT_BATTLE_MODE_CANCEL));
     none = 1;
     e = get_battle_rankings();
@@ -156,10 +174,10 @@ void TWindowDuelResult::build_ranking_page() {
     }
     e = get_battle_rankings();
     for (i = 0; i < 4; i++, e++) {
-        a = (TWindowItemString *)get_array_entry(i * 4 + 1);
-        b = (TWindowItemString *)get_array_entry(i * 4 + 2);
-        c = (TWindowItemString *)get_array_entry(i * 4 + 3);
-        d = (TWindowItemString *)get_array_entry(i * 4 + 4);
+        a = static_cast<TWindowItemString *>(get_array_entry(i * 4 + 1));
+        b = static_cast<TWindowItemString *>(get_array_entry(i * 4 + 2));
+        c = static_cast<TWindowItemString *>(get_array_entry(i * 4 + 3));
+        d = static_cast<TWindowItemString *>(get_array_entry(i * 4 + 4));
         player = (e->client_id == NO_ENTITY_ID) ? NULL : get_player_by_client_id(e->client_id);
         if (player == NULL) {
             a->flags |= 2;
@@ -200,19 +218,19 @@ void TWindowDuelResult::build_stats_page() {
     TWindowItemNumber *b;
     TWindowItemString *c;
     init_window_layout_entries(&entry_list, &duel_result_window_layout_table, client_index);
-    a = (TWindowItemString *)get_array_entry(0);
+    a = static_cast<TWindowItemString *>(get_array_entry(0));
     set_default_status(a, get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, TEXT_BATTLE_MODE_BATTLE_RESULT));
-    c = (TWindowItemString *)get_array_entry(15);
+    c = static_cast<TWindowItemString *>(get_array_entry(15));
     set_default_status(c, get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, TEXT_BATTLE_MODE_CANCEL));
     pl = get_player_by_client_id(client_index);
     if (pl != 0) {
-        ((TWindowItemString *)(get_array_entry(1)))->set_text_entry_string(pl->appearance.name, 0x20);
+        static_cast<TWindowItemString *>(get_array_entry(1))->set_text_entry_string(pl->appearance.name, 0x20);
         vals[0] = pl->battle_score.kills.get_total();
         vals[1] = pl->battle_score.deaths.get_total();
         vals[2] = pl->battle_score.damage_given.get_total();
         vals[3] = pl->battle_score.damage_taken.get_total();
         for (i = 0; i < ARRAY_COUNT(vals); i++) {
-            a = (TWindowItemString *)get_array_entry(i * 3 + 2);
+            a = static_cast<TWindowItemString *>(get_array_entry(i * 3 + 2));
             b = static_cast<TWindowItemNumber *>(get_array_entry(i * 3 + 4));
             set_default_status(
                 a, get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, i + TEXT_BATTLE_MODE_GIVE_DAMAGE_POINT));

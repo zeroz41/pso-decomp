@@ -487,7 +487,9 @@ s32 TWindowKeyBoardHard::get_accent_language() {
     case LANGUAGE_JAPANESE:
         return 3;
     }
-    return reinterpret_cast<saddr>(this);
+#ifndef __MWERKS__
+    return 3;
+#endif
 }
 
 s32 TWindowKeyBoardHard::translate_key_char(u8 key, u16 *out_char) {

@@ -7,13 +7,15 @@
 #include <stddef.h>
 #include "pso/ui/window/WindowLayoutRecord.h"
 
+class TWindowItemString;
+
 struct TWindowRoom : public TWindowBase {
     f32 tabParameter;
 
     TWindowRoom(char *title);
     virtual ~TWindowRoom();
     static const char *class_name;
-    void *get_title_entry();
+    TWindowItemString *get_title_entry();
     void set_entry_display_value(const char *str);
     void draw_tab(WindowDrawContext *context);
     virtual void run_task();

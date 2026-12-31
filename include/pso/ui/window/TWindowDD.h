@@ -370,9 +370,9 @@ extern void *ws_data_jp;
 extern void *ws_data_us;
 extern void *ws_data_es;
 extern void *ws_data_de;
-extern char *word_page_select_label;
+extern const char *word_page_select_label;
 extern s8 word_page_select_label_set;
-extern char *word_page_next_label;
+extern const char *word_page_next_label;
 extern s8 word_page_next_label_set;
 // Word id the last word-select message used; -1 when none (reset_selection).
 extern s16 remembered_word_select_id;

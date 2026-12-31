@@ -141,7 +141,7 @@ TWindowMenuInfomation *create_information_counter_window(s32 rows) {
 
 void TWindowMenuInfomation::init_entries(u32 rows) {
     u32 i;
-    TWindowItemString *entry;
+    TWindowItemCursor *entry;
     m_name = class_name;
     next_entry = 0;
     index = 0;
@@ -150,7 +150,7 @@ void TWindowMenuInfomation::init_entries(u32 rows) {
     heading = NULL;
     scroll_bar = NULL;
     for (i = 0; i < rows; i++) {
-        entry = static_cast<TWindowItemString *>(get_array_entry(i));
+        entry = static_cast<TWindowItemCursor *>(get_array_entry(i));
         entry->y = (f32)(i * 20);
     }
     set_depth(39000.0f);
@@ -159,7 +159,7 @@ void TWindowMenuInfomation::init_entries(u32 rows) {
 void TWindowMenuInfomation::draw_setting(WindowDrawContext *context) {
     TWindowItemCursor *entry;
 
-    entry = (TWindowItemCursor *)this->get_array_entry(this->index);
+    entry = static_cast<TWindowItemCursor *>(this->get_array_entry(this->index));
     if (entry->flags & 1) {
         draw_selection_bar(context, entry, this->is_decided());
     }

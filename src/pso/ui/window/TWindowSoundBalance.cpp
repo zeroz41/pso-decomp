@@ -91,7 +91,7 @@ void TWindowSoundBalance::run_task() {
     }
     update_window();
     update_fade();
-    update_window_entry_list(reinterpret_cast<const WindowLayoutEntries *>(&entry_list));
+    update_window_entry_list(&entry_list);
 }
 
 void TWindowSoundBalance::render() {
@@ -181,7 +181,7 @@ void TWindowSoundBalance::set_music_gain(s16 gain) {
     if (music_gain != gain) {
         music_gain = gain;
         update_music_stream_gain(gain);
-        TWindowItemBar *gauge = (TWindowItemBar *)get_array_entry(2);
+        TWindowItemBar *gauge = static_cast<TWindowItemBar *>(get_array_entry(2));
         gauge->target = gain + 250;
         gauge->calc_bar_width();
     }
@@ -191,7 +191,7 @@ void TWindowSoundBalance::set_sound_effect_gain(s16 gain) {
     if (sound_effect_gain != gain) {
         sound_effect_gain = gain;
         set_cue_stream_user_gain(gain);
-        TWindowItemBar *gauge = (TWindowItemBar *)get_array_entry(3);
+        TWindowItemBar *gauge = static_cast<TWindowItemBar *>(get_array_entry(3));
         gauge->target = gain + 100;
         gauge->calc_bar_width();
     }

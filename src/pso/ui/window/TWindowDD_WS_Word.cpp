@@ -141,7 +141,7 @@ void TWindowDD_WS_Word::load_element_list() {
     }
     visible_entry_count = n;
     for (i = 0; i < visible_entry_count; i++) {
-        ent = (TWindowItemString *)get_array_entry(i);
+        ent = static_cast<TWindowItemString *>(get_array_entry(i));
         ent->set_text_entry_string(get_word_select_token_text(token_ids[i]), 0xC0);
         ent->y = i * 20;
         measure_message_text_width_default(ent);
@@ -456,7 +456,7 @@ void TWindowDD_WS_Word::render() {
         needs_text_refresh = 0;
         idx = selected_token_index - selected_row;
         for (i = 0; i < visible_entry_count; i++, idx++) {
-            item = (TWindowItemString *)get_array_entry(i);
+            item = static_cast<TWindowItemString *>(get_array_entry(i));
             item->set_text_entry_string(get_word_select_token_text(token_ids[idx]), 0xC0);
             item->y = (f32)(i * 20);
             measure_message_text_width_default(item);
@@ -465,7 +465,7 @@ void TWindowDD_WS_Word::render() {
         }
         if (is_input_enabled()) {
             for (j = 0; j < visible_entry_count; j++) {
-                item = (TWindowItemString *)get_array_entry(j);
+                item = static_cast<TWindowItemString *>(get_array_entry(j));
                 if (j == selected_row) {
                     item->color = window_dd_color_black;
                 }

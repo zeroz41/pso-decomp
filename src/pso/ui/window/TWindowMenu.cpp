@@ -67,7 +67,7 @@ s32 TWindowMenu::test_menu_flag(s32 buttons) {
 }
 
 s32 TWindowAddition::is_entry_selectable(s32 index) {
-    return ((TWindowItem *)entry_list.items[index])->flags & 1;
+    return entry_list.items[index]->flags & 1;
 }
 
 void WindowScrollBar::set_extent(const NJS_POINT2 *size) {
@@ -184,7 +184,7 @@ void TWindowMenu::render() {
 void TWindowMenu::render_selected_entry(WindowDrawContext *context) {
     TWindowItemCursor *entry;
 
-    entry = (TWindowItemCursor *)this->get_array_entry(selected_row);
+    entry = static_cast<TWindowItemCursor *>(this->get_array_entry(selected_row));
     if (entry->flags & 1) {
         draw_selection_bar(context, entry, is_decided());
     }
@@ -196,7 +196,7 @@ void TWindowMenu::draw_selected_bar(WindowDrawContext *context) {
     if (!(actor_frame_tick & 0x10)) {
         selected_row = marked_row;
         if (selected_row >= 0) {
-            entry = (TWindowItemCursor *)get_array_entry((s32)selected_row);
+            entry = static_cast<TWindowItemCursor *>(get_array_entry((s32)selected_row));
             if (entry->flags & 1) {
                 draw_selection_bar(context, entry, 1);
             }
@@ -314,7 +314,7 @@ void TWindowMenu::open() {
     open_flags = menu_flags;
     if (!(open_flags & 0x20)) {
         menu_flags = open_flags | 0x20;
-        selected_entry = static_cast<TWindowItemString *>(get_selected_entry());
+        selected_entry = get_selected_entry();
         target_size.y = 20.0f + selected_entry->height;
         if (window_flags & 0x40) {
             target_size.y += 6.0f;
@@ -468,7 +468,7 @@ void TWindowMenu::update_scroll_value() {
     u32 *ticks = &tween_ticks;
     u32 n;
     if (menu_flags & 0x20) {
-        v = ((TWindowItemCursor *)get_selected_entry())->y;
+        v = get_selected_entry()->y;
     } else {
         v = 0.0f;
         ticks = &tween_ticks;
@@ -586,7 +586,7 @@ void TWindowMenu::move_cursor_next() {
 
 void TWindowMenu::confirm_selection() {
     s32 row_flags;
-    u8 *window_sub_status_disp;
+    WindowHeading *decided_heading;
     if (!this->is_decided()) {
         row_flags = rows[selected_row].flags;
         if (row_flags & 0x10) {
@@ -598,9 +598,9 @@ void TWindowMenu::confirm_selection() {
                 play_sound_effect(0x52D01, 0, 0, 0);
             }
             this->menu_flags |= 2;
-            window_sub_status_disp = (u8 *)this->heading;
-            if (window_sub_status_disp != NULL) {
-                ((WindowHeading *)window_sub_status_disp)->set_state(HEADING_STATE_DECIDED);
+            decided_heading = this->heading;
+            if (decided_heading != NULL) {
+                decided_heading->set_state(HEADING_STATE_DECIDED);
             }
         }
     }
@@ -615,7 +615,7 @@ void TWindowMenu::set_active_flag() {
     }
 }
 
-void *TWindowMenu::get_selected_entry() {
+TWindowItemString *TWindowMenu::get_selected_entry() {
     s16 row = selected_row;
     if (row < 0) {
         return 0;
@@ -623,7 +623,7 @@ void *TWindowMenu::get_selected_entry() {
     if (row >= row_count) {
         return 0;
     }
-    return get_array_entry(row);
+    return static_cast<TWindowItemString *>(get_array_entry(row));
 }
 
 // Gives the row its text colour back and enables it.
@@ -656,7 +656,7 @@ void TWindowMenu::reset_entries() {
     row_cursor = 0;
     r = rows;
     for (i = 0; i < row_count; i++, r++) {
-        e = (TWindowItemString *)get_array_entry(i);
+        e = static_cast<TWindowItemString *>(get_array_entry(i));
         TWindowDuelResult::set_default_status(e, 0);
         measure_message_text_width_default(e);
         r->flags = 0;

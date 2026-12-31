@@ -135,9 +135,9 @@ void *ws_data_us;
 void *ws_data_es;
 void *ws_data_de;
 void *TWindowDD::ws_data_fr;
-char *word_page_select_label;
+const char *word_page_select_label;
 s8 word_page_select_label_set;
-char *word_page_next_label;
+const char *word_page_next_label;
 s8 word_page_next_label_set;
 
 TWindowDDValueList *TWindowDD::get_entry(s32 index) {
@@ -625,7 +625,7 @@ void TWindowDD::refresh_word_select_message(WordSelectMessage *message) {
     format_message(message, work_buffer, local_client_id);
     s = labels[3];
     if (s != NULL) {
-        e = (TWindowItemString *)s->get_array_entry(0);
+        e = static_cast<TWindowItemString *>(s->get_array_entry(0));
         if (e != NULL) {
             measure_message_text_width_default(e);
             x = 10.0f + e->width;

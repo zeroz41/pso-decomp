@@ -32,7 +32,7 @@ class TChCrTagPlBack;
 const char *TWindowSubTrade::class_name = "TWindowSubTrade"; // TWindowSubTrade::class_name
 // Player message window position (x, y).
 extern const f32 trade_message_window_size[2] = { 384.0f, 120.0f };
-TWindowSubComCardList *create_trade_partner_menu(TWindowSubTrade *);
+TWindowMenu *create_trade_partner_menu(TWindowSubTrade *);
 
 TWindowSubTrade::TWindowSubTrade(TWindowMainMenu *parent, s32 client) : TObject(parent) {
     this->m_name = class_name;
@@ -135,13 +135,13 @@ void TWindowSubTrade::run_task() {
 void TWindowSubTrade::render() {}
 
 // The caller passes its TWindowSubTrade in r3; the body never reads it.
-TWindowSubComCardList *create_trade_partner_menu(TWindowSubTrade *) {
+TWindowMenu *create_trade_partner_menu(TWindowSubTrade *) {
     s32 i;
     TObjPlayer *player;
-    TWindowSubComCardList *list;
+    TWindowMenu *list;
 
-    list = (TWindowSubComCardList *)create_titled_window_menu_default(
-        get_window_layout_position(90), 4, (TWindowSubStatusDisp::get_message_10(TEXT_MENU_TO_TITLE)));
+    list = create_titled_window_menu_default(get_window_layout_position(90), 4,
+                                             (TWindowSubStatusDisp::get_message_10(TEXT_MENU_TO_TITLE)));
     for (i = 0; i < 4; i++) {
         if (i == local_client_id) {
             continue;

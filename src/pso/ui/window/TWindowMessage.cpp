@@ -126,7 +126,7 @@ s32 TWindowMessage::append_line_colored(const char *text, s32 flags, s32 color) 
     if (text == 0) {
         return 0;
     }
-    e = (TWindowItemString *)get_array_entry(next_line);
+    e = static_cast<TWindowItemString *>(get_array_entry(next_line));
     rec = &lines[next_line];
     if (e->get_text() != NULL) {
         scroll_up_line(e);
@@ -207,7 +207,7 @@ s32 TWindowMessage::add_label_value_line(const char *label, const char *value, u
     text_builder_append(label);
     text_builder_append(sep);
     text_builder_append(value);
-    e = (TWindowItemString *)get_array_entry(next_line);
+    e = static_cast<TWindowItemString *>(get_array_entry(next_line));
     r = append_line_colored(get_shared_text_buffer(), flags | 2, -1);
     if (r != 0) {
         x = 0.5f * (target_size.x - 8.0f);
@@ -338,7 +338,7 @@ void TWindowMessage::complete_reveal() {
     open_tick = 0x01000000;
     scroll_offset[1] = target_scroll_y;
     for (i = 0; i < line_count; i++) {
-        e = (TWindowItemString *)get_array_entry(i);
+        e = static_cast<TWindowItemString *>(get_array_entry(i));
         line_list = lines;
         if (e->get_text() != NULL) {
             if (line_list[i].flags & 8) {
@@ -360,7 +360,7 @@ s32 TWindowMessage::is_message_window_ready() {
         return 0;
     }
     for (i = 0; i < line_count; i++) {
-        e = (TWindowItemString *)get_array_entry(i);
+        e = static_cast<TWindowItemString *>(get_array_entry(i));
         if (e->get_text() != NULL && !(e->flags & 0x10)) {
             return 0;
         }

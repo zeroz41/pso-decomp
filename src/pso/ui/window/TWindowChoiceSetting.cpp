@@ -115,7 +115,7 @@ void TWindowChoiceSetting::shrink_to_selected_entry() {
     TWindowItemString *entry;
     if (!(flags & 1)) {
         choice_flags = flags | 1;
-        entry = (TWindowItemString *)get_array_entry(get_index());
+        entry = static_cast<TWindowItemString *>(get_array_entry(get_index()));
         target_size.y = 20.0f + entry->height;
         if (window_flags & 0x40) {
             target_size.y += 6.0f;
