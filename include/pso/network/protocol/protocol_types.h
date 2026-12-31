@@ -13,6 +13,7 @@
 #include <dolphin/mtx.h>
 #include "pso/item/TItemData.h"
 #include "pso/network/protocol/subcmd_ids.h"
+#include "pso/system/byteswap.h"
 
 // An x/z position on the floor, as the movement and drop subcommands carry it.
 struct VectorXZF {
@@ -57,6 +58,20 @@ struct game_subcommand {
     void send();
     // Byte-swaps entity_id; a packet's own bswap calls it before it swaps its fields.
     void bswap_header();
+};
+
+// The header of a subcommand whose size is 0: total_size is the whole subcommand in bytes.
+// recv_pso_data_buf steps over such a subcommand by it.
+struct extended_game_command_header : game_subcommand {
+    u32 total_size;
+
+    void bswap() {
+        bswap_16(&entity_id);
+        bswap_32(&total_size);
+    };
+
+    // Sends the subcommand (header already byte-swapped) to one client; this console's own id runs it here instead.
+    void send_to_client(u32 client_id);
 };
 
 // Sends a 6x subcommand to every client and runs it here too (TGameProtocol.cpp).

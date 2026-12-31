@@ -102,17 +102,17 @@ void bswap_and_handle_packet(G_SetQuestFlags_V2_V3_6x6F *packet, int client_id) 
 }
 
 inline void bswap_header_fields(extended_game_command_header *header) {
-    bswap_16(&header->header.entity_id);
-    bswap_32(&header->size);
+    bswap_16(&header->entity_id);
+    bswap_32(&header->total_size);
 }
 
 void bswap_extended_subcommand_header(extended_game_command_header *header) {
     bswap_header_fields(header);
 }
 
-void bswap_and_send_extended_subcommand(void *p, u32 client_id) {
-    bswap_extended_subcommand_header((extended_game_command_header *)p);
-    ((long_game_command_union *)p)->send_to_client(client_id);
+void bswap_and_send_extended_subcommand(extended_game_command_header *packet, u32 client_id) {
+    bswap_extended_subcommand_header(packet);
+    packet->send_to_client(client_id);
 }
 
 void set_lobby_player_count(int a0) {

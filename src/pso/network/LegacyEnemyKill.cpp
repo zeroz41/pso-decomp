@@ -17,7 +17,7 @@ static f32 unused_param_4;
 
 static s32 legacy_enemy_kill_received[128];
 
-void bswap_client_id_header(G_ClientIDHeader *header) {
+void bswap_client_id_header(game_subcommand *header) {
     header->bswap_header();
 }
 
@@ -32,7 +32,7 @@ void release_legacy_enemy_kill_flags() {}
 
 void handle_6x09_legacy_kill_enemy(game_subcommand *subcommand) {
     G_LegacyKillEnemy_6x09 *cmd = static_cast<G_LegacyKillEnemy_6x09 *>(subcommand);
-    bswap_client_id_header((G_ClientIDHeader *)cmd);
+    bswap_client_id_header(cmd);
     u16 id = cmd->entity_id;
     if (legacy_enemy_kill_received[id] == 0) {
         legacy_enemy_kill_received[id] = 1;

@@ -1555,8 +1555,7 @@ LAYOUT_ASSERT(G_SymbolChat_6x07Size, sizeof(G_SymbolChat_6x07) == 0x44);
 // send_compressed_packet_6c, send_6x6D_item_state and send_6x6E_sync_game_state;
 // received by handle_6x6B_sync_game_state through handle_6x6E_sync_game_state. Used by our code; the data
 // starts at offset 8, and Lzss::decode takes its length from the LZSS header there, not from total_size.
-struct CompressedSyncPacket : G_UnusedHeader {
-    s32 total_size;
+struct CompressedSyncPacket : extended_game_command_header {
     u8 data[1];
 };
 

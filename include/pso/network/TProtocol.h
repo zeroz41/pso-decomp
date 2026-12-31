@@ -556,7 +556,7 @@ public:
                             TPlyText<512> &auto_reply, char *info_board);
     void SndPsoData(game_command_header &packet, u32 size);
     void SndPsoData2(u32 flags, game_command_header &packet, u32 size);
-    void SndPsoDataLong2(u32 flags, long_game_command &packet, size_t size);
+    void SndPsoDataLong2(u32 flags, game_subcommand &packet, size_t size);
     void SndRoomChange(int idx);
     void SndGenerateID(TRecvGenerateID &packet);
     void SndFindUser(TPlyGuildCardTag tag, u32 gc_num);

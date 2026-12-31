@@ -14,30 +14,6 @@
 #include "pso/player/TPlySmth.h"
 #include "pso/network/TPlyMeetUserExtension.h"
 
-// The header of a game subcommand (6x) inside a 60, 62, 6C or 6D command. The dispatchers pass it
-// to the handlers of pso_command_dispatch_table.
-struct game_command_header {
-    char command;
-    u8 size; // in 4-byte words; 0 for an extended command (size in the extended header)
-    u16 id;
-
-    void bswap() {
-        bswap_16(&id);
-    };
-};
-
-// The header of a subcommand whose game_command_header size is 0: size is the whole subcommand in
-// bytes. recv_pso_data_buf steps over such a subcommand by it.
-struct extended_game_command_header {
-    game_subcommand header;
-    u32 size;
-
-    void bswap() {
-        bswap_16(&header.entity_id);
-        bswap_32(&size);
-    };
-};
-
 // One 1460-byte piece of a long subcommand; TProtocol::SndPsoDataLong2 sends 6D in pieces of this size.
 struct long_game_command {
     game_subcommand header;
@@ -57,6 +33,17 @@ struct extended_long_game_command {
 
     void bswap() {
         header.bswap();
+    };
+};
+
+// A game subcommand's header as TProtocol::SndPsoData and SndPsoData2 take it: their log prints command signed.
+struct game_command_header {
+    char command;
+    u8 size; // in 4-byte words; 0 for an extended command (size in the extended header)
+    u16 id;
+
+    void bswap() {
+        bswap_16(&id);
     };
 };
 
@@ -104,10 +91,6 @@ union long_game_command_union {
     struct long_game_command game_cmd;
     struct extended_long_game_command ext_game_cmd;
     u8 bytes[1460];
-
-    // Sends an extended subcommand (header already byte-swapped) to one client; this
-    // console's own id runs it here instead.
-    void send_to_client(u32 client_id);
 };
 
 // A command that carries only a text. 1A and D5: the text TProtocol::RcvText and handle_cmd_D5 pass to
@@ -503,7 +486,7 @@ public:
 };
 
 // 6C and 6D: a long game subcommand. TProtocol::SndPsoDataLong2 sends 6D to one client (header.flags
-// is the client, long_game_command_union::send_to_client); TProtocol::RcvPsoDataLong hands the subcommand to
+// is the client, extended_game_command_header::send_to_client); TProtocol::RcvPsoDataLong hands the subcommand to
 // recv_pso_data_buf.
 class TRecvPsoDataLong {
 public:

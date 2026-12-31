@@ -324,19 +324,19 @@ void send_subcommand_to_leader(game_subcommand *cmd) {
     }
 }
 
-void long_game_command_union::send_to_client(u32 client_id) {
+void extended_game_command_header::send_to_client(u32 client_id) {
     u32 size;
 
-    size = ext_game_cmd.header.size;
+    size = total_size;
     bswap_32(&size);
     if ((u32)local_client_id == client_id) {
         dispatching_own_subcommand = 1;
-        dispatch_6x_subcommand(&game_cmd.header);
+        dispatch_6x_subcommand(this);
         dispatching_own_subcommand = 0;
         return;
     }
     if (TLobby::protocol_instance != NULL) {
-        TLobby::protocol_instance->SndPsoDataLong2(client_id, game_cmd, size);
+        TLobby::protocol_instance->SndPsoDataLong2(client_id, *this, size);
     }
 }
 
@@ -377,19 +377,19 @@ void dispatch_pso_data_commands(TPacket *packet) {
     while (packet->m_buffer_offset < packet->m_size) {
         command = (extended_game_command_header *)&packet->m_packet_buffer[packet->m_buffer_offset];
         for (i = 0; pso_command_dispatch_table[i].command != 0; i++) {
-            if (command->header.subcommand == pso_command_dispatch_table[i].command) {
-                sprintf(msg, "RcvPsoData %d %d", command->header.subcommand, command->header.size);
+            if (command->subcommand == pso_command_dispatch_table[i].command) {
+                sprintf(msg, "RcvPsoData %d %d", command->subcommand, command->size);
                 debug_print(msg);
                 if (pso_command_dispatch_table[i].area_mask & subcommand_area_masks[get_current_floor_area()]) {
-                    pso_command_dispatch_table[i].handle(&command->header);
+                    pso_command_dispatch_table[i].handle(command);
                 }
                 break;
             }
         }
-        if (command->header.size != 0) {
-            packet->m_buffer_offset += command->header.size * 4;
+        if (command->size != 0) {
+            packet->m_buffer_offset += command->size * 4;
         } else {
-            packet->m_buffer_offset += command->size;
+            packet->m_buffer_offset += command->total_size;
         }
     }
 }
@@ -411,8 +411,8 @@ void recv_pso_data_buf(u8 *cursor, size_t size) {
             bswap_client_id_header(command);
             extended_game_command_header *extended = (extended_game_command_header *)cursor;
             bswap_extended_subcommand_header(extended);
-            cursor += extended->size;
-            remaining -= extended->size;
+            cursor += extended->total_size;
+            remaining -= extended->total_size;
             bswap_extended_subcommand_header(extended);
         }
 

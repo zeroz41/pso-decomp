@@ -828,7 +828,7 @@ void TProtocol::SndGenerateID(TRecvGenerateID &packet) {
     }
 }
 
-void TProtocol::SndPsoDataLong2(u32 flags, long_game_command &packet, size_t size) {
+void TProtocol::SndPsoDataLong2(u32 flags, game_subcommand &packet, size_t size) {
     const int header_size = sizeof(packet_header);
     const int command_size = sizeof(long_game_command);
     if (m_connected) {
