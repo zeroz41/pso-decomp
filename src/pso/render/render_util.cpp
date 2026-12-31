@@ -271,7 +271,7 @@ void debug_draw_marker(const Vec *pos, f32 size) {}
 
 void debug_draw_box(const Vec *pos, const s32 *rotation, const Vec *size, const NJS_ARGB *color) {}
 
-extern "C" void debug_draw_uniform_scaled(const Vec *pos, const NJS_ARGB *color, f32 size) {
+void debug_draw_uniform_scaled(const Vec *pos, const NJS_ARGB *color, f32 size) {
     Vec scale;
     scale.x = size;
     scale.y = size;
