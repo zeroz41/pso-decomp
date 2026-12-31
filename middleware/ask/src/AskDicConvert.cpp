@@ -116,15 +116,9 @@ s32 ask_text_prev_page(s32 mode, s32 force) {
     return 1;
 }
 
-inline AskTextNode *next_entry_group(AskTextNode *p) {
-    while (p->flags & 1) {
-        p = p->next;
-    }
-    return p->next;
-}
 inline AskTextNode *advance_entry_groups(AskTextNode *p, s32 n) {
     while (n-- != 0) {
-        p = next_entry_group(p);
+        p = next_text_group(p);
     }
     return p;
 }
@@ -145,7 +139,7 @@ inline s32 count_fitting_groups(AskTextNode *head) {
             break;
         }
         n++;
-        p = next_entry_group(p);
+        p = next_text_group(p);
     }
     if (n == 0) {
         return 1;
@@ -285,7 +279,7 @@ void render_ask_text_page(void) {
             set_ask_text_run_attr(&ask_text_page_buffer[pos], w, 0);
         }
         pos += w;
-        if ((node = next_entry_group(node)) == NULL) {
+        if ((node = next_text_group(node)) == NULL) {
             break;
         }
     }
@@ -687,7 +681,7 @@ void seek_ask_text_page(s32 pos, s32 mode) {
     while (pos >= n) {
         pos -= n;
         while (n-- != 0) {
-            p = next_entry_group(p);
+            p = next_text_group(p);
         }
         n = count_fitting_groups(p);
         if (n == 0) {
