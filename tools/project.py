@@ -168,6 +168,7 @@ class ProjectConfig:
         self.build_rels: bool = True  # Build REL files
         self.check_sha_path: Optional[Path] = None  # Path to version.sha1
         self.config_path: Optional[Path] = None  # Path to config.yml
+        self.dtk_update_config: bool = True  # Write discovered symbols and splits to config files
         self.split_outputs: Optional[List[Path]] = (
             None  # Files the split step also writes (config.yml extract entries)
         )
@@ -1502,9 +1503,10 @@ def generate_build_ninja(
     ###
     build_config_path = build_path / "config.json"
     n.comment("Split DOL into relocatable objects")
+    no_update = "" if config.dtk_update_config else " --no-update"
     n.rule(
         name="split",
-        command=f"{dtk} dol split $in $out_dir",
+        command=f"{dtk} dol split{no_update} $in $out_dir",
         description="SPLIT $in",
         depfile="$out_dir/dep",
         deps="gcc",

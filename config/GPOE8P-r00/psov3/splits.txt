@@ -1,0 +1,3 @@
+pso/system/FileExtension.cpp:
+	.text       start:0x8013184C end:0x80131A50
+	.sdata2     start:0x805CA830 end:0x805CA838

@@ -1,0 +1,9 @@
+memset = .init:0x8000E334; // type:function size:0x30 scope:global
+file_debug_printf__FPCce = .text:0x8013184C; // type:function size:0x50
+replace_file_extension__FPcPcPCc = .text:0x8013189C; // type:function size:0xB8
+change_file_extension__FPcPcPCc = .text:0x80131954; // type:function size:0xB0
+compare_file_extension__FPCcPCc = .text:0x80131A04; // type:function size:0x4C
+strcmp = .text:0x8039A3A4; // type:function size:0x128
+strcat = .text:0x8039A518; // type:function size:0x2C
+strncpy = .text:0x8039A544; // type:function size:0x44
+file_extension_dot = .sdata2:0x805CA830; // type:object size:0x2 scope:local data:string
