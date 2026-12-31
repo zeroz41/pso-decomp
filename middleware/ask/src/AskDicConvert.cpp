@@ -9,7 +9,12 @@ enum AskPoolPlacement { ask_pool_storage };
 inline void *operator new(size_t, void *storage, AskPoolPlacement) { return storage; }
 
 u8 *ask_text_write_ptr;
+#ifdef __MWERKS__
+// The terminator of "  1." falls on ask_page_node_index, which is 0 when the label is set.
 __declspec(section ".sdata") u8 candidate_number_label[4];
+#else
+u8 candidate_number_label[5];
+#endif
 s32 ask_page_node_index;
 s32 ask_page_node_count;
 AskTextNode *ask_page_node_head;
@@ -553,6 +558,13 @@ AskTextNode *build_text_node_chain(
     return *head;
 }
 
+// The buffer decoded records go to: it follows the display prefix in the library's buffer pool.
+#ifdef __MWERKS__
+#define ASK_RECORD_BUFFER(prefix) ((prefix) + sizeof(AskDisplayPrefix))
+#else
+#define ASK_RECORD_BUFFER(prefix) ask_text_buffer.bytes
+#endif
+
 AskTextNode *build_entry_candidates(const AskEntryPrefix *entry) {
     s32 count;
     AskTextNode *first;
@@ -575,17 +587,17 @@ def:
             goto def;
         }
         if (format_number_text_all_modes(ask_scratch_storage + ask_text_cursor_pos, t->off,
-                                         reinterpret_cast<AskTextRecord *>(base + 0xC), &count) > 0) {
+                                         reinterpret_cast<AskTextRecord *>(ASK_RECORD_BUFFER(base)), &count) > 0) {
             goto build;
         }
         goto def;
     } else {
-        if (read_ask_chunk(t->x4, t->a, t->b, base + 0xC, &count) <= 0) {
+        if (read_ask_chunk(t->x4, t->a, t->b, ASK_RECORD_BUFFER(base), &count) <= 0) {
             goto def;
         }
     }
 build:
-    p = base + 0xC;
+    p = ASK_RECORD_BUFFER(base);
     tail = NULL;
     head = NULL;
     while (count > 0) {
@@ -740,17 +752,17 @@ def:
             goto def;
         }
         if (format_number_current_mode(ask_scratch_storage + pos, t->off,
-                                             reinterpret_cast<AskTextRecord *>(base + 0xC)) > 0) {
+                                             reinterpret_cast<AskTextRecord *>(ASK_RECORD_BUFFER(base))) > 0) {
             goto build;
         }
         goto def;
     } else {
-        if (find_best_slot_entry(t->x4, t->a, t->b, base + 0xC) <= 0) {
+        if (find_best_slot_entry(t->x4, t->a, t->b, ASK_RECORD_BUFFER(base)) <= 0) {
             goto def;
         }
     }
 build:
-    e->chain = build_text_node_chain(reinterpret_cast<AskTextRecord *>(base + 0xC), t, t->off, &first, &tl);
+    e->chain = build_text_node_chain(reinterpret_cast<AskTextRecord *>(ASK_RECORD_BUFFER(base)), t, t->off, &first, &tl);
 }
 
 u16 jis_to_sjis(u16 jis) {

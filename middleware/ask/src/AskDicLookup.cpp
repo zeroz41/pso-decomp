@@ -928,6 +928,13 @@ inline void set_candidate_span(AskSlot *slot, s32 maximum) {
     slot->width = maximum;
 }
 
+// The address the slot table has: it follows the workspace in the library's buffer pool.
+#ifdef __MWERKS__
+#define ASK_SLOT_TABLE(address) ((address) + sizeof(AskWorkspace))
+#else
+#define ASK_SLOT_TABLE(address) reinterpret_cast<size_t>(ask_slot_chain_table)
+#endif
+
 #define ASK_WORKSPACE_MATCH(address) reinterpret_cast<AskQueryResult *>((address) + offsetof(AskWorkspace, result))
 
 #pragma push
@@ -952,7 +959,7 @@ s32 build_slot_items(s32 start, s32 end) {
     text = ask_scratch_storage + start;
     // position holds the slot displacement on the run paths and an input address in the text scans.
     position = start * sizeof(AskSlot);
-    slot = reinterpret_cast<AskSlot *>(workspace.address + sizeof(AskWorkspace) + position);
+    slot = reinterpret_cast<AskSlot *>(ASK_SLOT_TABLE(workspace.address) + position);
     kind = 0;
     if (ask_char_is_digit(*text)) {
         position = reinterpret_cast<size_t>(text + 1);
@@ -1019,7 +1026,7 @@ s32 build_slot_items(s32 start, s32 end) {
             item->x4 = -1;
             item->c = 0;
             item->next = NULL;
-            reinterpret_cast<s8 *>(workspace.address + sizeof(AskWorkspace) + offsetof(AskSlot, width))[position] = stop - start + 1;
+            reinterpret_cast<s8 *>(ASK_SLOT_TABLE(workspace.address) + offsetof(AskSlot, width))[position] = stop - start + 1;
             append_candidate_items(item, &slot->items);
         }
         return 1;
@@ -1146,8 +1153,7 @@ inline s32 select_ask_length(s32 start, s32 end) {
     return length;
 }
 
-#define ASK_WORKSPACE_SLOT(address, index) \
-    reinterpret_cast<AskSlot *>((address) + sizeof(AskWorkspace) + (index) * sizeof(AskSlot))
+#define ASK_WORKSPACE_SLOT(address, index) reinterpret_cast<AskSlot *>(ASK_SLOT_TABLE(address) + (index) * sizeof(AskSlot))
 
 #pragma push
 #pragma opt_lifetimes off
@@ -1182,9 +1188,9 @@ void convert_input_range(s32 start, s32 inputEnd, s32 mode, s32 selectedLength) 
     slot = first;
     remaining = limit - start;
     while (remaining > 0) {
-        if (slot->tokens == (const AskMatchToken *)0xFFFFFFFF) {
+        if (slot->tokens == (const AskMatchToken *)-1) {
             tokens = find_longest_match_entry(text, remaining, &tokenLength);
-            if (tokens == (const AskMatchToken *)0xFFFFFFFF) {
+            if (tokens == (const AskMatchToken *)-1) {
                 break;
             }
             slot->token_length = tokenLength;
