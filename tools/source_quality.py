@@ -3662,7 +3662,7 @@ KEPT_FORMS: dict[str, dict[str, dict[str, str]]] = {
     "two_step_build": {
         "the one-statement form compiles to other bytes: CW keeps the first value in its own register or adds in another order": {
             "middleware/ask/src/AskNameCache.cpp": "75",
-            "middleware/avetcp/src/NetApi.c": "443 538 833",
+            "middleware/avetcp/src/NetApi.c": "443 537 829",
             "middleware/avetcp/src/NetBufferPool.c": "91",
             "middleware/avetcp/src/NetConfig.c": "158 452",
             "middleware/avetcp/src/NetEthernet.c": "221 291 349 356 394 428 437 455 485 503 512 573",

@@ -513,10 +513,9 @@ s32 set_slot_state_and_resume(s16 idx, TcpCompletion cb, s16 state) {
 s16 tcp_send(s32 nh, TcpCompletion notify, char bufnum, struct send_buffs *sb) {
     TcpTcb *s;
     NetPacket *entry;
-    struct send_buffs *p;
-    u8 *cur;
+    s16 i;
     s16 r;
-    s16 n;
+    u16 n;
     s16 ret;
     if (bufnum > 3) {
         return -2;
@@ -546,23 +545,20 @@ s16 tcp_send(s32 nh, TcpCompletion notify, char bufnum, struct send_buffs *sb) {
         unlock_mutex(network_dispatch_state.lock_handle);
         return -0x101;
     }
-    entry->fragment_count = (u16)bufnum;
-    n = bufnum;
-    p = sb + (u16)n;
-    /* Each pass advances the packet base by one fragment. */
-    cur = (u8 *)entry + (entry->total_bytes = 0) * sizeof(NetPacketFragment);
-    while ((u16)n != 0) {
-        p--;
+    entry->fragment_count = n = bufnum;
+    entry->total_bytes = 0;
+    i = 0;
+    while (n != 0) {
         n--;
-        if (p->len < 0) {
+        if (sb[n].len < 0) {
             release_entry(entry);
             unlock_mutex(network_dispatch_state.lock_handle);
             return -2;
         }
-        init_packet_header(&((NetPacketFragment *)(cur + offsetof(NetPacket, fragments)))->buffer, p->buff);
-        ((NetPacketFragment *)(cur + offsetof(NetPacket, fragments)))->length = p->len;
-        entry->total_bytes += ((NetPacketFragment *)(cur + offsetof(NetPacket, fragments)))->length;
-        cur += sizeof(NetPacketFragment);
+        init_packet_header(&entry->fragments[i].buffer, sb[n].buff);
+        entry->fragments[i].length = sb[n].len;
+        entry->total_bytes += entry->fragments[i].length;
+        i++;
     }
     if (entry->total_bytes == 0) {
         release_entry(entry);
