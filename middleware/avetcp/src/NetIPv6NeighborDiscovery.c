@@ -112,6 +112,8 @@ void NetIPv6TickNeighborDiscovery(void) {
     NetIPv6TickRouters();
 }
 
+#pragma push
+#pragma opt_common_subs off
 s16 NetIPv6NeighborOutput(NetPacket *a, u8 *b, NetIPv6SendParameters *c, s16 d) {
     Ipv6NdState *g;
     Ipv6NdAddrEvent pb;
@@ -225,6 +227,7 @@ done:
     e->probes = 0;
     return NetIPv6SendMulticastNeighborProbe(e);
 }
+#pragma pop
 
 s16 NetIPv6SendUnspecifiedSourceNeighborSolicitation(u8 *addr, s16 idx) {
     NetIPv6SendParameters params;
@@ -841,7 +844,7 @@ s16 NetIPv6AnswerNeighborSolicitation(IPv6NeighborSolicitation *ns, u8 *a, u8 *b
             opt[0] = 2;
             opt[1] = len >> 3;
             p->total_bytes += len;
-            p->fragments[p->fragment_count].length = n + 2;
+            p->fragments[p->fragment_count].length = len;
             set_value_and_enable(&p->fragments[p->fragment_count].buffer, opt);
             flags |= 0x20;
             p->fragment_count += 1;
@@ -963,79 +966,66 @@ extern s16 NetIPv6ParseRouterAdvertisementOptions(NetPacketFragment *self, s32 n
 }
 #pragma pop
 s32 NetIPv6UpdateRouterEntry(void *addr, NetIcmpv6RouterAdvertisement *ra, s16 iface);
-#pragma push
-#pragma opt_propagation off
 s16 NetIPv6UpdateDefaultRouter(NetIcmpv6RouterAdvertisement *ra, u8 *src, s16 iface) {
     Ipv6NdState *g = &ipv6_neighbor_discovery_state;
     s16 *pc = &g->nrouters;
     Ipv6NdRouter **pl = &g->routers;
-    s16 cc;
-    u8 *aa;
-    NetIcmpv6RouterAdvertisement *m;
     Ipv6NdRouter *p;
     Ipv6NdNeighbor *e;
-    s32 padx[2];
-    struct {
-        s32 pad[2];
-        Ipv6NdHopLimitEvent s3;
-        Ipv6NdAddrEvent s2;
-        u8 *s1;
-    } loc;
+    u8 *router_addr;
+    Ipv6NdAddrEvent addr_event;
+    Ipv6NdHopLimitEvent hop_limit_event;
 
-    m = ra;
-    aa = src;
-    cc = iface;
-    p = find_router_in(pc, pl, aa);
+    p = find_router_in(pc, pl, src);
     if (p == 0) {
-        if (m->router_lifetime != 0) {
-            NetIPv6UpdateRouterEntry(aa, m, cc);
-            loc.s1 = aa;
-            NetIPv6HandleRoutingEvent(cc, 5, &loc.s1);
+        if (ra->router_lifetime != 0) {
+            NetIPv6UpdateRouterEntry(src, ra, iface);
+            router_addr = src;
+            NetIPv6HandleRoutingEvent(iface, 5, &router_addr);
         } else {
-            e = find_neighbor(g, aa);
+            e = find_neighbor(g, src);
             if (e != 0) {
                 e->flags &= ~0x80;
             }
-            loc.s1 = aa;
-            NetIPv6HandleRoutingEvent(cc, 6, &loc.s1);
+            router_addr = src;
+            NetIPv6HandleRoutingEvent(iface, 6, &router_addr);
         }
-    } else if (m->router_lifetime != 0) {
-        loc.s1 = aa;
-        NetIPv6HandleRoutingEvent(cc, 5, &loc.s1);
-        p->iface = cc;
-        p->lifetime = m->router_lifetime;
-        if (m->reachable_time != 0) {
-            p->reachable_time = m->reachable_time;
+    } else if (ra->router_lifetime != 0) {
+        router_addr = src;
+        NetIPv6HandleRoutingEvent(iface, 5, &router_addr);
+        p->iface = iface;
+        p->lifetime = ra->router_lifetime;
+        if (ra->reachable_time != 0) {
+            p->reachable_time = ra->reachable_time;
             g->reachable_time = p->reachable_time / 1000;
         }
-        if (m->retrans_timer != 0) {
-            p->retrans_timer = m->retrans_timer;
+        if (ra->retrans_timer != 0) {
+            p->retrans_timer = ra->retrans_timer;
             g->retrans_timer = p->retrans_timer / 1000;
             g->retrans_ticks = p->retrans_timer / 1000 + 1;
         }
     } else {
         Ipv6NdRouter *hit;
-        e = find_neighbor(g, aa);
+        e = find_neighbor(g, src);
         if (e != 0) {
             e->flags &= ~0x80;
         }
-        if ((hit = forget_router_in(pc, pl, aa)) == 0) {
-            loc.s1 = aa;
-            NetIPv6HandleRoutingEvent(cc, 6, &loc.s1);
+        if ((hit = forget_router_in(pc, pl, src)) == 0) {
+            router_addr = src;
+            NetIPv6HandleRoutingEvent(iface, 6, &router_addr);
         } else {
-            loc.s2.next_router = hit->addr;
-            loc.s2.addr = aa;
-            NetIPv6HandleRoutingEvent(cc, 7, &loc.s2);
+            addr_event.next_router = hit->addr;
+            addr_event.addr = src;
+            NetIPv6HandleRoutingEvent(iface, 7, &addr_event);
         }
     }
-    if (m->cur_hop_limit != 0) {
-        loc.s3.router = aa;
-        loc.s3.hop_limit = m->cur_hop_limit;
-        NetIPv6HandleRoutingEvent(cc, 3, &loc.s3);
+    if (ra->cur_hop_limit != 0) {
+        hop_limit_event.router = src;
+        hop_limit_event.hop_limit = ra->cur_hop_limit;
+        NetIPv6HandleRoutingEvent(iface, 3, &hop_limit_event);
     }
     return 0;
 }
-#pragma pop
 
 s16 NetIPv6HandleRouterSolicitation(NetPacket *pkt, u8 *src, u8 *dst, s16 iface) {
     NetBufferRef b;
@@ -1132,7 +1122,6 @@ s16 NetIPv6ParseRouterSolicitationOptions(NetPacketFragment *opts, u32 len, u8 *
 
 #pragma push
 #pragma opt_propagation off
-#pragma opt_common_subs on
 s16 NetIPv6SendNeighborAdvertisement(NetPacket *pkt, u8 *address, u8 flags, NetIPv6SendParameters *params, s16 iface) {
     NetIcmpv6NeighborAdvertisement na;
     NetBufferRef cur;
@@ -1387,8 +1376,6 @@ s16 NetIPv6EmitNeighborSolicitation(NetPacket *pkt, u8 *target, NetIPv6SendParam
     return ipv6_transmit(pkt, params, iface, lladdr);
 }
 
-#pragma push
-#pragma optimization_level 3
 s16 NetIPv6EmitRouterSolicitation(NetPacket *net_packet, NetIPv6SendParameters *addr, s16 id) {
     NetIcmpv6RouterSolicitation message;
     NetSourceLinkLayerOption option;
@@ -1424,7 +1411,6 @@ s16 NetIPv6EmitRouterSolicitation(NetPacket *net_packet, NetIPv6SendParameters *
     message.header.checksum = calc_ipv6_pseudo_header_checksum(&addr->source, &addr->destination, addr->next_header, net_packet, 1);
     return ipv6_transmit(net_packet, addr, id, NULL);
 }
-#pragma pop
 
 static inline saddr send_pending_packet(Ipv6NdNeighbor *e) {
     NetPacket *nw = alloc_free_entry();
@@ -1693,7 +1679,6 @@ static inline Ipv6NdNeighbor *find_pending_owner(Ipv6NdState *g, Ipv6NdPending *
 Ipv6NdPending *NetIPv6SelectPendingPacketSlot(void) {
     Ipv6NdPending *free_;
     Ipv6NdState *g = &ipv6_neighbor_discovery_state;
-    s16 v;
     s16 n;
     Ipv6NdPending *e;
     Ipv6NdPending *best;
@@ -1710,10 +1695,9 @@ Ipv6NdPending *NetIPv6SelectPendingPacketSlot(void) {
                 free_ = e;
             }
         } else {
-            v = e->ttl;
-            if (v < bestv) {
+            if (e->ttl < bestv) {
                 best = e;
-                bestv = v;
+                bestv = e->ttl;
             }
         }
         n--;

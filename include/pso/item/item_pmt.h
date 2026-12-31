@@ -396,4 +396,8 @@ WeaponParams *get_item_pmt_record(int type, int id);
 ItemToolPmt *get_pmt_record_by_type_id(int type, int id);
 UnitPmtEntry *get_pmt_record_by_index(int i);
 
+struct WeaponColorDescriptor;
+
+WeaponColorDescriptor *get_photon_color_record(int i);
+
 #endif

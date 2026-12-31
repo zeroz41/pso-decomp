@@ -12,7 +12,7 @@ struct TBoss4DarkFalz;
 
 // What create hands the constructor: the Dark Falz that spawned the minion, then the
 // placement passed to apply_set_data. The spawners fill it from a template with
-// copy_set_entry and number it with TBoss4DarkFalz::alloc_child_ids.
+// an assignment and number it with TBoss4DarkFalz::alloc_child_ids.
 struct TBoss4ZakoSetData {
     TBoss4DarkFalz *owner;
     EnemyPlacement entry;
@@ -39,7 +39,7 @@ struct TBoss4Zako : public TObjEnemy {
     s32 is_hunting();
     s32 is_not_sinking();
     void apply_contact_damage();
-    void set_state3();
+    void start_sink();
     void update_rise_state();
     void update_move_to_target_state();
     void update_surround_player_state();

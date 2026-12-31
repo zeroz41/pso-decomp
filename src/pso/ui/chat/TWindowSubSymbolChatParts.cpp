@@ -82,15 +82,15 @@ void TWindowSubSymbolChatParts::run_task() {
     if (!is_confirmed()) {
         update_cursor_input();
         pad = &controller_input_state.controllers[0];
-        if (test_pressed_buttons_packed(pad, BUTTON_A) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_A)) {
+        if (test_pressed_buttons_with_cstick(pad, BUTTON_A) ||
+            test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_A)) {
             handle_add();
         }
-        if (test_pressed_buttons_packed(pad, BUTTON_X)) {
+        if (test_pressed_buttons_with_cstick(pad, BUTTON_X)) {
             add_part();
         }
-        if (test_pressed_buttons_packed(pad, BUTTON_B) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
+        if (test_pressed_buttons_with_cstick(pad, BUTTON_B) ||
+            test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B)) {
             handle_cancel();
         }
     }
@@ -168,7 +168,7 @@ void TWindowSubSymbolChatParts::draw_part_icons(WindowDrawContext *ctx) {
     h = 32.0f;
     for (i = 0; i < item_count; row++) {
         off = 40.0f * (f32)row;
-        y = ctx->inner_y;
+        y = ctx->inner_position.y;
         y += off;
         if (h + y < ctx->clip_y0 || y > ctx->clip_y1) {
             i += 4;
@@ -177,10 +177,10 @@ void TWindowSubSymbolChatParts::draw_part_icons(WindowDrawContext *ctx) {
             for (j = 0; j < 4; j++, i++) {
                 if (i >= item_count)
                     break;
-                e0->x = __fmadds(40.0f, (f32)j, 10.0f);
-                e0->y = x;
-                e1->x = 16.0f + e0->x;
-                e1->y = 16.0f + e0->y;
+                e0->pos.x = __fmadds(40.0f, (f32)j, 10.0f);
+                e0->pos.y = x;
+                e1->pos.x = 16.0f + e0->pos.x;
+                e1->pos.y = 16.0f + e0->pos.y;
                 TWindowSubSymbolChatPartsSet::set_part_sprite(e1, (s16)i, *flip_u, *flip_v);
                 draw_visible_window_entries(this, &entry_list, ctx);
             }
@@ -212,7 +212,7 @@ void TWindowSubSymbolChatParts::draw_part_choices(WindowDrawContext *ctx) {
     sc = 40.0f;
     for (; i < item_count; row++) {
         off = sc * (f32)row;
-        y = ctx->inner_y;
+        y = ctx->inner_position.y;
         y += off;
         if (lo + (hi + y) < ctx->clip_y0 || y - lo > ctx->clip_y1) {
             i += 4;
@@ -222,8 +222,8 @@ void TWindowSubSymbolChatParts::draw_part_choices(WindowDrawContext *ctx) {
                 if (i >= item_count) {
                     break;
                 }
-                a->x = __fmadds(40.0f, (f32)k, 10.0f);
-                a->y = x;
+                a->pos.x = __fmadds(40.0f, (f32)k, 10.0f);
+                a->pos.y = x;
                 TWindowSubSymbolChatPartsSet::setup_part_sprites(a, b, c, (u16)i, *color, *flip_u, *flip_v, 0);
                 draw_visible_window_entries(this, &entry_list, ctx);
             }
@@ -253,8 +253,8 @@ void TWindowSubSymbolChatParts::draw_preset_parts(WindowDrawContext *ctx) {
     e1->texture = 10;
     e1->color = -1;
     e0->color = -1;
-    e0->w = 32.0f;
-    e0->h = 32.0f;
+    e0->size.x = 32.0f;
+    e0->size.y = 32.0f;
     e0->set_sprite_uv_from_pixels(185.0f, 22.0f);
     e0->texture = 0;
     e0->depth = 0.5f;
@@ -263,10 +263,10 @@ void TWindowSubSymbolChatParts::draw_preset_parts(WindowDrawContext *ctx) {
     n = TWindowSubSymbolChat::count_face_parts();
     e2->hide();
     for (i = 0; i < n; i++, slot++) {
-        e0->x = __fmadds(40.0f, (f32)col, 10.0f);
-        e0->y = __fmadds(40.0f, (f32)row, 9.0f);
-        e1->x = 16.0f + e0->x;
-        e1->y = 16.0f + e0->y;
+        e0->pos.x = __fmadds(40.0f, (f32)col, 10.0f);
+        e0->pos.y = __fmadds(40.0f, (f32)row, 9.0f);
+        e1->pos.x = 16.0f + e0->pos.x;
+        e1->pos.y = 16.0f + e0->pos.y;
         flip = slot->flags & 1;
         TWindowSubSymbolChatPartsSet::set_part_sprite(e1, slot->id, flip, (slot->flags >> 1) & 1);
         draw_visible_window_entries(this, &entry_list, ctx);
@@ -280,8 +280,8 @@ void TWindowSubSymbolChatParts::draw_preset_parts(WindowDrawContext *ctx) {
     for (; i < ARRAY_COUNT(chat->object_parts); i++) {
         v = chat->object_parts[i];
         if ((u8)v != 0xFF) {
-            e1->x = __fmadds(40.0f, (f32)col, 10.0f);
-            e1->y = __fmadds(40.0f, (f32)row, 9.0f);
+            e1->pos.x = __fmadds(40.0f, (f32)col, 10.0f);
+            e1->pos.y = __fmadds(40.0f, (f32)row, 9.0f);
             TWindowSubSymbolChatPartsSet::setup_part_sprites(e1, e2, e0, (u8)v, (v >> 8) & 7, (v >> 11) & 1,
                                                              (v >> 12) & 1, i);
             draw_visible_window_entries(this, &entry_list, ctx);
@@ -308,16 +308,16 @@ void TWindowSubSymbolChatParts::update_cursor_input() {
     s8 rows;
     ControllerInputContext *input;
     input = &controller_input_state.controllers[0];
-    if (test_buttons_press_or_repeat(input, BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT, 6, 1) ||
-        test_buttons_press_or_repeat(&controller_input_state.keyboard,
-                                     BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT, 6, 1)) {
+    if (test_buttons_press_or_repeat_with_cstick(input, BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT, 6, 1) ||
+        test_buttons_press_or_repeat_with_cstick(&controller_input_state.keyboard,
+                                                 BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT, 6, 1)) {
         play_sound_effect(0x54100, 0, 0, 0);
-        if (test_buttons_press_or_repeat(input, BUTTON_RIGHT, 6, 1) ||
-            test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_RIGHT, 6, 1)) {
+        if (test_buttons_press_or_repeat_with_cstick(input, BUTTON_RIGHT, 6, 1) ||
+            test_buttons_press_or_repeat_with_cstick(&controller_input_state.keyboard, BUTTON_RIGHT, 6, 1)) {
             cursor_col += 1;
         }
-        if (test_buttons_press_or_repeat(input, BUTTON_LEFT, 6, 1) ||
-            test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_LEFT, 6, 1)) {
+        if (test_buttons_press_or_repeat_with_cstick(input, BUTTON_LEFT, 6, 1) ||
+            test_buttons_press_or_repeat_with_cstick(&controller_input_state.keyboard, BUTTON_LEFT, 6, 1)) {
             cursor_col -= 1;
         }
         col = cursor_col;
@@ -328,12 +328,12 @@ void TWindowSubSymbolChatParts::update_cursor_input() {
         if ((s8)col_now >= 4) {
             cursor_col = (col_now - 4);
         }
-        if (test_buttons_press_or_repeat(input, BUTTON_UP, 6, 1) ||
-            test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_UP, 6, 1)) {
+        if (test_buttons_press_or_repeat_with_cstick(input, BUTTON_UP, 6, 1) ||
+            test_buttons_press_or_repeat_with_cstick(&controller_input_state.keyboard, BUTTON_UP, 6, 1)) {
             cursor_row -= 1;
         }
-        if (test_buttons_press_or_repeat(input, BUTTON_DOWN, 6, 1) ||
-            test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_DOWN, 6, 1)) {
+        if (test_buttons_press_or_repeat_with_cstick(input, BUTTON_DOWN, 6, 1) ||
+            test_buttons_press_or_repeat_with_cstick(&controller_input_state.keyboard, BUTTON_DOWN, 6, 1)) {
             cursor_row += 1;
         }
         row = cursor_row;
@@ -354,7 +354,7 @@ void TWindowSubSymbolChatParts::scroll_to_cursor_row() {
     target -= 81.0f;
     scroll_offset[1] += target - scroll_offset[1];
     v.x = 0.0f;
-    v.y = frame_size[1] - 10.0f - 16.0f;
+    v.y = frame_size.y - 10.0f - 16.0f;
     scrollbar->clamp_offset(scroll_offset, &v);
 }
 
@@ -401,7 +401,7 @@ void TWindowSubSymbolChatParts::select_index_and_scroll(s32 symbol_index) {
     scroll_offset[1] = 16.0f + __fmadds(40.0f, (f32)(s8)cursor_row, 9.0f);
     scroll_offset[1] -= 81.0f;
     v.x = 0.0f;
-    v.y = frame_size[1] - 10.0f - 16.0f;
+    v.y = frame_size.y - 10.0f - 16.0f;
     scrollbar->clamp_offset(scroll_offset, &v);
 }
 

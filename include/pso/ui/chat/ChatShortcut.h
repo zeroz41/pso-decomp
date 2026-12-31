@@ -40,8 +40,6 @@ enum chat_shortcut_index {
 
 struct ChatShortcutKind {
     u32 value; // chat_shortcut_kind
-
-    ChatShortcutKind &operator=(const ChatShortcutKind &src);
 };
 
 // What a chat shortcut sends, by its kind.
@@ -52,11 +50,8 @@ union ChatShortcutBody {
 };
 
 // One chat shortcut of the character's save record: the kind and the text, message or symbol chat it sends.
-struct ChatShortcut {
-    ChatShortcutKind kind;
+struct ChatShortcut : ChatShortcutKind {
     ChatShortcutBody body;
-
-    ChatShortcut &operator=(const ChatShortcut &src);
 };
 
 LAYOUT_ASSERT(ChatShortcut_size, sizeof(ChatShortcut) == 0x54);

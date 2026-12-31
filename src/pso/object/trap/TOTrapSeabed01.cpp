@@ -4,7 +4,6 @@
 #include "pso/object/base/AttackKind.h"
 #include "pso/render/GinjaTexture.h"
 #include "AngleUnits.h"
-#define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/effect/particle/ParticleFactory.h"
 #include "types.h"
 #include "pso/system/task/TMainTask.h"
@@ -47,9 +46,10 @@
 #include "pso/system/task/TObject.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"
-#include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/system/GameModeQueries.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 const char *seabed_trap_model_filenames[] = {
     "obj_o_seaturigane2.gj",
@@ -124,7 +124,7 @@ void TOTrapSeabed01::apply_saved_state(QuestObjectEntry *state, s32 live) {
             sound_handle = -1;
         }
         release_trapped_player();
-        set_flag8();
+        finish_set_entry();
         queue_destruction();
     }
 }
@@ -157,35 +157,42 @@ TObjBase *TOTrapSeabed01::create(ObjectSetData *set_data) {
     return new TOTrapSeabed01(tl_05, set_data);
 }
 
-inline f32 clamp_f32(f32 lo, f32 hi, f32 v) {
-    f32 r;
-    if (lo > v) {
-        r = lo;
-    } else if (hi < v) {
-        r = hi;
-    } else {
-        r = v;
-    }
-    return r;
-}
-
-inline s32 CLAMPI(s32 v, s32 lo, s32 hi) {
-    s32 r;
-    if (v < lo) {
-        r = lo;
-    } else {
-        r = hi;
-        if (v <= hi) {
-            r = v;
-        }
-    }
-    return r;
-}
-
 void TOTrapSeabed01::clamp_params_and_init() {
-    scale.x = clamp_f32(0.1f, 10.0f, scale.x);
-    set_params[0] = CLAMPI(set_params[0], 1, 60);
-    set_params[1] = CLAMPI(set_params[1], 0, 1);
+    f32 speed;
+    if (0.1f > scale.x) {
+        speed = 0.1f;
+    } else if (10.0f < scale.x) {
+        speed = 10.0f;
+    } else {
+        speed = scale.x;
+    }
+    scale.x = speed;
+    {
+        s32 r;
+        s32 v = set_params[0];
+        if (v < 1) {
+            r = 1;
+        } else {
+            r = 60;
+            if (v <= 60) {
+                r = v;
+            }
+        }
+        set_params[0] = r;
+    }
+    {
+        s32 r;
+        s32 v = set_params[1];
+        if (v < 0) {
+            r = 0;
+        } else {
+            r = 1;
+            if (v <= 1) {
+                r = v;
+            }
+        }
+        set_params[1] = r;
+    }
     mode = MODE_FIND_TARGET;
     range = 15.0f;
     dist = 15.0f;
@@ -200,7 +207,19 @@ void TOTrapSeabed01::clamp_params_and_init() {
         scale.y = 0.0f;
     }
     payload.power = scale_by_table_value(scale.y);
-    set_params[2] = CLAMPI(set_params[2], 0, 5);
+    {
+        s32 r;
+        s32 v = set_params[2];
+        if (v < 0) {
+            r = 0;
+        } else {
+            r = 5;
+            if (v <= 5) {
+                r = v;
+            }
+        }
+        set_params[2] = r;
+    }
     payload.kind = trap_seabed01_param_index_table[set_params[2]];
 }
 
@@ -425,7 +444,7 @@ void TOTrapSeabed01::release_trapped_player() {
         if (target != NULL) {
             held = get_player_by_client_id(target->get_entity_id());
             if (held != NULL) {
-                if (held->check_player_flag1()) {
+                if (held->has_movement_hold()) {
                     send_release_hold(held);
                 }
                 enable_actions(held);
@@ -433,7 +452,7 @@ void TOTrapSeabed01::release_trapped_player() {
         }
     } else if (target != NULL && local_client_id == target->get_entity_id()) {
         held = get_player_by_client_id(local_client_id);
-        if (held != NULL && held->check_player_flag1()) {
+        if (held != NULL && held->has_movement_hold()) {
             send_release_hold(held);
         }
     }

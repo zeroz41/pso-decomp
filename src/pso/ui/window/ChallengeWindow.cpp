@@ -23,7 +23,7 @@
 #include "pso/ui/window/TObjBagWarnWin.h"
 #include "ArrayCount.h"
 
-__declspec(section ".data") f32 challenge_window_extent[2] = { 240.0f, 200.0f };
+f32 challenge_window_extent[2] = { 240.0f, 200.0f };
 char challenge_progress_text_buffer[256];
 const char *challenge_grade_letter_table[4] = { "", "B", "A", "S" };
 
@@ -167,8 +167,4 @@ void format_challenge_stage_times(TChallenge *challenge, s32 challenge_id) {
             }
         }
     }
-}
-
-int TWindowMenu::is_decided() {
-    return (this->menu_flags & 0x2) != 0;
 }

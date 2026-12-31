@@ -1,4 +1,3 @@
-#pragma readonly_strings on
 #include <cri/lsc/LscStream.h>
 #include <cri/lsc/LscLog.h>
 #include <cri/adx/AdxStream.h>

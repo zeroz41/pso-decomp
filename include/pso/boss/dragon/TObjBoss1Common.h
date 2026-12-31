@@ -23,8 +23,5 @@ public:
 void load_dragon_ground_assets();
 
 extern BmlResourceDescriptor dragon_ground_resource_descriptor;
-extern const char dragon_common_texture_filename[];
-extern const char dragon_common_alternate_bml_filename[];
-extern const char dragon_common_alternate_texture_filename[];
 
 #endif

@@ -42,7 +42,6 @@ struct BreakUpParamRow {
     f32 gravity;
     f32 rise_base;
     f32 rise_scale;
-    void copy(BreakUpParamRow *src);
 };
 
 // One flying piece of a TBreakUpMdl: a node of the breakup model.

@@ -45,6 +45,6 @@ LAYOUT_ASSERT(TAdLoadQuestLineGCFrameOffset, offsetof(TAdLoadQuestLineGC, m_fram
 LAYOUT_ASSERT(TAdLoadQuestLineGCSize, sizeof(TAdLoadQuestLineGC) == 0x24);
 LAYOUT_ASSERT(TAdLoadQuestLineGCStateOffset, offsetof(TAdLoadQuestLineGC, m_state) == 0x1C);
 
-extern "C" __declspec(section ".data") TAdLoadQuestLineGC *ad_load_quest_line_instances[2];
+extern "C" TAdLoadQuestLineGC *ad_load_quest_line_instances[];
 
 #endif

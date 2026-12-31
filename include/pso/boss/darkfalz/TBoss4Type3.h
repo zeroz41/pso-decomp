@@ -74,13 +74,21 @@ struct TBoss4Type3 : public TObjEnemy {
     void handle_damage_taken();
     void update_target_effect_timer();
     void request_follow_camera_default_offsets();
-    virtual void clear_harmful_statuses();
-    virtual void apply_shock_status();
-    virtual void apply_movement_ailment(CollisionBody *);
-    virtual void apply_confusion_status();
-    virtual void apply_slow_status();
-    virtual void apply_paralysis();
-    virtual void apply_poison_status();
+
+    virtual void apply_poison_status() {}
+
+    virtual void apply_paralysis() {}
+
+    virtual void apply_slow_status() {}
+
+    virtual void apply_confusion_status() {}
+
+    virtual void apply_movement_ailment(CollisionBody *) {}
+
+    virtual void apply_shock_status() {}
+
+    virtual void clear_harmful_statuses() {}
+
     s32 state; // row of boss4_type3_states
     ModelNodeTables node_tables;
     TBoss4DarkFalz *owner; // relays the packed actions (send_code_25_4)
@@ -219,8 +227,15 @@ LAYOUT_ASSERT(Type3Size, (sizeof(TBoss4Type3) == 0x530));
 struct ModelFadeEntry {
     void *p;
     f32 f;
-
-    void copy_pair(ModelFadeEntry *from);
 };
+
+inline void TBoss4Type3::get_defeat_params(u16 *a, u16 *b, u16 *out) {
+    s32 i;
+    *a = local_attacker_id;
+    *b = attacker_id;
+    for (i = 0; i < 4; i++) {
+        out[i] = get_attack_credit_slot(i);
+    }
+}
 
 #endif

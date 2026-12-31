@@ -213,7 +213,6 @@ s16 send_ethernet_frame(s16 idx, s16 mode, u8 *addr, NetPacket *pkt) {
     EthLink *c;
     EthSocket *e;
     s16 len;
-    s32 (*fn)(s16, u8 *, s16);
     g = &ethernet_state;
 
     if (idx < 0 || idx >= g->nsockets) {
@@ -273,9 +272,8 @@ s16 send_ethernet_frame(s16 idx, s16 mode, u8 *addr, NetPacket *pkt) {
     if (len + 14 < 60) {
         len = 46;
     }
-    fn = g->drivers[e->dev].send;
-    if (fn != NULL) {
-        fn(c->dev, c->frame, len + 14);
+    if (g->drivers[e->dev].send != NULL) {
+        g->drivers[e->dev].send(c->dev, c->frame, len + 14);
     } else {
         clear_message_entry(c->frame);
         return -0x111;
@@ -621,16 +619,14 @@ s16 dix_get_interface_id(s16 idx, u8 *dst) {
     EthLink *p;
     u8 buf[6];
     s16 ret;
-    s16 (*fn)(s16, void *);
 
     tbl = &ethernet_state;
     p = find_link(tbl, idx);
     if (p == NULL) {
         return -0x111;
     }
-    fn = tbl->drivers[p->dev].get_address;
-    if (fn != NULL) {
-        ret = fn(p->dev, buf);
+    if (tbl->drivers[p->dev].get_address != NULL) {
+        ret = tbl->drivers[p->dev].get_address(p->dev, buf);
         if (ret != 6) {
             return -0x111;
         }

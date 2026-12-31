@@ -60,4 +60,8 @@ class TWindowItemTexture;
 
 void update_photon_blast_player_marker(TWindowItemTexture *help, s32 client);
 
+inline s32 TWindowSimpleStatus::get_width() {
+    return this->client_index;
+}
+
 #endif

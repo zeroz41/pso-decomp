@@ -17,7 +17,7 @@
  *   02        TRecvPsoRegistConnect handle_cmd_02 (lobby server greeting; answered with 9E)
  *   03        packet_header         RcvRegist -> TLobby::handle_register_name_result (flags)
  *   04        TPlyRecvLogin         RcvLogin -> TLobby::handle_login_result (flags: error code)
- *   05        packet_header         RcvLogOut -> TLobby::queue_static_object_destruction
+ *   05        packet_header         RcvLogOut -> TLobby::handle_logout
  *   06        TMessageBox           RcvChat -> TWindowCtrl::handle_recv_chat
  *   07 A0 A1  TMenuList<GameListEntry, 64, 1>  RcvDirList -> TLobby::open_ship_block_select_menu
  *   08        TMenuList<GameListEntry, 64, 1>  RcvGameList -> handle_game_list
@@ -38,9 +38,9 @@
  *   6C 6D     TRecvPsoDataLong      RcvPsoDataLong (long game subcommand)
  *   64        TPlyJoinGame          RcvStartGame3 -> TLobby::handle_game_join
  *   65 68     TPlyJoinLobby         RcvBurstGame, RcvBurstLobby -> TLobby::on_game_player_add,
- *                                   TLobby::on_lobby_player_add
+ *                                   on_lobby_player_add
  *   66 69     TRecvExit             RcvExitGame, RcvExitLobby -> TLobby::remove_player,
- *                                   TLobby::retire_lobby_player
+ *                                   retire_lobby_player
  *   67        TPlyJoinLobby         RcvStartLobby2 -> TLobby::handle_lobby_enter
  *   80        TRecvGenerateID       RcvGenerateID -> handle_generate_id
  *   81        TChatMessage          RcvChatMessage -> receive_short_mail
@@ -58,16 +58,16 @@
  *                                   receive_quest_info, show_card_list_message
  *   AB        TRecvQuestStats       handle_cmd_AB -> the lobby's AB handler
  *   AC        packet_header         handle_cmd_AC -> handle_quest_ready (flags 0)
- *   B0        TMessageBox           RcvEmergencyCall -> TLobby::disable_window_flags
- *   B1        TRecvServerTime       RcvServerTime -> TLobby::reset_lobby_state
- *   C0        TRecvChoiceSearchOptions  handle_cmd_C0 -> TLobby::handle_choice_search_options
- *   C4        ChoiceSearchResultList    handle_cmd_C4 -> TLobby::handle_choice_search_results
- *   C5        TRecvChallengeData    handle_cmd_C5 -> TLobby::copy_player_records
+ *   B0        TMessageBox           RcvEmergencyCall -> append_local_client_message
+ *   B1        TRecvServerTime       RcvServerTime -> TLobby::handle_server_time
+ *   C0        TRecvChoiceSearchOptions  handle_cmd_C0 -> handle_choice_search_options
+ *   C4        ChoiceSearchResultList    handle_cmd_C4 -> handle_choice_search_results
+ *   C5        TRecvChallengeData    handle_cmd_C5 -> store_lobby_player_status_records
  *   D1 D4     packet_header         recv_advance_trade_state, recv_trade_result -> apply_trade_items,
  *                                   handle_trade_result (flags)
  *   D3        TTradeList            handle_cmd_D3 -> handle_trade_received_items
  *   D7        packet_header         handle_cmd_D7 (sets lobby_count_value)
- *   D8        TRecvInfoBoard        handle_cmd_D8 -> TLobby::handle_info_board
+ *   D8        TRecvInfoBoard        handle_cmd_D8 -> handle_info_board
  *   DA        packet_header         handle_cmd_DA -> TLobby::set_lobby_event_theme (flags: theme)
  *
  * Sent (TProtocol):

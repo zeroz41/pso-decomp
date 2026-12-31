@@ -14,7 +14,7 @@ struct TexturedQuad {
 struct WindowDrawContext {
     WindowDrawContext();
     ~WindowDrawContext();
-    WindowDrawContext *init_layout(f32 *pos, f32 *size, f32 *scale, u32 flags, f32 depth);
+    WindowDrawContext *init_layout(NJS_POINT2 *pos, NJS_POINT2 *size, f32 *scale, u32 flags, f32 depth);
     static const NJS_POINT2 *get_viewport_offset(s32 i);
     static WindowDrawContext *get_or_create_instance();
     void scale_point_about_pivot(f32 *q);
@@ -28,17 +28,16 @@ struct WindowDrawContext {
     s32 clip_textured_quad(TexturedQuad *quad);
     s32 clip_and_transform_quad(TexturedQuad *quad);
     static void adjust_pos_for_split_screen(NJS_POINT2 *pos, s32 view);
-    static WindowDrawContext *open_singleton(f32 *pos, f32 *size, f32 *scale, f32 depth, u32 flags);
+    static WindowDrawContext *open_singleton(NJS_POINT2 *pos, NJS_POINT2 *size, f32 *scale, f32 depth, u32 flags);
     f32 x;
     f32 y;
     f32 w;
     f32 h;
-    f32 inner_x;
-    f32 inner_y;
+    NJS_POINT2 inner_position;
     f32 inner_w;
     f32 inner_h;
     f32 pivot[2];
-    f32 scale[2];
+    NJS_POINT2 scale;
     s32 open_tick;
     u32 color;
     f32 depth;

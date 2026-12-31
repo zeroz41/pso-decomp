@@ -17,6 +17,7 @@
 #include "pso/player/CapturedTargetList.h"
 #include "pso/effect/item/TItemEffCane.h"
 #include "AngleUnits.h"
+#include "pso/system/scene/TScene.h"
 
 TItemWpnPsychowand::~TItemWpnPsychowand() {}
 

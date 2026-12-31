@@ -1,6 +1,7 @@
 #include "pso/system/TFadeOut.h"
 #include "pso/system/TFadeIn.h"
 #include "pso/ui/frontend/TAdADXlogo.h"
+#include "pso/ui/frontend/TAdSEGAlogo.h"
 #include "pso/ui/frontend/TAdSoniclogo.h"
 
 #include "types.h"

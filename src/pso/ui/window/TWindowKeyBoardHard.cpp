@@ -17,7 +17,7 @@ u8 keyboard_dead_key_layout_masks[4] = { 0x1D, 0x1F, 0x07, 0x00 };
 const u8 *keyboard_accent_base_chars = (const u8 *)"AaEeIiOoUuNnYy";
 
 WindowDescriptor keyboard_hard_window_descriptor = { { 0.0f, 0.0f }, 50030.0f, NULL, 0x823 };
-__declspec(section ".data") u8 keyboard_dead_key_codes[7] = { 0x60, 0xB4, 0x5E, 0x7E, 0xA8, 0xB0, 0xB8 };
+u8 keyboard_dead_key_codes[7] = { 0x60, 0xB4, 0x5E, 0x7E, 0xA8, 0xB0, 0xB8 };
 u8 keyboard_accent_language_masks[7][7] = {
     { 0x07, 0x07, 0x07, 0x07, 0x07, 0x00, 0x00 }, { 0x07, 0x07, 0x07, 0x00, 0x07, 0x00, 0x00 },
     { 0x07, 0x07, 0x07, 0x00, 0x07, 0x00, 0x00 }, { 0x07, 0x07, 0x07, 0x07, 0x07, 0x00, 0x00 },
@@ -41,31 +41,31 @@ u8 keyboard_accent_composed_chars[7][7] = {
 #include "pso/system/KeyboardKey.h"
 
 int TWindowKeyBoardHard::is_input_paused() {
-    return this->input_flags & 0x200;
+    return this->input_flags & INPUT_FLAG_PAUSED;
 }
 
 int TWindowKeyBoardHard::is_uppercase_only() {
-    return (this->input_flags & 0x400) != 0;
+    return (this->input_flags & INPUT_FLAG_UPPERCASE_ONLY) != 0;
 }
 
 int TWindowKeyBoardHard::is_ascii_only() {
-    return (this->input_flags & 0x40) != 0;
+    return (this->input_flags & INPUT_FLAG_ASCII_ONLY) != 0;
 }
 
-void TWindowKeyBoardHard::set_card_window_flag(s32 client_id, s32 value) {
-    set_card_window_flags(client_id, value << 5, -0x21);
+void TWindowKeyBoardHard::save_full_width_alnum_flag(s32 client_id, s32 value) {
+    set_saved_option_bits(client_id, value << 5, ~SAVED_OPTION_KEYBOARD_FULL_WIDTH_ALNUM);
 }
 
-void TWindowKeyBoardHard::clear_card_window_flag(s32 client_id, s32 value) {
-    set_card_window_flags(client_id, value << 4, -0x11);
+void TWindowKeyBoardHard::save_japanese_input_flag(s32 client_id, s32 value) {
+    set_saved_option_bits(client_id, value << 4, ~SAVED_OPTION_KEYBOARD_JAPANESE_INPUT);
 }
 
-void TWindowKeyBoardHard::update_card_window_page_flags(s32 client_id, s32 value) {
-    set_card_window_flags(client_id, value << 6, -0x41);
+void TWindowKeyBoardHard::save_romaji_flag(s32 client_id, s32 value) {
+    set_saved_option_bits(client_id, value << 6, ~SAVED_OPTION_KEYBOARD_ROMAJI);
 }
 
-void TWindowKeyBoardHard::set_bits_shift7(s32 client_id, s32 value) {
-    set_card_window_flags(client_id, value << 7, -0x81);
+void TWindowKeyBoardHard::save_katakana_flag(s32 client_id, s32 value) {
+    set_saved_option_bits(client_id, value << 7, ~SAVED_OPTION_KEYBOARD_KATAKANA);
 }
 
 TWindowKeyBoardHard::TWindowKeyBoardHard(TWindowKeyBoardBase *control)
@@ -90,9 +90,9 @@ void TWindowKeyBoardHard::run_task() {
                 if (current_language == LANGUAGE_JAPANESE) {
                     this->mode_label_timer = 60;
                 }
-                this->input_flags &= ~0x100;
-                m_control->composition_flags &= ~0x40;
-                if (!(this->input_flags & 0x40)) {
+                this->input_flags &= ~INPUT_FLAG_WAITING_FOR_KEY;
+                m_control->composition_flags &= ~TWindowKeyBoardBase::COMPOSITION_FLAG_COMMITS_EACH_CHARACTER;
+                if (!(this->input_flags & INPUT_FLAG_ASCII_ONLY)) {
                     m_control->load_input_mode_options();
                 }
             }
@@ -115,39 +115,34 @@ void TWindowKeyBoardHard::render() {
     }
 }
 
-#pragma push
-#pragma pool_data off
-
 void TWindowKeyBoardHard::draw_status_text(WindowDrawContext *ctx) {
     s32 flags;
     if (m_control != NULL && current_language == LANGUAGE_JAPANESE) {
         f32 inv = -1.0f / ctx->depth;
         NJS_POINT2 pt;
-        pt.x = ctx->inner_x;
-        pt.y = ctx->inner_y;
+        pt.x = ctx->inner_position.x;
+        pt.y = ctx->inner_position.y;
         set_text_draw_params(ctx, 0, 0, inv, 100000.0f);
         flags = m_control->composition_flags;
-        if (!(flags & 1)) {
+        if (!(flags & TWindowKeyBoardBase::COMPOSITION_FLAG_JAPANESE_INPUT)) {
             draw_window_text((f32 *)&pt, "\x94\xBC\x89\x70\x90\x94", -1, 0, 1000000.0f); // 半英数
-        } else if (flags & 2) {
+        } else if (flags & TWindowKeyBoardBase::COMPOSITION_FLAG_FULL_WIDTH_ALNUM) {
             draw_window_text((f32 *)&pt, "\x91\x53\x89\x70\x90\x94", -1, 0, 1000000.0f); // 全英数
-        } else if (flags & 4) {
-            if (flags & 8) {
+        } else if (flags & TWindowKeyBoardBase::COMPOSITION_FLAG_ROMAJI) {
+            if (flags & TWindowKeyBoardBase::COMPOSITION_FLAG_KATAKANA) {
                 // 全ローマカナ
                 draw_window_text((f32 *)&pt, "\x91\x53\x83\x8D\x81\x5B\x83\x7D\x83\x4A\x83\x69", -1, 0, 1000000.0f);
             } else {
                 // 全ローマかな
                 draw_window_text((f32 *)&pt, "\x91\x53\x83\x8D\x81\x5B\x83\x7D\x82\xA9\x82\xC8", -1, 0, 1000000.0f);
             }
-        } else if (flags & 8) {
+        } else if (flags & TWindowKeyBoardBase::COMPOSITION_FLAG_KATAKANA) {
             draw_window_text((f32 *)&pt, "\x91\x53\x83\x4A\x83\x69", -1, 0, 1000000.0f); // 全カナ
         } else {
             draw_window_text((f32 *)&pt, "\x91\x53\x82\xA9\x82\xC8", -1, 0, 1000000.0f); // 全かな
         }
     }
 }
-
-#pragma pop
 
 void TWindowKeyBoardHard::release_keyboard() {
     if (m_control != NULL) {
@@ -157,7 +152,7 @@ void TWindowKeyBoardHard::release_keyboard() {
 
 void TWindowKeyBoardHard::set_ascii_only() {
     if (m_control != NULL) {
-        input_flags |= 0x40;
+        input_flags |= INPUT_FLAG_ASCII_ONLY;
         m_control->set_ascii_only();
         switch (current_language) {
         case LANGUAGE_JAPANESE:
@@ -174,7 +169,7 @@ void TWindowKeyBoardHard::set_ascii_only() {
 
 void TWindowKeyBoardHard::set_uppercase_only() {
     if (m_control != NULL) {
-        input_flags |= 0x400;
+        input_flags |= INPUT_FLAG_UPPERCASE_ONLY;
         m_control->set_uppercase_only();
         set_ascii_only();
     }
@@ -182,7 +177,7 @@ void TWindowKeyBoardHard::set_uppercase_only() {
 
 void TWindowKeyBoardHard::set_alnum_only() {
     if (m_control != NULL) {
-        input_flags |= 0x800;
+        input_flags |= INPUT_FLAG_ALNUM_ONLY;
         m_control->set_alnum_only();
         set_ascii_only();
     }
@@ -190,7 +185,7 @@ void TWindowKeyBoardHard::set_alnum_only() {
 
 void TWindowKeyBoardHard::set_digits_only() {
     if (m_control != NULL) {
-        input_flags |= 0x1000;
+        input_flags |= INPUT_FLAG_DIGITS_ONLY;
         m_control->set_digits_only();
         set_ascii_only();
     }
@@ -200,57 +195,58 @@ void TWindowKeyBoardHard::update_modifier_flags() {
     if (hardware_keyboard_state.get_layout() != KEYBOARD_LAYOUT_JP) {
         if (hardware_keyboard_state.is_key_pressed(KEYBOARD_KEY_LEFT_CONTROL) ||
             hardware_keyboard_state.is_key_pressed(KEYBOARD_KEY_MENU)) {
-            input_flags |= 2;
+            input_flags |= INPUT_FLAG_CONTROL_HELD;
         } else {
-            input_flags &= ~0x2;
+            input_flags &= ~INPUT_FLAG_CONTROL_HELD;
         }
     }
     if (hardware_keyboard_state.is_control_held()) {
-        input_flags |= 2;
+        input_flags |= INPUT_FLAG_CONTROL_HELD;
     } else {
-        input_flags &= ~0x2;
+        input_flags &= ~INPUT_FLAG_CONTROL_HELD;
     }
     if (hardware_keyboard_state.is_alt_held()) {
-        input_flags |= 4;
+        input_flags |= INPUT_FLAG_ALT_HELD;
     } else {
-        input_flags &= ~0x4;
+        input_flags &= ~INPUT_FLAG_ALT_HELD;
     }
     if (hardware_keyboard_state.is_menu_key_held()) {
-        input_flags |= 8;
+        input_flags |= INPUT_FLAG_MENU_KEY_HELD;
     } else {
-        input_flags &= ~0x8;
+        input_flags &= ~INPUT_FLAG_MENU_KEY_HELD;
     }
     if ((hardware_keyboard_state.get_layout() == KEYBOARD_LAYOUT_FR) ||
         (hardware_keyboard_state.get_layout() == KEYBOARD_LAYOUT_DE)) {
-        input_flags |= 1;
+        input_flags |= INPUT_FLAG_FR_DE_LAYOUT;
     } else {
-        input_flags &= ~0x1;
+        input_flags &= ~INPUT_FLAG_FR_DE_LAYOUT;
     }
     if (hardware_keyboard_state.is_key_pressed(KEYBOARD_KEY_LEFT_SHIFT) ||
         hardware_keyboard_state.is_key_pressed(KEYBOARD_KEY_RIGHT_SHIFT)) {
-        input_flags |= 0x80;
+        input_flags |= INPUT_FLAG_SHIFT_HELD;
     } else {
-        input_flags &= ~0x80;
+        input_flags &= ~INPUT_FLAG_SHIFT_HELD;
     }
-    if ((input_flags & 0x80) && (input_flags & 1)) {
-        input_flags &= ~0x10;
+    if ((input_flags & INPUT_FLAG_SHIFT_HELD) && (input_flags & INPUT_FLAG_FR_DE_LAYOUT)) {
+        input_flags &= ~INPUT_FLAG_CAPS_LOCK;
     }
-    if (((input_flags & 0x80) && !(input_flags & 0x10)) || ((input_flags & 0x10) && !(input_flags & 0x80))) {
-        input_flags |= 0x20;
+    if (((input_flags & INPUT_FLAG_SHIFT_HELD) && !(input_flags & INPUT_FLAG_CAPS_LOCK)) ||
+        ((input_flags & INPUT_FLAG_CAPS_LOCK) && !(input_flags & INPUT_FLAG_SHIFT_HELD))) {
+        input_flags |= INPUT_FLAG_UPPERCASE;
     } else {
-        input_flags &= ~0x20;
+        input_flags &= ~INPUT_FLAG_UPPERCASE;
     }
-    if (input_flags & 0x80) {
-        m_control->composition_flags |= 0x20;
+    if (input_flags & INPUT_FLAG_SHIFT_HELD) {
+        m_control->composition_flags |= TWindowKeyBoardBase::COMPOSITION_FLAG_SHIFT_HELD;
         return;
     }
-    m_control->composition_flags &= ~0x20;
+    m_control->composition_flags &= ~TWindowKeyBoardBase::COMPOSITION_FLAG_SHIFT_HELD;
 }
 
 void TWindowKeyBoardHard::process_all_key_states() {
     s32 i;
     s32 n;
-    if (!(input_flags & 2)) {
+    if (!(input_flags & INPUT_FLAG_CONTROL_HELD)) {
         n = hardware_keyboard_state.get_pending_count();
         for (i = 0; i < n; i++) {
             process_key_input(hardware_keyboard_state.get_pending_key(i));
@@ -345,54 +341,56 @@ s32 TWindowKeyBoardHard::handle_control_key(u8 key) {
     switch (key) {
     case 30:
         t = input_flags;
-        if (t & 1) {
-            input_flags = t | 0x10;
-        } else if (busy != 0 || (t & 0x80)) {
-            input_flags = (t & ~0x10) | ~((t & 0x10) | 0xFFFF0000 | 0xFFEF);
+        if (t & INPUT_FLAG_FR_DE_LAYOUT) {
+            input_flags = t | INPUT_FLAG_CAPS_LOCK;
+        } else if (busy != 0 || (t & INPUT_FLAG_SHIFT_HELD)) {
+            input_flags = (t & ~INPUT_FLAG_CAPS_LOCK) | ~((t & INPUT_FLAG_CAPS_LOCK) | ~INPUT_FLAG_CAPS_LOCK);
         } else {
-            m_control->composition_flags |= 2;
-            set_card_window_flag(client_index, 1);
+            m_control->composition_flags |= TWindowKeyBoardBase::COMPOSITION_FLAG_FULL_WIDTH_ALNUM;
+            save_full_width_alnum_flag(client_index, 1);
         }
         break;
     case 26:
         if (busy == 0 && !is_ascii_only()) {
             w = m_control;
             t = w->composition_flags;
-            if (t & 1) {
-                w->composition_flags = t & ~1;
-                clear_card_window_flag(client_index, 0);
+            if (t & TWindowKeyBoardBase::COMPOSITION_FLAG_JAPANESE_INPUT) {
+                w->composition_flags = t & ~TWindowKeyBoardBase::COMPOSITION_FLAG_JAPANESE_INPUT;
+                save_japanese_input_flag(client_index, 0);
                 m_control->init();
             } else {
-                w->composition_flags = t | 1;
-                clear_card_window_flag(client_index, 1);
+                w->composition_flags = t | TWindowKeyBoardBase::COMPOSITION_FLAG_JAPANESE_INPUT;
+                save_japanese_input_flag(client_index, 1);
             }
         }
         break;
     case 27:
         if (!is_ascii_only()) {
             t = input_flags;
-            if ((t & 0x84) != 0x84) {
+            if ((t & (INPUT_FLAG_ALT_HELD | INPUT_FLAG_SHIFT_HELD)) != (INPUT_FLAG_ALT_HELD | INPUT_FLAG_SHIFT_HELD)) {
                 u32 u;
                 w = m_control;
                 u = w->composition_flags;
-                if (u & 2) {
-                    w->composition_flags = u & ~2;
-                    set_card_window_flag(client_index, 0);
-                } else if (t & 4) {
-                    w->composition_flags = (u & ~4) | ~((u & 4) | 0xFFFF0000 | 0xFFFB);
-                    if (m_control->composition_flags & 4) {
-                        update_card_window_page_flags(client_index, 1);
+                if (u & TWindowKeyBoardBase::COMPOSITION_FLAG_FULL_WIDTH_ALNUM) {
+                    w->composition_flags = u & ~TWindowKeyBoardBase::COMPOSITION_FLAG_FULL_WIDTH_ALNUM;
+                    save_full_width_alnum_flag(client_index, 0);
+                } else if (t & INPUT_FLAG_ALT_HELD) {
+                    w->composition_flags = (u & ~TWindowKeyBoardBase::COMPOSITION_FLAG_ROMAJI) |
+                                           ~((u & TWindowKeyBoardBase::COMPOSITION_FLAG_ROMAJI) |
+                                             ~TWindowKeyBoardBase::COMPOSITION_FLAG_ROMAJI);
+                    if (m_control->composition_flags & TWindowKeyBoardBase::COMPOSITION_FLAG_ROMAJI) {
+                        save_romaji_flag(client_index, 1);
                     } else {
-                        update_card_window_page_flags(client_index, 0);
+                        save_romaji_flag(client_index, 0);
                     }
                     break;
                 }
-                if (input_flags & 0x80) {
-                    m_control->composition_flags |= 8;
-                    set_bits_shift7(client_index, 1);
+                if (input_flags & INPUT_FLAG_SHIFT_HELD) {
+                    m_control->composition_flags |= TWindowKeyBoardBase::COMPOSITION_FLAG_KATAKANA;
+                    save_katakana_flag(client_index, 1);
                 } else {
-                    m_control->composition_flags &= ~8;
-                    set_bits_shift7(client_index, 0);
+                    m_control->composition_flags &= ~TWindowKeyBoardBase::COMPOSITION_FLAG_KATAKANA;
+                    save_katakana_flag(client_index, 0);
                 }
             }
         }
@@ -459,7 +457,7 @@ u8 TWindowKeyBoardHard::apply_accent(u8 key) {
 }
 
 s32 TWindowKeyBoardHard::get_accent_layout() {
-    if (input_flags & 0x40) {
+    if (input_flags & INPUT_FLAG_ASCII_ONLY) {
         return 3;
     }
     switch ((s32)hardware_keyboard_state.get_layout()) {
@@ -475,7 +473,7 @@ s32 TWindowKeyBoardHard::get_accent_layout() {
 }
 
 s32 TWindowKeyBoardHard::get_accent_language() {
-    if (input_flags & 0x40) {
+    if (input_flags & INPUT_FLAG_ASCII_ONLY) {
         return 3;
     }
     switch (current_language) {
@@ -498,17 +496,18 @@ s32 TWindowKeyBoardHard::translate_key_char(u8 key, u16 *out_char) {
     u16 c;
 
     f = input_flags;
-    if (f & 1) {
-        shift = f & 0x20;
+    if (f & INPUT_FLAG_FR_DE_LAYOUT) {
+        shift = f & INPUT_FLAG_UPPERCASE;
     } else if (is_printable_key(key)) {
-        shift = input_flags & 0x20;
+        shift = input_flags & INPUT_FLAG_UPPERCASE;
     } else {
-        shift = input_flags & 0x80;
+        shift = input_flags & INPUT_FLAG_SHIFT_HELD;
     }
-    if (!(m_control->composition_flags & 1) || hardware_keyboard_state.get_layout() != KEYBOARD_LAYOUT_JP) {
+    if (!(m_control->composition_flags & TWindowKeyBoardBase::COMPOSITION_FLAG_JAPANESE_INPUT) ||
+        hardware_keyboard_state.get_layout() != KEYBOARD_LAYOUT_JP) {
         switch (hardware_keyboard_state.get_layout()) {
         case KEYBOARD_LAYOUT_JP:
-            if ((input_flags & 4) && current_language == LANGUAGE_JAPANESE) {
+            if ((input_flags & INPUT_FLAG_ALT_HELD) && current_language == LANGUAGE_JAPANESE) {
                 *out_char = keyboard_jp_symbol_map[key];
             } else if (shift != 0) {
                 *out_char = keyboard_jp_shifted_map[key];
@@ -517,7 +516,7 @@ s32 TWindowKeyBoardHard::translate_key_char(u8 key, u16 *out_char) {
             }
             break;
         case KEYBOARD_LAYOUT_FR:
-            if (input_flags & 8) {
+            if (input_flags & INPUT_FLAG_MENU_KEY_HELD) {
                 *out_char = keyboard_fr_alternate_map[key];
             } else if (shift != 0) {
                 *out_char = keyboard_fr_shifted_map[key];
@@ -526,7 +525,7 @@ s32 TWindowKeyBoardHard::translate_key_char(u8 key, u16 *out_char) {
             }
             break;
         case KEYBOARD_LAYOUT_ES:
-            if (input_flags & 8) {
+            if (input_flags & INPUT_FLAG_MENU_KEY_HELD) {
                 *out_char = keyboard_es_alternate_map[key];
             } else if (shift != 0) {
                 *out_char = keyboard_es_shifted_map[key];
@@ -535,7 +534,7 @@ s32 TWindowKeyBoardHard::translate_key_char(u8 key, u16 *out_char) {
             }
             break;
         case KEYBOARD_LAYOUT_DE:
-            if (input_flags & 8) {
+            if (input_flags & INPUT_FLAG_MENU_KEY_HELD) {
                 *out_char = keyboard_de_alternate_map[key];
             } else if (shift != 0) {
                 *out_char = keyboard_de_shifted_map[key];
@@ -551,13 +550,13 @@ s32 TWindowKeyBoardHard::translate_key_char(u8 key, u16 *out_char) {
             }
             break;
         }
-        if (m_control->composition_flags & 1) {
-            return (input_flags & 0x80) ? 2 : 0;
+        if (m_control->composition_flags & TWindowKeyBoardBase::COMPOSITION_FLAG_JAPANESE_INPUT) {
+            return (input_flags & INPUT_FLAG_SHIFT_HELD) ? 2 : 0;
         }
         return 1;
     }
-    if (m_control->composition_flags & 2) {
-        if (input_flags & 4) {
+    if (m_control->composition_flags & TWindowKeyBoardBase::COMPOSITION_FLAG_FULL_WIDTH_ALNUM) {
+        if (input_flags & INPUT_FLAG_ALT_HELD) {
             *out_char = keyboard_jp_symbol_map[key];
         } else if (shift != 0) {
             *out_char = keyboard_jp_fullwidth_shifted_map[key];
@@ -566,18 +565,18 @@ s32 TWindowKeyBoardHard::translate_key_char(u8 key, u16 *out_char) {
         }
         return 1;
     }
-    if (m_control->composition_flags & 4) {
+    if (m_control->composition_flags & TWindowKeyBoardBase::COMPOSITION_FLAG_ROMAJI) {
         if (is_printable_key(key)) {
-            if (input_flags & 4) {
+            if (input_flags & INPUT_FLAG_ALT_HELD) {
                 *out_char = keyboard_jp_symbol_map[key];
             } else if (shift != 0) {
                 *out_char = keyboard_jp_shifted_map[key];
             } else {
                 *out_char = keyboard_jp_unshifted_map[key];
             }
-            return (input_flags & 0x80) ? 2 : 0;
+            return (input_flags & INPUT_FLAG_SHIFT_HELD) ? 2 : 0;
         }
-        if (input_flags & 4) {
+        if (input_flags & INPUT_FLAG_ALT_HELD) {
             *out_char = keyboard_jp_symbol_map[key];
         } else if (shift != 0) {
             *out_char = keyboard_jp_fullwidth_shifted_map[key];
@@ -587,7 +586,7 @@ s32 TWindowKeyBoardHard::translate_key_char(u8 key, u16 *out_char) {
         return 1;
     }
     *out_char = lookup_key_char(key);
-    if (!(m_control->composition_flags & 8)) {
+    if (!(m_control->composition_flags & TWindowKeyBoardBase::COMPOSITION_FLAG_KATAKANA)) {
         return 1;
     }
     c = *out_char;
@@ -605,7 +604,7 @@ s32 TWindowKeyBoardHard::translate_key_char(u8 key, u16 *out_char) {
 }
 
 u16 TWindowKeyBoardHard::lookup_key_char(u8 key) {
-    if (input_flags & 0x80) {
+    if (input_flags & INPUT_FLAG_SHIFT_HELD) {
         return keyboard_kana_shifted_map[key];
     }
     return keyboard_kana_unshifted_map[key];
@@ -650,5 +649,5 @@ s32 TWindowKeyBoardHard::is_printable_key(u8 key) {
 
 void TWindowKeyBoardHard::reset_status_text() {
     mode_label_timer = 0;
-    input_flags |= 0x100;
+    input_flags |= INPUT_FLAG_WAITING_FOR_KEY;
 }

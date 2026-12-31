@@ -20,9 +20,9 @@ calls) in the source lines from the end of the previous function in that file to
 function's closing brace. A call to a function-like macro of that file counts the marks in
 the macro's body, and a call to an inline defined in a directly included "..." header
 counts that inline's marks. A function in a later .text section (a weak inline copy) is
-found by name, and so is a function of an object built without line info (the C library's
-math): there a mark inside a counted loop counts as many times as CW can unroll the loop. A static
-initialiser counts the lines no function owns. Asm functions (the original's instructions)
+found by name (in the unit or any header it reaches), and so is a function of an object built
+without line info (the C library's math): there a mark inside a counted loop counts as many
+times as CW can unroll the loop. A static initialiser counts the lines no function owns. Asm functions (the original's instructions)
 are counted apart. A function with fewer marks than fused instructions is SHORT: spell its
 fused operations (see include/fused.h).
 """
@@ -158,17 +158,18 @@ def source_lines(path: Path) -> list[str]:
     return path.read_text(encoding="utf-8", errors="replace").splitlines()
 
 
-def text_symbols(obj: Path) -> dict[int, set[str]]:
-    """{n: names of the symbols defined in the object's n-th .text section (1-based)}, from `readelf -sSW`."""
+def text_symbols(obj: Path) -> dict[int, dict[str, tuple[int, int]]]:
+    """{n: {name: (offset, size)} of the symbols defined in the object's n-th .text section (1-based)}, from
+    `readelf -sSW`."""
     out = tool_output([READELF, "-sSW", obj])
     texts = [int(m[1]) for m in re.finditer(r"^\s*\[\s*(\d+)\]\s+\.text\s", out, re.M)]
-    by_index: dict[int, set[str]] = {}
-    for m in re.finditer(r"^\s*\d+:\s+[0-9a-f]+\s+\d+\s+\w+\s+\w+\s+\w+\s+(\d+)\s+(\S+)$", out, re.M):
-        by_index.setdefault(int(m[1]), set()).add(m[2])
-    return {n: by_index.get(index, set()) for n, index in enumerate(texts, 1)}
+    by_index: dict[int, dict[str, tuple[int, int]]] = {}
+    for m in re.finditer(r"^\s*\d+:\s+([0-9a-f]+)\s+(\d+)\s+\w+\s+\w+\s+\w+\s+(\d+)\s+(\S+)$", out, re.M):
+        by_index.setdefault(int(m[3]), {})[m[4]] = (int(m[1], 16), int(m[2]))
+    return {n: by_index.get(index, {}) for n, index in enumerate(texts, 1)}
 
 
-def functions(objdump: str, symbols: dict[int, set[str]]) -> dict[tuple[str, str | None], list[int]]:
+def functions(objdump: str, symbols: dict[int, dict[str, tuple[int, int]]]) -> dict[tuple[str, str | None], list[int]]:
     """{(function, source file): [fused instructions, first line, last line]} from `objdump -dl`."""
     funcs: dict[tuple[str, str | None], list[int]] = {}
     fn, where, texts = None, None, 0
@@ -195,8 +196,14 @@ def functions(objdump: str, symbols: dict[int, set[str]]) -> dict[tuple[str, str
             entry = funcs.setdefault((fn, where[0]), [0, where[1], where[1]])
             entry[1], entry[2] = min(entry[1], where[1]), max(entry[2], where[1])
             continue
-        if re.match(r"^\s+[0-9a-f]+:\s", line) and FUSED.match(line.split(":", 1)[1].strip() + " "):
-            funcs.setdefault((fn, where[0] if where else None), [0, 0, 0])[0] += 1
+        m = re.match(r"^\s+([0-9a-f]+):\s", line)
+        if m and FUSED.match(line.split(":", 1)[1].strip() + " "):
+            # where a later .text section holds several functions, objdump may have given the start of one
+            # another section's label: the symbol table says whose instruction this is
+            at = int(m[1], 16)
+            owner = fn if texts < 2 else next(
+                (name for name, (start, size) in symbols.get(texts, {}).items() if start <= at < start + size), fn)
+            funcs.setdefault((owner, where[0] if where else None), [0, 0, 0])[0] += 1
     return funcs
 
 
@@ -261,6 +268,19 @@ def included_headers(src: Path) -> tuple[Path, ...]:
 
 
 @functools.cache
+def reachable_headers(src: Path) -> tuple[Path, ...]:
+    """The headers src includes directly or through another header ("..." includes)."""
+    out: list[Path] = []
+    todo = [src]
+    while todo:
+        for header in included_headers(todo.pop()):
+            if header not in out:
+                out.append(header)
+                todo.append(header)
+    return tuple(out)
+
+
+@functools.cache
 def header_inlines(src: Path) -> dict[str, int]:
     """{name: marks} for the marked functions defined in the headers src includes directly."""
     out: dict[str, int] = {}
@@ -312,13 +332,12 @@ def loop_bodies(text: str) -> list[tuple[int, int]]:
 
 
 def named_marks(unit: Path, fn: str) -> int | None:
-    """Marks for a function found by name in its unit or a directly included header: its body's marks plus, for
+    """Marks for a function found by name in its unit or a header it reaches: its body's marks plus, for
     each call in it to a marked function of the unit or its directly included headers (inlined), that function's
-    marks. A mark inside a
-    counted loop counts UNROLL times, because CW unrolls those (k_rem_pio2.c's 6 marks are 24 fused instructions);
+    marks. A mark inside a counted loop counts UNROLL times, because CW unrolls those (k_rem_pio2.c's 6 marks are 24 fused instructions);
     that makes the count an upper bound, so a missing mark beside a marked loop can go unseen.
     None for an asm function, whose instructions are the original's."""
-    texts = [t for path in (unit, *included_headers(unit)) for t in bodies(path).get(base_name(fn), [])]
+    texts = [t for path in (unit, *reachable_headers(unit)) for t in bodies(path).get(base_name(fn), [])]
     if ASM in texts:
         return None
     callees = {**header_inlines(unit), **definitions(unit), **macros(unit)[0]}

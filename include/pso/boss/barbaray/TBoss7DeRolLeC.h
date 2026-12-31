@@ -380,6 +380,8 @@ struct TBoss7DeRolLeC : public TObjEneDD_ST {
     void restore_joint_polygons();
     void calc_joint_positions();
     s16 find_free_crawfish_slot();
+    // Spawns a crawfish in child slot `slot` unless one with that entity id is
+    // already alive.
     void spawn_crawfish_child(s16 slot, const Vec *position, Angle3 *angle, s32 flags);
     void try_spawn_pattern_crawfish(s32 variant, s32 index);
     void handle_intro_camera_state(u32 event);
@@ -457,7 +459,6 @@ struct TBoss7DeRolLeC : public TObjEneDD_ST {
     static void run_exit_callbacks();
     static TObjEnemy *create(EnemyPlacement *set_data);
     static const char *class_name;
-    static const char class_name_string[];
 };
 
 LAYOUT_ASSERT(TBoss7DeRolLeCCollisionBody, offsetof(TBoss7DeRolLeC, collision_body) == 0x3C0);
@@ -488,12 +489,6 @@ NJS_MOTION *get_boss7_motion(s32 kind);
 struct Boss7ActionStep {
     s32 action;
     s32 param;
-};
-
-// Spawns a crawfish in child slot `slot` unless one with that entity id is
-// already alive.
-struct CrawfishSlotOffset {
-    s16 value;
 };
 
 #endif

@@ -21,8 +21,12 @@
 const char *TeneFakeTecThunderEff::class_name = "TeneFakeTecThunderEff";
 // The bolt's textures (set up by init_fake_tec_texlist) and the texture
 // render draws with.
-__declspec(section ".data") NJS_TEXLIST fake_tec_texlist;
+NJS_TEXLIST fake_tec_texlist;
 u32 fake_tec_texture;
+
+void reset_effect_count() {
+    fake_tec_texture = 0;
+}
 
 TeneFakeTecThunderEff::TeneFakeTecThunderEff(TObject *parent, Vec *from, Vec *to, s32 point_count) : TObject(parent) {
     m_name = class_name;

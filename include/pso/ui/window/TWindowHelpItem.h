@@ -7,6 +7,7 @@ struct NJS_POINT2;
 #include "pso/item/TItemData.h"
 #include "pso/item/WeaponAttribute.h"
 #include "pso/ui/window/WindowLayoutRecord.h"
+#include "pso/ui/window/HelpText.h"
 #include <stddef.h>
 
 struct PageIndicator;
@@ -92,15 +93,6 @@ struct HelpItemDescriptionLayout {
     TextLayoutRecord text;
 };
 
-// The attribute area names show_weapon_attributes labels the first four rows with
-// ("Hit" is the fifth).
-extern const char native_attribute_label[];
-extern const char abeast_attribute_label[];
-extern const char machine_attribute_label[];
-extern const char dark_attribute_label[];
-
-const char *get_help_text_string(s32 id);
-
 struct TWindowHelpItem : public TWindowBase {
     static const char *class_name;
     static HelpItemDescriptionLayout description_text_layout;
@@ -165,7 +157,12 @@ struct TWindowHelpItem : public TWindowBase {
     void dispatch_item_help();
     void set_displayed_item_colored(TItemData *item);
     void set_displayed_item_by_id(s32 id);
-    void set_scale(f32 x, f32 y);
+
+    void set_scale(f32 x, f32 y) {
+        scale_x = x;
+        scale_y = y;
+    }
+
     void set_displayed_item_data(TItemData *item, s32 id);
     void set_items_and_refresh(TItemData *item, s32 id);
     void update_cursor_selection();
@@ -180,4 +177,28 @@ LAYOUT_ASSERT(HelpItem_name_offset, offsetof(TWindowHelpItem, m_name) == 0);
 LAYOUT_ASSERT(HelpItem_active_item_offset, offsetof(TWindowHelpItem, active_item) == 0x68);
 LAYOUT_ASSERT(HelpItem_page_offset, offsetof(TWindowHelpItem, page_indicator) == 0x64);
 LAYOUT_ASSERT(HelpItem_callback_offset, offsetof(TWindowHelpItem, m_callback) == 0xB0);
+
+inline void TWindowHelpItem::unlock_page_flip() {
+    u8 flags = this->help_flags;
+    if (flags & 2) {
+        this->help_flags = flags & ~0x4;
+    }
+}
+
+inline void TWindowHelpItem::lock_page_flip() {
+    this->help_flags |= 0x4;
+}
+
+inline void TWindowHelpItem::disable_help_toggle() {
+    help_flags |= 8;
+}
+
+inline void TWindowHelpItem::enable_help_toggle() {
+    help_flags &= ~8;
+}
+
+inline TItemData *TWindowHelpItem::get_mag_state() {
+    return active_item;
+}
+
 #endif

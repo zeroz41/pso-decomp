@@ -26,6 +26,7 @@
 #include "pso/ui/window/WindowLayoutRecord.h"
 #include "pso/network/client_id.h"
 #include "pso/ui/window/TWindowItemIconLine.h"
+#include "pso/ui/window/TextBuilder.h"
 
 const char *TWindowShortCut::class_name = "TWindowShortCut";
 
@@ -125,7 +126,7 @@ void TWindowShortCut::show_shortcut(s32 index, s32 *shortcut) {
     kind_label->set_text_entry_string(TWindowSubStatusDisp::get_message_10(TEXT_MENU_CATEGORY), 0);
     kind_name->set_text_entry_string(
         TWindowSubStatusDisp::get_message_10((TEXT_MENU_SHORTCUT_KIND_KEYBOARD - 1) + kind), 0);
-    s32 kind_sprite = shortcut_kind_sprites[kind - 1];
+    u8 kind_sprite = shortcut_kind_sprites[kind - 1];
     const NJS_POINT2 *kind_origin = get_entry_ptr(kind_sprite);
     kind_icon->set_sprite_uv_from_pixels(kind_origin->x, kind_origin->y);
 
@@ -152,8 +153,7 @@ void TWindowShortCut::show_shortcut(s32 index, s32 *shortcut) {
     }
     case CHAT_SHORTCUT_KIND_WORD_SELECT: {
         char *buffer = get_shared_text_buffer();
-        u16 player = (u16)local_client_id;
-        TWindowDD::format_message(reinterpret_cast<WordSelectMessage *>(shortcut + 1), buffer, player);
+        TWindowDD::format_message(reinterpret_cast<WordSelectMessage *>(shortcut + 1), buffer, (u16)local_client_id);
         preview->set_text_entry_string(get_shared_text_buffer(), 0);
         measure_message_text_width_default(preview);
         preview->flags |= 2;
@@ -169,15 +169,13 @@ void TWindowShortCut::show_shortcut(s32 index, s32 *shortcut) {
     case CHAT_SHORTCUT_KIND_SYMBOL_CHAT: {
         SymbolChatPreset *preset = TWindowChat::open_symbol_chat(shortcut + 1);
         preview->set_text_entry_string(preset->get_symbol_chat_data(), 0);
-        f32 height;
         f32 width = 203.0f;
-        height = 78.0f;
+        f32 height = 78.0f;
         size.x = width;
-        position.x = __fnmsubs(0.5f, width, position.x);
         size.y = height;
+        position.x = __fnmsubs(0.5f, width, position.x);
         position.y = __fnmsubs(0.5f, height, position.y);
-        TWindowChatSymbol *symbol = new TWindowChatSymbol(&position, &size);
-        symbol_preview = symbol;
+        symbol_preview = new TWindowChatSymbol(&position, &size);
         symbol_preview->set_selection(preset);
         symbol_preview->set_depth(50060.0f);
         break;

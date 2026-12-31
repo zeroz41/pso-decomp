@@ -10,7 +10,7 @@ struct KeyboardTextBuffer {
     u32 cursor;
     u32 width;
     u32 line_pixels;
-    s32 length;
+    u32 length;
     u32 capacity;
 
     KeyboardTextBuffer();

@@ -3,7 +3,6 @@
 #include "pso/system/ResourceFile.h"
 #include "pso/system/Difficulty.h"
 #include "pso/system/ControllerInputState.h"
-#define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/ui/window/WindowMenuFactory.h"
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/network/client_id.h"
@@ -57,260 +56,149 @@
 #include "pso/system/TFadeCtrl.h"
 #include "pso/map/Episode.h"
 
-extern const char area_dialogue_file_city_off_j[] = "map_city_off_j.bin";
-extern const char area_dialogue_file_city_on_j[] = "map_city_on_j.bin";
-extern const char area_dialogue_file_forest_j[] = "map_forest_j.bin";
-extern const char area_dialogue_file_cave_j[] = "map_cave_j.bin";
-extern const char area_dialogue_file_machine_j[] = "map_machine_j.bin";
-extern const char area_dialogue_file_ancient_j[] = "map_ancient_j.bin";
-extern const char area_dialogue_file_labo_off_j[] = "map_labo_off_j.bin";
-extern const char area_dialogue_file_labo_on_j[] = "map_labo_on_j.bin";
-extern const char area_dialogue_file_ruin_j[] = "map_ruin_j.bin";
-extern const char area_dialogue_file_space_j[] = "map_space_j.bin";
-extern const char area_dialogue_file_jungle_j[] = "map_jungle_j.bin";
-extern const char area_dialogue_file_seabed_j[] = "map_seabed_j.bin";
-extern const char area_dialogue_file_city_off_e[] = "map_city_off_e.bin";
-extern const char area_dialogue_file_city_on_e[] = "map_city_on_e.bin";
-extern const char area_dialogue_file_forest_e[] = "map_forest_e.bin";
-extern const char area_dialogue_file_cave_e[] = "map_cave_e.bin";
-extern const char area_dialogue_file_machine_e[] = "map_machine_e.bin";
-extern const char area_dialogue_file_ancient_e[] = "map_ancient_e.bin";
-extern const char area_dialogue_file_labo_off_e[] = "map_labo_off_e.bin";
-extern const char area_dialogue_file_labo_on_e[] = "map_labo_on_e.bin";
-extern const char area_dialogue_file_ruin_e[] = "map_ruin_e.bin";
-extern const char area_dialogue_file_space_e[] = "map_space_e.bin";
-extern const char area_dialogue_file_jungle_e[] = "map_jungle_e.bin";
-extern const char area_dialogue_file_seabed_e[] = "map_seabed_e.bin";
-extern const char area_dialogue_file_city_off_g[] = "map_city_off_g.bin";
-extern const char area_dialogue_file_city_on_g[] = "map_city_on_g.bin";
-extern const char area_dialogue_file_forest_g[] = "map_forest_g.bin";
-extern const char area_dialogue_file_cave_g[] = "map_cave_g.bin";
-extern const char area_dialogue_file_machine_g[] = "map_machine_g.bin";
-extern const char area_dialogue_file_ancient_g[] = "map_ancient_g.bin";
-extern const char area_dialogue_file_labo_off_g[] = "map_labo_off_g.bin";
-extern const char area_dialogue_file_labo_on_g[] = "map_labo_on_g.bin";
-extern const char area_dialogue_file_ruin_g[] = "map_ruin_g.bin";
-extern const char area_dialogue_file_space_g[] = "map_space_g.bin";
-extern const char area_dialogue_file_jungle_g[] = "map_jungle_g.bin";
-extern const char area_dialogue_file_seabed_g[] = "map_seabed_g.bin";
-extern const char area_dialogue_file_city_off_f[] = "map_city_off_f.bin";
-extern const char area_dialogue_file_city_on_f[] = "map_city_on_f.bin";
-extern const char area_dialogue_file_forest_f[] = "map_forest_f.bin";
-extern const char area_dialogue_file_cave_f[] = "map_cave_f.bin";
-extern const char area_dialogue_file_machine_f[] = "map_machine_f.bin";
-extern const char area_dialogue_file_ancient_f[] = "map_ancient_f.bin";
-extern const char area_dialogue_file_labo_off_f[] = "map_labo_off_f.bin";
-extern const char area_dialogue_file_labo_on_f[] = "map_labo_on_f.bin";
-extern const char area_dialogue_file_ruin_f[] = "map_ruin_f.bin";
-extern const char area_dialogue_file_space_f[] = "map_space_f.bin";
-extern const char area_dialogue_file_jungle_f[] = "map_jungle_f.bin";
-extern const char area_dialogue_file_seabed_f[] = "map_seabed_f.bin";
-extern const char area_dialogue_file_city_off_s[] = "map_city_off_s.bin";
-extern const char area_dialogue_file_city_on_s[] = "map_city_on_s.bin";
-extern const char area_dialogue_file_forest_s[] = "map_forest_s.bin";
-extern const char area_dialogue_file_cave_s[] = "map_cave_s.bin";
-extern const char area_dialogue_file_machine_s[] = "map_machine_s.bin";
-extern const char area_dialogue_file_ancient_s[] = "map_ancient_s.bin";
-extern const char area_dialogue_file_labo_off_s[] = "map_labo_off_s.bin";
-extern const char area_dialogue_file_labo_on_s[] = "map_labo_on_s.bin";
-extern const char area_dialogue_file_ruin_s[] = "map_ruin_s.bin";
-extern const char area_dialogue_file_space_s[] = "map_space_s.bin";
-extern const char area_dialogue_file_jungle_s[] = "map_jungle_s.bin";
-extern const char area_dialogue_file_seabed_s[] = "map_seabed_s.bin";
-extern const char area_dialogue_file_forest_j_u[] = "map_forest_j_u.bin";
-extern const char area_dialogue_file_cave_j_u[] = "map_cave_j_u.bin";
-extern const char area_dialogue_file_machine_j_u[] = "map_machine_j_u.bin";
-extern const char area_dialogue_file_ancient_j_u[] = "map_ancient_j_u.bin";
-extern const char area_dialogue_file_labo_off_j_u[] = "map_labo_off_j_u.bin";
-extern const char area_dialogue_file_labo_on_j_u[] = "map_labo_on_j_u.bin";
-extern const char area_dialogue_file_ruin_j_u[] = "map_ruin_j_u.bin";
-extern const char area_dialogue_file_space_j_u[] = "map_space_j_u.bin";
-extern const char area_dialogue_file_jungle_j_u[] = "map_jungle_j_u.bin";
-extern const char area_dialogue_file_seabed_j_u[] = "map_seabed_j_u.bin";
-extern const char area_dialogue_file_forest_e_u[] = "map_forest_e_u.bin";
-extern const char area_dialogue_file_cave_e_u[] = "map_cave_e_u.bin";
-extern const char area_dialogue_file_machine_e_u[] = "map_machine_e_u.bin";
-extern const char area_dialogue_file_ancient_e_u[] = "map_ancient_e_u.bin";
-extern const char area_dialogue_file_labo_off_e_u[] = "map_labo_off_e_u.bin";
-extern const char area_dialogue_file_labo_on_e_u[] = "map_labo_on_e_u.bin";
-extern const char area_dialogue_file_ruin_e_u[] = "map_ruin_e_u.bin";
-extern const char area_dialogue_file_space_e_u[] = "map_space_e_u.bin";
-extern const char area_dialogue_file_jungle_e_u[] = "map_jungle_e_u.bin";
-extern const char area_dialogue_file_seabed_e_u[] = "map_seabed_e_u.bin";
-extern const char area_dialogue_file_forest_g_u[] = "map_forest_g_u.bin";
-extern const char area_dialogue_file_cave_g_u[] = "map_cave_g_u.bin";
-extern const char area_dialogue_file_machine_g_u[] = "map_machine_g_u.bin";
-extern const char area_dialogue_file_ancient_g_u[] = "map_ancient_g_u.bin";
-extern const char area_dialogue_file_labo_off_g_u[] = "map_labo_off_g_u.bin";
-extern const char area_dialogue_file_labo_on_g_u[] = "map_labo_on_g_u.bin";
-extern const char area_dialogue_file_ruin_g_u[] = "map_ruin_g_u.bin";
-extern const char area_dialogue_file_space_g_u[] = "map_space_g_u.bin";
-extern const char area_dialogue_file_jungle_g_u[] = "map_jungle_g_u.bin";
-extern const char area_dialogue_file_seabed_g_u[] = "map_seabed_g_u.bin";
-extern const char area_dialogue_file_forest_f_u[] = "map_forest_f_u.bin";
-extern const char area_dialogue_file_cave_f_u[] = "map_cave_f_u.bin";
-extern const char area_dialogue_file_machine_f_u[] = "map_machine_f_u.bin";
-extern const char area_dialogue_file_ancient_f_u[] = "map_ancient_f_u.bin";
-extern const char area_dialogue_file_labo_off_f_u[] = "map_labo_off_f_u.bin";
-extern const char area_dialogue_file_labo_on_f_u[] = "map_labo_on_f_u.bin";
-extern const char area_dialogue_file_ruin_f_u[] = "map_ruin_f_u.bin";
-extern const char area_dialogue_file_space_f_u[] = "map_space_f_u.bin";
-extern const char area_dialogue_file_jungle_f_u[] = "map_jungle_f_u.bin";
-extern const char area_dialogue_file_seabed_f_u[] = "map_seabed_f_u.bin";
-extern const char area_dialogue_file_forest_s_u[] = "map_forest_s_u.bin";
-extern const char area_dialogue_file_cave_s_u[] = "map_cave_s_u.bin";
-extern const char area_dialogue_file_machine_s_u[] = "map_machine_s_u.bin";
-extern const char area_dialogue_file_ancient_s_u[] = "map_ancient_s_u.bin";
-extern const char area_dialogue_file_labo_off_s_u[] = "map_labo_off_s_u.bin";
-extern const char area_dialogue_file_labo_on_s_u[] = "map_labo_on_s_u.bin";
-extern const char area_dialogue_file_ruin_s_u[] = "map_ruin_s_u.bin";
-extern const char area_dialogue_file_space_s_u[] = "map_space_s_u.bin";
-extern const char area_dialogue_file_jungle_s_u[] = "map_jungle_s_u.bin";
-extern const char area_dialogue_file_seabed_s_u[] = "map_seabed_s_u.bin";
-
 const char *area_dialogue_script_files[LANGUAGE_COUNT][12] = {
     {
-        area_dialogue_file_city_off_j,
-        area_dialogue_file_city_on_j,
-        area_dialogue_file_forest_j,
-        area_dialogue_file_cave_j,
-        area_dialogue_file_machine_j,
-        area_dialogue_file_ancient_j,
-        area_dialogue_file_labo_off_j,
-        area_dialogue_file_labo_on_j,
-        area_dialogue_file_ruin_j,
-        area_dialogue_file_space_j,
-        area_dialogue_file_jungle_j,
-        area_dialogue_file_seabed_j,
+        "map_city_off_j.bin",
+        "map_city_on_j.bin",
+        "map_forest_j.bin",
+        "map_cave_j.bin",
+        "map_machine_j.bin",
+        "map_ancient_j.bin",
+        "map_labo_off_j.bin",
+        "map_labo_on_j.bin",
+        "map_ruin_j.bin",
+        "map_space_j.bin",
+        "map_jungle_j.bin",
+        "map_seabed_j.bin",
     },
     {
-        area_dialogue_file_city_off_e,
-        area_dialogue_file_city_on_e,
-        area_dialogue_file_forest_e,
-        area_dialogue_file_cave_e,
-        area_dialogue_file_machine_e,
-        area_dialogue_file_ancient_e,
-        area_dialogue_file_labo_off_e,
-        area_dialogue_file_labo_on_e,
-        area_dialogue_file_ruin_e,
-        area_dialogue_file_space_e,
-        area_dialogue_file_jungle_e,
-        area_dialogue_file_seabed_e,
+        "map_city_off_e.bin",
+        "map_city_on_e.bin",
+        "map_forest_e.bin",
+        "map_cave_e.bin",
+        "map_machine_e.bin",
+        "map_ancient_e.bin",
+        "map_labo_off_e.bin",
+        "map_labo_on_e.bin",
+        "map_ruin_e.bin",
+        "map_space_e.bin",
+        "map_jungle_e.bin",
+        "map_seabed_e.bin",
     },
     {
-        area_dialogue_file_city_off_g,
-        area_dialogue_file_city_on_g,
-        area_dialogue_file_forest_g,
-        area_dialogue_file_cave_g,
-        area_dialogue_file_machine_g,
-        area_dialogue_file_ancient_g,
-        area_dialogue_file_labo_off_g,
-        area_dialogue_file_labo_on_g,
-        area_dialogue_file_ruin_g,
-        area_dialogue_file_space_g,
-        area_dialogue_file_jungle_g,
-        area_dialogue_file_seabed_g,
+        "map_city_off_g.bin",
+        "map_city_on_g.bin",
+        "map_forest_g.bin",
+        "map_cave_g.bin",
+        "map_machine_g.bin",
+        "map_ancient_g.bin",
+        "map_labo_off_g.bin",
+        "map_labo_on_g.bin",
+        "map_ruin_g.bin",
+        "map_space_g.bin",
+        "map_jungle_g.bin",
+        "map_seabed_g.bin",
     },
     {
-        area_dialogue_file_city_off_f,
-        area_dialogue_file_city_on_f,
-        area_dialogue_file_forest_f,
-        area_dialogue_file_cave_f,
-        area_dialogue_file_machine_f,
-        area_dialogue_file_ancient_f,
-        area_dialogue_file_labo_off_f,
-        area_dialogue_file_labo_on_f,
-        area_dialogue_file_ruin_f,
-        area_dialogue_file_space_f,
-        area_dialogue_file_jungle_f,
-        area_dialogue_file_seabed_f,
+        "map_city_off_f.bin",
+        "map_city_on_f.bin",
+        "map_forest_f.bin",
+        "map_cave_f.bin",
+        "map_machine_f.bin",
+        "map_ancient_f.bin",
+        "map_labo_off_f.bin",
+        "map_labo_on_f.bin",
+        "map_ruin_f.bin",
+        "map_space_f.bin",
+        "map_jungle_f.bin",
+        "map_seabed_f.bin",
     },
     {
-        area_dialogue_file_city_off_s,
-        area_dialogue_file_city_on_s,
-        area_dialogue_file_forest_s,
-        area_dialogue_file_cave_s,
-        area_dialogue_file_machine_s,
-        area_dialogue_file_ancient_s,
-        area_dialogue_file_labo_off_s,
-        area_dialogue_file_labo_on_s,
-        area_dialogue_file_ruin_s,
-        area_dialogue_file_space_s,
-        area_dialogue_file_jungle_s,
-        area_dialogue_file_seabed_s,
+        "map_city_off_s.bin",
+        "map_city_on_s.bin",
+        "map_forest_s.bin",
+        "map_cave_s.bin",
+        "map_machine_s.bin",
+        "map_ancient_s.bin",
+        "map_labo_off_s.bin",
+        "map_labo_on_s.bin",
+        "map_ruin_s.bin",
+        "map_space_s.bin",
+        "map_jungle_s.bin",
+        "map_seabed_s.bin",
     },
 };
 
 const char *area_dialogue_ultimate_script_files[LANGUAGE_COUNT][12] = {
     {
-        area_dialogue_file_city_off_j,
-        area_dialogue_file_city_on_j,
-        area_dialogue_file_forest_j_u,
-        area_dialogue_file_cave_j_u,
-        area_dialogue_file_machine_j_u,
-        area_dialogue_file_ancient_j_u,
-        area_dialogue_file_labo_off_j_u,
-        area_dialogue_file_labo_on_j_u,
-        area_dialogue_file_ruin_j_u,
-        area_dialogue_file_space_j_u,
-        area_dialogue_file_jungle_j_u,
-        area_dialogue_file_seabed_j_u,
+        "map_city_off_j.bin",
+        "map_city_on_j.bin",
+        "map_forest_j_u.bin",
+        "map_cave_j_u.bin",
+        "map_machine_j_u.bin",
+        "map_ancient_j_u.bin",
+        "map_labo_off_j_u.bin",
+        "map_labo_on_j_u.bin",
+        "map_ruin_j_u.bin",
+        "map_space_j_u.bin",
+        "map_jungle_j_u.bin",
+        "map_seabed_j_u.bin",
     },
     {
-        area_dialogue_file_city_off_e,
-        area_dialogue_file_city_on_e,
-        area_dialogue_file_forest_e_u,
-        area_dialogue_file_cave_e_u,
-        area_dialogue_file_machine_e_u,
-        area_dialogue_file_ancient_e_u,
-        area_dialogue_file_labo_off_e_u,
-        area_dialogue_file_labo_on_e_u,
-        area_dialogue_file_ruin_e_u,
-        area_dialogue_file_space_e_u,
-        area_dialogue_file_jungle_e_u,
-        area_dialogue_file_seabed_e_u,
+        "map_city_off_e.bin",
+        "map_city_on_e.bin",
+        "map_forest_e_u.bin",
+        "map_cave_e_u.bin",
+        "map_machine_e_u.bin",
+        "map_ancient_e_u.bin",
+        "map_labo_off_e_u.bin",
+        "map_labo_on_e_u.bin",
+        "map_ruin_e_u.bin",
+        "map_space_e_u.bin",
+        "map_jungle_e_u.bin",
+        "map_seabed_e_u.bin",
     },
     {
-        area_dialogue_file_city_off_g,
-        area_dialogue_file_city_on_g,
-        area_dialogue_file_forest_g_u,
-        area_dialogue_file_cave_g_u,
-        area_dialogue_file_machine_g_u,
-        area_dialogue_file_ancient_g_u,
-        area_dialogue_file_labo_off_g_u,
-        area_dialogue_file_labo_on_g_u,
-        area_dialogue_file_ruin_g_u,
-        area_dialogue_file_space_g_u,
-        area_dialogue_file_jungle_g_u,
-        area_dialogue_file_seabed_g_u,
+        "map_city_off_g.bin",
+        "map_city_on_g.bin",
+        "map_forest_g_u.bin",
+        "map_cave_g_u.bin",
+        "map_machine_g_u.bin",
+        "map_ancient_g_u.bin",
+        "map_labo_off_g_u.bin",
+        "map_labo_on_g_u.bin",
+        "map_ruin_g_u.bin",
+        "map_space_g_u.bin",
+        "map_jungle_g_u.bin",
+        "map_seabed_g_u.bin",
     },
     {
-        area_dialogue_file_city_off_f,
-        area_dialogue_file_city_on_f,
-        area_dialogue_file_forest_f_u,
-        area_dialogue_file_cave_f_u,
-        area_dialogue_file_machine_f_u,
-        area_dialogue_file_ancient_f_u,
-        area_dialogue_file_labo_off_f_u,
-        area_dialogue_file_labo_on_f_u,
-        area_dialogue_file_ruin_f_u,
-        area_dialogue_file_space_f_u,
-        area_dialogue_file_jungle_f_u,
-        area_dialogue_file_seabed_f_u,
+        "map_city_off_f.bin",
+        "map_city_on_f.bin",
+        "map_forest_f_u.bin",
+        "map_cave_f_u.bin",
+        "map_machine_f_u.bin",
+        "map_ancient_f_u.bin",
+        "map_labo_off_f_u.bin",
+        "map_labo_on_f_u.bin",
+        "map_ruin_f_u.bin",
+        "map_space_f_u.bin",
+        "map_jungle_f_u.bin",
+        "map_seabed_f_u.bin",
     },
     {
-        area_dialogue_file_city_off_s,
-        area_dialogue_file_city_on_s,
-        area_dialogue_file_forest_s_u,
-        area_dialogue_file_cave_s_u,
-        area_dialogue_file_machine_s_u,
-        area_dialogue_file_ancient_s_u,
-        area_dialogue_file_labo_off_s_u,
-        area_dialogue_file_labo_on_s_u,
-        area_dialogue_file_ruin_s_u,
-        area_dialogue_file_space_s_u,
-        area_dialogue_file_jungle_s_u,
-        area_dialogue_file_seabed_s_u,
+        "map_city_off_s.bin",
+        "map_city_on_s.bin",
+        "map_forest_s_u.bin",
+        "map_cave_s_u.bin",
+        "map_machine_s_u.bin",
+        "map_ancient_s_u.bin",
+        "map_labo_off_s_u.bin",
+        "map_labo_on_s_u.bin",
+        "map_ruin_s_u.bin",
+        "map_space_s_u.bin",
+        "map_jungle_s_u.bin",
+        "map_seabed_s_u.bin",
     },
 };
 
@@ -319,7 +207,6 @@ extern const char *quest_thread_board_class_name;
 extern const char *obj_item_name_entry_class_name;
 extern const char *obj_item_name_select_class_name;
 extern const char *obj_item_ok_window_class_name;
-extern const char obj_item_ok_window_text_format[];
 
 ItemNameEntry item_name_table_a[] = {
     { 0x165, 0x70 }, { 0x166, 0x71 }, { 0x167, 0x72 }, { 0x168, 0x73 }, { 0x169, 0x74 },
@@ -340,7 +227,7 @@ int item_name_selection_index;
 ItemNameEntry *item_name_selection_table;
 QuestBoardHandler quest_board_handlers[6];
 s32 quest_thread_floor_handler_ids[FLOOR_COUNT];
-char entered_item_name[16];
+char entered_item_name[ITEM_NAME_ENTRY_LENGTH + 1];
 
 char *get_offline_quest_filename() {
     return offline_quest_filename_buffer_a;
@@ -358,14 +245,14 @@ u32 TQuestListVM::get_quest_size() {
     return decompression_capacity;
 }
 
-void TWindowKeyBoardBase::clear_flag60_bit1() {
-    state_flags &= 0xfffe;
+void TWindowKeyBoardBase::clear_confirmed() {
+    state_flags &= ~1;
 }
 
-void TKeyBoardControl::clear_keyboard_flag60_bit1() {
+void TKeyBoardControl::clear_keyboard_confirmed() {
     TWindowKeyBoardBase *composer = m_base;
     if (composer != NULL) {
-        composer->clear_flag60_bit1();
+        composer->clear_confirmed();
     }
 }
 
@@ -377,7 +264,7 @@ void TObjItemNameSelect::set_selection_index(int index) {
     item_name_selection_index = index;
 }
 
-void TWindowMenu::set_status_flag_80() {
+void TWindowMenu::hide_selection_highlight() {
     menu_flags |= 0x80;
 }
 
@@ -577,7 +464,7 @@ const char *quest_thread_board_class_name = "TQuestThreadBoard";
 const char *obj_item_name_entry_class_name = "TObjItemNameEntry";
 const char *obj_item_name_select_class_name = "TObjItemNameSelect";
 const char *obj_item_ok_window_class_name = "TObjItemOKWindow";
-__declspec(section ".rodata") extern const char obj_item_ok_window_text_format[] = "%s %s";
+extern const char obj_item_ok_window_text_format[] = "%s %s";
 
 const char *TQuestThread::get_quest_name() {
     if (quest_mission_manager != NULL) {
@@ -635,7 +522,7 @@ void TQuestThread::clear_floor_handler(s32 floor) {
 
 TQuestThread::TQuestThread(TQuestTask *root, s32 label) : TObject(root) {
     m_name = quest_thread_class_name;
-    ctx.copy(&root->ctx);
+    ctx = root->ctx;
     ctx.pc = ctx.function_table[label];
     state = QST_RUNNING;
     if (ctx.pc == -1) {
@@ -691,7 +578,7 @@ void TQuestThread::run_task() {
     case QST_WAIT_MESSAGE: {
         TObjPlayer *player = get_player_by_client_id(local_client_id);
         if (player != NULL && !player->is_controls_locked() &&
-            test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_A)) {
+            test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_A)) {
             u16 id = TWindowCtrl::get_window_id();
             if (!is_actor_speech_balloon_done(id)) {
                 complete_actor_speech_balloons(id);
@@ -704,10 +591,10 @@ void TQuestThread::run_task() {
     case QST_WAIT_MESSAGE_QB:
         if (get_player_by_client_id(local_client_id) != NULL) {
             ControllerInputContext *pad = &controller_input_state.controllers[0];
-            if (test_pressed_buttons_packed(pad, BUTTON_A)) {
+            if (test_pressed_buttons_with_cstick(pad, BUTTON_A)) {
                 state = QST_RUNNING;
             }
-            if (test_pressed_buttons_packed(pad, BUTTON_START)) {
+            if (test_pressed_buttons_with_cstick(pad, BUTTON_START)) {
                 close_windows();
                 TObject::queue_destruction();
             }
@@ -720,8 +607,8 @@ void TQuestThread::run_task() {
             ctx.list_window = NULL;
             state = QST_RUNNING;
             TWindowCtrl::enable_client_main_menu(local_client_id);
-            TWindowCtrl::clear_flag();
-            TWindowCtrl::clear_flag_2();
+            TWindowCtrl::enable_chat_dpad_shortcuts();
+            TWindowCtrl::unblock_menus();
         }
         break;
     case QST_WAIT_FADE:
@@ -770,9 +657,9 @@ void TQuestThread::run_task() {
             ctx.pack_select_help_window = NULL;
             state = QST_RUNNING;
             TWindowCtrl::enable_client_main_menu(local_client_id);
-            TWindowCtrl::clear_flag_bit2();
-            TWindowCtrl::clear_flag();
-            TWindowCtrl::clear_flag_2();
+            TWindowCtrl::clear_quest_window_open();
+            TWindowCtrl::enable_chat_dpad_shortcuts();
+            TWindowCtrl::unblock_menus();
         }
         break;
     }
@@ -792,14 +679,9 @@ void TQuestThread::destroy_all_in(TObject *parent) {
     }
 }
 
-QuestVmContext *QuestVmContext::copy(QuestVmContext *src) {
-    *this = *src;
-    return this;
-}
-
 TQuestThreadBoard::TQuestThreadBoard(TQuestTask *root, s32 label) : TObject(NULL) {
     m_name = quest_thread_board_class_name;
-    ctx.copy(&root->ctx);
+    ctx = root->ctx;
     ctx.pc = ctx.function_table[label];
     state = QST_RUNNING;
     quest_thread_board = this;
@@ -835,7 +717,7 @@ void TQuestThreadBoard::run_task() {
     case QST_WAIT_MESSAGE: {
         TObjPlayer *player = get_player_by_client_id(local_client_id);
         if (player != NULL && !player->is_controls_locked() &&
-            test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_A)) {
+            test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_A)) {
             u16 id = TWindowCtrl::get_window_id();
             if (!is_actor_speech_balloon_done(id)) {
                 complete_actor_speech_balloons(id);
@@ -847,13 +729,13 @@ void TQuestThreadBoard::run_task() {
     }
     case QST_WAIT_MESSAGE_QB:
         if (get_player_by_client_id(local_client_id) != NULL &&
-            test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_A)) {
+            test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_A)) {
             state = QST_RUNNING;
         }
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_START) ||
+        if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_START) ||
             !TWindowCtrl::has_player_active_menu(local_client_id)) {
-            TWindowCtrl::clear_flag();
-            TWindowCtrl::clear_flag_2();
+            TWindowCtrl::enable_chat_dpad_shortcuts();
+            TWindowCtrl::unblock_menus();
             close_windows();
             queue_destruction();
         }
@@ -867,10 +749,10 @@ void TQuestThreadBoard::run_task() {
             ctx.list_window = NULL;
             state = QST_RUNNING;
             TWindowCtrl::enable_client_main_menu(local_client_id);
-            TWindowCtrl::clear_flag();
-            TWindowCtrl::clear_flag_2();
+            TWindowCtrl::enable_chat_dpad_shortcuts();
+            TWindowCtrl::unblock_menus();
         }
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_START) ||
+        if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_START) ||
             !TWindowCtrl::has_player_active_menu(local_client_id)) {
             if (ctx.message_window != NULL) {
                 ((TWindowBase *)ctx.message_window)->close();
@@ -880,8 +762,8 @@ void TQuestThreadBoard::run_task() {
                 ctx.list_window->close();
                 ctx.list_window = NULL;
             }
-            TWindowCtrl::clear_flag();
-            TWindowCtrl::clear_flag_2();
+            TWindowCtrl::enable_chat_dpad_shortcuts();
+            TWindowCtrl::unblock_menus();
             close_windows();
             queue_destruction();
         }
@@ -929,7 +811,7 @@ void TQuestThreadBoard::run_task() {
             ctx.pack_select_help_window = NULL;
             state = QST_RUNNING;
             TWindowCtrl::enable_client_main_menu(local_client_id);
-            TWindowCtrl::clear_flag_bit2();
+            TWindowCtrl::clear_quest_window_open();
         }
         break;
     }
@@ -961,7 +843,7 @@ TObjItemNameEntry::TObjItemNameEntry(TObject *parent) : TObject(parent) {
     }
     prompt_menu->set_scroll_target(442.0f, 64.0f);
     prompt_menu->align_menu_entry_positions();
-    prompt_menu->set_status_flag_80();
+    prompt_menu->hide_selection_highlight();
 }
 
 TObjItemNameEntry::~TObjItemNameEntry() {
@@ -986,11 +868,11 @@ s32 TObjItemNameEntry::process_keyboard_input() {
         text = keyboard->realloc_buffer();
         if (strcmp(text, "") == 0) {
             delete[] text;
-            keyboard->clear_keyboard_flag60_bit1();
+            keyboard->clear_keyboard_confirmed();
             return 0;
         }
         if (contains_profanity(text) != 0) {
-            keyboard->clear_keyboard_flag60_bit1();
+            keyboard->clear_keyboard_confirmed();
             delete[] text;
             return 0;
         }
@@ -1088,7 +970,7 @@ TObjItemOKWindow::TObjItemOKWindow(TObject *parent) : TObject(parent) {
     }
     name_menu->set_scroll_target(442.0f, 64.0f);
     name_menu->align_menu_entry_positions();
-    name_menu->set_status_flag_80();
+    name_menu->hide_selection_highlight();
     pos.x = 332.0f;
     pos.y = 80.0f;
     message_window = create_message_window_for_size(get_window_layout_position(85), &pos);

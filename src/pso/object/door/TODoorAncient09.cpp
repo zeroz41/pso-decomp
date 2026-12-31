@@ -9,7 +9,6 @@
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/render/psoLoadTexture.h"
 #include "pso/network/TLobby.h"
-#include "pso/network/ObjectStateSend.h"
 #include "pso/network/protocol/subcmd_6x.h"
 #include "pso/object/fence/TOBarrierEnergy01.h"
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
@@ -26,6 +25,8 @@
 #include "pso/system/NinjaTypes.h"
 #include "pso/system/SoundEffect.h"
 #include <ginja/MatrixReflect.h>
+#include "pso/system/scene/OfflineGameScene.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
 
 const char *fs_obj_o_door05l_model_names[] = { "fs_obj_o_door05l.gj", NULL };
 const char *fs_obj_o_door05l_motion_names[] = { "fs_obj_o_door05l.njm", NULL };
@@ -332,7 +333,7 @@ void TODoorAncient09::door_ancient09_sync_state(QuestObjectEntry *source) {
     QuestObjectEntry state;
     FloorObjectSetRow *entry;
     if (source != NULL) {
-        state.copy_from(source);
+        state = *source;
     } else {
         access_object_saved_state(&state, 1);
     }
@@ -340,7 +341,7 @@ void TODoorAncient09::door_ancient09_sync_state(QuestObjectEntry *source) {
     if (entry != NULL) {
         G_UpdateObjectState_6x0B pkt;
         init_collision_subcommand_header(&pkt);
-        pkt.header.entity_id = entity_id;
+        pkt.entity_id = entity_id;
         pkt.flags = state.flags;
         pkt.object_index = entry->placement.set_index;
         send_object_state(&pkt);

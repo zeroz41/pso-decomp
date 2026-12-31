@@ -16,12 +16,12 @@
 #include "pso/system/vector.h"
 #include <string.h>
 
-int TWindowItemParamItem::is_flag20_set() {
+int TWindowItemParamItem::shows_percent() {
     return flags & 0x20;
 }
 
 TWindowItemParamItem::TWindowItemParamItem(PointLayoutRecord *rec, s32 client) : TWindowItem(client) {
-    copy_vec2(pos, rec->pos);
+    pos = rec->pos;
     color = -1;
     highlight_timer = 0;
     label = NULL;
@@ -52,15 +52,15 @@ void TWindowItemParamItem::render(WindowDrawContext *context) {
     if (!(flags & 4) && !(flags & 8)) {
         return;
     }
-    text_pos.x = context->inner_x + pos[0];
-    text_pos.y = context->inner_y + pos[1];
+    text_pos.x = context->inner_position.x + pos.x;
+    text_pos.y = context->inner_position.y + pos.y;
     set_text_draw_params(context, 1, 0, -1.0f / (0.0897f + context->depth), 100000.0f);
     draw_window_text((f32 *)&text_pos, label, -1, 1, 100000.0f);
     text_pos.x += 86.0f;
     draw_window_text((f32 *)&text_pos, ":", -1, 0, 100000.0f);
     text_pos.x += 64.0f;
     if (flags & 4) {
-        draw_number_value((f32 *)&text_pos, value, color, is_flag20_set());
+        draw_number_value((f32 *)&text_pos, value, color, shows_percent());
     }
     if (flags & 8) {
         draw_window_text((f32 *)&text_pos, "\tJ\x81\xA8", -1, 0, 100000.0f);
@@ -74,7 +74,7 @@ void TWindowItemParamItem::render(WindowDrawContext *context) {
         } else {
             compare_color = 0xFFDD8C41;
         }
-        draw_number_value((f32 *)&text_pos, compare_value, compare_color, is_flag20_set());
+        draw_number_value((f32 *)&text_pos, compare_value, compare_color, shows_percent());
     }
 }
 

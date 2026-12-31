@@ -5,13 +5,12 @@
 #include "pso/player/TechniqueFlags.h"
 #include "pso/system/task/TObject.h"
 #include "pso/object/base/TObjMotion.h"
+#include "ArrayCount.h"
 
 class TObjPlayer;
 
 // One entry of NpcPlayerView's sorted list of nearby targets.
 struct NpcPlayerViewTarget {
-    void copy(NpcPlayerViewTarget *src);
-
     u32 entity_id;
     s32 collider;    // collision body index
     f32 distance_sq; // squared horizontal distance
@@ -180,7 +179,6 @@ struct TNpcPlayer : public TObject {
         u8 attack_probability;
         u8 attack_technique_probability;
         f32 escort_keep_distance; // inferred: calc_follow_goal holds an escort partner this far short of its goal
-        void copy(AiParams *src);
         void copy_entry_by_index(s32 index);
     };
 
@@ -250,7 +248,6 @@ struct TNpcPlayer : public TObject {
     static TPlyCharData *build_npc_player_record(s32 index);
     static void ensure_rock_singleton();
     void init_equipment();
-    static s32 send_command(s8 cls, s32 count, TPlyInventoryItem *source, s32 level, TPlyCharData *character);
     void update_combat_action();
     void request_technique_cast(s32 kind);
     s32 select_recovery_action(s32 check_leader);
@@ -269,4 +266,95 @@ extern s32 quest_npc_visual_pending;
 extern disp_data_part2 quest_npc_visual_record;
 // Sets quest_npc_visual_pending for the quest opcode that shows the quest NPCs.
 void enable_quest_npc_visual();
+
+inline void PartnerCounters::clear() {
+    s32 i;
+    for (i = 0; i < ARRAY_COUNT(count); i++) {
+        count[i] = 0;
+    }
+}
+
+inline PartnerCounters::PartnerCounters() {
+    clear();
+}
+
+inline void NpcPlayerView::set_target(u32 id, s32 collider) {
+    prev_target_id = target_id;
+    target_id = id;
+    target_collider = collider;
+}
+
+inline NpcPlayerView *NpcPlayerView::target_list() {
+    return this;
+}
+
+inline s32 PartnerCounters::clamp(s32 index, s32 limit) {
+    if (is_reached(index, limit)) {
+        count[index] = limit;
+        return 1;
+    }
+    return 0;
+}
+
+inline void NpcPlayerView::clear_flags() {
+    status = 0;
+    condition = 0;
+}
+
+inline u32 NpcPlayerView::get_status() {
+    return status;
+}
+
+inline void NpcPlayerView::copy_target(NpcPlayerViewTarget *src, NpcPlayerViewTarget *dst) {
+    *dst = *src;
+}
+
+inline u32 NpcPlayerView::get_condition() {
+    return condition;
+}
+
+inline u32 NpcPlayerView::get_prev_target_id() {
+    return prev_target_id;
+}
+
+inline void PartnerCounters::set(s32 index, s16 value) {
+    count[index] = value;
+}
+
+inline s32 PartnerCounters::is_reached(s32 index, s32 value) {
+    return value <= count[index] ? 1 : 0;
+}
+
+inline s32 PartnerCounters::reset_if_reached(s32 index, s32 limit) {
+    if (is_reached(index, limit)) {
+        count[index] = 0;
+        return 1;
+    }
+    return 0;
+}
+
+inline s16 PartnerCounters::get(s32 index) {
+    return count[index];
+}
+
+inline s32 NpcPlayerView::get_client_id() {
+    return client_id;
+}
+
+inline u32 NpcPlayerView::get_target_id() {
+    return target_id;
+}
+
+inline s32 NpcPlayerView::get_target_collider() {
+    return target_collider;
+}
+
+inline void PartnerCounters::increment(s32 index) {
+    count[index]++;
+}
+
+inline void PartnerCounters::reset(s32 index) {
+    count[index] = 0;
+}
+
 #endif

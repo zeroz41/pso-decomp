@@ -43,6 +43,8 @@
 #include "ArrayCount.h"
 #include "pso/object/base/AttackKind.h"
 #include "pso/map/FloorResourceCallbacks.h"
+#include "pso/system/scene/OfflineGameScene.h"
+#include "pso/system/scene/TScene.h"
 
 PhotonBlastEntry photon_blast_entry_table[PHOTON_BLAST_COUNT] = {
     { 500.0f, 15.0f, 150.0f, 10.0f, 0, 10, 20, 4, 0x2AAA, 0x1555, 10, 10, 0, 0, 0 },
@@ -98,23 +100,6 @@ FloorResourceCallbacks photon_blast_load_callback_table[10] = {
     { load_photon_rainbow_resources, release_photon_rainbow_resources },
     { load_photon_laser_resources, release_photon_laser_resources },
 };
-
-PhotonBlastRequestSlot &PhotonBlastRequestSlot::operator=(PhotonBlastRequestSlot &other) {
-    client_id = other.client_id;
-    amount = other.amount;
-    return *this;
-}
-
-PhotonBlastRequest &PhotonBlastRequest::operator=(PhotonBlastRequest &other) {
-    client_id = other.client_id;
-    kind = other.kind;
-    flags.bits = other.flags.bits;
-    slots[0] = other.slots[0];
-    slots[1] = other.slots[1];
-    slots[2] = other.slots[2];
-    slots[3] = other.slots[3];
-    return *this;
-}
 
 u16 PhotonBlastRequestSlot::get_client_id() {
     return client_id;
@@ -770,8 +755,7 @@ void TPhotonBlastSequence::apply_photon_blast_action_hold(s32 duration, s32 owne
     DirectAttackPayload hold2;
 
     owner = find_entity_by_id(owner_client_id);
-    for (i = TLobby::get_registered_player_count();
-         i < TLobby::get_registered_player_count() + TObjEneDD::get_enemy_count(); i++) {
+    for (i = get_registered_player_count(); i < get_registered_player_count() + TObjEneDD::get_enemy_count(); i++) {
         player = TObjPlayer::get_player_data(i);
         if (player != NULL && !(player->actorFlags & ACTOR_FLAG_OBJECT)) {
             if (is_split_screen()) {

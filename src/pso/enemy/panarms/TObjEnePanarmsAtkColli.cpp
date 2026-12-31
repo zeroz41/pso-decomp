@@ -26,6 +26,10 @@
 
 ModelNodePositionCaptureState model_node_position_capture_state;
 
+void ModelNodePositionCapture::clear() {
+    set_chunk_model_node_callback(0);
+}
+
 void ModelNodePositionCapture::capture_node(NJS_OBJECT *) {
     const ModelNodePositionEntry *entry = model_node_position_capture_state.entries;
     Vec *position = model_node_position_capture_state.positions;
@@ -77,7 +81,7 @@ ModelNodePositionCapture::~ModelNodePositionCapture() {}
 // Stored in the object name field by the constructor.
 const char *TObjEnePanarmsAtkColli_class_name = "TObjEnePanarmsAtkColli";
 
-__declspec(section ".data") s32 panarms_atk_colli_type_index_table[2] = { 1, 2 };
+s32 panarms_atk_colli_type_index_table[2] = { 1, 2 };
 Vec panarms_atk_zero_vec = { 0.0f, 0.0f, 0.0f };
 
 extern "C" {

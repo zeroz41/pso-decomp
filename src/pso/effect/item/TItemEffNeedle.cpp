@@ -66,7 +66,7 @@ void TItemEffNeedleBase::render() {
     if (model != NULL) {
         saved_model_render_flags = model_render_flags;
         model_render_flags = saved_model_render_flags | 0x20;
-        copy_argb(&saved_model_draw_color, &model_material_color);
+        saved_model_draw_color = model_material_color;
         set_constant_material(&material_color);
         set_texlist(texlist);
         begin_effect_render();
@@ -76,7 +76,7 @@ void TItemEffNeedleBase::render() {
         draw_ginja_object(model);
         pop_matrix();
         end_effect_render();
-        copy_argb(&model_material_color, &saved_model_draw_color);
+        model_material_color = saved_model_draw_color;
         model_render_flags = saved_model_render_flags;
     }
 }

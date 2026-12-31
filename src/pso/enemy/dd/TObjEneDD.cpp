@@ -6,7 +6,7 @@
 #include "types.h"
 #include <ginja/MatrixStack.h>
 #include <ginja/MatrixReflect.h>
-#include "pso/boss/derolle/TObjBoss2Tunnel_Snapshot.h"
+#include "pso/system/GameUtil.h"
 #include "pso/enemy/dd/TObjEneDD_ST.h"
 #include "pso/boss/DragonAttackParams.h"
 #include "pso/system/vector.h"
@@ -147,7 +147,7 @@ s32 TObjEneDD::update_status_effects() {
     }
     this->update_attack_stat_status();
     this->update_defense_stat_status();
-    this->update_flag30_timer();
+    this->update_confuse_timer();
     if (this->update_immobilizing_statuses() != 0) {
         return 4;
     }
@@ -195,17 +195,9 @@ BmlResource *load_enemy_bml_resource(BmlResourceDescriptor *descriptor) {
     return new BmlResource(1, descriptor, 0, 0, NULL);
 }
 
-void BmlResourceDescriptor::copy_from(const BmlResourceDescriptor &other) {
-    archive_filename = other.archive_filename;
-    model_filenames = other.model_filenames;
-    motion_filenames = other.motion_filenames;
-    model_count = other.model_count;
-    motion_count = other.motion_count;
-}
-
 BmlResource *load_enemy_bml_resource_named(BmlResourceDescriptor *descriptor, const char *archive_filename) {
     BmlResourceDescriptor copy;
-    copy.copy_from(*descriptor);
+    copy = *descriptor;
     copy.archive_filename = archive_filename;
     return load_enemy_bml_resource(&copy);
 }
@@ -294,7 +286,7 @@ u16 TObjEneDD::enemy_nearest_visible_player_sq(f32 range) {
     s32 i;
     best = range;
     result = NO_ENTITY_ID;
-    n = TLobby::get_registered_player_count();
+    n = get_registered_player_count();
     for (i = 0; i < n; i++) {
         p = (TObjAction *)TObjPlayer::get_player_data(i);
         if (is_alive(p)) {
@@ -312,11 +304,6 @@ u16 TObjEneDD::enemy_find_nearest_player_in_range(f32 range) {
     return this->enemy_nearest_visible_player_sq(range * range);
 }
 
-void copy_target_candidate(TargetCandidate *dst, TargetCandidate *src) {
-    dst->id = src->id;
-    dst->dist = src->dist;
-}
-
 s32 TObjEneDD::collect_enemy_target_candidates(TargetCandidate *out, f32 range) {
     s32 n;
     s32 cnt;
@@ -328,7 +315,7 @@ s32 TObjEneDD::collect_enemy_target_candidates(TargetCandidate *out, f32 range) 
     f32 d;
     s32 k;
     n = 0;
-    cnt = TLobby::get_registered_player_count();
+    cnt = get_registered_player_count();
     if (range > 0.0f) {
         for (s32 i = 0; i < cnt; i++) {
             p = TObjPlayer::get_player_data(i);
@@ -364,9 +351,9 @@ s32 TObjEneDD::collect_enemy_target_candidates(TargetCandidate *out, f32 range) 
                 }
             }
             if (mi != k) {
-                copy_target_candidate(&tmp, &out[mi]);
-                copy_target_candidate(&out[mi], &out[k]);
-                copy_target_candidate(&out[k], &tmp);
+                tmp = out[mi];
+                out[mi] = out[k];
+                out[k] = tmp;
             }
         }
     }
@@ -386,7 +373,7 @@ u16 TObjEneDD::enemy_nearest_visible_enemy_sq(f32 range) {
     f32 d;
 
     best = NO_ENTITY_ID;
-    base = TLobby::get_registered_player_count();
+    base = get_registered_player_count();
     count = get_enemy_count();
     for (i = 0; i < count; i++) {
         p = (TObjAction *)TObjPlayer::get_player_data(base + i);
@@ -736,11 +723,11 @@ s32 is_alive(TObjBase *obj) {
 }
 
 int is_target_ranger(TObjAction *target) {
-    return (static_cast<TObjPlayer *>(target)->appearance.classFlags & CLASS_FLAG_RANGER) != 0;
+    return (static_cast<TObjPlayer *>(target)->appearance.class_flags & CLASS_FLAG_RANGER) != 0;
 }
 
 int is_target_android(TObjAction *target) {
-    return (static_cast<TObjPlayer *>(target)->appearance.classFlags & CLASS_FLAG_ANDROID) != 0;
+    return (static_cast<TObjPlayer *>(target)->appearance.class_flags & CLASS_FLAG_ANDROID) != 0;
 }
 
 void TObjEneDD::setup_instance(TObjBase *owner, Vec *pos, DragonAttackParams *params,
@@ -757,15 +744,15 @@ void TObjEneDD::setup_instance(TObjBase *owner, Vec *pos, DragonAttackParams *pa
                                                         params->radius);
         return;
     }
-    obj_ene_dd_instance->call_vt13_with_default(&params->contact, &params->attack, attack_history);
+    obj_ene_dd_instance->deliver_direct(&params->contact, &params->attack, attack_history);
 }
 
 void TObjEneDD::setup(TObjBase *owner, Vec *pos, DragonAttackParams *params) {
     setup_instance(owner, pos, params, NULL);
 }
 
-void TObjEneDD::setup_attack_at_owner(DragonAttackParams *params) {
-    setup_instance(this, &position, params, NULL);
+void TObjEneDD::setup_attack_at_owner(const DragonAttackParams *params) {
+    setup_instance(this, &position, const_cast<DragonAttackParams *>(params), NULL);
 }
 
 void TObjEneDD::emit_enemy_effect(const Vec *pos, DragonAttackParams *params, AreaAttackHistory *attack_history) {
@@ -778,7 +765,7 @@ void TObjEneDD::emit_enemy_effect(const Vec *pos, DragonAttackParams *params, Ar
         obj_ene_dd_instance->area_attack_deliver_physical(&params->contact, attack_history, radius);
         return;
     }
-    obj_ene_dd_instance->call_vt16_with_default(&params->contact, attack_history);
+    obj_ene_dd_instance->deliver_physical(&params->contact, attack_history);
 }
 
 void TObjEneDD::emit_effect(const Vec *pos, const DragonAttackParams *params) {
@@ -997,7 +984,7 @@ void project_sound_origin_from_camera(const Vec *source, Vec *out, f32 distance)
 }
 
 void TObjEneDD::get_target_state_b() {
-    TObjPlayer::freeze_all_players();
+    TObjPlayer::hold_all_players_for_service();
 }
 
 void TObjEneDD::release_cutscene_players() {
@@ -1077,7 +1064,7 @@ void TObjEneDD_ST::set_target_player(TObjAction *player) {
     s32 i;
     target_id = NO_ENTITY_ID;
     current_target = 0;
-    n = TLobby::get_registered_player_count();
+    n = get_registered_player_count();
     for (i = 0; i < n; i++) {
         if (player == TObjPlayer::get_player_data(i)) {
             target_id = player->get_entity_id();

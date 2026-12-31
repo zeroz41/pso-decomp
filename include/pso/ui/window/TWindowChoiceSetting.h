@@ -12,7 +12,7 @@ struct TWindowChoiceSetting : public TWindowMenuInfomation {
     virtual ~TWindowChoiceSetting();
     void update_scroll_tween();
     s16 get_index();
-    void begin_scroll(f32 height);
+    void expand_to_height(f32 height);
     void shrink_to_selected_entry();
     static TWindowChoiceSetting *create_choice_setting_window(const NJS_POINT2 *position, const NJS_POINT2 *extent,
                                                               s32 rows);

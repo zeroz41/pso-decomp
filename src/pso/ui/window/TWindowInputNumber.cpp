@@ -40,18 +40,18 @@ WindowDescriptor window_input_number_layout = {
 
 static const ArrowUVs arrow_uvs = { { { 224.0f, 0.0f }, { 240.0f, 0.0f } } };
 
-s32 TWindowInputNumber::is_locked(s32 buttons) {
-    if (this->inputFlags & 0x20) {
+s32 TWindowInputNumber::test_keyboard_press_or_repeat(s32 buttons) {
+    if (this->inputFlags & INPUT_FLAG_KEYBOARD_IGNORED) {
         return 0;
     }
-    return test_buttons_press_or_repeat(&controller_input_state.keyboard, buttons, 6, 1);
+    return test_buttons_press_or_repeat_with_cstick(&controller_input_state.keyboard, buttons, 6, 1);
 }
 
-s32 TWindowInputNumber::test_input_flag(s32 buttons) {
-    if (this->inputFlags & 0x20) {
+s32 TWindowInputNumber::test_keyboard_pressed(s32 buttons) {
+    if (this->inputFlags & INPUT_FLAG_KEYBOARD_IGNORED) {
         return 0;
     }
-    return test_controller_flag_4c_color(&controller_input_state.keyboard, buttons);
+    return test_pressed_buttons_with_sticks(&controller_input_state.keyboard, buttons);
 }
 
 TWindowInputNumber::TWindowInputNumber(const NJS_POINT2 *position, s32 low, s32 high, s32 initial, s16 client)
@@ -88,42 +88,50 @@ void TWindowInputNumber::run_task() {
     if (!(window_flags & 2)) {
         open_tick = 0x01000000;
     }
-    if (!is_confirmed() && !(inputFlags & 0x40) && is_open_and_unblocked()) {
-        if (inputFlags & 0x10) {
+    if (!is_confirmed() && !(inputFlags & INPUT_FLAG_INPUT_DISABLED) && is_open_and_unblocked()) {
+        if (inputFlags & INPUT_FLAG_CURSOR_IGNORES_MAIN_STICK) {
             input = &controller_input_state.controllers[port];
-            if (test_buttons_press_or_repeat(input, BUTTON_UP, 6, 1) || is_locked(BUTTON_UP)) {
-                update_value();
+            if (test_buttons_press_or_repeat_with_cstick(input, BUTTON_UP, 6, 1) ||
+                test_keyboard_press_or_repeat(BUTTON_UP)) {
+                increment_digit();
             }
-            if (test_buttons_press_or_repeat(input, BUTTON_DOWN, 6, 1) || is_locked(BUTTON_DOWN)) {
-                update();
+            if (test_buttons_press_or_repeat_with_cstick(input, BUTTON_DOWN, 6, 1) ||
+                test_keyboard_press_or_repeat(BUTTON_DOWN)) {
+                decrement_digit();
             }
-            if (test_buttons_press_or_repeat(input, BUTTON_LEFT, 6, 1) || is_locked(BUTTON_LEFT)) {
-                move_cursor_next();
+            if (test_buttons_press_or_repeat_with_cstick(input, BUTTON_LEFT, 6, 1) ||
+                test_keyboard_press_or_repeat(BUTTON_LEFT)) {
+                move_cursor_left();
             }
-            if (test_buttons_press_or_repeat(input, BUTTON_RIGHT, 6, 1) || is_locked(BUTTON_RIGHT)) {
-                handle_decrement();
+            if (test_buttons_press_or_repeat_with_cstick(input, BUTTON_RIGHT, 6, 1) ||
+                test_keyboard_press_or_repeat(BUTTON_RIGHT)) {
+                move_cursor_right();
             }
         } else {
             pad = &controller_input_state.controllers[port];
-            if (test_buttons_press_or_repeat_color(pad, BUTTON_UP, 6, 1) || is_locked(BUTTON_UP)) {
-                update_value();
+            if (test_buttons_press_or_repeat_with_sticks(pad, BUTTON_UP, 6, 1) ||
+                test_keyboard_press_or_repeat(BUTTON_UP)) {
+                increment_digit();
             }
-            if (test_buttons_press_or_repeat_color(pad, BUTTON_DOWN, 6, 1) || is_locked(BUTTON_DOWN)) {
-                update();
+            if (test_buttons_press_or_repeat_with_sticks(pad, BUTTON_DOWN, 6, 1) ||
+                test_keyboard_press_or_repeat(BUTTON_DOWN)) {
+                decrement_digit();
             }
-            if (test_buttons_press_or_repeat_color(pad, BUTTON_LEFT, 6, 1) || is_locked(BUTTON_LEFT)) {
-                move_cursor_next();
+            if (test_buttons_press_or_repeat_with_sticks(pad, BUTTON_LEFT, 6, 1) ||
+                test_keyboard_press_or_repeat(BUTTON_LEFT)) {
+                move_cursor_left();
             }
-            if (test_buttons_press_or_repeat_color(pad, BUTTON_RIGHT, 6, 1) || is_locked(BUTTON_RIGHT)) {
-                handle_decrement();
+            if (test_buttons_press_or_repeat_with_sticks(pad, BUTTON_RIGHT, 6, 1) ||
+                test_keyboard_press_or_repeat(BUTTON_RIGHT)) {
+                move_cursor_right();
             }
         }
         context = &controller_input_state.controllers[port];
-        if (test_pressed_buttons_packed(context, BUTTON_A) || test_input_flag(4)) {
+        if (test_pressed_buttons_with_cstick(context, BUTTON_A) || test_keyboard_pressed(4)) {
             confirm_input();
         }
-        if (test_pressed_buttons_packed(context, BUTTON_B) || test_input_flag(2)) {
-            mark_confirmed();
+        if (test_pressed_buttons_with_cstick(context, BUTTON_B) || test_keyboard_pressed(2)) {
+            cancel();
         }
     }
     heading_window = heading;
@@ -161,8 +169,8 @@ void TWindowInputNumber::draw_arrows(WindowDrawContext *ctx, TWindowItemNumber *
     if (confirmed != 0) {
         uv = &uvs.uv[1];
     }
-    x = __fnmsubs(0.5f, digit->width, ctx->inner_x + digit->x) - 7.0f - 1.0f;
-    y = ctx->inner_y + digit->y;
+    x = __fnmsubs(0.5f, digit->width, ctx->inner_position.x + digit->x) - 7.0f - 1.0f;
+    y = ctx->inner_position.y + digit->y;
     depth = -1.0f / (0.22424999f + ctx->depth);
     begin_screen_draw(1);
     set_texture_list(hud_texlist);
@@ -235,7 +243,7 @@ void TWindowInputNumber::align_digits() {
     f32 scale = 0.5f;
     f32 pos;
     step = 12.0f;
-    pos = __fmadds(scale, target_size[0] - 8.0f, scale * (f32)(digitCount * 12));
+    pos = __fmadds(scale, target_size.x - 8.0f, scale * (f32)(digitCount * 12));
     pos -= 6.0f;
     for (; i < digitCount; i++) {
         TWindowItemNumber *d = static_cast<TWindowItemNumber *>(get_array_entry(i));
@@ -255,23 +263,23 @@ void TWindowInputNumber::create(const char *title) {
         created = new WindowHeading(title, this->client_index);
         this->heading = created;
         this->window_flags |= 0x40;
-        this->target_size[1] += 6.0f;
+        this->target_size.y += 6.0f;
     }
 }
 
 void TWindowInputNumber::set_value(f32 value) {
-    this->target_size[0] = value;
+    this->target_size.x = value;
     save_position();
     align_digits();
 }
 
-void TWindowInputNumber::move_cursor_next() {
+void TWindowInputNumber::move_cursor_left() {
     s8 digits;
 
     play_sound_effect(0x54100, 0, 0, 0);
     this->selectedDigit += 1;
     if (this->selectedDigit >= (digits = this->digitCount)) {
-        if (this->inputFlags & 1) {
+        if (this->inputFlags & INPUT_FLAG_NO_WRAP) {
             this->selectedDigit = (digits - 1);
             return;
         }
@@ -279,11 +287,11 @@ void TWindowInputNumber::move_cursor_next() {
     }
 }
 
-void TWindowInputNumber::handle_decrement() {
+void TWindowInputNumber::move_cursor_right() {
     play_sound_effect(0x54100, 0, 0, 0);
     this->selectedDigit = (this->selectedDigit - 1);
     if (this->selectedDigit < 0) {
-        if (this->inputFlags & 1) {
+        if (this->inputFlags & INPUT_FLAG_NO_WRAP) {
             this->selectedDigit = 0;
             return;
         }
@@ -291,7 +299,7 @@ void TWindowInputNumber::handle_decrement() {
     }
 }
 
-void TWindowInputNumber::update_value() {
+void TWindowInputNumber::increment_digit() {
     play_sound_effect(0x54100, 0, 0, 0);
     this->value += number_input_decimal_place_values[this->selectedDigit];
     if (this->value > this->maximum) {
@@ -301,7 +309,7 @@ void TWindowInputNumber::update_value() {
     align_digits();
 }
 
-void TWindowInputNumber::update() {
+void TWindowInputNumber::decrement_digit() {
     play_sound_effect(0x54100, 0, 0, 0);
     this->value -= number_input_decimal_place_values[this->selectedDigit];
     if (this->value < this->minimum) {
@@ -321,15 +329,15 @@ void TWindowInputNumber::confirm_input() {
         return;
     }
     play_sound_effect(0x52D01, 0, 0, 0);
-    this->inputFlags |= 2;
+    this->inputFlags |= INPUT_FLAG_CONFIRMED;
     heading_window = this->heading;
     if (heading_window != NULL) {
         heading_window->set_state(HEADING_STATE_DECIDED);
     }
 }
 
-void TWindowInputNumber::mark_confirmed() {
-    if (!(this->inputFlags & 8) && !is_confirmed()) {
-        this->inputFlags |= 4;
+void TWindowInputNumber::cancel() {
+    if (!(this->inputFlags & INPUT_FLAG_CANCEL_DISABLED) && !is_confirmed()) {
+        this->inputFlags |= INPUT_FLAG_CANCELLED;
     }
 }

@@ -1,5 +1,5 @@
 #include "types.h"
-#include "pso/render/ColorCopy.h"
+#include "pso/render/RgbaColor.h"
 #include "pso/render/Draw2D.h"
 #include <stddef.h>
 #include "pso/ui/chat/TWindowSubSymbolChatPartsSet.h"
@@ -30,43 +30,44 @@ TAdPlyChrSelPlateGC::TAdPlyChrSelPlateGC(TObject *parent, ChrSelPlateLayout *lay
         state->color[i][2] = 0;
         state->color[i][3] = 0;
     }
-    copy_vec2(&plate_size, layout);
-    copy4(&active_color, layout->color);
+    plate_size = layout->size;
+    active_color = layout->color;
 }
 
 TAdPlyChrSelPlateGC::~TAdPlyChrSelPlateGC() {}
 
 #pragma push
 #pragma fp_contract on
-#pragma opt_propagation off
 
 void TAdPlyChrSelPlateGC::run_task() {
     s32 half;
     s32 m;
     u32 i;
     s32 j;
+    s32 k;
     if (animation_frame < (s32)plate_count * 2 + 1) {
         animation_frame += 1;
     }
     for (i = 0; i < ARRAY_COUNT(plate_shown); i++) {
         if (plate_shown[i] != 0) {
             if (plate_shown[i] == -1) {
-                plate_color[i].argb.a = plate_color[i].argb.r = plate_color[i].argb.g = 0xFF;
-                plate_color[i].argb.b = 0x22;
+                plate_color[i].r = plate_color[i].g = plate_color[i].b = 0xFF;
+                plate_color[i].a = 0x22;
                 plate_shown[i] = 1;
             } else {
                 plate_progress[i] += 255.0f;
                 plate_progress[i] = (plate_progress[i] > 127.5f) ? 127.5f : plate_progress[i];
-                plate_color[i].argb.g = active_color.argb.g;
-                plate_color[i].argb.r = active_color.argb.r;
-                plate_color[i].argb.a = active_color.argb.a;
-                plate_color[i].argb.b = (s32)plate_progress[i];
+                plate_color[i].b = active_color.b;
+                plate_color[i].g = active_color.g;
+                plate_color[i].r = active_color.r;
+                plate_color[i].a = (s32)plate_progress[i];
             }
             for (j = 0; j < ARRAY_COUNT(plate_pos); j++) {
-                s32 k = 0;
-                plate_pos[j].x = target_pos[j].x;
-                plate_pos[j].y += (target_pos[j].y - target_pos[0].y) / FUSED_MUL_ADD(5.0f, (f32)k, 30.0f);
-                plate_pos[j].y = (plate_pos[j].y > target_pos[j].y) ? target_pos[j].y : plate_pos[j].y;
+                for (k = 0; k < 1; k++) {
+                    plate_pos[j].x = target_pos[j].x;
+                    plate_pos[j].y += (target_pos[j].y - target_pos[0].y) / FUSED_MUL_ADD(5.0f, (f32)k, 30.0f);
+                    plate_pos[j].y = (plate_pos[j].y > target_pos[j].y) ? target_pos[j].y : plate_pos[j].y;
+                }
             }
         }
     }
@@ -81,10 +82,10 @@ void TAdPlyChrSelPlateGC::run_task() {
 
 #pragma pop
 
-void TAdPlyChrSelPlateGC::push_plate_position(const CharacterSlotPosition *position) {
+void TAdPlyChrSelPlateGC::push_plate_position(const NJS_POINT2 *position) {
     if ((s32)plate_count < ARRAY_COUNT(target_pos)) {
-        copy_vec2(&target_pos[plate_count], const_cast<CharacterSlotPosition *>(position));
-        copy_vec2(&plate_pos[plate_count], target_pos);
+        target_pos[plate_count] = *position;
+        plate_pos[plate_count] = *target_pos;
         plate_count += 1;
     }
 }
@@ -96,10 +97,10 @@ void TAdPlyChrSelPlateGC::reset_selection_slots() {
     for (i = 0; i < ARRAY_COUNT(plate_shown); i++) {
         plate_shown[i] = 0;
         plate_progress[i] = 0.0f;
-        plate_color[i].argb.a = 0;
-        plate_color[i].argb.r = 0;
-        plate_color[i].argb.g = 0;
-        plate_color[i].argb.b = 0;
+        plate_color[i].r = 0;
+        plate_color[i].g = 0;
+        plate_color[i].b = 0;
+        plate_color[i].a = 0;
     }
 }
 
@@ -129,7 +130,7 @@ void TAdPlyChrSelPlateGC::render() {
 #pragma push
 #pragma fp_contract on
 
-void TAdPlyChrSelPlateGC::draw_selection_plate(NJS_POINT2 *pos, NJS_COLOR color, u32 depth) {
+void TAdPlyChrSelPlateGC::draw_selection_plate(NJS_POINT2 *pos, RgbaBytes color, u32 depth) {
     NJS_POINT2COL fan;
     NJS_POINT2 *xyp;
     NJS_COLOR col[4];
@@ -148,16 +149,16 @@ void TAdPlyChrSelPlateGC::draw_selection_plate(NJS_POINT2 *pos, NJS_COLOR color,
     fan.num = 4;
     fan.p[0].x = x;
     fan.p[0].y = y;
-    copy4(&fan.col[0], &color);
+    reinterpret_cast<RgbaColor *>(&fan.col[0])->rgba = color;
     fan.p[1].x = fan.p[0].x;
     fan.p[1].y = fan.p[0].y + plate_size.y;
-    copy4(&fan.col[1], &color);
+    reinterpret_cast<RgbaColor *>(&fan.col[1])->rgba = color;
     fan.p[2].x = fan.p[0].x + plate_size.x;
     fan.p[2].y = fan.p[0].y + plate_size.y;
-    copy4(&fan.col[2], &color);
+    reinterpret_cast<RgbaColor *>(&fan.col[2])->rgba = color;
     fan.p[3].x = fan.p[0].x + plate_size.x;
     fan.p[3].y = fan.p[0].y;
-    copy4(&fan.col[3], &color);
+    reinterpret_cast<RgbaColor *>(&fan.col[3])->rgba = color;
     draw_polygon_2d(&fan, 4, 7, FUSED_MUL_ADD(0.001f, (f32)depth, -30.0f));
 }
 

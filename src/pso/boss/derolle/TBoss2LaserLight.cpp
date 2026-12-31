@@ -5,6 +5,7 @@
 #include "pso/object/ambient/TObjLight.h"
 #include "pso/object/ambient/PointLight.h"
 #include "pso/system/vector.h"
+#include "pso/object/base/TObjAction.h"
 
 const char *TBoss2LaserLight::name = "TBoss2LaserLight";
 
@@ -17,8 +18,8 @@ TBoss2LaserLight::TBoss2LaserLight(TObject *parent, Vec *position) : TObject(par
     m_color[1] = 1.0f;
     m_color[2] = 0.2f;
     m_color[3] = 2.0f;
-    m_range[0] = 0.0f;
-    m_range[1] = 0.0f;
+    m_range.inner = 0.0f;
+    m_range.outer = 0.0f;
     m_light = TObjLight::alloc_light_slot();
     if (m_light == NULL) {
         queue_destruction();
@@ -26,7 +27,7 @@ TBoss2LaserLight::TBoss2LaserLight(TObject *parent, Vec *position) : TObject(par
     }
     m_light->disable();
     m_light->set_color(m_color);
-    m_light->set_range(m_range);
+    m_light->set_range(&m_range);
 }
 
 TBoss2LaserLight::~TBoss2LaserLight() {
@@ -67,31 +68,31 @@ void TBoss2LaserLight::run_task() {
     case OFF:
         break;
     case FADE_IN:
-        range = m_range[0];
+        range = m_range.inner;
         range += 3.0f;
         if (range >= 60.0f) {
             range = 60.0f;
             m_state = ON;
         }
-        m_range[0] = range;
-        m_range[1] = 40.0f + range;
-        m_light->set_range(m_range);
+        m_range.inner = range;
+        m_range.outer = 40.0f + range;
+        m_light->set_range(&m_range);
         m_light->set_position(m_position);
         break;
     case ON:
         m_light->set_position(m_position);
         break;
     case FADE_OUT:
-        range = m_range[0];
+        range = m_range.inner;
         range -= 3.0f;
         if (range <= 0.0f) {
             range = 0.0f;
             m_state = OFF;
             m_light->disable();
         }
-        m_range[0] = range;
-        m_range[1] = 40.0f + range;
-        m_light->set_range(m_range);
+        m_range.inner = range;
+        m_range.outer = 40.0f + range;
+        m_light->set_range(&m_range);
         m_light->set_position(m_position);
         break;
     }
@@ -128,5 +129,37 @@ void TBoss2LaserTracePtcl::push_ring_point(const Vec *pos) {
     m_head++;
     if (m_head >= NUM_POINTS) {
         m_head = 0;
+    }
+}
+
+void TBoss2LaserTracePtcl::run_task() {
+    if (m_particle == NULL) {
+        m_particle = spawn_continuous_particle_effect_with_flags(m_points, m_effect_id, PARTICLE_FLAG_ANY_DISTANCE);
+        if (m_particle != NULL) {
+            m_particle->skip_next_run();
+        }
+    } else {
+        switch (m_state) {
+        case STATE_FILLING:
+            if (m_head >= m_limit) {
+                m_state = STATE_REPLAYING;
+                m_cur = 0;
+            }
+            m_particle->skip_next_run();
+            break;
+        case STATE_REPLAYING:
+            m_particle->set_position(&m_points[m_cur]);
+            m_cur++;
+            if (m_cur >= NUM_POINTS) {
+                m_cur = 0;
+            }
+            if (m_cur == m_head) {
+                m_state = STATE_DONE;
+            }
+            break;
+        case STATE_DONE:
+            m_particle->skip_next_run();
+            break;
+        }
     }
 }

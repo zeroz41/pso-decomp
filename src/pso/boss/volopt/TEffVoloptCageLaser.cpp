@@ -16,7 +16,7 @@
 #include <ginja/DebugFont.h>
 #include "AngleUnits.h"
 
-__declspec(section ".data") static RgbaColor volopt_cage_laser_colors[2] = {
+static RgbaColor volopt_cage_laser_colors[2] = {
     { 0x80FF4040 },
     { 0x80FF4040 },
 };

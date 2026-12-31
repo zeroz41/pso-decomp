@@ -36,6 +36,7 @@
 #include "pso/object/base/EntityId.h"
 #include "pso/item/ItemType.h"
 #include "pso/enemy/EnemyRtIndex.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 const char *TWindowLockOn::class_name = "TWindowLockOn";
 
@@ -120,16 +121,16 @@ void TWindowLockOn::render() {
 
     context = setup_window_draw_context(&scale);
     draw_window_frame(context);
-    if (target_position[0] != frame_position[0]) {
+    if (target_position.x != frame_position.x) {
         return;
     }
-    if (target_position[1] != frame_position[1]) {
+    if (target_position.y != frame_position.y) {
         return;
     }
-    if (target_size[0] != frame_size[0]) {
+    if (target_size.x != frame_size.x) {
         return;
     }
-    if (target_size[1] != frame_size[1]) {
+    if (target_size.y != frame_size.y) {
         return;
     }
     draw_visible_window_entries(this, reinterpret_cast<const WindowLayoutEntries *>(&entry_list), context);
@@ -199,10 +200,10 @@ void TWindowLockOn::update_for_other_player(TObjColli *player) {
     name->show_player_name(id);
     name->reveal_all();
     measure_message_text_width_default(name);
-    target_size[0] = 34.0f + name->width;
-    target_size[1] = 49.0f;
-    target_size[0] += 28.0f;
-    target_position[1] = __fnmsubs(target_size[1], height_scale, get_window_layout_y(30));
+    target_size.x = 34.0f + name->width;
+    target_size.y = 49.0f;
+    target_size.x += 28.0f;
+    target_position.y = __fnmsubs(target_size.y, height_scale, get_window_layout_y(30));
     tween_ticks = 0;
 }
 
@@ -220,22 +221,22 @@ void TWindowLockOn::update_for_item(TItem *item) {
     if (e->status_icon != ITEM_LIST_ICON_NONE) {
         e->x += 18.0f;
     }
-    target_size[0] = e->width;
-    target_size[1] = 38.0f;
+    target_size.x = e->width;
+    target_size.y = 38.0f;
     e2 = (TWindowItemRare *)get_array_entry(1);
     if (item->get_item_type() == ITEM_TYPE_WEAPON || item->get_item_type() == ITEM_TYPE_ARMOR) {
         e2->stars = (u8)item->calc_display_grade();
-        target_size[1] += 20.0f;
+        target_size.y += 20.0f;
         e2->flags &= ~2;
         r = e2->get_item_star_row_width();
-        if (target_size[0] < r) {
-            target_size[0] = r;
+        if (target_size.x < r) {
+            target_size.x = r;
         }
     } else {
         e2->flags |= 2;
     }
-    target_size[0] += 28.0f;
-    target_position[1] = __fnmsubs(target_size[1], height_scale, get_window_layout_y(30));
+    target_size.x += 28.0f;
+    target_position.y = __fnmsubs(target_size.y, height_scale, get_window_layout_y(30));
     tween_ticks = 0;
 }
 
@@ -258,10 +259,10 @@ void TWindowLockOn::update_for_enemy(TObjAction *enemy) {
     e = (TWindowItemString *)get_array_entry(0);
     TWindowDuelResult::set_default_status(e, enemy_name_for_rt_index(((TObjEnemy *)enemy)->get_rt_index()));
     e->reveal_all();
-    target_size[0] = (f32)calc_text_width(e->get_text());
-    target_size[1] = 64.0f;
+    target_size.x = (f32)calc_text_width(e->get_text());
+    target_size.y = 64.0f;
     if (!is_split_screen()) {
-        target_size[1] += 29.0f;
+        target_size.y += 29.0f;
     }
     if (enemy->has_target_attribute(TARGET_ATTRIBUTE_HIDDEN)) {
         kind = LOCK_ON_ENEMY_TYPE_HIDDEN;
@@ -283,18 +284,18 @@ void TWindowLockOn::update_for_enemy(TObjAction *enemy) {
     e->color = type_colors[kind];
     w2 = calc_text_width(e->get_text());
     w2 += width;
-    if ((f32)w2 > target_size[0]) {
-        target_size[0] = (f32)w2;
+    if ((f32)w2 > target_size.x) {
+        target_size.x = (f32)w2;
     }
-    target_size[0] += 28.0f;
-    target_position[1] = __fnmsubs(target_size[1], height_scale, get_window_layout_y(30));
+    target_size.x += 28.0f;
+    target_position.y = __fnmsubs(target_size.y, height_scale, get_window_layout_y(30));
     tween_ticks = 0;
     p = (TWindowItemBarDouble *)get_array_entry(7);
-    p->length = target_size[0] - 28.0f;
+    p->length = target_size.x - 28.0f;
     p->maximum = (f32)enemy->get_hpmax();
     p->target = (f32)enemy->hp;
     p = (TWindowItemBarDouble *)get_array_entry(8);
-    p->length = target_size[0] - 28.0f;
+    p->length = target_size.x - 28.0f;
     p->maximum = (f32)enemy->get_tpmax();
     p->target = (f32)enemy->tp;
 }

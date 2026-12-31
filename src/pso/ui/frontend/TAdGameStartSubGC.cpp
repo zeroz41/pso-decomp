@@ -12,16 +12,15 @@
 #include <ginja/ScreenQuadDraw.h>
 #include "fused.h"
 
-__declspec(section ".rodata") extern const char TAdGameStartSubGC_class_name_string[] = "TAdGameStartSubGC";
-extern const char *game_start_sub_class_name[2];
+extern const char *game_start_sub_class_name;
 
 NJS_TEXLIST *game_start_player_instance;
 
 TAdGameStartSubGC::TAdGameStartSubGC(TObject *parent, GameStartLetterLayout *layout) : TObject(parent) {
     s32 color;
-    m_name = game_start_sub_class_name[0];
+    m_name = game_start_sub_class_name;
     m_cell = layout->cell;
-    copy_vec2(&m_origin, &layout->x);
+    m_origin = layout->position;
     color = layout->color;
     m_color = color;
     m_frame = -1;
@@ -102,4 +101,4 @@ void TAdGameStartSubGC::draw_background() {
 
 #pragma pop
 
-const char *game_start_sub_class_name[2] = { TAdGameStartSubGC_class_name_string, 0 };
+const char *game_start_sub_class_name = "TAdGameStartSubGC";

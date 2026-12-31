@@ -65,7 +65,7 @@ struct TBoss6PlotFalz : public TObjEnemy {
     TBoss4Fade *fade;
     TBoss6Tube *tube; // the warp tube; ensure_tube creates it
     // The placement the constructor was given, kept with child_count cleared; spawn_type1/2
-    // copy it (copy_set_entry) and renumber it for the bodies.
+    // copy it and renumber it for the bodies.
     EnemyPlacement set_entry;
     s32 next_child_index; // added to set_index / entity_id by get_next_point
     s32 state_timer;      // frames in the current plot state
@@ -85,7 +85,7 @@ struct TBoss6PlotFalz : public TObjEnemy {
     static s32 is_in_olga_flow_area(TObjPlayer *player);
     // Puts the player at pos (position and previous position).
     static void move_player_to(TObjPlayer *player, Vec *pos);
-    void set_state_2();
+    void start_quake_shake();
     void reset_state();
     void activate_warp();
     void free_child();
@@ -116,7 +116,7 @@ struct TBoss6PlotFalz : public TObjEnemy {
     static int get_phase();
     s32 get_scene_state();
     static BmlResource *get_scene_archive();
-    static void freeze_all_players();
+    static void hold_all_players_for_service();
     void render();
     void run_task();
     void send_6xA3_action(s8 phase);
@@ -127,7 +127,7 @@ struct TBoss6PlotFalz : public TObjEnemy {
     void reset_ending_state();
     void update_plot_timer();
     void check_and_advance_state();
-    void set_state4_if_ready();
+    void request_demo_wait_t2_if_ready();
     void reset_and_recreate();
     void update_phase();
     void enter_active_state();
@@ -137,7 +137,7 @@ struct TBoss6PlotFalz : public TObjEnemy {
     s32 is_online_or_split_screen();
     int is_ready();
     void finish_and_dispatch_next_phase();
-    void check_action_7();
+    void request_demo_end_when_ready();
     void advance_timer();
     void advance_phase_if_ready();
     void update_cutscene_fade();
@@ -200,5 +200,9 @@ void apply_boss6_hit_flash_color(f32 fade, f32 hp_ratio);
 
 // TRUE when the sphere (pos, r) is out of the arena (inferred from TBoss6Rock).
 s32 boss6_sphere_blocks_player_view(Vec *pos, f32 r);
+
+inline TBoss6Type2 *TBoss6PlotFalz::get_type2() {
+    return type2_instance;
+}
 
 #endif

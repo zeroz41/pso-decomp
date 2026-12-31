@@ -38,14 +38,7 @@ LAYOUT_ASSERT(Boss4ZakoDrawEntriesOffset, offsetof(Boss4ZakoDrawBuffer, entries)
 LAYOUT_ASSERT(Boss4ZakoDrawBuffersSize, sizeof(Boss4ZakoDrawBuffer[2]) == 0xF08);
 extern "C" Boss4ZakoDrawBuffer boss4_zako_draw_buffers[2];
 
-// .sdata2 constants of the zako draw (TBoss4ZakoDraw.cpp); names inferred from the uses.
-extern const u32 zako_model_render_flags;
-extern const f32 zako_draw_height;
-extern const f32 zako_min_height;
-extern const f32 zako_fade_distance;
-extern const f32 zako_fade_full;
-extern const f32 zako_fade_color;
-
+TBoss4ZakoDraw *create_boss4_zako_draw(TObject *parent);
 void draw_area_chunk_objects();
 
 #endif

@@ -16,6 +16,7 @@
 
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
+#include "pso/system/GameUtil.h"
 #include "pso/enemy/dd/TObjEneDD.h"
 #include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
@@ -31,16 +32,6 @@
 static const BreakUpParamRow breakup_default_param_row = { 12, 0.07f, 1.5f, 0.9f, 0.12f, 0.5f, 0.5f };
 const char *TBreakUpMdl::class_name = "TBreakUpMdl";
 static const NJS_ARGB breakup_default_color = { 1.0f, 1.0f, 1.0f, 1.0f };
-
-void BreakUpParamRow::copy(BreakUpParamRow *src) {
-    fade_frames = src->fade_frames;
-    fade = src->fade;
-    speed = src->speed;
-    damping = src->damping;
-    gravity = src->gravity;
-    rise_base = src->rise_base;
-    rise_scale = src->rise_scale;
-}
 
 TBreakUpMdlInfo::TBreakUpMdlInfo(NJS_OBJECT *model) {
     alloc_breakup_piece_records(model);
@@ -145,9 +136,9 @@ TBreakUpMdl::TBreakUpMdl(TObject *parent, TBreakUpMdlInfo *model, BreakUpParamRo
     m_name = class_name;
     this->model = model;
     if (params == NULL) {
-        this->params.copy((BreakUpParamRow *)&breakup_default_param_row);
+        this->params = breakup_default_param_row;
     } else {
-        this->params.copy(params);
+        this->params = *params;
     }
     this->texlist = texlist;
     piece_count = this->model->m_count;

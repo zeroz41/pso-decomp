@@ -20,6 +20,7 @@
 #include <ginja/gjSystem.h>
 #include "fused.h"
 #include "pso/system/ControllerInputState.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 const char *TLoadingCur::class_name = "TLoadingCur";
 extern const Angle3 zero_particle_angles = { 0, 0, 0 };
@@ -80,16 +81,16 @@ void TLoadingCur::run_task() {
         x -= 1.0f;
     }
     p = &controller_input_state.keyboard;
-    if (test_previous_buttons_color(p, BUTTON_UP)) {
+    if (test_held_buttons_with_sticks(p, BUTTON_UP)) {
         y += 1.0f;
     }
-    if (test_previous_buttons_color(p, BUTTON_DOWN)) {
+    if (test_held_buttons_with_sticks(p, BUTTON_DOWN)) {
         y -= 1.0f;
     }
-    if (test_previous_buttons_color(p, BUTTON_RIGHT)) {
+    if (test_held_buttons_with_sticks(p, BUTTON_RIGHT)) {
         x += 1.0f;
     }
-    if (test_previous_buttons_color(p, BUTTON_LEFT)) {
+    if (test_held_buttons_with_sticks(p, BUTTON_LEFT)) {
         x -= 1.0f;
     }
     velocity.x = __fmadds(0.51f, x, velocity.x);

@@ -98,8 +98,8 @@ void TWindowSubInformationBoard::run_task() {
         request_info_board(&this->board);
         this->state = STATE_WAIT_FOR_BOARD;
     case STATE_WAIT_FOR_BOARD:
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
+        if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_B) ||
+            test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B)) {
             play_sound_effect(0x52F16, 0, 0, 0);
             this->state = STATE_RELEASE_BOARD;
         }
@@ -181,7 +181,7 @@ TWindowMenu *TWindowSubInformationBoard::create_info_board_menu() {
         list->add_gray_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_VIEW_THE_BOARD), 6, STATE_VIEW_BOARD);
     }
     list->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_BOARD_WRITE), 6, STATE_WRITE);
-    list->set_flag70_bit10();
+    list->set_cursor_ignores_main_stick();
     list->update_layout_height(179.0f);
     list->align_menu_entry_positions();
     return list;
@@ -211,7 +211,7 @@ TWindowMenu *TWindowSubInformationBoard::create_board_menu() {
     if (w->get_entry_count() <= 0) {
         w->add_gray_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_NO_PLAYER), 6, -1);
     }
-    w->set_flag70_bit10();
+    w->set_cursor_ignores_main_stick();
     w->set_scroll_target(223.0f, 184.0f);
     return w;
 }
@@ -232,15 +232,15 @@ TWindowMessage *TWindowSubInformationBoard::show_card_a7() {
 
 TKeyBoardControl *TWindowSubInformationBoard::open_keyboard() {
     TKeyBoardControl *keyboard = new TKeyBoardControl(this, 198, 5, 4, local_client_id);
-    keyboard->set_text(TLobby::get_info_board_text());
+    keyboard->set_text(get_info_board_text());
     keyboard->set_sub_position(get_window_layout_position(187));
-    keyboard->set_flag62_bit2();
-    keyboard->set_soft_flag60_bit1();
+    keyboard->show_window_frame();
+    keyboard->set_soft_cursor_ignores_main_stick();
     return keyboard;
 }
 
 void TWindowSubInformationBoard::set_message_index(s32 index) {
-    static const s32 message_ids[3] = { TEXT_MENU_BOARD_VIEW_HELP, TEXT_MENU_BOARD_WRITE_HELP, 0 };
+    static const s32 message_ids[2] = { TEXT_MENU_BOARD_VIEW_HELP, TEXT_MENU_BOARD_WRITE_HELP };
     if ((s32)this->shown_index != index) {
         this->shown_index = index;
         this->message_window->append_line(TWindowSubStatusDisp::get_message_10(message_ids[index]), 0x80);

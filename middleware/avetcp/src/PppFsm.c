@@ -216,8 +216,6 @@ static inline s16 read_packet_header(PppHeader *dst, PppFrame **src, s32 with_ex
     return 0;
 }
 
-#pragma push
-#pragma opt_common_subs on
 void fsm_input(PppFsm *fsm, PppFrame *payload)
 {
     PppHeader hdr;
@@ -487,7 +485,6 @@ void fsm_input(PppFsm *fsm, PppFrame *payload)
         break;
     }
 }
-#pragma pop
 void fsm_reset(PppFsm *fsm) {
     fsm->state = (fsm->flags & 0xC0) ? PPP_FSM_LISTEN : PPP_FSM_CLOSED;
     fsm->retries = fsm->max_request_attempts;
@@ -514,6 +511,7 @@ static inline PppFrame *ppp_frame_clear_length(PppFrame *frame) {
 }
 #pragma push
 #pragma opt_lifetimes off
+#pragma opt_common_subs off
 s16 ppp_fsm_send_packet(PppFsm *self, u8 code, int reply_identifier, PppFrame *payload) {
     PppFsm *fsm = self;
     PppBuffers *buffers;
@@ -667,7 +665,6 @@ s32 NetIPv4ReadHeader(ParsedIpHeader *out, PppFrame **src) {
     IPv4Header h;
     u32 hl;
     u16 frag;
-    u32 optlen;
     IPv4Header *wire;
 
     wire = &h;
@@ -698,13 +695,11 @@ s32 NetIPv4ReadHeader(ParsedIpHeader *out, PppFrame **src) {
     if (out->len - 20 < e->len) {
         e->len = out->len - 20;
     }
-    hl = (h.ver_ihl & 0xF) * 4;
-    if (hl < 20) {
+    if ((hl = (h.ver_ihl & 0xF) * 4) < 20) {
         out->optlen = 0;
         return 0xFFFF;
     }
-    optlen = hl - 20;
-    out->optlen = optlen;
+    out->optlen = hl - 20;
     if (out->optlen != 0 && ppp_buffer_read(src, out->opts, out->optlen) < out->optlen) {
         return 0xFFFF;
     }

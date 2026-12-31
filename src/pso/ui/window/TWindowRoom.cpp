@@ -33,10 +33,10 @@ TWindowRoom::TWindowRoom(char *title) : TWindowBase(&room_window_base_parameters
     entry = (TWindowItemString *)this->get_array_entry(0);
     entry->set_text_entry_string(title, 0x60);
     measure_message_text_width_default(entry);
-    target_size[0] = 10.0f + (entry->x + entry->width);
-    target_position[0] -= target_size[0];
+    target_size.x = 10.0f + (entry->x + entry->width);
+    target_position.x -= target_size.x;
     this->save_position();
-    tabParameter = calc_title_overflow_width(frame_size[0] - 16.0f);
+    tabParameter = calc_title_overflow_width(frame_size.x - 16.0f);
 }
 
 TWindowRoom::~TWindowRoom() {}
@@ -53,7 +53,7 @@ void TWindowRoom::render() {
 }
 
 void TWindowRoom::draw_tab(WindowDrawContext *context) {
-    draw_window_tab(context, &context->inner_x, tabParameter, 3);
+    draw_window_tab(context, &context->inner_position.x, tabParameter, 3);
 }
 
 void TWindowRoom::set_entry_display_value(const char *str) {

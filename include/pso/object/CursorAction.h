@@ -21,8 +21,20 @@ struct CursorAction {
     void set_npc_talk();
     void set_use();
     void set_pick_up();
-    void set_telepipe();
+
+    void set_telepipe() {
+        kind = CURSOR_ACTION_TELEPIPE;
+    }
+
     s32 get();
 };
+
+inline s32 CursorAction::get() {
+    return kind;
+}
+
+inline void CursorAction::set_use() {
+    kind = CURSOR_ACTION_USE;
+}
 
 #endif

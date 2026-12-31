@@ -3,6 +3,7 @@
 #include "pso/map/FloorArea.h"
 #include "pso/map/FloorResourceCallbacks.h"
 #include "pso/network/TLobby.h"
+#include "pso/system/scene/AreaResourceLoad.h"
 #include "pso/audio/SoundPlayback.h"
 #include "pso/object/base/TObjAction.h"
 #include "pso/audio/MusicControl.h"
@@ -11,14 +12,15 @@
 #include "pso/boss/darkfalz/TBoss4DarkFalz.h"
 #include "pso/quest/QuestStoryFlags.h"
 #include "pso/map/FloorWaveEvents.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 s32 init_ancient1_area(void) {
     load_floor_sound_bank(get_current_floor_area());
-    if (TLobby::load_area_resources() != 0) {
+    if (load_area_resources() != 0) {
         return 0;
     }
     init_area_lights();
-    TLobby::create_tasks();
+    create_area_tasks();
     if (is_split_screen()) {
         play_area_music("ship_b.adx");
     } else {
@@ -33,5 +35,5 @@ void cleanup_ancient1_area(void) {
     stop_audio_streams();
     unload_current_floor_resources();
     update_current_floor();
-    TLobby::clear_session_buffers();
+    free_area_resources();
 }

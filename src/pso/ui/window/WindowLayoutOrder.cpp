@@ -9,6 +9,7 @@
 #include "pso/system/NinjaTypes.h"
 #include "pso/object/base/TObjAction.h"
 #include "pso/ui/window/WindowLayout.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 f32 TWindowBase::get_scale() {
     return sort_depth;
@@ -97,4 +98,8 @@ NJS_POINT2 *get_window_layout_position(s32 idx) {
 
 const NJS_POINT2 *TWindowOptionCtrl::get_option_entry(int a0) {
     return &window_layout_rect_table[a0];
+}
+
+f32 get_window_layout_y(s32 idx) {
+    return get_window_layout_position(idx)->y;
 }

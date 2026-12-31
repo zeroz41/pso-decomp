@@ -53,6 +53,8 @@
 #include "fused.h"
 #include "pso/system/Difficulty.h"
 #include "pso/object/base/AttackKind.h"
+#include "pso/system/scene/OfflineGameScene.h"
+#include "pso/system/scene/TScene.h"
 
 const char *bm_fs_obj_o_torabasami_motion_names[] = { NULL };
 const char *bm_obj_ruins_pillar_motion_names[] = { NULL };
@@ -405,7 +407,7 @@ void TOTrapAncient02::update_holding() {
                 timer = reset;
                 if (target != NULL && local_client_id == target->get_entity_id()) {
                     p = get_player_by_client_id(local_client_id);
-                    if (p != NULL && p->check_player_flag1()) {
+                    if (p != NULL && p->has_movement_hold()) {
                         send_release_hold(p);
                     }
                 }

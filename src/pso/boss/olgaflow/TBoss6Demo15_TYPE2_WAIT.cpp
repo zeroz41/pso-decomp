@@ -41,7 +41,7 @@ static const WaitDemoCsnEntry wait_demo_csn_entries[10] = {
 };
 static const Vec wait_demo_orbit_center = { -10000.0f, 0.0f, 0.0f };
 
-__declspec(section ".data") s32 wait_demo_part_motion_ids[2] = { 31, 33 };
+s32 wait_demo_part_motion_ids[2] = { 31, 33 };
 
 TBoss6Demo15_TYPE2_WAIT *TBoss6Demo15_TYPE2_WAIT::alloc(TBoss6PlotFalz *plot) {
     return new TBoss6Demo15_TYPE2_WAIT(plot);
@@ -134,7 +134,7 @@ void TBoss6Demo15_TYPE2_WAIT::check_any_player_near() {
     s32 i;
     TObjPlayer *p;
     player_near = 0;
-    n = TLobby::get_registered_player_count();
+    n = get_registered_player_count();
     for (i = 0; i < n; i++) {
         p = TObjPlayer::get_player_data(i);
         if (TBoss6PlotFalz::is_active(p)) {

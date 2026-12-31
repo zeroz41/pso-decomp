@@ -151,9 +151,6 @@ void TVMSave::close_window() {
     }
 }
 
-#pragma push
-#pragma pool_data off
-
 void init_single_player_char_select_scene(void) {
     set_copy_clear_color_argb(0, 0, 0);
     reset_controller_input_state();
@@ -174,8 +171,6 @@ void init_single_player_char_select_scene(void) {
     lobby_rule_settings.reset_settings_to_default();
     render_tick();
 }
-
-#pragma pop
 
 void run_single_player_char_select_frame() {
     begin_gx_frame();

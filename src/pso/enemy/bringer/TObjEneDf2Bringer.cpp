@@ -21,7 +21,7 @@
 #include "pso/enemy/bringer/TObjEneDf2Bringer.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
-#include "pso/boss/derolle/TObjBoss2Tunnel_Snapshot.h"
+#include "pso/system/GameUtil.h"
 #include "pso/effect/TBreakUpMdl.h"
 #include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
@@ -60,6 +60,7 @@
 #include "pso/enemy/EnemyStateEvent.h"
 #include "pso/enemy/EnemyRtIndex.h"
 #include "pso/object/base/AttackKind.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 void bringer_render_node_callback(NJS_OBJECT *);
 EnemyMoveParams bringer_init_params = { 225.0f, 0.0f, 0x600, { 0, 0, 0, 0 } };
@@ -73,7 +74,7 @@ CollisionBody bringer_collision_bodies[3] = {
 };
 // clang-format on
 // The Bringer's model and motions, and the archive that holds them.
-__declspec(section ".data") const char *bm_ene_df2_bringer_model_names[2] = { "bm8_s_kb_body.nj", NULL };
+const char *bm_ene_df2_bringer_model_names[2] = { "bm8_s_kb_body.nj", NULL };
 const char *bm_ene_df2_bringer_motion_names[12] = {
     "beam_bm8_s_kb_body.njm",  "cold_bm8_s_kb_body.njm",  "damage_bm8_s_kb_body.njm", "dead_bm8_s_kb_body.njm",
     "hoe_bm8_s_kb_body.njm",   "kamae_bm8_s_kb_body.njm", "kiri_bm8_s_kb_body.njm",   "run_bm8_s_kb_body.njm",
@@ -103,7 +104,6 @@ TObjMotionAction bringer_motion_actions[11] = {
 #include "pso/network/TLobby.h"
 #include "pso/item/TItem.h"
 
-#include "pso/enemy/bringer/BringerEffects.h"
 #include "pso/enemy/bringer/TObjEneDf2Bringer_Eff_Rush.h"
 #include "pso/enemy/TObjEneDf2BringerTpDrainPoint.h"
 #include "pso/ui/hud/TNowLoading.h"
@@ -396,7 +396,7 @@ void TObjEneDf2Bringer::update_attack_child() {
         if (is_confused()) {
             contact.contact_flags |= 2;
         }
-        collider->call_vt16_with_default(&contact, attack_history);
+        collider->deliver_physical(&contact, attack_history);
     }
 }
 
@@ -491,7 +491,7 @@ s32 TObjEneDf2Bringer::target_farthest_visible_player() {
     f32 best;
     best = 0.0f;
     id = NO_ENTITY_ID;
-    count = TLobby::get_registered_player_count();
+    count = get_registered_player_count();
     for (i = 0; i < count; i++) {
         player = TObjPlayer::get_player_data(i);
         if (is_alive(player)) {
@@ -517,7 +517,7 @@ s32 TObjEneDf2Bringer::attack_visible_players() {
     s32 total;
     s32 i;
     s32 dmg;
-    count = TLobby::get_registered_player_count();
+    count = get_registered_player_count();
     total = 0;
     for (i = 0; i < count; i++) {
         player = TObjPlayer::get_player_data(i);
@@ -781,8 +781,7 @@ void TObjEneDf2Bringer::update_walk_state(s32 reason) {
         }
         ang = (s32)(RADIANS_TO_ANGLE * atan2_float(destination_direction.x, destination_direction.z));
         rotation.y = approach_angle_limited(rotation.y, ang, 0x300);
-        twist_angle =
-            TObjBoss2Tunnel::turn_toward_angle_limited(rotation.y, twist_angle, ang, 0x200, ANGLE_DEGREES(45));
+        twist_angle = turn_toward_angle_limited(rotation.y, twist_angle, ang, 0x200, ANGLE_DEGREES(45));
         prm = bringer_movement_params;
         if (destination_distance <= (f32)prm->attack_distance) {
             t = destination_direction.z * cos_table_lookup(rotation.y);
@@ -847,8 +846,7 @@ void TObjEneDf2Bringer::update_rush_state(s32 reason) {
             rotation.y = approach_angle_limited(
                 rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(destination_direction.x, destination_direction.z)),
                 0x280);
-            twist_angle = TObjBoss2Tunnel::turn_toward_angle_limited(rotation.y, twist_angle, rotation.y, 0x200,
-                                                                     ANGLE_DEGREES(45));
+            twist_angle = turn_toward_angle_limited(rotation.y, twist_angle, rotation.y, 0x200, ANGLE_DEGREES(45));
             check_collisions();
             break;
         case RUSH_STEP_RUSH:
@@ -951,7 +949,7 @@ void TObjEneDf2Bringer::update_slash_state(s32 reason) {
     case ENEMY_STATE_UPDATE:
         advance_animation();
         angle = rotation.y;
-        twist_angle = TObjBoss2Tunnel::turn_toward_angle_limited(angle, twist_angle, angle, 0x200, ANGLE_DEGREES(45));
+        twist_angle = turn_toward_angle_limited(angle, twist_angle, angle, 0x200, ANGLE_DEGREES(45));
         switch (counter) {
         case SLASH_STEP_SLASH:
             if (is_passing_frame(11.0f)) {
@@ -1299,12 +1297,12 @@ void TObjEneDf2Bringer::render() {
         fade->update();
         fading = fade->updateFromCamera(&body_center);
         if (status_flags & 2) {
-            body_fade.set_flags_and_apply_damage_color();
+            body_fade.begin_fade_render();
             if (defer_render() != 0) {
                 show = 0;
             }
         } else if (fading != 0) {
-            fade->set_flags_and_apply_damage_color();
+            fade->begin_fade_render();
             if (defer_render() != 0) {
                 show = 0;
             }
@@ -1332,9 +1330,9 @@ void TObjEneDf2Bringer::render() {
             pop_matrix();
         }
         if (status_flags & 2) {
-            body_fade.clear_flag_and_notify();
+            body_fade.end_fade_render();
         } else if (fading != 0) {
-            fade->clear_flag_and_notify();
+            fade->end_fade_render();
         }
         end_effect_render();
         model_render_flags = saved_model_render_flags;

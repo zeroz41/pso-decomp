@@ -12,9 +12,9 @@
 #include "pso/ui/Language.h"
 
 NJS_TEXNAME player_ad_texture_entry = { "f128_player_ad", 0, NULL };
-__declspec(section ".data") NJS_TEXLIST player_ad_texture_list = { &player_ad_texture_entry, 1 };
+NJS_TEXLIST player_ad_texture_list = { &player_ad_texture_entry, 1 };
 NJS_TEXNAME player_ad_eng_texture_entry = { "f128_player_ad_eng", 0, NULL };
-__declspec(section ".data") NJS_TEXLIST player_ad_eng_texture_list = { &player_ad_eng_texture_entry, 1 };
+NJS_TEXLIST player_ad_eng_texture_list = { &player_ad_eng_texture_entry, 1 };
 const char *TAdMultiPlayerNoGC::name = "TAdMultiPlayerNoGC";
 NJS_TEXLIST *player_ad_texture_list_ptr;
 

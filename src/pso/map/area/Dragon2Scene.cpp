@@ -3,6 +3,7 @@
 #include "pso/map/FloorArea.h"
 #include "pso/boss/olgaflow/TBoss6EmptyWarp.h"
 #include "pso/network/TLobby.h"
+#include "pso/system/scene/AreaResourceLoad.h"
 #include "pso/audio/MusicControl.h"
 #include "pso/object/base/TObjAction.h"
 #include "pso/system/task/TMainTask.h"
@@ -13,15 +14,16 @@
 #include "pso/map/area/Dragon2Scene.h"
 #include "pso/map/FloorWaveEvents.h"
 #include "pso/audio/SoundPlayback.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 s32 load_dragon2_scene(void) {
     load_floor_sound_bank(get_current_floor_area());
-    if (TLobby::load_area_resources() != 0) {
+    if (load_area_resources() != 0) {
         return 0;
     }
     load_static_resource_callbacks();
     init_area_lights();
-    TLobby::create_tasks();
+    create_area_tasks();
     create_boss8_demo_objects();
     play_area_music("dragon2.adx");
     return 1;
@@ -34,16 +36,16 @@ void update_field_state() {
     free_static_resource_callbacks();
     unload_current_floor_resources();
     update_current_floor();
-    TLobby::clear_session_buffers();
+    free_area_resources();
 }
 
 s32 init_particle_model() {
     load_floor_sound_bank(get_current_floor_area());
-    if (TLobby::load_area_resources() != 0) {
+    if (load_area_resources() != 0) {
         return 0;
     }
     init_area_lights();
-    TLobby::create_tasks();
+    create_area_tasks();
     if (!is_split_screen()) {
         new TEffMirror(tl_particlemodel);
     }
@@ -57,5 +59,5 @@ void refresh_lobby_state() {
     stop_cue_stream();
     unload_current_floor_resources();
     update_current_floor();
-    TLobby::clear_session_buffers();
+    free_area_resources();
 }

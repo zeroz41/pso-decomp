@@ -29,4 +29,8 @@ LAYOUT_ASSERT(TMapCsnCtrlExtent, sizeof(TMapCsnCtrl) == 0x81C);
 
 LAYOUT_ASSERT(TMapCsnCtrlGroupsOffset, offsetof(TMapCsnCtrl, groups) == 0x1C);
 
+inline CsnGroup **TMapCsnCtrl::get_collision_groups() {
+    return groups;
+}
+
 #endif

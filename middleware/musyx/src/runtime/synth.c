@@ -39,31 +39,27 @@ void synthSetBpm(s32 bpm, u8 set, u8 section) {
 }
 
 s32 synthGetTicksPerSecond(SynthVoice *svoice) {
-    u32 r = svoice->midiSet;
-    if (r == 0xFF) {
-        r = 8;
-    }
-    return synthTicksPerSecond[r][svoice->section];
+    return synthTicksPerSecond[svoice->midiSet == 0xFF ? 8 : svoice->midiSet][svoice->section];
 }
 
 void synthInitPortamento(SynthVoice *svoice) {
-    u64 fl = svoice->cFlags;
-    if ((fl & 0x20000) == 0) {
-        if (svoice->portType == 1) {
-            if ((fl & 0x1000) == 0) {
-                svoice->portTime = 0;
-            } else {
-                svoice->portTime = svoice->portDuration;
-            }
+    if (svoice->cFlags & 0x20000) {
+        return;
+    }
+
+    if (svoice->portType == 1) {
+        if (!(svoice->cFlags & 0x1000)) {
+            svoice->portTime = 0;
         } else {
             svoice->portTime = svoice->portDuration;
         }
-        svoice->portCurPitch = svoice->lastNote << 16;
+    } else {
+        svoice->portTime = svoice->portDuration;
     }
+
+    svoice->portCurPitch = svoice->lastNote << 16;
 }
 
-#pragma push
-#pragma opt_common_subs on
 u32 do_voice_portamento(u8 key, u8 midi, u8 midiSet, u32 isMaster, u32 *rejected) {
     u32 i;
     u32 vid;
@@ -122,12 +118,6 @@ u32 do_voice_portamento(u8 key, u8 midi, u8 midiSet, u32 isMaster, u32 *rejected
     }
     return vid;
 }
-#pragma pop
-
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
-#pragma opt_common_subs on
 
 static inline u32 check_portamento(u8 key, u8 midi, u8 midiSet, u32 newVID, u32 *vid) {
     u32 rejected;
@@ -229,11 +219,7 @@ u32 StartLayer(u16 layerID, s16 prio, u8 maxVoices, u16 allocId, u8 key, u8 vol,
 end:
     return vid;
 }
-#pragma pop
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
-#pragma opt_common_subs on
+
 #pragma push
 #pragma optimization_level 2
 u32 StartKeymap(u16 keymapID, s16 prio, u8 maxVoices, u16 allocId, u8 key, u8 vol, u8 panning, u8 midi,
@@ -336,11 +322,6 @@ u32 synthStartSound(u16 id, u8 prio, u8 max, u8 key, u8 vol, u8 panning, u8 midi
         return 0xFFFFFFFF;
     }
 }
-#pragma pop
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
-#pragma opt_common_subs on
 
 static inline u32 apply_portamento(SynthVoice *svoice, u32 ccents, u32 deltaTime) {
     u32 old_portCurPitch;
@@ -359,24 +340,6 @@ static inline u32 apply_portamento(SynthVoice *svoice, u32 ccents, u32 deltaTime
         }
     }
     return ccents;
-}
-
-static inline void synthInitPortamentoInline(SynthVoice *svoice) {
-    if (svoice->cFlags & 0x20000) {
-        return;
-    }
-
-    if (svoice->portType == 1) {
-        if (!(svoice->cFlags & 0x1000)) {
-            svoice->portTime = 0;
-        } else {
-            svoice->portTime = svoice->portDuration;
-        }
-    } else {
-        svoice->portTime = svoice->portDuration;
-    }
-
-    svoice->portCurPitch = svoice->lastNote << 16;
 }
 
 static inline u32 convert_cents(SynthVoice *svoice, u32 ccents) {
@@ -522,7 +485,7 @@ void LowPrecisionHandler(u32 i) {
                 sv->cFlags &= ~0x400;
             } else {
                 if ((sv->cFlags & 0x400) == 0) {
-                    synthInitPortamentoInline(sv);
+                    synthInitPortamento(sv);
                 }
                 sv->cFlags |= 0x400;
             }
@@ -546,13 +509,6 @@ void LowPrecisionHandler(u32 i) {
 end:
     UpdateTimeMIDICtrl(sv);
 }
-#pragma pop
-
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
-#pragma opt_common_subs on
-#pragma bool off
 
 void ZeroOffsetHandler(u32 i) {
     SynthVoice *sv;
@@ -680,7 +636,6 @@ void ZeroOffsetHandler(u32 i) {
 end:
     UpdateTimeMIDICtrl(sv);
 }
-#pragma pop
 
 void EventHandler(u32 voice) {
     SynthVoice *sv = &synthVoice[voice];
@@ -705,8 +660,7 @@ void EventHandler(u32 voice) {
         sv->midiDirtyFlags = 0x1FFF;
     }
 }
-#pragma push
-#pragma opt_common_subs on
+
 void synthAddJob(SynthVoice *svoice, s32 jobType, u32 deltaTime) {
     SynthQueue *newJq;
     SynthQueue **root;
@@ -769,7 +723,6 @@ void synthAddJob(SynthVoice *svoice, s32 jobType, u32 deltaTime) {
     newJq->prev = NULL;
     *root = newJq;
 }
-#pragma pop
 
 void synthStartSynthJobHandling(SynthVoice *voice) {
     voice->lastLowCallTime = synthRealTime;
@@ -814,31 +767,12 @@ void HandleFaderTermination(SynthMasterFader *smf) {
     }
 }
 
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
-#pragma opt_common_subs on
-
 static inline void HandleVoices(void) {
     SynthJobTab *jTab = &synthJobTable[synthJobTableIndex];
     HandleJobQueue(&jTab->lowPrecision, LowPrecisionHandler);
     HandleJobQueue(&jTab->event, EventHandler);
     HandleJobQueue(&jTab->zeroOffset, ZeroOffsetHandler);
     synthJobTableIndex = (synthJobTableIndex + 1) & 0x1f;
-}
-
-static inline void HandleFaderTerminationInline(SynthMasterFader *smf) {
-    switch (smf->seqMode) {
-    case 1:
-        seqStop(smf->seqId);
-        break;
-    case 2:
-        seqPause(smf->seqId);
-        break;
-    case 3:
-        seqMute(smf->seqId, 0, 0);
-        break;
-    }
 }
 
 void synthHandle(u32 deltaTime) {
@@ -861,7 +795,7 @@ void synthHandle(u32 deltaTime) {
                     smf->volume = smf->target - smf->time * (smf->target - smf->start);
                     if ((smf->time -= smf->deltaTime) <= 0.f) {
                         smf->volume = smf->target;
-                        HandleFaderTerminationInline(smf);
+                        HandleFaderTermination(smf);
                         if ((synthMasterFaderActiveFlags &= ~testFlag) == 0 && synthMasterFaderPauseActiveFlags == 0) {
                             break;
                         }
@@ -902,7 +836,6 @@ void synthHandle(u32 deltaTime) {
     hwFrameDone();
     synthRealTime += deltaTime;
 }
-#pragma pop
 
 u32 synthFXStart(u16 fid, u8 vol, u8 pan, u8 studio, u32 itd) {
     u32 ret = 0xFFFFFFFF;
@@ -920,8 +853,6 @@ u32 synthFXStart(u16 fid, u8 vol, u8 pan, u8 studio, u32 itd) {
     return ret;
 }
 
-#pragma push
-#pragma opt_common_subs on
 s32 synthFXSetCtrl(u32 vid, u8 ctrl, u8 value) {
     u32 i;
     u32 ret;
@@ -947,10 +878,7 @@ s32 synthFXSetCtrl(u32 vid, u8 ctrl, u8 value) {
 
     return ret;
 }
-#pragma pop
 
-#pragma push
-#pragma opt_common_subs on
 s32 synthFXSetCtrl14(u32 vid, u8 ctrl, u16 value) {
     u32 i;
     u32 ret;
@@ -976,7 +904,6 @@ s32 synthFXSetCtrl14(u32 vid, u8 ctrl, u16 value) {
 
     return ret;
 }
-#pragma pop
 
 void synthFXCloneMidiSetup(SynthVoice *dst, SynthVoice *src) {
     inpFXCopyCtrl(7U, dst, src);
@@ -1003,11 +930,6 @@ s32 synthSendKeyOff(int id) {
     }
     return found;
 }
-
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
-#pragma opt_common_subs on
 
 static inline void SetupFader(SynthMasterFader *smf, u8 volume, u32 time, u8 seqMode, u32 seqId) {
     smf->seqMode = seqMode;
@@ -1085,10 +1007,7 @@ void synthVolume(u8 volume, u16 time, u8 vGroup, s8 seqMode, s32 seqId) {
         return;
     }
 }
-#pragma pop
 
-#pragma push
-#pragma opt_common_subs on
 s32 synthIsFadeOutActive(u8 vGroup) {
     if (synthMasterFader[vGroup].type != 4 && (synthMasterFaderActiveFlags & (1 << vGroup)) &&
         synthMasterFader[vGroup].start > synthMasterFader[vGroup].target) {
@@ -1096,7 +1015,6 @@ s32 synthIsFadeOutActive(u8 vGroup) {
     }
     return 0;
 }
-#pragma pop
 
 void synthSetMusicVolumeType(u8 i, u8 v) {
     if (sndActive != 0) {
@@ -1128,18 +1046,6 @@ u32 synthHWMessageHandler(u32 mesg, u32 voiceID) {
     return ret;
 }
 
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
-#pragma opt_common_subs on
-
-static inline void synthSetBpmInline(u32 bpm, u8 set, u8 section) {
-    if (set == 0xFF) {
-        set = 8;
-    }
-    synthTicksPerSecond[set][section] = ((bpm << 3) * 1536) / 240;
-}
-
 static inline void synthInitJobQueue(void) {
     u8 i;
 
@@ -1157,7 +1063,7 @@ void synthInit(u32 mixFrq, u32 numVoices) {
 
     synthRealTime = 0;
     synthInfo.mixFrq = mixFrq;
-    synthSetBpmInline(120, 255, 0);
+    synthSetBpm(120, 255, 0);
     synthFlags = 0;
     synthMessageCallback = NULL;
 
@@ -1240,6 +1146,5 @@ void synthInit(u32 mixFrq, u32 numVoices) {
     synthInitJobQueue();
     hwSetMesgCallback(synthHWMessageHandler);
 }
-#pragma pop
 
 }

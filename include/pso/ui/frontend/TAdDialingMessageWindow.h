@@ -15,6 +15,7 @@ struct TAdDialingMessageWindow : public TObject {
     void set_flag_and_notify();
     void run_child_tasks();
     virtual void render();
+    static TAdDialingMessageWindow *create_dialing_message_window(const char *message, u32 delay);
 };
 
 LAYOUT_ASSERT(TAdDialingMessageWindow_size, sizeof(TAdDialingMessageWindow) == 0x2C);

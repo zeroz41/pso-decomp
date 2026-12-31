@@ -1,6 +1,7 @@
 #include "types.h"
 #include "pso/item/TObjItemLight.h"
 
+#include "pso/map/FloorPopulation.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/boss/darkfalz/TBoss4Type2.h"
 #include "pso/ui/hud/TNowLoading.h"
@@ -11,6 +12,7 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/render/NinjaUtil.h"
 #include "pso/object/TObjRoomId.h"
+#include "pso/system/scene/TScene.h"
 
 const char *TObjItemLight::class_name = "TObjItemLight";
 
@@ -46,7 +48,7 @@ void TObjItemLight::run_task() {
         p = get_player_by_client_id(i);
         if (p != 0 && p->get_floor() == get_current_floor() && p->is_locally_controlled() &&
             xz_distance_squared(&p->position, &position) < m_radius * m_radius) {
-            set_event_source_flag(8);
+            set_object_set_row_flags(SET_ROW_FINISHED);
             queue_destruction();
             return;
         }

@@ -7,7 +7,6 @@
 #include <ginja/MotionContext.h>
 #include "pso/npc/TObjNpcEnemy.h"
 #include "pso/npc/NpcAnimationBinding.h"
-#include "pso/object/lobby/LobbyPigeonPath.h"
 #include "pso/object/lobby/LobbyThemeFade.h"
 
 #include "types.h"

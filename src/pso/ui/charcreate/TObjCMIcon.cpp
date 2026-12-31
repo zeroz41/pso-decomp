@@ -12,17 +12,15 @@
 CreationIconState creation_icon_states[7];
 f32 TObjCMIcon::horizontal_scroll_offset;
 
-extern const char TObjCMIcon_class_name_string[11] = "TObjCMIcon";
-__declspec(section ".rodata") CreationIconState creation_initial_icon_state = { 0x1 };
-
-const char *cm_icon_name_ptr = TObjCMIcon_class_name_string;
+const char *cm_icon_name_ptr = "TObjCMIcon";
+const CreationIconState creation_initial_icon_state = { 0x1 };
 
 CreationIconGroup TObjCMIcon::icon_group_table[7] = {
     { 2, { 0x38, 0xA8, 0, 0 } },    { 2, { 0x38, 0xA9, 0, 0 } }, { 2, { 0x38, 0xAA, 0, 0 } },
     { 3, { 0x38, 0x37, 0xAA, 0 } }, { 2, { 0x37, 0xA7, 0, 0 } }, { 2, { 0x37, 0xAB, 0, 0 } },
     { 2, { 0x37, 0xAC, 0, 0 } },
 };
-__declspec(section ".data") vec2f cm_icon_screen_position = { 604.0f, 443.0f };
+NJS_POINT2 cm_icon_screen_position = { 604.0f, 443.0f };
 
 TObjCMIcon::TObjCMIcon(TObject *parent) : TObject(parent) {
     m_name = cm_icon_name_ptr;
@@ -70,7 +68,7 @@ void TObjCMIcon::run_task() {
                 s32 j;
                 FUSED_ADD_TO(p->x, 0.05f, x - p->x);
                 for (j = 0; j < g->count; j++) {
-                    x += (f32)(TObjCMMainMenu::get_creation_sprite_id(get_sprite_id(g->sprite_ids[j])) + 4);
+                    x += (f32)(get_creation_sprite_id(get_sprite_id(g->sprite_ids[j])) + 4);
                 }
                 x += 8.0f;
             }
@@ -84,7 +82,7 @@ void TObjCMIcon::run_task() {
 void TObjCMIcon::render() {
     s32 idx[7];
     f32 keys[7];
-    vec2f pos;
+    NJS_POINT2 pos;
     s32 i;
     s32 j;
     s32 id;
@@ -127,7 +125,7 @@ void TObjCMIcon::render() {
         for (n = 0; n < g->count; n++) {
             s = get_sprite_id(g->sprite_ids[n]);
             draw_ui_sprite(s, &pos, z, depth);
-            pos.x += (f32)(TObjCMMainMenu::get_creation_sprite_id(s) + 4);
+            pos.x += (f32)(get_creation_sprite_id(s) + 4);
         }
     }
     restore_saved_depth_alpha_state();
@@ -137,18 +135,12 @@ s32 TObjCMIcon::get_sprite_id(s32 sprite_id) {
     return sprite_id;
 }
 
-void TObjCMIcon::copy_icon_state(CreationIconState *dst, CreationIconState *src) {
-    dst->hidden = src->hidden;
-    dst->fade = src->fade;
-    dst->x = src->x;
-}
-
 void TObjCMIcon::init_icon_table() {
     CreationIconState *entry;
     s32 i = 0;
     entry = creation_icon_states;
     do {
-        copy_icon_state(entry, &creation_initial_icon_state);
+        *entry = creation_initial_icon_state;
         i += 1;
         entry++;
     } while (i < ARRAY_COUNT(creation_icon_states));
@@ -176,6 +168,6 @@ void TObjCMIcon::reset_icon_flags() {
     }
 }
 
-void TObjCMIcon::set_screen_position(const vec2f *pos) {
-    copy_vec2(&cm_icon_screen_position, const_cast<vec2f *>(pos));
+void TObjCMIcon::set_screen_position(const NJS_POINT2 *pos) {
+    cm_icon_screen_position = *pos;
 }

@@ -21,6 +21,7 @@
 #include "pso/system/byteswap.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/enemy/EnemyRtIndex.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
 
 // The joint's one collision body (init_params copies it), then its class name.
 extern const CollisionBody boss7_joint_collision_body_desc = { { 0.0f, 0.0f, 0.0f },
@@ -70,7 +71,7 @@ TBoss7Joint::TBoss7Joint(TObject *parent, u16 id, s16 set_index, Vec *position, 
 
 s32 TBoss7Joint::init_params() {
     init_position_vectors();
-    copy_collision_body(&collision_body, &boss7_joint_collision_body_desc);
+    collision_body = boss7_joint_collision_body_desc;
     set_collision_body(&collision_body);
     transform_part_positions();
     reset_hp(get_battle_stats_params(16), get_battle_attack_params(15), get_battle_resistance_params(16));
@@ -161,8 +162,8 @@ u32 TBoss7Joint::is_shell_broken() {
 }
 
 void G_BarbaRayBossActions_6xAA::init() {
-    header.subcommand = SUBCMD_6xAA_BARBA_RAY_BOSS_ACTIONS;
-    header.size = sizeof(*this) / 4;
+    subcommand = SUBCMD_6xAA_BARBA_RAY_BOSS_ACTIONS;
+    size = sizeof(*this) / 4;
 }
 
 void G_BarbaRayBossActions_6xAA::send() {
@@ -171,8 +172,8 @@ void G_BarbaRayBossActions_6xAA::send() {
 }
 
 void G_BarbaRayBossActions_6xA9::init() {
-    header.subcommand = SUBCMD_6xA9_BARBA_RAY_BOSS_ACTIONS;
-    header.size = sizeof(*this) / 4;
+    subcommand = SUBCMD_6xA9_BARBA_RAY_BOSS_ACTIONS;
+    size = sizeof(*this) / 4;
 }
 
 void G_BarbaRayBossActions_6xA9::send() {
@@ -181,13 +182,13 @@ void G_BarbaRayBossActions_6xA9::send() {
 }
 
 void G_BarbaRayBossActions_6xA9::bswap() {
-    header.bswap();
+    bswap_header();
     bswap_16((u16 *)&what);
     bswap_16((u16 *)&action_index);
 }
 
 void G_BarbaRayBossActions_6xAA::bswap() {
-    header.bswap();
+    bswap_header();
     bswap_16((u16 *)&what);
     bswap_16((u16 *)&action_index);
     bswap_32(&target_client_id);

@@ -3,7 +3,7 @@
 
 #include "pso/system/task/TObject.h"
 #include "types.h"
-#include "pso/math/TMath.h"
+#include "pso/system/NinjaTypes.h"
 
 class TChCrEffWall : public TObject {
 public:
@@ -11,7 +11,6 @@ public:
     TChCrEffWall(TObject *_w1);
     virtual ~TChCrEffWall();
     virtual void render();
-    static void draw_default_sprite(s32 sprite_id, const vec2f *position, f32 depth);
 };
 
 TChCrEffWall *create_TChCrEffWall(TObject *parent);

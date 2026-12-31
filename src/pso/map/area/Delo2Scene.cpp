@@ -2,6 +2,7 @@
 #include "pso/map/FloorResourceCallbacks.h"
 #include "pso/map/FloorArea.h"
 #include "pso/network/TLobby.h"
+#include "pso/system/scene/AreaResourceLoad.h"
 #include "pso/map/area/AreaScene.h"
 #include "pso/audio/MusicControl.h"
 #include "pso/object/base/TObjAction.h"
@@ -13,15 +14,16 @@
 #include "pso/map/area/Delo2Scene.h"
 #include "pso/map/FloorWaveEvents.h"
 #include "pso/audio/SoundPlayback.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 s32 init_scene_delo2(void) {
     load_floor_sound_bank(get_current_floor_area());
-    if (TLobby::load_area_resources() != 0) {
+    if (load_area_resources() != 0) {
         return 0;
     }
     init_boss7_tunnel();
     init_area_lights();
-    TLobby::create_tasks();
+    create_area_tasks();
     create_boss7_tunnel();
     debug_area_hook(0);
     play_area_music("delo2.adx");
@@ -38,5 +40,5 @@ void update_subsystems() {
     free_boss7_tunnel();
     unload_current_floor_resources();
     update_current_floor();
-    TLobby::clear_session_buffers();
+    free_area_resources();
 }

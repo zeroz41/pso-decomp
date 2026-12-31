@@ -13,6 +13,7 @@
 #include "pso/object/base/TObjAction.h"
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 TBoss8DragonLeaderPart *boss8_dragon_leader_part;
 
@@ -38,7 +39,7 @@ TBoss8DragonLeaderPart::TBoss8DragonLeaderPart(TObject *object, EnemyPlacement *
     if (boss8_dragon_leader_part == NULL) {
         boss8_dragon_leader_part = this;
     }
-    copy_set_entry(&this->set_entry, set_data);
+    this->set_entry = *set_data;
 }
 
 TBoss8DragonLeaderPart::~TBoss8DragonLeaderPart() {
@@ -55,7 +56,7 @@ s32 TBoss8DragonLeaderPart::setup_attack_slot(Vec *pos, s32 angle, s32 index, En
     if ((index < 0) || (index > 5)) {
         return 0;
     }
-    copy_set_entry(dst, &this->set_entry);
+    *dst = this->set_entry;
     dst->enemy_index = this->get_part_set_index(index);
     dst->child_count = 0;
     dst->id = this->get_part_entity_id(index);
@@ -202,7 +203,7 @@ void TBoss8Dragon::update_all_parts() {
         for (i = 1; i < 6; i++) {
             TBoss8Dragon *part = (TBoss8Dragon *)get_enemy_entity(boss8_dragon_leader_part->get_part_entity_id(i));
             if (part != NULL) {
-                part->set_state_22();
+                part->request_fade_mode();
             }
         }
     }

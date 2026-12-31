@@ -39,4 +39,12 @@ void release_photon_blast_requests(PhotonBlastRegistry *registry);
 
 void append_photon_blast_request(PhotonBlastRegistry *registry, u16 client_id, s16 kind);
 
+inline PhotonBlastRegistry::~PhotonBlastRegistry() {}
+
+inline PhotonBlastRegistry::PhotonBlastRegistry() {}
+
+inline PhotonBlastRequest *PhotonBlastRegistry::get_element(s32 index) {
+    return &slots[index];
+}
+
 #endif

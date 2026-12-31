@@ -52,9 +52,9 @@ struct TObjEneEpsilonGuard : public TObjEneEpsilon {
     TObjEneEpsilonGuard(TObject *parent, TObjEneEpsilonBody *body, s32 entity_id, s32 set_index, const Vec *pos,
                         s32 angle);
     virtual ~TObjEneEpsilonGuard();
-    s32 test_flag_80();
+    s32 is_blocked_by_player();
     s32 is_following_body();
-    void set_flag_2_and_clear_status();
+    void request_orbit();
     void state_fade_out(s32 msg);
     void state_move_out(s32 msg);
     void calc_joint_position(Vec *out, s32 joint); // world position of joint's origin
@@ -88,8 +88,23 @@ struct TObjEneEpsilonGuard : public TObjEneEpsilon {
     f32 effect_scale;           // 0..1 scale of the effect model and of model_desc[1]
     TObjColli *collider;        // the second collision body (model_desc[1]), built in init_model_and_state
     Vec effect_anchor;          // filled by the camera-ctrl callback; the effects spawn there
-    s32 flags;                  // state bits; bit 4 while it follows the body
-    u16 body_id;                // entity id of the TObjEneEpsilonBody that spawned it
+
+    // Bits of flags.
+    enum flag_id {
+        FLAG_MOVE_OUT_REQUESTED = 0x1, // request_move_out: STATE_FOLLOW_BODY goes on to STATE_MOVE_OUT
+        FLAG_ORBIT_REQUESTED = 0x2,    // request_orbit: STATE_MOVE_OUT goes on to STATE_ORBIT
+        FLAG_ORBITING = 0x4,
+        FLAG_FADE_OUT_REQUESTED = 0x8, // request_fade_out: STATE_ORBIT goes on to STATE_FADE_OUT
+        FLAG_FOLLOWS_BODY = 0x10,
+        FLAG_EFFECT_ACTIVE = 0x20,     // the attack effect runs and is drawn
+        FLAG_BROKEN = 0x40,            // STATE_BREAK
+        FLAG_BLOCKED_BY_PLAYER = 0x80, // follows COLLISION_BODY_BLOCKED_BY_PLAYER
+        FLAG_ORBIT_REVERSED = 0x100,   // request_move_out: orbits the other way
+        FLAG_AT_ORBIT_RADIUS = 0x200,  // the move out has reached the orbit radius
+    };
+
+    s32 flags;   // flag_id bits
+    u16 body_id; // entity id of the TObjEneEpsilonBody that spawned it
     u8 pad_472[0x4A];
     TAppearAlpha fade;
     static TObjEneEpsilonGuard *create(TObjEneEpsilonBody *body, s32 entity_id, s32 set_index, const Vec *pos,
@@ -99,9 +114,9 @@ struct TObjEneEpsilonGuard : public TObjEneEpsilon {
     s32 is_guard_active();
     s32 is_state_flag_set();
     s32 is_guard_ready();
-    void clear_and_flag_state();
-    void set_flag_8_and_notify();
-    void set_target(const Vec *pos, s32 angle, s32 reverse);
+    void start_attack_effect();
+    void request_fade_out();
+    void request_move_out(const Vec *pos, s32 angle, s32 reverse);
     static void advance_camera_ctrl_step(NJS_OBJECT *);
     void handle_message(s32 msg);
     void handle_break_state(s32 msg);
@@ -119,5 +134,7 @@ extern player_stats *epsilon_guard_stats_params;
 extern AttackParams *epsilon_guard_attack_params;
 extern ActorParamBlock *epsilon_guard_resistance_params;
 extern TObjEneEpsilonGuardParams *epsilon_guard_movement_params;
+
+extern CollisionBody epsilon_guard_model_desc[];
 
 #endif

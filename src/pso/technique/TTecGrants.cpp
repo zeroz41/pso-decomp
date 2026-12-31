@@ -82,7 +82,7 @@ TTecGrants::TTecGrants(TObjBase *owner, Vec *origin, TargetCursorList *target_li
     : TTecBomb(owner, origin, level) {
     m_name = tec_grants_class_name;
     init_parameters();
-    copy_technique_target_list(&targets, target_list);
+    targets = *target_list;
     frames = 0;
     if (source != NULL) {
         sourceId = source->get_entity_id();
@@ -310,7 +310,7 @@ void TTecGrantsEffRing::render() {
 
 void TTecGrants::init_parameters() {
     TechniqueParams *scaled = calc_technique_parameters(TECHNIQUE_GRANTS, level, NO_ENTITY_ID);
-    params.copy(scaled);
+    params = *scaled;
     if (level >= 15 && !is_technique_ready()) {
         params.power = (f32)(tech_high_level_linear_power_table[TECHNIQUE_GRANTS].base +
                              tech_high_level_linear_power_table[TECHNIQUE_GRANTS].per_level * level);

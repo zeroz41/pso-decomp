@@ -12,7 +12,9 @@
 #include "pso/map/FloorArea.h"
 #include "pso/object/base/TObjAction.h"
 #include "pso/system/task/TObject.h"
-#include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/system/GameModeQueries.h"
+#include "pso/system/scene/TScene.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
 
 // Per-area {sound cue, mode} rows, indexed by the object's set parameter.
 const EnvSoundRow env_sound_table_pioneer2[] = {
@@ -140,7 +142,7 @@ TObjEnvSound::TObjEnvSound(TObject *parent, ObjectSetData *set_data) : TObjBase(
     apply_object_set_data(set_data);
     table = environment_sound_tables_by_area[get_current_floor_area()];
     if (table != NULL) {
-        TObjEnvSoundGlobal::copy_env_sound_row(&sound, const_cast<EnvSoundRow *>(&table[set_params[0]]));
+        sound = table[set_params[0]];
     } else {
         queue_destruction();
         return;
@@ -253,7 +255,7 @@ s32 TObjEnvSoundEx::init_sound_params() {
     s32 ok = 1;
     const EnvSoundRow *table = environment_sound_tables_by_area[get_current_floor_area()];
     if (table != NULL) {
-        TObjEnvSoundGlobal::copy_env_sound_row(&sound, const_cast<EnvSoundRow *>(&table[set_params[0]]));
+        sound = table[set_params[0]];
     } else {
         ok = 0;
         sound.cue = -1;
@@ -304,16 +306,11 @@ void TObjEnvSoundGlobal::run_task() {
 
 void TObjEnvSoundGlobal::render() {}
 
-void TObjEnvSoundGlobal::copy_env_sound_row(EnvSoundRow *dst, EnvSoundRow *src) {
-    dst->cue = src->cue;
-    dst->mode = src->mode;
-}
-
 s32 TObjEnvSoundGlobal::setup_sound() {
     s32 result = 1;
     const EnvSoundRow *table = environment_sound_tables_by_area[get_current_floor_area()];
     if (table != NULL) {
-        copy_env_sound_row(&this->sound, const_cast<EnvSoundRow *>(&table[this->set_params[0]]));
+        this->sound = table[this->set_params[0]];
     } else {
         result = 0;
         this->sound.cue = -1;

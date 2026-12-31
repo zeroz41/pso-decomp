@@ -28,15 +28,13 @@ class AreaAttackHistory;
 // The boss's models and motions, loaded from bm_boss2_de_rol_le(_a).bml by load_resources.
 
 // The 6x13 subcommand: the boss's new action state (handle_6x13_de_rol_le_boss_actions).
-struct DeRolLeActionPacket : game_subcommand {
-    G_ClientIDHeader header;
+struct DeRolLeActionPacket : G_ClientIDHeader {
     s16 state;
     s16 sequence_index;
 };
 
 // The 6x14 subcommand: 6x13 plus the target (handle_6x14_de_rol_le_boss_actions_with_target).
-struct DeRolLeActionTargetPacket : game_subcommand {
-    G_ClientIDHeader header;
+struct DeRolLeActionTargetPacket : G_ClientIDHeader {
     s16 state;
     s16 sequence_index;
     s32 target_id;

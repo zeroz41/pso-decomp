@@ -22,7 +22,7 @@ extern "C" {
 extern const char *bm_fe_obj_tank_hikari_motion_names[1];
 extern const char *bm_fe_obj_tank_hikari_model_names[2];
 const char *bm_fe_obj_tank_hikari_motion_names[1] = { NULL };
-__declspec(section ".data") const char *bm_fe_obj_tank_hikari_model_names[2] = { "fe_obj_tank_hikari.gj", NULL };
+const char *bm_fe_obj_tank_hikari_model_names[2] = { "fe_obj_tank_hikari.gj", NULL };
 BmlResourceDescriptor bm_fe_obj_tank_hikari_resource_descriptor = { "bm_fe_obj_tank_hikari.bml",
                                                                     bm_fe_obj_tank_hikari_model_names,
                                                                     bm_fe_obj_tank_hikari_motion_names, 1, 0 };

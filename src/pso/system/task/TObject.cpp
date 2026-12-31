@@ -6,7 +6,7 @@
 #include <ginja/ChunkMaterialState.h>
 #include "pso/ui/LoadingInfoIcon.h"
 #include "pso/render/CameraCapture.h"
-#include "pso/system/debug_print.h"
+#include "pso/system/GlobalNewDelete.h"
 #include "pso/render/render_util.h"
 #include <ginja/ProjectedStripDraw.h>
 #include <ginja/GinjaTextureMatrices.h>

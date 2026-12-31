@@ -19,7 +19,6 @@
 #include <ginja/ScreenQuadDraw.h>
 #include "pso/ui/window/HeadingEntry.h"
 #include "pso/player/LocalClientId.h"
-extern const char symbol_chat_face_type_class_name_string[29] = "TWindowSubSymbolChatFaceType";
 
 // clang-format off
 SymbolChatFaceTypeWindowLayout symbol_chat_face_type_layout_entries = {
@@ -40,7 +39,7 @@ WindowDescriptor symbol_chat_face_type_window_layout = {
     0x43,
 };
 
-const char *TWindowSubSymbolChatFaceType::class_name = symbol_chat_face_type_class_name_string;
+const char *TWindowSubSymbolChatFaceType::class_name = "TWindowSubSymbolChatFaceType";
 
 TWindowSubSymbolChatFaceType::TWindowSubSymbolChatFaceType(const NJS_POINT2 *position, s8 *chat_color)
     : TWindowBase(&symbol_chat_face_type_window_layout, 4, position) {
@@ -67,12 +66,12 @@ void TWindowSubSymbolChatFaceType::run_task() {
     if (!window_sub_symbol_chat_face_type->is_open()) {
         window_sub_symbol_chat_face_type->handle_input();
         context = &controller_input_state.controllers[0];
-        if (test_pressed_buttons_packed(context, BUTTON_A) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_A)) {
+        if (test_pressed_buttons_with_cstick(context, BUTTON_A) ||
+            test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_A)) {
             window_sub_symbol_chat_face_type->confirm_selection();
         }
-        if (test_pressed_buttons_packed(context, BUTTON_B) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
+        if (test_pressed_buttons_with_cstick(context, BUTTON_B) ||
+            test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B)) {
             window_sub_symbol_chat_face_type->close_when_chat_closed();
         }
     }
@@ -106,8 +105,8 @@ void TWindowSubSymbolChatFaceType::draw_face_selection(WindowDrawContext *contex
     NJS_POINT2 corner;
     entry_index = get_face_index();
     face = (TWindowItemTexture *)get_array_entry(entry_index);
-    corner.x = face->x - 3.0f;
-    corner.y = face->y - 3.0f;
+    corner.x = face->pos.x - 3.0f;
+    corner.y = face->pos.y - 3.0f;
     draw_selection_corners(context, (f32 *)&corner, 66.0f, 0.3f);
 }
 
@@ -132,8 +131,8 @@ void draw_selection_corners(WindowDrawContext *ctx, f32 *pos, f32 size, f32 amp)
     amp = (f32)(actor_frame_tick & 0xF) * amp;
     size -= 12.0f;
     depth = -1.0f / (0.26909998f + ctx->depth);
-    x = ctx->inner_x + pos[0];
-    y = ctx->inner_y + pos[1];
+    x = ctx->inner_position.x + pos[0];
+    y = ctx->inner_position.y + pos[1];
     begin_screen_draw(1);
     set_texture_list(hud_texlist);
     set_draw_texture_and_color(2, alpha | 0xFF0000 | 0xFFFF);
@@ -180,24 +179,24 @@ void draw_selection_corners(WindowDrawContext *ctx, f32 *pos, f32 size, f32 amp)
 
 void TWindowSubSymbolChatFaceType::handle_input() {
     ControllerInputContext *input = &controller_input_state.controllers[0];
-    if (test_buttons_press_or_repeat(input, BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT, 6, 1) ||
-        test_buttons_press_or_repeat(&controller_input_state.keyboard,
-                                     BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT, 6, 1)) {
+    if (test_buttons_press_or_repeat_with_cstick(input, BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT, 6, 1) ||
+        test_buttons_press_or_repeat_with_cstick(&controller_input_state.keyboard,
+                                                 BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT, 6, 1)) {
         play_sound_effect(0x54100, NULL, 0, 0);
-        if (test_buttons_press_or_repeat(input, BUTTON_UP, 6, 1) ||
-            test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_UP, 6, 1)) {
+        if (test_buttons_press_or_repeat_with_cstick(input, BUTTON_UP, 6, 1) ||
+            test_buttons_press_or_repeat_with_cstick(&controller_input_state.keyboard, BUTTON_UP, 6, 1)) {
             this->cursor_row = (this->cursor_row - 1);
         }
-        if (test_buttons_press_or_repeat(input, BUTTON_DOWN, 6, 1) ||
-            test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_DOWN, 6, 1)) {
+        if (test_buttons_press_or_repeat_with_cstick(input, BUTTON_DOWN, 6, 1) ||
+            test_buttons_press_or_repeat_with_cstick(&controller_input_state.keyboard, BUTTON_DOWN, 6, 1)) {
             this->cursor_row = (this->cursor_row + 1);
         }
-        if (test_buttons_press_or_repeat(input, BUTTON_RIGHT, 6, 1) ||
-            test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_RIGHT, 6, 1)) {
+        if (test_buttons_press_or_repeat_with_cstick(input, BUTTON_RIGHT, 6, 1) ||
+            test_buttons_press_or_repeat_with_cstick(&controller_input_state.keyboard, BUTTON_RIGHT, 6, 1)) {
             this->cursor_col = (this->cursor_col + 1);
         }
-        if (test_buttons_press_or_repeat(input, BUTTON_LEFT, 6, 1) ||
-            test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_LEFT, 6, 1)) {
+        if (test_buttons_press_or_repeat_with_cstick(input, BUTTON_LEFT, 6, 1) ||
+            test_buttons_press_or_repeat_with_cstick(&controller_input_state.keyboard, BUTTON_LEFT, 6, 1)) {
             this->cursor_col = (this->cursor_col - 1);
         }
         if ((s8)this->cursor_col < 0) {
@@ -226,4 +225,8 @@ void TWindowSubSymbolChatFaceType::close_when_chat_closed() {
         play_sound_effect(0x52F16, 0, 0, 0);
         this->result_flags |= 2;
     }
+}
+
+s32 TWindowSubSymbolChatFaceType::get_face_index() {
+    return (s8)cursor_col + (s8)cursor_row * 2;
 }

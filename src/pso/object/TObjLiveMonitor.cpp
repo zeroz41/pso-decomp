@@ -35,6 +35,8 @@
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 #include "fused.h"
+#include "pso/system/scene/OfflineGameScene.h"
+#include "pso/system/scene/TScene.h"
 
 BmlResource *live_monitor_shared_resource;
 s32 TObjLiveCameraCtrl::next_slot;

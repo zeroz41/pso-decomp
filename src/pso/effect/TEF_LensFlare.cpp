@@ -22,9 +22,9 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/network/client_id.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
-__declspec(section ".rodata") extern const char lens_flare_class_name_string[] = "TEF_LensFlare";
-const char *TEF_LensFlare::class_name = lens_flare_class_name_string;
+const char *TEF_LensFlare::class_name = "TEF_LensFlare";
 
 // The reflections the constructor hands to every flare (render() draws the first nine).
 LensFlareElement lens_flare_reflected_element_descriptors[10] = {

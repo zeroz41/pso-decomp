@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include "pso/system/task/TObject.h"
+#include "pso/camera/TCamStoreEvt.h"
 
 #include <dolphin/mtx/GeoTypes.h>
 
@@ -249,7 +250,6 @@ public:
     static void reset_view_state();
     static void reset();
     static void select_active_controller(s8 index);
-    static CameraMatrix *copy_view_params(CameraMatrix *dst, const CameraMatrix *src);
     void calc_axes_from_angles(s32 pitch, s32 yaw);
     // Views on screen: 1, or 2 to 4 in a split-screen game.
     static int get_view_count();
@@ -292,5 +292,33 @@ s32 restore_player_cameras(void);
 void set_active_camera_pose(Vec *position, Vec *target);
 void set_active_camera_pose_from_params(CameraParams *params);
 void start_camera_shake(s32 frames, f32 amplitude);
+
+inline void TCameraCtrl::reset_mode() {
+    camera_mode = 0;
+}
+
+inline void TCameraCtrl::set_camera_view_count(int count) {
+    camera_view_count = count;
+}
+
+inline void TCameraCtrl::set_mode(int mode) {
+    camera_mode = mode;
+}
+
+inline int TCameraCtrl::get_mode() {
+    return fixed_npc_camera_active;
+}
+
+inline s8 TCameraCtrl::get_view_state() {
+    return active_view;
+}
+
+inline s32 TCameraCtrl::get_viewport_y() {
+    return viewport_y;
+}
+
+inline s32 TCameraCtrl::get_viewport_x() {
+    return viewport_x;
+}
 
 #endif

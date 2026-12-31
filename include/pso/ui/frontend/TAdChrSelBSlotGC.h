@@ -6,7 +6,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/ui/frontend/CardCheckState.h"
 
-struct CharacterSlotPosition;
+struct NJS_POINT2;
 
 class TAdSubPlyItemGC;
 class TAdChrSelSlotGC;
@@ -73,7 +73,7 @@ struct TAdChrSelBSlotGC : public TObject {
     void create_children();
     static void render(void *self);
     s32 is_character_transferred(u32 i);
-    PlayerSlotLabel *build_slot_entry(s32 index, s32 slot, const CharacterSlotPosition *pos);
+    PlayerSlotLabel *build_slot_entry(s32 index, s32 slot, const NJS_POINT2 *pos);
     void update_save_finished();
     void update_wait_save();
     void start_save();

@@ -42,4 +42,6 @@ extern s32 quest_bgm_ctrl_bgm_issued_flag;
 
 LAYOUT_ASSERT(TQuestBgmCtrlSize, sizeof(TQuestBgmCtrl) == 0x1C);
 
+extern const char *quest_bgm_area_filename_table[];
+
 #endif

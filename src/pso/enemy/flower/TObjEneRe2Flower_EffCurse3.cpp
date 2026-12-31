@@ -29,7 +29,7 @@ const char *TObjEneRe2Flower_EffCurse3::class_name = re2_flower_eff_curse3_class
 
 GinjaTextureInput player_render_target;
 NJS_TEXNAME player_render_texture_name;
-__declspec(section ".data") NJS_TEXLIST player_render_texlist;
+NJS_TEXLIST player_render_texlist;
 
 void create_render_texture() {
     set_render_rect(&player_render_target, player_render_texture_buffer = ::operator new[](2048), 0x902, 32, 32);

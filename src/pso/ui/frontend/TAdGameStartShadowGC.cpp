@@ -13,33 +13,32 @@ const char *TAdGameStartShadowGC::name = "TAdGameStartShadowGC";
 NJS_TEXLIST *TAdGameStartShadowGC::texture_list;
 
 TAdGameStartShadowGC::TAdGameStartShadowGC(TObject *parent) : TObject(parent) {
-    TAdGameStartShadowGC *self = this;
     u32 i;
-    self->m_name = name;
-    self->m_color = -1;
-    self->m_alpha = 0;
-    self->m_frame = -1;
+    m_name = name;
+    m_color = -1;
+    m_alpha = 0;
+    m_frame = -1;
     texture_list = get_multiplay_texture_list();
-    for (i = 0; i < ARRAY_COUNT(self->m_quads); i++) {
-        self->m_quads[i].x0 = 128.0f * (f32)i;
-        self->m_quads[i].x1 = 128.0f + self->m_quads[i].x0;
-        self->m_quads[i].y0 = 190.0f;
-        self->m_quads[i].y1 = 128.0f + self->m_quads[i].y0;
+    for (i = 0; i < ARRAY_COUNT(m_quads); i++) {
+        m_quads[i].x0 = 128.0f * (f32)i;
+        m_quads[i].x1 = 128.0f + m_quads[i].x0;
+        m_quads[i].y0 = 190.0f;
+        m_quads[i].y1 = 128.0f + m_quads[i].y0;
     }
-    self->m_quads[0].u0 = 0.0f;
-    self->m_quads[0].v0 = 0.75f;
-    self->m_quads[0].u1 = 0.25f;
-    self->m_quads[0].v1 = 1.0f;
+    m_quads[0].u0 = 0.0f;
+    m_quads[0].v0 = 0.75f;
+    m_quads[0].u1 = 0.25f;
+    m_quads[0].v1 = 1.0f;
     for (i = 1; i < 4; i++) {
-        self->m_quads[i].u0 = 0.25f;
-        self->m_quads[i].v0 = 0.75f;
-        self->m_quads[i].u1 = 0.5f;
-        self->m_quads[i].v1 = 1.0f;
+        m_quads[i].u0 = 0.25f;
+        m_quads[i].v0 = 0.75f;
+        m_quads[i].u1 = 0.5f;
+        m_quads[i].v1 = 1.0f;
     }
-    self->m_quads[4].u0 = 0.5f;
-    self->m_quads[4].v0 = 0.75f;
-    self->m_quads[4].u1 = 0.75f;
-    self->m_quads[4].v1 = 1.0f;
+    m_quads[4].u0 = 0.5f;
+    m_quads[4].v0 = 0.75f;
+    m_quads[4].u1 = 0.75f;
+    m_quads[4].v1 = 1.0f;
 }
 
 TAdGameStartShadowGC::~TAdGameStartShadowGC() {}

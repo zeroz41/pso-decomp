@@ -1360,16 +1360,22 @@ def generate_build_ninja(
         ###
         # Generate progress report
         ###
+        # The report compares each compiled object as the linker leaves it: linker_view.py
+        # writes that view of the project, without the weak data no link keeps.
         n.comment("Generate progress report")
+        linker_view = config.tools_dir / "linker_view.py"
+        linker_view_dir = build_path / "linker_view"
+        symbols_path = config.config_path.parent / "symbols.txt"
         n.rule(
             name="report",
-            command=f"{objdiff} report generate $objdiff_report_args -o $out",
+            command=f"{CHAIN}$python {linker_view} --project objdiff.json {symbols_path} {linker_view_dir} && "
+            f"{objdiff} report generate -p {linker_view_dir} $objdiff_report_args -o $out",
             description="REPORT",
         )
         n.build(
             outputs=report_path,
             rule="report",
-            implicit=[objdiff, "objdiff.json", "all_source"],
+            implicit=[objdiff, "objdiff.json", "all_source", linker_view, symbols_path],
             order_only="post-build",
         )
 
@@ -1396,7 +1402,7 @@ def generate_build_ninja(
         n.build(
             outputs=report_baseline_path,
             rule="report",
-            implicit=[objdiff, "all_source", "always"],
+            implicit=[objdiff, "all_source", linker_view, symbols_path, "always"],
             order_only="post-build",
         )
         n.build(

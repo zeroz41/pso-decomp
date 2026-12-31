@@ -17,55 +17,9 @@
 #include "pso/system/AsyncFileRead.h"
 #include "pso/system/FileExtension.h"
 #include "ArrayCount.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 static const char gstream_class_name[] = "TGStream";
-const char city_gsl_path[] = "gsl_city.gsl";
-const char forest01_gsl_path[] = "gsl_forest01.gsl";
-const char forest02_gsl_path[] = "gsl_forest02.gsl";
-const char cave01_gsl_path[] = "gsl_cave01.gsl";
-const char cave02_gsl_path[] = "gsl_cave02.gsl";
-const char cave03_gsl_path[] = "gsl_cave03.gsl";
-const char machine01_gsl_path[] = "gsl_machine01.gsl";
-const char machine02_gsl_path[] = "gsl_machine02.gsl";
-const char ancient01_gsl_path[] = "gsl_ancient01.gsl";
-const char ancient02_gsl_path[] = "gsl_ancient02.gsl";
-const char ancient03_gsl_path[] = "gsl_ancient03.gsl";
-const char versus01_gsl_path[] = "gsl_versus01.gsl";
-const char versus02_gsl_path[] = "gsl_versus02.gsl";
-const char labo_gsl_path[] = "gsl_labo.gsl";
-const char ruins01_gsl_path[] = "gsl_ruins01.gsl";
-const char space01_gsl_path[] = "gsl_space01.gsl";
-const char aforest01_gsl_path[] = "gsl_aforest01.gsl";
-const char aforest02_gsl_path[] = "gsl_aforest02.gsl";
-const char acave01_gsl_path[] = "gsl_acave01.gsl";
-const char acave02_gsl_path[] = "gsl_acave02.gsl";
-const char acave03_gsl_path[] = "gsl_acave03.gsl";
-const char amachine01_gsl_path[] = "gsl_amachine01.gsl";
-const char amachine02_gsl_path[] = "gsl_amachine02.gsl";
-const char aancient01_gsl_path[] = "gsl_aancient01.gsl";
-const char aancient02_gsl_path[] = "gsl_aancient02.gsl";
-const char aancient03_gsl_path[] = "gsl_aancient03.gsl";
-const char aversus01_gsl_path[] = "gsl_aversus01.gsl";
-const char aversus02_gsl_path[] = "gsl_aversus02.gsl";
-const char aruins01_gsl_path[] = "gsl_aruins01.gsl";
-const char aspace01_gsl_path[] = "gsl_aspace01.gsl";
-const char jungle01_gsl_path[] = "gsl_jungle01.gsl";
-const char jungle02_gsl_path[] = "gsl_jungle02.gsl";
-const char jungle03_gsl_path[] = "gsl_jungle03.gsl";
-const char jungle04_gsl_path[] = "gsl_jungle04.gsl";
-const char jungle05_gsl_path[] = "gsl_jungle05.gsl";
-const char seabed01_gsl_path[] = "gsl_seabed01.gsl";
-const char seabed02_gsl_path[] = "gsl_seabed02.gsl";
-const char jungle06_gsl_path[] = "gsl_jungle06.gsl";
-const char jungle07_gsl_path[] = "gsl_jungle07.gsl";
-const char jungle01_multi_gsl_path[] = "gsl_jungle01_multi.gsl";
-const char jungle02_multi_gsl_path[] = "gsl_jungle02_multi.gsl";
-const char jungle03_multi_gsl_path[] = "gsl_jungle03_multi.gsl";
-const char jungle04_multi_gsl_path[] = "gsl_jungle04_multi.gsl";
-const char jungle05_multi_gsl_path[] = "gsl_jungle05_multi.gsl";
-const char seabed01_multi_gsl_path[] = "gsl_seabed01_multi.gsl";
-const char seabed02_multi_gsl_path[] = "gsl_seabed02_multi.gsl";
-const char empty_gsl_path[4] = "";
 char *gsl_archive_path_buffer_ptr = (char *)gsl_archive_entries;
 u8 *gstream_tmp_buffer;
 AdxfHandle *gsl_adxf_handle;
@@ -77,34 +31,81 @@ s32 gstream_buffer_read_offset;
 s32 gstream_buffer_valid_size;
 int gstream_file_size;
 
-const char *area_gsl_filename_table[23] = {
-    city_gsl_path,      forest01_gsl_path,  forest02_gsl_path,  cave01_gsl_path,    cave02_gsl_path,
-    cave03_gsl_path,    machine01_gsl_path, machine02_gsl_path, ancient01_gsl_path, ancient02_gsl_path,
-    ancient03_gsl_path, empty_gsl_path,     empty_gsl_path,     empty_gsl_path,     empty_gsl_path,
-    empty_gsl_path,     versus01_gsl_path,  versus02_gsl_path,  labo_gsl_path,      ruins01_gsl_path,
-    ruins01_gsl_path,   space01_gsl_path,   space01_gsl_path
-};
+const char *area_gsl_filename_table[23] = { "gsl_city.gsl",
+                                            "gsl_forest01.gsl",
+                                            "gsl_forest02.gsl",
+                                            "gsl_cave01.gsl",
+                                            "gsl_cave02.gsl",
+                                            "gsl_cave03.gsl",
+                                            "gsl_machine01.gsl",
+                                            "gsl_machine02.gsl",
+                                            "gsl_ancient01.gsl",
+                                            "gsl_ancient02.gsl",
+                                            "gsl_ancient03.gsl",
+                                            "",
+                                            "",
+                                            "",
+                                            "",
+                                            "",
+                                            "gsl_versus01.gsl",
+                                            "gsl_versus02.gsl",
+                                            "gsl_labo.gsl",
+                                            "gsl_ruins01.gsl",
+                                            "gsl_ruins01.gsl",
+                                            "gsl_space01.gsl",
+                                            "gsl_space01.gsl" };
 
-const char *ultimate_area_gsl_filename_table[23] = {
-    city_gsl_path,       aforest01_gsl_path,  aforest02_gsl_path,  acave01_gsl_path,    acave02_gsl_path,
-    acave03_gsl_path,    amachine01_gsl_path, amachine02_gsl_path, aancient01_gsl_path, aancient02_gsl_path,
-    aancient03_gsl_path, empty_gsl_path,      empty_gsl_path,      empty_gsl_path,      empty_gsl_path,
-    empty_gsl_path,      aversus01_gsl_path,  aversus02_gsl_path,  labo_gsl_path,       aruins01_gsl_path,
-    aruins01_gsl_path,   aspace01_gsl_path,   aspace01_gsl_path
-};
+const char *ultimate_area_gsl_filename_table[23] = { "gsl_city.gsl",
+                                                     "gsl_aforest01.gsl",
+                                                     "gsl_aforest02.gsl",
+                                                     "gsl_acave01.gsl",
+                                                     "gsl_acave02.gsl",
+                                                     "gsl_acave03.gsl",
+                                                     "gsl_amachine01.gsl",
+                                                     "gsl_amachine02.gsl",
+                                                     "gsl_aancient01.gsl",
+                                                     "gsl_aancient02.gsl",
+                                                     "gsl_aancient03.gsl",
+                                                     "",
+                                                     "",
+                                                     "",
+                                                     "",
+                                                     "",
+                                                     "gsl_aversus01.gsl",
+                                                     "gsl_aversus02.gsl",
+                                                     "gsl_labo.gsl",
+                                                     "gsl_aruins01.gsl",
+                                                     "gsl_aruins01.gsl",
+                                                     "gsl_aspace01.gsl",
+                                                     "gsl_aspace01.gsl" };
 
-const char *ep2_area_gsl_filename_table[13] = { jungle01_gsl_path, jungle02_gsl_path, jungle03_gsl_path,
-                                                jungle04_gsl_path, jungle05_gsl_path, seabed01_gsl_path,
-                                                seabed02_gsl_path, empty_gsl_path,    empty_gsl_path,
-                                                empty_gsl_path,    empty_gsl_path,    jungle06_gsl_path,
-                                                jungle07_gsl_path };
+const char *ep2_area_gsl_filename_table[13] = { "gsl_jungle01.gsl",
+                                                "gsl_jungle02.gsl",
+                                                "gsl_jungle03.gsl",
+                                                "gsl_jungle04.gsl",
+                                                "gsl_jungle05.gsl",
+                                                "gsl_seabed01.gsl",
+                                                "gsl_seabed02.gsl",
+                                                "",
+                                                "",
+                                                "",
+                                                "",
+                                                "gsl_jungle06.gsl",
+                                                "gsl_jungle07.gsl" };
 
-const char *ep2_multi_area_gsl_filename_table[13] = {
-    jungle01_multi_gsl_path, jungle02_multi_gsl_path, jungle03_multi_gsl_path, jungle04_multi_gsl_path,
-    jungle05_multi_gsl_path, seabed01_multi_gsl_path, seabed02_multi_gsl_path, empty_gsl_path,
-    empty_gsl_path,          empty_gsl_path,          empty_gsl_path,          jungle06_gsl_path,
-    jungle07_gsl_path
-};
+const char *ep2_multi_area_gsl_filename_table[13] = { "gsl_jungle01_multi.gsl",
+                                                      "gsl_jungle02_multi.gsl",
+                                                      "gsl_jungle03_multi.gsl",
+                                                      "gsl_jungle04_multi.gsl",
+                                                      "gsl_jungle05_multi.gsl",
+                                                      "gsl_seabed01_multi.gsl",
+                                                      "gsl_seabed02_multi.gsl",
+                                                      "",
+                                                      "",
+                                                      "",
+                                                      "",
+                                                      "gsl_jungle06.gsl",
+                                                      "gsl_jungle07.gsl" };
 
 void reset_gstream_globals(void) {
     gstream_tmp_buffer = NULL;

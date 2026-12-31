@@ -22,8 +22,7 @@ enum gogo_ball_goal_flag {
 };
 
 // 6x79: where the lobby Go-Go ball was thrown from.
-struct G_GoGoBall_6x79 : game_subcommand {
-    G_ClientIDHeader header;
+struct G_GoGoBall_6x79 : G_ClientIDHeader {
     s32 sequence;
     s32 angle;
     f32 x;
@@ -78,7 +77,6 @@ struct GoGoBallConfig {
     u16 ball_type;               // gogo_ball_type_id: selects the ball's model and textures
     f32 throw_forward_speed_alt; // used instead when the sync state's mode is GOGO_BALL_THROW_ALT
     f32 throw_up_speed_alt;
-    void copy_state(GoGoBallConfig *src);
 };
 
 LAYOUT_ASSERT(GoGoBallConfig_size, sizeof(GoGoBallConfig) == 0x54);

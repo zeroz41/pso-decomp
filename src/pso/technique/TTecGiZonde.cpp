@@ -30,7 +30,7 @@ TTecGiZonde::TTecGiZonde(TObjBase *source, Vec *pos, TargetCursorList *targets, 
     s32 h;
     m_name = TTecGiZonde_name_ref;
     init_parameters();
-    copy_technique_target_list(&this->targetList, targets);
+    this->targetList = *targets;
     switch (band) {
     case 0:
         if ((h = play_sound_effect(0x4002A509, &position, 0, 0)) >= 0) {
@@ -218,7 +218,7 @@ void TTecGiZonde::apply_to_target(TObjAction *target) {
 
 void TTecGiZonde::init_parameters() {
     TechniqueParams *scaled = calc_technique_parameters(TECHNIQUE_GIZONDE, level, NO_ENTITY_ID);
-    params.copy(scaled);
+    params = *scaled;
     if (level >= 15 && !is_technique_ready()) {
         params.power = (f32)(tech_high_level_linear_power_table[TECHNIQUE_GIZONDE].base +
                              tech_high_level_linear_power_table[TECHNIQUE_GIZONDE].per_level * level);

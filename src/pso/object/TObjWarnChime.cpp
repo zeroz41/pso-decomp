@@ -9,6 +9,7 @@
 #include "pso/map/FloorArea.h"
 #include "pso/network/client_id.h"
 #include "ArrayCount.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 const char *TObjWarnChime_name = "TObjWarnChime";
 
@@ -116,7 +117,7 @@ s32 TObjWarnChime::should_update() {
 
     if (!is_split_screen()) {
         player = get_player_by_client_id(local_client_id);
-        if (player == NULL || player->check_player_state_flag_2()) {
+        if (player == NULL || player->has_died_without_revival_item()) {
             return 0;
         }
         if (!is_quest_active()) {

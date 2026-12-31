@@ -27,4 +27,8 @@ LAYOUT_ASSERT(TObjDFUsoTower_state_offset, offsetof(TObjDFUsoTower, fade_state) 
 LAYOUT_ASSERT(TObjDFUsoTower_alpha_offset, offsetof(TObjDFUsoTower, fade_alpha) == 0x94);
 LAYOUT_ASSERT(TObjDFUsoTower_size, sizeof(TObjDFUsoTower) == 0x98);
 
+inline void TObjDFUsoTower::set_fade_state(fade_state_id state) {
+    fade_state = state;
+}
+
 #endif

@@ -56,7 +56,6 @@ void clear_guild_warning_on_quest_exit(void);
 s32 get_guild_quest_list_stage(void);
 int is_in_hunter_guild(int client_id);
 
-TShopSequence *create_lobby_object_05(TObjPlayer *player);
 TShopSequence *handle_main_phase(TObjPlayer *player);
 int get_selected_quest_id();
 void update_guild_or_quest_phase();

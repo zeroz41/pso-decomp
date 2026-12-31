@@ -146,6 +146,8 @@ static inline s16 frag_chain_contig_check(NetFragPacket *node, s16 *pn, NetFragP
    packet once every fragment is there, else 0.  f is the second fragment where the search for the new one's place
    starts, then walks the fragments to copy them into the packet.  pkt holds the chain's last fragment until the
    packet is allocated. */
+#pragma push
+#pragma opt_common_subs off
 NetPacket *reassemble_fragment_packet(NetFragPacket *node, u8 *self, u16 hdr_len, u16 frag_off, u16 frag_len, u8 more, s16 iface) {
     NetBufferRef src;
     s16 i;
@@ -301,6 +303,7 @@ NetPacket *reassemble_fragment_packet(NetFragPacket *node, u8 *self, u16 hdr_len
     }
     return pkt;
 }
+#pragma pop
 
 /* Once a second: datagrams whose time ran out are dropped (after an ICMP time-exceeded message). */
 void update_timeout_entries(void) {
@@ -434,9 +437,9 @@ s32 fragment_remove_packet(NetworkAddress *src, u32 ident) {
     return -1;
 }
 
+/* Takes a free datagram for (src, ident), freeing everything else if none is left, and appends it to the list. */
 #pragma push
 #pragma opt_propagation off
-/* Takes a free datagram for (src, ident), freeing everything else if none is left, and appends it to the list. */
 NetFragPacket *fragment_alloc_packet(NetworkAddress *src, s32 ident, u8 ttl) {
     NetFragPacket *e;
     NetFragPacket **ent;

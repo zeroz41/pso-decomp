@@ -209,7 +209,7 @@ void TPhotonMylla::render() {
         translate_matrix(0, position.x, position.y, position.z);
         rotate_matrix_y(0, rotation.y);
         saved_model_render_flags = model_render_flags;
-        copy_argb(&saved_model_draw_color, &model_material_color);
+        saved_model_draw_color = model_material_color;
         saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
         saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
         model_render_flags |= 0x200820;
@@ -223,7 +223,7 @@ void TPhotonMylla::render() {
         set_material_alpha_compare_reference(0xBF);
         chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
         chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
-        copy_argb(&model_material_color, &saved_model_draw_color);
+        model_material_color = saved_model_draw_color;
         model_render_flags = saved_model_render_flags;
         clear_photon_blast_joint_callback();
         pop_matrix();

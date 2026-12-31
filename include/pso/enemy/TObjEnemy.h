@@ -70,7 +70,7 @@ struct TObjEnemy : public TObjAction {
     s32 rt_index; // the enemy type: enemy_name_for_rt_index and remap_area_sound_id take it, set_param stores it
     static s32 apply_by_index(s16 index, const EnemyStateRecord *record);
     int unregister_object();
-    s32 mask_sub_flags(s32 mask);
+    s32 mask_enemy_set_row_flags(s32 mask);
 };
 
 LAYOUT_ASSERT(EnemyMoveParamsSize, sizeof(EnemyMoveParams) == 0x1C);

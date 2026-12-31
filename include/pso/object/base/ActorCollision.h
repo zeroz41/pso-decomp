@@ -36,8 +36,6 @@ void clear_hit_actors();
 // The slot the actor has, else a free one given to it; -1 when all are taken.
 s32 add_hit_actor(TObjColli *actor);
 int set_hit_actor_slot(int slot, TObjColli *actor);
-CollisionBox *copy_collision_box(CollisionBox *dst, const CollisionBox *src);
-void copy_collision_sphere(CollisionSphere *dst, CollisionSphere *src);
 // The sphere of a body on the ground plane (y 0); 1 when written to *out.
 s32 test_collider_sphere_overlap_xz(Vec origin, CollisionBody *body, CollisionSphere *out);
 s32 resolve_player_box_contact(TObjColli *actor, TObjColli *other, CollisionBody *contact);

@@ -42,7 +42,7 @@
 #include "pso/ui/keyboard/KeyBoardMenu.h"
 #include "pso/ui/window/WindowLayoutRecord.h"
 #include "pso/item/item_create.h"
-#include "pso/ui/window/HelpWindowToggle.h"
+#include "pso/ui/window/TWindowMainMenu.h"
 #include "pso/enemy/dimedian/TObjEneDimedian.h"
 #include "pso/weapon/TItemWeapon.h"
 #include "pso/item/ItemType.h"
@@ -175,49 +175,10 @@ WindowDescriptor window_help_item_layout = {
     3,
 };
 
-void TWindowHelpItem::unlock_page_flip() {
-    u8 flags = this->help_flags;
-    if (flags & 2) {
-        this->help_flags = flags & ~0x4;
-    }
-}
-
-void TWindowHelpItem::lock_page_flip() {
-    this->help_flags |= 0x4;
-}
-
-s16 TObjPlayer::get_dfp() {
-    return dfp;
-}
-
-s16 TObjPlayer::get_efr() {
-    return element_resist[ELEMENT_FIRE];
-}
-
-s16 TObjPlayer::get_edk() {
-    return element_resist[ELEMENT_DARK];
-}
-
-s16 TObjPlayer::get_elt() {
-    return element_resist[ELEMENT_LIGHT];
-}
-
-void TWindowItemParamItem::set_flag0_bit20() {
-    flags |= 0x20;
-}
-
-s32 TWindowItemParamItem::get_value() {
-    return value;
-}
-
-const char *get_help_text_string(s32 id) {
-    return text_language_group_table[TEXT_GROUP_HELP][id];
-}
-
 TWindowHelpItem::TWindowHelpItem(const NJS_POINT2 *pos, s32 idx)
     : TWindowBase(&window_help_item_layout, (s16)idx, pos) {
     this->m_name = class_name;
-    copy_vec2(target_position, const_cast<NJS_POINT2 *>(pos));
+    target_position = *pos;
     this->save_position();
     this->help_flags = 0;
     page_indicator = new PageIndicator(0, 3, client_index);
@@ -285,7 +246,7 @@ void TWindowHelpItem::update_cursor_selection() {
         this->active_id = this->secondary_id;
         return;
     }
-    this->help_flags &= 0xFE;
+    this->help_flags &= ~1;
     active_item = NULL;
     this->active_id = -1;
 }
@@ -386,7 +347,7 @@ void TWindowHelpItem::dispatch_item_help() {
 
     entry_list.destroy_all_items();
     if (active_id == -1) {
-        help_flags &= 0xF8;
+        help_flags &= ~7;
         m_callback = NULL;
         return;
     }
@@ -438,7 +399,7 @@ void TWindowHelpItem::dispatch_item_help() {
             }
             break;
         default:
-            help_flags &= 0xFC;
+            help_flags &= ~3;
             m_callback = NULL;
             break;
         }
@@ -691,8 +652,8 @@ void TWindowHelpItem::update_stat_comparison() {
     e3->set_value(pl->get_ata());
     e1->set_value(pl->get_dfp());
     e4->set_value(pl->get_evp());
-    e2->set_value(q->stats.mst);
-    e5->set_value(q->stats.lck);
+    e2->set_value(q->mst);
+    e5->set_value(q->lck);
     if (primary_item == 0) {
         return;
     }
@@ -741,16 +702,16 @@ void TWindowHelpItem::show_weapon_attributes() {
         c = (TWindowItemParamItem *)(get_array_entry(2));
         d = (TWindowItemParamItem *)(get_array_entry(3));
         e = (TWindowItemParamItem *)(get_array_entry(4));
-        a->set_help_text(native_attribute_label);
-        b->set_help_text(abeast_attribute_label);
-        c->set_help_text(machine_attribute_label);
-        d->set_help_text(dark_attribute_label);
+        a->set_help_text("Native");
+        b->set_help_text("A.Beast");
+        c->set_help_text("Machine");
+        d->set_help_text("Dark");
         e->set_help_text("Hit");
-        a->set_flag0_bit20();
-        b->set_flag0_bit20();
-        c->set_flag0_bit20();
-        d->set_flag0_bit20();
-        e->set_flag0_bit20();
+        a->set_shows_percent();
+        b->set_shows_percent();
+        c->set_shows_percent();
+        d->set_shows_percent();
+        e->set_shows_percent();
         set_percentage_rows(player->get_attribute_entry(0), &TWindowItemParamItem::set_value);
         if (primary_item != 0) {
             if (is_item_already_equipped()) {
@@ -958,7 +919,7 @@ void TWindowHelpItem::show_mag_growth() {
     lv->set_help_text(TWindowSubStatusDisp::get_message_10(TEXT_MENU_MAG_LEVEL));
     sy->set_help_text(TWindowSubStatusDisp::get_message_10(TEXT_MENU_MAG_SYNCHRO));
     iq->set_help_text(TWindowSubStatusDisp::get_message_10(TEXT_MENU_MAG_IQ));
-    sy->set_flag0_bit20();
+    sy->set_shows_percent();
     lv->set_value(mag.get_level());
     sy->set_value(mag.get_synchro());
     iq->set_value(mag.get_iq());
@@ -1239,7 +1200,7 @@ void TWindowHelpItem::update_tech_disk_details() {
 void TWindowHelpItem::update_tech_disk_stats() {
     PlayerRequirementStats stats;
     TObjPlayer *player;
-    CharacterAppearanceFields *appearance;
+    disp_data_part2 *appearance;
     TWindowItemNumber *mst_entry;
     stats.clear_fields();
     player = get_player_by_client_id(client_index);
@@ -1247,7 +1208,7 @@ void TWindowHelpItem::update_tech_disk_stats() {
         appearance = &player->appearance;
         if (appearance != NULL) {
             mst_entry = (TWindowItemNumber *)get_array_entry(5);
-            if (!(appearance->classFlags & CLASS_FLAG_ANDROID) &&
+            if (!(appearance->class_flags & CLASS_FLAG_ANDROID) &&
                 (player->build_player_equipment_requirement_stats(&stats) != 0)) {
                 mst_entry->value = stats.mst;
             }

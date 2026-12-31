@@ -4,6 +4,9 @@
 #include "pso/render/psoLoadTexture.h"
 #include "pso/boss/galgryphon/TObjBoss5Common.h"
 #include "pso/system/BmlResourceDescriptor.h"
+#include "pso/system/BmlResource.h"
+#include "pso/system/memory.h"
+#include "pso/render/GinjaTexture.h"
 
 const char *bm_obj_boss5_common_model_names[9] = {
     "fe_obj001_hasira_kuzure.gj",
@@ -36,4 +39,14 @@ void TObjBoss5Common::load_resources() {
         texture_list = LoadPvmFileTls("obj_boss5_common.gvm");
         break;
     }
+}
+
+void TObjBoss5Common::free_resources() {
+    if (texture_list != NULL) {
+        release_texture_list(texture_list);
+        safe_free(texture_list);
+        texture_list = NULL;
+    }
+    delete model_archive;
+    model_archive = 0;
 }

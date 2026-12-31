@@ -28,12 +28,12 @@
 #include "pso/system/ControllerInputState.h"
 
 const char *TWindowGetComCard::class_name = "TWindowGetComCard";
-__declspec(section ".data") NJS_POINT2 TWindowGetComCard::window_rect = { 152.0f, 370.0f };
+NJS_POINT2 TWindowGetComCard::window_rect = { 152.0f, 370.0f };
 
 TWindowGetComCard::TWindowGetComCard(TObject *parent) : TObject(parent) {
     TObjPlayer *player;
     static const f32 pos[2] = { 10.0f, 277.0f };
-    static const f32 size[3] = { 264.0f, 104.0f, 0.0f };
+    static const f32 size[2] = { 264.0f, 104.0f };
     m_name = class_name;
     message = TWindowMessage::create((const NJS_POINT2 *)pos, size, 1);
     confirmation = NULL;
@@ -78,10 +78,10 @@ void TWindowGetComCard::run_task() {
     switch (state) {
     case STATE_START:
     case STATE_REVEAL_MESSAGE:
-        if (((TWindowMessagePage *)message)->is_message_window_ready()) {
+        if (message->is_message_window_ready()) {
             state = STATE_OPEN_CONFIRMATION;
         }
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_A)) {
+        if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_A)) {
             message->complete_reveal();
             state = STATE_OPEN_CONFIRMATION;
         }
@@ -93,7 +93,7 @@ void TWindowGetComCard::run_task() {
         }
         if (confirmation == 0) {
             confirmation = init_shop_judgment_window(&window_rect);
-            confirmation->set_flag70_bit10();
+            confirmation->set_cursor_ignores_main_stick();
         }
         confirmation->clear_flag_and_release();
         state = STATE_CONFIRMATION;
@@ -120,14 +120,14 @@ void TWindowGetComCard::run_task() {
             remove_first_received_card();
             queue_destruction();
             state = STATE_DONE;
-        } else if (test_pressed_buttons_packed(&controller_input_state.controllers[port], BUTTON_B) ||
-                   test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
+        } else if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[port], BUTTON_B) ||
+                   test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B)) {
             play_sound_effect(0x52F16, 0, 0, 0);
             state = STATE_OPEN_CONFIRMATION;
         }
         break;
     case STATE_INVENTORY_FULL:
-        if (timer-- <= 0 || test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_A)) {
+        if (timer-- <= 0 || test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_A)) {
             remove_first_received_card();
             queue_destruction();
             state = STATE_DONE;

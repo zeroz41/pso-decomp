@@ -29,10 +29,6 @@ const char *ad_title_gc_class_name = "TAdTitleGC";
 
 NJS_TEXLIST *title_midashi_texlist_current;
 
-int game_files_modified() {
-    return game_files_modified_flag;
-}
-
 // The title texture helpers.
 void load_title_midashi_texture() {
     update_menu_cursor();

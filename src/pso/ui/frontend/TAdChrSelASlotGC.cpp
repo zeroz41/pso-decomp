@@ -30,33 +30,33 @@
 
 static const ChrSelPlateLayout chr_sel_a_slot_plate_layout = { 180.0f, 38.0f, { 0xDD, 0x90, 0x48, 0x00 }, 0 };
 // Plate positions of the four entries (CHR_SEL_A_SLOT_MODE_PLATE_A)
-static const CharacterSlotPosition chr_sel_a_slot_plate_positions[4] = {
+static const NJS_POINT2 chr_sel_a_slot_plate_positions[4] = {
     { 131.0f, 182.0f },
     { 131.0f, 225.0f },
     { 131.0f, 268.0f },
     { 131.0f, 311.0f },
 };
-static const CharacterSlotPosition chr_sel_a_slot_label_pos = { 126.0f, 156.0f };
-static const CharacterSlotPosition chr_sel_a_slot_header_pos = { 134.0f, 118.0f };
+static const NJS_POINT2 chr_sel_a_slot_label_pos = { 126.0f, 156.0f };
+static const NJS_POINT2 chr_sel_a_slot_header_pos = { 134.0f, 118.0f };
 static const ChrSelPlateLayout chr_sel_a_slot_plate_layout_b = { 180.0f, 38.0f, { 0x36, 0xBC, 0x30, 0x01 }, 0 };
-static const CharacterSlotPosition chr_sel_a_slot_left_plate_positions[4] = {
+static const NJS_POINT2 chr_sel_a_slot_left_plate_positions[4] = {
     { 28.0f, 182.0f },
     { 28.0f, 225.0f },
     { 28.0f, 268.0f },
     { 28.0f, 311.0f },
 };
-static const CharacterSlotPosition chr_sel_a_slot_right_plate_positions[3] = {
+static const NJS_POINT2 chr_sel_a_slot_right_plate_positions[3] = {
     { 234.0f, 182.0f },
     { 234.0f, 225.0f },
     { 234.0f, 268.0f },
 };
-static const CharacterSlotPosition chr_sel_a_slot_left_label_pos = { 23.0f, 156.0f };
-static const CharacterSlotPosition chr_sel_a_slot_right_label_pos = { 228.0f, 154.0f };
-static const CharacterSlotPosition chr_sel_a_slot_left_header_pos = { 35.0f, 118.0f };
-// Message window positions passed to copy_vec2
-static const CharacterSlotPosition chr_sel_a_slot_message_pos = { 128.0f, 182.0f };
-static const CharacterSlotPosition chr_sel_a_slot_left_message_pos = { 24.0f, 182.0f };
-static const CharacterSlotPosition chr_sel_b_slot_message_pos = { 431.0f, 182.0f };
+static const NJS_POINT2 chr_sel_a_slot_left_label_pos = { 23.0f, 156.0f };
+static const NJS_POINT2 chr_sel_a_slot_right_label_pos = { 228.0f, 154.0f };
+static const NJS_POINT2 chr_sel_a_slot_left_header_pos = { 35.0f, 118.0f };
+// Message window positions
+static const NJS_POINT2 chr_sel_a_slot_message_pos = { 128.0f, 182.0f };
+static const NJS_POINT2 chr_sel_a_slot_left_message_pos = { 24.0f, 182.0f };
+static const NJS_POINT2 chr_sel_b_slot_message_pos = { 431.0f, 182.0f };
 const char *TAdChrSelASlotGC::name = "TAdChrSelASlotGC";
 
 TAdChrSelASlotGC *chr_sel_a_slot_instance;
@@ -541,9 +541,6 @@ void TAdChrSelASlotGC::update_pso12_character_file() {
     }
 }
 
-#pragma push
-#pragma pool_data off
-
 void TAdChrSelASlotGC::push_plate_positions() {
     if (this->player_load->get_card_check_state() >= CARD_CHECK_STATE_A_READY) {
         switch (this->mode) {
@@ -585,8 +582,7 @@ void TAdChrSelASlotGC::populate_slot_entries() {
             for (i = 0; i < ARRAY_COUNT(chr_sel_a_slot_plate_positions); i++) {
                 this->player_items->set_entry_text(build_slot_entry(i, i, &chr_sel_a_slot_plate_positions[i]));
                 if (is_character_transferred(i)) {
-                    this->move_plate->add_plate_rect(
-                        const_cast<CharacterSlotPosition *>(&chr_sel_a_slot_plate_positions[i]));
+                    this->move_plate->add_plate_rect(const_cast<NJS_POINT2 *>(&chr_sel_a_slot_plate_positions[i]));
                 }
             }
             break;
@@ -596,8 +592,7 @@ void TAdChrSelASlotGC::populate_slot_entries() {
             for (i = 0; i < ARRAY_COUNT(chr_sel_a_slot_left_plate_positions); i++) {
                 this->player_items->set_entry_text(build_slot_entry(i, i, &chr_sel_a_slot_left_plate_positions[i]));
                 if (is_character_transferred(i)) {
-                    this->move_plate->add_plate_rect(
-                        const_cast<CharacterSlotPosition *>(&chr_sel_a_slot_left_plate_positions[i]));
+                    this->move_plate->add_plate_rect(const_cast<NJS_POINT2 *>(&chr_sel_a_slot_left_plate_positions[i]));
                 }
             }
             for (j = 0; j < ARRAY_COUNT(chr_sel_a_slot_right_plate_positions); j++) {
@@ -616,8 +611,6 @@ void TAdChrSelASlotGC::populate_slot_entries() {
         this->state = STATE_READY;
     }
 }
-
-#pragma pop
 
 void TAdChrSelASlotGC::update_ready() {}
 
@@ -653,26 +646,21 @@ void TAdChrSelASlotGC::update_save_failed() {}
 
 void TAdChrSelASlotGC::update_save_done() {}
 
-#pragma push
-#pragma pool_data off
-
 TWindowBase *TAdChrSelASlotGC::create_slot_message_window(s32 kind, s32 text) {
     NJS_POINT2 pos;
     TWindowMenu *w;
     switch (kind) {
     case 0:
-        copy_vec2(&pos, const_cast<CharacterSlotPosition *>(this->mode == CHR_SEL_A_SLOT_MODE_PLATE_B
-                                                                ? &chr_sel_a_slot_left_message_pos
-                                                                : &chr_sel_a_slot_message_pos));
+        pos = this->mode == CHR_SEL_A_SLOT_MODE_PLATE_B ? chr_sel_a_slot_left_message_pos : chr_sel_a_slot_message_pos;
         break;
     case 1:
-        copy_vec2(&pos, const_cast<CharacterSlotPosition *>(&chr_sel_b_slot_message_pos));
+        pos = chr_sel_b_slot_message_pos;
         break;
     }
     w = create_window_menu_default(&pos, 1);
     w->add_text_entry(get_localized_text_entry(TEXT_GROUP_CHARACTER_CARD_ERRORS, text), 0x21, 0);
     w->disable_input();
-    w->set_status_flag_80();
+    w->hide_selection_highlight();
     w->calc_layout_height(190.0f);
     return w;
 }
@@ -726,12 +714,10 @@ TWindowMessageYesNo *TAdChrSelASlotGC::create_message_window(s32 kind, s32 clien
     TWindowMessageYesNo *w = TWindowMessageYesNo::create(this, client_id, 0, 0);
     switch (kind) {
     case 0:
-        copy_vec2(&pos, const_cast<CharacterSlotPosition *>(this->mode == CHR_SEL_A_SLOT_MODE_PLATE_B
-                                                                ? &chr_sel_a_slot_left_message_pos
-                                                                : &chr_sel_a_slot_message_pos));
+        pos = this->mode == CHR_SEL_A_SLOT_MODE_PLATE_B ? chr_sel_a_slot_left_message_pos : chr_sel_a_slot_message_pos;
         break;
     case 1:
-        copy_vec2(&pos, const_cast<CharacterSlotPosition *>(&chr_sel_b_slot_message_pos));
+        pos = chr_sel_b_slot_message_pos;
         break;
     }
     w->open_yes_no_prompt_with_text(get_localized_text_entry(TEXT_GROUP_CHARACTER_CARD_ERRORS,
@@ -746,12 +732,10 @@ TWindowMessageYesNo *TAdChrSelASlotGC::open_confirm_message(s32 kind, s32 client
     TWindowMessageYesNo *w = TWindowMessageYesNo::create(this, client_id, 0, 0);
     switch (kind) {
     case 0:
-        copy_vec2(&pos, const_cast<CharacterSlotPosition *>(this->mode == CHR_SEL_A_SLOT_MODE_PLATE_B
-                                                                ? &chr_sel_a_slot_left_message_pos
-                                                                : &chr_sel_a_slot_message_pos));
+        pos = this->mode == CHR_SEL_A_SLOT_MODE_PLATE_B ? chr_sel_a_slot_left_message_pos : chr_sel_a_slot_message_pos;
         break;
     case 1:
-        copy_vec2(&pos, const_cast<CharacterSlotPosition *>(&chr_sel_b_slot_message_pos));
+        pos = chr_sel_b_slot_message_pos;
         break;
     }
     w->open_yes_no_prompt_with_text(get_localized_text_entry(TEXT_GROUP_CHARACTER_CARD_ERRORS,
@@ -766,12 +750,10 @@ TWindowBase *TAdChrSelASlotGC::create_formatted_window(s32 kind) {
     TWindowMenu *w;
     switch (kind) {
     case 0:
-        copy_vec2(&pos, const_cast<CharacterSlotPosition *>(this->mode == CHR_SEL_A_SLOT_MODE_PLATE_B
-                                                                ? &chr_sel_a_slot_left_message_pos
-                                                                : &chr_sel_a_slot_message_pos));
+        pos = this->mode == CHR_SEL_A_SLOT_MODE_PLATE_B ? chr_sel_a_slot_left_message_pos : chr_sel_a_slot_message_pos;
         break;
     case 1:
-        copy_vec2(&pos, const_cast<CharacterSlotPosition *>(&chr_sel_b_slot_message_pos));
+        pos = chr_sel_b_slot_message_pos;
         break;
     }
     w = create_window_menu_default(&pos, 1);
@@ -779,7 +761,7 @@ TWindowBase *TAdChrSelASlotGC::create_formatted_window(s32 kind) {
         get_localized_text_entry(TEXT_GROUP_CHARACTER_CARD_ERRORS, kind + TEXT_CHARACTER_CARD_ERRORS_FORMATTED_SLOT_A),
         0x20, 0);
     w->disable_input();
-    w->set_status_flag_80();
+    w->hide_selection_highlight();
     w->calc_layout_height(190.0f);
     return w;
 }
@@ -789,12 +771,10 @@ TWindowBase *TAdChrSelASlotGC::create_not_formatted_window(s32 kind) {
     TWindowMenu *w;
     switch (kind) {
     case 0:
-        copy_vec2(&pos, const_cast<CharacterSlotPosition *>(this->mode == CHR_SEL_A_SLOT_MODE_PLATE_B
-                                                                ? &chr_sel_a_slot_left_message_pos
-                                                                : &chr_sel_a_slot_message_pos));
+        pos = this->mode == CHR_SEL_A_SLOT_MODE_PLATE_B ? chr_sel_a_slot_left_message_pos : chr_sel_a_slot_message_pos;
         break;
     case 1:
-        copy_vec2(&pos, const_cast<CharacterSlotPosition *>(&chr_sel_b_slot_message_pos));
+        pos = chr_sel_b_slot_message_pos;
         break;
     }
     w = create_window_menu_default(&pos, 1);
@@ -802,7 +782,7 @@ TWindowBase *TAdChrSelASlotGC::create_not_formatted_window(s32 kind) {
                                                kind + TEXT_CHARACTER_CARD_ERRORS_NOT_FORMATTED_SLOT_A),
                       0x20, 0);
     w->disable_input();
-    w->set_status_flag_80();
+    w->hide_selection_highlight();
     w->calc_layout_height(190.0f);
     return w;
 }
@@ -812,12 +792,10 @@ TWindowBase *TAdChrSelASlotGC::create_format_failed_window(s32 kind) {
     TWindowMenu *w;
     switch (kind) {
     case 0:
-        copy_vec2(&pos, const_cast<CharacterSlotPosition *>(this->mode == CHR_SEL_A_SLOT_MODE_PLATE_B
-                                                                ? &chr_sel_a_slot_left_message_pos
-                                                                : &chr_sel_a_slot_message_pos));
+        pos = this->mode == CHR_SEL_A_SLOT_MODE_PLATE_B ? chr_sel_a_slot_left_message_pos : chr_sel_a_slot_message_pos;
         break;
     case 1:
-        copy_vec2(&pos, const_cast<CharacterSlotPosition *>(&chr_sel_b_slot_message_pos));
+        pos = chr_sel_b_slot_message_pos;
         break;
     }
     w = create_window_menu_default(&pos, 1);
@@ -825,21 +803,19 @@ TWindowBase *TAdChrSelASlotGC::create_format_failed_window(s32 kind) {
                                                kind + TEXT_CHARACTER_CARD_ERRORS_INITIALIZE_FAILED_SLOT_A),
                       0x20, 0);
     w->disable_input();
-    w->set_status_flag_80();
+    w->hide_selection_highlight();
     w->calc_layout_height(190.0f);
     return w;
 }
 
-#pragma pop
-
-PlayerSlotLabel *TAdChrSelASlotGC::build_slot_entry(s32 index, s32 slot, const CharacterSlotPosition *pos) {
+PlayerSlotLabel *TAdChrSelASlotGC::build_slot_entry(s32 index, s32 slot, const NJS_POINT2 *pos) {
     CardSlotSummary *e = get_card_slot_summary(slot);
     chr_select_a_slot_entry.slot = index;
     chr_select_a_slot_entry.name =
         e != NULL ? e->name
                   : get_localized_text_entry(TEXT_GROUP_CHARACTER_CARD_ERRORS, TEXT_CHARACTER_CARD_ERRORS_NO_DATA);
     chr_select_a_slot_entry.level = e != NULL ? e->level + 1 : 0;
-    copy_vec2(&chr_select_a_slot_entry.position, const_cast<CharacterSlotPosition *>(pos));
+    chr_select_a_slot_entry.position = *pos;
     return &chr_select_a_slot_entry;
 }
 

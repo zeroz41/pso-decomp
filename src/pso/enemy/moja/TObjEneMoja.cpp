@@ -72,6 +72,8 @@
 #include "pso/enemy/EnemyRtIndex.h"
 #include "pso/object/base/AttackKind.h"
 #include "pso/object/base/ActorStatusFlags.h"
+#include "pso/system/scene/OfflineGameScene.h"
+#include "pso/system/scene/TScene.h"
 extern "C" {
 // The Moja passes its behaviour parameters too; enemy_pursue_point does not read them.
 f32 enemy_pursue_point(TObjEnemy *enemy, s32 turn_speed, Vec point, BattleMovementParams *params, f32 speed, f32 step);
@@ -332,7 +334,7 @@ void TObjEneMoja::run_task() {
     if ((t != NULL) && (t->actorFlags & (ACTOR_FLAG_DEAD | ACTOR_FLAG_HIDDEN))) {
         this->attackSequence = -1;
         (this->timer) = 0;
-        (this->actorFlags) &= ~0x200000;
+        (this->actorFlags) &= ~ACTOR_FLAG_ATTACKING;
         this->target = NULL;
     }
     this->frame_timer++;
@@ -364,7 +366,7 @@ void TObjEneMoja::render() {
     fade->update();
     draw = 1;
     if (fade->updateFromCamera(&position) == 1) {
-        fade->set_flags_and_apply_damage_color();
+        fade->begin_fade_render();
         if (defer_render() != 0) {
             draw = 0;
         } else {
@@ -393,7 +395,7 @@ void TObjEneMoja::render() {
     }
     model_render_flags &= ~1;
     if (fade->updateFromCamera(&position) == 1) {
-        fade->clear_flag_and_notify();
+        fade->end_fade_render();
     }
     chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
     chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
@@ -564,7 +566,7 @@ void TObjEneMoja::update_idle_state() {
         break;
     }
     refresh_collision_body_centers(this);
-    clear_actor_flags(0x200000);
+    clear_actor_flags(ACTOR_FLAG_ATTACKING);
 }
 
 void TObjEneMoja::update_appearance_jump() {
@@ -644,7 +646,7 @@ void TObjEneMoja::update_appearance_jump() {
     case APPEARANCE_JUMP_PHASE_LAND:
         apply_actor_gravity(0, 0.0f);
         if (action_flags != 4) {
-            actorFlags &= 0xF9DFFFFF;
+            actorFlags &= ~(ACTOR_FLAG_ATTACKING | ACTOR_FLAG_HIDDEN | ACTOR_FLAG_INVULNERABLE);
             bodies->flags |= COLLISION_BODY_ENABLED;
             attackSequence = -1;
             timer = 0;
@@ -724,7 +726,7 @@ void TObjEneMoja::update_appearance_drop() {
     case APPEARANCE_DROP_PHASE_LAND:
         apply_actor_gravity(0, 0.0f);
         if (action_flags != 4) {
-            actorFlags &= 0xF9DFFFFF;
+            actorFlags &= ~(ACTOR_FLAG_ATTACKING | ACTOR_FLAG_HIDDEN | ACTOR_FLAG_INVULNERABLE);
             bodies->flags |= COLLISION_BODY_ENABLED;
             attackSequence = -1;
             timer = 0;
@@ -879,7 +881,7 @@ void TObjEneMoja::run_attack_action() {
         break;
     }
     phase = 0;
-    actorFlags |= 0x200000;
+    actorFlags |= ACTOR_FLAG_ATTACKING;
     actorFlags &= ~(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_HIDDEN | ACTOR_FLAG_INVULNERABLE);
     bodies->flags |= COLLISION_BODY_ENABLED;
     appearance = 0;
@@ -970,7 +972,7 @@ void TObjEneMoja::update_punch_attack() {
                 if (attackSequence >= 3) {
                     attackSequence = -1;
                 }
-                actorFlags &= ~0x200000;
+                actorFlags &= ~ACTOR_FLAG_ATTACKING;
             }
         }
         break;
@@ -1008,7 +1010,7 @@ void TObjEneMoja::update_technique_state() {
         if (target == NULL) {
             phase = TECHNIQUE_PHASE_DONE;
             attackSequence = -1;
-            actorFlags &= ~0x200000;
+            actorFlags &= ~ACTOR_FLAG_ATTACKING;
         } else {
             if (select_enemy_destination(target->body_center, 1) != 0) {
                 copy_position_if_valid(body_center);
@@ -1124,7 +1126,7 @@ void TObjEneMoja::update_technique_state() {
         attackSequence++;
         if (attackSequence >= 2) {
             attackSequence = -1;
-            actorFlags &= ~0x200000;
+            actorFlags &= ~ACTOR_FLAG_ATTACKING;
         } else {
             phase = TECHNIQUE_PHASE_TURN;
             timer = 0;
@@ -1200,7 +1202,7 @@ void TObjEneMoja::update_attack_jump() {
     case ATTACK_JUMP_PHASE_LAND:
         apply_actor_gravity(0, 0.0f);
         if (action_flags != 4) {
-            actorFlags &= ~0x06200000;
+            actorFlags &= ~(ACTOR_FLAG_ATTACKING | ACTOR_FLAG_HIDDEN | ACTOR_FLAG_INVULNERABLE);
             bodies->flags |= COLLISION_BODY_ENABLED;
             attackSequence = -1;
             timer = 0;
@@ -1222,7 +1224,7 @@ void TObjEneMoja::run_miss_reaction() {
         (this->timer) = 15;
     case MODE_MISS:
         this->requested_action = 0;
-        (this->actorFlags) &= ~0x640000;
+        (this->actorFlags) &= ~(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_ATTACKING | ACTOR_FLAG_CASTING);
         break;
     }
     appearance = 0;
@@ -1259,7 +1261,7 @@ void TObjEneMoja::run_hit_reaction() {
         mode = MODE_HIT;
     case MODE_HIT:
         this->requested_action = 6;
-        (this->actorFlags) &= ~0x240000;
+        (this->actorFlags) &= ~(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_ATTACKING);
         break;
     }
     appearance = 0;
@@ -1360,3 +1362,26 @@ void TObjEneMoja::set_appearance_from_param() {
     }
     appearance = (s32)parameters[0];
 }
+
+s32 TObjEneMoja::calc_technique_level() {
+    player_stats *p = this->stat_block;
+    s32 v = 0;
+    if (p != 0) {
+        v = p->level;
+        if (v < 0) {
+            return 0;
+        }
+        if (game_difficulty_selection == DIFFICULTY_ULTIMATE) {
+            if (v > 29) {
+                v = 29;
+            }
+            return v;
+        }
+        if (v > 14) {
+            v = 14;
+        }
+    }
+    return v;
+}
+
+void moja_run_task_stub(void *) {}

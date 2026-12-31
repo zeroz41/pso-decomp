@@ -131,7 +131,6 @@ s16 handler_table_init(void) {
 
 s16 call_handler_by_index(s16 idx, s32 handle, s16 mode, void *addr, void *pkt) {
     LobbyHandler *e;
-    NetLinkOutputFn fn;
     if (idx < 0 || idx > lobby_handler_table_desc.count) {
         return -0x10F;
     }
@@ -140,16 +139,14 @@ s16 call_handler_by_index(s16 idx, s32 handle, s16 mode, void *addr, void *pkt) 
     if (e->active == 0) {
         return -2;
     }
-    fn = e->driver.output;
-    if (fn == NULL) {
+    if (e->driver.output == NULL) {
         return -2;
     }
-    return fn(handle, mode, addr, pkt);
+    return e->driver.output(handle, mode, addr, pkt);
 }
 
 s16 dispatch_handler_by_index(s16 idx, s16 handle, void *addr, void *pkt) {
     LobbyHandler *e;
-    s16 (*fn)(s16, u8 *, NetPacket *);
     if (idx < 0 || idx > lobby_handler_table_desc.count) {
         return -0x10F;
     }
@@ -158,17 +155,14 @@ s16 dispatch_handler_by_index(s16 idx, s16 handle, void *addr, void *pkt) {
     if (e->active == 0) {
         return -2;
     }
-    fn = e->driver.forward;
-    if (fn == NULL) {
+    if (e->driver.forward == NULL) {
         return -2;
     }
-    return fn(handle, addr, pkt);
+    return e->driver.forward(handle, addr, pkt);
 }
 
 s32 dispatch_handler_by_id(s16 first, s16 second, u8 *payload) {
     LobbyHandler *e;
-    s32 (*fn)(s16, u8 *);
-
     if (first < 0 || first > lobby_handler_table_desc.count) {
         return -0x10F;
     }
@@ -177,17 +171,14 @@ s32 dispatch_handler_by_id(s16 first, s16 second, u8 *payload) {
     if (e->active == 0) {
         return -2;
     }
-    fn = e->driver.release_frame;
-    if (fn == NULL) {
+    if (e->driver.release_frame == NULL) {
         return -2;
     }
-    return fn(second, payload);
+    return e->driver.release_frame(second, payload);
 }
 
 s16 link_update_multicast(s16 idx, s16 def, s16 op, void *tex) {
     LobbyHandler *e;
-    s16 (*fn)(s16, s16, u8 *);
-
     if (idx < 0 || idx > lobby_handler_table_desc.count) {
         return -0x10F;
     }
@@ -199,17 +190,14 @@ s16 link_update_multicast(s16 idx, s16 def, s16 op, void *tex) {
     if (!(e->flags & 4)) {
         return 0;
     }
-    fn = e->driver.multicast_ctl;
-    if (fn == NULL) {
+    if (e->driver.multicast_ctl == NULL) {
         return -2;
     }
-    return fn(def, op, tex);
+    return e->driver.multicast_ctl(def, op, tex);
 }
 
 s16 link_update_address(s16 idx, s16 def, s16 op, void *tex) {
     LobbyHandler *e;
-    s16 (*fn)(s16, s16, u8 *);
-
     if (idx < 0 || idx > lobby_handler_table_desc.count) {
         return -0x10F;
     }
@@ -221,17 +209,14 @@ s16 link_update_address(s16 idx, s16 def, s16 op, void *tex) {
     if (!(e->flags & 4)) {
         return 0;
     }
-    fn = e->driver.alias_ctl;
-    if (fn == NULL) {
+    if (e->driver.alias_ctl == NULL) {
         return -2;
     }
-    return fn(def, op, tex);
+    return e->driver.alias_ctl(def, op, tex);
 }
 
 s32 link_get_address(s16 idx, s16 handle, void *dst) {
     LobbyHandler *e;
-    s32 (*fn)(s16, u8 *);
-
     if (idx < 0 || idx > lobby_handler_table_desc.count) {
         return -0x10F;
     }
@@ -243,17 +228,14 @@ s32 link_get_address(s16 idx, s16 handle, void *dst) {
     if (!(e->flags & 4)) {
         return 0;
     }
-    fn = e->driver.get_lladdr;
-    if (fn == NULL) {
+    if (e->driver.get_lladdr == NULL) {
         return -2;
     }
-    return fn(handle, dst);
+    return e->driver.get_lladdr(handle, dst);
 }
 
 s16 link_get_address_length(s16 idx, s16 handle) {
     LobbyHandler *e;
-    s16 (*fn)(s16);
-
     if (idx < 0 || idx > lobby_handler_table_desc.count) {
         return -0x10F;
     }
@@ -265,15 +247,12 @@ s16 link_get_address_length(s16 idx, s16 handle) {
     if (!(e->flags & 4)) {
         return 0;
     }
-    fn = e->driver.get_lladdr_len;
-    if (fn == NULL) {
+    if (e->driver.get_lladdr_len == NULL) {
         return -2;
     }
-    return fn(handle);
+    return e->driver.get_lladdr_len(handle);
 }
 
-#pragma push
-#pragma opt_propagation off
 s16 invoke_socket_callback(s16 i, s16 arg) {
     LobbyHandler *e;
     if (i < 0 || i > lobby_handler_table_desc.count) {
@@ -288,10 +267,7 @@ s16 invoke_socket_callback(s16 i, s16 arg) {
     }
     return e->driver.get_mtu(arg);
 }
-#pragma pop
 
-#pragma push
-#pragma opt_propagation off
 s32 call_entry_callback(s16 i, s16 arg) {
     LobbyHandler *e;
     if (i < 0 || i > lobby_handler_table_desc.count) {
@@ -306,7 +282,6 @@ s32 call_entry_callback(s16 i, s16 arg) {
     }
     return e->driver.close(arg);
 }
-#pragma pop
 
 s16 link_attach_protocol(s16 idx, u16 type, s16 addr_len, void *addr) {
     LobbyHandler *e;
@@ -342,8 +317,6 @@ s16 link_get_interface_id(s16 idx, void *dst)
     return e->driver.get_interface_id(idx, dst);
 }
 
-#pragma push
-#pragma optimization_level 2
 s16 link_solicits_routers(s16 i) {
     LobbyHandler *e;
     if (i < 0 || i > lobby_handler_table_desc.count) { return 0; }
@@ -352,10 +325,7 @@ s16 link_solicits_routers(s16 i) {
     if (e[i].flags & 0x40) { return 1; }
     return 0;
 }
-#pragma pop
 
-#pragma push
-#pragma optimization_level 2
 s16 link_needs_resolution(s16 i) {
     LobbyHandler *e;
     if (i < 0 || i > lobby_handler_table_desc.count) { return 0; }
@@ -364,10 +334,7 @@ s16 link_needs_resolution(s16 i) {
     if (e[i].flags & 0x20) { return 1; }
     return 0;
 }
-#pragma pop
 
-#pragma push
-#pragma optimization_level 2
 s16 link_does_dad(s16 i) {
     LobbyHandler *e;
     if (i < 0 || i > lobby_handler_table_desc.count) { return 0; }
@@ -376,10 +343,7 @@ s16 link_does_dad(s16 i) {
     if (e[i].flags & 0x10) { return 1; }
     return 0;
 }
-#pragma pop
 
-#pragma push
-#pragma optimization_level 2
 s16 link_is_loopback(s16 i) {
     LobbyHandler *e;
     if (i < 0 || i > lobby_handler_table_desc.count) { return 0; }
@@ -388,7 +352,6 @@ s16 link_is_loopback(s16 i) {
     if (e[i].flags & 1) { return 1; }
     return 0;
 }
-#pragma pop
 
 extern s16 insert_link_handler(const NetLinkDriver *driver, s16 kind) {
     LobbyHandler *e;

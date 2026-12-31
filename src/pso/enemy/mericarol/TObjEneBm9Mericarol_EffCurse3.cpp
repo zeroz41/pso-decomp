@@ -7,6 +7,7 @@
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/system/task/TObject.h"
 #include "pso/object/base/TObjMotion.h"
+#include "pso/object/base/TObjAction.h"
 
 const char *TObjEneBm9Mericarol_EffCurse3::class_name = "TObjEneBm9Mericarol_EffCurse3";
 

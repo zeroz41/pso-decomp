@@ -1,11 +1,10 @@
-#define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/system/SoundEffect.h"
 #include "pso/player/TPlyDispData.h"
 #include "pso/ui/city/TMedicalCenterMes.h"
 #include "pso/ui/CounterTextLookup.h"
 #include "pso/item/shop/TShopGenerator.h"
 #include "pso/ui/window/WindowMenuFactory.h"
-#include "pso/ui/window/MesetaWindowCreate.h"
+#include "pso/ui/window/TWindowMeseta.h"
 #include "pso/ui/window/TWindowBase.h"
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/ui/city/TShopWindowBase.h"
@@ -82,7 +81,7 @@ TMedicalCenterSequence::~TMedicalCenterSequence() {
 void TMedicalCenterSequence::update_state() {
     switch (state) {
     case MEDICAL_CENTER_RESTORE_PLAYER_STATE:
-        restore_player_state();
+        hold_player_for_service();
         return;
     case MEDICAL_CENTER_OPEN_GREETING:
         open_greeting_window();
@@ -115,8 +114,8 @@ void TMedicalCenterSequence::update_state() {
     }
 }
 
-void TMedicalCenterSequence::restore_player_state() {
-    TShopSequence::restore_player_state();
+void TMedicalCenterSequence::hold_player_for_service() {
+    TShopSequence::hold_player_for_service();
     set_state(MEDICAL_CENTER_OPEN_GREETING);
 }
 
@@ -257,26 +256,25 @@ void TMedicalCenterMes::run_task() {
         set_shop_slot_active(player->get_entity_id());
         TWindowCtrl::suppress_slot(player->get_entity_id());
         NJS_POINT2 pos = { 332.0f, 80.0f };
-        s32 id = player->get_entity_id();
-        create_message_window(get_window_layout_position(44), &pos, id);
+        create_message_window(get_window_layout_position(44), &pos, player->get_entity_id());
         format_shop_message(SHOP_TEXT_MEDICAL_CENTER_ROUGH_TIME, 1);
         if (player != NULL) {
-            player->init_effect_5f0();
+            player->begin_service_hold();
         }
         state = MEDICAL_CENTER_MES_WAIT_CONFIRM;
         break;
     }
     case MEDICAL_CENTER_MES_WAIT_CONFIRM:
         if (is_ready() != 0 && player != NULL) {
-            if (test_pressed_buttons_packed(&controller_input_state.controllers[player->get_controller_port()],
-                                            BUTTON_A)) {
+            if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[player->get_controller_port()],
+                                                 BUTTON_A)) {
                 state = MEDICAL_CENTER_MES_CLOSE;
             }
         }
         break;
     case MEDICAL_CENTER_MES_CLOSE:
         if (player != NULL) {
-            player->clear_lobby_flag();
+            player->end_service_hold();
         }
         close();
         if (player != NULL) {

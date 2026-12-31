@@ -4,7 +4,8 @@
 #include "types.h"
 #include "pso/object/base/TObjMotion.h"
 #include <dolphin/mtx/GeoTypes.h>
-#include "pso/player/PlayerFollowParticles.h"
+
+struct PlayerHandParticles;
 
 struct TPlyFollowParticleCtrl : public TObjColli {
     // owner: the actor it follows (its id goes to owner_id, its center is the

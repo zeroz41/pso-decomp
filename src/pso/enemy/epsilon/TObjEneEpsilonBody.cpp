@@ -5,12 +5,12 @@
 #include "pso/object/base/AttackKind.h"
 #include "pso/object/base/ActorStatusFlags.h"
 #include "pso/weapon/WeaponSpecialKind.h"
-#define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/effect/TBreakUpMdl.h"
 #include "pso/technique/TTecRaFoieEff.h"
 #include <ginja/ChunkModelNodeCallback.h>
 #include "AngleUnits.h"
 #include "ArrayCount.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 struct NJS_OBJECT;
 #include "pso/enemy/dd/TObjEneDD.h"
@@ -130,7 +130,7 @@ TObjEneEpsilonBody::TObjEneEpsilonBody(TObject *parent, EnemyPlacement *set_data
     enemy_init_acquire_period(30);
     enemy_init_validate_period(30);
     color_index = (s32)((f32)ARRAY_COUNT(epsilon_body_colors) * random_ratio()) % ARRAY_COUNT(epsilon_body_colors);
-    copy_argb(&color, (NJS_ARGB *)&epsilon_body_colors[color_index]);
+    color = epsilon_body_colors[color_index];
     fire_phase_timer = fire_phase_frames;
     guard_phase_timer = guard_phase_frames;
     attack_pattern_timer = epsilon_body_battle_movement_params->attack_pattern_frames;
@@ -519,7 +519,7 @@ void TObjEneEpsilonBody::handle_guard_action_state(s32 reason) {
         break;
     case ENEMY_STATE_DECIDE:
         if (action_step == GUARD_ACTION_STEP_DONE) {
-            set_guards_flag_2();
+            request_guards_orbit();
             flags &= ~0x10;
             transition_enemy_state(STATE_REST);
         } else if (action_step == GUARD_ACTION_STEP_NO_TARGETS) {
@@ -583,7 +583,7 @@ void TObjEneEpsilonBody::action(s32 reason) {
                 action_step = REST_STEP_DONE;
                 guard_phase_timer = guard_phase_frames;
             } else {
-                update_flag_20();
+                update_guard_blocked_flag();
                 update_attack_pattern();
                 if (flags & 0x10) {
                     action_step = REST_STEP_PAUSE;
@@ -717,7 +717,7 @@ void TObjEneEpsilonBody::handle_warp_state(s32 reason) {
                 effect_scale = 1.0f;
                 action_step = WARP_STEP_CHANGE_COLOR;
                 action_timer = 30;
-                copy_argb(&color, (NJS_ARGB *)&epsilon_body_colors[color_index]);
+                color = epsilon_body_colors[color_index];
                 color_index = (color_index + 1) % ARRAY_COUNT(epsilon_body_colors);
                 color_step.r = (epsilon_body_colors[color_index].r - color.r) / 30.0f;
                 color_step.g = (epsilon_body_colors[color_index].g - color.g) / 30.0f;
@@ -731,7 +731,7 @@ void TObjEneEpsilonBody::handle_warp_state(s32 reason) {
             color.g += color_step.g;
             color.b += color_step.b;
             if (action_timer <= 0) {
-                copy_argb(&color, (NJS_ARGB *)&epsilon_body_colors[color_index]);
+                color = epsilon_body_colors[color_index];
                 effect_scale = 1.0f;
                 action_step = WARP_STEP_SHRINK;
             }
@@ -934,8 +934,6 @@ void TObjEneEpsilonBody::render() {
     }
 }
 
-#pragma pool_data off
-
 void TObjEneEpsilonBody::update_guard_anchor(s32 i) {
     // Joint index per guard slot.
     EpsilonGuardSlotValues t = { { 28, 38, 48, 58 } };
@@ -962,8 +960,6 @@ void TObjEneEpsilonBody::update_guard_anchor(s32 i) {
         (s32)(RADIANS_TO_ANGLE * atan2_float(guard_position[i].x - position.x, guard_position[i].z - position.z));
 }
 
-#pragma pool_data reset
-
 void TObjEneEpsilonBody::draw_debug_line() {
     VecCopy(&epsilon_body_debug_line_points[0], &body_center);
     VecCopy(&epsilon_body_debug_line_points[1], &fire_position);
@@ -986,7 +982,7 @@ void TObjEneEpsilonBody::draw_with_fade(s32 detail) {
     r = &fades[i];
     r->update();
     if (r->updateFromCamera(&body_center) != 0) {
-        r->set_flags_and_apply_damage_color();
+        r->begin_fade_render();
         if (!(main_task.get_task_flags() & 0x200)) {
             model_render_flags = saved_model_render_flags;
             chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
@@ -995,7 +991,7 @@ void TObjEneEpsilonBody::draw_with_fade(s32 detail) {
         }
     } else if (fade.has_visible_opacity()) {
         if (fade.has_partial_opacity()) {
-            fade.set_flags_and_apply_damage_color();
+            fade.begin_fade_render();
             if (!(main_task.get_task_flags() & 0x200)) {
                 model_render_flags = saved_model_render_flags;
                 chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
@@ -1047,9 +1043,9 @@ void TObjEneEpsilonBody::draw_with_fade(s32 detail) {
     pop_matrix();
     update_primary_light();
     if (r->updateFromCamera(&body_center) != 0) {
-        r->clear_flag_and_notify();
+        r->end_fade_render();
     } else if (fade.has_visible_opacity() && fade.has_partial_opacity()) {
-        fade.clear_flag_and_notify();
+        fade.end_fade_render();
     }
     model_render_flags = saved_model_render_flags;
     chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
@@ -1199,15 +1195,15 @@ u32 TObjEneEpsilonBody::select_slot_target(s32 slot) {
         for (i = 0; i < n - 1; i++) {
             for (j = i + 1; j < n; j++) {
                 if (list[i].distance_squared > list[j].distance_squared) {
-                    tmp.copy_from(&list[i]);
-                    list[i].copy_from(&list[j]);
-                    list[j].copy_from(&tmp);
+                    tmp = list[i];
+                    list[i] = list[j];
+                    list[j] = tmp;
                 }
             }
         }
     }
     for (k = n; k < ARRAY_COUNT(list); k++) {
-        list[k].copy_from(&list[k % n]);
+        list[k] = list[k % n];
     }
     return list[order.v[slot % ARRAY_COUNT(order.v)]].id;
 }
@@ -1253,12 +1249,13 @@ s32 TObjEneEpsilonBody::all_guards_active() {
     return 1;
 }
 
-void TObjEneEpsilonBody::update_flag_20() {
+void TObjEneEpsilonBody::update_guard_blocked_flag() {
     s32 i;
     TObjColli *guard;
     flags &= ~0x20;
     for (i = 0; i < ARRAY_COUNT(guard_ids); i++) {
-        if ((guard = find_entity_by_id(guard_ids[i])) != 0 && ((TObjEneEpsilonGuard *)guard)->test_flag_80() == 1) {
+        if ((guard = find_entity_by_id(guard_ids[i])) != 0 &&
+            ((TObjEneEpsilonGuard *)guard)->is_blocked_by_player() == 1) {
             flags |= 0x20;
         }
     }
@@ -1274,18 +1271,18 @@ s32 TObjEneEpsilonBody::notify_guards_if_ready() {
     }
     for (i = 0; i < ARRAY_COUNT(guard_ids); i++) {
         if ((guard = (TObjEneEpsilonGuard *)find_entity_by_id(guard_ids[i])) != 0) {
-            guard->set_flag_8_and_notify();
+            guard->request_fade_out();
         }
     }
     return 1;
 }
 
-void TObjEneEpsilonBody::set_guards_flag_2() {
+void TObjEneEpsilonBody::request_guards_orbit() {
     s32 i;
     TObjColli *guard;
     for (i = 0; i < ARRAY_COUNT(guard_ids); i++) {
         if ((guard = find_entity_by_id(guard_ids[i])) != 0) {
-            ((TObjEneEpsilonGuard *)guard)->set_flag_2_and_clear_status();
+            ((TObjEneEpsilonGuard *)guard)->request_orbit();
         }
     }
 }
@@ -1304,7 +1301,7 @@ s32 TObjEneEpsilonBody::assign_guard_targets() {
     for (i = 0; i < ARRAY_COUNT(guard_ids); i++) {
         guard = (TObjEneEpsilonGuard *)find_entity_by_id(guard_ids[i]);
         if (guard != 0) {
-            guard->set_target(&guard_position[i], guard_rotation_y[i], reverse);
+            guard->request_move_out(&guard_position[i], guard_rotation_y[i], reverse);
         }
     }
     return 1;
@@ -1314,7 +1311,7 @@ s32 TObjEneEpsilonBody::is_orbit_paused() {
     return 0;
 }
 
-s32 TObjEneEpsilonBody::test_flag_20() {
+s32 TObjEneEpsilonBody::is_guard_blocked() {
     return ((u32)flags >> 5) & 1;
 }
 
@@ -1348,7 +1345,7 @@ void TObjEneEpsilonBody::clear_guard_state_flag(s32 slot) {
     }
     guard = (TObjEneEpsilonGuard *)find_entity_by_id(guard_ids[slot]);
     if (guard != 0 && guard->is_state_flag_set() == 1) {
-        guard->clear_and_flag_state();
+        guard->start_attack_effect();
     }
 }
 

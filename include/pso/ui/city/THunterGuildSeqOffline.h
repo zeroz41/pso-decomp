@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include "pso/ui/city/TShopSequence.h"
+#include "pso/system/task/TMainTask.h"
 
 class TObjPlayer;
 class TQuestThread;
@@ -39,7 +40,7 @@ struct THunterGuildSeqOffline : public TShopSequence {
     THunterGuildSeqOffline(TObject *parent, TObjPlayer *player);
     virtual ~THunterGuildSeqOffline();
     virtual void close_window();
-    virtual void restore_player_state();
+    virtual void hold_player_for_service();
     void update_state();
     void handle_quest_success_ack();
     void open_cancel_choice();
@@ -84,7 +85,6 @@ enum quest_result_callback_id {
 
 extern "C" s32 quest_result_callbacks[QUEST_RESULT_CALLBACK_COUNT];
 
-s32 get_online_client_state(void);
 void clear_offline_instance_table(void);
 
 void set_quest_failure_callback(s32 quest_failure_callback);
@@ -93,9 +93,14 @@ void set_quest_exit_callback(s32 quest_exit_callback);
 void set_quest_success_callback(s32 quest_success_callback);
 
 // Nonzero while a THunterGuildSeqOnline (client or server side) or a THunterGuildSeqOffline runs for the client.
-s32 get_online_client_instance(s32 client_id);
-s32 get_online_server_instance(s32 client_id);
-s32 get_offline_instance(s32 client_id);
+inline s32 get_offline_instance(s32 client_id) {
+    return THunterGuildSeqOffline::instance_table[client_id];
+}
+
+inline THunterGuildSeqOffline *THunterGuildSeqOffline::create(TObjPlayer *player) {
+    return new THunterGuildSeqOffline(tl_05, player);
+}
+
 s32 is_near_designated_player(void);
 
 #endif

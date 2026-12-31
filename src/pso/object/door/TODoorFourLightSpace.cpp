@@ -26,15 +26,15 @@
 #include <ginja/MatrixStack.h>
 #include "pso/object/base/ActorCollision.h"
 #include "pso/quest/QuestFloorDesignation.h"
-#include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/system/GameModeQueries.h"
 #include "ArrayCount.h"
 
-__declspec(section ".data") const char *bm_obj_door_ruins_model_names[2] = { "obj_o_vs2door02l.gj", NULL };
-__declspec(section ".data") const char *bm_obj_door_ruins_motion_names[2] = { "obj_o_vs2door02l.njm", NULL };
+const char *bm_obj_door_ruins_model_names[2] = { "obj_o_vs2door02l.gj", NULL };
+const char *bm_obj_door_ruins_motion_names[2] = { "obj_o_vs2door02l.njm", NULL };
 BmlResourceDescriptor bm_obj_door_ruins_resource_descriptor = { "bm_obj_door_ruins.bml", bm_obj_door_ruins_model_names,
                                                                 bm_obj_door_ruins_motion_names, 1, 1 };
-__declspec(section ".data") const char *bm_obj_door_space_model_names[2] = { "fs_obj_ex_doa02.gj", NULL };
-__declspec(section ".data") const char *bm_obj_door_space_motion_names[2] = { "fs_obj_ex_doa02.njm", NULL };
+const char *bm_obj_door_space_model_names[2] = { "fs_obj_ex_doa02.gj", NULL };
+const char *bm_obj_door_space_motion_names[2] = { "fs_obj_ex_doa02.njm", NULL };
 BmlResourceDescriptor bm_obj_door_space_resource_descriptor = { "bm_obj_door_space.bml", bm_obj_door_space_model_names,
                                                                 bm_obj_door_space_motion_names, 1, 1 };
 

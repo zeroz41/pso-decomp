@@ -16,13 +16,137 @@
 #include "pso/network/protocol/SubcommandHandlers.h"
 #include "pso/quest/challenge/ChallengeCommands.h"
 #include "ArrayCount.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
 
 // 6x7C client_id asking every client to send its challenge records.
 enum challenge_records_request { CHALLENGE_RECORDS_REQUEST_ALL = 0xFFFF };
 
-void TLobby::send_challenge_records(TChallenge *challenge) {
+void bswap_packet_field(s32 *value) {
+    bswap_32((u32 *)value);
+}
+
+void TObjTombstoneRecord::bswap() {
+    bswap_16((u16 *)&deaths);
+    bswap_32(&date);
+    bswap_32((u32 *)&rt_index);
+    bswap_32((u32 *)&position.x);
+    bswap_32((u32 *)&position.y);
+    bswap_32((u32 *)&position.z);
+}
+
+void TObjTombstoneSpot::bswap() {
+    bswap_32((u32 *)&position.x);
+    bswap_32((u32 *)&position.y);
+    bswap_32((u32 *)&position.z);
+}
+
+void ChallengeStageRank::bswap() {
+    bswap_32(&award_flags);
+    bswap_32((u32 *)&rank);
+}
+
+void ChallengeRecord::bswap() {
+    s32 i;
+    bswap_16(&title_color);
+    for (i = 0; i < 23; i++) {
+        bswap_packet_field(&stage_times[i]);
+    }
+    tombstone.bswap();
+    tombstone_spot.bswap();
+    for (i = 0; i < ARRAY_COUNT(ranks); i++) {
+        ranks[i].bswap();
+    }
+    ep2_split_rank.bswap();
+    for (i = 0; i < ARRAY_COUNT(ep2_split_stage_times); i++) {
+        bswap_packet_field(&ep2_split_stage_times[i]);
+    }
+}
+
+G_SetChallengeRecords_V3_6x7C::G_SetChallengeRecords_V3_6x7C() {
+    subcommand = SUBCMD_6x7C_SET_CHALLENGE_RECORDS;
+    size = 66;
+}
+
+void G_SetChallengeRecords_V3_6x7C::send() {
+    bswap();
+    send_subcommand(this);
+}
+
+void G_SetChallengeRecords_V3_6x7C::bswap() {
+    bswap_header();
+    bswap_16(&client_id);
+    records.bswap();
+}
+
+void build_6x8A_packet(G_ShowChallengeTimeRecordsWindow_6x8A *packet) {
+    packet->subcommand = SUBCMD_6x8A_SHOW_CHALLENGE_TIME_RECORDS_WINDOW;
+    packet->size = sizeof(G_ShowChallengeTimeRecordsWindow_6x8A) / 4;
+}
+
+void G_ShowChallengeTimeRecordsWindow_6x8A::send() {
+    bswap();
+    send_subcommand(this);
+}
+
+void G_ShowChallengeTimeRecordsWindow_6x8A::bswap() {
+    bswap_header();
+    bswap_32((u32 *)&which);
+}
+
+void build_6x95_packet(G_SetChallengeTime_6x95 *packet) {
+    packet->subcommand = SUBCMD_6x95_SET_CHALLENGE_TIME;
+    packet->size = sizeof(G_SetChallengeTime_6x95) / 4;
+}
+
+void G_SetChallengeTime_6x95::send() {
+    bswap();
+    send_subcommand(this);
+}
+
+void G_SetChallengeTime_6x95::bswap() {
+    bswap_header();
+    bswap_32((u32 *)&client_id);
+    bswap_32((u32 *)&time);
+    bswap_32(&unused[0]);
+    bswap_32(&unused[1]);
+}
+
+void build_6x97_packet(G_SelectChallengeModeFailureOption_6x97 *packet) {
+    packet->subcommand = SUBCMD_6x97_SELECT_CHALLENGE_MODE_FAILURE_OPTION;
+    packet->size = 5;
+}
+
+void bswap_client_id_packet(G_SelectChallengeModeFailureOption_6x97 *packet) {
+    packet->bswap_header();
+    bswap_32(&packet->client_id);
+    bswap_32(&packet->is_retry);
+    bswap_32(&packet->unused1);
+    bswap_32(&packet->unused2);
+}
+
+void send_and_handle_60_wrapper(G_SelectChallengeModeFailureOption_6x97 *packet) {
+    bswap_client_id_packet(packet);
+    send_subcommand(packet);
+}
+
+void build_6x9D_packet(G_SetChallengeDeadFlag_6x9D *packet) {
+    packet->subcommand = SUBCMD_6x9D_SET_CHALLENGE_DEAD_FLAG;
+    packet->size = 2;
+}
+
+void send_challenge_dead_flag_packet(G_SetChallengeDeadFlag_6x9D *packet) {
+    packet->bswap();
+    send_subcommand(packet);
+}
+
+void G_SetChallengeDeadFlag_6x9D::bswap() {
+    bswap_header();
+    bswap_32(&client_id);
+}
+
+void TChallenge::send_challenge_records() {
     G_SetChallengeRecords_V3_6x7C packet;
-    packet.__base_G_SetChallengeRecordsBase_6x7C.client_id = (s16)local_client_id;
+    packet.client_id = (s16)local_client_id;
     packet.records = get_character_save_record(0xFFFF)->challenge;
     packet.send();
 }
@@ -34,7 +158,7 @@ void send_own_challenge_records(void) {
         if (get_character_save_record(0xFFFF) != NULL) {
             own->records = get_character_save_record(0xFFFF)->challenge;
             if (challenge_task != NULL) {
-                TLobby::send_challenge_records(challenge_task);
+                challenge_task->send_challenge_records();
             }
         }
     }
@@ -42,7 +166,7 @@ void send_own_challenge_records(void) {
 
 void TChallenge::send_6x7c_request_all_records() {
     G_SetChallengeRecords_V3_6x7C packet;
-    packet.__base_G_SetChallengeRecordsBase_6x7C.client_id = CHALLENGE_RECORDS_REQUEST_ALL;
+    packet.client_id = CHALLENGE_RECORDS_REQUEST_ALL;
     packet.send();
 }
 
@@ -54,12 +178,12 @@ void handle_6x7C_set_challenge_records(game_subcommand *subcommand) {
     }
     G_SetChallengeRecords_V3_6x7C *command = static_cast<G_SetChallengeRecords_V3_6x7C *>(subcommand);
     command->bswap();
-    id = command->__base_G_SetChallengeRecordsBase_6x7C.client_id;
+    id = command->client_id;
     if (id == local_client_id) {
         return;
     }
     if (id == CHALLENGE_RECORDS_REQUEST_ALL) {
-        TLobby::send_challenge_records(challenge_task);
+        challenge_task->send_challenge_records();
         return;
     }
     if (id < 0 || id >= ARRAY_COUNT(challenge_mode_state.client_records)) {
@@ -67,7 +191,7 @@ void handle_6x7C_set_challenge_records(game_subcommand *subcommand) {
     }
     rec = &challenge_mode_state.client_records[id];
     if (rec->present == 0) {
-        TLobby::send_challenge_records(challenge_task);
+        challenge_task->send_challenge_records();
     }
     rec->present = 1;
     rec->records = command->records;

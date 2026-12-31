@@ -1,13 +1,13 @@
 #include "pso/enemy/EnemyPlacement.h"
 #include "pso/enemy/EnemyStateRecord.h"
 #include "pso/enemy/BattleParameters.h"
+#include "pso/map/FloorPopulation.h"
 #include "pso/object/base/EntityId.h"
 #include "pso/system/Difficulty.h"
 #include "pso/enemy/EnemyRtIndex.h"
 #include "pso/object/base/AttackKind.h"
 #include "pso/object/base/ActorStatusFlags.h"
 
-#define TOBJECT_OUT_OF_LINE_HELPERS
 #include "types.h"
 
 #include "pso/system/vector.h"
@@ -57,6 +57,10 @@
 #include "pso/item/item_create.h"
 #include "pso/map/TSetManager.h"
 #include "ArrayCount.h"
+#include "pso/quest/challenge/ChallengeModeState.h"
+#include "pso/system/scene/OfflineGameScene.h"
+#include "pso/system/scene/TScene.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
 
 s32 area_random_seed;
 
@@ -71,18 +75,6 @@ s32 area_random_seed;
 const char *TObjEnemy_class_name = "TObjEnemy";
 const char *control_name = "TObjControl";
 
-void TObject::resume_update() {
-    m_flags &= ~PAUSE_UPDATE;
-}
-
-void TObjColli::set_shadow_flag() {
-    this->m_flags |= RENDERING_SHADOWS;
-}
-
-void TObjColli::clear_shadow_flag() {
-    this->m_flags &= ~RENDERING_SHADOWS;
-}
-
 int TObjEnemy::unregister_object() {
     return unregister_object_by_id();
 }
@@ -91,7 +83,7 @@ s32 TObjEnemy::apply_by_index(s16 index, const EnemyStateRecord *record) {
     if (index > ENEMY_STATE_RECORD_COUNT - 1) {
         return 0;
     }
-    enemy_state_records[index].copy_header(record);
+    enemy_state_records[index] = *record;
     return 1;
 }
 
@@ -123,7 +115,7 @@ TObjEnemy::~TObjEnemy() {
     if (this->set_entry != NULL) {
         entity_id = this->entity_id;
         if ((entity_id >= FIRST_ENEMY_ID) && (entity_id < FIRST_OBJECT_ID)) {
-            this->mask_sub_flags(-3);
+            this->mask_enemy_set_row_flags(~SET_ROW_SPAWNED);
             this->set_entry = NULL;
         }
     }
@@ -150,14 +142,14 @@ s32 TObjEnemy::bind_enemy_combat_stats(player_stats *base_stats, AttackParams *a
     if (base_stats != NULL) {
         stat_block = base_stats;
         bound_stats_for_hp = stat_block;
-        this->hpmax = bound_stats_for_hp->stats.hp + bound_stats_for_hp->level;
+        this->hpmax = bound_stats_for_hp->hp + bound_stats_for_hp->level;
         this->hp = this->hpmax;
         if (has_target_attribute(TARGET_ATTRIBUTE_MACHINE)) {
             this->tpmax = 0;
             this->tp = 0;
         } else {
             bound_stats_for_tp = stat_block;
-            this->tpmax = bound_stats_for_tp->stats.mst + bound_stats_for_tp->level;
+            this->tpmax = bound_stats_for_tp->mst + bound_stats_for_tp->level;
             this->tp = this->tpmax;
         }
     } else if (stat_block == NULL) {
@@ -173,26 +165,26 @@ s32 TObjEnemy::bind_enemy_combat_stats(player_stats *base_stats, AttackParams *a
     } else if (param_block == NULL) {
         return 0;
     }
-    atp = stat_block->stats.atp;
+    atp = stat_block->atp;
     this->atp = atp;
     this->base_atp = atp;
     attack_params_atp_max = attack_params->get_atp_max();
     atp_range = attack_params_atp_max - attack_params->get_atp_min();
     this->atp_range = atp_range;
     this->base_atp_range = atp_range;
-    evp = stat_block->stats.evp + param_block->values[0];
+    evp = stat_block->evp + param_block->evp;
     this->evp = evp;
     this->base_evp = evp;
-    dfp = stat_block->stats.dfp + param_block->value_1c;
+    dfp = stat_block->dfp + param_block->value_1c;
     this->dfp = dfp;
     this->base_dfp = dfp;
-    this->ata = stat_block->stats.ata + attack_params->get_ata();
-    this->lck = stat_block->stats.lck;
-    this->element_resist[ELEMENT_FIRE] = param_block->values[1];
-    this->element_resist[ELEMENT_THUNDER] = param_block->values[3];
-    element_resist[ELEMENT_ICE] = param_block->values[2];
-    this->element_resist[ELEMENT_DARK] = param_block->values[5];
-    element_resist[ELEMENT_LIGHT] = param_block->values[4];
+    this->ata = stat_block->ata + attack_params->get_ata();
+    this->lck = stat_block->lck;
+    this->element_resist[ELEMENT_FIRE] = param_block->efr;
+    this->element_resist[ELEMENT_THUNDER] = param_block->eth;
+    element_resist[ELEMENT_ICE] = param_block->eic;
+    this->element_resist[ELEMENT_DARK] = param_block->edk;
+    element_resist[ELEMENT_LIGHT] = param_block->elt;
     this->adjust_atp((s32)((f32)this->get_base_atp() * this->get_status_effect_amount(STATUS_SLOT_ATTACK)));
     this->adjust_atp_range((s32)((f32)this->get_base_atp_range() * this->get_status_effect_amount(STATUS_SLOT_ATTACK)));
     this->adjust_dfp((s32)((f32)this->get_base_dfp() * this->get_status_effect_amount(STATUS_SLOT_DEFENSE)));
@@ -671,12 +663,12 @@ void TObjEnemy::send_6x0A_enemy_state(EnemyStateRecord *state_in) {
     G_UpdateEnemyState_6x0A msg;
     u32 new_flags;
     if (state_in != NULL) {
-        state.copy_header(state_in);
+        state = *state_in;
     } else if (this->exchange_object_state(&state, 1) == 0) {
         return;
     }
     init_6x0A_enemy_state_packet(&msg);
-    msg.header.entity_id = this->entity_id;
+    msg.entity_id = this->entity_id;
     msg.enemy_index = set_index;
     msg.total_damage = state.damage;
     if (game_difficulty_selection == DIFFICULTY_ULTIMATE) {
@@ -700,7 +692,7 @@ void handle_6x0A_update_enemy_state(game_subcommand *subcommand) {
     TObjEnemy *e;
     command->bswap();
     idx = command->enemy_index;
-    sp.copy_header(&enemy_state_records[idx]);
+    sp = enemy_state_records[idx];
     sp.damage = command->total_damage;
     if (game_difficulty_selection == DIFFICULTY_ULTIMATE) {
         sp.flags &= ACTOR_STATUS_AILMENT_MASK;
@@ -709,7 +701,7 @@ void handle_6x0A_update_enemy_state(game_subcommand *subcommand) {
         sp.flags = command->game_flags;
     }
     TObjEnemy::apply_by_index(idx, &sp);
-    e = (TObjEnemy *)get_enemy_entity(command->header.entity_id);
+    e = (TObjEnemy *)get_enemy_entity(command->entity_id);
     if (e != NULL) {
         e->apply_hit_message_flags(&sp);
     }
@@ -718,7 +710,7 @@ void handle_6x0A_update_enemy_state(game_subcommand *subcommand) {
 void TObjEnemy::send_6x9C_enemy_low_game_flags(s32 arg) {
     G_SetEnemyLowGameFlagsUltimate_6x9C msg;
     init_6x9C_enemy_low_game_flags_packet(&msg);
-    msg.header.entity_id = entity_id;
+    msg.entity_id = entity_id;
     msg.status_effect_flags = arg;
     msg.send();
 }
@@ -734,13 +726,13 @@ void handle_6x9C_set_enemy_low_game_flags_ultimate(game_subcommand *subcommand) 
         return;
     }
     command->bswap();
-    if (command->header.entity_id < FIRST_ENEMY_ID) {
+    if (command->entity_id < FIRST_ENEMY_ID) {
         return;
     }
-    if (command->header.entity_id >= FIRST_OBJECT_ID) {
+    if (command->entity_id >= FIRST_OBJECT_ID) {
         return;
     }
-    e = (TObjAction *)find_active_entity_by_id(command->header.entity_id);
+    e = (TObjAction *)find_active_entity_by_id(command->entity_id);
     if (e == NULL) {
         return;
     }
@@ -800,7 +792,7 @@ void TObjControl::run_task() {
         enemy->update_attack_stat_status();
         enemy->update_defense_stat_status();
         if (enemy->update_evp_status() == 0) {
-            enemy->update_flag30_timer();
+            enemy->update_confuse_timer();
             if ((enemy->update_action_hold_status() != 0) || (enemy->update_shock_clock() != 0) ||
                 (enemy->update_movement_status() != 0)) {
                 submit_cursor_candidate(enemy, -1);
@@ -819,7 +811,7 @@ void TObjControl::run_task() {
             enemy->run_miss_reaction();
             return;
         }
-        if (!(enemy->actorFlags & 0x600000)) {
+        if (!(enemy->actorFlags & (ACTOR_FLAG_ATTACKING | ACTOR_FLAG_CASTING))) {
             if (enemy->controller_input != NULL) {
                 m_decision_mode = DECISION_MODE_CONTROLLER_INPUT;
             } else {
@@ -846,7 +838,7 @@ void TObjControl::run_task() {
                     enemy->run_idle_action();
                     return;
                 }
-                if (enemy->test_flag_1000()) {
+                if (enemy->is_retreating()) {
                     enemy->run_move_action();
                     return;
                 }

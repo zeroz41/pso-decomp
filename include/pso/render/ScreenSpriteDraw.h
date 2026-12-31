@@ -36,4 +36,6 @@ void gx_write_u32(s32 value);
 void gx_write_f32x3(f32 x, f32 y, f32 z);
 void gx_write_f32x2(f32 x, f32 y);
 
+void render_tree(NJS_OBJECT *model);
+
 #endif

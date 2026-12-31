@@ -3,7 +3,6 @@
 #include "AngleUnits.h"
 #include "pso/system/Difficulty.h"
 #include "pso/enemy/EnemyRtIndex.h"
-#define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/system/BmlResource.h"
 #include "pso/effect/particle/ParticleFactory.h"
 #include "pso/animation/SampledMotionPoints.h"
@@ -99,7 +98,7 @@ static CollisionBody boss4_type2_collision_body_parts[1] = {
     { { 0.0f, 60.0f, 0.0f }, 40.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
 // clang-format on
-__declspec(section ".data") s32 boss4_zanzo_bml_index_table[2] = {
+s32 boss4_zanzo_bml_index_table[] = {
     0xb,
     0xa,
 };
@@ -124,7 +123,7 @@ static f32 boss4_type2_next_action_weights_b[3] = { 0.4f, 0.3f, 0.3f };
 static s32 boss4_type2_next_actions_b[3] = { TBoss4Type2::ACTION_JISIN, TBoss4Type2::ACTION_BEAM_L,
                                              TBoss4Type2::ACTION_BEAM_R };
 BishiSpawnOffset bishi_spawn_offset_table[3] = { { 0.0f, -12.5f }, { -10.75f, 6.25f }, { 10.75f, 6.25f } };
-__declspec(section ".data") s32 boss4_type2_attack_pattern_table[2] = { 6, 7 };
+s32 boss4_type2_attack_pattern_table[] = { 6, 7 };
 
 static const s32 boss4_type2_emitter_ids[2] = { 324, 325 };
 static const ModelNodeSpec boss4_type2_model_node_table[6] = {
@@ -599,7 +598,7 @@ void TBoss4Type2::choose_action_after_move() {
 }
 
 void TBoss4Type2::apply_resta_heal() {
-    s16 power = stat_block->stats.mst;
+    s16 power = stat_block->mst;
     drain_player_hp(target_player,
                     (power / 5) + (s32)TTecResta::calc_heal_amount(get_battle_movement_params(55)->values.integers[1]));
 }
@@ -609,7 +608,7 @@ void TBoss4Type2::spawn_bishi_around_players() {
     s32 i;
     s32 j;
     TObjPlayer *pl;
-    copy_set_entry(&b.entry, &dark_falz_set_entry);
+    b.entry = dark_falz_set_entry;
     b.owner = owner;
     b.entry.room = 1;
     for (i = 0; i < registered_player_count; i++) {
@@ -1054,13 +1053,9 @@ TBoss4Zanzo *TBoss4Type2::create_zanzo(TObject *parent, TBoss4ZanzoParams *param
     return new TBoss4Zanzo(parent, params);
 }
 
-void copy_zanzo_params(TBoss4ZanzoParams *dst, TBoss4ZanzoParams *src) {
-    *dst = *src;
-}
-
 TBoss4Zanzo::TBoss4Zanzo(TObject *parent, TBoss4ZanzoParams *params) : TObject(parent) {
     m_name = name;
-    copy_zanzo_params(&this->params, params);
+    this->params = *params;
     age = 0;
 }
 
@@ -1089,22 +1084,3 @@ void TBoss4Zanzo::render() {
         pop_matrix();
     }
 }
-
-Vec *TObjBase::get_position_ptr() {
-    return &this->position;
-}
-
-// Dark Falz's first form ignores every status ailment.
-void TBoss4Type1::clear_harmful_statuses() {}
-
-void TBoss4Type1::apply_shock_status() {}
-
-void TBoss4Type1::apply_movement_ailment(CollisionBody *) {}
-
-void TBoss4Type1::apply_confusion_status() {}
-
-void TBoss4Type1::apply_slow_status() {}
-
-void TBoss4Type1::apply_paralysis() {}
-
-void TBoss4Type1::apply_poison_status() {}

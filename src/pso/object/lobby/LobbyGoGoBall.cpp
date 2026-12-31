@@ -4,7 +4,6 @@
 #include "pso/system/BmlResource.h"
 #include <ginja/GinjaMaterialState.h>
 #include "pso/system/BmlResourceDescriptor.h"
-#define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/map/CsnGroundQuery.h"
 #include "pso/network/protocol/protocol_types.h"
 #include "pso/network/protocol/subcmd_6x.h"
@@ -46,7 +45,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/system/ControllerInput.h"
 #include "pso/network/client_id.h"
-#include "pso/boss/derolle/TObjBoss2Tunnel_Snapshot.h"
+#include "pso/system/GameUtil.h"
 #include <ginja/MatrixVector.h>
 #include "pso/render/BlobShadow.h"
 #include "pso/object/base/TObjBase.h"
@@ -64,6 +63,7 @@
 #include "AngleUnits.h"
 #include "ArrayCount.h"
 #include "fused.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
 BmlResource *gogo_ball_bml_resource;
 // The ten ball setups TGoGoBallGame picks from by the internet beat.
 // clang-format off
@@ -80,7 +80,7 @@ GoGoBallConfig gogo_ball_configs[10] = {
     {-0.5f, 0.875f, 0.0f, 3.5f, 2.5f, 2260, 0x80, 0xFF, 0xFF, 0x00, 10.0f, {0.0f, 0.0f, 0.0f}, {-247.0f, 0.0f, 0.0f}, {247.0f, 0.0f, 0.0f}, 30.0f, GOGO_BALL_CHU, 8.0f, 3.0f},
 };
 // clang-format on
-const char *biri_ball_motion_names[2] = { NULL, NULL };
+const char *biri_ball_motion_names[1] = { NULL };
 const char *biri_ball_model_names[6] = {
     "biri_ball.nj", "fd_obj804_gorl03_dai.gj", "robby_cat.nj", "robby_chu.nj", "rokeorange_churoke.nj", NULL,
 };
@@ -120,12 +120,12 @@ s16 get_gogo_ball_score(s32 team) {
 }
 
 void G_GoGoBall_6x79::init() {
-    header.subcommand = SUBCMD_6x79_GO_GO_BALL;
-    header.size = 6;
+    subcommand = SUBCMD_6x79_GO_GO_BALL;
+    size = 6;
 }
 
 void G_GoGoBall_6x79::bswap() {
-    header.bswap();
+    bswap_header();
     bswap_32((u32 *)&sequence);
     bswap_32((u32 *)&angle);
     bswap_32((u32 *)&x);
@@ -239,7 +239,7 @@ void TObjSoccer::update_goal_checks(u16 id) {
          gogo_ball_sync_state.goal_flags & GOGO_BALL_GOAL_THREE_POINT_TEAM1 ||
          gogo_ball_sync_state.goal_flags & GOGO_BALL_GOAL_THREE_POINT_TEAM0) &&
         !(gogo_ball_sync_state.goal_flags & 8) && !(gogo_ball_sync_state.goal_flags & 4)) {
-        TWindowCtrl::open(get_entity_id(), "\tC4Goal", 0x1B);
+        TWindowCtrl::open_text_balloon(get_entity_id(), "\tC4Goal", 0x1B);
     }
     if (!(gogo_ball_sync_state.goal_flags & (GOGO_BALL_GOAL_TEAM0 | GOGO_BALL_GOAL_TEAM1 |
                                              GOGO_BALL_GOAL_THREE_POINT_TEAM0 | GOGO_BALL_GOAL_THREE_POINT_TEAM1)) &&
@@ -250,7 +250,7 @@ void TObjSoccer::update_goal_checks(u16 id) {
     if (len == 0.0f) {
         if (resting == 0) {
             rest_count++;
-            TWindowCtrl::open(get_entity_id(), "Go!", 0x1B);
+            TWindowCtrl::open_text_balloon(get_entity_id(), "Go!", 0x1B);
         }
         resting = 1;
     } else {
@@ -278,7 +278,7 @@ void TObjSoccer::send_local_player_walk() {
     pkt.init();
     p = get_player_by_client_id(local_client_id);
     if (p != 0) {
-        pkt.header.client_id = local_client_id;
+        pkt.entity_id = local_client_id;
         p->calc_movement_target(p->rotation.y, &x, &z);
         pkt.pos.x = x;
         pkt.pos.z = z;
@@ -298,7 +298,7 @@ void TObjSoccer::run_task() {
         p.y += gogo_ball_configuration.radius;
         spawn_particle_effect_with_flags(&p, 69, PARTICLE_FLAG_ANY_DISTANCE);
         spawn_particle_effect_with_flags(&p, 70, PARTICLE_FLAG_ANY_DISTANCE);
-        TWindowCtrl::open(this->get_entity_id(), "Good Bye", 0x1B);
+        TWindowCtrl::open_text_balloon(this->get_entity_id(), "Good Bye", 0x1B);
         queue_destruction();
         return;
     }
@@ -360,7 +360,7 @@ void TObjSoccer::render() {
     matrix_mult_vec(0, &dir, &dir);
     pop_matrices(1);
     saved_model_render_flags = model_render_flags;
-    copy_argb(&saved_model_draw_color, &model_material_color);
+    saved_model_draw_color = model_material_color;
     saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
     saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
     model_render_flags |= 0x821;
@@ -429,7 +429,7 @@ void TObjSoccer::render() {
     pop_matrices(1);
     chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
     chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
-    copy_argb(&model_material_color, &saved_model_draw_color);
+    model_material_color = saved_model_draw_color;
     model_render_flags = saved_model_render_flags;
     draw_shadow_on_ground();
 }
@@ -525,13 +525,13 @@ void TObjSoccer::draw_shadow_on_ground() {
         scale.x = s;
         scale.y = s;
         scale.z = s;
-        copy_argb(&saved_model_draw_color, &model_material_color);
+        saved_model_draw_color = model_material_color;
         k = FUSED_MUL_ADD(2.0f, t, 0.5f);
         if (k >= 1.0f) {
             k = 1.0f;
         }
         draw_shadow_quads(&ground.point, &ground.normal, 0, &scale, k);
-        copy_argb(&model_material_color, &saved_model_draw_color);
+        model_material_color = saved_model_draw_color;
     }
 }
 
@@ -607,10 +607,6 @@ TGoGoBallGame::~TGoGoBallGame() {
     close_gogo_ball_timer();
 }
 
-void GoGoBallConfig::copy_state(GoGoBallConfig *src) {
-    *this = *src;
-}
-
 void TGoGoBallGame::run_task() {
     ControllerInputContext *pad;
     s32 m;
@@ -618,7 +614,7 @@ void TGoGoBallGame::run_task() {
     s32 idx;
 
     pad = &controller_input_state.controllers[0];
-    if (test_previous_buttons_packed(pad, BUTTON_R) && test_pressed_buttons_packed(pad, BUTTON_X)) {
+    if (test_held_buttons_with_cstick(pad, BUTTON_R) && test_pressed_buttons_with_cstick(pad, BUTTON_X)) {
         set_gogo_ball_score(1, 0);
         set_gogo_ball_score(0, 0);
     }
@@ -637,7 +633,7 @@ void TGoGoBallGame::run_task() {
         } else if (idx < 0) {
             idx = 0;
         }
-        gogo_ball_configuration.copy_state(&gogo_ball_configs[idx]);
+        gogo_ball_configuration = gogo_ball_configs[idx];
         new TObjSoccer(tl_03);
         new TGoGoBallGoal(&gogo_ball_configuration.team0_goal, 1, gogo_ball_configuration.lifetime, tl_04);
         new TGoGoBallGoal(&gogo_ball_configuration.team1_goal, 0, gogo_ball_configuration.lifetime, tl_04);
@@ -653,8 +649,6 @@ void TGoGoBallGame::render() {
     gogo_ball_sync_state.goal_flags &= ~GOGO_BALL_GOAL_THREE_POINT_TEAM0;
     gogo_ball_sync_state.goal_flags &= ~GOGO_BALL_GOAL_THREE_POINT_TEAM1;
 }
-
-#pragma pool_data off
 
 void load_lobby_textures() {
     s32 *scores = gogo_ball_team_scores;
@@ -681,8 +675,6 @@ void load_lobby_textures() {
     lobby_gvm_texture_handles[8] = LoadPvmFileTls("fd_obj804_gorl03_b.gvm");
 }
 
-#pragma pool_data reset
-
 void free_lobby_textures() {
     s32 off;
     s32 i;
@@ -707,7 +699,7 @@ void throw_gogo_ball(Vec *position, s32 angle, s32 sequence) {
     cmd.angle = angle;
     cmd.x = position->x;
     cmd.z = position->z;
-    if (test_previous_buttons_packed(&controller_input_state.controllers[0], BUTTON_A)) {
+    if (test_held_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_A)) {
         play_sound_effect(0x4001A311, position, 0, 0);
         cmd.mode = GOGO_BALL_THROW_ALT;
     } else {

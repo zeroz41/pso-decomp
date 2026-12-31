@@ -5,6 +5,7 @@
 #include "pso/enemy/EnemyStateRecord.h"
 #include "pso/network/client_id.h"
 #include "pso/item/TItemIdCounters.h"
+#include "pso/network/protocol/subcmd_6x_item_drop.h"
 #include "pso/network/TGameProtocol.h"
 #include "types.h"
 #include "pso/weapon/TItemWeapon.h"
@@ -126,7 +127,6 @@
 #include "pso/weapon/TItemWeaponNeisClaw.h"
 #include "pso/weapon/TItemWeaponRikasClaw.h"
 #include "pso/weapon/TItemWeaponSRankKnuckle.h"
-#include "pso/item/ItemChunkBuffers.h"
 #include "pso/item/LoadUnloadSet.h"
 #include "pso/item/TItemBuff.h"
 #include "pso/item/item_pmt.h"
@@ -210,6 +210,9 @@
 #include "ArrayCount.h"
 #include "pso/item/ItemType.h"
 #include "pso/enemy/EnemyRtIndex.h"
+#include "pso/system/scene/OfflineGameScene.h"
+#include "pso/system/scene/TScene.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
 
 // This unit's .sbss, in address order.
 ObjectSetData *item_object_set_data;
@@ -436,100 +439,6 @@ ItemCreateFunction item_create_fn_table[ITEM_TYPE_COUNT] = {
 };
 }
 
-void item_class_slot7_load(void) {
-    lbl_805D54E0 = 0;
-}
-
-G_SpecializableItemDropRequest_6xA2 *G_SpecializableItemDropRequest_6xA2::init() {
-    G_StandardDropItemRequest_PC_V3_BB_6x60::init();
-    G_UnusedHeader &header = __base_G_StandardDropItemRequest_DC_6x60.header;
-    header.subcommand = SUBCMD_6xA2_SPECIALIZABLE_ITEM_DROP_REQUEST;
-    header.size = 10;
-    return this;
-}
-
-void G_SpecializableItemDropRequest_6xA2::bswap() {
-    __base_G_StandardDropItemRequest_DC_6x60.bswap();
-    bswap_32(reinterpret_cast<u32 *>(&scale_z));
-    bswap_32(reinterpret_cast<u32 *>(&set_params[0]));
-    bswap_32(reinterpret_cast<u32 *>(&set_params[1]));
-    bswap_32(reinterpret_cast<u32 *>(&set_params[2]));
-}
-
-void G_SpecializableItemDropRequest_6xA2::send() {
-    bswap();
-    send_subcommand_to_leader(this);
-}
-
-void G_StandardDropItemRequest_DC_6x60::init() {
-    pos.z = 0.0f;
-    pos.x = 0.0f;
-    room = 0;
-    ignore_def = 0;
-    rt_index = 0;
-    floor = 0;
-    header.subcommand = SUBCMD_6x60_STANDARD_DROP_ITEM_REQUEST;
-    header.size = 5;
-}
-
-G_StandardDropItemRequest_PC_V3_BB_6x60 *G_StandardDropItemRequest_PC_V3_BB_6x60::init() {
-    __base_G_StandardDropItemRequest_DC_6x60.init();
-    __base_G_StandardDropItemRequest_DC_6x60.header.subcommand = SUBCMD_6x60_STANDARD_DROP_ITEM_REQUEST;
-    __base_G_StandardDropItemRequest_DC_6x60.header.size = 6;
-    return this;
-}
-
-void G_StandardDropItemRequest_DC_6x60::bswap() {
-    reinterpret_cast<G_ClientIDHeader *>(&header)->bswap();
-    bswap_16(reinterpret_cast<u16 *>(&entity_index));
-    bswap_16(reinterpret_cast<u16 *>(&room));
-    bswap_16(reinterpret_cast<u16 *>(&ignore_def));
-    bswap_32(reinterpret_cast<u32 *>(&pos.x));
-    bswap_32(reinterpret_cast<u32 *>(&pos.z));
-}
-
-void G_StandardDropItemRequest_PC_V3_BB_6x60::send() {
-    __base_G_StandardDropItemRequest_DC_6x60.bswap();
-    send_subcommand_to_leader(this);
-}
-
-s32 TItemMenuCtrl::query_flag(s32 flag_bit) {
-    if (instance != NULL) {
-        return instance->menu_flags.test_flags_any(1 << flag_bit);
-    }
-    return 0;
-}
-
-void PlayerRequirementStats::clear_fields() {
-    atp = dfp = mst = ata = evp = lck = 0;
-    resist[0] = resist[1] = resist[2] = resist[3] = resist[4] = 0;
-}
-
-MagStats *MagStats::init() {
-    clear();
-    return this;
-}
-
-TItem *TObjPlayer::get_equipped_armor() {
-    return get_slot_value(equipped_items.items, EQUIP_SLOT_ARMOR);
-}
-
-TItem *TObjPlayer::get_equipped_shield() {
-    return get_slot_value(equipped_items.items, EQUIP_SLOT_SHIELD);
-}
-
-TItem *TObjPlayer::get_equipped_mag() {
-    return get_slot_value(equipped_items.items, EQUIP_SLOT_MAG);
-}
-
-s32 TObjPlayer::is_script_controlled() {
-    return this->control_state == CONTROL_STATE_SCRIPT;
-}
-
-void set_first_inventory_item_flag(TPlyCharData *chr) {
-    chr->m_inventory.m_items[0].m_present[3] |= 1;
-}
-
 void init_game_resources() {
     init_item_chunk_buffers();
     TItemLoad::init_resources();
@@ -567,8 +476,7 @@ TItem *spawn_dropped_item_from_msg(FloorItem *drop, s32 quiet) {
             }
         }
         if (quiet == 0) {
-            ((void (*)(s32, s32, TItemData *, f32, f32))add_item_condition)(drop->floor, drop->room_id, &drop->item,
-                                                                            drop->x, drop->z);
+            add_item_condition(drop->floor, drop->x, drop->z, (s16)drop->room_id, &drop->item);
         }
     }
     return item;
@@ -587,7 +495,7 @@ void send_6xA2_box_drop_request(TObjAction *box, const Vec *, s32 random_item) {
                 if (e.drop_id_base != 0xFFFF) {
                     G_SpecializableItemDropRequest_6xA2 packet;
                     G_StandardDropItemRequest_PC_V3_BB_6x60 &extended = packet;
-                    G_StandardDropItemRequest_DC_6x60 &drop = extended.__base_G_StandardDropItemRequest_DC_6x60;
+                    G_StandardDropItemRequest_DC_6x60 &drop = extended;
                     packet.init();
                     drop.floor = get_current_floor();
                     drop.rt_index = RT_INDEX_BOX;
@@ -621,7 +529,7 @@ void send_6x60_standard_drop_item_request(TObjEnemy *enemy) {
                     EnemyStateRecord e = enemy_state_records[enemy->set_index];
                     if (e.drop_id != 0xFFFF) {
                         G_StandardDropItemRequest_PC_V3_BB_6x60 pkt;
-                        G_StandardDropItemRequest_DC_6x60 &drop = pkt.__base_G_StandardDropItemRequest_DC_6x60;
+                        G_StandardDropItemRequest_DC_6x60 &drop = pkt;
                         pkt.init();
                         drop.floor = get_current_floor();
                         drop.rt_index = enemy->rt_index;
@@ -686,7 +594,7 @@ u8 roll_weapon_special_channel15(u8 stars) {
 }
 
 int check_class_equip_permission(TObjPlayer *player, s32 perm) {
-    s32 t = player->appearance.classFlags;
+    s32 t = player->appearance.class_flags;
     if (t & CLASS_FLAG_HUNTER) {
         if (!(perm & EQUIP_CLASS_HUNTER))
             return 0;
@@ -773,7 +681,7 @@ s32 check_equip_requirements(TObjAction *chara, TItemData *item, s32 *out) {
     case ITEM_TYPE_WEAPON: {
         WeaponParams *weapon;
         if ((weapon = (WeaponParams *)lookup_item_pmt_record(item->data1.data_u8)) != NULL) {
-            if (!check_class_equip_permission(static_cast<TObjPlayer *>(chara), (s16)weapon->class_flags)) {
+            if (!check_class_equip_permission(player, (s16)weapon->class_flags)) {
                 flags |= 1;
             }
             st.clear_fields();
@@ -807,7 +715,7 @@ s32 check_equip_requirements(TObjAction *chara, TItemData *item, s32 *out) {
             } else {
                 flags |= 0x20;
             }
-        } else if (check_class_equip_permission(static_cast<TObjPlayer *>(chara), EQUIP_CLASS_ANY_ANDROID)) {
+        } else if (check_class_equip_permission(player, EQUIP_CLASS_ANY_ANDROID)) {
             UnitPmtEntry *unit;
             if ((unit = (UnitPmtEntry *)lookup_item_pmt_record(item->data1.data_u8)) != 0) {
                 switch (unit->stat) {
@@ -850,7 +758,7 @@ s32 check_equip_requirements(TObjAction *chara, TItemData *item, s32 *out) {
         case TOOL_GROUP_TECHNIQUE_DISK:
             r = item->data1.data_u8[4];
             {
-                u8 lim = get_technique_learn_limit(static_cast<TObjPlayer *>(chara)->appearance.classId, r);
+                u8 lim = get_technique_learn_limit(static_cast<TObjPlayer *>(chara)->appearance.char_class, r);
                 if ((lim == 0xff) || (lim < item->data1.data_u8[2])) {
                     flags |= 1;
                 }
@@ -858,7 +766,7 @@ s32 check_equip_requirements(TObjAction *chara, TItemData *item, s32 *out) {
             break;
 
         case TOOL_GROUP_TRAP_VISION:
-            if (check_class_equip_permission(static_cast<TObjPlayer *>(chara), EQUIP_CLASS_ANY_ANDROID)) {
+            if (check_class_equip_permission(player, EQUIP_CLASS_ANY_ANDROID)) {
                 flags |= 1;
             }
             break;
@@ -1163,7 +1071,7 @@ s32 calc_price_of(TItemData *data) {
     return 0;
 }
 
-s32 TShopEquipmentSellWindow::get_item_data_value(TItem *item) {
+s32 get_item_data_value(TItem *item) {
     TItemData data;
 
     if (item != NULL) {
@@ -1333,12 +1241,4 @@ s32 get_item_data(const TItemData *item) {
         return get_item_icon_index(item);
     }
     return 0;
-}
-
-int get_sync_counter(u16 index) {
-    return item_sync_counter_table[index];
-}
-
-void set_boss_buf_entry(int value, u16 index) {
-    item_sync_counter_table[index] = value;
 }

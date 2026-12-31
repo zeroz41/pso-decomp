@@ -29,6 +29,7 @@ struct NJS_TEXLIST;
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/object/base/ActorCollision.h"
 #include "ArrayCount.h"
+#include "pso/system/task/TMainTask.h"
 
 const char *bm_obj_beamdoa_model_names[3] = { "fe_obj_beamdoa.gj", "fe_obj_beamdoa_singo.gj", NULL };
 const char *bm_obj_beamdoa_motion_names[1] = { NULL };
@@ -193,4 +194,8 @@ void TObjDoorJung::free_buffers() {
         delete door_jung_resource_handle;
         door_jung_resource_handle = NULL;
     }
+}
+
+TObjBase *TObjDoorJung::create(ObjectSetData *set_data) {
+    return new TObjDoorJung(tl_05, set_data);
 }

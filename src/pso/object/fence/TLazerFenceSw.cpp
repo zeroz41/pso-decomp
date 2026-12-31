@@ -49,24 +49,20 @@ extern BmlResourceDescriptor laser_fence_switch_resource_descriptor;
 
 extern "C" {
 
-__declspec(section ".data") NJS_OBJECT *lazer_fence_sw_ginja_model_table[2];
-__declspec(section ".data") NJS_MOTION *lazer_fence_beam_motions[2];
+NJS_OBJECT *lazer_fence_sw_ginja_model_table[2];
+NJS_MOTION *lazer_fence_beam_motions[2];
 // The models of the first three children of switch model 0 (the beams).
-__declspec(section ".data") GinjaModel *lazer_fence_beam_node_table[3];
+GinjaModel *lazer_fence_beam_node_table[3];
 }
 
-__declspec(section ".data")
 const char *fe_obj_switch_laz_model_names[4] = { "fe_obj_switch_laz.gj", "fs_obj_switch_laz_moto.gj",
                                                  "fs_obj_switch_laz_moto_taiki.gj", NULL };
-__declspec(section ".data")
 const char *fe_obj_switch_laz_motion_names[3] = { "fe_obj_switch_laz.njm", "fs_obj_switch_laz_moto.njm", NULL };
 BmlResourceDescriptor laser_fence_switch_resource_descriptor = { "fe_obj_switch_laz.bml", fe_obj_switch_laz_model_names,
                                                                  fe_obj_switch_laz_motion_names, 3, 2 };
 extern "C" {
-__declspec(section ".data")
 const char *fe_obj_switch_laz_j_model_names[4] = { "fe_obj_switch_laz.gj", "fs_obj_switch_laz_moto.gj",
                                                    "fs_obj_switch_laz_moto_taiki.gj", NULL };
-__declspec(section ".data")
 const char *fe_obj_switch_laz_j_motion_names[3] = { "fe_obj_switch_laz.njm", "fs_obj_switch_laz_moto.njm", NULL };
 BmlResourceDescriptor fe_obj_switch_laz_j_resource_descriptor = { "fe_obj_switch_laz_j.bml",
                                                                   fe_obj_switch_laz_j_model_names,
@@ -83,6 +79,154 @@ const char *TLazerFenceSw::class_name = "TLazerFenceSw";
 BmlResource *lazer_fence_switch_bml_resource;
 NJS_TEXLIST *lazer_fence_sw_texture_list;
 u8 *lazer_fence_switch_scroll_node;
+
+TLazerFenceSw::TLazerFenceSw(TObject *parent, ObjectSetData *set_entry) : TOKey(parent) {
+    m_name = class_name;
+    init_key(set_entry);
+    if (this->set_params[2] < 0) {
+        this->set_params[2] = 0;
+    }
+    color_slot = lazer_fence_sw_color_slots[this->set_params[2] % ARRAY_COUNT(lazer_fence_sw_color_slots)];
+    this->animation_step = 2.0f;
+    switch_frame = 0.0f;
+    init_collision_body_parts(lazer_fence_sw_collision_body_part, 1);
+    actorFlags |= ACTOR_FLAG_OBJECT;
+    this->register_object_by_id();
+    distance_fade.reset();
+    distance_fade.set_fade_distance(290.0f);
+    uv_scroll = 0.0f;
+    last_scroll_tick = 0;
+}
+
+TLazerFenceSw::~TLazerFenceSw() {
+    this->unregister_object_by_id();
+    free_collision_body_parts();
+}
+
+void TLazerFenceSw::load_resources() {
+    s32 area;
+    BmlResource *obj;
+    s32 j;
+    s32 i;
+    NJS_OBJECT *n;
+    lazer_fence_switch_bml_resource = NULL;
+    area = get_current_floor_area();
+    if (TContainerAncient01::is_global_state_in_table() == 1 || area == AREA_SEABED_UPPER ||
+        area == AREA_SEABED_LOWER) {
+        obj = new BmlResource(5, &fe_obj_switch_laz_j_resource_descriptor, 0, 0, NULL);
+        lazer_fence_switch_bml_resource = obj;
+        lazer_fence_sw_texture_list = LoadPvmFileTls("fe_obj_switch_laz_j.gvm");
+    } else {
+        obj = new BmlResource(5, &laser_fence_switch_resource_descriptor, 0, 0, NULL);
+        lazer_fence_switch_bml_resource = obj;
+        if (game_difficulty_selection == DIFFICULTY_ULTIMATE) {
+            lazer_fence_sw_texture_list = LoadPvmFileTls("fe_obj_switch_laz_a.gvm");
+        } else {
+            lazer_fence_sw_texture_list = LoadPvmFileTls("fe_obj_switch_laz.gvm");
+        }
+    }
+    lazer_fence_sw_ginja_model_table[0] = get_bml_model(lazer_fence_switch_bml_resource, 0);
+    lazer_fence_sw_ginja_model_table[1] = get_bml_model(lazer_fence_switch_bml_resource, 1);
+    lazer_fence_beam_motions[0] = get_bml_motion(lazer_fence_switch_bml_resource, 0);
+    lazer_fence_beam_motions[1] = get_bml_motion(lazer_fence_switch_bml_resource, 1);
+    for (j = 0; j < ARRAY_COUNT(lazer_fence_beam_node_table); j++) {
+        lazer_fence_beam_node_table[j] = NULL;
+    }
+    i = 0;
+    n = lazer_fence_sw_ginja_model_table[0]->child;
+    if (n != NULL) {
+        lazer_fence_beam_node_table[i++] = n->ginja_model;
+        for (n = n->sibling; n != NULL && i < ARRAY_COUNT(lazer_fence_beam_node_table); n = n->sibling) {
+            lazer_fence_beam_node_table[i++] = n->ginja_model;
+        }
+    }
+    lazer_fence_switch_scroll_node = (u8 *)find_object_node(lazer_fence_sw_ginja_model_table[1], 3);
+}
+
+void free_lazer_fence_switch_resources() {
+    if (lazer_fence_switch_bml_resource != NULL) {
+        delete lazer_fence_switch_bml_resource;
+        lazer_fence_switch_bml_resource = NULL;
+    }
+    free_if_valid(lazer_fence_sw_texture_list);
+    lazer_fence_sw_texture_list = NULL;
+}
+
+TObjBase *TLazerFenceSw::create(ObjectSetData *set_data) {
+    return new TLazerFenceSw(tl_05, set_data);
+}
+
+void TLazerFenceSw::run_task() {
+    distance_fade.step_fade();
+    TOKey::run_task();
+    uv_scroll += 0.2f;
+}
+
+void TLazerFenceSw::update_switch_off() {
+    this->animation_frame += this->animation_step;
+    if (this->animation_frame > (f32)(lazer_fence_beam_motions[0]->nbFrame - 1)) {
+        this->animation_frame = 0.0f;
+    }
+    this->submit_cursor_target();
+}
+
+void TLazerFenceSw::update_switch_on() {
+    u32 beam_end;
+    u32 last_frame;
+    this->animation_frame += this->animation_step;
+    beam_end = lazer_fence_beam_motions[0]->nbFrame - 1;
+    if (this->animation_frame > (f32)beam_end) {
+        this->animation_frame = (f32)beam_end;
+    }
+    switch_frame += this->animation_step;
+    last_frame = lazer_fence_beam_motions[1]->nbFrame - 1;
+    if (switch_frame > (f32)last_frame) {
+        switch_frame = (f32)last_frame;
+    }
+}
+
+void TLazerFenceSw::trigger_deactivate_sound() {
+    this->TOKey::trigger_deactivate_sound();
+    this->animation_frame = 0.0f;
+    switch_frame = 0.0f;
+}
+
+void TLazerFenceSw::trigger_activate_sound() {
+    this->TOKey::trigger_activate_sound();
+    this->animation_frame = 0.0f;
+    switch_frame = 0.0f;
+}
+
+void TLazerFenceSw::debug_draw_key_id() {
+    TOKey::debug_draw_key_id();
+    if (set_params[2] < 0) {
+        set_params[2] = 0;
+    }
+    color_slot = lazer_fence_sw_color_slots[set_params[2] % ARRAY_COUNT(lazer_fence_sw_color_slots)];
+    set_debug_text_color(0xFF00FF);
+    debug_printf_at(0x130022, "<- SELECT COLOR");
+    set_debug_text_color(0xF0F0F0FF);
+}
+
+void TLazerFenceSw::render() {
+    if (this->update_object_view_visibility(400.0f, 20.0f) != 0) {
+        if (TMainTask::get_render_pass() != 1) {
+            set_draw_list_mask(3);
+            set_material_alpha_compare_reference(0x80);
+            if (distance_fade.update_visibility(&this->position) != 0) {
+                if (distance_fade.is_translucent()) {
+                    distance_fade.begin_fade_render();
+                    draw_laser_beam();
+                    distance_fade.end_fade_render();
+                } else {
+                    draw_laser_beam();
+                }
+            }
+            set_material_alpha_compare_reference(0x8F);
+            restore_draw_list_mask();
+        }
+    }
+}
 
 void TLazerFenceSw::draw_laser_beam() {
     s32 i;
@@ -124,162 +268,4 @@ void TLazerFenceSw::draw_laser_beam() {
         pop_matrix();
         break;
     }
-}
-
-void TLazerFenceSw::render() {
-    if (this->update_object_view_visibility(400.0f, 20.0f) != 0) {
-        if (TMainTask::get_render_pass() != 1) {
-            set_draw_list_mask(3);
-            set_material_alpha_compare_reference(0x80);
-            if (distance_fade.update_visibility(&this->position) != 0) {
-                if (distance_fade.is_translucent()) {
-                    distance_fade.set_flags_and_apply_damage_color();
-                    draw_laser_beam();
-                    distance_fade.clear_flag_and_notify();
-                } else {
-                    draw_laser_beam();
-                }
-            }
-            set_material_alpha_compare_reference(0x8F);
-            restore_draw_list_mask();
-        }
-    }
-}
-
-__declspec(section ".rodata") char debug_select_color_label[16] = "<- SELECT COLOR";
-
-void TLazerFenceSw::debug_draw_key_id() {
-    TOKey::debug_draw_key_id();
-    if (set_params[2] < 0) {
-        set_params[2] = 0;
-    }
-    color_slot = lazer_fence_sw_color_slots[set_params[2] % ARRAY_COUNT(lazer_fence_sw_color_slots)];
-    set_debug_text_color(0xFF00FF);
-    debug_printf_at(0x130022, debug_select_color_label);
-    set_debug_text_color(0xF0F0F0FF);
-}
-
-void TLazerFenceSw::trigger_activate_sound() {
-    this->TOKey::trigger_activate_sound();
-    this->animation_frame = 0.0f;
-    switch_frame = 0.0f;
-}
-
-void TLazerFenceSw::trigger_deactivate_sound() {
-    this->TOKey::trigger_deactivate_sound();
-    this->animation_frame = 0.0f;
-    switch_frame = 0.0f;
-}
-
-void TLazerFenceSw::update_switch_on() {
-    u32 beam_end;
-    u32 last_frame;
-    this->animation_frame += this->animation_step;
-    beam_end = lazer_fence_beam_motions[0]->nbFrame - 1;
-    if (this->animation_frame > (f32)beam_end) {
-        this->animation_frame = (f32)beam_end;
-    }
-    switch_frame += this->animation_step;
-    last_frame = lazer_fence_beam_motions[1]->nbFrame - 1;
-    if (switch_frame > (f32)last_frame) {
-        switch_frame = (f32)last_frame;
-    }
-}
-
-void TLazerFenceSw::update_switch_off() {
-    this->animation_frame += this->animation_step;
-    if (this->animation_frame > (f32)(lazer_fence_beam_motions[0]->nbFrame - 1)) {
-        this->animation_frame = 0.0f;
-    }
-    this->submit_cursor_target();
-}
-
-void TLazerFenceSw::run_task() {
-    distance_fade.step_fade();
-    TOKey::run_task();
-    uv_scroll += 0.2f;
-}
-
-TObjBase *TLazerFenceSw::create(ObjectSetData *set_data) {
-    return new TLazerFenceSw(tl_05, set_data);
-}
-
-void free_lazer_fence_switch_resources() {
-    if (lazer_fence_switch_bml_resource != NULL) {
-        delete lazer_fence_switch_bml_resource;
-        lazer_fence_switch_bml_resource = NULL;
-    }
-    free_if_valid(lazer_fence_sw_texture_list);
-    lazer_fence_sw_texture_list = NULL;
-}
-
-void TLazerFenceSw::load_resources() {
-    s32 area;
-    BmlResource *obj;
-    s32 j;
-    s32 i;
-    NJS_OBJECT *n;
-    lazer_fence_switch_bml_resource = NULL;
-    area = get_current_floor_area();
-    if (TContainerAncient01::is_global_state_in_table() == 1 || area == AREA_SEABED_UPPER ||
-        area == AREA_SEABED_LOWER) {
-        obj = new BmlResource(5, &fe_obj_switch_laz_j_resource_descriptor, 0, 0, NULL);
-        lazer_fence_switch_bml_resource = obj;
-        lazer_fence_sw_texture_list = LoadPvmFileTls(fe_obj_switch_laz_j_gvm);
-    } else {
-        obj = new BmlResource(5, &laser_fence_switch_resource_descriptor, 0, 0, NULL);
-        lazer_fence_switch_bml_resource = obj;
-        if (game_difficulty_selection == DIFFICULTY_ULTIMATE) {
-            lazer_fence_sw_texture_list = LoadPvmFileTls(fe_obj_switch_laz_a_gvm);
-        } else {
-            lazer_fence_sw_texture_list = LoadPvmFileTls(fe_obj_switch_laz_gvm);
-        }
-    }
-    lazer_fence_sw_ginja_model_table[0] = get_bml_model(lazer_fence_switch_bml_resource, 0);
-    lazer_fence_sw_ginja_model_table[1] = get_bml_model(lazer_fence_switch_bml_resource, 1);
-    lazer_fence_beam_motions[0] = get_bml_motion(lazer_fence_switch_bml_resource, 0);
-    lazer_fence_beam_motions[1] = get_bml_motion(lazer_fence_switch_bml_resource, 1);
-    for (j = 0; j < ARRAY_COUNT(lazer_fence_beam_node_table); j++) {
-        lazer_fence_beam_node_table[j] = NULL;
-    }
-    i = 0;
-    n = lazer_fence_sw_ginja_model_table[0]->child;
-    if (n != NULL) {
-        lazer_fence_beam_node_table[i] = n->ginja_model;
-        i++;
-        n = n->sibling;
-        while (n != NULL && i < ARRAY_COUNT(lazer_fence_beam_node_table)) {
-            lazer_fence_beam_node_table[i] = n->ginja_model;
-            i++;
-            n = n->sibling;
-        }
-    }
-    lazer_fence_switch_scroll_node = (u8 *)find_object_node(lazer_fence_sw_ginja_model_table[1], 3);
-}
-
-__declspec(section ".rodata") const char fe_obj_switch_laz_j_gvm[] = "fe_obj_switch_laz_j.gvm";
-__declspec(section ".rodata") const char fe_obj_switch_laz_a_gvm[] = "fe_obj_switch_laz_a.gvm";
-__declspec(section ".rodata") const char fe_obj_switch_laz_gvm[] = "fe_obj_switch_laz.gvm";
-
-TLazerFenceSw::~TLazerFenceSw() {
-    this->unregister_object_by_id();
-    free_collision_body_parts();
-}
-
-TLazerFenceSw::TLazerFenceSw(TObject *parent, ObjectSetData *set_entry) : TOKey(parent) {
-    m_name = class_name;
-    init_key(set_entry);
-    if (this->set_params[2] < 0) {
-        this->set_params[2] = 0;
-    }
-    color_slot = lazer_fence_sw_color_slots[this->set_params[2] % ARRAY_COUNT(lazer_fence_sw_color_slots)];
-    this->animation_step = 2.0f;
-    switch_frame = 0.0f;
-    init_collision_body_parts(lazer_fence_sw_collision_body_part, 1);
-    actorFlags |= ACTOR_FLAG_OBJECT;
-    this->register_object_by_id();
-    distance_fade.reset();
-    distance_fade.set_fade_distance(290.0f);
-    uv_scroll = 0.0f;
-    last_scroll_tick = 0;
 }

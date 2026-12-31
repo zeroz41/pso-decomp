@@ -33,8 +33,8 @@ const char *warp_lobby_directory_label_table[15] = {
     "LOBBY-01", "LOBBY-02", "LOBBY-03", "LOBBY-04", "LOBBY-05", "LOBBY-06", "LOBBY-07", "LOBBY-08",
     "LOBBY-09", "LOBBY-10", "LOBBY-11", "LOBBY-12", "LOBBY-13", "LOBBY-14", "LOBBY-15",
 };
-__declspec(section ".data") const char *bm_obj_lobby_warp_model_names[2] = { "de_obj_citybeam.gj", NULL };
-__declspec(section ".data") const char *bm_obj_lobby_warp_motion_names[2] = { "de_obj_citybeam.njm", NULL };
+const char *bm_obj_lobby_warp_model_names[2] = { "de_obj_citybeam.gj", NULL };
+const char *bm_obj_lobby_warp_motion_names[2] = { "de_obj_citybeam.njm", NULL };
 BmlResourceDescriptor warp_lobby_resource_descriptor = {
     "bm_obj_lobby_warp.bml", bm_obj_lobby_warp_model_names, bm_obj_lobby_warp_motion_names, 1, 1,
 };
@@ -103,14 +103,14 @@ void TObjWarpLobby::run_task() {
             if (menu_window != NULL) {
                 menu_window->queue_destruction();
                 menu_window = NULL;
-                TWindowCtrl::clear_flag();
+                TWindowCtrl::enable_chat_dpad_shortcuts();
             }
             TLobby::send_room_change(selected_menu_value);
         }
     } else if (menu_window != NULL) {
         menu_window->close();
         menu_window = NULL;
-        TWindowCtrl::clear_flag();
+        TWindowCtrl::enable_chat_dpad_shortcuts();
     }
 }
 
@@ -139,8 +139,8 @@ void TObjWarpLobby::open_lobby_menu() {
     }
     this->menu_window->calc_window_size();
     this->menu_window->align_menu_entry_positions();
-    this->menu_window->set_flag70_bit10();
-    request_active_window_close();
+    this->menu_window->set_cursor_ignores_main_stick();
+    disable_chat_dpad_shortcuts();
 }
 
 void TObjWarpLobby::debug_print_area_num() {

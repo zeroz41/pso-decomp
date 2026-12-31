@@ -20,13 +20,14 @@
 #include "pso/weapon/TItemAttacker.h"
 #include "pso/render/ScreenSpriteDraw.h"
 #include "ArrayCount.h"
+#include "pso/item/TItemBuff.h"
 
-__declspec(section ".data") const char *item_model_names[15] = {
-    "gun_bullet.gj",    "armor_scan.gj",        "ixm_box01.gj",        "ixm_box02.gj",        "ixm_box03.gj",
-    "ixm_box04.gj",     "ixm_box05.gj",         "ixm_box06.gj",        "ixm_box07_gift.gj",   "ixm_box08_xmas.gj",
-    "ixm_box09_egg.gj", "ixm_box10_pumpkin.gj", "ixm_box11_flower.gj", "wxmR04_d_t_efect.gj", NULL
-};
-__declspec(section ".data") const char *item_motion_names[2] = { "armor_scan.njm", NULL };
+const char *item_model_names[15] = { "gun_bullet.gj",       "armor_scan.gj",       "ixm_box01.gj",
+                                     "ixm_box02.gj",        "ixm_box03.gj",        "ixm_box04.gj",
+                                     "ixm_box05.gj",        "ixm_box06.gj",        "ixm_box07_gift.gj",
+                                     "ixm_box08_xmas.gj",   "ixm_box09_egg.gj",    "ixm_box10_pumpkin.gj",
+                                     "ixm_box11_flower.gj", "wxmR04_d_t_efect.gj", NULL };
+const char *item_motion_names[2] = { "armor_scan.njm", NULL };
 BmlResourceDescriptor item_bml_resource_descriptor = { "item.bml", item_model_names, item_motion_names, 14, 1 };
 
 // Per item class (item[0]) offsets added to the PMT record's model and

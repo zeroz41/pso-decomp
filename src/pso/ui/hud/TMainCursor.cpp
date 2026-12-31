@@ -1,14 +1,18 @@
-#define TMAINCURSOR_CPP
+
+#include "types.h"
+#include "pso/ui/hud/TMainCursor.h"
+#include "pso/system/scene/OfflineGameScene.h"
+
+static const f32 cursor_float_zero = 0.0f;
+
 #include "pso/system/SoundEffect.h"
 #include <ginja/MatrixReflect.h>
 #include "pso/system/BmlAccessors.h"
-#include "types.h"
 #include "pso/system/BmlResource.h"
 #include "pso/object/base/TObjAction.h"
 #include "pso/technique/TTecCtrl.h"
 #include "pso/ui/hud/LockOnTask.h"
 #include "pso/ui/hud/TLOC_ListClear.h"
-#include "pso/ui/hud/TMainCursor.h"
 #include "pso/network/TPlyJoinLobbyEntry.h"
 #include "pso/ui/hud/TLOC_End.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
@@ -226,11 +230,11 @@ void TLockOnCursor::renderSecondaryCursor(CollisionBody *body, s16 mode, s32 tag
     f32 y;
     s32 color_index;
     TObjPlayer *player;
-    if (is_inactive()) {
+    if (is_target_reticle_shown()) {
         player = get_player_by_client_id(get_target_id());
         if (player != NULL) {
-            color_index = TMainCursor::find_action_slot_for_target(&player->action_palettes.m_primary_palette, player,
-                                                                   mode, tag_slot);
+            color_index =
+                find_action_slot_for_target(&player->action_palettes.m_primary_palette, player, mode, tag_slot);
             if (color_index != -1) {
                 set_texture_list(&shared_effect_texture_list);
                 y = body->radius;
@@ -241,12 +245,12 @@ void TLockOnCursor::renderSecondaryCursor(CollisionBody *body, s16 mode, s32 tag
                 begin_effect_render();
                 push_matrix();
                 translate_matrix(0, cursor_float_zero, y, cursor_float_zero);
-                marker.save_model_draw_state();
-                marker.begin_constant_color_draw(&target_cursor_color_table[5]);
+                color_draw.save_model_draw_state();
+                color_draw.begin_constant_color_draw(&target_cursor_color_table[5]);
                 draw_chunk_object(TMainCursor::get_cursor_model());
-                marker.begin_constant_color_draw(&target_cursor_color_table[color_index]);
+                color_draw.begin_constant_color_draw(&target_cursor_color_table[color_index]);
                 draw_chunk_object(get_target_cursor_model());
-                marker.restore_model_draw_state();
+                color_draw.restore_model_draw_state();
                 pop_matrix();
                 end_effect_render();
                 pop_matrix();
@@ -314,7 +318,7 @@ void TLockOnCursor::publish_target_list(s32 slot) {
         cur->set_value(item->value);
         cur->set_flag(item->flag);
         cur->clear_excluded();
-        if (!is_inactive() || ent->test_body_flag(item->flag, get_target_id()) ||
+        if (!is_target_reticle_shown() || ent->test_body_flag(item->flag, get_target_id()) ||
             (part->flags & COLLISION_BODY_NO_LOCK_ON)) {
             cur->set_excluded();
         }
@@ -582,9 +586,9 @@ s32 TLockOnCursor::get_action_cursor_priority(TObjPlayer *player, s32 index) {
     return 0;
 }
 
-void TLockOnCursor::set_cursor_pos(u16 part, s32 index) {
-    u32 eq = selection.target.get_entity_id() == part ? 1 : 0;
-    target_part.set_target_part(part, index, eq + 1);
+void TLockOnCursor::set_cursor_pos(u16 actor_id, s32 collider) {
+    u32 eq = selection.target.get_entity_id() == actor_id ? 1 : 0;
+    target_part.set_target_part(actor_id, collider, eq + 1);
 }
 
 void TLockOnCursor::bind_action_channels() {
@@ -596,7 +600,7 @@ void TLockOnCursor::bind_action_channels() {
     u8 tag_slot;
     ActionPriorityEntry *entry;
 
-    if (!is_cursor_clear()) {
+    if (!is_cursor_enabled()) {
         return;
     }
     if (TCameraCtrl::get_mode() != 0) {
@@ -920,8 +924,6 @@ int gc_tag::action_palette_tag_matches(u8 mode, u8 tag_slot) const {
     return matches_action_palette_tag(mode, tag_slot);
 }
 
-#include "pso/ui/hud/TMainCursorMiscHelpers.h"
-
 TMainCursor::TMainCursor(TObject *parent, u16 entity_id, s32 target_id, action_palette_mode action_palette,
                          s32 palette_slot, u16 client_id, f32 size)
     : TObject(parent) {
@@ -935,8 +937,6 @@ TMainCursor::TMainCursor(TObject *parent, u16 entity_id, s32 target_id, action_p
 }
 
 TMainCursor::~TMainCursor() {}
-
-#include "pso/ui/hud/TMainCursorMarkerHelpers.h"
 
 void TMainCursor::refresh_target_marker() {
     TObjPlayer *player = get_owner_player();
@@ -962,10 +962,10 @@ void TMainCursor::refresh_target_marker() {
         this->set_unpickable_target();
     }
     if (this->is_unpickable_target()) {
-        marker.set_color(&target_cursor_color_table[4]);
+        color_draw.set_color(&target_cursor_color_table[4]);
         return;
     }
-    marker.set_color(&target_cursor_color_table[color_index]);
+    color_draw.set_color(&target_cursor_color_table[color_index]);
 }
 
 void TMainCursor::update_position() {
@@ -1002,9 +1002,9 @@ void TMainCursor::run_task() {
     case MAIN_CURSOR_STEADY:
         return;
     case MAIN_CURSOR_FADING_OUT: {
-        f32 distance = marker.get_alpha() - 0.2f;
+        f32 distance = color_draw.get_alpha() - 0.2f;
         if (distance > cursor_float_zero) {
-            marker.set_alpha(distance);
+            color_draw.set_alpha(distance);
             return;
         }
         queue_destruction();
@@ -1090,7 +1090,7 @@ void TMainCursor::validate_target() {
         }
         return;
     case ACTION_PALETTE_MODE_TECHNIQUE:
-        if (TObjPlayer::is_invalid_slot(
+        if (is_invalid_slot(
                 t->technique_state.get_cast_technique_level(target.palette_tag.get_target_palette_slot()))) {
             this->mark_target_invalid();
             return;
@@ -1187,18 +1187,18 @@ void TMainCursor::render_marker() {
 }
 
 void TMainCursor::update_chair() {
-    marker.save_model_draw_state();
-    marker.begin_constant_color_draw_self();
+    color_draw.save_model_draw_state();
+    color_draw.begin_constant_color_draw_self();
     draw_chunk_object(get_lock_on_cursor_model());
-    marker.restore_model_draw_state();
+    color_draw.restore_model_draw_state();
 }
 
 void TMainCursor::update_photon_chair() {
-    if (marker.get_alpha() > 0.99999f) {
-        marker.save_model_draw_state();
-        marker.begin_constant_color_draw_argb(1.0f, cursor_float_zero, cursor_float_zero, cursor_float_zero);
+    if (color_draw.get_alpha() > 0.99999f) {
+        color_draw.save_model_draw_state();
+        color_draw.begin_constant_color_draw_argb(1.0f, cursor_float_zero, cursor_float_zero, cursor_float_zero);
         draw_chunk_object(get_cursor_model());
-        marker.restore_model_draw_state();
+        color_draw.restore_model_draw_state();
     }
 }
 
@@ -1238,11 +1238,6 @@ void LockOnActionSlot::reset_state() {
     target_records.clear();
 }
 
-void copy_action_entry(ActionPriorityEntry *dst, ActionPriorityEntry *src) {
-    dst->priority = src->priority;
-    dst->index = src->index;
-}
-
 s32 ActionPriorityList::sort_actions_by_priority() {
     s32 k;
     s32 n;
@@ -1260,9 +1255,9 @@ s32 ActionPriorityList::sort_actions_by_priority() {
             q = p + 1;
             k = q->get_priority();
             if (p->get_priority() > k) {
-                copy_action_entry(&tmp, p);
-                copy_action_entry(p, q);
-                copy_action_entry(q, &tmp);
+                tmp = *p;
+                *p = *q;
+                *q = tmp;
             }
         }
     }
@@ -1348,8 +1343,6 @@ TLOC_ListClear::~TLOC_ListClear() {
         m_target.get_player()->lock_on_cursor->set_list_clear_task(NULL);
     }
 }
-
-#include "pso/ui/hud/TMainCursorTagHelpers.h"
 
 void TLOC_ListClear::run_task() {
     if (m_target.resolve() != 0 && m_target.get_player()->lock_on_cursor != NULL) {

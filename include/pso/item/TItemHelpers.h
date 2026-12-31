@@ -44,12 +44,12 @@ G_PickUpItemRequest_6x5A::G_PickUpItemRequest_6x5A() {
     item_id = -1;
     floor = 0;
     unused = 0;
-    header.subcommand = SUBCMD_6x5A_PICK_UP_ITEM_REQUEST;
-    header.size = 3;
+    subcommand = SUBCMD_6x5A_PICK_UP_ITEM_REQUEST;
+    size = 3;
 }
 
 void G_PickUpItemRequest_6x5A::bswap() {
-    header.bswap();
+    bswap_header();
     bswap_32(&item_id);
     bswap_16((u16 *)&floor);
     bswap_16(&unused);
@@ -64,8 +64,8 @@ G_PickUpItem_6x59::G_PickUpItem_6x59() {
     client_id2 = NO_ENTITY_ID;
     floor = 0;
     item_id = -1;
-    header.subcommand = SUBCMD_6x59_PICK_UP_ITEM;
-    header.size = 3;
+    subcommand = SUBCMD_6x59_PICK_UP_ITEM;
+    size = 3;
 }
 
 void G_PickUpItem_6x59::send() {
@@ -74,7 +74,7 @@ void G_PickUpItem_6x59::send() {
 }
 
 void G_PickUpItem_6x59::bswap() {
-    header.bswap();
+    bswap_header();
     bswap_16((u16 *)&client_id2);
     bswap_16((u16 *)&floor);
     bswap_32(&item_id);
@@ -85,8 +85,8 @@ G_DropStackedItem_DC_6x5D::G_DropStackedItem_DC_6x5D() {
     room_id = 0;
     pos.z = 0.0f;
     pos.x = 0.0f;
-    header.subcommand = SUBCMD_6x5D_DROP_STACKED_ITEM;
-    header.size = 9;
+    subcommand = SUBCMD_6x5D_DROP_STACKED_ITEM;
+    size = 9;
 }
 
 G_DropStackedItem_PC_V3_BB_6x5D::G_DropStackedItem_PC_V3_BB_6x5D() {
@@ -94,7 +94,7 @@ G_DropStackedItem_PC_V3_BB_6x5D::G_DropStackedItem_PC_V3_BB_6x5D() {
     unused3[0] = 0;
     unused3[1] = 0;
     unused3[2] = 0;
-    header.size = 10;
+    size = 10;
 }
 
 void G_DropStackedItem_PC_V3_BB_6x5D::send() {
@@ -103,7 +103,7 @@ void G_DropStackedItem_PC_V3_BB_6x5D::send() {
 }
 
 void G_DropStackedItem_PC_V3_BB_6x5D::bswap() {
-    header.bswap();
+    bswap_header();
     bswap_16((u16 *)&floor);
     bswap_16((u16 *)&room_id);
     pos.bswap();
@@ -111,8 +111,8 @@ void G_DropStackedItem_PC_V3_BB_6x5D::bswap() {
 }
 
 G_BuyShopItem_6x5E::G_BuyShopItem_6x5E() {
-    header.subcommand = SUBCMD_6x5E_BUY_SHOP_ITEM;
-    header.size = 6;
+    subcommand = SUBCMD_6x5E_BUY_SHOP_ITEM;
+    size = 6;
 }
 
 void TItemData::copy_from(TItemData *src) {
@@ -133,7 +133,7 @@ void G_BuyShopItem_6x5E::send() {
 }
 
 void G_BuyShopItem_6x5E::bswap() {
-    header.bswap();
+    bswap_header();
     item_data.bswap();
 }
 
@@ -142,18 +142,18 @@ s32 G_ClientIDHeader::is_local(u16 client) {
 }
 
 s32 G_ClientIDHeader::is_remote() {
-    return !is_local(client_id);
+    return !is_local(entity_id);
 }
 
 G_ActivateMagEffect_6x61::G_ActivateMagEffect_6x61() {
     mag_item_id = -1;
-    header.subcommand = SUBCMD_6x61_ACTIVATE_MAG_EFFECT;
+    subcommand = SUBCMD_6x61_ACTIVATE_MAG_EFFECT;
     effect_number = 0;
-    header.size = 3;
+    size = 3;
 }
 
 void G_ActivateMagEffect_6x61::bswap() {
-    header.bswap();
+    bswap_header();
     bswap_32(&mag_item_id);
     bswap_32(&effect_number);
 }
@@ -161,83 +161,6 @@ void G_ActivateMagEffect_6x61::bswap() {
 void G_ActivateMagEffect_6x61::send() {
     bswap();
     send_subcommand(this);
-}
-
-void VectorXZF::bswap() {
-    bswap_32((u32 *)&x);
-    bswap_32((u32 *)&z);
-}
-
-f32 RenderMaterialState::get_alpha() {
-    return fade_color.a;
-}
-
-s32 TObjPlayer::are_items_hidden() {
-    return check_flag(0x20000);
-}
-
-TItem *TObjPlayer::get_equipped_item(s32 slot) {
-    return get_slot_value(equipped_items.items, slot);
-}
-
-s32 TObjPlayer::get_hp_bonus() {
-    return hp_bonus;
-}
-
-s32 TObjPlayer::get_tp_bonus() {
-    return tp_bonus;
-}
-
-void TObjPlayer::set_tp(s16 value) {
-    tp = value;
-}
-
-void TItem::show() {
-    item_flags &= ~ITEM_FLAG_HIDDEN;
-}
-
-void TItem::hide() {
-    item_flags |= ITEM_FLAG_HIDDEN;
-}
-
-int TItem::is_hidden() {
-    return item_flags & ITEM_FLAG_HIDDEN;
-}
-
-u8 TItem::get_item_type() {
-    return item_type;
-}
-
-u16 TItem::get_owner_client() {
-    return owner_client_id;
-}
-
-s8 TItem::get_mode() {
-    return mode;
-}
-
-int TItem::is_at_tekker() {
-    return test_item_flags(ITEM_FLAG_AT_TEKKER);
-}
-
-void TItem::add_item_flags(u32 mask) {
-    item_flags |= mask;
-}
-
-void TItem::clear_item_flags(u32 mask) {
-    item_flags &= ~mask;
-}
-
-u32 TItem::test_item_flags(u32 mask) {
-    return item_flags & mask;
-}
-
-u8 TItem::get_motion_type() {
-    return 0;
-}
-
-s8 TItem::get_attach_slot() {
-    return 0;
 }
 
 #endif

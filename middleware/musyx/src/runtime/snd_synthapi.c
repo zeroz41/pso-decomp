@@ -31,18 +31,16 @@ u32 sndFXStartParaInfo(u16 fid, u8 vol, u8 pan, u8 studio, SND_PARAMETER_INFO *p
     u32 id;
     u8 i;
     SND_PARAMETER *pPtr;
-    u8 t;
     hwDisableIrq();
     id = synthFXStart(fid, vol, pan, studio, synthITDDefault[studio].sfx);
     if (id != 0xFFFFFFFF) {
         pPtr = paraInfo->paraArray;
         i = 0;
         while (i < paraInfo->numPara) {
-            t = pPtr->ctrl;
-            if (t < 0x40 || t == 0x80 || t == 0x84) {
-                synthFXSetCtrl14(id, t, pPtr->paraData.value14);
+            if (pPtr->ctrl < 0x40 || pPtr->ctrl == 0x80 || pPtr->ctrl == 0x84) {
+                synthFXSetCtrl14(id, pPtr->ctrl, pPtr->paraData.value14);
             } else {
-                synthFXSetCtrl(id, t, pPtr->paraData.value7);
+                synthFXSetCtrl(id, pPtr->ctrl, pPtr->paraData.value7);
             }
             pPtr++;
             i++;
@@ -118,8 +116,7 @@ void sndSetAuxProcessingCallbacks(u8 studio, SND_AUX_CALLBACK auxA, void *userA,
     hwSetAUXProcessingCallbacks(studio, auxA, userA, auxB, userB);
     hwEnableIrq();
 }
-#pragma push
-#pragma opt_common_subs on
+
 void synthActivateStudio(u8 studio, u32 isMaster, SND_STUDIO_TYPE type) {
     hwDisableIrq();
     synthAuxACallback[studio] = 0;
@@ -131,7 +128,6 @@ void synthActivateStudio(u8 studio, u32 isMaster, SND_STUDIO_TYPE type) {
     hwActivateStudio(studio, isMaster, type);
     hwEnableIrq();
 }
-#pragma pop
 
 void synthDeactivateStudio(u8 studio) {
     u32 i;

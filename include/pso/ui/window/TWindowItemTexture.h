@@ -6,6 +6,7 @@
 struct NJS_TEXLIST;
 
 #include "pso/ui/window/TWindowItem.h"
+#include "pso/system/NinjaTypes.h"
 #include <stddef.h>
 
 struct SpritePartLayoutRecord;
@@ -13,10 +14,8 @@ struct DirectSpritePartLayoutRecord;
 
 class TWindowItemTexture : public TWindowItem {
 public:
-    f32 x;
-    f32 y;
-    f32 w;
-    f32 h;
+    NJS_POINT2 pos;
+    NJS_POINT2 size;
     f32 depth;
     f32 u0;
     f32 v0;

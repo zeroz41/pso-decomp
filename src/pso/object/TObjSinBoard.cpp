@@ -36,7 +36,7 @@ const char *sin_board_class_name = "TObjSinBoard";
 
 void *sin_board_texture_buffer;
 NJS_TEXNAME sin_board_texture_name;
-__declspec(section ".data") NJS_TEXLIST signboard_texture_list;
+NJS_TEXLIST signboard_texture_list;
 GinjaTextureInput sin_board_texture_surface;
 s32 gogo_ball_team_scores[2];
 GoGoBallConfig gogo_ball_configuration;

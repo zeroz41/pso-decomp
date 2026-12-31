@@ -21,6 +21,24 @@ struct TWindowKeyBoardHard : public TWindowBase {
     u16 lookup_key_char(u8);
     int is_uppercase_only();
     int is_ascii_only();
+
+    // Bits of input_flags.
+    enum input_flag_id {
+        INPUT_FLAG_FR_DE_LAYOUT = 0x1, // the keyboard has the French or the German layout: Shift releases the caps lock
+        INPUT_FLAG_CONTROL_HELD = 0x2, // no key is typed while it is held
+        INPUT_FLAG_ALT_HELD = 0x4,
+        INPUT_FLAG_MENU_KEY_HELD = 0x8,
+        INPUT_FLAG_CAPS_LOCK = 0x10, // control key 30 sets or toggles it
+        INPUT_FLAG_UPPERCASE = 0x20, // Shift or the caps lock, not both
+        INPUT_FLAG_ASCII_ONLY = 0x40,
+        INPUT_FLAG_SHIFT_HELD = 0x80,
+        INPUT_FLAG_WAITING_FOR_KEY = 0x100, // reset_status_text sets it, the next typed key clears it
+        INPUT_FLAG_PAUSED = 0x200,          // pause_input / resume_input
+        INPUT_FLAG_UPPERCASE_ONLY = 0x400,
+        INPUT_FLAG_ALNUM_ONLY = 0x800,
+        INPUT_FLAG_DIGITS_ONLY = 0x1000,
+    };
+
     u32 input_flags;
     u32 m_64;
     s32 mode_label_timer; // frames the input-mode label stays drawn after a key press (60 in Japanese)
@@ -28,18 +46,17 @@ struct TWindowKeyBoardHard : public TWindowBase {
     TWindowKeyBoardBase *m_control;
     void release_keyboard();
     virtual void render();
-    // Game options from the character save record (get_rumble_option: 1 = rumble off).
+    // The button configuration option from the character save record.
     static s32 get_button_config_option(s32 client_id);
-    static s32 get_rumble_option(s32 client_id);
     virtual void run_task();
-    static void set_bits_shift7(s32 client_id, s32 value);
-    static void update_card_window_page_flags(s32 client_id, s32 value);
-    static void clear_card_window_flag(s32 client_id, s32 value);
-    static void set_card_window_flag(s32 client_id, s32 value);
-    // Input flag 0x200: pause_input sets it when the chat submits or hides the keyboard, resume_input clears it
+    static void save_katakana_flag(s32 client_id, s32 value);
+    static void save_romaji_flag(s32 client_id, s32 value);
+    static void save_japanese_input_flag(s32 client_id, s32 value);
+    static void save_full_width_alnum_flag(s32 client_id, s32 value);
+    // INPUT_FLAG_PAUSED: pause_input sets it when the chat submits or hides the keyboard, resume_input clears it
     // when the keyboard opens again; while it is set run_task reads no keys and render shows no mode label.
     int is_input_paused();
-    // Stops the input-mode status text and sets input flag 0x100 until the next key.
+    // Stops the input-mode status text and sets INPUT_FLAG_WAITING_FOR_KEY until the next key.
     void reset_status_text();
     // mode_label_timer counts the frames the input-mode status text stays up.
     s32 is_status_text_shown();
@@ -53,19 +70,29 @@ struct TWindowKeyBoardHard : public TWindowBase {
     void set_digits_only();
     void pause_input();
     void resume_input();
-    int is_key_held();
+    int is_waiting_for_key();
 };
 
 // The keyboard option bits of a player's character save record (the argument is the player index).
 // Option bit 0x80: load_input_mode_options turns it into composition flag 8, which makes the Japanese keyboard
 // convert romaji to katakana instead of hiragana.
 int test_keyboard_katakana_flag(s32 client);
-int test_keyboard_card_flag_64(s32 client);
-int test_keyboard_card_flag_32(s32 client);
-int test_keyboard_card_flag_16(s32 client);
-// The map direction option (GAME_OPTION_MAP_DIRECTION): mask 1 of the same flags (TRaderMapCore::update_target,
-// TWindowSubOption).
-s32 get_map_direction_option(s32 client_id);
+int test_keyboard_romaji_flag(s32 client);
+int test_keyboard_full_width_alnum_flag(s32 client);
+int test_keyboard_japanese_input_flag(s32 client);
 
 LAYOUT_ASSERT(TWindowKeyBoardHard_size, sizeof(TWindowKeyBoardHard) == 0x74);
+
+inline int TWindowKeyBoardHard::is_waiting_for_key() {
+    return (input_flags & INPUT_FLAG_WAITING_FOR_KEY) != 0;
+}
+
+inline void TWindowKeyBoardHard::resume_input() {
+    input_flags &= ~INPUT_FLAG_PAUSED;
+}
+
+inline void TWindowKeyBoardHard::pause_input() {
+    input_flags |= INPUT_FLAG_PAUSED;
+}
+
 #endif

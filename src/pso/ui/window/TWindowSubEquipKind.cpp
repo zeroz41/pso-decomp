@@ -329,7 +329,7 @@ void disable_pack_item_rows(TWindowMenuIconLine *window, s32 item) {
     TWindowItemIconLine *row;
     for (i = 0; i < window->entry_capacity; i++) {
         row = static_cast<TWindowItemIconLine *>(window->get_array_entry(i));
-        if (row->is_flag_4_set() && item == row->get_item()) {
+        if (row->has_content() && item == row->get_item()) {
             row->category_style = 0xFFAAAAAA;
             row->style = 0xFF909090;
             row->suffix_style = 0xFF909090;
@@ -347,7 +347,7 @@ void TWindowSubEquipKind::mark_unequippable_items() {
     if (item != NULL) {
         for (i = 0; i < entry_capacity; i++) {
             e = static_cast<TWindowItemIconLine *>(get_array_entry(i));
-            if (e != NULL && e->is_flag_4_set() && !e->is_flag80_set()) {
+            if (e != NULL && e->has_content() && !e->is_grayed_out()) {
                 if ((t = find_item_by_id(e->get_item())) != NULL &&
                     t->check_equip_requirements((TObjPlayer *)item, (s16 *)equip_buf) == 0) {
                     e->flags |= 0x80;

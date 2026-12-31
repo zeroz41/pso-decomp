@@ -67,4 +67,6 @@ PadRumbleEffect *get_pad_rumble_effect_slots();
 void update_pad_rumble();
 void init_pad_rumble();
 
+s32 get_rumble_option(s32 client_id);
+
 #endif

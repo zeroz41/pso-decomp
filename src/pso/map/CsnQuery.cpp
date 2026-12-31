@@ -1,4 +1,3 @@
-#define CSNQUERY_CPP
 #include "pso/system/memory.h"
 #include "libc/ctype.h"
 #include "types.h"
@@ -26,7 +25,7 @@ CsnHit *csn_query_hit_buffer;
 CsnContact *wall_query_hit_result;
 CsnContact csn_query_contacts[32];
 CsnGroup *csn_query_groups[256];
-__declspec(section ".data") CsnHit csn_hit_storage;
+CsnHit csn_hit_storage;
 WallRayResult csn_query_map_object;
 
 void alloc_wall_query_buffer(void) {
@@ -39,8 +38,6 @@ void free_wall_query_buffer(void) {
         wall_query_scene_buffer = NULL;
     }
 }
-
-#include "pso/map/CsnQueryHelpers.h"
 
 CsnHit *csnVector(const Vec *from, const Vec *to, u32 mask) {
     CsnHit *hit;

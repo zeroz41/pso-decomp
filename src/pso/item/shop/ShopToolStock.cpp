@@ -12,6 +12,7 @@
 #include "pso/technique/TechniqueId.h"
 #include "ArrayCount.h"
 #include "pso/item/ItemType.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 // Per shop list (four in split screen): the stock array (18 items, allocated by
 // load_tool_random_rel), its item count and whether it was generated.
@@ -62,7 +63,7 @@ void free_tool_random_rel(void) {
         index -= 1;
     } while (i >= 0);
     if (lobby_tool_random_rel != NULL) {
-        TLobby::free_nodes_with_id(lobby_tool_random_rel);
+        free_resource_files_with_root(lobby_tool_random_rel);
         lobby_tool_random_rel = NULL;
     }
 }

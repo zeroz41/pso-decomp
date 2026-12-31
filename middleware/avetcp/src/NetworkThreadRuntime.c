@@ -105,14 +105,11 @@ void AT_StartTask(NetThreadHandle thread) {
 }
 
 void AT_DeleteTask(NetThreadHandle thread) {
-    NetworkThreadSlot *p;
-    u16 n = lobby_thread_pool_count;
     NetworkThreadSlot *base = lobby_thread_pool_base;
+    u16 n = lobby_thread_pool_count;
     s32 i;
-    p = base;
     for (i = 0; i < n; i++) {
-        if (thread == p->key) break;
-        p++;
+        if (thread == base[i].key) break;
     }
     if (i < n) {
         base[i].active = 0;
@@ -120,15 +117,14 @@ void AT_DeleteTask(NetThreadHandle thread) {
 }
 
 s16 AT_CreateTask(NetThreadEntry entry, NetThreadHandle *out_key) {
-    u16 n = lobby_thread_pool_count;
     NetworkThreadSlot *tbl = lobby_thread_pool_base;
     s32 i;
-    for (i = 0; i < n; i++) {
+    for (i = 0; i < lobby_thread_pool_count; i++) {
         if (tbl[i].active == 0) {
             break;
         }
     }
-    if (i >= n) {
+    if (i >= lobby_thread_pool_count) {
         return -1;
     }
     tbl[i].entry = entry;
@@ -142,30 +138,20 @@ s16 AT_CreateTask(NetThreadEntry entry, NetThreadHandle *out_key) {
     return -1;
 }
 
-#pragma push
-#pragma opt_propagation off
 void *run_current_thread_callback(void *unused) {
     NetThreadHandle key = OSGetCurrentThread();
-    NetworkThreadSlot *p;
-    u16 n = lobby_thread_pool_count;
     NetworkThreadSlot *base = lobby_thread_pool_base;
+    u16 n = lobby_thread_pool_count;
     s32 i;
-    p = base;
     for (i = 0; i < n; i++) {
-        if (key == p->key) break;
-        p++;
+        if (key == base[i].key) break;
     }
     if (i >= n) {
         return 0;
     }
-    {
-        NetworkThreadSlot *e = &base[i];
-        NetThreadEntry entry = e->entry;
-        entry();
-    }
+    base[i].entry();
     return 0;
 }
-#pragma pop
 
 s32 NetSetDefaultThreadPriority(s32 priority) {
     if ((priority < 0) || (priority > 31)) {
@@ -374,18 +360,14 @@ s16 recv_ipv6cp_config_reject(PppFsm *self, PppHeader *src, PppFrame *h) {
     Ipv6cpConfig *m = self->ipv6cp_config;
     s32 cnt = src->len;
     s16 k;
-    s32 r;
     u32 bit;
-    s32 len;
-    s32 pad;
     u8 pair[2];
 
     if (src->id != self->id) {
         return -1;
     }
     while (cnt > 0 && (s16)read_2_bytes(pair, &h) != -1) {
-        len = pair[1];
-        cnt -= len;
+        cnt -= pair[1];
         if (cnt < 0) {
             return -1;
         }
@@ -393,9 +375,8 @@ s16 recv_ipv6cp_config_reject(PppFsm *self, PppHeader *src, PppFrame *h) {
         if (!(m->local.requested.mask & (1 << bit))) {
             return -1;
         }
-        for (k = len - 2; k-- > 0;) {
-            r = PCO_RD8(&h);
-            if (r == -1) {
+        for (k = pair[1] - 2; k-- > 0;) {
+            if (PCO_RD8(&h) == -1) {
                 return -1;
             }
         }
@@ -406,8 +387,6 @@ s16 recv_ipv6cp_config_reject(PppFsm *self, PppHeader *src, PppFrame *h) {
 }
 
 s16 NetIPv6CPParseConfigureOption(PppFrame **self, Ipv6cpConfig *out, Ipv6cpOptions *src, u8 *c, s16 flag);
-#pragma push
-#pragma opt_common_subs on
 s16 recv_ipv6cp_config_nak(PppFsm *self, PppHeader *src, PppFrame *h) {
     Ipv6cpConfig *bits;
     Ipv6cpOptions *p;
@@ -443,22 +422,15 @@ s16 recv_ipv6cp_config_nak(PppFsm *self, PppHeader *src, PppFrame *h) {
     }
     return 0;
 }
-#pragma pop
 
-#pragma push
-#pragma opt_lifetimes off
-#pragma opt_dead_assignments off
 static inline PppFrame *build_requested_options(Ipv6cpOptions *opts) {
-    PppFrame *t;
-    PppFrame *v = NULL;
-    t = v;
+    PppFrame *t = NULL;
     t = init_net_buffer_entry(0);
     if (t == NULL) {
-        return v;
+        return NULL;
     }
     append_masked_ipv6cp_options(&t, &opts->requested, opts->requested.mask);
-    v = t;
-    return v;
+    return t;
 }
 
 static inline s32 read_option_byte(PppFrame **p) {
@@ -496,7 +468,6 @@ s16 verify_message_sequence(PppFsm *fsm, PppHeader *msg, PppFrame *expected) {
     fsm->ack_count++;
     return 0;
 }
-#pragma pop
 
 s16 recv_ipv6cp_config_request(PppFsm *self, PppHeader *src, PppFrame *h)
 {
@@ -604,20 +575,7 @@ s16 NetIPv6CPParseConfigureOption(PppFrame **self, Ipv6cpConfig *out, Ipv6cpOpti
         r = 4;
         break;
     }
-    idx = c[0];
-    if (idx < 8) {
-        idx = c[0];
-    } else {
-        s32 ok = 0;
-        if (idx >= 0x80 && idx < 0x90) {
-            ok = 1;
-        }
-        if (ok) {
-            idx -= 0x78;
-        } else {
-            idx = 0;
-        }
-    }
+    idx = ppp_configure_option_bit(c[0]);
     if (!(src->flags & (1 << idx))) {
         r = 4;
     }

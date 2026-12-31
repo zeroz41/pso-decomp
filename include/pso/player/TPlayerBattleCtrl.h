@@ -160,6 +160,10 @@ public:
     s8 timed_event_flags[8]; // one per battle_event_second_table entry still to send
     battle_timed_event_state timed_event_state;
     s32 pad_274;
+
+public:
+    s32 calc_local_battle_score();
+    void send_battle_timed_event();
 };
 
 #include <stddef.h>
@@ -193,13 +197,10 @@ void send_battle_mode_params(s8 command, s32 value, s32 extra);
 void apply_battle_rules_to_players(void);
 s32 get_battle_ctrl_default(void);
 
-// Copies one ranking row; the ranking sorts swap rows through it.
-void copy_battle_ranking(BattleRanking *dst, BattleRanking *src);
-
 // Final places and scores of the current network battle.
 extern BattleRanking duel_result_table[4];
 
-// Plays the result jingle and shows the duel result window for duration frames.
+// Plays the result jingle and lowers the music volume by 50 for duration frames.
 void play_duel_result_stream(const char *file, s32 duration);
 
 extern s32 battle_ctrl_default_value;
@@ -226,5 +227,13 @@ extern f32 battle_meseta_score;
 struct UpdateBattleIntroName {
     char s[16];
 };
+
+void release_battle_player_hold(int client, s32 local);
+
+void impose_battle_player_hold(int client, s32 local);
+
+struct G_SetBattleModeData_6x7D;
+
+void build_6x7D_set_battle_mode_data(G_SetBattleModeData_6x7D *cmd);
 
 #endif

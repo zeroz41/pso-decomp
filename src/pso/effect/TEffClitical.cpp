@@ -23,6 +23,7 @@
 #include "pso/render/model_render_state.h"
 #include <ginja/MatrixStack.h>
 #include "pso/technique/TechniqueRingwaveList.h"
+#include "pso/object/base/TObjAction.h"
 
 f32 TEffClitical::alpha_approach_step = 0.15f;
 const char *TEffClitical::class_name = "TEffClitical";
@@ -67,7 +68,7 @@ TEffClitical::TEffClitical(Vec *pos) : TEffect() {
     scale.x = 1.0f;
     scale.y = 1.0f;
     scale.z = 1.0f;
-    phase = 0;
+    phase = PHASE_SPAWN_PARTICLES;
 }
 
 TEffClitical::~TEffClitical() {}
@@ -78,9 +79,9 @@ void TEffClitical::run_task() {
     Vec pos;
     s32 i;
     switch (phase) {
-    case 1:
+    case PHASE_FADE:
         break;
-    case 0:
+    case PHASE_SPAWN_PARTICLES:
         i = 0;
         do {
             switch (i) {
@@ -102,7 +103,7 @@ void TEffClitical::run_task() {
             }
             i += 1;
         } while (i < 4);
-        phase = 1;
+        phase = PHASE_FADE;
         break;
     }
     if (approach_alpha_clamped(&color.a, &target_color.a, alpha_approach_step) != 0) {

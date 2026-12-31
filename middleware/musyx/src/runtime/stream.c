@@ -35,8 +35,6 @@ static u8 streamCallCnt;
 static u8 streamCallDelay;
 static u32 nextPublicID;
 
-#pragma push
-#pragma opt_common_subs on
 void streamInit(void) {
     s32 i;
     streamCallCnt = 0;
@@ -46,13 +44,7 @@ void streamInit(void) {
     }
     nextPublicID = 0;
 }
-#pragma pop
 
-#pragma push
-#pragma opt_common_subs on
-#pragma dont_inline off
-#pragma inline_depth(4)
-#pragma auto_inline on
 // SetHWMix is inlined at every call, and the linker dead-strips its out-of-line copy. That copy was still
 // compiled first, because 1/127.f leads the .sdata2 pool. The DOL keeps no extab entry for it, so it is
 // built without one, like the stripped helpers in hw_volconv.c.
@@ -226,7 +218,6 @@ void streamHandle(void) {
         }
     }
 }
-#pragma pop
 
 void streamCorrectLoops(void) {
 
@@ -259,10 +250,6 @@ s32 GetPrivateIndex(u32 publicID) {
     return -1;
 }
 
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
-#pragma opt_common_subs on
 static inline u32 GetPrivateIndexInline(u32 publicID) {
     u32 i;
     for (i = 0; i < 64; ++i) {
@@ -308,7 +295,6 @@ void sndStreamARAMUpdate(u32 stid, u32 off1, u32 len1, u32 off2, u32 len2) {
     }
     hwEnableIrq();
 }
-#pragma pop
 
 void CheckOutputMode(u8 *pan, u8 *span) {
     if (synthFlags & 1) {
@@ -321,19 +307,6 @@ void CheckOutputMode(u8 *pan, u8 *span) {
     }
 }
 
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
-#pragma opt_common_subs on
-static inline void CheckOutputModeInline(u8 *pan, u8 *span) {
-    if (synthFlags & 1) {
-        *pan = 64;
-        *span = 0;
-    } else if (!(synthFlags & 2)) {
-        *span = 0;
-    }
-}
-
 void streamOutputModeChanged(void) {
     u32 i;
 
@@ -342,7 +315,7 @@ void streamOutputModeChanged(void) {
         if (streamInfo[i].state != 0) {
             streamInfo[i].pan = streamInfo[i].orgPan;
             streamInfo[i].span = streamInfo[i].orgSPan;
-            CheckOutputModeInline(&streamInfo[i].pan, &streamInfo[i].span);
+            CheckOutputMode(&streamInfo[i].pan, &streamInfo[i].span);
             if (streamInfo[i].state != 3) {
                 SetHWMix(&streamInfo[i]);
             }
@@ -350,12 +323,7 @@ void streamOutputModeChanged(void) {
     }
     hwEnableIrq();
 }
-#pragma pop
 
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
-#pragma opt_common_subs on
 static inline u32 GeneratePublicID(void) {
     u32 id;
     u32 i;
@@ -377,7 +345,7 @@ static inline u32 GeneratePublicID(void) {
 static inline void SetupVolumeAndPan(STREAM_INFO *si, u8 vol, u8 pan, u8 span, u8 auxa, u8 auxb) {
     si->orgPan = pan;
     si->orgSPan = span;
-    CheckOutputModeInline(&pan, &span);
+    CheckOutputMode(&pan, &span);
     si->vol = vol;
     si->pan = pan;
     si->span = span;
@@ -449,7 +417,6 @@ u32 sndStreamAllocEx(u8 prio, void *buffer, u32 samples, u32 frq, u8 vol, u8 pan
 
     return stid;
 }
-#pragma pop
 
 u32 sndStreamAllocLength(u32 samples, u32 flags) {
     if (flags & 1) {
@@ -458,10 +425,6 @@ u32 sndStreamAllocLength(u32 samples, u32 flags) {
     return ((samples * 2) + 31) & ~31;
 }
 
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
-#pragma opt_common_subs on
 static inline void SetupVolumeAndPan2(STREAM_INFO *si, u8 vol, u8 pan, u8 span, u8 auxa, u8 auxb) {
     si->orgPan = pan;
     si->orgSPan = span;
@@ -501,12 +464,7 @@ void sndStreamMixParameter(u32 stid, u8 vol, u8 pan, u8 span, u8 fxvol) {
     }
     hwEnableIrq();
 }
-#pragma pop
 
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
-#pragma opt_common_subs on
 static inline void MixParameterExInner(u32 stid, u8 vol, u8 pan, u8 span, u8 auxa, u8 auxb) {
     u32 i;
     hwDisableIrq();
@@ -539,11 +497,7 @@ void sndStreamMixParameterEx(u32 stid, u8 vol, u8 pan, u8 span, u8 auxa, u8 auxb
     }
     hwEnableIrq();
 }
-#pragma pop
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
-#pragma opt_common_subs on
+
 static inline void FrqInner(u32 stid, u32 frq) {
     u32 i;
     u16 pitch;
@@ -579,11 +533,7 @@ void sndStreamFrq(u32 stid, u32 frq) {
     }
     hwEnableIrq();
 }
-#pragma pop
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
-#pragma opt_common_subs on
+
 static inline void FreeInner(u32 stid) {
     u32 i;
     hwDisableIrq();
@@ -613,11 +563,7 @@ void sndStreamFree(u32 stid) {
     }
     hwEnableIrq();
 }
-#pragma pop
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
-#pragma opt_common_subs on
+
 u32 sndStreamActivate(u32 stid) {
     u32 i;
     u32 ret = 0;
@@ -644,11 +590,7 @@ u32 sndStreamActivate(u32 stid) {
     hwEnableIrq();
     return ret;
 }
-#pragma pop
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
-#pragma opt_common_subs on
+
 static inline void DeactivateInner(u32 stid) {
     u32 i;
     hwDisableIrq();
@@ -680,5 +622,4 @@ void sndStreamDeactivate(u32 stid) {
     }
     hwEnableIrq();
 }
-#pragma pop
 }

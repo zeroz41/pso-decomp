@@ -61,7 +61,7 @@ test:
         if (ppp_opened_count >= 2) goto after;
     }
 after:
-    if (ppp_ip_mode != 6 && (s16)(s32)ppp_ip_mode) {
+    if (ppp_ip_mode != 6 && ppp_ip_mode != 0) {
         if (self->abort != 0) {
             p->abort = 0;
             self->abort = 0;
@@ -290,18 +290,14 @@ s16 recv_ipcp_config_reject(PppFsm *self, PppHeader *item, PppFrame *arg) {
     IpcpConfig *bits = self->ipcp_config;
     s32 count = item->len;
     s16 k;
-    s32 r;
     u32 bit;
-    s32 len;
-    s32 pad;
     u8 hdr[2];
 
     if (item->id != self->id) {
         return -1;
     }
     while (count > 0 && (s16)read_2_bytes(hdr, &arg) != -1) {
-        len = hdr[1];
-        count -= len;
+        count -= hdr[1];
         if (count < 0) {
             return -1;
         }
@@ -309,9 +305,8 @@ s16 recv_ipcp_config_reject(PppFsm *self, PppHeader *item, PppFrame *arg) {
         if (!(bits->local.got.flags & (1 << bit))) {
             return -1;
         }
-        for (k = len - 2; k-- > 0;) {
-            r = (ppp_buffer_read(&arg, &lcp_read_byte_buffer, 1) != 1) ? -1 : (s16)lcp_read_byte_buffer;
-            if (r == -1) {
+        for (k = hdr[1] - 2; k-- > 0;) {
+            if ((ppp_buffer_read(&arg, &lcp_read_byte_buffer, 1) != 1 ? -1 : (s16)lcp_read_byte_buffer) == -1) {
                 return -1;
             }
         }
@@ -320,8 +315,6 @@ s16 recv_ipcp_config_reject(PppFsm *self, PppHeader *item, PppFrame *arg) {
     }
     return 0;
 }
-#pragma push
-#pragma opt_common_subs on
 s16 recv_ipcp_config_nak(PppFsm *self, PppHeader *item, PppFrame *arg) {
     IpcpConfig *bits;
     IpcpSide *p;
@@ -359,22 +352,15 @@ s16 recv_ipcp_config_nak(PppFsm *self, PppHeader *item, PppFrame *arg) {
     }
     return 0;
 }
-#pragma pop
 
-#pragma push
-#pragma opt_lifetimes off
-#pragma opt_dead_assignments off
 static inline PppFrame *build_requested_options(IpcpConfig *opts) {
-    PppFrame *t;
-    PppFrame *v = NULL;
-    t = v;
+    PppFrame *t = NULL;
     t = init_net_buffer_entry(0);
     if (t == NULL) {
-        return v;
+        return NULL;
     }
     append_masked_ipcp_options(&t, &opts->local.got, opts->local.got.flags);
-    v = t;
-    return v;
+    return t;
 }
 static inline s32 read_option_byte(PppFrame **p) {
     if (ppp_buffer_read(p, &lcp_read_byte_buffer, 1) != 1) {
@@ -408,7 +394,6 @@ s16 verify_ipcp_config_ack(PppFsm *fsm, PppHeader *msg, PppFrame *expected) {
     fsm->ack_count++;
     return 0;
 }
-#pragma pop
 
 s16 recv_ipcp_config_request(PppFsm *self, PppHeader *src, PppFrame *bits) {
     u32 sh;
@@ -700,8 +685,6 @@ void append_ipcp_option(PppFrame **pbuf, IpcpOptions *opt, s32 type, s32 len, Pp
     PppFrame *buf;
     s16 n;
     u8 *p;
-    u8 *q;
-    s16 k;
 
     n = len - 2;
     if (*pbuf != NULL) {
@@ -723,9 +706,8 @@ void append_ipcp_option(PppFrame **pbuf, IpcpOptions *opt, s32 type, s32 len, Pp
         n -= 8;
         break;
     case 2:
-        k = opt->vj_protocol;
-        if (k == 0x2D) {
-            p = write_network_u16_be(p, k);
+        if (opt->vj_protocol == 0x2D) {
+            p = write_network_u16_be(p, opt->vj_protocol);
             *p++ = opt->vj_slots - 1;
             n -= 4;
             *p++ = opt->vj_comp_slot;

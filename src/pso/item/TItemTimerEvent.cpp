@@ -28,25 +28,7 @@
 const char TItemTimerEvent::class_name_string[] = "TItemTimerEvent";
 const char *TItemTimerEvent::class_name = TItemTimerEvent::class_name_string;
 
-void TObjPlayer::set_state_flags(u32 v) {
-    state_flags |= v;
-}
-
-void TObjPlayer::set_flag_10000() {
-    set_state_flags(0x10000);
-}
-
 TItemLockCountCtrl *item_timer_event_instance;
-
-void TObjPlayer::clear_state_flags(s32 mask) {
-    state_flags &= ~mask;
-}
-
-void clear_timer_flag_unless_android(TObjPlayer *player) {
-    if (!(player->appearance.classFlags & CLASS_FLAG_ANDROID)) {
-        player->clear_state_flags(0x10000);
-    }
-}
 
 void TItemLockCountCtrl::create_instance() {
     item_timer_event_instance = new TItemLockCountCtrl(0, CLIENT_SLOT_COUNT, TItemTimerEvent::notify_if_active,
@@ -61,14 +43,14 @@ void TItemTimerEvent::clear_active() {
 void TItemTimerEvent::notify_if_active(int client) {
     TObjPlayer *player;
     if ((player = get_player_by_client_id((u16)client)) != NULL) {
-        player->set_flag_10000();
+        player->set_trap_vision_flag();
     }
 }
 
 void TItemTimerEvent::check_battle_ctrl(int client) {
     TObjPlayer *player = get_player_by_client_id((u16)client);
     if (player != NULL) {
-        clear_timer_flag_unless_android(player);
+        player->clear_trap_vision_flag_unless_android();
     }
 }
 

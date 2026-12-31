@@ -21,10 +21,15 @@ public:
     TTecBomb(TObjBase *source, Vec *pos, s32 level);
     TTecBomb(TObjBase *source, Vec *pos, Vec *target, s32 level);
     virtual ~TTecBomb();
-    virtual void apply_to_target(TObjAction *);
+
+    virtual void apply_to_target(TObjAction *) {}
+
     virtual void tick_lifetime();
-    virtual void spawn_effects(Vec *pos);
-    virtual void play_cast_sound();
+
+    virtual void spawn_effects(Vec *pos) {}
+
+    virtual void play_cast_sound() {}
+
     TechniqueContactList *find_area_technique_contact(TObjColli *target, CollisionBody *body, TObjBase *player);
     TechniqueContactList *find_area_contact(TObjBase *player);
     TechniqueContactList *collect_body_contacts(TObjColli *target, CollisionBody *body, TObjBase *player);

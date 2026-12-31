@@ -378,8 +378,8 @@ struct TBoss5Gryphon : public TObjEneDD_ST {
     void emit_part_attack_effect(int part);
     void query_default();
     void attack_default();
-    void set_state_2();
-    void update_state_3();
+    void emit_part_2_attack_effect();
+    void emit_part_3_attack_effect();
     void run_default_state();
     void emit_run_foot_attacks();  // the same on the run step frames
     void emit_walk_foot_attacks(); // emit_part_attack_effect per foot on the walk step frames
@@ -398,7 +398,6 @@ struct TBoss5Gryphon : public TObjEneDD_ST {
     void emit_run_body_attack();     // hit between bone_positions[0] and [11] while running
     void emit_flight_body_attacks(); // hits at bone_positions[11] and [0] in low flight
     void emit_wing_attacks();        // hits along bone_positions[3..10] in low flight
-    s32 angle_to_move_target();      // heading from position to the move target, in Ninja angles
     void send_target_update();       // sends entity_id, target_id and destination to the other clients
 };
 

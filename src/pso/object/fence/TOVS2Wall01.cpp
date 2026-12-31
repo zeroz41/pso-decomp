@@ -43,9 +43,11 @@
 #include "pso/quest/QuestFloorDesignation.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerCommands.h"
-#include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/system/GameModeQueries.h"
 #include "pso/object/base/EntityId.h"
 #include "pso/map/FloorPopulation.h"
+#include "pso/network/protocol/subcmd_6x.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
 
 const char *bm_o_vs2_motion_names[1] = { NULL };
 
@@ -104,8 +106,8 @@ WallHitPacket *WallHitPacket::init() {
     init_collision_subcommand_header(this);
     update_reason = WALL_HIT_DAMAGED;
     remaining_hits = 0;
-    header.subcommand = SUBCMD_6x86_HIT_DESTRUCTIBLE_OBJECT;
-    header.size = 4;
+    subcommand = SUBCMD_6x86_HIT_DESTRUCTIBLE_OBJECT;
+    size = 4;
     return this;
 }
 
@@ -308,7 +310,7 @@ void TOVS2Wall01::render() {
             saved_model_render_flags = model_render_flags;
             saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
             saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
-            fade.set_flags_and_apply_damage_color();
+            fade.begin_fade_render();
         }
         push_matrix();
         post_translate_matrix(&this->position.x);
@@ -317,7 +319,7 @@ void TOVS2Wall01::render() {
         draw_ginja_object(this->model);
         pop_matrix();
         if (fading != 0) {
-            fade.clear_flag_and_notify();
+            fade.end_fade_render();
             chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
             chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
             model_render_flags = saved_model_render_flags;
@@ -347,7 +349,7 @@ void TOVS2Wall01::interact_player_neg1() {
 }
 
 void TOVS2Wall01::release() {
-    set_flag8();
+    finish_set_entry();
     queue_destruction();
 }
 
@@ -431,7 +433,7 @@ void TOVS2Wall01::save_and_send_state(u16 update_reason) {
         access_object_saved_state(&state, 0);
         entry = (FloorObjectSetRow *)set_entry;
         pkt.init();
-        pkt.header.entity_id = entity_id;
+        pkt.entity_id = entity_id;
         pkt.flags = state.flags;
         pkt.object_index = entry->placement.set_index;
         pkt.update_reason = update_reason;
@@ -449,7 +451,7 @@ void handle_6x86_hit_destructible_object(game_subcommand *subcommand) {
         return;
     }
     wall_hit_packet->byteswap();
-    id = wall_hit_packet->header.entity_id;
+    id = wall_hit_packet->entity_id;
     if (id == NO_ENTITY_ID) {
         return;
     }

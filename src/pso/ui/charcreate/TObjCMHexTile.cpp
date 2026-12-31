@@ -11,7 +11,7 @@
 
 const char *cm_hex_tile_name = "TObjCMHexTile";
 
-void *create_TObjCMHexTile(void *pos) {
+void *create_TObjCMHexTile(NJS_POINT2 *pos) {
     void *o = (void *)new TObjCMHexTile(tl_07, pos);
     return o;
 }
@@ -49,17 +49,18 @@ void create_hex_tile_grid(void) {
 #pragma push
 #pragma fp_contract on
 
-TObjCMHexTile::TObjCMHexTile(TObject *parent, void *pos) : TObject(parent) {
+TObjCMHexTile::TObjCMHexTile(TObject *parent, NJS_POINT2 *pos) : TObject(parent) {
     s32 v;
     this->m_name = cm_hex_tile_name;
     this->state_end_frame[CM_HEX_TILE_FADE_IN] = v = FUSED_MUL_ADD(22.0f, (1.0f / 32768.0f) * (f32)rand(), 7.0f);
-    this->state_end_frame[CM_HEX_TILE_HOLD] = v = (f32)v + __fmadds(7.0f, (1.0f / 32768.0f) * (f32)rand(), 22.0f);
-    v = (f32)v + FUSED_MUL_ADD(45.0f, (1.0f / 32768.0f) * (f32)rand(), 30.0f);
+    v += FUSED_MUL_ADD(7.0f, (1.0f / 32768.0f) * (f32)rand(), 22.0f);
+    this->state_end_frame[CM_HEX_TILE_HOLD] = v;
+    v += FUSED_MUL_ADD(45.0f, (1.0f / 32768.0f) * (f32)rand(), 30.0f);
     this->state_end_frame[CM_HEX_TILE_FADE_OUT] = v;
     this->scale_rate = FUSED_MUL_ADD(0.033333335f, (1.0f / 32768.0f) * (f32)rand(), 0.008333334f);
     this->drift_offset.x = __fmsubs(20.0f, (1.0f / 32768.0f) * (f32)rand(), 10.0f);
     this->drift_offset.y = __fmsubs(20.0f, (1.0f / 32768.0f) * (f32)rand(), 10.0f);
-    copy_vec2(&this->pos, pos);
+    this->pos = *pos;
     this->alpha = 0.0f;
     this->scale = 1.0f;
     this->frame = 0;
@@ -113,8 +114,8 @@ void TObjCMHexTile::run_task() {
 }
 
 void TObjCMHexTile::render() {
-    vec2f size;
-    vec2f position;
+    NJS_POINT2 size;
+    NJS_POINT2 position;
     f32 sc = 0.2f * alpha;
     size.x = size.y = 0.5f * scale;
     position.x = pos.x + offset.x;

@@ -2,6 +2,7 @@
 #include "pso/system/TFadeIn.h"
 #include "types.h"
 #include "pso/network/TLobby.h"
+#include "pso/system/scene/OnlineLobbyScene.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/ui/city/THunterGuildSeqOffline.h"
 #include "pso/camera/CameraViewParams.h"
@@ -50,7 +51,7 @@ NJS_TEXNAME title_texture_entries[21] = {
     { (char *)"s256_1st_title06", 0, 0 },  { (char *)"s256_1st_title07", 0, 0 },  { (char *)"s256_1st_title08", 0, 0 },
 };
 
-__declspec(section ".data") NJS_TEXLIST title_texture_list = { title_texture_entries, 21 };
+NJS_TEXLIST title_texture_list = { title_texture_entries, 21 };
 
 FloorResourceCallbacks lobby_load_callback_table[4] = {
     { load_title_menu_resources, free_title_menu_resources },
@@ -168,7 +169,7 @@ void initialize_lobby_title_scene(void) {
     lobby_title_texture_list = &title_texture_list;
     load_streamed_prs_texture(names.archive[current_language], &title_texture_list);
     run_load_callback_table(lobby_load_callback_table, sizeof(lobby_load_callback_table));
-    TLobby::reset_counter();
+    clear_challenge_task_created();
     set_current_floor_area(0);
 }
 
@@ -188,7 +189,7 @@ TTitle::TTitle(TObject *parent) : TObject(parent) {
     transition_flags = 0;
     set_fallback_main_phase(MAIN_PHASE_LOGO);
     TAdMultiPlyChrSelectGC::reset_slot_selections();
-    TObjEneDolmOlm::reset_count();
+    reset_multi_chr_select_state();
     clear_multi_chr_select_slot_chosen();
     lobby_game_mode_state = 0;
     if (get_video_standard() == VIDEO_STANDARD_NTSC) {
@@ -368,4 +369,16 @@ int TAdSinglePlyChrSelectGC::get_data() {
 
 int TTitle::get_transition_cursor() {
     return transition_controller->get_cursor();
+}
+
+void bind_title_texture_list(void) {
+    set_texlist(&title_texture_list);
+}
+
+NJS_SPRITE *get_record(int index) {
+    return &lobby_record_table[index];
+}
+
+NJS_TEXLIST *get_title_texture_list(void) {
+    return &title_texture_list;
 }

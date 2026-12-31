@@ -50,7 +50,7 @@ public:
     virtual void render();
     virtual void run_task();
     void slide_to(NJS_POINT2 *pos);
-    void set_size(f32 *size);
+    void set_size(NJS_POINT2 *size);
     void snap_to(NJS_POINT2 *pos);
     void draw_window_scanlines(WindowDrawContext *context);
     void hide_window();
@@ -63,10 +63,10 @@ public:
     s16 closing_tick;
     WindowLayoutEntries entry_list;
     s32 window_flags;
-    f32 target_position[2];
-    f32 target_size[2];
-    f32 frame_position[2];
-    f32 frame_size[2];
+    NJS_POINT2 target_position;
+    NJS_POINT2 target_size;
+    NJS_POINT2 frame_position;
+    NJS_POINT2 frame_size;
     u32 tween_ticks;
     f32 draw_depth;
     f32 display_age; // grows 0.1 a tick while a timed chat balloon shows; the older of two overlapping balloons hides
@@ -90,14 +90,13 @@ LAYOUT_ASSERT(WindowOpenTickOffset, offsetof(TWindowBase, open_tick) == 0x5C);
 struct TWindowSubComCard;
 class TWindowFukidasi;
 BOOL scanline_crosses_window(void *ctx, f32 *position, f32 *size);
-int get_area_total(void);
 void draw_selection_bar(WindowDrawContext *context, TWindowItemCursor *entry, s32 active);
 // The highlight sweep drawn over a status window: begin sets the texture and blend, draw_window_sweep_strip draws it
 // over quad, end restores; begin and end do nothing while window_scanline_state is START_WAIT or WAIT.
 void begin_window_sweep_draw(s32 texture);
 void draw_window_sweep_strip(TexturedQuad *quad, WindowDrawContext *context);
 void end_window_sweep_draw(s32 texture);
-s32 is_balloon_overlapping(const TWindowFukidasi *balloon, const f32 *position, const f32 *size);
+s32 is_balloon_overlapping(const TWindowFukidasi *balloon, const NJS_POINT2 *position, const NJS_POINT2 *size);
 void update_window_scanline(void);
 void update_com_card();
 

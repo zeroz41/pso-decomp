@@ -14,7 +14,7 @@
 #include "fused.h"
 
 NJS_TEXNAME mc_select_memorycard_texname = { "f256_memorycard", 0, NULL };
-__declspec(section ".data") NJS_TEXLIST mc_select_memorycard_texture_list = { &mc_select_memorycard_texname, 1 };
+NJS_TEXLIST mc_select_memorycard_texture_list = { &mc_select_memorycard_texname, 1 };
 const char *TAdMcSelectMcGC::class_name = "TAdMcSelectMcGC";
 NJS_TEXLIST *TAdMcSelectMcGC::texture_list_ptr;
 
@@ -65,7 +65,7 @@ void TAdMcSelectMcGC::run_task() {
         quads[i].x1 = 256.0f + quads[i].x0;
         quads[i].y1 = 256.0f + quads[i].y0;
     }
-    cursor = TAdMcSelectGC::get_mc_count();
+    cursor = TAdMcSelectCursorGC::find_instance();
     if (cursor != NULL && slot == cursor->get_selected_slot()) {
         alpha >>= 1;
     }

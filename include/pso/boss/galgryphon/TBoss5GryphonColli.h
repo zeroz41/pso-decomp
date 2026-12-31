@@ -21,4 +21,12 @@ public:
 
 LAYOUT_ASSERT(TBoss5GryphonColliObjectsOffset, offsetof(TBoss5GryphonColli, objects) == 0x1C);
 
+inline void TBoss5GryphonColli::disable_blocking_bodies() {
+    this->objects[0]->disable();
+}
+
+inline void TBoss5GryphonColli::enable_blocking_bodies(Vec *pos, s32 angle) {
+    this->objects[0]->enable_at(pos, angle);
+}
+
 #endif

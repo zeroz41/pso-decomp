@@ -8,6 +8,7 @@
 #include "pso/player/TPlyInventory.h"
 #include "pso/player/TPlyDispData.h"
 #include "pso/player/TPlyGuildCardTag.h"
+#include "pso/player/PlayerTechniqueStateLevels.h"
 
 class TObjPlayer;
 
@@ -15,18 +16,30 @@ class TPlyCharData {
 public:
     TPlyCharData();
     ~TPlyCharData();
-    TPlyCharData &operator=(TPlyCharData &src);
     void bswap();
     void some_stub() {};
 
 public:
-    TPlyInventory m_inventory;
+    u8 m_num_items;
+    u8 m_hp_materials_used;
+    u8 m_tp_materials_used;
+    u8 m_language;
+    TPlyInventoryItem m_items[30];
     player_stats m_stats;
     disp_data_part2 m_disp_part2;
     TPlyDispConfig m_config;
     u8 m_tech_levels[20];
 
 public:
+    TPlyInventoryItem *get_items();
+    TPlyInventoryItem *get_item(s32 index);
+    u8 get_item_count();
+    TItemData *get_item_data(s32 index);
+    void clear_item(s32 index);
+    // Clears the equipped flag of every unit.
+    void unequip_units();
+    // Puts item in a freed slot at the end; 0 when all 30 slots are used.
+    s32 append_item(TItemData *item);
     void init_inventory_items();
     void initialize_player_data();
     // Every technique level to 255, not learned.
@@ -40,9 +53,9 @@ public:
     u8 get_luck_materials_used();
     s32 get_record_byte_at(s32 tech);
     // TObjPlayer's class flag bytes (init_class_flags), kept in the last m_present byte of items 13-15.
-    u8 get_class_flag_0();
+    u8 get_mag_level();
     u8 get_class_flag_1();
-    u8 get_class_flag_2();
+    u8 get_battle_mode();
     // The words fill_player_record packs into the last m_present byte of items 0-3 (lo) and 4-7 (hi).
     u32 unpack_u32_hi();
     u32 unpack_u32_lo();
@@ -78,11 +91,78 @@ public:
 };
 
 LAYOUT_ASSERT(PlyCharDataSize, sizeof(TPlyCharData) == 0x41C);
-LAYOUT_ASSERT(PlyCharDataInventoryOffset, offsetof(TPlyCharData, m_inventory) == 0);
+LAYOUT_ASSERT(PlyCharDataItemsOffset, offsetof(TPlyCharData, m_items) == 4);
 LAYOUT_ASSERT(PlyCharDataStatsOffset, offsetof(TPlyCharData, m_stats) == 0x34C);
 LAYOUT_ASSERT(PlyCharDataAppearanceOffset, offsetof(TPlyCharData, m_disp_part2) == 0x370);
 
-// Copies one 0x50-byte player visual record over another; returns dst.
-disp_data_part2 *copy_player_visual_record(disp_data_part2 *dst, disp_data_part2 *src);
+inline void set_first_inventory_item_flag(TPlyCharData *chr) {
+    chr->m_items[0].m_present[3] |= 1;
+}
+
+inline u32 TPlyCharData::unpack_u32_hi() {
+    TPlyInventoryItem *items = m_items;
+    u32 r = (u8)items[4].m_present[3];
+    r |= (u8)items[5].m_present[3] << 8;
+    r |= (u8)items[6].m_present[3] << 16;
+    r |= (u8)items[7].m_present[3] << 24;
+    return r;
+}
+
+inline u32 TPlyCharData::unpack_u32_lo() {
+    TPlyInventoryItem *items = m_items;
+    u32 r = (u8)items[0].m_present[3];
+    r |= (u8)items[1].m_present[3] << 8;
+    r |= (u8)items[2].m_present[3] << 16;
+    r |= (u8)items[3].m_present[3] << 24;
+    return r;
+}
+
+inline u8 TPlyCharData::get_battle_mode() {
+    return m_items[15].m_present[3];
+}
+
+inline u8 TPlyCharData::get_class_flag_1() {
+    return m_items[14].m_present[3];
+}
+
+inline u8 TPlyCharData::get_mag_level() {
+    return m_items[13].m_present[3];
+}
+
+inline s32 TPlyCharData::get_record_byte_at(s32 tech) {
+    return (u8)m_items[tech].m_present[2];
+}
+
+inline s32 TPlyCharData::get_technique_level(s32 tech) {
+    u8 level = m_tech_levels[tech];
+    is_slot_within_limit(m_disp_part2.char_class, tech, level);
+    return level;
+}
+
+inline TPlyInventoryItem *TPlyCharData::get_items() {
+    return m_items;
+}
+
+inline u8 TPlyCharData::get_luck_materials_used() {
+    return m_items[12].m_present[3];
+}
+
+inline u8 TPlyCharData::get_def_materials_used() {
+    return m_items[11].m_present[3];
+}
+
+inline u8 TPlyCharData::get_evade_materials_used() {
+    return m_items[10].m_present[3];
+}
+
+inline u8 TPlyCharData::get_mind_materials_used() {
+    return m_items[9].m_present[3];
+}
+
+inline u8 TPlyCharData::get_power_materials_used() {
+    return m_items[8].m_present[3];
+}
+
+#include "pso/player/TPlyCharDataInlines.h"
 
 #endif

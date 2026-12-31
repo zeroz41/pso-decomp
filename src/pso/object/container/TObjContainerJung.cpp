@@ -1,6 +1,5 @@
 #include "pso/system/BmlAccessors.h"
 #include "pso/network/FloorEventCommand.h"
-#include "pso/object/container/ContainerBreakEffects.h"
 #include "pso/effect/particle/ParticleFactory.h"
 #include "pso/render/TCloseUpAlpha.h"
 #include "pso/system/vector.h"
@@ -42,37 +41,24 @@
 #include "pso/object/base/ActorCollision.h"
 #include "pso/quest/QuestFloorDesignation.h"
 #include "pso/item/item_create.h"
-
-static __declspec(section ".rodata") const char fe_obj_hako01_gj[] ATTRIBUTE_ALIGN(4) = "fe_obj_hako01.gj";
-static __declspec(section ".rodata") const char fe_obj_hako01_hahen1_gj[] ATTRIBUTE_ALIGN(4) =
-    "fe_obj_hako01_hahen1.gj";
-static __declspec(section ".rodata") const char fe_obj_hako01_hahen2_gj[] ATTRIBUTE_ALIGN(4) =
-    "fe_obj_hako01_hahen2.gj";
-static __declspec(section ".rodata") const char fe_obj_hako01_light_gj[] ATTRIBUTE_ALIGN(4) = "fe_obj_hako01_light.gj";
-static __declspec(section ".rodata") const char bm_obj_hako01_bml[] ATTRIBUTE_ALIGN(4) = "bm_obj_hako01.bml";
-static __declspec(section ".rodata") const char fe_obj_hako02_gj[] ATTRIBUTE_ALIGN(4) = "fe_obj_hako02.gj";
-static __declspec(section ".rodata") const char fe_obj_hako02_hahen1_gj[] ATTRIBUTE_ALIGN(4) =
-    "fe_obj_hako02_hahen1.gj";
-static __declspec(section ".rodata") const char fe_obj_hako02_hahen2_gj[] ATTRIBUTE_ALIGN(4) =
-    "fe_obj_hako02_hahen2.gj";
-static __declspec(section ".rodata") const char fe_obj_hako02_light_gj[] ATTRIBUTE_ALIGN(4) = "fe_obj_hako02_light.gj";
-static __declspec(section ".rodata") const char fe_obj_hako02_bml[] ATTRIBUTE_ALIGN(4) = "fe_obj_hako02.bml";
+#include "pso/system/scene/TScene.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
 
 const char *bm_obj_hako01_model_names[5] = {
-    fe_obj_hako01_gj, fe_obj_hako01_hahen1_gj, fe_obj_hako01_hahen2_gj, fe_obj_hako01_light_gj, NULL,
+    "fe_obj_hako01.gj", "fe_obj_hako01_hahen1.gj", "fe_obj_hako01_hahen2.gj", "fe_obj_hako01_light.gj", NULL,
 };
 const char *bm_obj_hako01_motion_names[1] = { NULL };
 BmlResourceDescriptor container_jung_resource_descriptor = {
-    bm_obj_hako01_bml, bm_obj_hako01_model_names, bm_obj_hako01_motion_names, 4, 0,
+    "bm_obj_hako01.bml", bm_obj_hako01_model_names, bm_obj_hako01_motion_names, 4, 0,
 };
 
 const char *fe_obj_hako02_model_names[5] = {
-    fe_obj_hako02_gj, fe_obj_hako02_hahen1_gj, fe_obj_hako02_hahen2_gj, fe_obj_hako02_light_gj, NULL,
+    "fe_obj_hako02.gj", "fe_obj_hako02_hahen1.gj", "fe_obj_hako02_hahen2.gj", "fe_obj_hako02_light.gj", NULL,
 };
 const char *fe_obj_hako02_motion_names[1] = { NULL };
 // Loaded by TObjContainerJungEx::load_resource_instance.
 BmlResourceDescriptor fe_obj_hako02_resource_descriptor = {
-    fe_obj_hako02_bml, fe_obj_hako02_model_names, fe_obj_hako02_motion_names, 4, 0,
+    "fe_obj_hako02.bml", fe_obj_hako02_model_names, fe_obj_hako02_motion_names, 4, 0,
 };
 
 CollisionBody container_jung_collision_desc = {
@@ -202,13 +188,13 @@ void TObjContainerJung::apply_saved_state(QuestObjectEntry *state, s32 live) {
             this->spawn_break_effects();
             send_6xA2_box_drop_request(this, &position, 1);
             this->clear_collision_body_flags(0, COLLISION_BODY_ENABLED);
-            this->set_flag8();
+            this->finish_set_entry();
             this->queue_destruction();
             this->mode = MODE_BROKEN;
         }
     } else if (state->flags == MODE_BROKEN) {
         this->clear_collision_body_flags(0, COLLISION_BODY_ENABLED);
-        this->set_flag8();
+        this->finish_set_entry();
         this->queue_destruction();
         this->mode = MODE_BROKEN;
     }
@@ -316,12 +302,12 @@ void TObjContainerJungEx::apply_saved_state(QuestObjectEntry *state, s32 live) {
         if (state->flags == MODE_BROKEN) {
             this->spawn_break_effects();
             request_configured_item_drop(this);
-            this->set_flag8();
+            this->finish_set_entry();
             this->queue_destruction();
             this->mode = MODE_BROKEN;
         }
     } else if (state->flags == MODE_BROKEN) {
-        this->set_flag8();
+        this->finish_set_entry();
         this->queue_destruction();
         this->mode = MODE_BROKEN;
     }
@@ -450,7 +436,7 @@ f32 TObjContainerJungEnemy::receive_physical_attack(TObjAction *, f32) {
         access_object_saved_state(&saved_state, 0);
         send_object_state_update(&saved_state);
         pkt.init();
-        pkt.header.client_id = this->entity_id;
+        pkt.entity_id = this->entity_id;
         pkt.floor = get_current_floor();
         pkt.event_id = this->set_params[0];
         pkt.sender_client_id = local_client_id;
@@ -488,13 +474,13 @@ void TObjContainerJungEnemy::apply_saved_state(QuestObjectEntry *state, s32 live
         if (state->flags == MODE_BROKEN) {
             this->spawn_break_effects();
             this->clear_collision_body_flags(0, COLLISION_BODY_ENABLED);
-            this->set_flag8();
+            this->finish_set_entry();
             this->queue_destruction();
             this->mode = MODE_BROKEN;
         }
     } else if (state->flags == MODE_BROKEN) {
         this->clear_collision_body_flags(0, COLLISION_BODY_ENABLED);
-        this->set_flag8();
+        this->finish_set_entry();
         this->queue_destruction();
         this->mode = MODE_BROKEN;
     }

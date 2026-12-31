@@ -21,14 +21,14 @@
 #include "pso/ui/Language.h"
 #include "pso/ui/window/TWindowMenuIconLine.h"
 #include "pso/ui/window/TWindowBase.h"
-#include "pso/boss/derolle/TObjBoss2Tunnel_Snapshot.h"
+#include "pso/system/GameUtil.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/audio/MusicControl.h"
 #include "pso/ui/window/TWindowMenu.h"
 #include "pso/ui/window/TWindowMessageYesNo.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
 #include "pso/ui/frontend/TAdPlayerLoadGC.h"
-#include "pso/math/TMath.h"
+#include "pso/system/NinjaTypes.h"
 #include "pso/system/ControllerInput.h"
 #include "pso/ui/window/TWindowCheckBox.h"
 #include "pso/ui/keyboard/KeyBoardMenu.h"
@@ -41,42 +41,10 @@
 // The class name opens .rodata, then the menu window positions in this order, ahead of the
 // strings of the functions.
 const char *TWindowOptionCtrl::class_name = "TWindowOptionCtrl";
-const vec2f select_menu_window_size = { 470.0f, 124.0f };
-const vec2f sound_mode_menu_window_size = { 470.0f, 80.0f };
-const vec2f option_menu_window_size = { 470.0f, 80.0f };
-const vec2f serial_info_window_size = { 470.0f, 80.0f };
-
-int TWindowSoundBalance::is_cancelled() {
-    return result_flags & 0x2;
-}
-
-s32 TWindowSoundBalance::get_music_gain() {
-    return music_gain;
-}
-
-s32 TWindowSoundBalance::get_sound_effect_gain() {
-    return sound_effect_gain;
-}
-
-int TWindowSoundBalance::is_active() {
-    return this->result_flags & 0x1;
-}
-
-int TWindowSnapShot::is_done() {
-    return result_flags & 0x1;
-}
-
-void TWindowMenu::clear_cancelled() {
-    menu_flags &= ~4;
-}
-
-void TWindowMenu::set_reveal_all_entries() {
-    this->menu_flags |= 0x100;
-}
-
-void TWindowMenu::set_silent_cancel() {
-    menu_flags |= 0x400;
-}
+const NJS_POINT2 select_menu_window_size = { 470.0f, 124.0f };
+const NJS_POINT2 sound_mode_menu_window_size = { 470.0f, 80.0f };
+const NJS_POINT2 option_menu_window_size = { 470.0f, 80.0f };
+const NJS_POINT2 serial_info_window_size = { 470.0f, 80.0f };
 
 const char *TWindowOptionCtrl::get_saved_password() {
     return TAdSinglePlyChrSelectGC::get_instance()->password;
@@ -237,17 +205,15 @@ void TWindowOptionCtrl::run_task() {
         state = STATE_SOUND_BALANCE;
     case STATE_SOUND_BALANCE:
         if (sound_balance_window->is_cancelled()) {
-            s16 b = sound_balance_window->get_sound_effect_gain();
-            set_sound_balance(sound_balance_window->get_music_gain(), b);
+            set_sound_balance(sound_balance_window->get_music_gain(), sound_balance_window->get_sound_effect_gain());
             state = STATE_OPEN_MAIN_MENU;
         } else if (sound_balance_window->is_active()) {
-            s16 b = sound_balance_window->get_sound_effect_gain();
-            set_sound_balance(sound_balance_window->get_music_gain(), b);
+            set_sound_balance(sound_balance_window->get_music_gain(), sound_balance_window->get_sound_effect_gain());
             state = STATE_OPEN_MAIN_MENU;
         }
         break;
     case STATE_CHECK_SNAPSHOT_FILE:
-        if (TObjBoss2Tunnel::check_snapshot_file() != SNAPSHOT_FILE_CHECK_FOUND) {
+        if (ScreenSnapshotCard::check_snapshot_file() != SNAPSHOT_FILE_CHECK_FOUND) {
             state = STATE_OPEN_CARD_SETUP;
         } else {
             start_snapshot_read();
@@ -255,7 +221,7 @@ void TWindowOptionCtrl::run_task() {
         }
         break;
     case STATE_READ_SNAPSHOT:
-        if (TObjBoss2Tunnel::poll_snapshot_card_access() != 0) {
+        if (ScreenSnapshotCard::poll_snapshot_card_access() != 0) {
             main_menu->open();
             if (snap_shot_window == NULL) {
                 snap_shot_window = create_snap_shot_window();
@@ -376,8 +342,8 @@ void TWindowOptionCtrl::run_task() {
         main_menu->open();
         state = STATE_SERIAL_INFO;
     case STATE_SERIAL_INFO:
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B | BUTTON_A) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B | BUTTON_A)) {
+        if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_B | BUTTON_A) ||
+            test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B | BUTTON_A)) {
             play_sound_effect(0x52F16, 0, 0, 0);
             state = STATE_OPEN_MAIN_MENU;
         }

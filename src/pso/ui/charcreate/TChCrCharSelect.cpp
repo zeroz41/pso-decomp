@@ -27,7 +27,7 @@ s32 TChCrCharSelect::selected_slot_index = -1;
 char_select_input_mode_id TChCrCharSelect::input_mode;
 
 const ClassGroupRange char_select_class_group_range_table[3] = { { 0, 3 }, { 4, 7 }, { 8, 11 } };
-const vec2f char_select_icon_position = { 606.0f, 52.0f };
+const NJS_POINT2 char_select_icon_position = { 606.0f, 52.0f };
 const s32 char_select_icon_ids_mode1[2] = { 0, 4 };
 const int char_select_class_id_table[CHAR_CLASS_COUNT] = {
     CHAR_CLASS_HUMAR, CHAR_CLASS_HUNEWEARL, CHAR_CLASS_HUCAST, CHAR_CLASS_HUCASEAL,
@@ -149,8 +149,7 @@ void TChCrCharSelect::tick_and_apply_selection() {
     apply_delay = delay;
     if (delay <= 0) {
         record = &TAdSinglePlyChrSelectGC::get_char_index(0xFFFF)->m_disp_part2;
-        copy_player_visual_record(
-            record, (disp_data_part2 *)get_class_appearance_preset(get_char_select_class_id(selected_slot_index)));
+        *record = *get_class_appearance_preset(get_char_select_class_id(selected_slot_index));
         record->section_id = -1;
         record->name[0] = 0;
         TCharaMaking::create(tl_03, record);

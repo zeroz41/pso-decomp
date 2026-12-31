@@ -7,7 +7,7 @@
 #include "pso/ui/window/TWindowBase.h"
 #include "pso/ui/frontend/TAdEp3Exist.h"
 #include "pso/ui/frontend/TAdMultiChgGameModeGC.h"
-#include "pso/quest/GlobalNewDelete.h"
+#include "pso/system/GlobalNewDelete.h"
 #include "pso/ui/frontend/TAdAgreementBaseGC.h"
 
 #include "pso/ui/TLevelSelect.h"
@@ -105,8 +105,8 @@ void TAdEp3Exist::run_task() {
                 next_state = STATE_OPEN_TIME_SET_SCENE;
                 break;
             }
-        } else if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_B) ||
-                   test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
+        } else if (test_pressed_buttons_with_cstick(&controller_physical_port_bank.controllers[0], BUTTON_B) ||
+                   test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B)) {
             state = STATE_CLOSING;
             next_state = STATE_OPEN_LIC_AGREEMENT_SCENE;
         }
@@ -171,6 +171,5 @@ void TAdEp3Exist::draw_message_window(TWindowCallBack *window, WindowDrawContext
 }
 
 TWindowCallBack *TAdEp3Exist::create_callback_window() {
-    return TAdEnterSerialAccessGC::create_callback(&serial_access_window_pos, &serial_access_window_size,
-                                                   draw_message_window);
+    return TWindowCallBack::create(&serial_access_window_pos, &serial_access_window_size, draw_message_window);
 }

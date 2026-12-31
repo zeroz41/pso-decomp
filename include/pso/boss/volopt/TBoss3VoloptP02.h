@@ -9,11 +9,10 @@
 #include "pso/system/BmlResource.h"
 
 // The 6x85 message: Vol Opt ver.2 phase-2 commands.
-struct VoloptPhase2Message : game_subcommand {
+struct VoloptPhase2Message : G_UnusedHeader {
     // mode: the one command there is, which carries the P02 wave delays.
     enum mode_id { WAVE_DELAYS = 0 };
 
-    G_UnusedHeader header;
     s16 mode;
     s16 delays[7];
 
@@ -33,8 +32,7 @@ enum TBoss3VoloptP02_part {
 };
 
 // The 6x18 message: the P02 part HP, which breaks the parts that reached zero.
-struct VoloptPartsMessage : game_subcommand {
-    G_EntityIDHeader header;
+struct VoloptPartsMessage : G_EntityIDHeader {
     s16 part_hp[VOLOPT_P02_PART_COUNT];
 
     void init();
@@ -249,5 +247,25 @@ extern VoloptP02Params *volopt_p02_movement_params;
 void handle_6x18_vol_opt2_boss_actions(game_subcommand *subcommand);
 
 LAYOUT_ASSERT(TBoss3VoloptP02_size, sizeof(TBoss3VoloptP02) == 0x510);
+
+inline BOOL TBoss3VoloptP02::is_idle() {
+    return mode == MODE_IDLE;
+}
+
+inline BOOL TBoss3VoloptP02::can_front_attack() {
+    return !(behavior_flags & BEHAVIOR_FLAG_PART_A_BROKEN);
+}
+
+inline BOOL TBoss3VoloptP02::can_pillar_heal() {
+    return !(behavior_flags & BEHAVIOR_FLAG_PART_C_BROKEN);
+}
+
+inline BOOL TBoss3VoloptP02::can_attack() {
+    return !(behavior_flags & BEHAVIOR_FLAG_PART_B_BROKEN);
+}
+
+inline BOOL TBoss3VoloptP02::can_back_attack() {
+    return !(behavior_flags & BEHAVIOR_FLAG_PART_D_BROKEN);
+}
 
 #endif

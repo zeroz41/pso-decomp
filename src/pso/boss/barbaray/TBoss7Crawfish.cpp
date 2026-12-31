@@ -48,6 +48,7 @@
 #include "pso/system/Difficulty.h"
 #include "pso/enemy/EnemyRtIndex.h"
 #include "pso/object/base/AttackKind.h"
+#include "pso/object/base/TObjMotionInline.h"
 
 const char *bm_boss7_crawfish_model_names[3] = { "minibaru_body.nj", "minibaru_body_b.nj", NULL };
 const char *bm_boss7_crawfish_motion_names[7] = { "begin_begin_body.njm",
@@ -120,7 +121,7 @@ TBoss7Crawfish::TBoss7Crawfish(TObject *parent, EnemyPlacement *set) : TObjEnemy
     Vec still;
     m_name = class_name;
     texlist = get_bml_texlist(shared_resource, 0);
-    copy_collision_body(&collision_body, &crawfish_collision_body_desc);
+    collision_body = crawfish_collision_body_desc;
     set_collision_body(&collision_body);
     set_action_table(crawfish_action_table);
     set_motion_list(shared_resource->motions);

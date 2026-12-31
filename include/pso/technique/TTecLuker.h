@@ -3,9 +3,10 @@
 
 #include "types.h"
 #include "pso/technique/TTecBomb.h"
+#include "pso/technique/TTecLukerCol.h"
+#include "pso/player/PlayerTelepipe.h"
 
 class TPutPosCtrl;
-class TTecLukerCol;
 class TTecLukerEff;
 
 // The telepipe technique: places a pipe (field + visual) near its caster and, once a player
@@ -50,8 +51,7 @@ struct TTecLuker : public TTecBomb {
 // The telepipe arrival spot of player slot (and its heading), taken once; NULL when none is pending.
 const Vec *consume_telepipe_arrival(u16 slot, s32 *heading);
 // Whether a telepipe record is on another floor or more than 0.2 away (on the ground plane) from p.
-struct TelepipeState;
-s32 telepipe_record_differs(TelepipeState *r, s16 floor, Vec *p, u16 unused);
+s32 telepipe_record_differs(PlayerTelepipe *r, s16 floor, Vec *p, u16 unused);
 
 LAYOUT_ASSERT(TTecLuker_size, sizeof(TTecLuker) == 0x110);
 
@@ -62,5 +62,18 @@ struct game_subcommand;
 void handle_6x68_set_telepipe_state(game_subcommand *subcommand);
 
 void reset_telepipe_visit_counts(void);
+
+// TTecLuker.cpp implements the telepipe record and the selectable field too: their accessors.
+inline s32 PlayerTelepipe::get_floor() {
+    return floor;
+}
+
+inline s32 TTecLukerCol::get_interacted() {
+    return interacted;
+}
+
+inline void TTecLukerCol::clear_interacted() {
+    interacted = 0;
+}
 
 #endif

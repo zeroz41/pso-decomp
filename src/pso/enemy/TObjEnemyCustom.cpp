@@ -34,6 +34,7 @@
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
 #include "pso/object/base/ActorStatusFlags.h"
+#include "pso/system/scene/TScene.h"
 
 static const char *TObjEnemyCustom_name = "TObjEnemyCustom";
 
@@ -162,7 +163,7 @@ void TObjEnemyCustom::update() {
     switch (state) {
     case STATE_ENTER:
         this->requested_action = 2;
-        actorFlags |= 0x200000;
+        actorFlags |= ACTOR_FLAG_ATTACKING;
         state = STATE_RUN;
     case STATE_RUN:
         enemy_turn_toward_dest(movementParameters->turn_speed);
@@ -180,7 +181,7 @@ void TObjEnemyCustom::update() {
         return;
     case STATE_LEAVE:
         next_action = MODE_MOVE;
-        actorFlags &= ~0x200000;
+        actorFlags &= ~ACTOR_FLAG_ATTACKING;
         break;
     }
 }
@@ -192,7 +193,7 @@ void TObjEnemyCustom::update_miss() {
     switch ((s32)state) {
     case STATE_ENTER:
         this->requested_action = 0;
-        actorFlags &= ~0x600000;
+        actorFlags &= ~(ACTOR_FLAG_ATTACKING | ACTOR_FLAG_CASTING);
         state = STATE_RUN;
     case STATE_RUN:
         advance_animation();
@@ -223,7 +224,7 @@ void TObjEnemyCustom::run_hit_reaction() {
 void TObjEnemyCustom::update_knockback_state() {
     switch (state) {
     case STATE_ENTER:
-        actorFlags &= ~0x200000;
+        actorFlags &= ~ACTOR_FLAG_ATTACKING;
         this->requested_action = 3;
         state = STATE_RUN;
     case STATE_RUN:
@@ -435,7 +436,7 @@ BOOL TObjEnemyCustom::find_target_in_range(f32 radius) {
     }
     targetId = find_nearest_visible_player(NULL, radius);
     target = get_player_by_client_id(targetId);
-    return has_target();
+    return target != NULL;
 }
 
 BOOL TObjEnemyCustom::select_nearest_target(f32 radius) {

@@ -193,22 +193,19 @@ void TAdChrSelPlayerGC::run_task() {
         }
         switch (layout_mode) {
         case CHR_SEL_PLAYER_LAYOUT_LOADED_SIDE:
-            copy_player_visual_record((disp_data_part2 *)&visual_record,
-                                      &TAdSinglePlyChrSelectGC::get_char_index(0xFFFF)->m_disp_part2);
+            visual_record = TAdSinglePlyChrSelectGC::get_char_index(0xFFFF)->m_disp_part2;
             p = new CharacterPreview(this, &visual_record, 0);
             preview_data = p;
             rotation.y = 0xF3D5;
             break;
         case CHR_SEL_PLAYER_LAYOUT_ENTRY_CENTER:
-            copy_player_visual_record((disp_data_part2 *)&visual_record,
-                                      &TAdSinglePlyChrSelectGC::get_entry(status_index)->m_disp_part2);
+            visual_record = TAdSinglePlyChrSelectGC::get_entry(status_index)->m_disp_part2;
             p = new CharacterPreview(this, &visual_record, 0);
             preview_data = p;
             rotation.y = 0xF3D5;
             break;
         case CHR_SEL_PLAYER_LAYOUT_LOADED_CENTER:
-            copy_player_visual_record((disp_data_part2 *)&visual_record,
-                                      &TAdSinglePlyChrSelectGC::get_char_index(0xFFFF)->m_disp_part2);
+            visual_record = TAdSinglePlyChrSelectGC::get_char_index(0xFFFF)->m_disp_part2;
             p = new CharacterPreview(this, &visual_record, 0);
             preview_data = p;
             rotation.y = 0xF3D5;
@@ -216,8 +213,7 @@ void TAdChrSelPlayerGC::run_task() {
         case CHR_SEL_PLAYER_LAYOUT_FORMATION_OF_2:
         case CHR_SEL_PLAYER_LAYOUT_FORMATION_OF_3:
         case CHR_SEL_PLAYER_LAYOUT_FORMATION_OF_4:
-            copy_player_visual_record((disp_data_part2 *)&visual_record,
-                                      &TAdSinglePlyChrSelectGC::get_char_table_entry(slot)->m_disp_part2);
+            visual_record = TAdSinglePlyChrSelectGC::get_char_table_entry(slot)->m_disp_part2;
             p = new CharacterPreview(this, &visual_record, slot);
             preview_data = p;
             break;
@@ -287,9 +283,9 @@ void TAdChrSelPlayerGC::set_cursor_index(s32 index) {
     if ((requested_action < 0) || (requested_action > 8)) {
         this->requested_action = 0;
     }
-    if (visual_record.classFlags & CLASS_FLAG_FEMALE) {
+    if (visual_record.class_flags & CLASS_FLAG_FEMALE) {
         this->requested_action = (this->requested_action + 1);
-        if ((s32) static_cast<u8>(visual_record.classId) == CHAR_CLASS_FOMARL) {
+        if ((s32) static_cast<u8>(visual_record.char_class) == CHAR_CLASS_FOMARL) {
             this->requested_action = (this->requested_action + 1);
         }
     }
@@ -314,17 +310,17 @@ void TAdChrSelPlayerGC::update_chara_making() {
     if (preview_data->get_head_model() != NULL) {
         push_matrix_from(get_joint_matrix(59));
         set_texture_list(preview_data->get_chara_making_data());
-        TCharaMaking::enable_making();
+        TCharaMaking::begin_alpha_test_draw();
         TObjPlayer::draw_part_model(preview_data->get_head_model());
-        TCharaMaking::clear_flag_bit0();
+        TCharaMaking::end_alpha_test_draw();
         pop_matrix();
     }
     if (preview_data->get_hair_model() != NULL) {
         push_matrix_from(get_joint_matrix(59));
         set_texture_list(preview_data->get_chara_making_data());
-        TCharaMaking::enable_making();
+        TCharaMaking::begin_alpha_test_draw();
         draw_model_tinted_opaque(preview_data->get_hair_model(), &visual_record);
-        TCharaMaking::clear_flag_bit0();
+        TCharaMaking::end_alpha_test_draw();
         pop_matrix();
     }
     pop_matrix();
@@ -336,11 +332,11 @@ void TAdChrSelPlayerGC::draw_model_with_arg(NJS_OBJECT *model) {
     draw_saving_joints_checked();
 }
 
-void TAdChrSelPlayerGC::draw_model_tinted_opaque(NJS_OBJECT *model, CharacterAppearanceFields *appearance) {
+void TAdChrSelPlayerGC::draw_model_tinted_opaque(NJS_OBJECT *model, disp_data_part2 *appearance) {
     draw_model_tinted(model, appearance, 1.0f);
 }
 
-void TAdChrSelPlayerGC::draw_model_tinted(NJS_OBJECT *model, CharacterAppearanceFields *appearance, f32 alpha) {
+void TAdChrSelPlayerGC::draw_model_tinted(NJS_OBJECT *model, disp_data_part2 *appearance, f32 alpha) {
     NJS_ARGB color;
     int one;
     saved_model_render_flags = model_render_flags;
@@ -352,9 +348,9 @@ void TAdChrSelPlayerGC::draw_model_tinted(NJS_OBJECT *model, CharacterAppearance
         set_chunk_material_override_pair(-one, NJD_FST_UA);
     }
     color.a = alpha;
-    color.r = 0.003921569f * ((f32)appearance->red);
-    color.g = 0.003921569f * ((f32)appearance->green);
-    color.b = 0.003921569f * ((f32)appearance->blue);
+    color.r = 0.003921569f * ((f32)appearance->parts.hair_r);
+    color.g = 0.003921569f * ((f32)appearance->parts.hair_g);
+    color.b = 0.003921569f * ((f32)appearance->parts.hair_b);
     set_constant_material(&color);
     TObjPlayer::draw_part_model(model);
     chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;

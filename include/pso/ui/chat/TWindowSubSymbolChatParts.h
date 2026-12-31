@@ -77,4 +77,12 @@ struct SymbolChatPartsWindowLayout {
     SpritePartLayoutRecord rec[3];
 };
 
+inline s32 TWindowSubSymbolChatParts::is_confirmed() {
+    return this->result_flags & 1;
+}
+
+inline s32 TWindowSubSymbolChatParts::is_cancelled() {
+    return result_flags & 2;
+}
+
 #endif

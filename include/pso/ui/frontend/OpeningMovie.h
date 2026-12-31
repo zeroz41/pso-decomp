@@ -10,6 +10,8 @@ extern s32 game_files_modified_flag;
 extern s32 opening_movie_selector;
 
 s32 verify_game_file_integrity(void);
+// Whether the disc files failed verify_game_file_integrity; recorded in saved characters.
+int game_files_modified();
 
 // Also the TMovie end callback of the opening movie: takes the callback's argument.
 void set_movie_finished_flag(TMovie *);

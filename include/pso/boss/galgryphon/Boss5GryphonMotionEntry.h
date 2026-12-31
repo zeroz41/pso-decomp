@@ -82,7 +82,6 @@ struct Boss5GryphonMotionEntry {
     s16 timer;
     Boss5GryphonMotionArgs args;
     void init(); // state GAL_GRYPHON_MODE_CHOOSE_ACTION, no timer, no arguments
-    void copy(Boss5GryphonMotionEntry *src);
     void bswap();
 };
 

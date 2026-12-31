@@ -1,4 +1,3 @@
-#define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/enemy/EnemyPlacement.h"
 #include "pso/object/base/ActorFlags.h"
 #include "pso/enemy/EnemyMovement.h"
@@ -52,6 +51,7 @@
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
 #include "pso/enemy/EnemyRtIndex.h"
+#include "pso/system/scene/OfflineGameScene.h"
 LAYOUT_ASSERT(NanoGrow_scale, offsetof(TObjEneNanoDrago, scale.x) == 0x68);
 LAYOUT_ASSERT(NanoGrow_target_scale, offsetof(TObjEneNanoDrago, scale.y) == 0x6c);
 LAYOUT_ASSERT(NanoGrow_base_atp, offsetof(TObjEneNanoDrago, base_atp) == 0x2c0);
@@ -77,17 +77,6 @@ LAYOUT_ASSERT(NanoDrago_accum_offset, offsetof(TObjEneNanoDrago, circlingAngle) 
 LAYOUT_ASSERT(NanoDrago_t_offset, offsetof(TObjEneNanoDrago, wanderDistance) == 0x3d4);
 LAYOUT_ASSERT(NanoDrago_speed_offset, offsetof(TObjEneNanoDrago, speed) == 0x3d8);
 LAYOUT_ASSERT(NanoDrago_toggle_offset, offsetof(TObjEneNanoDrago, alternateBeam) == 0x3e0);
-
-inline f32 max_float(f32 a, f32 b) {
-    if (a > b) {
-        return a;
-    }
-    return b;
-}
-
-inline f32 xz_length_squared(Vec *v) {
-    return v->x * v->x + v->z * v->z;
-}
 
 #include "pso/network/TLobby.h"
 #include "pso/effect/particle/TParticleCtrl.h"
@@ -136,7 +125,7 @@ f32 nano_drago_beam_homing_gain;
 s32 nano_drago_single_beam_power;
 s32 nano_drago_beam_power;
 
-__declspec(section ".data") const char *bm_ene_nanodrago_model_names[2] = {
+const char *bm_ene_nanodrago_model_names[2] = {
     "bm6_s_drc_body.nj",
     NULL,
 };
@@ -386,7 +375,7 @@ void TObjEneNanoDrago::render() {
     fade = &cameraFades[cameraIndex];
     fade->update();
     if (fade->updateFromCamera(&body_center) != 0) {
-        fade->set_flags_and_apply_damage_color();
+        fade->begin_fade_render();
         if (defer_render() != 0) {
             model_render_flags = saved_model_render_flags;
             return;
@@ -406,13 +395,13 @@ void TObjEneNanoDrago::render() {
         draw_chunk_object(model);
     } else if (behavior_flags & 4) {
         if (appearFade.has_visible_opacity()) {
-            appearFade.set_flags_and_apply_damage_color();
+            appearFade.begin_fade_render();
             if (viewDetail == 1) {
                 draw();
             } else {
                 draw_motion_model();
             }
-            appearFade.clear_flag_and_notify();
+            appearFade.end_fade_render();
         } else {
             rendered = 0;
         }
@@ -431,7 +420,7 @@ void TObjEneNanoDrago::render() {
         shadowScale.x = shadowRadius;
         draw_ground_shadow(&shadowScale, 0);
     }
-    fade->clear_flag_and_notify();
+    fade->end_fade_render();
     model_render_flags = saved_model_render_flags;
 }
 
@@ -514,7 +503,7 @@ void TObjEneNanoDrago::update_circling_state() {
         if (target != NULL) {
             Vec d = ((TObjBase *)target)->position;
             subtract_vector(&d, &position);
-            if (xz_length_squared(&d) <= 160000.0f &&
+            if (d.x * d.x + d.z * d.z <= 160000.0f &&
                 angle_difference_abs(-(s32)(RADIANS_TO_ANGLE * atan2_float(d.z, d.x)) + ANGLE_DEGREES(90), rotation.y) <
                     ANGLE_DEGREES(15)) {
                 s32 next;
@@ -865,7 +854,7 @@ void TObjEneNanoDrago::update_knockback_state() {
     switch (state) {
     case STATE_ENTER:
         animation = 3;
-        actorFlags &= ~0x200000;
+        actorFlags &= ~ACTOR_FLAG_ATTACKING;
         if (actorFlags & 0x01000000) {
             animation = 10;
         }
@@ -950,10 +939,7 @@ void TObjEneNanoDrago::update_dying_state() {
     case DYING_STEP_FALL_FROM_FLIGHT:
         advance_animation();
         apply_actor_gravity(0, 0.0f);
-        {
-            f32 lim = 0.0f;
-            flightHeight = max_float(flightHeight + descentSpeed, lim);
-        }
+        flightHeight = MAX(flightHeight + descentSpeed, 0.0f);
         if (frame >= 30.0f) {
             spawn_particle_effect(&position, 240);
             play_sound_effect(0x40039E22, &position, 0, 0);
@@ -1161,9 +1147,6 @@ void TObjEneNanoDrago::update_attack_parameters() {
     nano_drago_beam_power = get_int_parameter(1);
 }
 
-#pragma push
-// pool_data off: find_open_direction reaches its two Vecs and the angle double with a lis/addi each.
-#pragma pool_data off
 // The probe step and the zeroed offset find_open_direction rotates around the drago.
 const Vec find_open_direction_probe_step = { 200.0f, 0.0f, 0.0f };
 const Vec find_open_direction_zero_vec = { 0.0f, 0.0f, 0.0f };
@@ -1213,8 +1196,6 @@ void TObjEneNanoDrago::find_open_direction(Vec *direction) {
         pop_matrix();
     }
 }
-
-#pragma pop
 
 s32 TObjEneNanoDrago::update_action_hold_status() {
     if (TObjAction::update_action_hold_status() != 0) {

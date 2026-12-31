@@ -48,12 +48,12 @@ TChallenge4PResult *challenge4p_result_slot_entries[4];
 void resume_challenge_result_processing(TChallenge4PResult *result);
 const char *challenge_4p_result_class_name = "TChallenge4PResult";
 
-void set_player_hold_flag(TObjPlayer *player) {
-    player->state_flags |= 0x40000000;
+void disable_player_targeting(TObjPlayer *player) {
+    player->state_flags |= TObjPlayer::STATE_FLAG_TARGETING_DISABLED;
 }
 
-void clear_player_hold_flag(TObjPlayer *player) {
-    player->state_flags &= ~0x40000000;
+void enable_player_targeting(TObjPlayer *player) {
+    player->state_flags &= ~TObjPlayer::STATE_FLAG_TARGETING_DISABLED;
 }
 
 s32 TChallenge4PResult::get_slot_index() {
@@ -119,8 +119,8 @@ void TChallenge4PResult::update_input() {
         }
         player = get_player_by_client_id(this->slot_index);
         if (player != NULL) {
-            if (test_pressed_buttons_packed(&controller_input_state.controllers[player->get_controller_port()],
-                                            BUTTON_A)) {
+            if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[player->get_controller_port()],
+                                                 BUTTON_A)) {
                 this->state = STATE_HANDLE_RESULT_CODE;
             }
         } else {
@@ -163,7 +163,8 @@ void TChallenge4PResult::update_wait_input() {
     TObjPlayer *player;
     player = get_player_by_client_id(this->slot_index);
     if (player != NULL) {
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[player->get_controller_port()], BUTTON_A)) {
+        if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[player->get_controller_port()],
+                                             BUTTON_A)) {
             this->state = STATE_QUEUE_DESTRUCTION;
         }
     } else {
@@ -283,32 +284,32 @@ s32 update_challenge_result_player_locks() {
     if (active) {
         for (s32 i = 0; i < 4; ++i) {
             TObjPlayer *player = get_player_by_client_id(i);
-            if (player && !(player)->check_player_flag1()) {
+            if (player && !(player)->has_movement_hold()) {
                 send_impose_hold(player, -1);
                 disable_actions(player);
                 player->disable_palette_slot(ACTION_PALETTE_SLOT_TARGET);
                 player->disable_palette_slot(ACTION_PALETTE_SLOT_A);
                 player->disable_palette_slot(ACTION_PALETTE_SLOT_X);
                 player->disable_palette_slot(ACTION_PALETTE_SLOT_B);
-                if (!(player)->is_hold_flag_set())
-                    set_player_hold_flag(player);
+                if (!(player)->is_targeting_disabled())
+                    disable_player_targeting(player);
                 TWindowCtrl::disable_client_main_menu(player->get_entity_id());
-                request_active_window_close();
-                TWindowCtrl::set_close_flag();
+                disable_chat_dpad_shortcuts();
+                TWindowCtrl::block_menus();
             }
         }
     } else {
         for (s32 i = 0; i < 4; ++i) {
             TObjPlayer *player = get_player_by_client_id(i);
-            if (player && (player)->check_player_flag1()) {
+            if (player && (player)->has_movement_hold()) {
                 send_release_hold(player);
                 enable_actions(player);
                 player->enable_all_palette_slots();
-                if ((player)->is_hold_flag_set())
-                    clear_player_hold_flag(player);
+                if ((player)->is_targeting_disabled())
+                    enable_player_targeting(player);
                 TWindowCtrl::enable_client_main_menu(player->get_entity_id());
-                TWindowCtrl::clear_flag();
-                TWindowCtrl::clear_flag_2();
+                TWindowCtrl::enable_chat_dpad_shortcuts();
+                TWindowCtrl::unblock_menus();
             }
         }
     }

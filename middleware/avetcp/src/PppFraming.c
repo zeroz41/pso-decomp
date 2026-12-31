@@ -175,11 +175,8 @@ s32 NetTcpReadHeader(ParsedTcpHeader *record, PppFrame **pp)
   u16 rem;
   u8 flags;
   u8 cb;
-  u32 pad;
   s32 ret = ppp_buffer_read(pp, &hdr, 20);
   u8 c;
-  u32 n;
-  (void) (&pad);
   record->src_port = hdr.sport;
   record->dst_port = hdr.dport;
   record->seq = hdr.seq;
@@ -226,9 +223,8 @@ s32 NetTcpReadHeader(ParsedTcpHeader *record, PppFrame **pp)
     }
     else
     {
-      n = p[1];
-      size = n;
-      if (n == 0)
+      size = p[1];
+      if (size == 0)
         break;
     }
     switch (c)
@@ -327,8 +323,6 @@ PppFrame *NetTcpWriteHeader(ParsedTcpHeader *record, PppFrame *frame, IpPseudoHe
     return buf;
 }
 
-#pragma push
-#pragma opt_common_subs on
 s32 ppp_poll_input(void)
 {
   PppFrame *frame;
@@ -454,7 +448,6 @@ s32 ppp_poll_input(void)
 
   return 0;
 }
-#pragma pop
 static inline s32 frame_valid(PppFrame **s) {
     return s != NULL && *s != NULL;
 }
@@ -493,6 +486,8 @@ static inline s32 frame_get_byte(PppFrame **s) {
     }                                                                        \
     ppp_fsm_send_packet(&G->lcp, 8, 0, u);                                   \
     return;
+#pragma push
+#pragma opt_common_subs off
 void ppp_input_packet(PppFrame *frame) {
     u16 code;
     PppProtoBlocks *G;
@@ -609,9 +604,8 @@ void ppp_input_packet(PppFrame *frame) {
         SEND_PROTOCOL_REJECT()
     }
 }
+#pragma pop
 
-#pragma push
-#pragma opt_common_subs on
 s32 ppp_link_input(u8 *src, int len, int id) {
     s16 i;
     s16 idx;
@@ -648,7 +642,6 @@ s32 ppp_link_input(u8 *src, int len, int id) {
     }
     return 0;
 }
-#pragma pop
 s32 ppp_init_protocols(s32 ignored)
 {
     PppProtoBlocks *G;
@@ -841,6 +834,7 @@ static inline s32 ppp_protocol_field_is_two_bytes(s32 is_lcp, LcpOpts *opts, u16
 
 #pragma push
 #pragma opt_propagation off
+#pragma opt_common_subs off
 s16 ppp_output_frame(PppFrame *p) {
     PppFrame *frame;
     u8 *out;
@@ -959,21 +953,16 @@ s32 shutdown_network_handle(void) {
     return 0;
 }
 
-#pragma push
-#pragma optimization_level 3
 s16 reset_socket_table(void) {
-    s16 n;
     s16 i;
     NetPacket *p;
     init_packet_pool_config(&lobby_udp_socket_table);
-    n = lobby_udp_socket_table.count;
     p = lobby_udp_socket_table.packets;
-    for (i = 0; i < n; i++, p++) {
+    for (i = 0; i < lobby_udp_socket_table.count; i++, p++) {
         p->in_use = 0;
     }
     return 0;
 }
-#pragma pop
 
 s32 netbuf_release(NetBufferRef *ref) {
     if (ref != 0) {

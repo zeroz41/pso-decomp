@@ -1,4 +1,3 @@
-#include "pso/enemy/berura/BeruraData.h"
 #include "pso/system/memory.h"
 #include "pso/render/StripBufferPair.h"
 #include "pso/system/EnemyBmlResource.h"
@@ -48,7 +47,7 @@
 #include <ginja/DebugFont.h>
 #include "pso/render/model_render_state.h"
 #include "pso/render/render_util.h"
-#include "pso/boss/derolle/TObjBoss2Tunnel_Snapshot.h"
+#include "pso/system/GameUtil.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/render/StripBufferPair.h"
 #include "pso/object/base/TObjBase.h"
@@ -60,6 +59,30 @@
 #include "ArrayCount.h"
 #include "pso/enemy/EnemyStateEvent.h"
 #include "pso/enemy/EnemyRtIndex.h"
+#include "pso/system/scene/OfflineGameScene.h"
+
+// The berura enemy's constant tables.
+
+static const s32 berura_attack_param_ids[2] = {
+    14,
+    19,
+};
+
+static const s32 re7_berura_stats_param_rows[2] = {
+    0,
+    0,
+};
+
+static const s32 re7_berura_attack_param_rows[2] = {
+    0,
+    1,
+};
+
+static const s32 re7_berura_resistance_param_rows[2] = {
+    0,
+    0,
+};
+
 extern "C" {
 player_stats *re7_berura_stats_params[1];
 ActorParamBlock *re7_berura_resistance_params[1];
@@ -81,10 +104,7 @@ s32 berura_attack_node_range_end;
 GC_Mtx *re7_berura_node_matrix_cursor;
 Vec *berura_attack_node_vec_ptr;
 SampledMotionPoints *belra_trail_buffer;
-extern TObjMotionAction re7_berura_animation_definitions[];
 }
-
-extern AttackParams *re7_berura_attack_params[];
 
 extern const NpcAnimationBinding ene_re7_berura_attack_def;
 // The battle-param row ids load_static_resources reads: stats (get_battle_stats_params),
@@ -421,7 +441,7 @@ s32 TObjEneRe7Berura::acquire_target_in_view() {
     limit = cos_table_lookup(ANGLE_DEGREES(15));
     s = sin_table_lookup(rotation.y);
     c = cos_table_lookup(rotation.y);
-    n = TLobby::get_registered_player_count();
+    n = get_registered_player_count();
     for (i = 0; i < n; i++) {
         p = TObjPlayer::get_player_data(i);
         if (is_alive(p)) {
@@ -1329,22 +1349,22 @@ void TObjEneRe7Berura::demo_frame_callback(NJS_OBJECT *) {
         break;
     case 33:
         if (berura_demo_flag != 0) {
-            re7_berura_demo_target->set_flags_and_apply_damage_color();
+            re7_berura_demo_target->begin_fade_render();
         }
         break;
     case 56:
         if (re7_berura_demo_flag != 0) {
-            re7_berura_demo_target->set_flags_and_apply_damage_color();
+            re7_berura_demo_target->begin_fade_render();
         }
         break;
     case 50:
         if (berura_demo_flag != 0) {
-            re7_berura_demo_target->clear_flag_and_notify();
+            re7_berura_demo_target->end_fade_render();
         }
         break;
     case 73:
         if (re7_berura_demo_flag != 0) {
-            re7_berura_demo_target->clear_flag_and_notify();
+            re7_berura_demo_target->end_fade_render();
         }
         break;
     }
@@ -1432,7 +1452,7 @@ void TObjEneRe7Berura::render() {
             if (cam != 0) {
                 re7_berura_demo_flag = 0;
                 berura_demo_flag = 0;
-                fade->set_flags_and_apply_damage_color();
+                fade->begin_fade_render();
                 draw_arms = 1;
                 if (defer_render() != 0) {
                     draw_arms = 0;
@@ -1442,7 +1462,7 @@ void TObjEneRe7Berura::render() {
                     draw();
                     set_chunk_model_node_callback(0);
                 }
-                fade->clear_flag_and_notify();
+                fade->end_fade_render();
             } else {
                 set_chunk_model_node_callback(demo_frame_callback);
                 if (visible == 1) {
@@ -1457,7 +1477,7 @@ void TObjEneRe7Berura::render() {
             berura_node_saved_render_flags = 0;
             if (status_flags & BERURA_BODY_FADE) {
                 if (body_fade.has_visible_opacity()) {
-                    body_fade.set_flags_and_apply_damage_color();
+                    body_fade.begin_fade_render();
                     draw_body = 1;
                     if (defer_render() != 0) {
                         draw_body = 0;
@@ -1467,14 +1487,14 @@ void TObjEneRe7Berura::render() {
                         draw();
                         set_chunk_model_node_callback(0);
                     }
-                    body_fade.clear_flag_and_notify();
+                    body_fade.end_fade_render();
                 }
             } else if (cam != 0) {
-                fade->set_flags_and_apply_damage_color();
+                fade->begin_fade_render();
                 set_chunk_model_node_callback(advance_state);
                 draw();
                 set_chunk_model_node_callback(0);
-                fade->clear_flag_and_notify();
+                fade->end_fade_render();
             } else if (visible == 1) {
                 draw();
             } else {

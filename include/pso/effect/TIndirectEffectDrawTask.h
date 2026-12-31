@@ -6,27 +6,24 @@
 #include "pso/system/scene/TScene.h"
 #include <dolphin/mtx.h>
 
-// Where a queued model is drawn: the scene node's position and rotation plus its section's.
-struct IndirectDrawPlacement {
-    Vec position;
-    Angle3 angles;
-};
-
 // One indirect-effect draw record (0x24 bytes): a scene model the scene's render pass queues for the
 // indirect effect pass.
 struct IndirectDrawRecord {
-    IndirectDrawPlacement placement;
+    // Where the model is drawn: the scene node's position and rotation plus its section's.
+    Vec position;
+    Angle3 angles;
     NJS_TEXLIST *texlist;
     NJS_OBJECT *model;
     u16 scene;
     u8 effect_kind; // indirect effect kind
     u8 reserved;    // never set by the queueing code; copied with the record
-
-    IndirectDrawRecord &operator=(IndirectDrawRecord &other);
 };
 
 // Empties a record: drops its texture list and model.
-void clear_draw_record(IndirectDrawRecord *record);
+inline void clear_draw_record(IndirectDrawRecord *record) {
+    record->texlist = NULL;
+    record->model = NULL;
+}
 
 // Draws the queued records with the indirect effect and the screen capture projected on them, then
 // empties the queue every frame.

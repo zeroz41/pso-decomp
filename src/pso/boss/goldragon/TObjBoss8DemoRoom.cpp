@@ -14,7 +14,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/boss/goldragon/TBoss8Dragon.h"
 
-__declspec(section ".data") const char *bm_obj_boss8_demoroom_model_names[2] = { "fe_obj_cyl_soto.nj", NULL };
+const char *bm_obj_boss8_demoroom_model_names[2] = { "fe_obj_cyl_soto.nj", NULL };
 const char *bm_obj_boss8_demoroom_motion_names[1] = { NULL };
 BmlResourceDescriptor TObjBoss8DemoRoom::resource_desc = { "bm_obj_boss8_demoroom.bml",
                                                            bm_obj_boss8_demoroom_model_names,
@@ -22,10 +22,6 @@ BmlResourceDescriptor TObjBoss8DemoRoom::resource_desc = { "bm_obj_boss8_demoroo
 const char *TObjBoss8DemoRoom::name = "TObjBoss8DemoRoom";
 
 BmlResource *TObjBoss8DemoRoom::shared_resource_object;
-
-s32 validate_6x0E_clear_negative_status_effects(G_ClientIDHeader *packet) {
-    return validate_subcommand_client(packet) ? 1 : 0;
-}
 
 void TObjBoss8DemoRoom::load_resource() {
     shared_resource_object = new BmlResource(1, &TObjBoss8DemoRoom::resource_desc, 0, 0, NULL);

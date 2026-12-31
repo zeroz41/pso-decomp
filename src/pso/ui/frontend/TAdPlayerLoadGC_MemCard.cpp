@@ -28,9 +28,6 @@ void *banner_file_buf;
 s32 memcard_file_size;
 s32 card_result_code;
 int card_wait_state;
-const CardBannerFileNames memory_card_banner_filenames = { { "vms_sys.tp", "vms_icon1.tp", "vms_icon2.tp",
-                                                             "vms_down.tp", "vms_capt.tp", "vms_net.tp" } };
-extern u8 *memcard_work_areas[];
 extern CARDFileInfo memcard_file_info;
 extern CARDStat memcard_file_status;
 
@@ -285,7 +282,7 @@ void free_banner_buffers(void) {
 }
 
 void TAdPlayerLoadGC::load_banner_files() {
-    CardBannerFileNames names = memory_card_banner_filenames;
+    const char *names[6] = { "vms_sys.tp", "vms_icon1.tp", "vms_icon2.tp", "vms_down.tp", "vms_capt.tp", "vms_net.tp" };
     const char *path = "pso_bana_f.tp";
     s32 i;
     for (i = 0; i < ARRAY_COUNT(banner_buffers); i++) {
@@ -306,7 +303,7 @@ void TAdPlayerLoadGC::load_banner_files() {
         return;
     }
     for (i = 0; i < ARRAY_COUNT(banner_buffers); i++) {
-        if (read_disc_file(names.p[i], banner_buffers[i]) <= 0) {
+        if (read_disc_file(names[i], banner_buffers[i]) <= 0) {
             return;
         }
     }
@@ -718,7 +715,7 @@ s32 TAdPlayerLoadGC::get_card_file_info(s32 chan, const char *name, CardFileInfo
     case MEMCARD_RESULT_BUSY:
         card_result_code = MEMCARD_RESULT_BUSY;
         return MEMCARD_RESULT_BUSY;
-    case -128:
+    case CARD_RESULT_FATAL_ERROR:
     default:
         card_result_code = MEMCARD_RESULT_CORRUPT;
         return MEMCARD_RESULT_CORRUPT;
@@ -994,15 +991,14 @@ u8 calc_day_of_week(u16 year, u8 month, u8 day) {
 }
 
 void DateToSeconds(DateStamp *ds, int *out) {
-    s32 tbl[12];
-    *(MonthStartDays *)tbl = *date_month_start_days;
+    MonthStartDays tbl = *date_month_start_days;
     s32 y = ds->year - 2000;
     u32 t = y + 2;
     s32 d = (t >> 2) + y * 365;
     if ((t & 3) == 0 && ds->month <= 2) {
         d -= 1;
     }
-    d += tbl[ds->month - 1];
+    d += tbl.v[ds->month - 1];
     d += ds->day - 1;
     *out = ds->second + ((ds->minute + ((ds->hour + d * 24) * 60))) * 60;
 }
@@ -1035,13 +1031,4 @@ void system_reset(void) {
     VIFlush();
     VIWaitForRetrace();
     OSResetSystem(OS_RESET_HOTRESET, 0, 1);
-}
-
-void draw_ginja_motion_link(NJS_OBJECT *model, NJS_MOTION_LINK *link, f32 frame) {
-    bind_motion_blend_channels(link, frame);
-    ModelDrawContext *g = model_draw_context;
-    g->draw = draw_ginja_model_lists;
-    prepare_ginja_model();
-    render_model_tree(model);
-    end_ginja_model_draw();
 }

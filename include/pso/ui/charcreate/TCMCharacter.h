@@ -15,7 +15,7 @@ struct CreationModelPart {
 extern CreationModelPart creation_hair_model_parts[10];
 extern CreationModelPart creation_cap_model_parts[10];
 extern CreationModelPart creation_head_model_parts[5];
-extern u32 creation_models_ready;
+extern CreationModelPart creation_body_model_part;
 extern NJS_OBJECT *chara_select_hair_node_a;
 extern NJS_OBJECT *chara_select_hair_node_b;
 extern NJS_OBJECT *chara_select_head_node;
@@ -26,6 +26,11 @@ class TCMCharacter;
 extern TCMCharacter *creation_figure_object;
 // Its turn about Y.
 extern u32 creation_figure_rotation_y;
+
+inline void reset_character_creation_figure_rotation(void) {
+    creation_figure_rotation_y = 0;
+}
+
 // 1 once the figure is drawn, 0 while its resources are loading.
 extern int char_creation_figure_draw_flag;
 
@@ -88,11 +93,11 @@ LAYOUT_ASSERT(CreationShapeReadyOffset, offsetof(TCMCharacter, shape_rel_ready) 
 void blend_creation_proportion_shapes(f32 *point);
 void prefetch_creation_textures(s32 part);
 
-struct CharacterAppearanceFields;
+struct disp_data_part2;
 struct NJS_OBJECT;
 
 struct CharacterPreviewModels {
-    CharacterAppearanceFields *appearance;
+    disp_data_part2 *appearance;
     NJS_OBJECT *head;
     NJS_OBJECT *body;
     s32 sample_indices[3];
@@ -149,6 +154,6 @@ s32 is_char_select_active();
 void *relocate_data_block_pointers(void *data, u32 size);
 // The motion group of the character being made. Its callers pass the character; the group is read from
 // creation_player_character.
-s32 creation_motion_group(CharacterAppearanceFields *character);
+s32 creation_motion_group(disp_data_part2 *character);
 
 #endif

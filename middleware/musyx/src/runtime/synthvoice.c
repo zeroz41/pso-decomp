@@ -21,19 +21,13 @@ static SynthRootList voicePrioSortRootList[256];
 static SynthVoiceList voiceList[64];
 
 #define VID_UNLINK(n)                              \
-    {                                              \
-        SynthVidList *q = (n)->prev;               \
-        if (q != NULL) {                           \
-            q->next = (n)->next;                   \
-        } else {                                   \
-            vidRoot = (n)->next;                   \
-        }                                          \
+    if ((n)->prev != NULL) {                       \
+        (n)->prev->next = (n)->next;               \
+    } else {                                       \
+        vidRoot = (n)->next;                       \
     }                                              \
-    {                                              \
-        SynthVidList *q = (n)->next;               \
-        if (q != NULL) {                           \
-            q->prev = (n)->prev;                   \
-        }                                          \
+    if ((n)->next != NULL) {                       \
+        (n)->next->prev = (n)->prev;               \
     }
 
 #define VID_PUSH_FREE(n)                           \
@@ -133,11 +127,6 @@ u32 vidMakeRoot(SynthVoice *svoice) {
     return svoice->vidList->vid;
 }
 
-#pragma push
-#pragma opt_common_subs on
-#pragma dont_inline off
-#pragma inline_depth(4)
-
 static inline u32 get_newvid(void) {
     u32 vid;
     do {
@@ -198,11 +187,6 @@ u32 vidMakeNew(SynthVoice *svoice, u32 isMaster) {
     return isMaster ? vid : svoice->id;
 }
 
-#pragma pop
-
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
 inline SynthVidList *find_vid_node(u32 id) {
     SynthVidList *p;
     for (p = vidRoot; p != 0; p = p->next) {
@@ -216,18 +200,17 @@ inline SynthVidList *find_vid_node(u32 id) {
     return 0;
 }
 u32 vidGetInternalId(u32 vid) {
-    if (vid != 0xFFFFFFFF) {
-        SynthVidList *p = find_vid_node(vid);
-        if (p != 0) {
-            return p->root;
+    SynthVidList *vl;
+
+    if (vid != 0xffffffff) {
+        if ((vl = get_vidlist(vid)) != NULL) {
+            return vl->root;
         }
     }
-    return -1;
-}
-#pragma pop
 
-#pragma push
-#pragma opt_common_subs on
+    return 0xffffffff;
+}
+
 void voiceRemovePriority(SynthVoice *svoice) {
     SynthVoiceList *vps;
     SynthRootList *rps;
@@ -261,11 +244,6 @@ void voiceRemovePriority(SynthVoice *svoice) {
 
     vps->user = 0;
 }
-
-#pragma pop
-
-#pragma push
-#pragma opt_common_subs on
 
 void voiceSetPriority(SynthVoice *svoice, u8 prio) {
     u32 v = svoice->id & 0xFF;
@@ -316,12 +294,6 @@ void voiceSetPriority(SynthVoice *svoice, u8 prio) {
     svoice->prio = prio;
     hwSetPriority(svoice->id & 0xFF, ((u32)prio << 24) | (svoice->age >> 15));
 }
-
-#pragma pop
-
-#pragma push
-#pragma opt_common_subs on
-#pragma bool off
 
 u32 voiceAllocate(u8 priority, u8 maxVoices, u16 allocId, u8 fxFlag) {
     s32 i;
@@ -472,10 +444,6 @@ _fail:
     return -1;
 }
 
-#pragma pop
-
-#pragma push
-#pragma pool_data off
 void voiceFree(SynthVoice *o) {
     u8 idx;
     SynthVoiceList *e;
@@ -484,8 +452,8 @@ void voiceFree(SynthVoice *o) {
     voiceRemovePriority(o);
     o->addr = NULL;
     o->prio = 0;
-    idx = o->id;
     e = &voiceList[(u8)o->id];
+    idx = o->id;
     if (e->user == 0) {
         e->user = 1;
         if (voiceListRoot != 0xFF) {
@@ -506,13 +474,6 @@ void voiceFree(SynthVoice *o) {
     }
     o->id = -1;
 }
-
-#pragma pop
-
-#pragma push
-#pragma opt_common_subs on
-#pragma dont_inline off
-#pragma inline_depth(4)
 
 static inline void voiceInitPrioSort(void) {
     u32 i;
@@ -550,11 +511,6 @@ void synthInitAllocationAids(void) {
     voiceMusicRunning = 0;
 }
 
-#pragma pop
-
-#pragma push
-#pragma opt_common_subs on
-
 u32 voiceBlock(u8 prio) {
     u32 voice;
 
@@ -577,11 +533,6 @@ u32 voiceBlock(u8 prio) {
     return voice;
 }
 
-#pragma pop
-
-#pragma push
-#pragma opt_common_subs on
-
 void voiceUnblock(s32 voice) {
     if (voice == 0xFFFFFFFF) {
         return;
@@ -596,47 +547,7 @@ void voiceUnblock(s32 voice) {
     synthVoice[voice].block = 0;
 }
 
-#pragma pop
-
-#pragma push
-#pragma opt_common_subs on
-
 void voiceKill(u32 vi) {
-    SynthVoice *sv = &synthVoice[vi];
-    if (sv->addr != NULL) {
-        vidRemoveVoiceReferences(sv);
-        sv->cFlags &= ~3;
-        sv->age = 0;
-        voiceFree(sv);
-    }
-
-    if (sv->block != 0) {
-        streamKill(vi);
-    }
-
-    hwBreak(vi);
-}
-
-#pragma pop
-
-#pragma push
-#pragma opt_common_subs on
-#pragma dont_inline off
-#pragma inline_depth(4)
-
-static inline u32 vidGetInternalIdInline(u32 vid) {
-    SynthVidList *vl;
-
-    if (vid != 0xffffffff) {
-        if ((vl = get_vidlist(vid)) != NULL) {
-            return vl->root;
-        }
-    }
-
-    return 0xffffffff;
-}
-
-static inline void voiceKillInline(u32 vi) {
     SynthVoice *sv = &synthVoice[vi];
     if (sv->addr != NULL) {
         vidRemoveVoiceReferences(sv);
@@ -657,11 +568,11 @@ s32 voiceKillSound(u32 voiceid) {
     u32 next_voiceid;
     u32 i;
     if (sndActive != 0) {
-        for (voiceid = vidGetInternalIdInline(voiceid); voiceid != -1; voiceid = next_voiceid) {
+        for (voiceid = vidGetInternalId(voiceid); voiceid != -1; voiceid = next_voiceid) {
             i = voiceid & 0xff;
             next_voiceid = synthVoice[i].child;
             if (voiceid == synthVoice[i].id) {
-                voiceKillInline(i);
+                voiceKill(i);
                 ret = 0;
             }
         }
@@ -670,20 +581,13 @@ s32 voiceKillSound(u32 voiceid) {
     return ret;
 }
 
-#pragma pop
-
-#pragma push
-#pragma opt_common_subs on
-#pragma dont_inline off
-#pragma inline_depth(4)
-
 void synthKillVoicesByMacroReferences(u16 *ref) {
     u32 i;
     u16 id;
 
     for (i = 0; i < synthInfo.voiceNum; ++i) {
         if (synthVoice[i].addr == NULL && synthVoice[i].block == 0) {
-            voiceKillInline(i);
+            voiceKill(i);
         }
     }
 
@@ -693,7 +597,7 @@ void synthKillVoicesByMacroReferences(u16 *ref) {
             while (id <= ref[1]) {
                 for (i = 0; i < synthInfo.voiceNum; ++i) {
                     if (synthVoice[i].addr != NULL && id == synthVoice[i].macroId) {
-                        voiceKillInline(i);
+                        voiceKill(i);
                     }
                 }
                 ++id;
@@ -702,7 +606,7 @@ void synthKillVoicesByMacroReferences(u16 *ref) {
         } else {
             for (i = 0; i < synthInfo.voiceNum; ++i) {
                 if (synthVoice[i].addr != NULL && *ref == synthVoice[i].macroId) {
-                    voiceKillInline(i);
+                    voiceKill(i);
                 }
             }
             ++ref;
@@ -710,10 +614,6 @@ void synthKillVoicesByMacroReferences(u16 *ref) {
     }
 }
 
-#pragma pop
-
-#pragma push
-#pragma pool_data off
 s32 voiceIsLastStarted(SynthVoice *svoice) {
     u32 id = svoice->id;
     if (id != 0xFFFFFFFF) {
@@ -766,8 +666,6 @@ void voiceResetLastStarted(SynthVoice *svoice) {
         }
     }
 }
-
-#pragma pop
 
 void voiceInitLastStarted(void) {
     u32 i;

@@ -24,7 +24,6 @@ struct GuildCardRecord {
     char *get_ship_name();
     char *get_team_name();
     char *get_sub_disp_ptr();
-    GuildCardRecord *copy_com_card_entry(GuildCardRecord *src);
 };
 
 // The com-card record picked in the com-card or choice-search windows (load_selected_guild_card_record).
@@ -48,8 +47,14 @@ void remove_com_card_entry(s32 index);
 char *build_text_from_comma_list(char *list);
 char *parse_csv_token(char *src, char *dst);
 char *skip_to_comma_field(char *s, s32 a, s32 b);
-void copy_recv_port(void *dst, void *src);
 
-void set_short_mail_flag_bit2(void);
+void set_com_card_active(void);
+
+GuildCardRecord *get_com_card_entry(int a0);
+
+void reset_com_card_list();
+
+extern int com_card_entry_count;
+int get_com_card_data();
 
 #endif

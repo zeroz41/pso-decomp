@@ -43,6 +43,10 @@ WindowDescriptor TWindowSubCustomSelect::window_settings = {
 
 const char *TWindowSubCustomSelect::class_name = "TWindowSubCustomSelect";
 
+PaletteAction *TWindowSubCustomSelect::get_selected_action() {
+    return const_cast<PaletteAction *>(&action_table[static_cast<s8>(column) + static_cast<s8>(row) * 3]);
+}
+
 void TWindowSubCustomSelect::handle_cancel() {
     if (!is_active()) {
         play_sound_effect(0x52F16, 0, 0, 0);
@@ -68,7 +72,7 @@ void TWindowSubCustomSelect::update_list_scroll() {
     scroll_y = &this->scroll_offset[1];
     *scroll_y = (*scroll_y) + (target_y - (this->scroll_offset[1]));
     range.x = 0.0f;
-    range.y = ((this->frame_size[1]) - 10.0f) - 16.0f;
+    range.y = ((this->frame_size.y) - 10.0f) - 16.0f;
     scroll_bar->clamp_offset(scroll_offset, &range);
 }
 
@@ -82,25 +86,25 @@ void TWindowSubCustomSelect::handle_grid_navigation() {
     u8 rows;
     ControllerInputContext *window_choice_setting =
         &controller_input_state.controllers[is_player_input_active((s32)this->client_index)];
-    if (test_buttons_press_or_repeat(window_choice_setting, BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT, 6,
-                                     1) ||
-        test_buttons_press_or_repeat(&controller_input_state.keyboard,
-                                     BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT, 6, 1)) {
+    if (test_buttons_press_or_repeat_with_cstick(window_choice_setting,
+                                                 BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT, 6, 1) ||
+        test_buttons_press_or_repeat_with_cstick(&controller_input_state.keyboard,
+                                                 BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT, 6, 1)) {
         play_sound_effect(0x54100, 0, 0, 0);
-        if (test_buttons_press_or_repeat(window_choice_setting, BUTTON_UP, 6, 1) ||
-            test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_UP, 6, 1)) {
+        if (test_buttons_press_or_repeat_with_cstick(window_choice_setting, BUTTON_UP, 6, 1) ||
+            test_buttons_press_or_repeat_with_cstick(&controller_input_state.keyboard, BUTTON_UP, 6, 1)) {
             this->row = (this->row - 1);
         }
-        if (test_buttons_press_or_repeat(window_choice_setting, BUTTON_DOWN, 6, 1) ||
-            test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_DOWN, 6, 1)) {
+        if (test_buttons_press_or_repeat_with_cstick(window_choice_setting, BUTTON_DOWN, 6, 1) ||
+            test_buttons_press_or_repeat_with_cstick(&controller_input_state.keyboard, BUTTON_DOWN, 6, 1)) {
             this->row = (this->row + 1);
         }
-        if (test_buttons_press_or_repeat(window_choice_setting, BUTTON_RIGHT, 6, 1) ||
-            test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_RIGHT, 6, 1)) {
+        if (test_buttons_press_or_repeat_with_cstick(window_choice_setting, BUTTON_RIGHT, 6, 1) ||
+            test_buttons_press_or_repeat_with_cstick(&controller_input_state.keyboard, BUTTON_RIGHT, 6, 1)) {
             this->column = (this->column + 1);
         }
-        if (test_buttons_press_or_repeat(window_choice_setting, BUTTON_LEFT, 6, 1) ||
-            test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_LEFT, 6, 1)) {
+        if (test_buttons_press_or_repeat_with_cstick(window_choice_setting, BUTTON_LEFT, 6, 1) ||
+            test_buttons_press_or_repeat_with_cstick(&controller_input_state.keyboard, BUTTON_LEFT, 6, 1)) {
             this->column = (this->column - 1);
         }
         column_now = this->column;
@@ -156,17 +160,17 @@ void TWindowSubCustomSelect::draw_palette_cells(WindowDrawContext *ctx) {
         }
         fx = 58.0f * (f32)(i % 3);
         fy = 51.0f * (f32)(i / 3);
-        y = ctx->inner_y + fy;
+        y = ctx->inner_position.y + fy;
         if (47.0f + (8.0f + y) < ctx->clip_y0 || 8.0f + y > ctx->clip_y1) {
             continue;
         }
         icon = static_cast<TWindowItemTexture *>(get_array_entry(1));
         background = static_cast<TWindowItemTexture *>(get_array_entry(0));
         label = static_cast<TWindowItemNumber *>(get_array_entry(2));
-        icon->x = 12.0f + fx;
-        icon->y = 10.0f + fy;
-        background->x = 9.0f + fx;
-        background->y = 8.0f + fy;
+        icon->pos.x = 12.0f + fx;
+        icon->pos.y = 10.0f + fy;
+        background->pos.x = 9.0f + fx;
+        background->pos.y = 8.0f + fy;
         id = e->mode;
         sub = e->slot;
         if (p->can_use_palette_action(id, sub) != 0) {
@@ -199,12 +203,12 @@ void TWindowSubCustomSelect::run_task() {
     if (!this->is_active()) {
         handle_grid_navigation();
         context = &controller_input_state.controllers[controller_index];
-        if (test_pressed_buttons_packed(context, BUTTON_A) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_A)) {
+        if (test_pressed_buttons_with_cstick(context, BUTTON_A) ||
+            test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_A)) {
             handle_decide();
         }
-        if (test_pressed_buttons_packed(context, BUTTON_B) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
+        if (test_pressed_buttons_with_cstick(context, BUTTON_B) ||
+            test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B)) {
             handle_cancel();
         }
     }
@@ -241,14 +245,14 @@ const PaletteAction custom_select_organic_action_table[40] = {
     { ACTION_PALETTE_MODE_ITEM, ACTION_PALETTE_ITEM_TELEPIPE }, { ACTION_PALETTE_MODE_ITEM, ACTION_PALETTE_ITEM_TRAP_VISION }, { ACTION_PALETTE_MODE_NONE, 0 },
     { ACTION_PALETTE_MODE_TABLE_END, 0 },
 };
-const PaletteAction custom_select_android_action_table[20] = {
+const PaletteAction custom_select_android_action_table[19] = {
     { ACTION_PALETTE_MODE_ATTACK, PLAYER_ATTACK_KIND_NORMAL }, { ACTION_PALETTE_MODE_ATTACK, PLAYER_ATTACK_KIND_HEAVY }, { ACTION_PALETTE_MODE_ATTACK, PLAYER_ATTACK_KIND_SPECIAL },
     { ACTION_PALETTE_MODE_ITEM, ACTION_PALETTE_ITEM_MONOMATE }, { ACTION_PALETTE_MODE_ITEM, ACTION_PALETTE_ITEM_DIMATE }, { ACTION_PALETTE_MODE_ITEM, ACTION_PALETTE_ITEM_TRIMATE },
     { ACTION_PALETTE_MODE_ITEM, ACTION_PALETTE_ITEM_MOON_ATOMIZER }, { ACTION_PALETTE_MODE_ITEM, ACTION_PALETTE_ITEM_STAR_ATOMIZER }, { ACTION_PALETTE_MODE_NONE, 0 },
     { ACTION_PALETTE_MODE_ITEM, ACTION_PALETTE_ITEM_TELEPIPE }, { ACTION_PALETTE_MODE_ITEM, ACTION_PALETTE_ITEM_SOL_ATOMIZER }, { ACTION_PALETTE_MODE_NONE, 0 },
     { ACTION_PALETTE_MODE_ITEM, ACTION_PALETTE_ITEM_FIRE_TRAP }, { ACTION_PALETTE_MODE_ITEM, ACTION_PALETTE_ITEM_FREEZE_TRAP }, { ACTION_PALETTE_MODE_NONE, 0 },
     { ACTION_PALETTE_MODE_ITEM, ACTION_PALETTE_ITEM_SLOW_TRAP }, { ACTION_PALETTE_MODE_ITEM, ACTION_PALETTE_ITEM_CONFUSE_TRAP }, { ACTION_PALETTE_MODE_NONE, 0 },
-    { ACTION_PALETTE_MODE_TABLE_END, 0 }, { ACTION_PALETTE_MODE_NONE, 0 },
+    { ACTION_PALETTE_MODE_TABLE_END, 0 },
 };
 // clang-format on
 
@@ -257,7 +261,7 @@ TWindowSubCustomSelect::TWindowSubCustomSelect(s32 client)
                       get_window_layout_position(16)) {
     NJS_POINT2 pos;
     TObjPlayer *player;
-    CharacterAppearanceFields *q;
+    disp_data_part2 *q;
     const PaletteAction *e;
     WindowHeading *o;
     m_name = class_name;
@@ -270,7 +274,7 @@ TWindowSubCustomSelect::TWindowSubCustomSelect(s32 client)
     if (q == NULL) {
         return;
     }
-    if (q->classFlags & CLASS_FLAG_ANDROID) {
+    if (q->class_flags & CLASS_FLAG_ANDROID) {
         action_table = custom_select_android_action_table;
     } else {
         action_table = custom_select_organic_action_table;

@@ -58,13 +58,16 @@ struct gc_tag {
 
 class TPlyGuildCardTag {
 public:
-    TPlyGuildCardTag();
+    TPlyGuildCardTag() {}
 
     TPlyGuildCardTag(u16 tag2, u32 guildcard_number);
 
     int operator==(TPlyGuildCardTag &other);
 
-    void bswap();
+    void bswap() {
+        bswap_32(&m_guildcard_number);
+        bswap_16(&m_tag2);
+    }
 
 public:
     // At least one field was mutable, as in gc_tag: the copy constructors of the packets holding this tag
@@ -78,6 +81,13 @@ public:
 
 extern "C" {
 void __ct__16TPlyGuildCardTagFRC16TPlyGuildCardTag(void *to, void *from);
+}
+
+inline TPlyGuildCardTag::TPlyGuildCardTag(u16 tag2, u32 guildcard_number) {
+    m_tag0 = 0;
+    m_tag1 = 0;
+    m_tag2 = tag2;
+    m_guildcard_number = guildcard_number;
 }
 
 #endif

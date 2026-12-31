@@ -20,12 +20,12 @@ struct TWindowSubSymbolChatHelp : public TWindowBase {
     s32 *mirror_mode;
     s32 *flip_u;
     s32 *flip_v;
-    void clear_flag60_bit2();
-    void clear_flag60_bit4();
+    void disable_color_change();
+    void disable_flip();
     void set_flip_targets(s32 *flip_u_flag, s32 *flip_v_flag);
-    void set_flag60_bit1();
-    void clear_help_feature_flag1();
-    void set_flag60_bit2();
+    void enable_add_part();
+    void disable_add_part();
+    void enable_color_change();
     void draw_help_entries(struct WindowDrawContext *context);
     void handle_toggle_input();
     void handle_color_input();
@@ -46,5 +46,31 @@ struct HelpEntryUv {
 struct HelpIconUv {
     f32 u, v;
 };
+
+inline void TWindowSubSymbolChatHelp::disable_color_change() {
+    feature_flags &= ~2;
+}
+
+inline void TWindowSubSymbolChatHelp::disable_flip() {
+    feature_flags &= ~4;
+}
+
+inline void TWindowSubSymbolChatHelp::set_flip_targets(s32 *flip_u_flag, s32 *flip_v_flag) {
+    flip_u = flip_u_flag;
+    flip_v = flip_v_flag;
+    feature_flags |= 4;
+}
+
+inline void TWindowSubSymbolChatHelp::disable_add_part() {
+    feature_flags &= ~1;
+}
+
+inline void TWindowSubSymbolChatHelp::enable_add_part() {
+    feature_flags |= 1;
+}
+
+inline void TWindowSubSymbolChatHelp::enable_color_change() {
+    feature_flags |= 2;
+}
 
 #endif

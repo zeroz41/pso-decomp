@@ -16,7 +16,7 @@
 #include "pso/network/client_id.h"
 #include "ArrayCount.h"
 const char *TObjDeadListWin::class_name = "TObjDeadListWin";
-__declspec(section ".data") f32 dead_list_window_position[2] = { 210.0f, 100.0f };
+f32 dead_list_window_position[2] = { 210.0f, 100.0f };
 
 TObjDeadListWin *TObjDeadListWin::create(TObject *parent) {
     return new TObjDeadListWin(parent);
@@ -84,7 +84,7 @@ void TObjDeadListWin::update_countdown() {
         queue_destruction();
         return;
     }
-    if (!player->check_player_flag1() && (m_countdown > 90))
+    if (!player->has_movement_hold() && (m_countdown > 90))
         m_countdown = 90;
     countdown = m_countdown - 1;
     m_countdown = countdown;

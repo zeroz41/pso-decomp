@@ -36,7 +36,7 @@ extern NJS_TEXLIST *technique_texture_list;
 // Row `kind` of technique_param_table.
 TechniqueParams *get_technique_base_params(int kind);
 // Casts technique `tech` from `pl` at the targets its technique data holds.
-void launch_technique(s32 tech, s32 level, TObjPlayer *pl);
+void launch_technique(int tech, s32 level, TObjPlayer *pl);
 // Copies the lock-on cursor's targets for technique `kind` into owner's technique data.
 void capture_technique_targets(int kind, TObjPlayer *owner);
 

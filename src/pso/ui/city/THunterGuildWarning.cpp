@@ -18,7 +18,6 @@
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/system/ControllerInputState.h"
 #include "pso/render/NinjaUtil.h"
-#include "pso/ui/hud/SplitScreenQuery.h"
 #include "ArrayCount.h"
 
 const char *hunter_guild_warning_name = "THunterGuildWarning";
@@ -34,14 +33,6 @@ THunterGuildWarning *THunterGuildWarning::instance;
 
 #include "pso/player/PlayerSlots.h"
 #include "pso/ui/city/THunterGuildSeqOnlineTask.h"
-
-TShopSequence *TLobby::create_tl05_object(TObjPlayer *player) {
-    return new THunterGuildSeqOnline_Server(tl_05, player);
-}
-
-TShopSequence *create_lobby_object_05(TObjPlayer *player) {
-    return new THunterGuildSeqOnline_Client(tl_05, player);
-}
 
 void update_guild_or_quest_phase() {
     if (get_main_phase() == MAIN_PHASE_OFFLINE_GAME) {
@@ -86,7 +77,7 @@ int is_in_hunter_guild(int client_id) {
             if (kind != PARTY_READY) {
                 TObjPlayer *view_player = get_player_by_client_id(player);
                 if (view_player != NULL) {
-                    if (test_pressed_buttons_packed(
+                    if (test_pressed_buttons_with_cstick(
                             &controller_input_state.controllers[view_player->get_controller_port()], BUTTON_A) &&
                         !THunterGuildWarning::is_active()) {
                         switch (kind) {
@@ -123,9 +114,9 @@ TShopSequence *handle_main_phase(TObjPlayer *player) {
     }
     if (get_main_phase() == MAIN_PHASE_ONLINE) {
         if (local_client_id == designated_client_id) {
-            return TLobby::create_tl05_object(player);
+            return THunterGuildSeqOnline_Server::create(player);
         }
-        return create_lobby_object_05(player);
+        return THunterGuildSeqOnline_Client::create(player);
     }
     return 0;
 }

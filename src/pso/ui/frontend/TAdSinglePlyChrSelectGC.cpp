@@ -31,20 +31,19 @@
 #include "pso/ui/frontend/TAdEnterSerialAccessGC.h"
 #include "pso/player/TPlyCharData.h"
 #include "pso/system/task/TObject.h"
-#include "pso/math/TMath.h"
 #include "pso/system/NinjaTypes.h"
 #include "pso/system/ControllerInput.h"
 #include "pso/ui/frontend/TAdMultiSelGameModeGC.h"
 #include "pso/ui/frontend/CardLoadSequenceState.h"
 #include "pso/system/TextGroup.h"
 
-const vec2f single_chr_select_item_rect_table[4] = {
+const NJS_POINT2 single_chr_select_item_rect_table[4] = {
     { 131.0f, 182.0f },
     { 131.0f, 225.0f },
     { 131.0f, 268.0f },
     { 131.0f, 311.0f },
 };
-const vec2f single_chr_select_cursor_size = { 180.0f, 38.0f };
+const NJS_POINT2 single_chr_select_cursor_size = { 180.0f, 38.0f };
 const NJS_POINT2 single_chr_select_message_pos = { 432.0f, 172.0f };
 const NJS_POINT2 single_chr_select_yes_no_pos = { 91.0f, 160.0f };
 const NJS_POINT2 single_chr_select_menu_pos = { 428.0f, 132.0f };
@@ -59,9 +58,9 @@ typedef void (TAdSinglePlyChrSelectGC::*StateHandler)();
 
 void set_title_tex_positions(TAdTitleTexGC *title, const NJS_POINT2 *first, const NJS_POINT2 *second,
                              const NJS_POINT2 *third) {
-    copy_vec2(&title->rest_pos[0], const_cast<NJS_POINT2 *>(first));
-    copy_vec2(&title->rest_pos[1], const_cast<NJS_POINT2 *>(second));
-    copy_vec2(&title->rest_pos[2], const_cast<NJS_POINT2 *>(third));
+    title->rest_pos[0] = *first;
+    title->rest_pos[1] = *second;
+    title->rest_pos[2] = *third;
 }
 
 void TAdChrSelPlayerGC::request_state(s32 value) {
@@ -80,10 +79,6 @@ void TAdSelectCurGC::set_selection_state(command_id v) {
     pending_command = v;
 }
 
-#pragma push
-// pool_data off: the cursor rects and the title positions are each reached with their own lis/addi.
-#pragma pool_data off
-
 TAdSinglePlyChrSelectGC::TAdSinglePlyChrSelectGC(TObject *parent) : TObject(parent) {
     m_name = class_name;
     clear_members();
@@ -93,14 +88,11 @@ TAdSinglePlyChrSelectGC::TAdSinglePlyChrSelectGC(TObject *parent) : TObject(pare
     slot_window = TAdMultiPlyChrSelectGC::get_or_create_slot_window(this, CHR_SEL_A_SLOT_MODE_PLATE_A);
     player = TAdMultiPlyChrSelectGC::get_or_create_player(this, CHR_SEL_PLAYER_LAYOUT_LOADED_SIDE, -1, 0);
     guide = new TAdGuideTxtGC(this);
-    cursor = new TAdSelectCurGC(this, reinterpret_cast<const NJS_POINT2 *>(single_chr_select_item_rect_table),
-                                reinterpret_cast<const NJS_POINT2 *>(&single_chr_select_cursor_size));
+    cursor = new TAdSelectCurGC(this, single_chr_select_item_rect_table, &single_chr_select_cursor_size);
     TAdTitleTexGC *title_tex = new TAdTitleTexGC(this);
     TitleTexPositions t = single_chr_select_position_table;
     set_title_tex_positions(title_tex, &t.p[0], &t.p[1], &t.p[2]);
 }
-
-#pragma pop
 
 TAdSinglePlyChrSelectGC::~TAdSinglePlyChrSelectGC() {
     if (this->chr_menu != NULL) {
@@ -156,10 +148,10 @@ void TAdSinglePlyChrSelectGC::run_task() {
     TAdMultiChgGameModeGC::set_default_camera();
     static StateHandler tbl[STATE_COUNT] = {
         &TAdSinglePlyChrSelectGC::cleanup,
-        &TAdSinglePlyChrSelectGC::run_state_1,
-        &TAdSinglePlyChrSelectGC::run_state_2,
-        &TAdSinglePlyChrSelectGC::run_state_3,
-        &TAdSinglePlyChrSelectGC::run_state_4,
+        &TAdSinglePlyChrSelectGC::check_guild_card_file,
+        &TAdSinglePlyChrSelectGC::load_guild_card_file,
+        &TAdSinglePlyChrSelectGC::wait_guild_card_load,
+        &TAdSinglePlyChrSelectGC::add_cursor_entries,
         &TAdSinglePlyChrSelectGC::handle_slot_selection,
         &TAdSinglePlyChrSelectGC::handle_menu_selection,
         &TAdSinglePlyChrSelectGC::update,
@@ -214,8 +206,8 @@ void TAdSinglePlyChrSelectGC::cleanup() {
         this->fade_task->queue_destruction();
         this->fade_task = NULL;
     }
-    if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B) ||
-        test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
+    if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_B) ||
+        test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B)) {
         play_sound_effect(0x52F16, 0, 0, 0);
         this->state = STATE_BACK;
         return;
@@ -228,10 +220,10 @@ void TAdSinglePlyChrSelectGC::cleanup() {
     }
 }
 
-void TAdSinglePlyChrSelectGC::run_state_1() {
+void TAdSinglePlyChrSelectGC::check_guild_card_file() {
     s32 frames;
-    if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B) ||
-        test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
+    if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_B) ||
+        test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B)) {
         play_sound_effect(0x52F16, 0, 0, 0);
         this->state = STATE_BACK;
         return;
@@ -263,10 +255,10 @@ void TAdSinglePlyChrSelectGC::run_state_1() {
     }
 }
 
-void TAdSinglePlyChrSelectGC::run_state_2() {
+void TAdSinglePlyChrSelectGC::load_guild_card_file() {
     s32 frames;
-    if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B) ||
-        test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
+    if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_B) ||
+        test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B)) {
         play_sound_effect(0x52F16, 0, 0, 0);
         this->state = STATE_BACK;
         return;
@@ -298,9 +290,9 @@ void TAdSinglePlyChrSelectGC::run_state_2() {
     }
 }
 
-void TAdSinglePlyChrSelectGC::run_state_3() {
-    if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B) ||
-        test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
+void TAdSinglePlyChrSelectGC::wait_guild_card_load() {
+    if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_B) ||
+        test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B)) {
         play_sound_effect(0x52F16, 0, 0, 0);
         this->state = STATE_BACK;
         return;
@@ -318,9 +310,9 @@ void TAdSinglePlyChrSelectGC::run_state_3() {
     }
 }
 
-void TAdSinglePlyChrSelectGC::run_state_4() {
-    if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B) ||
-        test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
+void TAdSinglePlyChrSelectGC::add_cursor_entries() {
+    if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_B) ||
+        test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B)) {
         play_sound_effect(0x52F16, 0, 0, 0);
         this->state = STATE_BACK;
         return;
@@ -335,10 +327,6 @@ void TAdSinglePlyChrSelectGC::run_state_4() {
     this->cursor->append_entry(&single_chr_select_item_rect_table[3]);
     this->state = STATE_SELECT_SLOT;
 }
-
-#pragma push
-// pool_data off: each window position is reached with its own lis/addi.
-#pragma pool_data off
 
 void TAdSinglePlyChrSelectGC::handle_slot_selection() {
     s32 flag_notice_shown;
@@ -366,8 +354,8 @@ void TAdSinglePlyChrSelectGC::handle_slot_selection() {
         this->fade_task->queue_destruction();
         this->fade_task = NULL;
     }
-    if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_B) ||
-        test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
+    if (test_pressed_buttons_with_cstick(&controller_physical_port_bank.controllers[0], BUTTON_B) ||
+        test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B)) {
         play_sound_effect(0x52F16, 0, 0, 0);
         this->state = STATE_BACK;
         return;
@@ -415,8 +403,6 @@ void TAdSinglePlyChrSelectGC::handle_slot_selection() {
         this->state = STATE_CREATE_CHARACTER_PROMPT;
     }
 }
-
-#pragma pop
 
 void TAdSinglePlyChrSelectGC::handle_menu_selection() {
     if (this->slot_window->get_state() == TAdChrSelASlotGC::STATE_NO_CARD) {

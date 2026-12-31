@@ -524,7 +524,6 @@ void tcp_update_sack_blocks(TcpTcb *tcb) {
 
 #pragma push
 #pragma dont_inline on
-#pragma opt_lifetimes off
 s32 tcp_drop_acked_data(u32 acknowledged, TcpTcb *control) {
     struct SendRingPosition { s32 read_index; } ring;
     TcpSendRequest request;
@@ -539,6 +538,7 @@ s32 tcp_drop_acked_data(u32 acknowledged, TcpTcb *control) {
     NetPacketFragment *copy_fragment;
     u32 available;
     NetPacketFragment *ack_fragment;
+    s16 ack_index;
     s16 length;
 
     ack.handle = control - tcp_protocol_state.tcbs;
@@ -599,7 +599,7 @@ s32 tcp_drop_acked_data(u32 acknowledged, TcpTcb *control) {
             control->snd_head = control->snd_tail;
             control->req.total_bytes -= acknowledged;
             ack_fragment = control->req.fragments;
-            for (fragment_index = 0; (u32)fragment_index < (u32)control->req.fragment_count && acknowledged != 0; ++fragment_index) {
+            for (ack_index = 0; (u32)ack_index < (u32)control->req.fragment_count && acknowledged != 0; ++ack_index) {
                 if (acknowledged >= ack_fragment->length) {
                     acknowledged -= ack_fragment->length;
                     ack_fragment->length = 0;

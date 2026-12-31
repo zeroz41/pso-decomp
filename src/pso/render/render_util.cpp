@@ -1,6 +1,6 @@
-#define RENDER_UTIL_CPP
 #include "pso/render/render_util.h"
-#include "pso/ui/hud/MarkerColor.h"
+#include "pso/render/RenderUtilHelpers.h"
+#include "pso/render/ConstantColorDraw.h"
 #include <dolphin/gx.h>
 #include <ginja/AngleLookup.h>
 #include <ginja/MatrixVector.h>
@@ -79,8 +79,6 @@ void set_tev_swap_channels(u8 r, u8 g, u8 b, u8 a) {
     }
 }
 
-#include "pso/render/RenderUtilHelpers.h"
-
 NJS_ARGB chunk_material_color_half_alpha_f32 = { 0.5f, 0.0f, 0.0f, 0.0f };
 NJS_ARGB debug_color_purple_half_alpha = { 0.5f, 0.5f, 0.0f, 0.5f };
 NJS_ARGB debug_color_green_half_alpha = { 0.5f, 0.0f, 1.0f, 0.0f };
@@ -140,18 +138,8 @@ void init_depth_alpha_state() {
     depth_buffer_settings.z_update = 1;
     depth_buffer_settings.alpha_ref = 0xBF;
     depth_buffer_settings.draw_list_mask = 1;
-    depth_buffer_config_copy.copy(&depth_buffer_settings);
-    saved_depth_alpha_scene_state.copy(&depth_buffer_settings);
-}
-
-void DepthAlphaState::copy(DepthAlphaState *src) {
-    alpha_compare = src->alpha_compare;
-    z_before_tex = src->z_before_tex;
-    z_compare = src->z_compare;
-    z_func = src->z_func;
-    z_update = src->z_update;
-    alpha_ref = src->alpha_ref;
-    draw_list_mask = src->draw_list_mask;
+    depth_buffer_config_copy = depth_buffer_settings;
+    saved_depth_alpha_scene_state = depth_buffer_settings;
 }
 
 void install_depth_alpha_state() {
@@ -162,8 +150,8 @@ void install_depth_alpha_state() {
     depth_buffer_settings.z_update = 1;
     depth_buffer_settings.alpha_ref = 0xBF;
     depth_buffer_settings.draw_list_mask = 1;
-    depth_buffer_config_copy.copy(&depth_buffer_settings);
-    saved_depth_alpha_scene_state.copy(&depth_buffer_settings);
+    depth_buffer_config_copy = depth_buffer_settings;
+    saved_depth_alpha_scene_state = depth_buffer_settings;
     set_chunk_draw_end_callback(restore_saved_depth_alpha_state);
     set_ginja_draw_end_callback(restore_saved_depth_alpha_state);
 }
@@ -178,11 +166,11 @@ void set_draw_list_mask(u32 mask) {
 }
 
 void restore_depth_buffer_settings() {
-    depth_buffer_settings.copy(&saved_depth_alpha_scene_state);
+    depth_buffer_settings = saved_depth_alpha_scene_state;
 }
 
 void save_depth_buffer_settings() {
-    saved_depth_alpha_scene_state.copy(&depth_buffer_settings);
+    saved_depth_alpha_scene_state = depth_buffer_settings;
 }
 
 void restore_alpha_ref() {
@@ -243,7 +231,7 @@ void set_depth_buffer_settings_3() {
 }
 
 void restore_saved_depth_alpha_state(void) {
-    depth_buffer_settings.copy(&saved_depth_alpha_scene_state);
+    depth_buffer_settings = saved_depth_alpha_scene_state;
     GXSetAlphaCompare(depth_buffer_settings.alpha_compare, 0, GX_AOP_AND, GX_ALWAYS, 0);
     GXSetZCompLoc(depth_buffer_settings.z_before_tex);
     GXSetZMode(depth_buffer_settings.z_compare, depth_buffer_settings.z_func, depth_buffer_settings.z_update);
@@ -485,12 +473,10 @@ f32 vec_distance_squared(Vec *a, Vec *b) {
     return __fmadds(dz, dz, __fmadds(dx, dx, (b->y - a->y) * (b->y - a->y)));
 }
 
-// The original pools +1e-5f before -1e-5f although it loads -1e-5f first, which no source
-// order reproduces here; the two constants are read by address and defined at the end of this file.
-extern "C" const f32 near_zero_epsilon;     // 1e-5f
-extern "C" const f32 near_zero_neg_epsilon; // -1e-5f
-
+// 1 when value lies strictly between near_zero_neg_epsilon and near_zero_epsilon (defined at the end of this file).
 s32 is_near_zero(f32 value) {
+    extern const f32 near_zero_epsilon;
+    extern const f32 near_zero_neg_epsilon;
     if (near_zero_neg_epsilon < value && value < near_zero_epsilon) {
         return 1;
     }
@@ -501,7 +487,7 @@ s32 vec_has_nonfinite(Vec *v) {
     return is_float_nonfinite(v->x) || is_float_nonfinite(v->y) || is_float_nonfinite(v->z);
 }
 
-void MarkerColor::begin_constant_color_draw_argb(f32 a, f32 r, f32 g, f32 b) {
+void ConstantColorDraw::begin_constant_color_draw_argb(f32 a, f32 r, f32 g, f32 b) {
     NJS_ARGB draw_color;
     draw_color.a = a;
     draw_color.r = r;
@@ -512,29 +498,29 @@ void MarkerColor::begin_constant_color_draw_argb(f32 a, f32 r, f32 g, f32 b) {
     set_constant_material(&draw_color);
 }
 
-void MarkerColor::begin_constant_color_draw(const NJS_ARGB *draw_color) {
+void ConstantColorDraw::begin_constant_color_draw(const NJS_ARGB *draw_color) {
     set_global_draw_flag_bits(0x810);
     set_chunk_material_override_pair(-1, NJD_FST_UA);
     set_constant_material(draw_color);
 }
 
-void MarkerColor::begin_constant_color_draw_self() {
+void ConstantColorDraw::begin_constant_color_draw_self() {
     set_global_draw_flag_bits(0x810);
     set_chunk_material_override_pair(-1, NJD_FST_UA);
     set_constant_material(&color);
 }
 
-void MarkerColor::restore_model_draw_state() {
+void ConstantColorDraw::restore_model_draw_state() {
     restore_chunk_polygon_masks();
     restore_model_material_color();
     restore_model_render_flags();
 }
 
-void MarkerColor::save_model_draw_state() {
+void ConstantColorDraw::save_model_draw_state() {
     save_model_render_flags();
     save_model_material_color();
     save_chunk_polygon_masks();
 }
 
-__declspec(section ".sdata2") extern const f32 near_zero_epsilon = 1e-05f;
-__declspec(section ".sdata2") extern const f32 near_zero_neg_epsilon = -1e-05f;
+extern const f32 near_zero_epsilon = 1e-05f;
+extern const f32 near_zero_neg_epsilon = -1e-05f;

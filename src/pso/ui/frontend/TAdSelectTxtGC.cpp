@@ -61,7 +61,7 @@ void TAdSelectTxtGC::init_slot_entries(TAdSelectTxtLayout *layout, s32 value) {
     for (i = 0; i < ARRAY_COUNT(entries); i++) {
         entries[i].value = value;
         entries[i].index = i;
-        copy_vec2(entries[i].position, layout->position);
+        entries[i].position = layout->position;
         entries[i].text_id = layout->text_id;
         lines[i] = NULL;
     }

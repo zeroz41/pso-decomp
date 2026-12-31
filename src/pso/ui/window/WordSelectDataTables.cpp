@@ -105,7 +105,7 @@ void push_recent_id(s16 id) {
 // Defined after lookup_word_form_category: its local static table comes first in .data.
 WsRecentState ws_recent_state = { 0 };
 
-__declspec(section ".sdata2") extern const s32 question_form_id_count = 1;
-__declspec(section ".sdata2") extern const s32 conversation_form_id_count = 1;
-__declspec(section ".sdata2") extern const s32 list_all_form_id_count = 1;
-__declspec(section ".sdata2") extern const s32 answer_form_id_count = 4;
+extern const s32 question_form_id_count = 1;
+extern const s32 conversation_form_id_count = 1;
+extern const s32 list_all_form_id_count = 1;
+extern const s32 answer_form_id_count = 4;

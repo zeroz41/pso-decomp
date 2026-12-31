@@ -181,3 +181,7 @@ s32 verify_game_file_integrity(void) {
     game_files_modified_flag = 0;
     return 0;
 }
+
+int game_files_modified() {
+    return game_files_modified_flag;
+}

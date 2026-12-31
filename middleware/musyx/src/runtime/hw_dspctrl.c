@@ -24,10 +24,6 @@ void *dspITDBuffer;
 DSPvoice *dspVoice;
 SND_MESSAGE_CALLBACK salMessageCallback;
 
-
-#pragma push
-#pragma opt_common_subs on
-
 u32 salInitDspCtrl(u8 numVoices, u8 numStudios, u32 defaultStudioDPL2) {
     u32 i;
     u32 j;
@@ -112,15 +108,10 @@ u32 salInitDspCtrl(u8 numVoices, u8 numStudios, u32 defaultStudioDPL2) {
     return 0;
 }
 
-#pragma pop
-
 void salInitHRTFBuffer(void) {
     memset(dspHrtfHistoryBuffer, 0, DSP_HRTF_HISTORY_SIZE);
     DCFlushRangeNoSync(dspHrtfHistoryBuffer, DSP_HRTF_HISTORY_SIZE);
 }
-
-#pragma push
-#pragma opt_common_subs on
 
 void salActivateStudio(u8 studio, u32 isMaster, SND_STUDIO_TYPE type) {
     memset(dspStudio[studio].main[0], 0, 8 * DSP_STUDIO_BUFFER_SIZE);
@@ -146,14 +137,9 @@ void salActivateStudio(u8 studio, u32 isMaster, SND_STUDIO_TYPE type) {
     dspStudio[studio].auxAHandler = dspStudio[studio].auxBHandler = NULL;
 }
 
-#pragma pop
-
 void salDeactivateStudio(u8 i) {
     dspStudio[i].state = 0;
 }
-
-#pragma push
-#pragma opt_common_subs on
 
 u32 salCheckVolErrorAndResetDelta(u16 *dsp_vol, u16 *dsp_delta, u16 *last_vol, u16 targetVol,
                          u16 *resetFlags, u16 resetMask) {
@@ -192,13 +178,6 @@ u32 salCheckVolErrorAndResetDelta(u16 *dsp_vol, u16 *dsp_delta, u16 *last_vol, u
     return 0;
 }
 
-#pragma pop
-
-#pragma push
-#pragma opt_common_subs on
-#pragma dont_inline off
-#pragma inline_depth(4)
-
 static inline void AddDpop(s32 *sum, s16 delta) {
     *sum += (int)delta;
     *sum = (*sum > 0x7fffff) ? 0x7fffff : (*sum < -0x7fffff ? -0x7fffff : *sum);
@@ -235,8 +214,6 @@ void HandleDepopVoice(DSPstudioinfo *stp, DSPvoice *dsp_vptr) {
         }
     }
 }
-
-#pragma pop
 
 void SortVoices(DSPvoice **v, s32 left, s32 right) {
     DSPvoice **pm;
@@ -283,12 +260,6 @@ u16 dspSRCCycles[3][3] = {
     {3300, 3300, 1115},
     {3700, 3700, 1115},
 };
-
-
-#pragma push
-#pragma opt_common_subs on
-#pragma dont_inline off
-#pragma inline_depth(4)
 
 static inline void sal_setup_dspvol(u16 *dsp_delta, u16 *last_vol, u16 vol) {
   *dsp_delta = ((s16)vol - (s16)*last_vol) / 160;
@@ -1227,15 +1198,10 @@ void salBuildCommandList(s16 *dest, u32 nsDelay) {
   DCStoreRangeNoSync(dspCmdCurBase, (uaddr)dspCmdPtr - (uaddr)dspCmdCurBase);
 }
 
-#pragma pop
-
-
 u32 salSynthSendMessage(DSPvoice *dsp_vptr, u32 mesg) {
     return salMessageCallback == NULL ? 0 : salMessageCallback(mesg, dsp_vptr->mesgCallBackUserValue);
 }
 
-#pragma push
-#pragma opt_common_subs on
 void salActivateVoice(DSPvoice *dsp_vptr, u8 studio) {
     if (dsp_vptr->state != 0) {
         salDeactivateVoice(dsp_vptr);
@@ -1251,7 +1217,6 @@ void salActivateVoice(DSPvoice *dsp_vptr, u8 studio) {
     dsp_vptr->state = 1;
     dsp_vptr->studio = studio;
 }
-#pragma pop
 
 void salDeactivateVoice(DSPvoice *dsp_vptr) {
     if (dsp_vptr->state != 0) {
@@ -1267,8 +1232,6 @@ void salDeactivateVoice(DSPvoice *dsp_vptr) {
     }
 }
 
-#pragma push
-#pragma opt_common_subs on
 s32 salAddStudioInput(DSPstudioinfo *stp, SND_STUDIO_INPUT *desc) {
     if (stp->numInputs < 7) {
         stp->in[stp->numInputs].studio = desc->srcStudio;
@@ -1281,7 +1244,6 @@ s32 salAddStudioInput(DSPstudioinfo *stp, SND_STUDIO_INPUT *desc) {
     }
     return 0;
 }
-#pragma pop
 
 s32 salRemoveStudioInput(DSPstudioinfo *stp, SND_STUDIO_INPUT *desc) {
     s32 i;

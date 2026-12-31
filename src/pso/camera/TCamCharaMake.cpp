@@ -98,8 +98,8 @@ void TCamCharaMake::advance_manual() {
         pitch = __fmadds(1092.0f * stick, cos_table_lookup(stick_angle), pitch);
         // Classes that cannot be looked at from below.
         min_pitch = -0x2BBC;
-        if (creation_player_character != NULL && (creation_player_character->classId == CHAR_CLASS_FOMAR ||
-                                                  (creation_player_character->classFlags & CLASS_FLAG_FEMALE))) {
+        if (creation_player_character != NULL && (creation_player_character->char_class == CHAR_CLASS_FOMAR ||
+                                                  (creation_player_character->class_flags & CLASS_FLAG_FEMALE))) {
             min_pitch = 0;
         }
         if (pitch > 0x2BBC) {
@@ -180,11 +180,11 @@ void TCamCharaMake::begin_review() {
     if (creation_player_character != NULL) {
         distance = 0.375f * calc_character_height(creation_player_character);
         review_start_distance = distance;
-        f32 minimum = cam_chara_make_height_bounds_table[creation_player_character->classId].minimum;
-        target.y =
-            10.0f * __fmadds(1.0f - creation_player_character->height,
-                             cam_chara_make_height_bounds_table[creation_player_character->classId].maximum - minimum,
-                             minimum);
+        f32 minimum = cam_chara_make_height_bounds_table[creation_player_character->char_class].minimum;
+        target.y = 10.0f *
+                   __fmadds(1.0f - creation_player_character->proportions.y,
+                            cam_chara_make_height_bounds_table[creation_player_character->char_class].maximum - minimum,
+                            minimum);
         yaw = 0;
         pitch = 0;
         cam_chara_make_mode = CAM_CHARA_MAKE_REVIEW;

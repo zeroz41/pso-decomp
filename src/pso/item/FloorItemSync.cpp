@@ -1,5 +1,5 @@
 #include "pso/network/protocol/ItemDropPacket.h"
-#define TOBJECT_OUT_OF_LINE_HELPERS
+#include "pso/item/FloorItemSyncHelpers.h"
 #include "pso/system/memory.h"
 #include <string.h>
 #include "pso/network/TGameProtocol.h"
@@ -44,6 +44,7 @@
 #include "pso/map/Episode.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
 
 extern "C" {
 FloorItem *floor_item_entry_pool;
@@ -55,63 +56,13 @@ u16 *floor_item_next_sort_keys;
 FlagWord floor_items_synced_flag;
 void set_floor_items_synced_flag(void);
 }
-void bswap_sync_item_state_header(G_SyncItemState_6x6D_Decompressed *header);
 void evict_lowest_key_floor_item(s32 n);
 
 LAYOUT_ASSERT(SyncItemHeaderPlayerIds, offsetof(G_SyncItemState_6x6D_Decompressed, next_item_id_per_player) == 0x20);
 LAYOUT_ASSERT(SyncItemHeaderFloorCounts,
               offsetof(G_SyncItemState_6x6D_Decompressed, floor_item_count_per_floor) == 0x50);
 
-void bswap_sync_item_state_header(G_SyncItemState_6x6D_Decompressed *header) {
-    for (s32 i = 0; i < ARRAY_COUNT(header->next_drop_number_per_floor); ++i) {
-        bswap_16(&header->next_drop_number_per_floor[i]);
-    }
-    for (s32 i = 0; i < CLIENT_SLOT_COUNT; ++i) {
-        bswap_32(&header->next_item_id_per_player[i]);
-    }
-    for (s32 i = 0; i < ARRAY_COUNT(header->floor_item_count_per_floor); ++i) {
-        bswap_32(&header->floor_item_count_per_floor[i]);
-    }
-}
-
-FloorItem *copy_floor_item_entry(FloorItem *dst, FloorItem *src) {
-    *dst = *src;
-    return dst;
-}
-
-void bswap_item(FloorItem *item) {
-    bswap_16(reinterpret_cast<u16 *>(&item->entity_index));
-    bswap_32(reinterpret_cast<u32 *>(&item->x));
-    bswap_32(reinterpret_cast<u32 *>(&item->z));
-    bswap_16(reinterpret_cast<u16 *>(&item->room_id));
-    bswap_16(&item->drop_number);
-    item->item.bswap();
-}
-
-void set_floor_items_synced_flag(void) {
-    floor_items_synced_flag.set(1);
-}
-
-void build_6x63_packet(G_DestroyFloorItem_6x63 *destroy) {
-    destroy->item_id = -1;
-    destroy->header.subcommand = SUBCMD_6x63_DESTROY_FLOOR_ITEM;
-    destroy->header.size = sizeof(G_DestroyFloorItem_6x63) / 4;
-}
-
-void G_DestroyFloorItem_6x63::send() {
-    bswap();
-    send_subcommand(this);
-}
-
-void G_DestroyFloorItem_6x63::bswap() {
-    header.bswap();
-    bswap_32(&item_id);
-    bswap_32(&floor);
-}
-
-int TLobby::get_lobby_flag() {
-    return entity_table_count;
-}
+#include "pso/item/TItemIdCounters.h"
 
 void alloc_objects() {
     floor_item_entry_pool = new FloorItem[3456];
@@ -210,7 +161,7 @@ s32 insert_item_condition(FloorItem *item) {
                 if (floor_item_next_sort_keys[item->floor] != 0xFFFF) {
                     floor_item_next_sort_keys[item->floor]++;
                 }
-                copy_floor_item_entry(&list[lo], item);
+                list[lo] = *item;
                 counts[idx]++;
                 return 1;
             }
@@ -332,13 +283,10 @@ u16 pop_free_entity_id() {
     return NO_ENTITY_ID;
 }
 
-#pragma push
-#pragma opt_propagation off
-
-s32 G_SyncItemState_6x6D_Decompressed::write() {
+s32 write_sync_item_state(void *buffer) {
     s32 i;
     u16 b;
-    G_SyncItemState_6x6D_Decompressed *dst = this;
+    G_SyncItemState_6x6D_Decompressed *dst = (G_SyncItemState_6x6D_Decompressed *)buffer;
     s32 k;
     FloorItem *d;
     s32 j;
@@ -360,18 +308,16 @@ s32 G_SyncItemState_6x6D_Decompressed::write() {
         count = floor_item_counts_by_floor[j];
         p = floor_item_row_table[j];
         for (n = 0; n != count; n++, p++, k++) {
-            copy_floor_item_entry(d, p);
+            *d = *p;
             d->item.encode_for_network();
             bswap_item(d);
             d++;
         }
     }
-    i = k * 36 + 140;
+    k = k * 36 + 140;
     bswap_sync_item_state_header(dst);
-    return i;
+    return k;
 }
-
-#pragma pop
 
 void G_SyncItemState_6x6D_Decompressed::apply() {
     s32 i;
@@ -397,7 +343,7 @@ void G_SyncItemState_6x6D_Decompressed::apply() {
         count = floor_item_counts_by_floor[j];
         p = floor_item_row_table[j];
         for (n = 0; n != count; n++, p++) {
-            copy_floor_item_entry(p, &items[k++]);
+            *p = items[k++];
             bswap_item(p);
             p->item.decode_from_network();
         }
@@ -453,7 +399,7 @@ void handle_6x63_destroy_floor_item(game_subcommand *subcommand) {
 void reset_map(void) {
     s32 i;
     TObjPlayer *p;
-    for (i = 0; i != TLobby::get_lobby_flag(); i++) {
+    for (i = 0; i != get_entity_table_count(); i++) {
         p = TObjPlayer::get_player_data(i);
         if (p != NULL && p->test_collision_body_flags(0, COLLISION_BODY_INTERACT) && p->m_up == tl_05) {
             p->TObject::queue_destruction();

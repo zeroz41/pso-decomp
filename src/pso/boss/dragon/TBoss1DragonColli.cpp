@@ -1,4 +1,3 @@
-#define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/system/task/TObject.h"
 
 #include "pso/player/TObjPlayer.h"
@@ -42,11 +41,6 @@ CollisionBody TBoss1DragonColli_sphere_chain_desc = {
     COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
 };
 
-// Copies one collision body.
-void copy_collision_body(CollisionBody *dst, const CollisionBody *src) {
-    *dst = *src;
-}
-
 TBoss1DragonColli_C::TBoss1DragonColli_C(TObject *parent, s32 count, Vec *pos, f32 scale) : TObjColli(parent) {
     CollisionBody *e;
     s32 i;
@@ -63,7 +57,7 @@ TBoss1DragonColli_C::TBoss1DragonColli_C(TObject *parent, s32 count, Vec *pos, f
     zero = 0.0f;
     z = scale * (this->body_count - 1);
     for (i = 0; i < this->body_count; i++) {
-        copy_collision_body(e, &TBoss1DragonColli_sphere_chain_desc);
+        *e = TBoss1DragonColli_sphere_chain_desc;
         e->offset.x = zero;
         e->offset.y = zero;
         e->offset.z = z;
@@ -139,22 +133,4 @@ TBoss1DragonColli::~TBoss1DragonColli() {
             objects[index] = NULL;
         }
     }
-}
-
-void TBoss1DragonColli::enable_blocking_bodies(Vec *pos, s32 angle) {
-    s32 i;
-    for (i = 0; i < ARRAY_COUNT(this->objects); i++) {
-        this->objects[i]->enable_at(pos, angle);
-    }
-}
-
-void TBoss1DragonColli::disable_blocking_bodies() {
-    s32 i;
-    for (i = 0; i < ARRAY_COUNT(this->objects); i++) {
-        this->objects[i]->disable();
-    }
-}
-
-TBoss1DragonColli_C *TBoss1DragonColli::get_object(s32 index) {
-    return this->objects[index];
 }

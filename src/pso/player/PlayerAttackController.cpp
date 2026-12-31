@@ -38,6 +38,11 @@
 #include "pso/system/vector.h"
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/ui/hud/TMainCursorHelpers.h"
+
+f32 attack_damage_scale_table[PLAYER_ATTACK_KIND_COUNT] = { 0.9f, 1.7f, 0.5f };
+f32 attack_type_accuracy_scales[PLAYER_ATTACK_KIND_COUNT] = { 1.0f, 0.7f, 0.5f };
+f32 attack_combo_accuracy_multipliers[3] = { 1.0f, 1.3f, 1.69f };
 
 void handle_6x64(game_subcommand *) {}
 
@@ -49,8 +54,8 @@ void handle_6x8C(game_subcommand *) {}
 
 void handle_6x54(game_subcommand *) {}
 
-void TObjPlayer::clear_flag_128() {
-    this->clear_state_flags(128);
+void TObjPlayer::clear_charging_flag() {
+    this->clear_state_flags(STATE_FLAG_CHARGING);
 }
 
 void TObjPlayer::set_action_palette_state_mode(u8 mode) {
@@ -151,7 +156,7 @@ void PlayerAttackController::begin(TObjPlayer *player, s32 stage, s32 begun) {
 void PlayerAttackController::register_strike(TObjPlayer *player) {
     flags.set(2);
     recovery_timer = (s32)player->get_attack_recovery_count();
-    player->clear_flag_128();
+    player->clear_charging_flag();
 }
 
 s32 PlayerAttackController::tick_recovery_timer() {

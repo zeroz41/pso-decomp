@@ -12,22 +12,9 @@
 #include "pso/map/FloorArea.h"
 #include "pso/object/base/TObjAction.h"
 #include "pso/system/NinjaTypes.h"
-#include "pso/boss/galgryphon/TObjBoss5Common.h"
-#include "pso/boss/goldragon/TBoss8Dragon.h"
-#include "pso/boss/goldragon/DragonAttackRange.h"
 
 BmlResource *green_door_bml_resource;
 NJS_TEXLIST *green_door_texture_handle;
-
-void break_floor_grass_in_range(TObject *floor_grass, const Vec *pos, const DragonAttackParams *params) {
-    NJS_OBJECT *root = TObjBoss5Common::model_archive->models[7].model;
-    f32 range_squared = calc_sq_offset(params, 15.0f);
-    for (NJS_OBJECT *node = root->child; node != NULL; node = node->sibling) {
-        if (!(node->evalflags & NJD_EVAL_BREAK) && is_within_xz_distance(pos, node, range_squared)) {
-            node->evalflags |= NJD_EVAL_BREAK;
-        }
-    }
-}
 
 NJS_TEXLIST *get_green_door_textures() {
     return green_door_texture_handle;
@@ -63,25 +50,4 @@ void free_green_door_resources() {
         delete green_door_bml_resource;
         green_door_bml_resource = NULL;
     }
-}
-
-NJS_OBJECT *get_green_door_model(s32 index) {
-    if (green_door_bml_resource != NULL) {
-        return get_bml_model(green_door_bml_resource, index);
-    }
-    return NULL;
-}
-
-NJS_TEXLIST *get_green_door_texlist(s32 index) {
-    if (green_door_bml_resource != NULL) {
-        return get_bml_texlist(green_door_bml_resource, index);
-    }
-    return NULL;
-}
-
-NJS_MOTION *get_green_door_motion(s32 index) {
-    if (green_door_bml_resource != NULL) {
-        return get_bml_motion(green_door_bml_resource, index);
-    }
-    return NULL;
 }

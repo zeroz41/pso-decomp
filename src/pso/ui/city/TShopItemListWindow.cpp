@@ -1,4 +1,3 @@
-#define TOBJECT_OUT_OF_LINE_HELPERS
 
 #include "pso/system/SoundEffect.h"
 #include "pso/ui/window/TWindowQuantity.h"
@@ -283,9 +282,8 @@ void TShopItemListWindow::prepare_tool_purchase() {
         confirm_menu->add_text_entry(get_shop_text(SHOP_TEXT_BUY_CANCEL), 6, 1);
         confirm_menu->calc_window_size();
         confirm_menu->align_menu_entry_positions();
-        confirm_menu->set_ready_flag();
-        f32 scale = get_scale();
-        confirm_menu->set_position_xy(get_scale(), scale);
+        confirm_menu->disable_cursor_wrap();
+        confirm_menu->set_position_xy(get_scale(), get_scale());
         purchase_count = 1;
         purchase_step = SHOP_ITEM_LIST_PURCHASE_CONFIRM;
         set_state(SHOP_ITEM_LIST_AMOUNT_CONFIRM);
@@ -306,9 +304,8 @@ void TShopItemListWindow::handle_amount_confirm() {
                 confirm_menu->add_text_entry(get_shop_text(SHOP_TEXT_BUY_CANCEL), 6, 1);
                 confirm_menu->calc_window_size();
                 confirm_menu->align_menu_entry_positions();
-                confirm_menu->set_ready_flag();
-                f32 scale = get_scale();
-                confirm_menu->set_position_xy(get_scale(), scale);
+                confirm_menu->disable_cursor_wrap();
+                confirm_menu->set_position_xy(get_scale(), get_scale());
             }
             purchase_count = quantity_input->get_value();
             quantity_input->close();

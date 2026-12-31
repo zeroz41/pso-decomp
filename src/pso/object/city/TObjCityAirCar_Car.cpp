@@ -7,7 +7,6 @@
 #include "types.h"
 #include "pso/render/StripBufferPair.h"
 #include "pso/system/SoundEffect.h"
-#include "pso/object/city/CityTraffic.h"
 #include "pso/object/city/CityTrafficTables.h"
 #include <ginja/MatrixStack.h>
 #include "pso/system/vector.h"
@@ -37,6 +36,11 @@
 #include "AngleUnits.h"
 #include "ArrayCount.h"
 
+const s32 city_traffic_path_motion_index_table[5] = { 0, 1, 2, 3, 4 };
+const s32 city_aircar_model_indices[5] = { 15, 16, 17, 18, 19 };
+const s32 city_air_car_model_index_table[5] = { 4, 2, 5, 6, 7 };
+const s32 city_traffic_car_chunk_index_table[5] = { 0, 1, 2, 3, 4 };
+
 extern "C" {
 BmlResource *city_air_car_model_resource;
 NJS_TEXLIST *city_air_car_model_handle;
@@ -47,7 +51,7 @@ const char *TObjCityAirCar_Car::class_name = "TObjCityAirCar_Car";
 
 f32 air_car_lane_spacing_table[5];
 f32 air_car_lane_speed_scale_table[5];
-StripBufferPair *air_car_buffer_pair_table[6];
+StripBufferPair *air_car_buffer_pair_table[5];
 
 void measure_traffic_path_lengths(void) {
     Vec prev;
@@ -83,7 +87,7 @@ void measure_traffic_path_lengths(void) {
     }
     city_air_car_model_resource = 0;
     city_air_car_model_handle = 0;
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < ARRAY_COUNT(air_car_buffer_pair_table); i++) {
         air_car_buffer_pair_table[i] = 0;
     }
     city_air_car_model_resource = TObjCitySeasonEventCtrl::get_resource(2);
@@ -98,7 +102,7 @@ void measure_traffic_path_lengths(void) {
 
 void free_buffer_pair_table(void) {
     s32 i;
-    for (i = 4; i >= 0; i--) {
+    for (i = ARRAY_COUNT(air_car_buffer_pair_table) - 1; i >= 0; i--) {
         if (air_car_buffer_pair_table[i] != 0) {
             delete air_car_buffer_pair_table[i];
             air_car_buffer_pair_table[i] = 0;

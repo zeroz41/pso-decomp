@@ -1,6 +1,7 @@
 #include "types.h"
-#include <string.h>
+#include "pso/network/TLobby.h"
 #include "pso/npc/TObjNpcEnemy.h"
+#include <string.h>
 #include <ginja/ChunkModelDraw.h>
 #include "pso/boss/volopt/TBoss3VoloptHiraisin.h"
 #include <ginja/MatrixVector.h>
@@ -14,9 +15,7 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/render/render_util.h"
 #include "pso/system/task/TObject.h"
-#include <ginja/MatrixStack.h>
 #include "pso/enemy/stelth/TObjEneMe3Stelth.h"
-#include "pso/network/TLobby.h"
 #include "pso/npc/TObjNpcBase.h"
 #include "pso/object/TObjControl.h"
 #include "pso/system/task/TMainTask.h"
@@ -26,6 +25,14 @@
 #include <ginja/MatrixTransforms.h>
 #include <ginja/GinjaTextureMatrices.h>
 #include "ArrayCount.h"
+
+void reset_npc_enemy_anims_on_floor_load() {
+    TObjNpcEnemy::reset_all_anim_fields();
+}
+
+void forward_npc_enemy() {
+    TObjNpcEnemy::reset_all_anim_fields();
+}
 
 CollisionBody TObjNpcEnemy::collision_body_parts = { { 0.0f, 7.5f, 0.0f }, 7.0f, 0.0f, 0, 0x30203,
                                                      { 0.0f, 0.0f, 0.0f }, 0.0f };
@@ -284,15 +291,6 @@ void TObjNpcEnemy::register_ginja(s16 id, NJS_OBJECT *model, NJS_TEXLIST *texlis
         entry->animation.mode2_action = 0;
         entry->animation.debug_action_limit = 0;
     }
-}
-
-NpcAnimationBinding &NpcAnimationBinding::operator=(const NpcAnimationBinding &other) {
-    motions = other.motions;
-    actions = other.actions;
-    default_action = other.default_action;
-    mode2_action = other.mode2_action;
-    debug_action_limit = other.debug_action_limit;
-    return *this;
 }
 
 void TObjNpcEnemy::register_animated_ginja(s16 id, NJS_OBJECT *model, NJS_TEXLIST *texlist,

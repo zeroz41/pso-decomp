@@ -15,6 +15,9 @@ enum set_table_capacity {
     ENEMY_STATE_RECORD_COUNT = 2896,
 };
 
+struct FloorObjectSetRow;
+struct QuestChunkHeader;
+
 class TSetManager : public TObject {
 public:
     TSetManager(TObject *parent);
@@ -30,6 +33,14 @@ public:
     void spawn_decorations_in_range();
 
     s32 step; // which of run_task's steps (apply_floor_set_rows, update_decoration_spawning) runs
+public:
+    static s32 load_floor_enemy_group_entries(s32 idx, FloorObjectSetRow *src, u32 size);
+
+public:
+    static s32 clear_enemy_set_row_flags();
+
+public:
+    static s32 clear_object_set_row_flags();
 };
 
 LAYOUT_ASSERT(TSetManagerSize, sizeof(TSetManager) == 0x20);
@@ -61,7 +72,7 @@ struct IsRoomFreeOfActiveEnemiesRow {
 
 s32 link_matching_objects(s16 room, s16 wave);
 s32 find_floor_object_factory(s32 area, s16 *object_type);
-s32 count_quest_enemies_flag8();
+s32 count_finished_quest_enemies();
 s32 spawn_matching_objects(s16 room, s16 wave, TEnemyTaskList *wave_members);
 
 enum challenge_buffer_size {
@@ -123,5 +134,11 @@ extern s32 challenge_event_source_size;
 }
 
 void build_challenge_enemy_set(s32 floor);
+
+u32 item_drop_rng_at_least(u32 min, u32 max);
+
+void init_challenge_enemy_set_buffers(int floor, QuestChunkHeader *chunks);
+
+void free_challenge_event_shuffle();
 
 #endif

@@ -3,7 +3,7 @@
 #include "types.h"
 #include "pso/system/task/TObject.h"
 
-// Created by TLobby::create_tasks outside split screen. TObjEneMe3Stelth, TOTrapAncient02 and TOTrapSeabed01
+// Created by create_area_tasks outside split screen. TObjEneMe3Stelth, TOTrapAncient02 and TOTrapSeabed01
 // queue themselves from their render() through enqueue_in_instance; render() then
 // renders every queued object once and empties the queue (a deferred render list; role inferred).
 class TEffParticleModelListCtrl : public TObject {

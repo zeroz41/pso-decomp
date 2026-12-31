@@ -13,6 +13,7 @@
 #include "pso/network/protocol/subcmd_6x.h"
 #include "pso/network/protocol/SubcommandHandlers.h"
 #include "ArrayCount.h"
+#include "pso/system/scene/TScene.h"
 
 const char *switch_timer_name = "TOSwitchTimer";
 

@@ -63,12 +63,12 @@ void TODoorAncient07::load_resources() {
     texture_lists[1] = LoadPvmFileTls("fs_obj_door07_m_03_g.gvm");
     model_nodes = new NJS_OBJECT[3];
     if (bml_resource != NULL && model_nodes != NULL) {
-        copy_model_node(&model_nodes[0], bml_resource->models[0].model);
+        model_nodes[0] = *bml_resource->models[0].model;
         model_nodes[0].child = NULL;
         model_nodes[0].evalflags |= NJD_EVAL_BREAK;
-        copy_model_node(&model_nodes[1], bml_resource->models[0].model->child);
+        model_nodes[1] = *bml_resource->models[0].model->child;
         model_nodes[1].sibling = NULL;
-        copy_model_node(&model_nodes[2], bml_resource->models[0].model->child->sibling);
+        model_nodes[2] = *bml_resource->models[0].model->child->sibling;
     }
 }
 

@@ -27,8 +27,8 @@ struct TWindowShortCut;
 
 const char *TWindowSubShortCut::class_name = "TWindowSubShortCut";
 
-void TWindowChat::set_flag1e_bit80() {
-    flags |= 0x80;
+void TWindowChat::set_symbol_chat_preview() {
+    flags |= FLAG_SYMBOL_CHAT_PREVIEW;
 }
 
 TWindowSubShortCut::TWindowSubShortCut(TObject *parent, s32 client) : TObject(parent) {
@@ -136,17 +136,17 @@ void TWindowSubShortCut::run_task() {
         }
         if (this->chat_window == NULL) {
             this->chat_window = new TWindowChat(this, &this->chat_submission);
-            this->chat_window->set_keyboard_flag62_bit4();
-            this->chat_window->close_and_clear_flag();
-            this->chat_window->set_flag1e_bit80();
+            this->chat_window->reject_blank_keyboard_text();
+            this->chat_window->start_input();
+            this->chat_window->set_symbol_chat_preview();
         }
         this->state = STATE_CHAT_INPUT;
     case STATE_CHAT_INPUT:
-        if (this->chat_window->is_visible()) {
+        if (this->chat_window->is_input_cancelled()) {
             this->state = STATE_OPEN_SHORTCUT_LIST;
             return;
         }
-        if (this->chat_window->is_mode_bit4()) {
+        if (this->chat_window->has_submission()) {
             this->state = STATE_OPEN_REGISTER_CONFIRM;
             return;
         }
@@ -218,12 +218,12 @@ TWindowMenu *TWindowSubShortCut::open_menu() {
     list = create_titled_window_menu_default(get_window_layout_position(116), 2,
                                              TWindowSubStatusDisp::get_message_10(TEXT_MENU_REGISTER_TITLE));
     list->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_REGISTER), 6, STATE_REGISTER);
-    if (chat_shortcut->kind.value != CHAT_SHORTCUT_KIND_NONE) {
+    if (chat_shortcut->value != CHAT_SHORTCUT_KIND_NONE) {
         list->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_DELETE), 6, STATE_DELETE);
     } else {
         list->add_gray_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_DELETE), 6, STATE_DELETE);
     }
-    list->set_flag70_bit10();
+    list->set_cursor_ignores_main_stick();
     list->update_layout_height(205.0f);
     list->align_menu_entry_positions();
     return list;
@@ -234,7 +234,7 @@ TWindowMessageYesNo *TWindowSubShortCut::open_register_confirm_prompt() {
     dialog->open_yes_no_prompt(TWindowSubStatusDisp::get_message_10(TEXT_MENU_CONFIRM_TITLE),
                                (TWindowSubStatusDisp::get_message_10(TEXT_MENU_SHORTCUT_REGISTER_PROMPT)),
                                get_window_layout_position(117), 205.0f);
-    dialog->set_choice_menu_flag70_bit10();
+    dialog->set_choice_cursor_ignores_main_stick();
     return dialog;
 }
 
@@ -246,6 +246,6 @@ TWindowMessageYesNo *TWindowSubShortCut::open_delete_confirm_prompt() {
                                (TWindowSubStatusDisp::get_message_10(TEXT_MENU_DELETE_PROMPT)),
                                get_window_layout_position(118), 205.0f);
     dialog->set_menu_selected_index(1);
-    dialog->set_choice_menu_flag70_bit10();
+    dialog->set_choice_cursor_ignores_main_stick();
     return dialog;
 }

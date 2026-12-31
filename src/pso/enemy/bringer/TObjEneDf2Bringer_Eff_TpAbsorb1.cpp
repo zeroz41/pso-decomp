@@ -1,13 +1,12 @@
 #include "pso/enemy/AreaAttackContact.h"
 #include <ginja/TrailStrip.h>
 #include "types.h"
-#include "pso/enemy/bringer/BringerEffects.h"
 #include "pso/enemy/bringer/TObjEneDf2Bringer_Eff_Rush.h"
 #include "pso/enemy/AttackTargetHistory.h"
 #include "pso/enemy/bringer/TObjEneDf2Bringer_Eff_TpAbsorb1.h"
 #include "pso/enemy/TObjEneDf2BringerTpDrainPoint.h"
 #include "pso/enemy/TObjEneDf2BringerRing.h"
-#include "pso/boss/derolle/TObjBoss2Tunnel_Snapshot.h"
+#include "pso/system/GameUtil.h"
 #include "pso/map/CsnQuery.h"
 #include <ginja/AngleLookup.h>
 #include "pso/math/FloatRounding.h"
@@ -318,7 +317,7 @@ void TObjEneDf2Bringer_Eff_TpAbsorb1::run_task() {
     }
     attack.kind = bringer_tp_absorb_attack.kind;
     attack.power = power;
-    call_vt13_with_default(&bringer_tp_absorb_hit_params, &attack, attack_history);
+    deliver_direct(&bringer_tp_absorb_hit_params, &attack, attack_history);
     timer--;
     if (hit != 0 || timer < 0) {
         deactivate();

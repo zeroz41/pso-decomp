@@ -79,4 +79,9 @@ LAYOUT_ASSERT(TShopJudgmentItemWindow_size, sizeof(TShopJudgmentItemWindow) == 0
 
 int get_shop_value();
 
+inline void TShopJudgmentItemEntry::set(TItem *item, s32 index) {
+    this->index = index;
+    this->item = item;
+}
+
 #endif

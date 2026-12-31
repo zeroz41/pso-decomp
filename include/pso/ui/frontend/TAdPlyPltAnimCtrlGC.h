@@ -3,11 +3,7 @@
 
 #include "types.h"
 #include "pso/system/task/TObject.h"
-
-// Screen position of the player plates
-struct PlyPltAnimVec2 {
-    f32 x, y;
-};
+#include "pso/system/NinjaTypes.h"
 
 class TAdPlyPltAnimGC;
 
@@ -30,9 +26,9 @@ struct TAdPlyPltAnimCtrlGC : public TObject {
     virtual void render();
     state_id state;
     u32 frame;
-    PlyPltAnimVec2 plate_position;
+    NJS_POINT2 plate_position;
     static void render(void *self);
-    void init(void *a1);
+    void init(const NJS_POINT2 *position);
     virtual void run_task();
     static TAdPlyPltAnimCtrlGC *get_instance(TObject *parent);
     s32 is_plate_animation_running();

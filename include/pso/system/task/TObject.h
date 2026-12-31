@@ -41,7 +41,11 @@ enum object_flags {
 class TObject {
 public:
     const char *m_name;
-    BOOL has_name(const char *name) const;
+
+    BOOL has_name(const char *name) const {
+        return m_name == name;
+    }
+
     u16 m_flags;
     u16 m_id;
     TObject *m_prev;
@@ -50,19 +54,6 @@ public:
     TObject *m_down;
 
 public:
-#ifdef TOBJECT_OUT_OF_LINE_HELPERS
-    void allow_rendering_shadows();
-    void disallow_rendering_shadows();
-    void clear_render_deferred();
-    void set_render_deferred();
-    u32 is_render_deferred();
-    void allow_rendering();
-    void disallow_rendering();
-    void resume_update();
-    void pause_update();
-    void toggle_pause();
-    void queue_destruction();
-#else
     void allow_rendering_shadows() {
         m_flags &= ~DISALLOW_RENDER_SHADOWS;
     }
@@ -105,14 +96,15 @@ public:
         m_flags |= QUEUE_DESTRUCTION;
     }
 
-#endif
+    void suspend_update() {
+        m_flags |= SUSPEND_UPDATE;
+    }
 
     TObject(TObject *parent = NULL);
     virtual ~TObject();
     virtual void run_task();
     virtual void render();
     virtual void render_shadows();
-    void suspend_update();
     void clear_update_suspension();
     int is_update_suspended();
 
@@ -137,15 +129,8 @@ public:
     int defer_render();
 
 public:
+    void destroy_child_recursive(TObject *object);
+    void destroy_matching_children();
 };
-
-#ifdef __MWERKS__
-// TObject's destructor and render_shadows by symbol, for CodeWarrior's hand-built TDialCut vtable and
-// destructor (C++ cannot take a destructor's address or put a member function in a void * table).
-extern "C" {
-void __dt__7TObjectFv(void *object, s16 flags);
-void render_shadows__7TObjectFv();
-}
-#endif
 
 #endif

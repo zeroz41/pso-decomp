@@ -2,7 +2,7 @@
 #define PSO_UI_WINDOW_TWINDOWMENUICONLINE_H
 #include "types.h"
 
-class WindowHeading;
+#include "pso/ui/window/HeadingEntry.h"
 #include "pso/ui/window/TWindowAddition.h"
 #include "pso/network/TradeItemEntry.h"
 
@@ -29,15 +29,15 @@ public:
     void center_list_selection();
     void ensure_status_display(const char *);
     void create_menu_scroll_bar();
-    void move_cursor();
+    void move_cursor_prev();
     void move_cursor_next();
-    void handle_open();
-    void set_flag4();
-    void clear_flag4();
+    void decide();
+    void cancel();
+    void clear_cancelled();
     void disable_input();
     void enable_input();
-    void set_close_flag();
-    void clear_close_flag();
+    void hide_selection_bar();
+    void show_selection_bar();
     void activate();
     void deactivate();
     // Opening the selected entry then plays no decide sound.
@@ -47,8 +47,8 @@ public:
     int is_cancelled();
     void clear_decided();
     void reset_list();
-    void set_flag70_bit10();
-    void start_scroll(f32 height);
+    void set_cursor_ignores_main_stick();
+    void expand_to_height(f32 height);
     // Grows the window to fit the row under the cursor, once.
     void shrink_to_selected_entry();
     void add_status_entry(s8 flags, const char *src, s32 item);
@@ -111,6 +111,21 @@ public:
     void add_status_line(u8 category_icon, TItem *item, s32 slot);
     // Draws "current_items/capacity" on a tab above the list.
     void draw_item_list_capacity(WindowDrawContext *context, s32 current_items, s32 capacity);
+
+    // Bits of state_flags.
+    enum state_flag_id {
+        STATE_FLAG_NO_WRAP = 0x1,         // the cursor stops at the first and the last row
+        STATE_FLAG_DECIDED = 0x2,         // decide: A on a row that can be chosen
+        STATE_FLAG_CANCELLED = 0x4,       // cancel: B
+        STATE_FLAG_CANCEL_DISABLED = 0x8, // B does nothing
+        STATE_FLAG_CURSOR_IGNORES_MAIN_STICK = 0x10,
+        STATE_FLAG_FITTED_TO_SELECTED_ROW =
+            0x20, // shrink_to_selected_entry: only the row under the cursor shows, until expand_to_height
+        STATE_FLAG_INPUT_DISABLED = 0x40,
+        STATE_FLAG_SELECTION_BAR_HIDDEN = 0x80,
+        STATE_FLAG_DECIDE_SOUND_OFF = 0x100,
+    };
+
     u16 state_flags;
     s16 entry_count;
     s16 cursor;
@@ -129,5 +144,36 @@ void set_menu_icon_line_params(const NJS_POINT2 *size, s32 count);
 void set_menu_icon_line_flags(s32 flags);
 TWindowMenuIconLine *create_menu_icon_line(const NJS_POINT2 *position, const NJS_POINT2 *size, u32 count, s16 client);
 void get_shortcut_entry_codes(s32 index, u8 *first, u8 *second, s32 player);
+
+inline void TWindowMenuIconLine::set_cursor_ignores_main_stick() {
+    this->state_flags |= STATE_FLAG_CURSOR_IGNORES_MAIN_STICK;
+}
+
+inline void TWindowMenuIconLine::clear_decided() {
+    this->state_flags &= ~STATE_FLAG_DECIDED;
+    if (this->status_display != NULL) {
+        this->status_display->set_state(HEADING_STATE_ACTIVE);
+    }
+}
+
+inline void TWindowMenuIconLine::disable_decide_sound() {
+    state_flags |= STATE_FLAG_DECIDE_SOUND_OFF;
+}
+
+inline int TWindowMenuIconLine::is_input_disabled() {
+    return (this->state_flags & STATE_FLAG_INPUT_DISABLED) != 0;
+}
+
+inline void TWindowMenuIconLine::clear_cancelled() {
+    state_flags &= ~STATE_FLAG_CANCELLED;
+}
+
+inline void TWindowMenuIconLine::hide_selection_bar() {
+    state_flags |= STATE_FLAG_SELECTION_BAR_HIDDEN;
+}
+
+inline void TWindowMenuIconLine::disable_input() {
+    state_flags |= STATE_FLAG_INPUT_DISABLED;
+}
 
 #endif

@@ -10,7 +10,7 @@
 class TDuelEffectNumber : public TObject {
 public:
     static const char *class_name;
-    TDuelEffectNumber(TObject *parent, f32 *pos, s32 digit);
+    TDuelEffectNumber(TObject *parent, const f32 *pos, s32 digit);
     virtual ~TDuelEffectNumber();
     void draw_digit_quad(QuadSpriteRect *quad, f32 *center, f32 depth, f32 scale, f32 alpha);
     void draw_echo(QuadSpriteRect *quad);

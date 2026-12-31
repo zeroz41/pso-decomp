@@ -10,7 +10,7 @@
 void *mericarol_render_texture_buffer;
 GinjaTextureInput mericarol_render_target;
 NJS_TEXNAME mericarol_render_texture_name;
-__declspec(section ".data") NJS_TEXLIST mericarol_render_texlist[1];
+NJS_TEXLIST mericarol_render_texlist[1];
 
 void create_mericarol_render_texture(void) {
     set_render_rect(&mericarol_render_target, mericarol_render_texture_buffer = ::operator new[](2048), 0x902, 32, 32);

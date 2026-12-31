@@ -1,6 +1,5 @@
 #include "pso/system/memory.h"
 #include "pso/system/ResourceFile.h"
-#define TOBJECT_OUT_OF_LINE_HELPERS
 #include "types.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
@@ -30,6 +29,9 @@
 #include "AngleUnits.h"
 #include "ArrayCount.h"
 #include "fused.h"
+#include "pso/system/scene/OfflineGameScene.h"
+
+static const f32 fog_range_adjust_max_width = 640.0f;
 
 extern "C" {
 static const char fog_entry_file_name[] = "fogentry.dat";
@@ -40,7 +42,6 @@ const char *TFogCtrl_EOR_name = "TFogCtrl_EOR";
 
 extern "C" {
 extern const f32 fog_ctrl_zero = 0.0f;
-extern const f32 fog_range_adjust_max_width;
 #define FOG_ZERO (*(const f32 *)&fog_ctrl_zero)
 }
 
@@ -71,7 +72,7 @@ void init_scene_fog_system(void) {
     fog_default_entry.waves[6] = fog_range_adjust_max_width;
     fog_entry_array = new FogEntry[128];
     for (i = 0; i < 128; i++) {
-        copy_fog_entry(&fog_entry_array[i], &fog_default_entry);
+        fog_entry_array[i] = fog_default_entry;
     }
     read_disc_file(fog_entry_file_name, fog_entry_array);
     for (i = 0; i < ARRAY_COUNT(TFogCtrl::fog_instance_table); i++) {
@@ -155,7 +156,7 @@ TFogCtrl::TFogCtrl(TObject *parent, s32 index) : TObject(parent) {
     zero = FOG_ZERO;
     for (i = 0; i < ARRAY_COUNT(slot_storage); i++) {
         slot_storage[i].entry = 0;
-        copy_fog_entry(&slot_storage[i].params, &fog_default_entry);
+        slot_storage[i].params = fog_default_entry;
         slot_storage[i].scroll = zero;
         slots[i] = &slot_storage[i];
     }
@@ -277,7 +278,7 @@ void TFogCtrl::load_entry_into_slot(s32 i, s32 entry) {
     s32 k;
     FogSlot *f = slots[i];
     f->entry = entry;
-    copy_fog_entry(&f->params, get_entry(entry));
+    f->params = *get_entry(entry);
     f->scroll = FOG_ZERO;
     for (k = 0; k < ARRAY_COUNT(f->pad_48); k++) {
         f->pad_48[k] = 0;
@@ -434,7 +435,7 @@ void TFogCtrl::apply_fog_entry() {
     end_effect_render();
 }
 
-void TFogCtrl::clear_active_flag() {
+void TFogCtrl::apply_dirty_entry() {
     s32 dirty_flags;
 
     if (!is_split_screen()) {
@@ -454,7 +455,7 @@ void TFogCtrl::update_all() {
     if (!is_split_screen()) {
         for (i = 0; i != ARRAY_COUNT(fog_instance_table); i++) {
             if (fog_instance_table[i] != NULL) {
-                fog_instance_table[i]->clear_active_flag();
+                fog_instance_table[i]->apply_dirty_entry();
             }
         }
     }
@@ -465,7 +466,7 @@ void TFogCtrl::clear_split_screen_fog() {
     if (is_split_screen() == 1) {
         fog = fog_instance_table[TCameraCtrl::get_nth_view_player_id(TCameraCtrl::get_camera_mode())];
         if (fog != NULL) {
-            fog->clear_active_flag();
+            fog->apply_dirty_entry();
         }
     }
 }
@@ -474,9 +475,10 @@ FogEntry *TFogCtrl::get_entry(int a0) {
     return &fog_entry_array[a0];
 }
 
-FogEntry *copy_fog_entry(FogEntry *dst, FogEntry *src) {
-    *dst = *src;
-    return dst;
+// Dead-stripped: only the FogEntry copy the compiler made for it survives, here between get_entry and
+// get_current_entry. No function left in the game copies an entry before this point of the file.
+void TFogCtrl::set_entry(int index, FogEntry *entry) {
+    fog_entry_array[index] = *entry;
 }
 
 s32 TFogCtrl::get_current_entry() {
@@ -572,9 +574,4 @@ s32 TQuestVmDownLoadServer::poll_serial_access() {
 
 s32 TQuestVmDownLoadServer::get_serial_access() {
     return TAdEnterSerialAccessGC::parse_serial_value();
-}
-
-extern "C" {
-// The fog range-adjust width limit on a full screen (a split-screen view clamps to 320).
-const f32 fog_range_adjust_max_width = 640.0f;
 }

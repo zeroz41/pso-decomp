@@ -30,8 +30,8 @@ WindowDescriptor word_select_string_descriptor = {
 
 TWindowDD_WS_String *TWindowDD_WS_String::create(f32 width, NJS_POINT2 *pos, NJS_POINT2 *size, const char *str,
                                                  s32 style) {
-    word_select_string_descriptor.size[0] = width;
-    word_select_string_descriptor.size[1] = window_dd_row_height;
+    word_select_string_descriptor.size.x = width;
+    word_select_string_descriptor.size.y = window_dd_row_height;
     return new TWindowDD_WS_String(pos, size, str, style);
 }
 
@@ -39,8 +39,8 @@ TWindowDD_WS_String::TWindowDD_WS_String(NJS_POINT2 *pos, NJS_POINT2 *size, cons
     : TWindowBase(&word_select_string_descriptor, 4, pos) {
     TWindowItemString *entry;
     m_name = class_name;
-    copy_vec2(start_position, pos);
-    copy_vec2(end_position, size);
+    start_position = *pos;
+    end_position = *size;
     text_style = style;
     entry = (TWindowItemString *)get_array_entry(0);
     if (entry != NULL) {
@@ -69,23 +69,23 @@ void TWindowDD_WS_String::fit_width_to_text() {
     TWindowItemString *entry = (TWindowItemString *)get_array_entry(0);
     if (entry != NULL) {
         measure_message_text_width_default(entry);
-        target_size[0] = __fmadds(2.0f, window_dd_frame_margin, entry->width);
+        target_size.x = __fmadds(2.0f, window_dd_frame_margin, entry->width);
     }
 }
 
 void TWindowDD_WS_String::update_position(s32 ticks) {
-    copy_vec2(target_position, end_position);
+    target_position = end_position;
     tween_ticks = ticks;
-    if (end_position[0] < 0.0f) {
-        target_position[0] -= target_size[0];
+    if (end_position.x < 0.0f) {
+        target_position.x -= target_size.x;
     }
-    if (end_position[1] < 0.0f) {
-        target_position[1] -= target_size[1];
+    if (end_position.y < 0.0f) {
+        target_position.y -= target_size.y;
     }
 }
 
 void TWindowDD_WS_String::move_to_start(s32 ticks) {
-    copy_vec2(target_position, start_position);
+    target_position = start_position;
     tween_ticks = ticks;
 }
 
@@ -108,7 +108,7 @@ void TWindowDD_WS_String::render() {
     context = draw_default_entry();
     calc_inner_rect(context);
     draw_entry_if_visible(context);
-    y = context->inner_y;
-    context->inner_y += 1.0f;
+    y = context->inner_position.y;
+    context->inner_position.y += 1.0f;
     draw_visible_window_entries(this, &entry_list, context);
 }

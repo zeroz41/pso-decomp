@@ -3,7 +3,7 @@
 
 #include "types.h"
 
-// The ARAM block TAdWarningBaseGC::init_heap reserves for the downloaded .gba file.
+// The ARAM block TJoyBootCache::init_heap reserves for the downloaded .gba file.
 extern u32 ad_warning_aram_base;
 extern s32 warning_aram_load_done_flag;
 extern int lobby_count_value;

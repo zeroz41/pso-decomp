@@ -4,7 +4,7 @@
 #include <stddef.h>
 #include "pso/system/task/TObject.h"
 
-struct CharacterAppearanceFields;
+struct disp_data_part2;
 struct CharacterClassAppearance;
 struct NJS_TEXLIST;
 struct NJS_OBJECT;
@@ -12,7 +12,7 @@ struct TObjPlayer;
 class TChCrLoadAfs;
 
 struct CharacterPreviewLoadArgs {
-    CharacterAppearanceFields *appearance;
+    disp_data_part2 *appearance;
     s32 *completion_flags;
     s32 load_slot;
     NJS_OBJECT **body_model;
@@ -20,8 +20,6 @@ struct CharacterPreviewLoadArgs {
     NJS_TEXLIST *body_textures;
     NJS_TEXLIST *other_textures;
     NJS_TEXLIST *head_textures;
-
-    void copy_from(const CharacterPreviewLoadArgs *source);
 };
 
 LAYOUT_ASSERT(CharacterPreviewLoadArgs_size, sizeof(CharacterPreviewLoadArgs) == 0x20);

@@ -48,7 +48,7 @@ BmlResourceDescriptor boss7_common_resource_descriptor = { "bm_obj_boss7_common.
 u32 boss7_dermt_slot_table[7];
 BmlResource *TObjBoss7Common::model_archive;
 NJS_TEXLIST *TObjBoss7Common::texture_list;
-__declspec(section ".sdata2") const f32 boss7_tunnel_max_scroll_speed = 9.259259f;
+const f32 boss7_tunnel_max_scroll_speed = 9.259259f;
 
 void TObjBoss7Common::load_resources() {
     BmlResource *resource = new BmlResource(5, &boss7_common_resource_descriptor, 0, 0, NULL);

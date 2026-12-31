@@ -9,73 +9,11 @@
 #include "ArrayCount.h"
 #include "pso/system/TextGroup.h"
 
-s32 TWindowSubSymbolChatFaceType::get_face_index() {
-    return (s8)cursor_col + (s8)cursor_row * 2;
-}
-
-s32 TWindowSubSymbolChatFaceType::is_cancelled() {
-    return result_flags & 2;
-}
-
-s32 TWindowSubSymbolChatFaceType::is_open() {
-    return this->result_flags & 1;
-}
-
-s32 TWindowSubSymbolChatParts::is_cancelled() {
-    return result_flags & 2;
-}
-
-s32 TWindowSubSymbolChatParts::is_confirmed() {
-    return this->result_flags & 1;
-}
-
-void TWindowSubSymbolChatHelp::set_flag60_bit2() {
-    feature_flags |= 2;
-}
-
-void TWindowSubSymbolChatHelp::set_flag60_bit1() {
-    feature_flags |= 1;
-}
-
-void TWindowSubSymbolChatHelp::clear_help_feature_flag1() {
-    feature_flags &= ~1;
-}
-
-void TWindowSubSymbolChatHelp::set_flip_targets(s32 *flip_u_flag, s32 *flip_v_flag) {
-    flip_u = flip_u_flag;
-    flip_v = flip_v_flag;
-    feature_flags |= 4;
-}
-
-void TWindowSubSymbolChatHelp::clear_flag60_bit4() {
-    feature_flags &= ~4;
-}
-
-void TWindowSubSymbolChatHelp::clear_flag60_bit2() {
-    feature_flags &= ~2;
-}
-
-s32 TWindowSubSymbolChatPartsSet::is_cancelled() {
-    return result_flags & 2;
-}
-
-s32 TWindowSubSymbolChatPartsSet::is_active() {
-    return this->result_flags & 1;
-}
-
-s32 TWindowSubSymbolChatPartsSet::get_cursor_x() {
-    return cursor_x;
-}
-
-s32 TWindowSubSymbolChatPartsSet::get_cursor_pos() {
-    return cursor_y;
-}
-
-void SymbolChatPreset::clear_flag_bit2() {
+void SymbolChatPreset::clear_being_edited() {
     flags &= ~0x2;
 }
 
-void SymbolChatPreset::set_flag_bit2() {
+void SymbolChatPreset::set_being_edited() {
     flags |= 2;
 }
 
@@ -118,7 +56,7 @@ void SymbolChatPreset::set_flag_bit2() {
 
 const char *TWindowSubSymbolChat::class_name = "TWindowSubSymbolChat";
 static const NJS_POINT2 symbol_chat_window_size = { 203.0f, 78.0f };
-__declspec(section ".data") f32 symbol_chat_check_box_size[2] = { 193.0f, 128.0f };
+f32 symbol_chat_check_box_size[2] = { 193.0f, 128.0f };
 
 void *TWindowSubSymbolChat::instance;
 s8 symbol_chat_color;
@@ -131,7 +69,7 @@ SymbolChatPreset *SymbolChatPreset::commit(const SymbolChatPreset *src) {
     return this;
 }
 
-void SymbolChatPreset::set_flag_bit1() {
+void SymbolChatPreset::set_initialized() {
     flags |= 1;
 }
 
@@ -192,7 +130,7 @@ TWindowSubSymbolChat::~TWindowSubSymbolChat() {
     }
     if (option_window != NULL) {
         if (has_window_task_root() && (selected_value == SYMBOL_CHAT_CAPTURE_OPTION)) {
-            selected_preset->set_flag_bit9(option_window->update_selected_item());
+            selected_preset->set_capture_allowed(option_window->update_selected_item());
         }
         option_window->close();
         option_window = NULL;
@@ -234,7 +172,7 @@ TWindowSubSymbolChat::~TWindowSubSymbolChat() {
         symbol_window = NULL;
     }
     if (selected_preset != NULL) {
-        selected_preset->clear_flag_bit2();
+        selected_preset->clear_being_edited();
         selected_preset = NULL;
     }
     if (close_callback != NULL) {
@@ -251,7 +189,7 @@ void TWindowSubSymbolChat::run_task() {
     case SYMBOL_CHAT_INIT:
     case SYMBOL_CHAT_OPEN_PRESET_LIST:
         if (this->selected_preset != NULL) {
-            selected_preset->clear_flag_bit2();
+            selected_preset->clear_being_edited();
             this->selected_preset = NULL;
         }
         if (this->confirm_window != NULL) {
@@ -280,7 +218,7 @@ void TWindowSubSymbolChat::run_task() {
             update_symbol_chat_result(this->selected_list_index);
             this->selected_preset = get_instance();
             this->selected_preset->update_selected_symbol();
-            selected_preset->set_flag_bit2();
+            selected_preset->set_being_edited();
             this->symbol_window->update_visibility();
             this->selected_value = SYMBOL_CHAT_PRESET_SELECTED;
             return;
@@ -329,7 +267,7 @@ void TWindowSubSymbolChat::run_task() {
             this->symbol_window->set_selection(selected_preset);
         }
         window = (u8 *)this->symbol_window;
-        copy_vec2(this->symbol_window->target_position, get_window_layout_position(123));
+        this->symbol_window->target_position = *get_window_layout_position(123);
         this->symbol_window->tween_ticks = 6;
         if (this->main_menu == NULL) {
             this->main_menu = open_main_menu();
@@ -381,7 +319,7 @@ void TWindowSubSymbolChat::run_task() {
         if (this->help_window == NULL) {
             this->help_window = new TWindowSubSymbolChatHelp(&symbol_chat_color, &symbol_chat_mirror_mode);
         }
-        help_window->set_flag60_bit2();
+        help_window->enable_color_change();
         this->selected_value = SYMBOL_CHAT_FACE_TYPE_CHANGE;
     case SYMBOL_CHAT_FACE_TYPE_CHANGE:
         if (this->face_type_window->is_cancelled()) {
@@ -440,9 +378,9 @@ void TWindowSubSymbolChat::run_task() {
             this->help_window = new TWindowSubSymbolChatHelp(&symbol_chat_color, &symbol_chat_mirror_mode);
         }
         if (count_instance_empty_slots() > 1) {
-            help_window->set_flag60_bit1();
+            help_window->enable_add_part();
         } else {
-            help_window->clear_help_feature_flag1();
+            help_window->disable_add_part();
         }
         help_window->set_flip_targets(&symbol_chat_flip_u, &symbol_chat_flip_v);
         this->selected_value = SYMBOL_CHAT_FACE_PARTS_LIST;
@@ -498,7 +436,7 @@ void TWindowSubSymbolChat::run_task() {
         if (this->help_window == NULL) {
             this->help_window = new TWindowSubSymbolChatHelp(&symbol_chat_color, &symbol_chat_mirror_mode);
         }
-        help_window->set_flag60_bit2();
+        help_window->enable_color_change();
         help_window->set_flip_targets(&symbol_chat_flip_u, &symbol_chat_flip_v);
         this->selected_value = SYMBOL_CHAT_OBJECT_PARTS_LIST;
     case SYMBOL_CHAT_OBJECT_PARTS_LIST:
@@ -575,9 +513,9 @@ void TWindowSubSymbolChat::run_task() {
         if (this->help_window == NULL) {
             this->help_window = new TWindowSubSymbolChatHelp(&symbol_chat_color, &symbol_chat_mirror_mode);
         }
-        help_window->clear_flag60_bit4();
-        help_window->clear_flag60_bit2();
-        help_window->clear_help_feature_flag1();
+        help_window->disable_flip();
+        help_window->disable_color_change();
+        help_window->disable_add_part();
         this->selected_value = SYMBOL_CHAT_PARTS_EDIT_LIST;
     case SYMBOL_CHAT_PARTS_EDIT_LIST:
     case SYMBOL_CHAT_DELETE_PARTS_LIST_UNUSED:
@@ -600,9 +538,9 @@ void TWindowSubSymbolChat::run_task() {
             this->parts_set = this->create_parts_set();
         }
         if (parts_set->start_part_move(&symbol_chat_color, &symbol_chat_mirror_mode) != 0) {
-            help_window->set_flag60_bit2();
+            help_window->enable_color_change();
         } else if (count_instance_empty_slots() > 0) {
-            help_window->set_flag60_bit1();
+            help_window->enable_add_part();
         }
         help_window->set_flip_targets(&symbol_chat_flip_u, &symbol_chat_flip_v);
         this->selected_value = SYMBOL_CHAT_MOVE_PARTS_PLACE;
@@ -622,7 +560,7 @@ void TWindowSubSymbolChat::run_task() {
         this->selected_value = SYMBOL_CHAT_DELETE_ALL_PARTS_APPLY;
     case SYMBOL_CHAT_DELETE_ALL_PARTS_APPLY:
         this->selected_preset->clear_entries();
-        selected_preset->set_flag_bit2();
+        selected_preset->set_being_edited();
         this->symbol_window->update_visibility();
         this->selected_value = SYMBOL_CHAT_OPEN_MAIN_MENU;
         return;
@@ -658,8 +596,8 @@ void TWindowSubSymbolChat::run_task() {
         this->selected_value = SYMBOL_CHAT_USE_CAPTURE_APPLY;
     case SYMBOL_CHAT_USE_CAPTURE_APPLY:
         this->selected_preset->commit(get_symbol_chat_receive_buffer());
-        this->selected_preset->set_flag_bit1();
-        selected_preset->set_flag_bit2();
+        this->selected_preset->set_initialized();
+        selected_preset->set_being_edited();
         this->selected_preset->set_entry_name(TWindowSubStatusDisp::get_message_10(TEXT_MENU_CAPTURED_SYMBOL_NAME));
         this->symbol_window->update_visibility();
         this->selected_value = SYMBOL_CHAT_OPEN_MAIN_MENU;
@@ -712,7 +650,7 @@ void TWindowSubSymbolChat::run_task() {
         this->selected_value = SYMBOL_CHAT_CAPTURE_OPTION;
     case SYMBOL_CHAT_CAPTURE_OPTION:
         if (this->option_window->is_cancelled()) {
-            this->selected_preset->set_flag_bit9(this->option_window->update_selected_item());
+            this->selected_preset->set_capture_allowed(this->option_window->update_selected_item());
             this->selected_value = SYMBOL_CHAT_OPEN_MAIN_MENU;
             return;
         }
@@ -769,7 +707,7 @@ TWindowMenu *TWindowSubSymbolChat::create_symbol_list_card() {
             card->add_text_entry(data, 0x46, i);
         }
     }
-    card->set_flag70_bit10();
+    card->set_cursor_ignores_main_stick();
     card->set_scroll_target(220.0f, 188.0f);
     card->align_menu_entry_positions();
     card->set_selected_index(selected_list_index);
@@ -793,7 +731,7 @@ TWindowMenu *TWindowSubSymbolChat::open_main_menu() {
     menu->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_CAPTURE), 6, SYMBOL_CHAT_OPEN_CAPTURE_OPTION);
     menu->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_REGISTER_SYMBOLS), 6,
                          SYMBOL_CHAT_OPEN_NAME_KEYBOARD);
-    menu->set_flag70_bit10();
+    menu->set_cursor_ignores_main_stick();
     menu->update_layout_height(193.0f);
     menu->align_menu_entry_positions();
     return menu;
@@ -817,7 +755,7 @@ TWindowMenu *TWindowSubSymbolChat::open_edit_menu() {
         list->add_gray_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_CAPTURED_SYMBOL_NAME), 6,
                                   SYMBOL_CHAT_USE_CAPTURE);
     }
-    list->set_flag70_bit10();
+    list->set_cursor_ignores_main_stick();
     list->set_scroll_target(193.0f, 128.0f);
     list->align_menu_entry_positions();
     return list;
@@ -842,7 +780,7 @@ void TWindowSubSymbolChat::open_menu(TWindowMenu *menu) {
     }
     list->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_OBJECT_PARTS), 6,
                          SYMBOL_CHAT_OPEN_OBJECT_PARTS_LIST);
-    list->set_flag70_bit10();
+    list->set_cursor_ignores_main_stick();
     list->set_scroll_target(193.0f, 127.0f);
     list->align_menu_entry_positions();
 }
@@ -879,7 +817,7 @@ TWindowMenu *TWindowSubSymbolChat::create_parts_edit_menu() {
         list->add_gray_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_DELETE_ALL), 6,
                                   SYMBOL_CHAT_DELETE_ALL_PARTS);
     }
-    list->set_flag70_bit10();
+    list->set_cursor_ignores_main_stick();
     list->set_scroll_target(193.0f, 128.0f);
     list->align_menu_entry_positions();
     return list;
@@ -899,7 +837,7 @@ TWindowMenu *TWindowSubSymbolChat::create_menu() {
     menu->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_SE_DOUBT), 0x26, 6);
     menu->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_SE_HELP), 0x26, 7);
     menu->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_SE_WHISTLE), 0x26, 8);
-    menu->set_flag70_bit10();
+    menu->set_cursor_ignores_main_stick();
     menu->set_scroll_target(193.0f, 128.0f);
     menu->align_menu_entry_positions();
     return menu;
@@ -910,7 +848,7 @@ TWindowMessageYesNo *TWindowSubSymbolChat::open_confirm_prompt() {
     r->open_yes_no_prompt(TWindowSubStatusDisp::get_message_10(TEXT_MENU_CONFIRM_TITLE),
                           TWindowSubStatusDisp::get_message_10(TEXT_MENU_SOUND_EFFECT_OK_PROMPT),
                           get_window_layout_position(122), 178.0f);
-    r->set_choice_menu_flag70_bit10();
+    r->set_choice_cursor_ignores_main_stick();
     return r;
 }
 
@@ -922,12 +860,12 @@ TWindowCheckBox *TWindowSubSymbolChat::create_confirm_window() {
     check_box_window->ensure_status_display(TWindowSubStatusDisp::get_message_10(TEXT_MENU_CAPTURE));
     check_box_window->add_menu_item(TWindowSubStatusDisp::get_message_10(TEXT_MENU_CAPTURE_TRUE), 1);
     check_box_window->add_menu_item(TWindowSubStatusDisp::get_message_10(TEXT_MENU_CAPTURE_FALSE), 0);
-    if (is_preset_flag_bit9_set(selected_preset)) {
+    if (is_preset_capture_allowed(selected_preset)) {
         check_box_window->set_selected_index(0);
     } else {
         check_box_window->set_selected_index(1);
     }
-    check_box_window->set_flag70_bit10();
+    check_box_window->set_cursor_ignores_main_stick();
     return check_box_window;
 }
 
@@ -935,11 +873,11 @@ TKeyBoardControl *TWindowSubSymbolChat::create_keyboard_control() {
     TKeyBoardControl *keyboard;
 
     keyboard = new TKeyBoardControl(this, 144, 1, 4, local_client_id);
-    keyboard->set_composer_flag62_bit4();
+    keyboard->reject_blank_composer_text();
     keyboard->set_text(this->selected_preset->get_name());
     keyboard->set_sub_position(get_window_layout_position(187));
-    keyboard->set_flag62_bit2();
-    keyboard->set_soft_flag60_bit1();
+    keyboard->show_window_frame();
+    keyboard->set_soft_cursor_ignores_main_stick();
     return keyboard;
 }
 
@@ -1029,7 +967,7 @@ void TWindowSubSymbolChat::update_sub_window() {
         if (window_base != NULL) {
             window_base->close();
             this->second_symbol_window = NULL;
-            copy_vec2(this->symbol_window->target_position, get_window_layout_position(123));
+            this->symbol_window->target_position = *get_window_layout_position(123);
             this->symbol_window->tween_ticks = 6;
         }
     } else {
@@ -1037,7 +975,7 @@ void TWindowSubSymbolChat::update_sub_window() {
             this->second_symbol_window = this->create_chat_symbol_window(0);
             this->second_symbol_window->set_selection(get_symbol_chat_receive_buffer());
             this->second_symbol_window->always_visible = 1;
-            copy_vec2(this->symbol_window->target_position, get_window_layout_position(124));
+            this->symbol_window->target_position = *get_window_layout_position(124);
             this->symbol_window->tween_ticks = 6;
         }
         this->second_symbol_window->update_visibility();

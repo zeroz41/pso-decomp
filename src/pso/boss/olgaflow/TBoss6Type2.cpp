@@ -68,6 +68,7 @@
 #include "ArrayCount.h"
 #include "pso/enemy/EnemyRtIndex.h"
 #include "pso/object/base/AttackKind.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 const char *TBoss6Type2::name = "TBoss6Type2";
 // Inferred name: distance checks (> 390), sound sources and the start position all use it.
@@ -168,19 +169,9 @@ extern const s32 boss6_type2_hit_effect_node_table[] = { 4, 9, 11, 0 };
 
 struct MotionIndexBlock;
 
-// The body runs one motion track (trk[], TBoss6Type2Motion::motion[]); track 0 follows
-// the motion table rows. The code loads both from .sdata2, and CW puts them inside the
-// literal pool at their first user, so they are file constants read through references.
+// The body runs one motion track, TBoss6Type2Motion::motion[0]; it follows the motion table rows.
 static const s32 motion_track_count = 1;
 static const s32 main_motion_track = 0;
-}
-
-inline const s32 &get_motion_track_count() {
-    return motion_track_count;
-}
-
-inline const s32 &get_main_motion_track() {
-    return main_motion_track;
 }
 
 void TBoss6Type2::clear_harmful_statuses() {}
@@ -199,10 +190,6 @@ void TBoss6Type2::apply_poison_status() {}
 
 TBoss6Type2 *TBoss6Type2::create(Boss6BodySpawnParams *params) {
     return new TBoss6Type2(new TObjControl(tl_04), params);
-}
-
-void copy_move_target(Boss6Type2MoveTarget *dest, Boss6Type2MoveTarget *src) {
-    *dest = *src;
 }
 
 TBoss6Type2::TBoss6Type2(TObject *parent, Boss6BodySpawnParams *params) : TObjEnemy(parent) {
@@ -254,7 +241,7 @@ TBoss6Type2::TBoss6Type2(TObject *parent, Boss6BodySpawnParams *params) : TObjEn
     trail_effect = TBoss6Zanzo::create(this, 7, 15);
     random_factor = 0;
     next_motion = ACTION_IAI_F;
-    copy_move_target(&move_target, const_cast<Boss6Type2MoveTarget *>(&boss6_type2_zero_vec));
+    move_target = boss6_type2_zero_vec;
     move_target.heading = rotation.y;
     VecCopy(&move_target.position, &position);
     action_flags = 0;
@@ -320,7 +307,7 @@ TBoss6Type2::~TBoss6Type2() {
 void TBoss6Type2::build_state_packet(OlgaFlowType2ActionMsg *message) {
     u16 first;
     u16 second;
-    message->header.client_id = entity_id;
+    message->entity_id = entity_id;
     message->random_factor = static_cast<u8>(127.0f * ((1.0f / 32768.0f) * static_cast<f32>(rand())));
     message->next_motion = choose_random_motion();
     message->target_mode = static_cast<s8>(target_mode);
@@ -508,7 +495,7 @@ void handle_6xA5_olga_flow_boss_actions(game_subcommand *subcommand) {
     TBoss6Type2 *boss;
     s32 state;
     packet->swap_entity_id();
-    boss = (TBoss6Type2 *)get_enemy_entity(packet->header.client_id);
+    boss = (TBoss6Type2 *)get_enemy_entity(packet->entity_id);
     if (boss == NULL) {
         return;
     }
@@ -761,22 +748,13 @@ void TBoss6Type2::set_action_state(s32 action) {
     }
 }
 
-MotionIndexBlock *TBoss6Type2::copy_block(MotionIndexBlock *d, const MotionIndexBlock *s) {
-    *d = *s;
-    return d;
-}
-
-void TBoss6Type2MotionTrack::copy_from(TBoss6Type2MotionTrack *src) {
-    *this = *src;
-}
-
 void TBoss6Type2::init_motion_entries() {
     s32 i;
-    copy_block(&motion_state, &boss6_type2_zero_motion_block);
-    for (i = 0; i < get_motion_track_count(); i++) {
+    motion_state = boss6_type2_zero_motion_block;
+    for (i = 0; i < *(const s32 *)&motion_track_count; i++) {
         TBoss6Type2MotionTrack *e = &motion_state.motion_tracks[i];
         NJS_MOTION *motion;
-        e->copy_from((TBoss6Type2MotionTrack *)&boss6_type2_motion_entry_transform);
+        *e = boss6_type2_motion_entry_transform;
         motion = get_bml_motion(archive, motion_table[0].motion[i]);
         e->prev_motion = motion;
         e->motion = motion;
@@ -790,8 +768,9 @@ void TBoss6Type2::update_motion_tracks() {
     f32 n;
     f32 lim;
 
-    for (i = 0; i < get_motion_track_count(); i++) {
-        if (i != get_main_motion_track()) {
+    for (i = 0; i < *(const s32 *)&motion_track_count; i++) {
+        const s32 &main = main_motion_track;
+        if (i != main) {
             e = &motion_state.motion_tracks[i];
             n = (f32)e->motion->nbFrame;
             e->frame += e->speed;
@@ -805,7 +784,8 @@ void TBoss6Type2::update_motion_tracks() {
             }
         }
     }
-    e = &motion_state.motion_tracks[get_main_motion_track()];
+    const s32 &main = main_motion_track;
+    e = &motion_state.motion_tracks[main];
     n = (f32)e->motion->nbFrame;
     e->frame += e->speed;
     switch (motion_state.motion_mode) {
@@ -838,7 +818,8 @@ void TBoss6Type2::change_motion(s32 motion) {
         motion_state.motion_index = motion;
         ent = &TBoss6Type2::motion_table[motion];
         motion_state.motion_mode = ent->mode;
-        for (i = 0; i < get_motion_track_count(); i++) {
+        const s32 &count = motion_track_count;
+        for (i = 0; i < count; i++) {
             TBoss6Type2MotionTrack *e = &motion_state.motion_tracks[i];
             NJS_MOTION *next = get_bml_motion(archive, ent->motion[i]);
             e->blend = e->blend_step;
@@ -1006,7 +987,7 @@ void TBoss6Type2::copy_anim_state() {
     latched_hp = hp;
 }
 
-s32 TBoss6Type2::calc_field4f0_delta() {
+s32 TBoss6Type2::get_latched_hp_loss() {
     return this->latched_hp - this->hp;
 }
 
@@ -1189,27 +1170,27 @@ void TBoss6Type2::init_segment_range() {
     ActorParamBlock *e = this->param_block;
     s32 min;
     s32 max;
-    max = e->values[1];
+    max = e->efr;
     min = max;
-    if (min > e->values[2]) {
-        min = e->values[2];
-    } else if (max < e->values[2]) {
-        max = e->values[2];
+    if (min > e->eic) {
+        min = e->eic;
+    } else if (max < e->eic) {
+        max = e->eic;
     }
-    if (min > e->values[3]) {
-        min = e->values[3];
-    } else if (max < e->values[3]) {
-        max = e->values[3];
+    if (min > e->eth) {
+        min = e->eth;
+    } else if (max < e->eth) {
+        max = e->eth;
     }
-    if (min > e->values[4]) {
-        min = e->values[4];
-    } else if (max < e->values[4]) {
-        max = e->values[4];
+    if (min > e->elt) {
+        min = e->elt;
+    } else if (max < e->elt) {
+        max = e->elt;
     }
-    if (min > e->values[5]) {
-        min = e->values[5];
-    } else if (max < e->values[5]) {
-        max = e->values[5];
+    if (min > e->edk) {
+        min = e->edk;
+    } else if (max < e->edk) {
+        max = e->edk;
     }
     segment_min = min;
     segment_max = max;
@@ -1222,33 +1203,33 @@ void TBoss6Type2::update_segments() {
     s16 max;
 
     max = segment_max;
-    params_copy.values[5] = max;
-    params_copy.values[4] = max;
-    params_copy.values[3] = max;
-    params_copy.values[2] = max;
-    params_copy.values[1] = max;
+    params_copy.edk = max;
+    params_copy.elt = max;
+    params_copy.eth = max;
+    params_copy.eic = max;
+    params_copy.efr = max;
     switch (variant) {
     case ATTACK_KIND_FIRE:
-        params_copy.values[1] = segment_min;
+        params_copy.efr = segment_min;
         break;
     case ATTACK_KIND_ICE:
-        params_copy.values[2] = segment_min;
+        params_copy.eic = segment_min;
         break;
     case ATTACK_KIND_THUNDER:
-        params_copy.values[3] = segment_min;
+        params_copy.eth = segment_min;
         break;
     case ATTACK_KIND_LIGHT:
-        params_copy.values[4] = segment_min;
+        params_copy.elt = segment_min;
         break;
     case ATTACK_KIND_DARK:
-        params_copy.values[5] = segment_min;
+        params_copy.edk = segment_min;
         break;
     }
-    element_resist[ELEMENT_FIRE] = params_copy.values[1];
-    element_resist[ELEMENT_THUNDER] = params_copy.values[3];
-    element_resist[ELEMENT_ICE] = params_copy.values[2];
-    element_resist[ELEMENT_DARK] = params_copy.values[5];
-    element_resist[ELEMENT_LIGHT] = params_copy.values[4];
+    element_resist[ELEMENT_FIRE] = params_copy.efr;
+    element_resist[ELEMENT_THUNDER] = params_copy.eth;
+    element_resist[ELEMENT_ICE] = params_copy.eic;
+    element_resist[ELEMENT_DARK] = params_copy.edk;
+    element_resist[ELEMENT_LIGHT] = params_copy.elt;
 }
 
 void TBoss6Type2::copy_vec_array() {
@@ -1301,16 +1282,16 @@ void TBoss6Type2::update_collision_bodies() {
 }
 
 void TBoss6Type2::update_parts_flags() {
-    clear_part_flags();
+    disable_collision_bodies();
     if (this->action_flags & 1) {
-        set_child_flags();
+        enable_node_point_bodies();
     }
     if (this->action_flags & 2) {
-        set_owner_flag_bit0();
+        enable_body_2_collision();
     }
 }
 
-void TBoss6Type2::clear_part_flags() {
+void TBoss6Type2::disable_collision_bodies() {
     CollisionBody *p = this->bodies;
     if (p != NULL) {
         CollisionBody *end = p + ARRAY_COUNT(boss6_type2_collision_parts);
@@ -1320,14 +1301,14 @@ void TBoss6Type2::clear_part_flags() {
     }
 }
 
-void TBoss6Type2::set_child_flags() {
+void TBoss6Type2::enable_node_point_bodies() {
     if (this->bodies != NULL) {
         this->bodies[0].flags |= COLLISION_BODY_ENABLED;
         this->bodies[1].flags |= COLLISION_BODY_ENABLED;
     }
 }
 
-void TBoss6Type2::set_owner_flag_bit0() {
+void TBoss6Type2::enable_body_2_collision() {
     CollisionBody *bodies = this->bodies;
     if (bodies != NULL) {
         bodies[2].flags |= COLLISION_BODY_ENABLED;
@@ -1418,7 +1399,7 @@ s32 TBoss6Type2::push_players_away(const Vec *target, f32 range) {
     f32 t;
     f32 dist;
     mask = 0;
-    n = TLobby::get_registered_player_count();
+    n = get_registered_player_count();
     for (i = 0; i < n; i++) {
         pl = TObjPlayer::get_player_data(i);
         if (!TBoss6PlotFalz::is_in_olga_flow_area(pl)) {
@@ -1460,7 +1441,7 @@ void TBoss6Type2::create_mags(f32) {
     VecCopy(&params.origin, &position);
     params.origin.y += 150.0f;
     params.rotation_y = rotation.y;
-    copy_set_entry(&params.placement, plot_falz->get_set_entry());
+    params.placement = *plot_falz->get_set_entry();
     params.placement.room = 1;
     VecCopy(&params.placement.position, &params.origin);
     params.flags = target_attribute_mask;
@@ -1628,7 +1609,7 @@ void TBoss6Type2::request_player_camera_offsets(f32 a, f32 b) {
     f32 adj;
     f32 lim;
 
-    n = TLobby::get_registered_player_count();
+    n = get_registered_player_count();
     step = 0.125f * b;
     for (i = 0; i < n; i++) {
         lim = fabs_float(b);
@@ -1760,7 +1741,7 @@ void TBoss6Type2::spawn_rocks_around_players() {
     s32 i;
     TObjPlayer *pl;
     n = 0;
-    cnt = TLobby::get_registered_player_count();
+    cnt = get_registered_player_count();
     for (i = 0; i < cnt; i++) {
         pl = TObjPlayer::get_player_data(i);
         if (TBoss6PlotFalz::is_active(pl)) {
@@ -1892,7 +1873,7 @@ s32 TBoss6Type2::is_phase_complete() {
     if (this->berserk == 0) {
         return 0;
     }
-    if (calc_field4f0_delta() >= release_damage) {
+    if (get_latched_hp_loss() >= release_damage) {
         return 1;
     }
     if ((TBoss6PlotFalz::get_phase() == 0) && ((s32)this->berserk_wait_count >= 8)) {
@@ -1909,7 +1890,7 @@ s32 TBoss6Type2::is_ready_to_attack() {
     if (is_normal_difficulty()) {
         return 0;
     }
-    temp = calc_field4f0_delta();
+    temp = get_latched_hp_loss();
     return berserk_damage <= temp ? 1 : 0;
 }
 
@@ -2073,24 +2054,20 @@ s32 TBoss6Type2::grab_player(u16 client_id) {
     }
     possessed_client = client_id;
     grab_appearance = &player->appearance;
-    copy_texlist(&saved_look.body_textures, &player->body_textures.list);
-    copy_texlist(&saved_look.head_textures, &player->head_textures.list);
-    copy_texlist(&saved_look.attachment_textures, &player->attachment_textures.list);
+    saved_look.body_textures = player->body_textures.list;
+    saved_look.head_textures = player->head_textures.list;
+    saved_look.attachment_textures = player->attachment_textures.list;
     saved_look.model = player->model;
     saved_look.head_model = player->head_model;
     saved_look.hair_model = player->hair_model;
     saved_look.attachment_model = player->attachment_model;
-    copy_texlist(&player->body_textures.list, grab_texlists[0]);
-    copy_texlist(&player->attachment_textures.list, grab_texlists[1]);
+    player->body_textures.list = *grab_texlists[0];
+    player->attachment_textures.list = *grab_texlists[1];
     player->model = grab_models[0];
     player->head_model = NULL;
     player->hair_model = NULL;
     player->attachment_model = grab_models[1];
     return 1;
-}
-
-void copy_texlist(NJS_TEXLIST *dst, NJS_TEXLIST *src) {
-    *dst = *src;
 }
 
 void TBoss6Type2::restore_target_player_state() {
@@ -2102,8 +2079,8 @@ void TBoss6Type2::restore_target_player_state() {
             reset_fish_fields();
             return;
         }
-        copy_texlist(&player->body_textures.list, &saved_look.body_textures);
-        copy_texlist(&player->attachment_textures.list, &saved_look.attachment_textures);
+        player->body_textures.list = saved_look.body_textures;
+        player->attachment_textures.list = saved_look.attachment_textures;
         player->model = saved_look.model;
         player->head_model = saved_look.head_model;
         player->hair_model = saved_look.hair_model;

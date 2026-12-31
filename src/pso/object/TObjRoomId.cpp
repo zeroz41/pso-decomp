@@ -20,6 +20,7 @@
 #include "pso/network/client_id.h"
 #include <ginja/gjSystem.h>
 #include "pso/object/base/EntityId.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 // The class name, then the direction run_task rotates by the object's yaw into normal, the plane
 // normal its vec3_dot side test uses (room_id_base_normal is an inferred name).
@@ -48,7 +49,7 @@ u16 get_entity_id_kind(u16 entity_id) {
 }
 
 void set_player_room_control_flag(TObjPlayer *player) {
-    player->set_state_flags(0x02000000);
+    player->set_state_flags(TObjPlayer::STATE_FLAG_ROOM_CONTROL);
 }
 
 TObjBase *TObjRoomId::create(ObjectSetData *set_data) {

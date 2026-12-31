@@ -70,6 +70,8 @@
 #include "pso/system/Difficulty.h"
 #include "pso/enemy/EnemyRtIndex.h"
 #include "pso/object/base/AttackKind.h"
+#include "pso/system/scene/OfflineGameScene.h"
+#include "pso/system/scene/TScene.h"
 
 // TObjPlayer member defined in TObjControl.cpp with no declaration in TObjPlayer.h.
 
@@ -378,7 +380,7 @@ void TObjEneMerillLia::render() {
                 visible = fade.has_visible_opacity();
             }
             if (fading != 0) {
-                fade.set_flags_and_apply_damage_color();
+                fade.begin_fade_render();
                 if (defer_render() != 0) {
                     visible = 0;
                 }
@@ -396,7 +398,7 @@ void TObjEneMerillLia::render() {
             }
             end_effect_render();
             if (fading != 0) {
-                fade.clear_flag_and_notify();
+                fade.end_fade_render();
             }
         }
         pop_matrix();
@@ -453,7 +455,7 @@ void TObjEneMerillLia::beast_update_approach() {
     update_collisions();
     update_object_contact_flags();
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
-    clear_actor_flags(0x200000);
+    clear_actor_flags(ACTOR_FLAG_ATTACKING);
 }
 
 void TObjEneMerillLia::beast_update_appear() {
@@ -557,7 +559,7 @@ void TObjEneMerillLia::beast_update_group_chase() {
         start_burrow();
         break;
     case GROUP_CHASE_PHASE_DONE:
-        clear_actor_flags(0x1000);
+        clear_actor_flags(ACTOR_FLAG_RETREATING);
         if (is_actor_cadence_frame(30)) {
             targetId = find_nearest_visible_player(NULL, movementParameters->search_range);
         }
@@ -692,7 +694,7 @@ void TObjEneMerillLia::beast_idle_update() {
     }
     refresh_collision_body_centers(this);
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
-    clear_actor_flags(0x04240000);
+    clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_ATTACKING | ACTOR_FLAG_INVULNERABLE);
     clear_collision_body_flags(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
 }
 
@@ -743,7 +745,7 @@ void TObjEneMerillLia::update_kafun_attack() {
     case KAFUN_ATTACK_PHASE_START:
         phase = KAFUN_ATTACK_PHASE_CAST;
         requested_action = 12;
-        set_actor_flags(0x200000);
+        set_actor_flags(ACTOR_FLAG_ATTACKING);
         clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
         clear_collision_body_flags(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
         break;
@@ -774,7 +776,7 @@ void TObjEneMerillLia::update_kafun_attack() {
     case KAFUN_ATTACK_PHASE_REST:
         timer--;
         if (timer < 0) {
-            clear_actor_flags(0x200000);
+            clear_actor_flags(ACTOR_FLAG_ATTACKING);
             timer = 0;
             if (random_ratio() <= retreat_chance) {
                 start_retreat();
@@ -873,7 +875,7 @@ void TObjEneMerillLia::update_fade_in() {
 void TObjEneMerillLia::start_kafun_attack() {
     mode = MODE_KAFUN_ATTACK;
     phase = KAFUN_ATTACK_PHASE_START;
-    set_actor_flags(0x200000);
+    set_actor_flags(ACTOR_FLAG_ATTACKING);
     clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
     clear_collision_body_flags(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
 }
@@ -882,7 +884,7 @@ void TObjEneMerillLia::start_retreat() {
     mode = MODE_GROUP_CHASE;
     phase = GROUP_CHASE_PHASE_START;
     retreat_timer = retreat_frames;
-    clear_actor_flags(0x04240000);
+    clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_ATTACKING | ACTOR_FLAG_INVULNERABLE);
     clear_collision_body_flags(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
 }
 
@@ -946,7 +948,7 @@ void TObjEneMerillLia::run_attack_action() {
         } else {
             requested_action = 4;
         }
-        set_actor_flags(0x200000);
+        set_actor_flags(ACTOR_FLAG_ATTACKING);
         clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
         clear_collision_body_flags(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
         break;
@@ -954,7 +956,7 @@ void TObjEneMerillLia::run_attack_action() {
 }
 
 void TObjEneMerillLia::run_move_action() {
-    if (test_actor_flags(0x1000)) {
+    if (test_actor_flags(ACTOR_FLAG_RETREATING)) {
         mode = MODE_GROUP_CHASE;
     }
     switch (mode) {

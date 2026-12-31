@@ -1,4 +1,3 @@
-#define TOBJENEPANBARA_CPP
 #include "pso/enemy/BattleParameters.h"
 #include "pso/enemy/EnemyStateRecord.h"
 #include "pso/enemy/EnemyPlacement.h"
@@ -59,6 +58,7 @@
 #include "ArrayCount.h"
 #include "pso/enemy/EnemyRtIndex.h"
 #include "pso/object/base/AttackKind.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 /* A half's one collision sphere (init_collision_body_parts in the constructor). */
 // clang-format off
@@ -147,7 +147,6 @@ TObjEnePanBARA *TObjEnePanarms::create_bara(EnemyPlacement *set_data, s32 index)
     return new TObjEnePanBARA(new TObjControl(tl_04), set_data, index);
 }
 
-#include "pso/enemy/panarms/TObjEnePanBARAHelpers.h"
 #include "fused.h"
 
 TObjEnePanBARA::TObjEnePanBARA(TObject *parent, EnemyPlacement *set_data, s32 index) : TObjEnemy(parent) {
@@ -321,7 +320,7 @@ void TObjEnePanBARA::render() {
     fade = &fades[camera_mode];
     fade->update();
     if (fade->updateFromCamera(&body_center) != 0) {
-        fade->set_flags_and_apply_damage_color();
+        fade->begin_fade_render();
         draw_now = 1;
         if (defer_render() != 0) {
             draw_now = 0;
@@ -329,7 +328,7 @@ void TObjEnePanBARA::render() {
         if (draw_now != 0) {
             draw();
         }
-        fade->clear_flag_and_notify();
+        fade->end_fade_render();
     } else {
         this->draw();
     }
@@ -1218,12 +1217,4 @@ void TObjEnePanarms::spawn_npc_pair() {
     TObjNpcEnemy::register_animated_chunk(0x24, models[1].model, models[1].texlist, &binding_a, 7.5f, 0.0f);
     models = panarms_entry_params_resource->models;
     TObjNpcEnemy::register_animated_chunk(0x25, models[2].model, models[2].texlist, &binding_b, 7.5f, 0.0f);
-}
-
-int TObjEnePanarms::find_nearest_enemy_with_flag(Vec *direction, f32 range) {
-    s32 target_id;
-    this->actorFlags |= ACTOR_FLAG_HIDDEN;
-    target_id = find_nearest_hittable_enemy(direction, range);
-    this->actorFlags &= ~ACTOR_FLAG_HIDDEN;
-    return static_cast<u16>(target_id);
 }

@@ -39,30 +39,10 @@
 #include "ArrayCount.h"
 #include "pso/enemy/EnemyRtIndex.h"
 #include "pso/object/base/AttackKind.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
-extern const char TObjBs4CutAtk_type_name[] = "TObjBs4CutAtk";
-extern const char TBoss4Type3_type_name[] = "TBoss4Type3";
-extern const char boss4_type3_state_name_appear[] = "APPEAR";
-extern const char boss4_type3_state_name_wait_next[] = "WAITNEXT";
-extern const char boss4_type3_state_name_wait_kill[] = "WAITKILL";
-extern const char boss4_type3_state_name_dead[] = "DEAD";
-extern const char boss4_type3_state_name_cut2[] = "CUT2";
-extern const char boss4_type3_state_name_cut3[] = "CUT3";
-extern const char boss4_type3_state_name_cut4[] = "CUT4";
-extern const char boss4_type3_state_name_cut5[] = "CUT5";
-extern const char boss4_type3_state_name_go_up[] = "GOUP";
-extern const char boss4_type3_state_name_go_down[] = "GODOWN";
-extern const char boss4_type3_state_name_homing[] = "HORMING";
-extern const char boss4_type3_state_name_light_magic[] = "LMAGIC";
-extern const char boss4_type3_state_name_dark_magic[] = "DMAGIC";
-extern const char boss4_type3_state_name_capture[] = "CAPTURE";
-extern const char boss4_type3_state_name_bura[] = "BURA";
-extern const char boss4_type3_state_name_libera[] = "LIBERA";
-extern const char boss4_type3_state_name_cut[] = "CUT";
-extern const ModelNodeSpec boss4_type3_model_node_specs[2] = { { 12, 74, 1 }, { 14, 74, 1 } };
-extern const s32 boss4_type3_effect_ids[8] = { 326, 326, 326, 326, 328, 327, 327, 323 };
-const char *TObjBs4CutAtk_name = TObjBs4CutAtk_type_name;
-const char *TBoss4Type3_name = TBoss4Type3_type_name;
+const char *TObjBs4CutAtk_name = "TObjBs4CutAtk";
+const char *TBoss4Type3_name = "TBoss4Type3";
 #include "pso/boss/darkfalz/TBoss4Zanzo.h"
 #include <stddef.h>
 #include "pso/effect/particle/TParticleCtrl.h"
@@ -99,26 +79,28 @@ const char *TBoss4Type3_name = TBoss4Type3_type_name;
 
 // clang-format off
 TBoss4Type3State boss4_type3_states[17] = {
-    { boss4_type3_state_name_appear, 0x0, &TBoss4Type3::enter_appear, &TBoss4Type3::advance_appear, &TBoss4Type3::update_appear },
-    { boss4_type3_state_name_wait_next, 0x0, 0, &TBoss4Type3::advance_wait_next, 0 },
-    { boss4_type3_state_name_wait_kill, -1, 0, 0, 0 },
-    { boss4_type3_state_name_dead, 0x9, &TBoss4Type3::enter_dead, &TBoss4Type3::advance_dead, &TBoss4Type3::update_dead },
-    { boss4_type3_state_name_cut, 0x3, &TBoss4Type3::enter_cut, &TBoss4Type3::advance_cut, &TBoss4Type3::update_cut },
-    { boss4_type3_state_name_cut2, 0x4, &TBoss4Type3::enter_cut, &TBoss4Type3::advance_cut, &TBoss4Type3::update_cut },
-    { boss4_type3_state_name_cut3, 0x3, &TBoss4Type3::enter_cut, &TBoss4Type3::advance_cut, &TBoss4Type3::update_cut },
-    { boss4_type3_state_name_cut4, 0x4, &TBoss4Type3::enter_cut, &TBoss4Type3::advance_cut, &TBoss4Type3::update_cut },
-    { boss4_type3_state_name_cut5, 0x3, &TBoss4Type3::enter_cut, &TBoss4Type3::advance_cut, &TBoss4Type3::update_cut },
-    { boss4_type3_state_name_go_up, 0x1, &TBoss4Type3::enter_go_up, &TBoss4Type3::advance_go_up, &TBoss4Type3::update_go_up },
-    { boss4_type3_state_name_go_down, 0x2, &TBoss4Type3::enter_go_down, &TBoss4Type3::advance_go_down, &TBoss4Type3::update_go_down },
-    { boss4_type3_state_name_homing, 0x0, &TBoss4Type3::enter_homing, &TBoss4Type3::advance_homing, &TBoss4Type3::update_homing },
-    { boss4_type3_state_name_light_magic, 0x0, &TBoss4Type3::enter_light_magic, &TBoss4Type3::advance_light_magic, &TBoss4Type3::update_light_magic },
-    { boss4_type3_state_name_dark_magic, 0x7, &TBoss4Type3::enter_dark_magic, &TBoss4Type3::advance_dark_magic, &TBoss4Type3::update_dark_magic },
-    { boss4_type3_state_name_capture, 0x0, &TBoss4Type3::enter_capture, &TBoss4Type3::advance_capture, &TBoss4Type3::update_capture },
-    { boss4_type3_state_name_bura, 0x0, &TBoss4Type3::enter_bura, &TBoss4Type3::advance_bura, &TBoss4Type3::update_bura },
-    { boss4_type3_state_name_libera, 0x0, &TBoss4Type3::enter_libera, &TBoss4Type3::advance_libera, &TBoss4Type3::update_libera },
+    { "APPEAR", 0x0, &TBoss4Type3::enter_appear, &TBoss4Type3::advance_appear, &TBoss4Type3::update_appear },
+    { "WAITNEXT", 0x0, 0, &TBoss4Type3::advance_wait_next, 0 },
+    { "WAITKILL", -1, 0, 0, 0 },
+    { "DEAD", 0x9, &TBoss4Type3::enter_dead, &TBoss4Type3::advance_dead, &TBoss4Type3::update_dead },
+    { "CUT", 0x3, &TBoss4Type3::enter_cut, &TBoss4Type3::advance_cut, &TBoss4Type3::update_cut },
+    { "CUT2", 0x4, &TBoss4Type3::enter_cut, &TBoss4Type3::advance_cut, &TBoss4Type3::update_cut },
+    { "CUT3", 0x3, &TBoss4Type3::enter_cut, &TBoss4Type3::advance_cut, &TBoss4Type3::update_cut },
+    { "CUT4", 0x4, &TBoss4Type3::enter_cut, &TBoss4Type3::advance_cut, &TBoss4Type3::update_cut },
+    { "CUT5", 0x3, &TBoss4Type3::enter_cut, &TBoss4Type3::advance_cut, &TBoss4Type3::update_cut },
+    { "GOUP", 0x1, &TBoss4Type3::enter_go_up, &TBoss4Type3::advance_go_up, &TBoss4Type3::update_go_up },
+    { "GODOWN", 0x2, &TBoss4Type3::enter_go_down, &TBoss4Type3::advance_go_down, &TBoss4Type3::update_go_down },
+    { "HORMING", 0x0, &TBoss4Type3::enter_homing, &TBoss4Type3::advance_homing, &TBoss4Type3::update_homing },
+    { "LMAGIC", 0x0, &TBoss4Type3::enter_light_magic, &TBoss4Type3::advance_light_magic, &TBoss4Type3::update_light_magic },
+    { "DMAGIC", 0x7, &TBoss4Type3::enter_dark_magic, &TBoss4Type3::advance_dark_magic, &TBoss4Type3::update_dark_magic },
+    { "CAPTURE", 0x0, &TBoss4Type3::enter_capture, &TBoss4Type3::advance_capture, &TBoss4Type3::update_capture },
+    { "BURA", 0x0, &TBoss4Type3::enter_bura, &TBoss4Type3::advance_bura, &TBoss4Type3::update_bura },
+    { "LIBERA", 0x0, &TBoss4Type3::enter_libera, &TBoss4Type3::advance_libera, &TBoss4Type3::update_libera },
 };
 // clang-format on
 // clang-format off
+extern const ModelNodeSpec boss4_type3_model_node_specs[2] = { { 12, 74, 1 }, { 14, 74, 1 } };
+extern const s32 boss4_type3_effect_ids[8] = { 326, 326, 326, 326, 328, 327, 327, 323 };
 CollisionBody boss4_type3_collision_body_desc[1] = {
     { { 0.0f, 20.0f, 0.0f }, 45.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
@@ -148,7 +130,7 @@ const ModelNodePositionEntry *boss4_type3_effect_desc_ptr_table[3] = {
     boss4_type3_wing_node_captures,
     boss4_type3_wing_node_captures,
 };
-__declspec(section ".data") s32 boss4_type3_run_task_params[2] = { 0x34, 0x35 };
+s32 boss4_type3_run_task_params[] = { 0x34, 0x35 };
 Vec boss4_type3_zero_vec = { 0.0f, 0.0f, 0.0f };
 Vec boss4_type3_default_position = { 10000.0f, -10.0f, 0.0f };
 Vec boss4_type3_interp_origin_vec = { 10000.0f, 300.0f, 0.0f };
@@ -187,7 +169,7 @@ void TObjBs4CutAtk::run_task() {
     if (TObjEneDD::query_teammate_state() != 0) {
         return;
     }
-    for (i = 0; i < TLobby::get_registered_player_count(); i++) {
+    for (i = 0; i < get_registered_player_count(); i++) {
         player = TObjPlayer::get_player_data(i);
         if (!is_player_in_boss_area(player->get_entity_id())) {
             continue;
@@ -518,11 +500,6 @@ void TBoss4Type3::draw_model_set(const s32 *tbl, f32 weight) {
     }
 }
 
-void ModelFadeEntry::copy_pair(ModelFadeEntry *from) {
-    p = from->p;
-    f = from->f;
-}
-
 void TBoss4Type3::draw_faded_models() {
     ModelFadeEntry b;
     ModelFadeEntry a;
@@ -533,8 +510,8 @@ void TBoss4Type3::draw_faded_models() {
     b.f = 1.0f - a.f;
     if (a.f < 0.5f) {
         ModelFadeEntry tmp = a;
-        a.copy_pair(pb);
-        pb->copy_pair(&tmp);
+        a = *pb;
+        *pb = tmp;
     }
     this->draw_model_set((const s32 *)a.p, a.f);
     this->draw_model_set((const s32 *)b.p, b.f);
@@ -905,9 +882,6 @@ void TBoss4Type3::update_target_effect_timer() {
     rumble_timer += 1;
 }
 
-#pragma push
-#pragma pool_data off
-
 void TBoss4Type3::request_follow_camera_default_offsets() {
     if (camera_mode == CAMERA_CLOSE) {
         Vec target = { 0.0f, 3.0f, 32.0f };
@@ -919,8 +893,6 @@ void TBoss4Type3::request_follow_camera_default_offsets() {
     Vec position = { 0.0f, 19.8f, -5.0f };
     request_follow_camera_offsets(&position, &target, CAMERA_ALL_VIEWS);
 }
-
-#pragma pop
 
 void TBoss4Type3::enter_appear() {
     state_timer = 147;
@@ -1236,7 +1208,7 @@ void TBoss4Type3::update_dark_magic() {
     f32 s;
     if (state_timer == 70) {
         level = get_battle_movement_params(56)->values.integers[1];
-        for (i = 0; i < TLobby::get_registered_player_count(); i++) {
+        for (i = 0; i < get_registered_player_count(); i++) {
             player = get_player_by_client_id(i);
             if (is_player_in_boss_area(i)) {
                 Vec v = position;
@@ -1441,17 +1413,3 @@ void TBoss4Type3::update_libera() {
         set_action_from_table(STATE_WAITNEXT);
     }
 }
-
-void TBoss4Type2::clear_harmful_statuses() {}
-
-void TBoss4Type2::apply_shock_status() {}
-
-void TBoss4Type2::apply_movement_ailment(CollisionBody *) {}
-
-void TBoss4Type2::apply_confusion_status() {}
-
-void TBoss4Type2::apply_slow_status() {}
-
-void TBoss4Type2::apply_paralysis() {}
-
-void TBoss4Type2::apply_poison_status() {}

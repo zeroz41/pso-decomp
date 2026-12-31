@@ -50,7 +50,6 @@ struct PhotonBlastRequestSlot {
     u16 get_client_id();
     void set_client_id(u16 id);
     void add_amount(s32 n);
-    PhotonBlastRequestSlot &operator=(PhotonBlastRequestSlot &other);
 };
 
 // A player's pending photon blast: who fires it, which blast, and the
@@ -69,7 +68,6 @@ struct PhotonBlastRequest {
     s16 get_kind();
     void set_kind(s16 kind);
     void set_client_id(u16 client_id);
-    PhotonBlastRequest &operator=(PhotonBlastRequest &other);
     // Frees every donor slot.
     void clear_slots();
     int get_slot_count();

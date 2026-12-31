@@ -160,12 +160,12 @@ public:
     s32 all_children_gone();
     s32 all_guard_state_flags_set();
     s32 all_guards_active();
-    void update_flag_20();
+    void update_guard_blocked_flag();
     s32 notify_guards_if_ready();
-    void set_guards_flag_2();
+    void request_guards_orbit();
     s32 assign_guard_targets();
     static s32 is_orbit_paused(); // always 0; the guards stop orbiting while it returns 1
-    s32 test_flag_20();
+    s32 is_guard_blocked();
     s32 is_being_destroyed();
     void clear_guard_state_flag(s32 slot);
     TParticleCtrl *warp_emitter; // particle emitter 0x220, created and moved by handle_warp_state
@@ -181,9 +181,9 @@ public:
     s32 guard_phase_frames;   // init_params, reloads guard_phase_timer
     f32 move_speed;           // speed handed to enemy_turn_and_move_on_ground
     s32 turn_step;            // max turn step handed to turn_toward_target_direction
-    // per guard: anchor angle, taken from the body's joint each frame (update_guard_anchor) and handed to set_target
+    // per guard: anchor angle, taken from the body's joint each frame (update_guard_anchor) and handed to request_move_out
     s32 guard_rotation_y[4];
-    // per guard: anchor point, taken from the body's joint each frame (update_guard_anchor) and handed to set_target
+    // per guard: anchor point, taken from the body's joint each frame (update_guard_anchor) and handed to request_move_out
     Vec guard_position[4];
     NJS_ARGB color;      // copied from epsilon_body_colors[color_index], written into the guard parts
     NJS_ARGB color_step; // per-frame step from color toward epsilon_body_colors[color_index] (handle_warp_state)

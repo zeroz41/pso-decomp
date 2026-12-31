@@ -62,8 +62,8 @@ const KeyUV soft_keyboard_button_uvs[10] = {
     { 62.0f, 108.0f }, { 107.0f, 0.0f }, { 107.0f, 18.0f }, { 107.0f, 36.0f }, { 107.0f, 54.0f },
 };
 
-int TWindowKeyBoardBase::get_flag62_bit8() {
-    return this->request_flags & 0x8;
+int TWindowKeyBoardBase::has_chat_shortcuts_disabled() {
+    return this->request_flags & REQUEST_FLAG_NO_CHAT_SHORTCUTS;
 }
 
 int TWindowKeyBoardSoft::is_uppercase_only() {
@@ -78,7 +78,7 @@ int TWindowKeyBoardSoft::is_digits_only() {
     return (this->state_flags & 0x80) != 0;
 }
 
-int TWindowKeyBoardSoft::get_flag_bit0() {
+int TWindowKeyBoardSoft::is_ascii_only() {
     return this->state_flags & 0x1;
 }
 
@@ -91,7 +91,7 @@ TWindowKeyBoardSoft::TWindowKeyBoardSoft(TWindowKeyBoardBase *control, s32 clien
     cursor_row = 1;
     page_slide = 0.0f;
     m_control = control;
-    update_close_mode();
+    set_default_input_mode();
 }
 
 TWindowKeyBoardSoft::~TWindowKeyBoardSoft() {}
@@ -304,9 +304,6 @@ void TWindowKeyBoardSoft::draw_key_area_borders(WindowDrawContext *ctx) {
     draw_color_lines(&d, 5, 0x14, depth);
 }
 
-#pragma push
-#pragma pool_data off
-
 void TWindowKeyBoardSoft::draw_key_labels(WindowDrawContext *ctx) {
     u32 tab_color;
     u32 page;
@@ -435,16 +432,14 @@ void TWindowKeyBoardSoft::draw_key_labels(WindowDrawContext *ctx) {
     end_screen_draw();
 }
 
-#pragma pop
-
 void TWindowKeyBoardSoft::spawn_key_effect(s32 col, s32 row) {
     s32 type;
     NJS_POINT2 pos;
     s16 kind;
 
     get_key_style(calc_key_index(col, row), &type, 0);
-    pos.x = this->frame_position[0] + calc_key_x(col, row);
-    pos.y = 26.0f + (10.0f + __fmadds(19.0f, (f32)row, this->frame_position[1]));
+    pos.x = this->frame_position.x + calc_key_x(col, row);
+    pos.y = 26.0f + (10.0f + __fmadds(19.0f, (f32)row, this->frame_position.y));
     switch (type) {
     case 1:
         kind = TWindowEffectLight::KIND_KEY_1_COLUMN;
@@ -489,9 +484,9 @@ s32 TWindowKeyBoardSoft::hit_test_relative(WindowDrawContext *ctx, TexturedQuad 
     return this->get_key_reveal_ratio(ctx, x0 - ctx->x, y0 - ctx->y, quad->x1 - x0, quad->y1 - y0) >= 1.0f;
 }
 
-void TWindowKeyBoardSoft::update_close_mode() {
+void TWindowKeyBoardSoft::set_default_input_mode() {
     if (m_control != NULL) {
-        m_control->update_close_mode();
+        m_control->set_default_input_mode();
         update_focus_flags();
     }
 }
@@ -536,14 +531,14 @@ void TWindowKeyBoardSoft::handle_page_cycle_input(s32 port) {
     s32 first_page;
     s32 last_page;
     ControllerInputContext *controller = &controller_input_state.controllers[port];
-    if (test_pressed_buttons_packed(controller, BUTTON_R | BUTTON_L)) {
+    if (test_pressed_buttons_with_cstick(controller, BUTTON_R | BUTTON_L)) {
         play_sound_effect(0x54100, 0, 0, 0);
         calc_cursor_step(&first_page, &last_page);
-        if (test_pressed_buttons_packed(controller, BUTTON_R)) {
+        if (test_pressed_buttons_with_cstick(controller, BUTTON_R)) {
             this->page_slide = 10.0f;
             layout_page += 1;
         }
-        if (test_pressed_buttons_packed(controller, BUTTON_L)) {
+        if (test_pressed_buttons_with_cstick(controller, BUTTON_L)) {
             this->page_slide = -10.0f;
             layout_page -= 1;
         }
@@ -565,12 +560,12 @@ void TWindowKeyBoardSoft::update_focus_flags() {
         return;
     }
     if (layout_page == 0) {
-        m_control->composition_flags |= 1;
-        m_control->composition_flags &= ~0x40;
+        m_control->composition_flags |= TWindowKeyBoardBase::COMPOSITION_FLAG_JAPANESE_INPUT;
+        m_control->composition_flags &= ~TWindowKeyBoardBase::COMPOSITION_FLAG_COMMITS_EACH_CHARACTER;
         return;
     }
-    m_control->composition_flags &= ~0x1;
-    m_control->composition_flags |= 0x40;
+    m_control->composition_flags &= ~TWindowKeyBoardBase::COMPOSITION_FLAG_JAPANESE_INPUT;
+    m_control->composition_flags |= TWindowKeyBoardBase::COMPOSITION_FLAG_COMMITS_EACH_CHARACTER;
 }
 
 void TWindowKeyBoardSoft::reset_layout_page() {
@@ -596,36 +591,38 @@ void TWindowKeyBoardSoft::handle_cursor_move(s32 port) {
     ControllerInputContext *input;
     if (state_flags & 2) {
         input = &controller_input_state.controllers[port];
-        if (!test_buttons_press_or_repeat(input, BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT, 6, 2)) {
+        if (!test_buttons_press_or_repeat_with_cstick(input, BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT, 6,
+                                                      2)) {
             return;
         }
-        if (test_buttons_press_or_repeat(input, BUTTON_UP, 6, 2)) {
+        if (test_buttons_press_or_repeat_with_cstick(input, BUTTON_UP, 6, 2)) {
             dy = -1;
         }
-        if (test_buttons_press_or_repeat(input, BUTTON_DOWN, 6, 2)) {
+        if (test_buttons_press_or_repeat_with_cstick(input, BUTTON_DOWN, 6, 2)) {
             dy++;
         }
-        if (test_buttons_press_or_repeat(input, BUTTON_LEFT, 6, 2)) {
+        if (test_buttons_press_or_repeat_with_cstick(input, BUTTON_LEFT, 6, 2)) {
             dx = -1;
         }
-        if (test_buttons_press_or_repeat(input, BUTTON_RIGHT, 6, 2)) {
+        if (test_buttons_press_or_repeat_with_cstick(input, BUTTON_RIGHT, 6, 2)) {
             dx++;
         }
     } else {
         input = &controller_input_state.controllers[port];
-        if (!test_buttons_press_or_repeat_color(input, BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT, 6, 2)) {
+        if (!test_buttons_press_or_repeat_with_sticks(input, BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT, 6,
+                                                      2)) {
             return;
         }
-        if (test_buttons_press_or_repeat_color(input, BUTTON_UP, 6, 2)) {
+        if (test_buttons_press_or_repeat_with_sticks(input, BUTTON_UP, 6, 2)) {
             dy = -1;
         }
-        if (test_buttons_press_or_repeat_color(input, BUTTON_DOWN, 6, 2)) {
+        if (test_buttons_press_or_repeat_with_sticks(input, BUTTON_DOWN, 6, 2)) {
             dy++;
         }
-        if (test_buttons_press_or_repeat_color(input, BUTTON_LEFT, 6, 2)) {
+        if (test_buttons_press_or_repeat_with_sticks(input, BUTTON_LEFT, 6, 2)) {
             dx = -1;
         }
-        if (test_buttons_press_or_repeat_color(input, BUTTON_RIGHT, 6, 2)) {
+        if (test_buttons_press_or_repeat_with_sticks(input, BUTTON_RIGHT, 6, 2)) {
             dx++;
         }
     }
@@ -680,7 +677,7 @@ void TWindowKeyBoardSoft::handle_key_press(s32 port) {
     };
     u16 code;
 
-    if (!test_pressed_buttons_packed(&controller_input_state.controllers[port], BUTTON_A)) {
+    if (!test_pressed_buttons_with_cstick(&controller_input_state.controllers[port], BUTTON_A)) {
         return;
     }
     if (m_control == NULL) {
@@ -692,14 +689,14 @@ void TWindowKeyBoardSoft::handle_key_press(s32 port) {
     spawn_key_effect(cursor_column, cursor_row);
     if (state_flags & 0x10) {
         m_control->key_enter();
-        if (!m_control->is_key_state_2()) {
+        if (!m_control->is_converting()) {
             state_flags &= ~0x10;
         }
         return;
     }
     code = *(layout->pages[layout_page] + cursor_column + cursor_row * 16);
     if (code >= 3 && code <= 14) {
-        if (m_control->get_flag62_bit8() != 0) {
+        if (m_control->has_chat_shortcuts_disabled() != 0) {
             play_sound_effect(0x53F06, 0, 0, 0);
         } else if (*(u32 *)get_chat_shortcut(code + (CHAT_SHORTCUT_F1 - 3)) != CHAT_SHORTCUT_KIND_SYMBOL_CHAT) {
             play_sound_effect(0x52D01, 0, 0, 0);
@@ -730,11 +727,11 @@ void TWindowKeyBoardSoft::handle_key_press(s32 port) {
 
 void TWindowKeyBoardSoft::update_keyboard_child_input_from_controller(s32 port) {
     TWindowKeyBoardBase *control;
-    if (test_pressed_buttons_packed(&controller_input_state.controllers[port], BUTTON_X)) {
+    if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[port], BUTTON_X)) {
         control = m_control;
         if (control != NULL) {
-            control->update_input_state2();
-            if (m_control->is_key_state_2()) {
+            control->key_convert();
+            if (m_control->is_converting()) {
                 state_flags |= 0x10;
             }
         }
@@ -742,7 +739,7 @@ void TWindowKeyBoardSoft::update_keyboard_child_input_from_controller(s32 port) 
 }
 
 void TWindowKeyBoardSoft::handle_backspace_button(s32 port) {
-    if (test_pressed_buttons_packed(&controller_input_state.controllers[port], BUTTON_B) && (m_control != NULL)) {
+    if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[port], BUTTON_B) && (m_control != NULL)) {
         this->state_flags &= ~0x10;
         play_sound_effect(0x52F16, 0, 0, 0);
         m_control->handle_backspace();
@@ -832,7 +829,7 @@ void TWindowKeyBoardSoft::calc_cursor_step(s32 *first_page, s32 *last_page) {
             *last_page = 4;
             return;
         }
-        if (get_flag_bit0() != 0) {
+        if (is_ascii_only() != 0) {
             *first_page = 4;
             *last_page = 5;
             return;
@@ -857,7 +854,7 @@ void TWindowKeyBoardSoft::calc_cursor_step(s32 *first_page, s32 *last_page) {
             *last_page = 0;
             return;
         }
-        if (get_flag_bit0() != 0) {
+        if (is_ascii_only() != 0) {
             *first_page = 0;
             *last_page = 1;
             return;

@@ -2,8 +2,6 @@
 
 
 
-#pragma push
-#pragma use_lmw_stmw off
 s32 release_texture_list(NJS_TEXLIST *textures) {
     u32 i;
     s32 result = 1;
@@ -17,4 +15,3 @@ s32 release_texture_list(NJS_TEXLIST *textures) {
     }
     return result;
 }
-#pragma pop

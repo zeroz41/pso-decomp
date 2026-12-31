@@ -1,12 +1,14 @@
 #ifndef PSO_UI_HUD_TMAINCURSORHELPERS_H
 #define PSO_UI_HUD_TMAINCURSORHELPERS_H
 
-#ifndef TMAINCURSOR_CPP
-#error "TMainCursorHelpers.h holds definitions of TMainCursor.cpp; include it only there"
-#endif
+// The inline lock-on task, target and cursor accessors. TMainCursor.cpp, which holds the game's copies, includes this
+// before TLockOnCursor's constructor.
 
-// The inline lock-on task, target and cursor accessors of TMainCursor.cpp, which includes this before
-// TLockOnCursor's constructor.
+#include "pso/ui/hud/LockOnTask.h"
+#include "pso/ui/hud/TLockOnCursor.h"
+#include "pso/ui/hud/TMainCursor.h"
+#include "pso/player/TPlyGuildCardTag.h"
+#include "pso/ui/hud/LockOnPaletteOverride.h"
 
 inline LockOnTask::~LockOnTask() {}
 
@@ -71,8 +73,8 @@ inline void LockOnNearestTarget::reset() {
     candidate_part_index = 0;
     published_target_id = NO_ENTITY_ID;
     candidate_target_id = NO_ENTITY_ID;
-    published_target_dist = cursor_float_zero;
-    candidate_target_dist = lock_on_max_target_dist;
+    published_target_dist = 0.0f;
+    candidate_target_dist = 640000.0f; // 800 units, squared
 }
 
 inline void TLockOnCursor::set_start_task(TObject *task) {
@@ -108,7 +110,7 @@ inline void LockOnActionSlot::set_max_targets(s32 v) {
     max_targets = v;
 }
 
-SHARED_INLINE NJS_OBJECT *TMainCursor::get_cursor_model() {
+inline NJS_OBJECT *TMainCursor::get_cursor_model() {
     return main_cursor_model;
 }
 
@@ -120,7 +122,7 @@ inline TObjPlayer *TMainCursor::get_owner_player() {
     return owner.get_player();
 }
 
-SHARED_INLINE u16 CursorTarget::get_entity_id() {
+inline u16 CursorTarget::get_entity_id() {
     return entity_id;
 }
 
@@ -279,13 +281,7 @@ inline s32 LockOnActionSlot::get_actor_include_mask() {
 }
 
 inline void LockOnActionSlot::store_sorted_record(TargetCursorRecord *src, TargetCursorRecord *dst) {
-    dst->copy_from(src);
-}
-
-inline void TargetCursorRecord::copy_from(TargetCursorRecord *src) {
-    id = src->id;
-    flag = src->flag;
-    value = src->value;
+    *dst = *src;
 }
 
 inline void TLockOnCursor::init_slot(s32 i) {
@@ -296,7 +292,7 @@ inline void LockOnActionSlot::deactivate_action_channel() {
     palette_tag.set_action_channel_inactive();
 }
 
-SHARED_INLINE int LockOnActionSlot::is_active() {
+inline int LockOnActionSlot::is_active() {
     return palette_tag.is_channel_active();
 }
 
@@ -304,7 +300,7 @@ inline u8 LockOnActionSlot::get_palette_slot() {
     return palette_tag.get_action_palette_tag_slot();
 }
 
-SHARED_INLINE u8 LockOnActionSlot::get_cursor_palette_mode() {
+inline u8 LockOnActionSlot::get_cursor_palette_mode() {
     return palette_tag.get_action_palette_tag_mode();
 }
 
@@ -324,13 +320,13 @@ inline u16 TLockOnCursor::get_target_id() {
     return target_id;
 }
 
-SHARED_INLINE int TLockOnCursor::is_cursor_clear() {
+inline int TLockOnCursor::is_cursor_enabled() {
     return (flags.test_flags_any(1)) == 0;
 }
 
-inline void LockOnTargetPart::set_target_part(u16 part, s32 index, s32 flag) {
-    actor_id = part;
-    collider = index;
+inline void LockOnTargetPart::set_target_part(u16 actor_id, s32 collider, s32 flag) {
+    this->actor_id = actor_id;
+    this->collider = collider;
     unk_4 = flag;
 }
 
@@ -386,7 +382,7 @@ inline void LockOnTargetRecord::set_excluded() {
     flags.set(2);
 }
 
-inline int TLockOnCursor::is_inactive() {
+inline int TLockOnCursor::is_target_reticle_shown() {
     return (this->flags.test_flags_any(2)) == 0;
 }
 
@@ -406,7 +402,7 @@ inline int LockOnTargetRecord::is_primary() {
     return flags.test_flags_any(1);
 }
 
-SHARED_INLINE s32 LockOnTargetRecordList::get_count() {
+inline s32 LockOnTargetRecordList::get_count() {
     return count;
 }
 
@@ -458,7 +454,7 @@ inline void LockOnSelection::reset_state() {
     unk_8.init();
     unk_0 = 0xffff;
     unk_2 = 0;
-    unk_4 = cursor_float_zero;
+    unk_4 = 0.0f;
 }
 
 inline ActionListBase::~ActionListBase() {}

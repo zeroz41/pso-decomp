@@ -97,4 +97,13 @@ struct TObjEneRecobox : public TObjEneDD_ST {
 };
 
 LAYOUT_ASSERT(TObjEneRecobox_size, sizeof(TObjEneRecobox) == 0x4F4);
+
+inline f32 TObjEneRecobox::get_recon_rotate_rad() {
+    return recon_rotate_rad;
+}
+
+inline f32 TObjEneRecobox::get_recon_offset_max() {
+    return recon_offset_max;
+}
+
 #endif

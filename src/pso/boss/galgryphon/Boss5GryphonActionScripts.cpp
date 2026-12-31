@@ -251,15 +251,13 @@ static Boss5GryphonActionStep gryphon_action_script_28[3] = {
     { GAL_GRYPHON_MODE_DESTROY, -1 },
 };
 
-Boss5GryphonActionStep *boss5_gryphon_action_scripts[30] = {
-    gryphon_action_script_0,  gryphon_action_script_1,  gryphon_action_script_2,
-    gryphon_action_script_3,  gryphon_action_script_4,  gryphon_action_script_5,
-    gryphon_action_script_6,  gryphon_action_script_7,  gryphon_action_script_8,
-    gryphon_action_script_9,  gryphon_action_script_10, gryphon_action_script_11,
-    gryphon_action_script_12, gryphon_action_script_13, gryphon_action_script_14,
-    gryphon_action_script_15, gryphon_action_script_16, gryphon_action_script_17,
-    gryphon_action_script_18, gryphon_action_script_19, gryphon_action_script_20,
-    gryphon_action_script_21, gryphon_action_script_22, gryphon_action_script_23,
-    gryphon_action_script_24, gryphon_action_script_25, gryphon_action_script_26,
-    gryphon_action_script_27, gryphon_action_script_28, NULL,
+Boss5GryphonActionStep *boss5_gryphon_action_scripts[29] = {
+    gryphon_action_script_0,  gryphon_action_script_1,  gryphon_action_script_2,  gryphon_action_script_3,
+    gryphon_action_script_4,  gryphon_action_script_5,  gryphon_action_script_6,  gryphon_action_script_7,
+    gryphon_action_script_8,  gryphon_action_script_9,  gryphon_action_script_10, gryphon_action_script_11,
+    gryphon_action_script_12, gryphon_action_script_13, gryphon_action_script_14, gryphon_action_script_15,
+    gryphon_action_script_16, gryphon_action_script_17, gryphon_action_script_18, gryphon_action_script_19,
+    gryphon_action_script_20, gryphon_action_script_21, gryphon_action_script_22, gryphon_action_script_23,
+    gryphon_action_script_24, gryphon_action_script_25, gryphon_action_script_26, gryphon_action_script_27,
+    gryphon_action_script_28,
 };

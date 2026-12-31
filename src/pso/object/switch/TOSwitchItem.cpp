@@ -9,6 +9,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/item/ItemType.h"
+#include "pso/system/scene/TScene.h"
 
 const char *switch_item_class_name = "TOSwitchItem";
 
@@ -125,7 +126,7 @@ void TOSwitchItem::init_params() {
 void TOSwitchItem::send_switch_on() {
     G_SwitchStateChanged_6x05 cmd;
     cmd.init();
-    cmd.header.client_id = this->get_entity_id();
+    cmd.entity_id = this->get_entity_id();
     cmd.client_id = 0;
     cmd.switch_id = switch_id;
     cmd.floor = get_current_floor();

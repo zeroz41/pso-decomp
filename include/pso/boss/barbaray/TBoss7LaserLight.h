@@ -2,6 +2,7 @@
 #define PSO_BOSS_BARBARAY_TBOSS7LASERLIGHT_H
 
 #include "types.h"
+#include "pso/object/ambient/PointLight.h"
 #include "pso/system/task/TObject.h"
 #include <dolphin/mtx.h>
 
@@ -19,7 +20,7 @@ public:
     State m_state;
     u32 m_request;
     f32 m_color[4];
-    f32 m_range[2];
+    PointLightRange m_range;
     PointLight *m_light;
 
     TBoss7LaserLight(TObject *parent, Vec *position);

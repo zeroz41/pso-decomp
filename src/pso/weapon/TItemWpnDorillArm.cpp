@@ -33,14 +33,6 @@ struct TItemEquipBase;
 #include <ginja/MatrixStack.h>
 #include "pso/weapon/SpecialProjectileWeapons.h"
 
-s32 PlayerAttackController::get_burst_count() {
-    return burst_count;
-}
-
-void PlayerAttackController::increment_burst_count() {
-    burst_count++;
-}
-
 void drill_launcher_return_timer(TObject *weapon) {
     if (weapon != NULL) {
         static_cast<TItemWpnDorillArm *>(weapon)->projectile_visible = 1;

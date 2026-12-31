@@ -5,7 +5,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/system/data/FlagWord.h"
 #include "pso/ui/window/ActionPaletteTag.h"
-#include "pso/ui/hud/MarkerColor.h"
+#include "pso/render/ConstantColorDraw.h"
 
 struct NJS_OBJECT;
 class LockOnActionSlot;
@@ -72,13 +72,12 @@ struct TMainCursor : public TObject {
     f32 start_height;
     f32 m_3c;
     Vec position;
-    MarkerColor marker;
+    ConstantColorDraw color_draw;
     CursorTarget target;
     void update_position();
     void update_photon_chair();
     virtual void render();
     virtual void run_task();
-    static s32 find_action_slot_for_target(ActionPalette *palette, TObjPlayer *player, s16 mode, s32 tag_slot);
     static NJS_OBJECT *get_cursor_model();
     TObjPlayer *get_owner_player();
     void mark_target_invalid();
@@ -108,9 +107,8 @@ struct TMainCursor : public TObject {
 
 LAYOUT_ASSERT(TMainCursor_size, sizeof(TMainCursor) == 0x68);
 
-extern const f32 cursor_float_zero;
-// The square of the farthest distance a target can be locked on from (800 units).
-extern const f32 lock_on_max_target_dist;
+extern NJS_OBJECT *lock_on_cursor_model;
+extern NJS_OBJECT *main_cursor_model;
 
 s32 target_in_vertical_cone(Vec *p, Vec *q, s32 yaw, f32 range, f32 dist);
 s32 target_in_xz_cone(Vec *p, Vec *q, Vec *r, s32 yaw, f32 range, f32 dist);
@@ -119,7 +117,6 @@ void load_target_cursor_models(void);
 struct CsnHit *is_target_obstructed(class LockOnActionSlot *unused, const Vec *to, const Vec *from);
 s32 canSetMenuCursorAction(LockOnPaletteOverride *cursor, TObjPlayer *player, u8 kind, u8 parameter);
 NJS_OBJECT *get_lock_on_cursor_model(void);
-int get_empty_action_entry(void);
 NJS_OBJECT *get_target_cursor_model(void);
 
 #endif

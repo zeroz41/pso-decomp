@@ -2,11 +2,7 @@
 #define PSO_UI_FRONTEND_T_ATS_DRAWCALENDAR_H
 #include "types.h"
 #include "pso/system/task/TObject.h"
-
-struct T_ATS_DrawCalendarPos {
-    f32 x;
-    f32 y;
-};
+#include "pso/system/NinjaTypes.h"
 
 // Date and clock text drawn by TAdTimeSetGC while it asks whether the clock is right.
 class T_ATS_DrawCalendar : public TObject {
@@ -20,8 +16,8 @@ public:
     void disable_calendar_draw();
     void enable_calendar_draw();
 
-    s32 visible;               // 0x1C: render() draws only while this is set
-    T_ATS_DrawCalendarPos pos; // 0x20: centre of the first text line
+    s32 visible;    // 0x1C: render() draws only while this is set
+    NJS_POINT2 pos; // 0x20: centre of the first text line
 };
 
 LAYOUT_ASSERT(T_ATS_DrawCalendar_size, sizeof(T_ATS_DrawCalendar) == 0x28);

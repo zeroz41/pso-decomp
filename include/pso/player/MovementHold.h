@@ -2,6 +2,7 @@
 #define PSO_PLAYER_MOVEMENTHOLD_H
 
 #include "types.h"
+#include "pso/network/protocol/protocol_types.h"
 
 // TObjPlayer + 0x730, and its copy at + 0x98 of the player join record: a hold that keeps the player
 // inside a circle. handle_6x2C_impose_hold fills it from the 6x2C packet and is_outside_movement_hold
@@ -12,10 +13,8 @@ struct MovementHold {
     s16 effect_type; // the TObjEneHoldEffect type shown on the held player
     s32 unused;      // copied with the hold, never read or set by the game
     f32 radius_sq;   // compared with the squared distance to the centre
-    f32 center_x;
-    f32 center_z;
+    VectorXZF center;
 
-    MovementHold &operator=(MovementHold &src);
     MovementHold();
     void reset();
     s32 count_down();

@@ -63,6 +63,7 @@
 #include "pso/object/base/EntityId.h"
 #include "fused.h"
 #include "pso/enemy/EnemyRtIndex.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 player_stats *gigue_stats_params;
 AttackParams *gigue_attack_params;
@@ -378,7 +379,7 @@ void TObjEneMe1GiGue::render() {
     }
     saved_model_render_flags = model_render_flags;
     if (cameraFade.updateFromCamera(&body_center) != 0) {
-        cameraFade.set_flags_and_apply_damage_color();
+        cameraFade.begin_fade_render();
         if (defer_render() != 0) {
             model_render_flags = saved_model_render_flags;
             return;
@@ -396,7 +397,7 @@ void TObjEneMe1GiGue::render() {
         draw_chunk_object(model);
     } else if (behavior_flags & 4) {
         if (appearFade.has_visible_opacity()) {
-            appearFade.set_flags_and_apply_damage_color();
+            appearFade.begin_fade_render();
             if (vis == 1) {
                 set_motion_packed_rotation();
                 draw();
@@ -406,7 +407,7 @@ void TObjEneMe1GiGue::render() {
                 draw_motion_model();
                 clear_motion_packed_rotation();
             }
-            appearFade.clear_flag_and_notify();
+            appearFade.end_fade_render();
         } else {
             ok = 0;
         }
@@ -429,7 +430,7 @@ void TObjEneMe1GiGue::render() {
         v.x = v.y = v.z = FUSED_SUB_MUL(1.0f, 0.01f, flightHeight) * (5.0f * scale.x);
         draw_ground_shadow(&v, 0);
     }
-    cameraFade.clear_flag_and_notify();
+    cameraFade.end_fade_render();
     model_render_flags = saved_model_render_flags;
 }
 
@@ -941,7 +942,7 @@ void TObjEneMe1GiGue::update_hit_reaction() {
     switch (state) {
     case STATE_ENTER:
         action = 4;
-        actorFlags &= ~0x200000;
+        actorFlags &= ~ACTOR_FLAG_ATTACKING;
         if (actorFlags & 0x01000000) {
             action = 5;
         }
@@ -1227,8 +1228,6 @@ void TObjEneMe1GiGue::load_params() {
     attackDuration = get_gigue_int_parameter(4);
 }
 
-#pragma pool_data off
-
 void TObjEneMe1GiGue::find_open_direction(Vec *dir) {
     f32 best;
     s32 ang = (s32)(RADIANS_TO_ANGLE * atan2_float(dir->x, dir->z));
@@ -1266,8 +1265,6 @@ void TObjEneMe1GiGue::find_open_direction(Vec *dir) {
     vec3_add_to(&moveDestination, &body_center);
     pop_matrix();
 }
-
-#pragma pool_data reset
 
 s32 TObjEneMe1GiGue::update_action_hold_status() {
     if (TObjAction::update_action_hold_status() != 0) {

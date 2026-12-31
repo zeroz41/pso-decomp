@@ -18,11 +18,10 @@
 #include "pso/ui/window/TWindowCtrlMain.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/ui/window/WindowLayout.h"
-extern "C" {
-extern const char new_floor_window_class_name_string[16] = "TObjNewFloorWin";
-}
+#include "pso/system/scene/TScene.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
-const char *TObjNewFloorWin::class_name = new_floor_window_class_name_string;
+const char *TObjNewFloorWin::class_name = "TObjNewFloorWin";
 
 void close_current_window(void) {
     TWindowCtrl::close_active_window();

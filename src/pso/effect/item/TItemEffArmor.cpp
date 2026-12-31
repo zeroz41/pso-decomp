@@ -62,7 +62,7 @@ TItemEffArmor::TItemEffArmor(TObjPlayer *owner, f32 scale, f32 rise) : TObject(t
     light_intensity = default_scene_light_config.intensity;
     light_step = (1.0f - light_level) / 14.5f;
     particle = create_particle_emitter(&this->owner->position, 442);
-    copy_argb(&color, (NJS_ARGB *)&armor_glow_color);
+    color = armor_glow_color;
     {
         Vec up = { 0.0f, 1.0f, 0.0f };
         new TTecLight(0.2f, (NJS_ARGB *)&armor_glow_color, &up, 58, owner, tl_07);
@@ -103,11 +103,11 @@ void TItemEffArmor::render() {
     scale_matrix(NULL, scale, 1.0f, scale);
     saved_model_render_flags = model_render_flags;
     model_render_flags |= 0x10;
-    copy_argb(&saved_model_draw_color, &model_material_color);
+    saved_model_draw_color = model_material_color;
     set_constant_material(&color);
     set_texlist(texture_list);
     draw_ginja_model_with_motion(model, motion, frame);
-    copy_argb(&model_material_color, &saved_model_draw_color);
+    model_material_color = saved_model_draw_color;
     model_render_flags = saved_model_render_flags;
     pop_matrix();
 }

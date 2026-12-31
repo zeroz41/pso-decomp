@@ -58,4 +58,20 @@ struct SoundBalanceWindowLayout {
     GaugeLayoutRecord rec_3;
 };
 
+inline int TWindowSoundBalance::is_active() {
+    return this->result_flags & 0x1;
+}
+
+inline s32 TWindowSoundBalance::get_sound_effect_gain() {
+    return sound_effect_gain;
+}
+
+inline s32 TWindowSoundBalance::get_music_gain() {
+    return music_gain;
+}
+
+inline int TWindowSoundBalance::is_cancelled() {
+    return result_flags & 0x2;
+}
+
 #endif

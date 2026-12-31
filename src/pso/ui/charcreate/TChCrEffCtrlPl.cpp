@@ -10,8 +10,8 @@
 #include "fused.h"
 
 const char *TChCrEffCtrlPl::name = "TChCrEffCtrlPl";
-static const vec2f start_pos = { 714.0f, 82.0f };
-static const vec2f target_pos = { 542.0f, 82.0f };
+static const NJS_POINT2 start_pos = { 714.0f, 82.0f };
+static const NJS_POINT2 target_pos = { 542.0f, 82.0f };
 
 TChCrEffCtrlPl *TChCrEffCtrlPl::create(TObject *parent) {
     return new TChCrEffCtrlPl(parent);
@@ -21,7 +21,7 @@ TChCrEffCtrlPl::TChCrEffCtrlPl(TObject *parent) : TObject(parent) {
     m_name = name;
     sprite_id = get_clamped_player_index() + 0x8B;
     overlay_sprite_id = get_clamped_player_index() + 0xBC;
-    copy_vec2(&pos, const_cast<vec2f *>(&start_pos));
+    pos = start_pos;
     fade = 0.0f;
     blink_angle = 0;
 }

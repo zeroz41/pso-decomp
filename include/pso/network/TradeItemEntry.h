@@ -6,8 +6,6 @@
 struct TradeItemEntry {
     u32 id;
     s32 count;
-
-    void copy_from(TradeItemEntry *src);
 };
 
 // What TradeItemList::add_trade_item and check_trade_offer_inventory find when one side's offer is added to the other

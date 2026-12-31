@@ -69,9 +69,4 @@ struct ChallengeWindowExtent {
     f32 dimensions[2];
 };
 
-struct ChallengeWindowExtentResource {
-    ChallengeWindowExtent extent;
-    u32 reserved;
-};
-
 #endif

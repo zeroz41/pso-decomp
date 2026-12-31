@@ -35,12 +35,11 @@
 #include "pso/system/GameModeQueries.h"
 #include "pso/ui/window/TWindowCondition.h"
 #include "pso/ui/keyboard/KeyBoardMenu.h"
-#include "pso/ui/hud/SplitScreenQuery.h"
 #include "ArrayCount.h"
 #include "pso/system/TextGroup.h"
 
 const char *bm_obj_warp_jung_model_names[3] = { "fe_obj_warp_dodai.gj", "fe_obj_warp_jogo_light.gj", NULL };
-__declspec(section ".data") const char *bm_obj_warp_jung_motion_names[2] = { "fe_obj_warp_jogo_light.njm", NULL };
+const char *bm_obj_warp_jung_motion_names[2] = { "fe_obj_warp_jogo_light.njm", NULL };
 BmlResourceDescriptor jungle_warp_beam_resource_descriptor = {
     "bm_obj_warp_jung.bml", bm_obj_warp_jung_model_names, bm_obj_warp_jung_motion_names, 2, 1,
 };
@@ -141,7 +140,7 @@ void TObjWarpJung::set_global_render_param() {
     set_texture_list(TObjWarpJungModel::texture_list);
 }
 
-f32 TObjWarpJung::get_static_field4_as_float() {
+f32 TObjWarpJung::get_beam_motion_frame_count() {
     return (f32)TObjWarpJungModel::beam_motion->nbFrame;
 }
 
@@ -241,16 +240,16 @@ void TObjWarpJungMain::open_confirm_window(s32 client_id) {
         }
         menu_window->calc_window_size();
         menu_window->align_menu_entry_positions();
-        menu_window->set_flag70_bit10();
+        menu_window->set_cursor_ignores_main_stick();
         menu_window->set_loss_flag();
-        request_active_window_close();
+        disable_chat_dpad_shortcuts();
         user_client_id = client_id;
     }
 }
 
 void TObjWarpJungMain::close_menu() {
     TObjWarpBase::close_menu();
-    TWindowCtrl::clear_flag();
+    TWindowCtrl::enable_chat_dpad_shortcuts();
 }
 
 void TObjWarpJungMain::confirm_area_transfer(TObjPlayer *player) {
@@ -308,4 +307,8 @@ void TObjWarpJungMain::render() {
         end_effect_render();
         pop_matrix();
     }
+}
+
+TObjBase *TObjWarpJungMain::create(ObjectSetData *set_data) {
+    return new TObjWarpJungMain(tl_05, set_data);
 }

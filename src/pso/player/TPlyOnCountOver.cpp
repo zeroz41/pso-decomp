@@ -6,6 +6,7 @@
 #include "pso/system/NinjaTypes.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/network/protocol/subcmd_6x.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
 #include <ginja/ChunkMaterialState.h>
 #include "pso/player/TPlyOnCountOver.h"
 #include "pso/system/data/FlagWord.h"
@@ -70,6 +71,8 @@
 #include "pso/effect/TEffect.h"
 #include "pso/network/client_id.h"
 #include "pso/audio/MusicControl.h"
+#include "pso/ui/hud/TMainCursorHelpers.h"
+#include "pso/system/scene/TScene.h"
 
 // The marker colours, indexed by TPlayerLobbyMarker::get_material_index().
 extern const NJS_ARGB player_lobby_marker_color_table[13] = {
@@ -83,72 +86,20 @@ const char *TPlyOnCreated::class_name = "TPlyOnCreated";
 const char *TPlyOnCountOver::class_name = "TPlyOnCountOver";
 const char *TForceOperate::class_name = "TForceOperate";
 
-s32 TObjPlayer::interpolate_angle(s32 from_angle, s32 to_angle, s32 *step) {
-    u16 from = from_angle;
-    u16 to = to_angle;
-    s16 diff;
-    s32 turn;
-    diff = to - from;
-    if (diff > -0x3000 && diff < 0x3000) {
-        turn = (diff >> 4) - (diff >> 5);
-    } else {
-        turn = diff >> 4;
-    }
-    *step = turn;
-    return (u16)(from + turn);
-}
-
-void PlayerShrinkPacket::send() {
-    byte_swap();
-    send_subcommand(this);
-}
-
-void PlayerShrinkPacket::initialize() {
-    scalar = 1.0f;
-    header.subcommand = SUBCMD_6x87_SHRINK_PLAYER;
-    header.size = 2;
-}
-
-PlayerShrinkPacket *PlayerShrinkPacket::copy_from(const PlayerShrinkPacket &source) {
-    copy_subcommand_header(&header, &source.header);
-    scalar = source.scalar;
-    return this;
-}
-
-void PlayerShrinkPacket::byte_swap() {
-    header.bswap();
-    bswap_32((u32 *)&scalar);
-}
-
-void PlayerRestoreSizePacket::send() {
-    bswap_g_client_id_header(&header);
-    send_subcommand(this);
-}
-
-void PlayerRestoreSizePacket::initialize() {
-    header.subcommand = SUBCMD_6x88_RESTORE_SHRUNKEN_PLAYER;
-    header.size = 1;
-}
-
-PlayerRestoreSizePacket *PlayerRestoreSizePacket::copy_from(const PlayerRestoreSizePacket &source) {
-    copy_subcommand_header(&header, &source.header);
-    return this;
-}
-
 s32 TObjPlayer::check_quest_control_flag() {
-    return check_flag(0x8000);
+    return check_flag(STATE_FLAG_QUEST_CONTROL);
 }
 
 void TObjPlayer::clear_quest_control_flag() {
-    clear_state_flags(0x8000);
+    clear_state_flags(STATE_FLAG_QUEST_CONTROL);
 }
 
-s32 TObjPlayer::check_flag_400000() {
-    return check_flag(0x400000);
+s32 TObjPlayer::check_position_known_flag() {
+    return check_flag(STATE_FLAG_POSITION_KNOWN);
 }
 
 void TObjPlayer::set_visible_flag() {
-    set_state_flags(0x200000);
+    set_state_flags(STATE_FLAG_VISIBLE);
 }
 
 TPlayerLobbyMarker::~TPlayerLobbyMarker() {}
@@ -293,7 +244,7 @@ void TPlayerLobbyMarker::render() {
     push_matrix();
     begin_effect_render();
     saved_model_render_flags = model_render_flags;
-    copy_argb(&saved_model_draw_color, &model_material_color);
+    saved_model_draw_color = model_material_color;
     set_texture_list(&shared_effect_texture_list);
     model_render_flags |= 0x11;
     translate_matrix_vec3(0, get_marker_position(&player->marker_position));
@@ -301,7 +252,7 @@ void TPlayerLobbyMarker::render() {
     scale_matrix(NULL, 1.3f, 1.3f, 1.3f);
     set_constant_material(&player_lobby_marker_color_table[get_material_index()]);
     draw_chunk_object(TMainCursor::get_cursor_model());
-    copy_argb(&model_material_color, &saved_model_draw_color);
+    model_material_color = saved_model_draw_color;
     model_render_flags = saved_model_render_flags;
     end_effect_render();
     pop_matrix();
@@ -320,7 +271,7 @@ void PlayerScaleState::request_shrink() {
             update_camera();
         PlayerShrinkPacket packet;
         packet.initialize();
-        packet.header.client_id = get_actor_id();
+        packet.entity_id = get_actor_id();
         packet.scalar = scalar;
         packet.send();
     }
@@ -335,10 +286,10 @@ void handle_6x87_shrink_player(game_subcommand *subcommand) {
     const PlayerShrinkPacket *input = static_cast<const PlayerShrinkPacket *>(subcommand);
     PlayerShrinkPacket packet;
     packet.initialize();
-    packet.copy_from(*input);
+    packet = *input;
     packet.byte_swap();
     if (validate_6x87_shrink_player(&packet)) {
-        TObjPlayer *player = get_player_by_client_id(packet.header.client_id);
+        TObjPlayer *player = get_player_by_client_id(packet.entity_id);
         if (player && TObjPlayer::is_in_quest())
             player->scale_state.shrink(packet.scalar);
     }
@@ -349,7 +300,7 @@ void PlayerScaleState::request_size_restore() {
     if (!player || !player->is_remotely_controlled()) {
         PlayerRestoreSizePacket packet;
         packet.initialize();
-        packet.header.client_id = get_actor_id();
+        packet.entity_id = get_actor_id();
         packet.send();
     }
 }
@@ -362,10 +313,10 @@ void handle_6x88_restore_shrunken_player(game_subcommand *subcommand) {
     const PlayerRestoreSizePacket *input = static_cast<const PlayerRestoreSizePacket *>(subcommand);
     PlayerRestoreSizePacket packet;
     packet.initialize();
-    packet.copy_from(*input);
-    bswap_g_client_id_header(&packet.header);
-    if (validate_6x88_restore_shrunken_player(&packet.header)) {
-        TObjPlayer *player = get_player_by_client_id(packet.header.client_id);
+    packet = *input;
+    packet.bswap();
+    if (validate_6x88_restore_shrunken_player(&packet)) {
+        TObjPlayer *player = get_player_by_client_id(packet.entity_id);
         if (player && TObjPlayer::is_in_quest())
             player->scale_state.clear_shrink_flag();
     }
@@ -387,7 +338,7 @@ f32 PlayerMoveSpeed::calc_speed(TObjPlayer *player) {
 }
 
 f32 PlayerMoveSpeed::calc_speed(TObjPlayer *player, f32 speed) {
-    if (player->is_flag30_8_set()) {
+    if (player->has_slow_status()) {
         speed *= 0.5f;
     } else if (flags.test_flags_any(8)) {
         speed *= 0.75f;
@@ -603,18 +554,18 @@ void PlayerRequirementStats::set(TObjPlayer *player, player_stats *base_stats, A
                                  ActorParamBlock *resistance_stats) {
     s16 defense;
 
-    atp = base_stats->stats.atp + attack_stats->get_atp_max();
-    defense = base_stats->stats.dfp;
+    atp = base_stats->atp + attack_stats->get_atp_max();
+    defense = base_stats->dfp;
     dfp = defense + resistance_stats->value_1c;
-    mst = base_stats->stats.mst;
-    ata = 0.1f * (f32)(base_stats->stats.ata + attack_stats->get_ata());
-    evp = base_stats->stats.evp + resistance_stats->values[0];
-    lck = base_stats->stats.lck;
-    resist[0] = resistance_stats->values[1];
-    resist[1] = resistance_stats->values[2];
-    resist[2] = resistance_stats->values[3];
-    resist[3] = resistance_stats->values[4];
-    resist[4] = resistance_stats->values[5];
+    mst = base_stats->mst;
+    ata = 0.1f * (f32)(base_stats->ata + attack_stats->get_ata());
+    evp = base_stats->evp + resistance_stats->evp;
+    lck = base_stats->lck;
+    resist[0] = resistance_stats->efr;
+    resist[1] = resistance_stats->eic;
+    resist[2] = resistance_stats->eth;
+    resist[3] = resistance_stats->elt;
+    resist[4] = resistance_stats->edk;
 }
 
 void PlayerLevelStats::set(TObjPlayer *player, player_stats *base_stats, AttackParams *attack_stats,
@@ -697,7 +648,7 @@ void RenderMaterialState::save() {
     render_flags = model_render_flags;
     polygon_and_mask = chunk_polygon_flags_and_mask;
     polygon_or_mask = chunk_polygon_flags_or_mask;
-    copy_argb(&color, &model_material_color);
+    color = model_material_color;
 }
 
 void RenderMaterialState::restore() {
@@ -731,7 +682,7 @@ void PlayerAppearFade::update() {
         default:
             break;
         case WAITING:
-            if (player->is_inactive() && !player->is_invisible() && player->check_flag_400000() &&
+            if (player->is_inactive() && !player->is_invisible() && player->check_position_known_flag() &&
                 player->is_on_current_floor()) {
                 if (--delay < 0) {
                     if (TCameraCtrl::get_mode() != 0) {

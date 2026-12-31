@@ -17,10 +17,15 @@ struct stats {
 
 struct player_stats {
     void bswap();
-    player_stats &operator=(player_stats &src);
     void clear();
 
-    struct stats stats;
+    short atp;
+    short mst;
+    short evp;
+    short hp;
+    short dfp;
+    short ata;
+    short lck;
     short esp;
     float proportions;
     float knockback_resist;

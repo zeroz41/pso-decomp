@@ -31,9 +31,22 @@
 #include "pso/enemy/EnemyStateEvent.h"
 #include "pso/enemy/EnemyRtIndex.h"
 
+// The Bit enemy's constant tables.
+
+extern const s32 re4_bit_stats_param_ids[2] = { 11, 12 };
+
+extern const s32 re4_bit_attack_param_ids[2] = { 11, 12 };
+
+extern const s32 re4_bit_resistance_param_ids[2] = { 11, 12 };
+
+extern const s32 re4_bit_movement_param_ids[2] = { 11, 12 };
+
+const char *re4_bit_name = "TObjEneRe4Bit";
+
+extern const Vec re4_bit_render_vec = { 0.5f, 1.0f, 0.5f };
+
 NJS_OBJECT *re4_bit_model;
 NJS_TEXLIST *re4_bit_texture_list;
-const char *re4_bit_name = re4_bit_class_name_string;
 
 EnemyMoveParams re4_bit_init_params = { 225.0f, 0.0f, 0x600 };
 CollisionBody re4_bit_model_node_desc = { { 0.0f, 0.0f, 0.0f },
@@ -42,10 +55,10 @@ CollisionBody re4_bit_model_node_desc = { { 0.0f, 0.0f, 0.0f },
                                           COLLISION_SHAPE_SPHERE,
                                           COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY };
 
-__declspec(section ".data") player_stats *re4_bit_stats_params[2];
-__declspec(section ".data") AttackParams *re4_bit_attack_params[2];
-__declspec(section ".data") ActorParamBlock *re4_bit_resistance_params[2];
-__declspec(section ".data") void *re4_bit_movement_params[2];
+player_stats *re4_bit_stats_params[2];
+AttackParams *re4_bit_attack_params[2];
+ActorParamBlock *re4_bit_resistance_params[2];
+void *re4_bit_movement_params[2];
 
 void TObjEneRe4Bit::apply_defense_stat_status(DirectAttackPayload *) {}
 
@@ -130,7 +143,7 @@ void TObjEneRe4Bit::init() {
     homing_velocity.x = 0.0f;
     homing_velocity.y = 0.0f;
     homing_velocity.z = 0.0f;
-    cast_state = 0;
+    cast_state = CAST_STATE_NONE;
     state_step = 0;
     pad_40c = 0;
     hide();
@@ -166,7 +179,7 @@ void TObjEneRe4Bit::run_death_reaction() {
     if (m != MODE_DEATH) {
         if (m == MODE_RAISE) {
             transition_enemy_state(MODE_DEATH);
-            cast_state = 3;
+            cast_state = CAST_STATE_KILLED;
             return;
         }
         transition_enemy_state(MODE_DEATH);
@@ -225,7 +238,7 @@ s32 TObjEneRe4Bit::can_cast() {
     return (m != MODE_DAMAGE) && (m != MODE_DEATH);
 }
 
-s32 TObjEneRe4Bit::get_state() {
+s32 TObjEneRe4Bit::get_cast_state() {
     return cast_state;
 }
 
@@ -393,7 +406,7 @@ void TObjEneRe4Bit::update_raise_state(s32 reason) {
         this->set_next_mode(MODE_LOWER);
         this->behavior_flags |= 0x1000;
         this->state_step = RAISE_STEP_RISE;
-        this->cast_state = 1;
+        this->cast_state = CAST_STATE_RISING;
         this->texture_index = this->technique_texture;
         return;
     case ENEMY_STATE_DECIDE:
@@ -412,7 +425,7 @@ void TObjEneRe4Bit::update_raise_state(s32 reason) {
             if (this->lift_height > 20.0f) {
                 this->lift_height = 20.0f;
                 this->state_step = RAISE_STEP_HOLD;
-                this->cast_state = 2;
+                this->cast_state = CAST_STATE_RAISED;
             }
             this->rotation.y += 0x1800;
             break;
@@ -421,7 +434,7 @@ void TObjEneRe4Bit::update_raise_state(s32 reason) {
         this->update_position_flag();
         return;
     case ENEMY_STATE_LEAVE:
-        this->cast_state = 0;
+        this->cast_state = CAST_STATE_NONE;
         break;
     }
 }
@@ -532,7 +545,7 @@ void TObjEneRe4Bit::render() {
         return;
     }
     if (behavior_flags & 0x800) {
-        Vec v = re4_bit_render_vec.scale;
+        Vec v = re4_bit_render_vec;
         TObjEnemy::draw_ground_shadow(&v, 0);
     }
     update_secondary_light();
@@ -545,7 +558,7 @@ void TObjEneRe4Bit::render() {
     toggle_particle_effect();
     draw = 1;
     if (behavior_flags & 0x200) {
-        fade.set_flags_and_apply_damage_color();
+        fade.begin_fade_render();
         if (defer_render() != 0) {
             draw = 0;
         }
@@ -559,7 +572,7 @@ void TObjEneRe4Bit::render() {
         draw_chunk_object(model);
         pop_matrix();
     }
-    fade.clear_flag_and_notify();
+    fade.end_fade_render();
     model_render_flags = saved_model_render_flags;
     end_effect_render();
     update_primary_light();

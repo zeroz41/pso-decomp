@@ -31,6 +31,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "ArrayCount.h"
 #include "pso/system/Difficulty.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 LAYOUT_ASSERT(Thanks_state, offsetof(TBoss6Thanks, state) == 0x1c);
 LAYOUT_ASSERT(Thanks_current_motion, offsetof(TBoss6Thanks, current_motion) == 0x20);
@@ -50,7 +51,7 @@ const char *TBoss6Thanks::class_name = "TBoss6Thanks";
 
 // Where the object sits: render translates both models there, is_player_near measures the
 // players' distance to it and the emitters spawn at it (boss6_thanks_position is an inferred name).
-__declspec(section ".rodata") static Vec boss6_thanks_position = { -10000.0f, 0.0f, -1.7f };
+static const Vec boss6_thanks_position = { -10000.0f, 0.0f, -1.7f };
 
 // Item type, group and index that any_player_has_listed_equipment looks for in each slot.
 extern const u8 listed_equipment_table[10][3] = {
@@ -66,7 +67,7 @@ static const Boss6ThanksEmitter boss6_thanks_particle_emitter_table[4] = {
 };
 
 s32 any_player_has_listed_equipment(void) {
-    s32 n = TLobby::get_registered_player_count();
+    s32 n = get_registered_player_count();
     s32 i;
     for (i = 0; i < n; i++) {
         TObjPlayer *pl = TObjPlayer::get_player_data(i);
@@ -224,7 +225,7 @@ int TBoss6Thanks::is_player_near() {
     s32 n;
     TObjPlayer *p;
     f32 r;
-    n = TLobby::get_registered_player_count();
+    n = get_registered_player_count();
     r = 30.0f;
     for (i = 0; i < n; i++) {
         p = TObjPlayer::get_player_data(i);

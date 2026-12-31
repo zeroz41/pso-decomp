@@ -21,6 +21,10 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/technique/TechniqueId.h"
 #include "ArrayCount.h"
+#include "pso/object/base/AttackKind.h"
+#include "pso/technique/TTecSE.h"
+#include "pso/object/base/TObjAction.h"
+#include "pso/system/task/TMainTask.h"
 
 const char *TTecReverser_class_name = "TTecReverser";
 RevivalEmitter revival_particle_table[3] = {
@@ -102,9 +106,9 @@ void TTecShoot::dispatch_technique_contact(s32) {
 TTecReverser::TTecReverser(TObjBase *owner, Vec *origin, TargetCursorList *targets, s32 level)
     : TTecBomb(owner, origin, level) {
     this->m_name = TTecReverser_class_name;
-    this->params.copy(&technique_param_table[TECHNIQUE_REVERSER]);
+    this->params = technique_param_table[TECHNIQUE_REVERSER];
     this->apply_params(&this->params, level);
-    copy_technique_target_list(&this->targets, targets);
+    this->targets = *targets;
     play_sound_effect(0x4002A812, &position, 0, 0);
     if (this->source != NULL) {
         this->sourceId = this->source->get_entity_id();
@@ -166,3 +170,11 @@ void TTecReverserEff::run_task() {
 }
 
 TTecReverserEff::~TTecReverserEff() {}
+
+void TTecReverser::apply_to_target(TObjAction *target) {
+    DirectAttackPayload hit;
+    hit.kind = ATTACK_KIND_REVIVE;
+    hit.power = params.power;
+    target->receive_direct_attack(source, hit, 0, -1, -1);
+    new TTecSE(&target->position, 45, 0x4002AD13, tl_07);
+}

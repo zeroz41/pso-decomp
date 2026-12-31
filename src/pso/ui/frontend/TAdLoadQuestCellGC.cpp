@@ -19,7 +19,7 @@ static const NJS_POINT2 quest_load_panel_overlay_offsets[2] = { { 455.0f, 332.0f
 // The class name; its string sits after the tables above in .rodata.
 const char *load_quest_cell_name = "TAdLoadQuestCellGC";
 
-__declspec(section ".data") TAdLoadQuestCellGC *ad_load_quest_cell_table[TAdLoadQuestCellGC::SLOT_COUNT] = { 0, 0, 0 };
+TAdLoadQuestCellGC *ad_load_quest_cell_table[TAdLoadQuestCellGC::SLOT_COUNT] = { 0, 0, 0 };
 
 TAdLoadQuestCellGC *TAdLoadQuestGC::get_or_create_cell(int slot) {
     if (ad_load_quest_cell_table[slot] == NULL) {

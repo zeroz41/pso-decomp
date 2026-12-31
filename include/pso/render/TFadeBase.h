@@ -15,8 +15,8 @@ public:
     virtual void reset_obstruction_fade();
     virtual s32 decay_value_toward_floor();
     virtual s32 advance_toward_max();
-    virtual void set_flags_and_apply_damage_color();
-    virtual void clear_flag_and_notify();
+    virtual void begin_fade_render();
+    virtual void end_fade_render();
     virtual s32 has_visible_opacity();
     void set_speed(f32 v);
     // The fade's color (callers read its alpha); defined in the Re4 Sorcerer unit.

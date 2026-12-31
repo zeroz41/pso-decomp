@@ -1,4 +1,3 @@
-#define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/item/TItemData.h"
 #include "pso/ui/window/TWindowMenuIconLine.h"
 #include "pso/ui/window/TWindowBase.h"
@@ -273,7 +272,7 @@ void TShopEquipmentListWindow::open_menu_window() {
         this->confirm_menu->add_text_entry(get_shop_text(SHOP_TEXT_BUY_CANCEL), 6, 1);
         confirm_menu->calc_window_size();
         this->confirm_menu->align_menu_entry_positions();
-        confirm_menu->set_ready_flag();
+        confirm_menu->disable_cursor_wrap();
         scale = get_scale();
         confirm_menu->set_position_xy(get_scale(), scale);
     }

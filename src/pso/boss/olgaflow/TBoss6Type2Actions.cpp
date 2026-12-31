@@ -33,7 +33,7 @@ TBoss6Type2BattleAction boss6_type2_battle_actions[36] = {
     { "WALK_DEFx3", 3, 1, &TBoss6Type2::reset_timers_and_spawn_particle, &TBoss6Type2::send_state_action, &TBoss6Type2::update_zako_spawn_timer },
     { "KAMAE", 4, 1, &TBoss6Type2::start_death_sequence, &TBoss6Type2::update_when_timer_zero, &TBoss6Type2::update_timer },
     { "BKJUMP", 6, 1, &TBoss6Type2::init_timers_and_copy_pos, &TBoss6Type2::idle_bkjump, &TBoss6Type2::update_death_sequence },
-    { "DPB", 7, 0, &TBoss6Type2::init_attack_timers, &TBoss6Type2::update_state_34, &TBoss6Type2::update_attack_sequence },
+    { "DPB", 7, 0, &TBoss6Type2::init_attack_timers, &TBoss6Type2::update_dpb_rock_drop, &TBoss6Type2::update_attack_sequence },
     { "IAI_L", 9, 1, &TBoss6Type2::init_timer, &TBoss6Type2::drop_rocks_before_timer_end, &TBoss6Type2::update_iai },
     { "IAI_R", 8, 1, &TBoss6Type2::init_timer, &TBoss6Type2::drop_rocks_before_timer_end, &TBoss6Type2::update_iai },
     { "IAI_F", 10, 1, &TBoss6Type2::init_timer, &TBoss6Type2::drop_rocks_before_timer_end, &TBoss6Type2::update_iai },
@@ -323,7 +323,7 @@ void TBoss6Type2::init_attack_timers() {
     call_mags_to_shoulders();
 }
 
-void TBoss6Type2::update_state_34() {
+void TBoss6Type2::update_dpb_rock_drop() {
     if (state_timer == 34) {
         drop_random_rocks(0);
     }

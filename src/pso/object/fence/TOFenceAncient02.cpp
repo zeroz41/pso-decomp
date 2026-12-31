@@ -25,22 +25,35 @@ const char *TOFenceAncient02::class_name = "TOFenceAncient02";
 BmlResource *TOFenceAncient02::model_resource;
 NJS_TEXLIST **TOFenceAncient02::texlists;
 
-void TOFenceAncient02::update_demo() {}
-
-void TOFenceAncient02::close() {
-    object_state = STATE_CLOSED;
-    is_open = 0;
-    clear_collision_body_flags(0, COLLISION_BODY_IGNORE_PLAYER);
+TOFenceAncient02::TOFenceAncient02(TObject *parent, ObjectSetData *set_data) : TOFence(parent) {
+    m_name = class_name;
+    apply_object_set_data(set_data);
+    model = model_resource->models[0].model;
+    texlist = texlists[read_texture_variant()];
+    motion = model_resource->motions[0].motion;
+    animation_end_frame = (f32)motion->nbFrame - 1.0f;
+    init_collision_body_parts(fence_ancient02_collision_bodies, 3);
+    refresh_collision_body_centers(this);
+    register_object_by_id();
+    read_trigger_params();
+    view_range = 400.0f;
+    model_radius = 40.0f;
 }
 
-void TOFenceAncient02::open() {
-    object_state = STATE_OPEN;
-    is_open = 1;
-    set_collision_body_flags(0, COLLISION_BODY_IGNORE_PLAYER);
+TOFenceAncient02::~TOFenceAncient02() {
+    unregister_object_by_id();
+    free_collision_body_parts();
 }
 
-TObjBase *TOFenceAncient02::create(ObjectSetData *set_data) {
-    return new TOFenceAncient02(tl_05, set_data);
+void TOFenceAncient02::load_resources() {
+    BmlResource *resource = new BmlResource(1, &bm_fd_obj_n_saku_6x2_resource_descriptor, 0, 0, NULL);
+    model_resource = resource;
+    NJS_TEXLIST **lists = new NJS_TEXLIST *[4];
+    texlists = lists;
+    lists[0] = model_resource->models[0].texlist;
+    texlists[1] = LoadPvmFileTls(texture_file_b);
+    texlists[2] = LoadPvmFileTls(texture_file_g);
+    texlists[3] = LoadPvmFileTls(texture_file_p);
 }
 
 void TOFenceAncient02::unload_resources() {
@@ -60,38 +73,24 @@ void TOFenceAncient02::unload_resources() {
     }
 }
 
-void TOFenceAncient02::load_resources() {
-    BmlResource *resource = new BmlResource(1, &bm_fd_obj_n_saku_6x2_resource_descriptor, 0, 0, NULL);
-    model_resource = resource;
-    NJS_TEXLIST **lists = new NJS_TEXLIST *[4];
-    texlists = lists;
-    lists[0] = model_resource->models[0].texlist;
-    texlists[1] = LoadPvmFileTls(texture_file_b);
-    texlists[2] = LoadPvmFileTls(texture_file_g);
-    texlists[3] = LoadPvmFileTls(texture_file_p);
+TObjBase *TOFenceAncient02::create(ObjectSetData *set_data) {
+    return new TOFenceAncient02(tl_05, set_data);
 }
 
-// Defined after load_resources, which addresses each by its own symbol.
-__declspec(section ".rodata") const char TOFenceAncient02::texture_file_b[] = "o_fence_ancient_b.gvm";
-__declspec(section ".rodata") const char TOFenceAncient02::texture_file_g[] = "o_fence_ancient_g.gvm";
-__declspec(section ".rodata") const char TOFenceAncient02::texture_file_p[] = "o_fence_ancient_p.gvm";
-
-TOFenceAncient02::~TOFenceAncient02() {
-    unregister_object_by_id();
-    free_collision_body_parts();
+void TOFenceAncient02::open() {
+    object_state = STATE_OPEN;
+    is_open = 1;
+    set_collision_body_flags(0, COLLISION_BODY_IGNORE_PLAYER);
 }
 
-TOFenceAncient02::TOFenceAncient02(TObject *parent, ObjectSetData *set_data) : TOFence(parent) {
-    m_name = class_name;
-    apply_object_set_data(set_data);
-    model = model_resource->models[0].model;
-    texlist = texlists[read_texture_variant()];
-    motion = model_resource->motions[0].motion;
-    animation_end_frame = (f32)motion->nbFrame - 1.0f;
-    init_collision_body_parts(fence_ancient02_collision_bodies, 3);
-    refresh_collision_body_centers(this);
-    register_object_by_id();
-    read_trigger_params();
-    view_range = 400.0f;
-    model_radius = 40.0f;
+const char TOFenceAncient02::texture_file_b[] = "o_fence_ancient_b.gvm";
+const char TOFenceAncient02::texture_file_g[] = "o_fence_ancient_g.gvm";
+const char TOFenceAncient02::texture_file_p[] = "o_fence_ancient_p.gvm";
+
+void TOFenceAncient02::close() {
+    object_state = STATE_CLOSED;
+    is_open = 0;
+    clear_collision_body_flags(0, COLLISION_BODY_IGNORE_PLAYER);
 }
+
+void TOFenceAncient02::update_demo() {}

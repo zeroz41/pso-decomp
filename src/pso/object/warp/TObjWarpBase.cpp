@@ -1,0 +1,1161 @@
+#include "pso/system/memory.h"
+#include "pso/system/BmlAccessors.h"
+#include "pso/render/GinjaMaterialTextureSlot.h"
+#include "pso/map/FloorTransition.h"
+#include "pso/network/protocol/subcmd_6x.h"
+#include "pso/object/base/CollisionBodySet.h"
+#include "pso/render/GinjaTexture.h"
+#include "pso/ui/window/WindowMenuFactory.h"
+#include "types.h"
+#include <string.h>
+#include <stdio.h>
+
+#include "pso/quest/challenge/ChallengeMode.h"
+#include "pso/ui/window/TWindowBase.h"
+#include "pso/system/vector.h"
+#include "pso/camera/TCameraCtrl.h"
+#include "pso/ui/window/TWindowSubComCard.h"
+#include "pso/ui/window/TWindowMenu.h"
+#include "pso/object/door/TObjDoorJung.h"
+#include "pso/player/TObjPlayer.h"
+#include "pso/ui/frontend/TAdVIConfigGC.h"
+#include "pso/system/task/TObject.h"
+#include "pso/system/task/TMainTask.h"
+#include "pso/technique/TTecLukerCol.h"
+#include "pso/ui/window/TWindowSubComCardList.h"
+#include "pso/object/warp/TObjWarpString.h"
+#include "pso/object/warp/TObjMapWarpForest.h"
+#include "pso/ui/keyboard/TKeyBoardControl.h"
+#include "pso/object/warp/TObjAreaWarp.h"
+#include "pso/object/warp/TObjAreaWarpEnding.h"
+#include "pso/object/warp/TObjAreaWarpEndingJung.h"
+#include "pso/object/warp/TObjAreaWarpForest.h"
+#include "pso/object/warp/TObjAreaWarpQuest.h"
+#include "pso/object/warp/TObjMapForceWarp.h"
+#include "pso/object/warp/TObjMapWarp.h"
+#include "pso/ui/frontend/TAdStorySelectGC.h"
+#include "pso/effect/particle/TParticleCtrl.h"
+#include "pso/boss/darkfalz/TBoss4DarkFalz.h"
+#include "pso/ui/city/THunterGuildSeqOffline.h"
+#include "pso/network/TLobby.h"
+#include "pso/npc/TNpcPlayer.h"
+#include "pso/quest/TQuestVmDownLoadServer.h"
+#include "pso/ui/hud/TRaderMapCore.h"
+#include "pso/ui/window/TWindowCtrl.h"
+#include "pso/ui/window/TWindowSubTradeMain.h"
+#include "pso/npc/TObjNpcEnemy.h"
+#include "pso/ui/font/MenuFontGlyphs.h"
+#include "pso/ui/MenuText.h"
+#include "pso/object/warp/TObjCityMainWarp.h"
+#include <ginja/TextureState.h>
+#include "pso/object/TObjLuker.h"
+#include "pso/object/warp/TObjWarpJung.h"
+#include "pso/ui/frontend/TAdChrSelASlotGC.h"
+#include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
+#include "pso/object/warp/TObjWarpBase.h"
+#include "pso/technique/TTecLuker.h"
+#include "pso/object/base/TObjMotion.h"
+#include "pso/map/FloorMapSelection.h"
+#include <ginja/MatrixReflect.h>
+#include "pso/system/GameModeQueries.h"
+#include "pso/object/DisplayNames.h"
+#include "pso/render/render_util.h"
+#include "pso/network/client_id.h"
+#include "pso/quest/StoryQuestProgress.h"
+#include <dolphin/base/PPCArch.h>
+#include "pso/system/SoundEffect.h"
+#include "pso/player/PlayerCommands.h"
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixOps.h>
+#include <ginja/ModelDrawContext.h>
+#include <ginja/GinjaMaterial.h>
+
+#include "pso/object/base/TObjAction.h"
+#include "pso/system/BmlResource.h"
+#include "pso/system/BmlResourceDescriptor.h"
+#include "pso/render/psoLoadTexture.h"
+#include "pso/object/warp/ForestWarpResources.h"
+#include <ginja/DebugFont.h>
+#include "pso/system/ControllerInputState.h"
+#include "pso/network/protocol/protocol_types.h"
+#include "pso/system/byteswap.h"
+#include "pso/system/ControllerInput.h"
+#include "pso/ui/keyboard/SystemBootInit.h"
+#include "pso/ui/keyboard/KeyBoardMenu.h"
+#include "pso/ui/window/WindowLayout.h"
+#include "pso/render/NinjaUtil.h"
+#include "pso/object/base/TObjBase.h"
+#include "pso/system/TFadeOut.h"
+#include "pso/player/PlayerSlots.h"
+#include "pso/npc/NpcPartnerControl.h"
+#include "pso/quest/QuestStoryFlags.h"
+#include "pso/object/base/EntityId.h"
+#include "ArrayCount.h"
+#include "pso/system/TextGroup.h"
+#include "pso/system/scene/OfflineGameScene.h"
+#include "pso/system/scene/TScene.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
+
+BmlResource *forest_warp_bml_resource;
+NJS_TEXLIST *forest_warp_texture_list;
+// Set by the override_warp_dest_floor quest opcode, cleared by restore_warp_dest_floor; while it is set,
+// TObjAreaWarp's ctor sends the warp to the next floor.
+s32 warp_dest_floor_overridden;
+
+const char *fs_obj_warp_model_names[] = {
+    "fs_obj_warp.gj",
+    "fs_obj_warp_beam.gj",
+    "fs_obj_warp_dai.gj",
+    "fs_obj_warp_dai_beam.gj",
+    "fs_obj_warp_n.gj",
+    "fs_obj_warp_n_beam.gj",
+    NULL,
+};
+const char *fs_obj_warp_motion_names[] = {
+    "fs_obj_warp_beam.njm",
+    "fs_obj_warp_dai_beam.njm",
+    "fs_obj_warp_n_beam.njm",
+    NULL,
+};
+BmlResourceDescriptor forest_warp_resource_descriptor = {
+    "fs_obj_warp.bml", fs_obj_warp_model_names, fs_obj_warp_motion_names, 6, 3,
+};
+
+Vec map_warp_destination_offsets[4] = {
+    { 10.0f, 0.0f, 10.0f },
+    { 10.0f, 0.0f, -10.0f },
+    { -10.0f, 0.0f, 10.0f },
+    { -10.0f, 0.0f, -10.0f },
+};
+
+// Screen position of the warp id string: one entry for a single screen, then the
+// split-screen views of camera 2 (1 entry), 3 (2) and 4 (4), see TObjWarpString::get_screen_position.
+WarpStringScreenPosition warp_string_screen_position_table[10] = {
+    { { 320.0f }, { 200.0f } }, { { 320.0f }, { 120.0f } }, { { 320.0f }, { 260.0f } }, { { 160.0f }, { 120.0f } },
+    { { 480.0f }, { 120.0f } }, { { 320.0f }, { 260.0f } }, { { 160.0f }, { 120.0f } }, { { 480.0f }, { 120.0f } },
+    { { 160.0f }, { 260.0f } }, { { 480.0f }, { 260.0f } },
+};
+
+void bswap_6x94_inter_level_warp(G_InterLevelWarp_6x94 *packet) {
+    packet->bswap_header();
+    bswap_16(reinterpret_cast<u16 *>(&packet->floor));
+}
+
+void TObjPlayer::set_entrance_id(s32 id) {
+    entrance_id = id;
+}
+
+s32 FloorTransition::get_next_floor() {
+    return next_floor;
+}
+
+TObjMapWarpForest::~TObjMapWarpForest() {}
+
+void TObjMapForceWarp::open_confirm_window(s32) {}
+
+NJS_OBJECT *get_forest_warp_model(s32 index) {
+    return get_bml_model(forest_warp_bml_resource, index);
+}
+
+NJS_MOTION *get_forest_warp_motion(s32 index) {
+    return get_bml_motion(forest_warp_bml_resource, index);
+}
+
+NJS_TEXLIST *get_forest_warp_textures() {
+    return forest_warp_texture_list;
+}
+
+int TAdStorySelectGC::get_story_select() {
+    return story_select_cursor;
+}
+
+void load_forest_warp_resources(void) {
+    BmlResource *resource = new BmlResource(5, &forest_warp_resource_descriptor, 0, 0, NULL);
+    forest_warp_bml_resource = resource;
+    forest_warp_texture_list = LoadPvmFileTls("fs_obj_warp.gvm");
+}
+
+void TObjWarpBase::free_globals() {
+    if (forest_warp_texture_list != NULL) {
+        release_texture_list(forest_warp_texture_list);
+        safe_free(forest_warp_texture_list);
+        forest_warp_texture_list = NULL;
+    }
+    delete forest_warp_bml_resource;
+    forest_warp_bml_resource = 0;
+}
+
+// Read by is_warp_enabled and can_warp; TLobby sets and clears it.
+s32 quest_warp_enabled = 1;
+const char *TObjWarpBase::class_name = "TObjWarpBase";
+
+TObjWarpBase::TObjWarpBase(TObject *parent, ObjectSetData *set_data) : TObjColli(parent) {
+    m_name = class_name;
+    apply_object_set_data(set_data);
+    warp_range = 10.0f;
+    menu_window = NULL;
+    field_collider = new TTecLukerCol(&position, this, 1);
+    user_client_id = NO_ENTITY_ID;
+}
+
+TObjWarpBase::~TObjWarpBase() {
+    close_menu();
+}
+
+TObjPlayer *find_warp_player_in_range(TObjWarpBase *warp, u16 client_id, f32 range) {
+    TObjPlayer *player = get_player_by_client_id(client_id);
+    if ((player != NULL) && (xz_distance_squared(&warp->position, &player->position) < (range * range))) {
+        if (player->is_controls_locked() == 1) {
+            return NULL;
+        }
+        return player;
+    }
+    return NULL;
+}
+
+void TObjWarpBase::close_menu() {
+    TWindowMenu *window = menu_window;
+    if (window != NULL) {
+        window->close();
+        menu_window = NULL;
+        TObjPlayer *player = get_player_by_client_id(user_client_id);
+        if (player != NULL) {
+            player->pad_binding.enable_buttons(4);
+        }
+        user_client_id = NO_ENTITY_ID;
+    }
+}
+
+s32 TObjWarpBase::is_warp_enabled() {
+    TObjPlayer *player;
+    u32 id = this->user_client_id;
+
+    player = NULL;
+    if ((id != NO_ENTITY_ID) && ((player = get_player_by_client_id(id)) == NULL || player->is_controls_locked())) {
+        return 0;
+    }
+    if (quest_warp_enabled == 0) {
+        return 0;
+    }
+    if (TLobby::connection_lost != 0) {
+        return 0;
+    }
+    if ((player != NULL) && player->is_actor_dead()) {
+        return 0;
+    }
+    if (player != NULL) {
+        return player->is_action_input_disabled() == 0;
+    }
+    if ((player != NULL) && player->is_hidden()) {
+        return 0;
+    }
+    return 1;
+}
+
+s32 TObjWarpBase::is_choice_confirmed() {
+    return test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_A);
+}
+
+s32 TObjWarpBase::is_choice_confirmed_by(s32 client_id) {
+    return test_pressed_buttons_with_cstick(&controller_input_state.controllers[client_id], BUTTON_A);
+}
+
+const char *TObjMapWarp::class_name = "TObjMapWarp";
+
+// The set entry's scale holds the destination; each player gets a spot at its offset from it.
+TObjMapWarp::TObjMapWarp(TObject *parent, ObjectSetData *set_data) : TObjWarpBase(parent, set_data) {
+    s32 i;
+    m_name = class_name;
+    for (i = 0; i < ARRAY_COUNT(map_warp_destination_offsets); i++) {
+        push_matrix_from(identity_matrix);
+        post_translate_matrix(&scale.x);
+        rotate_matrix_y(0, rotation.y);
+        matrix_mult_vec(NULL, &map_warp_destination_offsets[i], &destinations[i]);
+        pop_matrix();
+        playerPopups[i] = 0;
+    }
+}
+
+TObjMapWarp::~TObjMapWarp() {
+    close_menu();
+}
+
+void TObjMapWarp::close_menu() {
+    for (s32 slot = 0; slot < ARRAY_COUNT(playerPopups); ++slot)
+        closePlayerWindow((u16)slot);
+}
+
+void TObjMapWarp::closePlayerWindow(u16 slot) {
+    TObjPlayer *player;
+    if (playerPopups[slot] != NULL) {
+        playerPopups[slot]->close();
+        playerPopups[slot] = NULL;
+        player = get_player_by_client_id(slot);
+        if (player != NULL) {
+            player->pad_binding.enable_buttons(4);
+        }
+    }
+}
+
+void TObjMapWarp::open_confirm_window(s32 client_id) {
+    if (playerPopups[client_id] == NULL) {
+        playerPopups[client_id] = create_window_menu(get_window_layout_position(51), 1, client_id);
+        playerPopups[client_id]->add_text_entry(get_localized_text_entry(TEXT_GROUP_FLOOR_NAMES, TEXT_FLOOR_NAMES_WARP),
+                                                2, 0, -1);
+        playerPopups[client_id]->calc_window_size();
+        playerPopups[client_id]->align_menu_entry_positions();
+        playerPopups[client_id]->set_cursor_ignores_main_stick();
+        playerPopups[client_id]->disable_input();
+    }
+}
+
+s32 TObjMapWarp::can_warp(u16 client_id) {
+    TObjPlayer *player;
+    u32 id;
+
+    id = client_id;
+    player = NULL;
+    if ((id != NO_ENTITY_ID) && ((player = get_player_by_client_id(id)) == NULL || player->is_controls_locked())) {
+        return 0;
+    }
+    if (quest_warp_enabled == 0) {
+        return 0;
+    }
+    if (TLobby::connection_lost != 0) {
+        return 0;
+    }
+    if ((player != NULL) && player->is_actor_dead()) {
+        return 0;
+    }
+    if (player != NULL) {
+        return player->is_action_input_disabled() == 0;
+    }
+    return 1;
+}
+
+void TObjMapWarp::process_player_warps() {
+    s32 i;
+    TObjPlayer *t;
+    s32 j;
+    if (is_split_screen_active() == 1) {
+        for (i = 0; i < ARRAY_COUNT(playerPopups); i++) {
+            if (!can_warp(i)) {
+                if (playerPopups[i] != NULL) {
+                    playerPopups[i]->close();
+                    playerPopups[i] = NULL;
+                }
+            } else {
+                if (playerPopups[i] != NULL) {
+                    ((TObject *)playerPopups[i])->clear_update_suspension();
+                    ((TObject *)playerPopups[i])->allow_rendering();
+                }
+                t = find_warp_player_in_range(this, i, this->warp_range);
+                if (t != NULL) {
+                    this->open_confirm_window(t->get_entity_id());
+                    if (t->is_target_valid() && this->is_choice_confirmed_by(t->get_controller_port()) != 0) {
+                        for (j = 0; j < ARRAY_COUNT(destinations); j++) {
+                            if (test_player_body_overlap_at(this, t, &destinations[j]) == 0) {
+                                send_6x55_intra_map_warp(t->get_entity_id(), &destinations[j], this->set_params[0]);
+                            }
+                        }
+                    }
+                } else {
+                    this->closePlayerWindow(i);
+                }
+            }
+        }
+        return;
+    }
+    if (!is_warp_enabled()) {
+        if (this->menu_window != NULL) {
+            this->menu_window->close();
+            this->menu_window = NULL;
+        }
+    } else {
+        TObjPlayer *t2;
+        s32 j2;
+        if (this->menu_window != NULL) {
+            this->menu_window->clear_update_suspension();
+            this->menu_window->allow_rendering();
+        }
+        t2 = find_warp_player_in_range(this, local_client_id, this->warp_range);
+        if (t2 != NULL) {
+            this->open_confirm_window(local_client_id);
+            if (t2->is_target_valid() && this->is_choice_confirmed_by(t2->get_controller_port()) != 0) {
+                for (j2 = 0; j2 < ARRAY_COUNT(destinations); j2++) {
+                    if (test_player_body_overlap_at(this, t2, &destinations[j2]) == 0) {
+                        send_6x55_intra_map_warp(t2->get_entity_id(), &destinations[j2], this->set_params[0]);
+                    }
+                }
+            }
+        } else {
+            this->close_menu();
+        }
+    }
+}
+
+void TObjMapWarp::draw_debug_destinations() {
+    Vec *end;
+    s32 i;
+    set_debug_text_color(0xFF00FF);
+    debug_printf_at(0x13001C, "<- DST POS X");
+    debug_printf_at(0x13001D, "<- DST POS Y");
+    debug_printf_at(0x13001E, "<- DST POS Z");
+    debug_printf_at(0x130020, "<- DST ANG Y");
+    set_debug_text_color(0xF0F0F0FF);
+    for (i = 0; i < ARRAY_COUNT(destinations); i++) {
+        Vec b;
+        Vec a = { 0.0f, 0.0f, -3.0f };
+        push_matrix_from(identity_matrix);
+        post_translate_matrix(&scale.x);
+        rotate_matrix_y(0, rotation.y);
+        end = &destinations[i];
+        matrix_mult_vec(NULL, &map_warp_destination_offsets[i], end);
+        pop_matrix();
+        push_matrix_from(identity_matrix);
+        post_translate_matrix(&end->x);
+        rotate_matrix_y(0, set_params[0]);
+        matrix_mult_vec(NULL, &a, &a);
+        pop_matrix();
+        VecCopy(&b, end);
+        b.y += 5.0f;
+        a.y += 5.0f;
+        debug_draw_line(&b, &a, 0xFFFF0000, 0xFFFF0000);
+        debug_draw_marker(end, 15.0f);
+    }
+}
+
+const char *TObjMapWarpForest::class_name = "TObjMapWarpForest";
+
+TObjMapWarpForest::TObjMapWarpForest(TObject *parent, ObjectSetData *set_data) : TObjMapWarp(parent, set_data) {
+    m_name = class_name;
+    baseModel = get_forest_warp_model(4);
+    beamModel = get_forest_warp_model(5);
+    motion = get_forest_warp_motion(2);
+    textures = get_forest_warp_textures();
+    frame = 0.0f;
+}
+
+void TObjMapWarpForest::run_task() {
+    this->frame += 4.0f;
+    if ((f32)(this->motion->nbFrame - 1) < this->frame)
+        this->frame = 0.0f;
+    process_player_warps();
+}
+
+void TObjMapWarpForest::render() {
+    if (this->update_object_view_visibility(400.0f, 20.0f) != 0) {
+        set_texture_list(textures);
+        push_matrix();
+        post_translate_matrix(&position.x);
+        rotate_matrix_y(0, this->rotation.y);
+        draw_ginja_object(baseModel);
+        begin_effect_render();
+        draw_ginja_model_with_motion(beamModel, motion, frame);
+        end_effect_render();
+        pop_matrix();
+    }
+}
+
+const char *TObjAreaWarp::class_name = "TObjAreaWarp";
+
+TObjAreaWarp::TObjAreaWarp(TObject *parent, ObjectSetData *set_data) : TObjWarpBase(parent, set_data) {
+    m_name = class_name;
+    dest_floor = set_params[0];
+    if (warp_dest_floor_overridden != 0) {
+        dest_floor = get_current_floor() + 1;
+    }
+    party_check = NULL;
+}
+
+TObjAreaWarp::~TObjAreaWarp() {
+    if (party_check != NULL) {
+        delete party_check;
+        party_check = NULL;
+    }
+    close_menu();
+}
+
+void TObjAreaWarp::open_confirm_window(s32 client_id) {
+    TObjPlayer *player;
+
+    if (this->menu_window == NULL) {
+        this->menu_window = create_window_menu(get_window_layout_position(51), 1, client_id);
+        if (get_game_play_mode() == GAME_PLAY_MODE_CHALLENGE) {
+            this->menu_window->add_text_entry(get_area_title(), 2, 0, -1);
+        } else {
+            this->menu_window->add_text_entry(get_floor_destination_name(get_floor_area(this->dest_floor)), 2, 0, -1);
+        }
+        this->menu_window->calc_window_size();
+        this->menu_window->align_menu_entry_positions();
+        this->menu_window->set_cursor_ignores_main_stick();
+        this->menu_window->disable_input();
+        this->user_client_id = client_id;
+        player = get_player_by_client_id(this->user_client_id);
+        if (player != NULL) {
+            player->pad_binding.disable_buttons(4);
+        }
+    }
+}
+
+s32 TObjAreaWarp::is_warp_enabled() {
+    if (is_split_screen_active() == 1) {
+        for (s32 i = 0; i < 4; i++) {
+            TObjPlayer *player = get_player_by_client_id(i);
+            if ((player != NULL) && player->is_controls_locked()) {
+                return 0;
+            }
+        }
+    }
+    return TObjWarpBase::is_warp_enabled();
+}
+
+void TObjAreaWarp::handle_area_selection() {
+    s32 found;
+    s32 i;
+    TObjPlayer *t;
+    if (!is_warp_enabled()) {
+        if (menu_window != NULL) {
+            menu_window->close();
+            menu_window = NULL;
+        }
+    } else {
+        if (menu_window != NULL) {
+            menu_window->clear_update_suspension();
+            menu_window->allow_rendering();
+        }
+        if (is_split_screen()) {
+            found = 0;
+            if (party_check != NULL) {
+                party_check->update_visibility();
+                if (party_check->get_all_in_range() == 0) {
+                    this->close_menu();
+                    return;
+                }
+            }
+            for (i = 0; i < 4; i++) {
+                t = find_warp_player_in_range(this, i, warp_range);
+                if (t != NULL) {
+                    found = 1;
+                    if (party_check != NULL) {
+                        this->open_confirm_window(party_check->find_active_player());
+                    } else {
+                        this->open_confirm_window(t->get_entity_id());
+                    }
+                    if (this->is_choice_confirmed_by(i) != 0) {
+                        this->close_menu();
+                        this->confirm_area_transfer(t);
+                    }
+                }
+            }
+            if (found == 0) {
+                this->close_menu();
+            }
+        } else {
+            TObjPlayer *t2 = find_warp_player_in_range(this, local_client_id, warp_range);
+            if (t2 != NULL) {
+                this->open_confirm_window(local_client_id);
+                if (this->is_choice_confirmed_by(t2->get_controller_port()) != 0) {
+                    this->close_menu();
+                    this->confirm_area_transfer(t2);
+                }
+            } else {
+                this->close_menu();
+            }
+        }
+    }
+}
+
+void TObjAreaWarp::confirm_area_transfer(TObjPlayer *player) {
+    floor_transition_state.set_next_floor(this->dest_floor, get_floor_map_terrain(this->dest_floor));
+    request_area_change();
+    send_inter_level_warp_all(floor_transition_state.get_next_floor());
+    send_6x21_inter_level_warp(player, floor_transition_state.get_next_floor());
+    play_sound_effect(0x40003205, NULL, 0, 0);
+}
+
+void handle_6x94_inter_level_warp(game_subcommand *subcommand) {
+    G_InterLevelWarp_6x94 *packet = static_cast<G_InterLevelWarp_6x94 *>(subcommand);
+    bswap_6x94_inter_level_warp(packet);
+    if (packet->floor != get_current_floor()) {
+        floor_transition_state.set_next_floor(packet->floor, get_floor_map_terrain(packet->floor));
+        request_area_change();
+        TWindowCtrl::suppress_slot(local_client_id);
+        send_inter_level_warp_all(floor_transition_state.get_next_floor());
+        TObjPlayer *p = get_player_by_client_id(local_client_id);
+        if (p != 0) {
+            send_6x21_inter_level_warp(p, floor_transition_state.get_next_floor());
+        }
+    }
+}
+
+void TObjAreaWarp::debug_print_area_num() {
+    dest_floor = set_params[0];
+    set_debug_text_color(0xFF00FF);
+    debug_printf_at(0x130020, "<- AREA NUM : %d", dest_floor);
+    set_debug_text_color(0xF0F0F0FF);
+}
+
+const char *TObjAreaWarpForest::class_name = "TObjAreaWarpForest";
+
+TObjAreaWarpForest::TObjAreaWarpForest(TObject *parent, ObjectSetData *set_data) : TObjAreaWarp(parent, set_data) {
+    m_name = class_name;
+    beam_frame = 0.0f;
+    beam_rotation = 0;
+    set_params[2] %= FOREST_WARP_BEAM_COLOR_COUNT;
+    if ((get_game_play_mode() == GAME_PLAY_MODE_CHALLENGE) && (set_params[2] == FOREST_WARP_BEAM_BLUE)) {
+        queue_destruction();
+        return;
+    }
+    warp_model = get_forest_warp_model(0);
+    beam_model = get_forest_warp_model(1);
+    beam_motion = get_forest_warp_motion(0);
+    textures = get_forest_warp_textures();
+    if (is_split_screen_active() == 1) {
+        party_check = new WarpPartyCheck(&position, 20.0f);
+    } else {
+        party_check = NULL;
+    }
+}
+
+TObjAreaWarpForest::~TObjAreaWarpForest() {}
+
+void TObjAreaWarpForest::run_task() {
+    beam_frame += 4.0f;
+    if (static_cast<f32>(beam_motion->nbFrame - 1) < beam_frame) {
+        beam_frame = 0.0f;
+    }
+    beam_rotation += 0x150;
+    handle_area_selection();
+}
+
+void TObjAreaWarpForest::confirm_area_transfer(TObjPlayer *player) {
+    TObjAreaWarp::confirm_area_transfer(player);
+}
+
+void TObjAreaWarpForest::render() {
+    NJS_OBJECT *m;
+    NJS_OBJECT *n;
+    if (this->update_object_view_visibility(400.0f, 20.0f) != 0) {
+        u16 cols[2] = { 3, 2 };
+        n = beam_model->child;
+        while (n != NULL) {
+            if (n->model != 0) {
+                set_ginja_model_texture_slot(n->ginja_model, cols[this->set_params[2]]);
+            }
+            n = n->child;
+        }
+        m = warp_model;
+        set_texture_list(textures);
+        push_matrix();
+        post_translate_matrix(&position.x);
+        rotate_matrix_y(NULL, this->rotation.y);
+        push_matrix();
+        post_translate_matrix(m->pos);
+        draw_ginja_model(m->model);
+        begin_effect_render();
+        m = m->child;
+        while (m != NULL) {
+            push_matrix();
+            post_translate_matrix(m->pos);
+            rotate_matrix_zyx(NULL, m->ang[0], m->ang[1], m->ang[2]);
+            rotate_matrix_x(NULL, static_cast<s32>(beam_rotation));
+            draw_ginja_model(m->model);
+            pop_matrix();
+            m = m->sibling;
+        }
+        end_effect_render();
+        pop_matrix();
+        begin_effect_render();
+        draw_ginja_model_with_motion(beam_model, beam_motion, this->beam_frame);
+        end_effect_render();
+        pop_matrix();
+    }
+}
+
+void TObjAreaWarpForest::debug_print_area_num() {
+    this->TObjAreaWarp::debug_print_area_num();
+    set_debug_text_color(0xFF00FF);
+    if (set_params[2] < 0) {
+        set_params[2] = 0;
+    }
+    set_params[2] %= FOREST_WARP_BEAM_COLOR_COUNT;
+    if (set_params[2] == FOREST_WARP_BEAM_BLUE) {
+        set_debug_text_color(0xFFFFFF);
+        debug_printf_at(0x130022, "<- COLOR : BLUE");
+    } else {
+        set_debug_text_color(0xFF0000FF);
+        debug_printf_at(0x130022, "<- COLOR : RED");
+    }
+    set_debug_text_color(0xF0F0F0FF);
+}
+
+const char *TObjAreaWarpQuest::class_name = "TObjAreaWarpQuest";
+
+TObjAreaWarpQuest::TObjAreaWarpQuest(TObject *parent, ObjectSetData *set_data) : TObjAreaWarp(parent, set_data) {
+    m_name = class_name;
+    beam_frame = 0.0f;
+    beam_rotation = 0;
+    set_params[2] %= FOREST_WARP_BEAM_COLOR_COUNT;
+    this->player_set_id = (s32)this->scale.x;
+    warp_model = get_forest_warp_model(0);
+    beam_model = get_forest_warp_model(1);
+    beam_motion = get_forest_warp_motion(0);
+    textures = get_forest_warp_textures();
+    if (is_split_screen_active() == 1) {
+        party_check = new WarpPartyCheck(&position, 20.0f);
+    } else {
+        party_check = NULL;
+    }
+}
+
+TObjAreaWarpQuest::~TObjAreaWarpQuest() {}
+
+void TObjAreaWarpQuest::run_task() {
+    beam_frame += 4.0f;
+    if (static_cast<f32>(beam_motion->nbFrame - 1) < beam_frame) {
+        beam_frame = 0.0f;
+    }
+    beam_rotation += 0x150;
+    handle_area_selection();
+}
+
+void TObjAreaWarpQuest::render() {
+    NJS_OBJECT *m;
+    NJS_OBJECT *n;
+    if (this->update_object_view_visibility(400.0f, 20.0f) != 0) {
+        u16 cols[2] = { 3, 2 };
+        n = beam_model->child;
+        while (n != NULL) {
+            if (n->model != 0) {
+                set_ginja_model_texture_slot(n->ginja_model, cols[set_params[2]]);
+            }
+            n = n->child;
+        }
+        m = warp_model;
+        set_texture_list(textures);
+        push_matrix();
+        post_translate_matrix(&position.x);
+        rotate_matrix_y(NULL, this->rotation.y);
+        push_matrix();
+        post_translate_matrix(m->pos);
+        draw_ginja_model(m->model);
+        begin_effect_render();
+        m = m->child;
+        while (m != NULL) {
+            push_matrix();
+            post_translate_matrix(m->pos);
+            rotate_matrix_zyx(NULL, m->ang[0], m->ang[1], m->ang[2]);
+            rotate_matrix_x(NULL, static_cast<s32>(beam_rotation));
+            draw_ginja_model(m->model);
+            pop_matrix();
+            m = m->sibling;
+        }
+        end_effect_render();
+        pop_matrix();
+        begin_effect_render();
+        draw_ginja_model_with_motion(beam_model, beam_motion, this->beam_frame);
+        end_effect_render();
+        pop_matrix();
+    }
+}
+
+void TObjAreaWarpQuest::debug_print_area_num() {
+    this->TObjAreaWarp::debug_print_area_num();
+    if (scale.x < 0.0f) {
+        scale.x = 0.0f;
+    }
+    player_set_id = (s32)scale.x;
+    if (set_params[2] < 0) {
+        set_params[2] = 0;
+    }
+    set_params[2] %= FOREST_WARP_BEAM_COLOR_COUNT;
+    set_debug_text_color(0xFF00FF);
+    debug_printf_at(0x13001C, "<- PLAYER SET ID : %d", player_set_id);
+    if (set_params[2] == FOREST_WARP_BEAM_BLUE) {
+        set_debug_text_color(0xFFFFFF);
+        debug_printf_at(0x130022, "<- COLOR : BLUE");
+    } else {
+        set_debug_text_color(0xFF0000FF);
+        debug_printf_at(0x130022, "<- COLOR : RED");
+    }
+    set_debug_text_color(0xF0F0F0FF);
+}
+
+void TObjAreaWarpQuest::confirm_area_transfer(TObjPlayer *player) {
+    s32 i;
+    TObjPlayer *p;
+    floor_transition_state.set_next_floor(dest_floor, get_floor_map_terrain(dest_floor));
+    request_area_change();
+    if (player != 0 && player_set_id > 1) {
+        player->set_entrance_id(player_set_id);
+    }
+    if (player_set_id > 1) {
+        for (i = 0; i < 4; i++) {
+            p = get_player_by_client_id(i);
+            if (p != 0 && p->is_local_npc() && p->get_npc_controller() != NO_ENTITY_ID) {
+                p->set_entrance_id(player_set_id);
+            }
+        }
+    }
+    send_inter_level_warp_all(floor_transition_state.get_next_floor());
+    send_6x21_inter_level_warp(player, floor_transition_state.get_next_floor());
+}
+
+const char *TObjAreaWarpEnding::class_name = "TObjAreaWarpEnding";
+
+TObjAreaWarpEnding::TObjAreaWarpEnding(TObject *parent, ObjectSetData *set_data) : TObjAreaWarp(parent, set_data) {
+    m_name = class_name;
+    beam_frame = 0.0f;
+    beam_rotation = 0;
+    set_params[2] %= FOREST_WARP_BEAM_COLOR_COUNT;
+    warp_model = get_forest_warp_model(0);
+    beam_model = get_forest_warp_model(1);
+    beam_motion = get_forest_warp_motion(0);
+    textures = get_forest_warp_textures();
+    if (is_split_screen_active() == 1) {
+        party_check = new WarpPartyCheck(&position, 20.0f);
+    } else {
+        party_check = NULL;
+    }
+}
+
+TObjAreaWarpEnding::~TObjAreaWarpEnding() {}
+
+void TObjAreaWarpEnding::run_task() {
+    beam_frame += 4.0f;
+    if (static_cast<f32>(beam_motion->nbFrame - 1) < beam_frame) {
+        beam_frame = 0.0f;
+    }
+    beam_rotation += 0x150;
+    handle_area_selection();
+}
+
+void TObjAreaWarpEnding::render() {
+    NJS_OBJECT *root;
+    NJS_OBJECT *node;
+    if (update_object_view_visibility(400.0f, 20.0f) == 0) {
+        return;
+    }
+    u16 ids[2] = { 3, 2 };
+    for (node = beam_model->child; node != 0; node = node->child) {
+        if (node->model != 0) {
+            set_ginja_model_texture_slot(node->ginja_model, ids[set_params[2]]);
+        }
+    }
+    root = warp_model;
+    set_texture_list(textures);
+    push_matrix();
+    post_translate_matrix(&position.x);
+    rotate_matrix_y(NULL, rotation.y);
+    push_matrix();
+    post_translate_matrix(root->pos);
+    draw_ginja_model(root->model);
+    begin_effect_render();
+    for (root = root->child; root != 0; root = root->sibling) {
+        push_matrix();
+        post_translate_matrix(root->pos);
+        rotate_matrix_zyx(NULL, root->ang[0], root->ang[1], root->ang[2]);
+        rotate_matrix_x(NULL, static_cast<s32>(beam_rotation));
+        draw_ginja_model(root->model);
+        pop_matrix();
+    }
+    end_effect_render();
+    pop_matrix();
+    begin_effect_render();
+    draw_ginja_model_with_motion(beam_model, beam_motion, beam_frame);
+    end_effect_render();
+    pop_matrix();
+}
+
+void TObjAreaWarpEnding::debug_print_area_num() {
+    this->TObjAreaWarp::debug_print_area_num();
+    set_debug_text_color(0xFF00FF);
+    if (set_params[2] < 0) {
+        set_params[2] = 0;
+    }
+    set_params[2] %= FOREST_WARP_BEAM_COLOR_COUNT;
+    if (set_params[2] == FOREST_WARP_BEAM_BLUE) {
+        set_debug_text_color(0xFFFFFF);
+        debug_printf_at(0x130022, "<- COLOR : BLUE");
+    } else {
+        set_debug_text_color(0xFF0000FF);
+        debug_printf_at(0x130022, "<- COLOR : RED");
+    }
+    set_debug_text_color(0xF0F0F0FF);
+}
+
+void TObjAreaWarpEnding::open_confirm_window(s32 client_id) {
+    if (this->menu_window == NULL) {
+        this->menu_window = create_window_menu(get_window_layout_position(51), 1, client_id);
+        if (get_main_phase() == MAIN_PHASE_OFFLINE_GAME) {
+            this->menu_window->add_text_entry(
+                get_localized_text_entry(TEXT_GROUP_FLOOR_NAMES, TEXT_FLOOR_NAMES_EPILOGUE), 3, 0, -1);
+        } else {
+            this->menu_window->add_text_entry(
+                get_localized_text_entry(TEXT_GROUP_FLOOR_NAMES, TEXT_FLOOR_NAMES_PIONEER_2), 2, 0, -1);
+        }
+        this->menu_window->calc_window_size();
+        this->menu_window->align_menu_entry_positions();
+        this->menu_window->set_cursor_ignores_main_stick();
+        this->menu_window->disable_input();
+        user_client_id = client_id;
+    }
+}
+
+void TObjAreaWarpEnding::confirm_area_transfer(TObjPlayer *) {
+    play_sound_effect(0x40003205, 0, 0, 0);
+    new TFadeOut(tl_00, dispatch_select_phase);
+}
+
+void dispatch_select_phase(TObject *) {
+    switch (TAdStorySelectGC::get_story_select()) {
+    case EPISODE_1:
+        if (should_show_episode1_secret_ending()) {
+            set_story_flag_or_send_quest_flag(STORY_FLAG_EPISODE1_SECRET_ENDING_SEEN);
+            request_main_phase(MAIN_PHASE_EPISODE1_SECRET_ENDING);
+        } else {
+            request_main_phase(MAIN_PHASE_EPISODE1_ENDING);
+        }
+        break;
+    case EPISODE_2:
+        request_main_phase(MAIN_PHASE_EPISODE2_ENDING);
+        break;
+    }
+    TAdSinglePlyChrSelectGC::init();
+}
+
+const char *TObjMapForceWarp::class_name = "TObjMapForceWarp";
+
+TObjMapForceWarp::TObjMapForceWarp(TObject *parent, ObjectSetData *set_data) : TObjMapWarp(parent, set_data) {
+    m_name = class_name;
+    if (set_params[2] > 0) {
+        display_number = 0;
+    } else {
+        display_number = 1;
+    }
+    if (field_collider != NULL) {
+        field_collider->disallow_rendering();
+        field_collider->suspend_update();
+    }
+}
+
+TObjMapForceWarp::~TObjMapForceWarp() {}
+
+void TObjMapForceWarp::run_task() {
+    process_player_warps();
+}
+
+void TObjMapForceWarp::render() {}
+
+void TObjMapForceWarp::draw_debug_destinations() {
+    TObjMapWarp::draw_debug_destinations();
+    if (set_params[2] > 0) {
+        display_number = 0;
+    } else {
+        display_number = 1;
+    }
+    set_debug_text_color(0xFF00FF);
+    debug_printf_at(0x130021, "<- FLOOR NUMBER");
+    if (display_number != 0) {
+        debug_printf_at(0x130022, "<- DISP NUMBER");
+    } else {
+        debug_printf_at(0x130022, "<- NO DISP NUMBER");
+    }
+    set_debug_text_color(0xF0F0F0FF);
+}
+
+s32 TObjMapForceWarp::is_choice_confirmed_by(s32 client_id) {
+    if (display_number != 0) {
+        create_warp_id_string(client_id);
+    }
+    return 1;
+}
+
+void TObjMapForceWarp::create_warp_id_string(u16 client_id) {
+    char buf[32];
+    char *p;
+    sprintf(buf, "%xF", set_params[1]);
+    for (p = buf; *p != 0; p++) {
+        *p = to_upper_char(*p);
+    }
+    create_TObjWarpString(buf, client_id);
+}
+
+const char *TObjWarpString::class_name = "TObjWarpString";
+
+TObjWarpString::TObjWarpString(TObject *parent, char *src, u16 client_id) : TObject(parent) {
+    m_name = class_name;
+    strncpy(text, src, sizeof(text));
+    text[sizeof(text) - 1] = 0;
+    this->client_id = client_id;
+    pad_3C = -1;
+    alpha = 0.0f;
+    timer = 24;
+    state = STATE_DELAY_BEFORE_FADE_IN;
+}
+
+TObjWarpString::~TObjWarpString() {}
+
+void TObjWarpString::run_task() {
+    switch (state) {
+    case STATE_DELAY_BEFORE_FADE_IN:
+        delay_before_fade_in();
+        return;
+    case STATE_FADE_IN:
+        update_fade_in();
+        return;
+    case STATE_DELAY_BEFORE_FADE_OUT:
+        delay_before_fade_out();
+        return;
+    case STATE_FADE_AND_DESTROY:
+        fade_and_destroy();
+        return;
+    }
+}
+
+void TObjWarpString::delay_before_fade_in() {
+    if (--timer < 0) {
+        state = STATE_FADE_IN;
+    }
+}
+
+void TObjWarpString::update_fade_in() {
+    alpha += 10.0f;
+    if (alpha > 255.0f) {
+        alpha = 255.0f;
+        state = STATE_DELAY_BEFORE_FADE_OUT;
+        timer = 90;
+    }
+}
+
+void TObjWarpString::delay_before_fade_out() {
+    if (--timer < 0) {
+        state = STATE_FADE_AND_DESTROY;
+    }
+}
+
+void TObjWarpString::fade_and_destroy() {
+    alpha -= 10.0f;
+    if (alpha < 0.0f) {
+        alpha = 0.0f;
+        queue_destruction();
+    }
+}
+
+void TObjWarpString::render() {
+    f32 xr;
+    f32 y;
+    f32 yt;
+    f32 yb;
+    WarpStringPos pos;
+    u32 color;
+    u32 width;
+
+    pos.packed = get_screen_position(client_id);
+    width = calc_text_width(text) >> 1;
+    pos.xy.x -= (f32)width;
+    y = pos.xy.y;
+    color = (u8)alpha << 24;
+    draw_menu_text(pos.xy.x - 2.0f, yt = y - 2.0f, text, color);
+    draw_menu_text(pos.xy.x, yt, text, color);
+    draw_menu_text(xr = 2.0f + pos.xy.x, yt, text, color);
+    draw_menu_text(pos.xy.x - 2.0f, y, text, color);
+    draw_menu_text(xr, y, text, color);
+    draw_menu_text(pos.xy.x - 2.0f, yb = 2.0f + y, text, color);
+    draw_menu_text(pos.xy.x, yb, text, color);
+    draw_menu_text(xr, yb, text, color);
+    color = ((u8)alpha << 24) | 0xFFFFFF;
+    begin_effect_render();
+    draw_menu_text(pos.xy.x, y, text, color);
+    end_effect_render();
+}
+
+s64 TObjWarpString::get_screen_position(u16 client_id) {
+    const WarpStringScreenPosition *p = warp_string_screen_position_table;
+    if (is_split_screen_active() == 1) {
+        switch (TCameraCtrl::get_camera_view_count()) {
+        case 2:
+            p = warp_string_screen_position_table + 1;
+            break;
+        case 3:
+            p = warp_string_screen_position_table + 3;
+            break;
+        case 4:
+            p = warp_string_screen_position_table + 6;
+            break;
+        }
+        p += TCameraCtrl::get_split_screen_view_index(client_id);
+    }
+    return *(const s64 *)p;
+}
+
+TObjWarpString *create_TObjWarpString(char *text, u16 client_id) {
+    return new TObjWarpString(tl_clipout, text, client_id);
+}
+
+const char *TObjAreaWarpEndingJung::class_name = "TObjAreaWarpEndingJung";
+
+TObjAreaWarpEndingJung::TObjAreaWarpEndingJung(TObject *parent, ObjectSetData *set_data)
+    : TObjAreaWarpEnding(parent, set_data) {
+    m_name = class_name;
+    if (set_params[2] < 0) {
+        set_params[2] = 0;
+    }
+    set_params[2] %= WARP_JUNG_BEAM_COLOR_COUNT;
+}
+
+TObjAreaWarpEndingJung::~TObjAreaWarpEndingJung() {}
+
+void TObjAreaWarpEndingJung::run_task() {
+    this->beam_frame += 4.0f;
+    if (this->beam_frame > (TObjWarpJung::get_beam_motion_frame_count() - 1.0f)) {
+        this->beam_frame = 0.0f;
+    }
+    handle_area_selection();
+}
+
+void TObjAreaWarpEndingJung::render() {
+    if (this->update_object_view_visibility(400.0f, 20.0f) != 0) {
+        if (TObjWarpJung::update_warp_display() != 0) {
+            PPCSync();
+        }
+        switch (this->set_params[2]) {
+        case WARP_JUNG_BEAM_RED:
+            TObjWarpJung::set_beam_texture(WARP_JUNG_BEAM_RED);
+            break;
+        case WARP_JUNG_BEAM_BLUE:
+            TObjWarpJung::set_beam_texture(WARP_JUNG_BEAM_BLUE);
+            break;
+        }
+        TObjWarpJung::set_global_render_param();
+        push_matrix();
+        post_translate_matrix(&position.x);
+        rotate_matrix_y(0, this->rotation.y);
+        TObjWarpJung::render_warp(0);
+        begin_effect_render();
+        TObjWarpJung::render_warp_effect(1, (s32)this->beam_frame);
+        end_effect_render();
+        pop_matrix();
+    }
+}
+
+void TObjAreaWarpEndingJung::debug_print_area_num() {
+    set_debug_text_color(0xFF00FF);
+    if (set_params[2] < 0) {
+        set_params[2] = 0;
+    }
+    set_params[2] %= WARP_JUNG_BEAM_COLOR_COUNT;
+    if (set_params[2] == WARP_JUNG_BEAM_RED) {
+        set_debug_text_color(0xFFFFFF);
+        debug_printf_at(0x130022, "<- COLOR : RED");
+    } else {
+        set_debug_text_color(0xFF0000FF);
+        debug_printf_at(0x130022, "<- COLOR : BLUE");
+    }
+    set_debug_text_color(0xF0F0F0FF);
+}
+
+TObjBase *TObjAreaWarpEndingJung::create(ObjectSetData *set_data) {
+    return new TObjAreaWarpEndingJung(tl_05, set_data);
+}

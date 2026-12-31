@@ -6,7 +6,7 @@
 // The Chain Sawd.
 class TItemWpnChainSaw : public TItemWeapon {
 public:
-    // No destructor of its own: the compiler's comes last in the TU.
+    virtual ~TItemWpnChainSaw();
     virtual void emit_marker_effects();
     virtual void update_weapon();
     TItemWpnChainSaw(TObject *parent, TItemData *item);

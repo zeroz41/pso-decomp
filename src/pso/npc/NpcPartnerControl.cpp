@@ -26,6 +26,7 @@
 #include "ArrayCount.h"
 #include "pso/object/base/ActorStatusFlags.h"
 #include "pso/object/base/AttackKind.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
 
 // One TU: apply_player_slot_status (jumptable after the TNpcPartnerSpawner vtable in .data),
 // TNpcPartnerSpawner, TObjBase::is_active, the 4-player notifiers and the
@@ -37,8 +38,8 @@ PartnerDialogueSet partner_dialogue_table[4];
 int partner_chatter_flags;
 
 void G_NPCControl_6x69::init() {
-    header.subcommand = SUBCMD_6x69_NPC_CONTROL;
-    header.size = 3;
+    subcommand = SUBCMD_6x69_NPC_CONTROL;
+    size = 3;
 }
 
 void G_NPCControl_6x69::send() {
@@ -47,7 +48,7 @@ void G_NPCControl_6x69::send() {
 }
 
 void G_NPCControl_6x69::bswap() {
-    header.bswap();
+    bswap_header();
     bswap_16(&controller_id);
     bswap_16(&npc_client_id);
     bswap_16((u16 *)&command);
@@ -66,17 +67,17 @@ s32 TObjPlayer::get_npc_type() {
     return npc_control.npc_type;
 }
 
-void apply_to_battle_player_slot(u16 client, s16 photon_blast) {
+void use_player_animation(u16 client, s16 anim) {
     TObjPlayer *player;
-    if (photon_blast < 0x10 && (player = get_player_by_client_id(client)) != NULL) {
-        player->init_photon_blast(photon_blast);
+    if (anim < 0x10 && (player = get_player_by_client_id(client)) != NULL) {
+        player->try_begin_service_hold_animation(anim);
     }
 }
 
-void end_camera_pan_for_client(u16 client) {
+void try_end_service_hold_for_client(u16 client) {
     TObjPlayer *player;
     if ((player = get_player_by_client_id(client)) != NULL) {
-        player->end_camera_pan();
+        player->try_end_service_hold();
     }
 }
 
@@ -321,7 +322,7 @@ void send_6x3e_to_all_players(const Vec *pos, s32 angle) {
                 near_enemy = 1;
             }
             cmd.init();
-            cmd.header.client_id = player->get_entity_id();
+            cmd.entity_id = player->get_entity_id();
             VecCopy(&cmd.pos, pos);
             cmd.angle = angle;
             cmd.is_near_enemy = near_enemy;
@@ -337,7 +338,7 @@ void show_partner_chatter_for_key(s16 key) {
         player = get_player_by_client_id(i);
         if (player && player->is_local_npc() && key == player->get_room() &&
             !(partner_chatter_flags & PARTNER_CHATTER_DISABLED) && npc_partner_dialogue_state[21].text[0]) {
-            TWindowCtrl::open(player->get_entity_id(), npc_partner_dialogue_state[21].text, 0x1B);
+            TWindowCtrl::open_text_balloon(player->get_entity_id(), npc_partner_dialogue_state[21].text, 0x1B);
         }
     }
 }
@@ -350,7 +351,7 @@ void notify_partner_room_cleared(s32 room) {
         player = get_player_by_client_id(i);
         if (player != NULL && player->is_local_npc() && room == player->get_room() &&
             !(partner_chatter_flags & PARTNER_CHATTER_DISABLED) && *remark != 0) {
-            TWindowCtrl::open(player->get_entity_id(), remark, 0x1B);
+            TWindowCtrl::open_text_balloon(player->get_entity_id(), remark, 0x1B);
         }
         i += 1;
     } while (i < 4);
@@ -395,7 +396,7 @@ void send_stop_at_position(u16 id, const Vec *pos, s32 angle) {
         if (player->test_actor_flags(ACTOR_FLAG_TARGET_NEAR)) {
             near_enemy = 1;
         }
-        cmd.header.client_id = id;
+        cmd.entity_id = id;
         VecCopy(&cmd.pos, pos);
         cmd.angle = angle;
         cmd.is_near_enemy = near_enemy;
@@ -442,7 +443,7 @@ void quest_player_look_at_partner(u16 src) {
     }
     angle = (s32)(RADIANS_TO_ANGLE *
                   atan2_float(partner->position.x - player->position.x, partner->position.z - player->position.z));
-    cmd.header.client_id = src;
+    cmd.entity_id = src;
     VecCopy(&cmd.pos, &player->position);
     cmd.angle = angle;
     cmd.is_near_enemy = near_enemy;
@@ -469,7 +470,7 @@ void quest_player_face_actor(u16 src, u16 dst) {
     player->test_actor_flags(ACTOR_FLAG_TARGET_NEAR);
     angle = (s32)(RADIANS_TO_ANGLE *
                   atan2_float(target->position.x - player->position.x, target->position.z - player->position.z));
-    cmd.header.client_id = src;
+    cmd.entity_id = src;
     VecCopy(&cmd.pos, &player->position);
     cmd.angle = angle;
     cmd.send();
@@ -558,7 +559,7 @@ s32 is_active(TObjBase *obj) {
 }
 
 void TNpcPlayer::AiParams::copy_entry_by_index(s32 index) {
-    npc_player_ai_templates[index].copy(this);
+    npc_player_ai_templates[index] = *this;
 }
 
 // Where prepare_hospital_return sends the NPC partners; indexed by get_episode(). The same spot in

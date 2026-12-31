@@ -1,7 +1,6 @@
 #include "pso/effect/particle/ParticleFactory.h"
 #include "pso/system/vector.h"
 #include "pso/boss/barbaray/TBoss7LaserPtcl.h"
-#include "pso/boss/TBoss7LaserImpact.h"
 #include "types.h"
 
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
@@ -29,30 +28,10 @@ LAYOUT_ASSERT(Laser_displacement_offset, offsetof(TBoss7LaserPtcl, displacement)
 LAYOUT_ASSERT(Laser_particles_offset, offsetof(TBoss7LaserPtcl, particles) == 0x44);
 LAYOUT_ASSERT(Laser_distance_offset, offsetof(TBoss7LaserPtcl, travel_distance) == 0x4C);
 LAYOUT_ASSERT(Laser_yaw_offset, offsetof(TBoss7LaserPtcl, yaw) == 0x54);
-LAYOUT_ASSERT(LaserHit_body_offset, offsetof(TBoss7LaserImpact, hit_body) == 0x34);
 
 // Defined without a shared declaration in their owners' headers.
 
 const char *TBoss7LaserPtcl::class_name = "TBoss7LaserPtcl";
-
-TBoss7LaserImpact::~TBoss7LaserImpact() {}
-
-void TBoss7LaserImpact::run_task() {
-    s32 i;
-    hit_body.radius += 20.0f;
-    reset_global_table();
-    collect_player_body_contacts(&hit_set);
-    for (i = 0; i != TObjOnlineEnding::get_instance(); i++) {
-        ActorBodyHit *hit = TObjOnlineEnding::get_attack_entry(i);
-        static_cast<TBoss7DeRolLeC *>(m_up)->emit_hit_effect(&hit->target->position);
-    }
-    reset_global_table();
-    if (60.0f < hit_body.radius) {
-        queue_destruction();
-    }
-}
-
-void TBoss7LaserImpact::render() {}
 
 TBoss7LaserPtcl::TBoss7LaserPtcl(TObject *parent, Vec *origin, Vec *target) : TObject(parent) {
     m_name = class_name;

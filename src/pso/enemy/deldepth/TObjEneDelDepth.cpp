@@ -61,6 +61,7 @@
 #include "fused.h"
 #include "pso/system/Difficulty.h"
 #include "pso/enemy/EnemyRtIndex.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 DelDepthParameters *TObjEneDelDepth::tune_params;
 BmlResource *TObjEneDelDepth::shared_resource;
@@ -676,7 +677,7 @@ void TObjEneDelDepth::enter_emerge() {
 void TObjEneDelDepth::update_emerge() {
     if (this->motionController->is_state_complete() == 1) {
         this->actorFlags &= ~ACTOR_FLAG_INVULNERABLE;
-        if (get_flag_bit4() != 0) {
+        if (is_confused() != 0) {
             set_action_state(ACTION_SPIN_SEARCH);
             return;
         }
@@ -857,7 +858,7 @@ void TObjEneDelDepth::update_bomb_drop() {
         TObjEneDelDepthBomb::create(this, this, &out, tune_params->techniqueLevel);
     }
     if (--this->timer <= 0) {
-        if (get_flag_bit4() != 0) {
+        if (is_confused() != 0) {
             this->set_action_state(ACTION_SPIN_SEARCH);
             return;
         }
@@ -882,7 +883,7 @@ void TObjEneDelDepth::update_attack_cast() {
         }
     }
     if (--this->timer <= 0) {
-        if (get_flag_bit4() != 0) {
+        if (is_confused() != 0) {
             this->set_action_state(ACTION_SPIN_SEARCH);
             return;
         }
@@ -902,7 +903,7 @@ void TObjEneDelDepth::enter_miss() {
 
 void TObjEneDelDepth::update_miss() {
     if (this->motion_flags & MOTION_HELD) {
-        if (get_flag_bit4() != 0) {
+        if (is_confused() != 0) {
             set_action_state(ACTION_SPIN_SEARCH);
             return;
         }

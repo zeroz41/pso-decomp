@@ -10,7 +10,7 @@
 #include "pso/ui/window/TWindowCtrl.h"
 #include "pso/object/base/TObjAction.h"
 #include "pso/player/PlayerSlots.h"
-#include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/system/GameModeQueries.h"
 
 void impose_other_players_hold(TObject *caller) {
     u16 self_slot;
@@ -21,7 +21,7 @@ void impose_other_players_hold(TObject *caller) {
         for (i = 0; i < 4; i++) {
             if (self_slot != i) {
                 p = get_player_by_client_id(i);
-                if (p != NULL && !p->check_player_flag1()) {
+                if (p != NULL && !p->has_movement_hold()) {
                     send_impose_hold(p, -1);
                     TWindowCtrl::disable_client_main_menu(p->get_entity_id());
                 }
@@ -39,7 +39,7 @@ void release_other_players_hold(TObject *caller) {
         for (i = 0; i < 4; i++) {
             if (self_slot != i) {
                 p = get_player_by_client_id(i);
-                if (p != NULL && p->check_player_flag1()) {
+                if (p != NULL && p->has_movement_hold()) {
                     send_release_hold(p);
                     TWindowCtrl::enable_client_main_menu(p->get_entity_id());
                 }

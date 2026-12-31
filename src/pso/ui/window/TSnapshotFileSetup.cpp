@@ -9,6 +9,7 @@
 #include "pso/ui/window/TWindowOptionCtrl.h"
 #include "pso/ui/frontend/TAdPlayerLoadGC.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
+#include "pso/system/GameUtil.h"
 #include "pso/network/TLobby.h"
 #include "pso/ui/window/TWindowSubComCard.h"
 #include "pso/system/ControllerInput.h"
@@ -37,7 +38,7 @@ void TSnapshotFileSetup::run_task() {
     state_id state;
     state_id current_state;
     if (!(this->flags & 1)) {
-        switch (TObjBoss2Tunnel::check_snapshot_file()) {
+        switch (ScreenSnapshotCard::check_snapshot_file()) {
         case SNAPSHOT_FILE_CHECK_FOUND:
             this->flags |= 2;
             this->result = RESULT_FILE_READY;
@@ -130,8 +131,8 @@ void TSnapshotFileSetup::run_task() {
             this->flags &= ~0x2;
             this->state = STATE_CARD_CHECK;
         case STATE_CARD_CHECK:
-            if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B | BUTTON_A) ||
-                test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B | BUTTON_A)) {
+            if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_B | BUTTON_A) ||
+                test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B | BUTTON_A)) {
                 play_sound_effect(0x52F16, 0, 0, 0);
                 this->flags &= ~0x2;
                 this->result = RESULT_CANCELLED;
@@ -141,10 +142,10 @@ void TSnapshotFileSetup::run_task() {
             break;
         case STATE_BEGIN_CREATE_FILE:
             this->flags |= 1;
-            TObjBoss2Tunnel::start_snapshot_write();
+            ScreenSnapshotCard::start_snapshot_write();
             this->state = STATE_CREATING_FILE;
         case STATE_CREATING_FILE:
-            if (TObjBoss2Tunnel::poll_snapshot_card_access() != 0) {
+            if (ScreenSnapshotCard::poll_snapshot_card_access() != 0) {
                 this->flags &= ~0x1;
                 this->state = STATE_BEGIN_CARD_CHECK;
                 return;
@@ -185,7 +186,7 @@ void TSnapshotFileSetup::run_task() {
             if (this->message_window->is_child_visible()) {
                 this->flags &= ~0x2;
                 if (this->message_window->get_selected_value() == 0) {
-                    TObjBoss2Tunnel::poll_pso_screen_load();
+                    ScreenSnapshotCard::poll_pso_screen_load();
                     this->result = RESULT_CANCELLED;
                     this->state = STATE_DONE;
                     return;
@@ -239,8 +240,8 @@ void TSnapshotFileSetup::run_task() {
             }
             break;
         case STATE_FORMAT_FAILED:
-            if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B | BUTTON_A) ||
-                test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B | BUTTON_A)) {
+            if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_B | BUTTON_A) ||
+                test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B | BUTTON_A)) {
                 play_sound_effect(0x52F16, 0, 0, 0);
                 this->state = STATE_BEGIN_CARD_CHECK;
             }
@@ -280,12 +281,4 @@ void TSnapshotFileSetup::open_confirm_dialog(const char *message, s32 yes_no) {
 
 TSnapshotFileSetup::result_id TSnapshotFileSetup::get_result() {
     return this->result;
-}
-
-void reset_info_board_on_load() {
-    reset_info_board();
-}
-
-void reset_info_board_on_unload() {
-    reset_info_board();
 }

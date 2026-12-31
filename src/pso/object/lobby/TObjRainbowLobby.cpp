@@ -17,7 +17,7 @@
 // the full register.
 
 const char *bm_obj_lobby_rainbow_motion_names[1] = { NULL };
-__declspec(section ".data") const char *bm_obj_lobby_rainbow_model_names[2] = { "lobby_obj_niji.gj", NULL };
+const char *bm_obj_lobby_rainbow_model_names[2] = { "lobby_obj_niji.gj", NULL };
 BmlResourceDescriptor bm_obj_lobby_rainbow_resource_descriptor = { "bm_obj_lobby_rainbow.bml",
                                                                    bm_obj_lobby_rainbow_model_names,
                                                                    bm_obj_lobby_rainbow_motion_names, 1, 0 };

@@ -16,6 +16,15 @@ struct ObjectFactoryEntry;
 struct EnemyFactoryEntry;
 class THeap;
 
+// Bits of a set row's flags (object, enemy and decoration rows alike).
+enum set_row_flag_id {
+    SET_ROW_SPAWN_PENDING = 0x1, // its wave was started; the floor pass creates the row and clears the bit
+    SET_ROW_SPAWNED = 0x2,       // its object exists
+    SET_ROW_FINISHED = 0x8,      // finish_set_entry: never created again
+    SET_ROW_WAVE_STARTED =
+        0x10, // set with SPAWNED when its wave creates it; the floor pass creates such a row whatever its wave
+};
+
 // Live object and enemy rows in the floor set buffers.
 struct FloorObjectSetRow {
     s16 type;
@@ -109,8 +118,6 @@ s32 init_quest_floor_enemies(s32 floor, EnemySetRecord *source, u32 size);
 s32 find_set_factory_index(FloorObjectSetRow *row, ObjectFactoryEntry *out);
 // Builds the object of a set row through its factory; NULL for an empty row or an unknown type.
 TObjBase *create_set_object_from_row(FloorObjectSetRow *row);
-void copy_object_factory_entry(ObjectFactoryEntry *out, ObjectFactoryEntry *entry);
-void copy_enemy_factory_entry(EnemyFactoryEntry *out, EnemyFactoryEntry *entry);
 TObjEnemy *construct_enemy_from_set_row(EnemySetRecord *row);
 // Number of child enemies the area's factory entry for that enemy type spawns with it.
 s32 get_enemy_factory_child_count(s32 area, s16 *enemy_type);

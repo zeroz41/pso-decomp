@@ -8,7 +8,7 @@ struct CreationInputState;
 class TObjCMProportion : public TObject {
 public:
     static const char *name;
-    CharacterAppearanceFields *appearance;
+    disp_data_part2 *appearance;
     s32 initialized, active;
     f32 fade;
     TObjCMProportion(TObject *parent);
@@ -22,7 +22,5 @@ public:
     static f32 get_right_trigger_ratio();
     static void poll_pad_buttons();
 };
-
-void copy_creation_input_state(CreationInputState *dst, CreationInputState *src);
 
 #endif

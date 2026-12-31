@@ -32,16 +32,12 @@ struct TBoss6MagMotionTrack {
     f32 blend_step;
     NJS_MOTION *prev_motion;
     f32 prev_frame;
-
-    void copy_state(TBoss6MagMotionTrack *src);
 };
 
 struct TBoss6MagMotion {
     s32 index;
     s32 mode;
     TBoss6MagMotionTrack track;
-
-    TBoss6MagMotion *copy_from(const TBoss6MagMotion *src);
 };
 
 struct TBoss6MagRamp {
@@ -192,9 +188,6 @@ struct TBoss6MagAction {
 };
 
 extern TBoss6MagAction boss6_type2_action_table[TBoss6Mag::ACTION_COUNT];
-
-void copy_mag_ramp(TBoss6MagRamp *dst, TBoss6MagRamp *src);
-void copy_mag_target(TBoss6MagTarget *dst, TBoss6MagTarget *src);
 
 // Motion table row: the play mode, the row change_motion moves to when a BOSS6_MOTION_MODE_CHAIN motion ends, the
 // motion's index in the scene archive and its speed.

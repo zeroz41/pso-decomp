@@ -138,7 +138,7 @@ struct TObjEneDD : public TObjEnemy {
     void debug_effect_hook_scaled(s32 id, f32 scale);
     void enemy_death_stub();
     s32 tick_period_counter(s32 *counter, s32 limit);
-    void setup_attack_at_owner(DragonAttackParams *params);
+    void setup_attack_at_owner(const DragonAttackParams *params);
 
     s32 previous_mode;         // mode when the last state handler finished; has_action_state_changed tests for a change
     s32 next_mode;             // mode a finished action hands back to (transition_enemy_state(next_mode))
@@ -166,7 +166,6 @@ void project_sound_origin_from_camera(const Vec *source, Vec *out, f32 distance)
 // The class flags of a target that is a player.
 int is_target_android(TObjAction *target);
 int is_target_ranger(TObjAction *target);
-void copy_target_candidate(TargetCandidate *dst, TargetCandidate *src);
 
 void set_collider_contact_high(CollisionBody *body);
 void set_collider_contact_low(CollisionBody *body);

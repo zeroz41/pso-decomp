@@ -26,8 +26,8 @@ void TWindowMessageQuest::render() {
     switch (frame_mode) {
     case FRAME_QUEST:
         if (c->open_tick < 0) {
-            c->scale[0] = (f32)open_tick / 7.5f;
-            c->scale[1] = c->scale[0];
+            c->scale.x = (f32)open_tick / 7.5f;
+            c->scale.y = c->scale.x;
         }
         this->draw_quest_message_frame(c);
         break;

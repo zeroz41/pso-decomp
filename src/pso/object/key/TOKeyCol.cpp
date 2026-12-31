@@ -4,6 +4,8 @@
 #include "pso/network/client_id.h"
 #include "pso/object/base/TObjAction.h"
 #include "pso/network/protocol/protocol_types.h"
+#include "pso/system/scene/OfflineGameScene.h"
+#include "pso/system/scene/TScene.h"
 
 const char *key_col_name = "TOKeyCol";
 
@@ -59,7 +61,7 @@ void TOKeyCol::trigger_deactivate_sound() {}
 void TOKeyCol::send_switch_changed(s32 flags) {
     G_SwitchStateChanged_6x05 cmd;
     cmd.init();
-    cmd.header.client_id = entity_id;
+    cmd.entity_id = entity_id;
     cmd.client_id = local_client_id;
     cmd.switch_id = switch_id;
     cmd.floor = get_current_floor();

@@ -41,10 +41,11 @@
 #include "pso/system/task/TObject.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"
-#include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/system/GameModeQueries.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
 #include "fused.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 BmlResource *trap_ancient01_bml_resource;
 
@@ -148,6 +149,7 @@ TObjBase *TOTrapAncient01::create(ObjectSetData *set_data) {
 void TOTrapAncient01::render() {
     TCloseUpAlpha *fade;
     NJS_OBJECT *n;
+    NJS_OBJECT *child;
     s32 i;
     Vec v;
     i = 0;
@@ -162,7 +164,7 @@ void TOTrapAncient01::render() {
             saved_model_render_flags = model_render_flags;
             saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
             saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
-            fade->set_flags_and_apply_damage_color();
+            fade->begin_fade_render();
         }
         push_matrix();
         post_translate_matrix(&position.x);
@@ -179,17 +181,17 @@ void TOTrapAncient01::render() {
         translate_matrix(0, 0.0f, scale.y, 0.0f);
         post_translate_matrix(n->pos);
         draw_ginja_model(model->model);
-        n = n->child;
+        child = n->child;
         push_matrix();
-        post_translate_matrix(n->pos);
+        post_translate_matrix(child->pos);
         begin_effect_render();
-        draw_ginja_model(n->model);
+        draw_ginja_model(child->model);
         end_effect_render();
         pop_matrix();
         pop_matrix();
         pop_matrix();
         if (fade->updateFromCamera(&position) == 1) {
-            fade->clear_flag_and_notify();
+            fade->end_fade_render();
             chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
             chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
             model_render_flags = saved_model_render_flags;
@@ -428,7 +430,7 @@ void TOTrapAncient01::release_trapped_player() {
         if (target != NULL) {
             player = get_player_by_client_id(target->get_entity_id());
             if (player != NULL) {
-                if (player->check_player_flag1()) {
+                if (player->has_movement_hold()) {
                     send_release_hold(player);
                 }
                 enable_actions(player);
@@ -437,7 +439,7 @@ void TOTrapAncient01::release_trapped_player() {
     } else if (target != NULL && local_client_id == target->get_entity_id()) {
         player = get_player_by_client_id(local_client_id);
         if (player != NULL) {
-            if (player->check_player_flag1()) {
+            if (player->has_movement_hold()) {
                 send_release_hold(player);
             }
             enable_actions(player);
@@ -451,7 +453,7 @@ void TOTrapAncient01::apply_saved_state(QuestObjectEntry *state, s32 live) {
             this->play_sounds();
         }
         this->release_trapped_player();
-        set_flag8();
+        finish_set_entry();
         queue_destruction();
     }
 }

@@ -34,6 +34,7 @@
 #include "pso/player/PlayerSlots.h"
 #include <ginja/GinjaDrawUtil.h>
 #include "pso/object/base/EntityId.h"
+#include "pso/system/scene/TScene.h"
 
 struct BmlResource;
 struct NJS_TEXLIST;
@@ -63,10 +64,6 @@ DoorModelSet TObjDoor::model_resource_ptrs;
 NJS_TEXLIST *TObjDoor::resource_param;
 BmlResource *door_resource_handle;
 s32 door_masterkey_on;
-
-TObjBase *TObjDoorJung::create(ObjectSetData *set_data) {
-    return new TObjDoorJung(tl_05, set_data);
-}
 
 void TObjDoor::load_resources() {
     BmlResource *p = new BmlResource(5, &door_resource_descriptor, 0, 0, NULL);

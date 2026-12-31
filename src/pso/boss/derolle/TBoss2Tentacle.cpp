@@ -50,14 +50,14 @@ void TBoss2Tentacle::load_shared_model() {
     motion_data = TBoss2DeRolLe_Define::model_archive->motions[17].motion;
     boss2_tentacle_texlist = TBoss2DeRolLe_Define::model_archive->models[2].texlist;
     for (i = 0; i < 12; i++) {
-        copy_model_node(dst, src);
+        *dst = *src;
         dst->child = dst + 1;
         dst++;
         src = src->child;
     }
-    copy_model_node(dst, src);
+    *dst = *src;
     dst->sibling = dst + 1;
-    copy_model_node(&dst[1], src->sibling);
+    dst[1] = *src->sibling;
     for (i = 0; i < ARRAY_COUNT(tentacle_model_nodes); i++) {
         tentacle_model_nodes[i].evalflags &= ~(NJD_EVAL_UNIT_POS | NJD_EVAL_UNIT_ANG);
         segment_points[i].x = (f64)tentacle_model_nodes[i].pos[0];
@@ -263,9 +263,6 @@ void TBoss2Tentacle::strike_arc_stub() {}
 
 void TBoss2Tentacle::run_task_stub() {}
 
-#pragma push
-#pragma pool_data off
-
 void TBoss2Tentacle::run_task() {
     if (next_state != state) {
         switch (next_state) {
@@ -400,8 +397,6 @@ void TBoss2Tentacle::run_task() {
         break;
     }
 }
-
-#pragma pop
 
 void TBoss2Tentacle::render() {
     s32 i;

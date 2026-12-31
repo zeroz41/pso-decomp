@@ -85,9 +85,30 @@ LAYOUT_ASSERT(ChallengeModeState_rank_thresholds, offsetof(ChallengeModeState, r
 LAYOUT_ASSERT(ChallengeModeState_size, sizeof(ChallengeModeState) == 0x690);
 
 extern ChallengeModeState challenge_mode_state;
+
+inline f32 get_challenge_exp_multiplier(void) {
+    return challenge_mode_state.exp_multiplier;
+}
+
 extern ChallengeModeState challenge_settings_defaults;
 // The split-screen challenge (TChallenge4P) keeps its own session and defaults.
 extern ChallengeModeState challenge4p_mode_state;
+
+inline f32 get_challenge4p_exp_multiplier(void) {
+    return challenge4p_mode_state.exp_multiplier;
+}
+
 extern ChallengeModeState challenge_default_settings;
+
+// Split-screen challenge flags, defined in TChallenge4P.cpp.
+extern s32 split_screen_challenge_created;
+extern s32 split_screen_flag;
+extern s32 challenge_mode_active_flag;
+
+s32 record_challenge_stage_clear(s32 seed, u16 card);
+
+// Four-player challenge clear times (ChallengeModeState.cpp).
+s32 get_clamped_time_limit();
+s32 is_challenge_4p_time_out_of_range(s32 seed);
 
 #endif

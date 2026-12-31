@@ -29,8 +29,6 @@ void init_pad_slots_and_read(s32 unused_a, s32 unused_b, s32 unused_c) {
     PADRead(pad_status);
 }
 
-#pragma push
-#pragma use_lmw_stmw off
 void read_pads(void) {
   u32 diff;
   u16 buttons;
@@ -73,7 +71,6 @@ void read_pads(void) {
     }
   }
 }
-#pragma pop
 
 PadSlot *get_pad_slot(u32 device) {
     s32 slot = 0;

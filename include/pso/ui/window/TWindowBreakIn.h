@@ -4,6 +4,7 @@
 #include "types.h"
 #include "pso/ui/window/TWindowBase.h"
 #include "pso/ui/window/WindowLayoutRecord.h"
+#include "pso/ui/window/TWindowCtrl.h"
 
 struct TWindowBreakIn : public TWindowBase {
     static const char *class_name;
@@ -27,7 +28,11 @@ struct BreakInWindowLayout {
 // The break-in indicators: short_mail_flags bit 3 trade, bit 2 com card, bit 1 guild card receive.
 s32 is_com_card_active(void);
 s32 is_guild_card_receive_active(void);
-void set_guild_card_receive_active();
+
+inline void set_guild_card_receive_active() {
+    short_mail_flags |= 2;
+}
+
 s32 is_trade_active(void);
 
 #endif

@@ -17,8 +17,6 @@ struct TContainerAncient01R : public TObjAction {
     };
 
     TContainerAncient01R(TObject *parent, ObjectSetData *set_data);
-    virtual s32 roll_physical_accuracy(TObjAction *, s32, f32);
-    virtual f32 receive_weapon_special_attack(TObjAction *, CollisionBody *);
     virtual ~TContainerAncient01R();
     virtual s32 select_melee_contact_body(TObjAction *, f32);
     virtual int calc_distance_accuracy_penalty(TObjAction *, CollisionBody *, const Vec *, float);
@@ -30,8 +28,23 @@ struct TContainerAncient01R : public TObjAction {
     void update_blast();
     void reset_state();
     virtual void apply_saved_state(QuestObjectEntry *, s32);
-    virtual s32 try_start_action(TObjAction *, s32, f32);
-    virtual void apply_knockback_from_attacker(TObjBase *, f32);
+
+    // Any special attack opens the container like a plain hit at full strength.
+    virtual f32 receive_weapon_special_attack(TObjAction *, CollisionBody *) {
+        receive_physical_attack(NULL, 1.0f);
+        return 0.0f;
+    }
+
+    virtual void apply_knockback_from_attacker(TObjBase *, f32) {}
+
+    virtual s32 try_start_action(TObjAction *, s32, f32) {
+        return 1;
+    }
+
+    virtual s32 roll_physical_accuracy(TObjAction *, s32, f32) {
+        return 1;
+    }
+
     virtual void render();
     virtual void run_task();
     static void init_table_entries();
@@ -58,8 +71,5 @@ LAYOUT_ASSERT(TContainerAncient01R_size, sizeof(TContainerAncient01R) == 0x374);
 LAYOUT_ASSERT(TContainerAncient01RLowerEffectOffset, offsetof(TContainerAncient01R, lower_effect_position) == 0x348);
 LAYOUT_ASSERT(TContainerAncient01RUpperEffectOffset, offsetof(TContainerAncient01R, upper_effect_position) == 0x354);
 LAYOUT_ASSERT(TContainerAncient01ROpenScaleOffset, offsetof(TContainerAncient01R, open_scale) == 0x364);
-extern const char seabed_container_texture_filename[];
-extern const char forest_box_texture_filename_a[];
-extern const char forest_box_texture_filename_n[];
 
 #endif

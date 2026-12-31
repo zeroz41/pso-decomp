@@ -1,4 +1,3 @@
-#define TBOSS4DARKFALZ_STATES_CPP
 #include "pso/camera/CameraHelpers.h"
 #include "pso/system/vector.h"
 #include "pso/network/protocol/protocol_types.h"
@@ -40,6 +39,7 @@
 #include "pso/quest/QuestStoryFlags.h"
 #include "ArrayCount.h"
 #include "pso/system/Difficulty.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
 
 extern "C" {
 extern Vec dark_falz_demo5_position;
@@ -52,8 +52,6 @@ void TBoss4DarkFalz::update_leader_editor() {
         change_state(STATE_WAIT_CASKET);
     }
 }
-
-#include "pso/boss/darkfalz/TBoss4DarkFalz_StatesHelpers.h"
 
 void TBoss4DarkFalz::check_players_near_center() {
     Vec v;
@@ -78,7 +76,7 @@ void TBoss4DarkFalz::check_players_near_center() {
 void TBoss4DarkFalz::start_demo() {
     place_players_for_demo();
     push_players_out_of_zone(1);
-    freeze_all_players();
+    hold_all_players_for_service();
     TObjDFDemoF::create(this);
     set_dark_falz_music_request(DARK_FALZ_MUSIC_B2);
     unlock_music_flag(MUSIC_DARK_B2);
@@ -145,7 +143,7 @@ void TBoss4DarkFalz::play_zako_sound() {
 }
 
 void TBoss4DarkFalz::start_effect() {
-    freeze_all_players();
+    hold_all_players_for_service();
     stop_audio_streams();
     play_sound_effect(0x4003A80B, 0, 0, 0);
     state_timer = 0;
@@ -189,7 +187,7 @@ void TBoss4DarkFalz::update_intro_demo() {
 void TBoss4DarkFalz::spawn_type1() {
     TBoss4FormSetData set_data;
     set_data.owner = this;
-    copy_set_entry(&set_data.entry, &dark_falz_set_entry);
+    set_data.entry = dark_falz_set_entry;
     set_data.entry.room = 1;
     set_data.entry.enemy_index = set_index + 512;
     set_data.entry.id = entity_id + 512;
@@ -199,7 +197,7 @@ void TBoss4DarkFalz::spawn_type1() {
     refresh_player_equipment();
 }
 
-void TBoss4DarkFalz::request_action_7() {
+void TBoss4DarkFalz::request_type2_appearance() {
     if ((type1_instance == NULL) || (type1_instance->get_state() == TBoss4Type1::STATE_DEAD) ||
         (type1_instance->get_state() == TBoss4Type1::STATE_WAITKILL) || (force_action_stub() != 0)) {
         send_action_packet(STATE_APP_TYPE2);
@@ -213,7 +211,7 @@ void TBoss4DarkFalz::spawn_ancient_trap() {
 }
 
 void TBoss4DarkFalz::start_demo1() {
-    freeze_all_players();
+    hold_all_players_for_service();
     if (type1_instance != NULL) {
         TObjAction *form = type1_instance;
         TObjDFDemo1::create(this, &form->position, form->rotation.y);
@@ -235,7 +233,7 @@ void TBoss4DarkFalz::update_spawn_type2_countdown() {
     state_timer = state_timer - 1;
     if (state_timer < 0) {
         set_data.owner = this;
-        copy_set_entry(&set_data.entry, &dark_falz_set_entry);
+        set_data.entry = dark_falz_set_entry;
         set_data.entry.room = 1;
         set_data.entry.enemy_index = set_index + 0x1FF;
         set_data.entry.id = entity_id + 0x1FF;
@@ -250,7 +248,7 @@ void TBoss4DarkFalz::update_parts() {
     refresh_player_equipment();
 }
 
-void TBoss4DarkFalz::request_action_9() {
+void TBoss4DarkFalz::request_type2_death() {
     if ((type2_instance == NULL) || (type2_instance->get_phase() == TBoss4Type2::ACTION_DEAD) ||
         (type2_instance->get_phase() == TBoss4Type2::ACTION_WAITKILL) || (force_action_stub() != 0)) {
         send_action_packet(STATE_DIE_TYPE2);
@@ -264,7 +262,7 @@ void TBoss4DarkFalz::enter_demo2_phase() {
     Vec v;
     s32 flag;
     s32 i;
-    freeze_all_players();
+    hold_all_players_for_service();
     stop_audio_streams();
     if (type2_instance != NULL) {
         VecCopy(&v, VecCopy(&cinematic_position, &TBoss4DarkFalz::type2_instance->position));
@@ -308,7 +306,7 @@ void TBoss4DarkFalz::update_timer() {
 }
 
 void TBoss4DarkFalz::enter_get_ring() {
-    freeze_all_players();
+    hold_all_players_for_service();
     TObjDFDemo3::create(this, &cinematic_position, cinematic_angle);
     state_timer = 142;
 }
@@ -340,7 +338,7 @@ void TBoss4DarkFalz::update_get_ring() {
 }
 
 void TBoss4DarkFalz::init_state() {
-    freeze_all_players();
+    hold_all_players_for_service();
     TObjDFDemo4::create(this, &cinematic_position, cinematic_angle);
     play_area_music("dark2.adx");
     state_timer = 114;
@@ -374,7 +372,7 @@ void TBoss4DarkFalz::update_demo_warp3() {
     if (timer <= 0) {
         set_story_flag_or_send_quest_flag(STORY_FLAG_DARK_FALZ_THIRD_FORM_APPEARED);
         set_data.owner = this;
-        copy_set_entry(&set_data.entry, &dark_falz_set_entry);
+        set_data.entry = dark_falz_set_entry;
         set_data.entry.room = 2;
         set_data.entry.enemy_index = set_index + 510;
         set_data.entry.id = entity_id + 510;
@@ -400,7 +398,7 @@ void TBoss4DarkFalz::update_type3() {}
 void TBoss4DarkFalz::begin_defeat_sequence() {
     u16 defeat_params[4];
     s32 i;
-    freeze_all_players();
+    hold_all_players_for_service();
     stop_audio_streams();
     set_story_flag_or_send_quest_flag(STORY_FLAG_DARK_FALZ_THIRD_FORM_DEFEATED);
     TBoss4Thanks::try_set_thanks_ready();
@@ -448,7 +446,7 @@ void TBoss4DarkFalz::update_fade_countdown() {
 }
 
 void TBoss4DarkFalz::set_state() {
-    freeze_all_players();
+    hold_all_players_for_service();
     TObjOnlineEnding::create(this);
     state_timer = 454;
 }
@@ -472,12 +470,12 @@ void TBoss4DarkFalz::update_ol_ending() {
 }
 
 void G_DarkFalzActions_6x19::init() {
-    header.subcommand = SUBCMD_6x19_DARK_FALZ_ACTIONS;
-    header.size = 4;
+    subcommand = SUBCMD_6x19_DARK_FALZ_ACTIONS;
+    size = 4;
 }
 
 void G_DarkFalzActions_6x19::bswap() {
-    header.bswap();
+    bswap_header();
     bswap_16((u16 *)&state);
     bswap_16(&pad_06);
     bswap_32((u32 *)&form_action);
@@ -517,18 +515,6 @@ int TBoss4DarkFalz::is_floor_leader() {
     return this->not_floor_leader == 0;
 }
 
-TBoss4Type1 *TBoss4DarkFalz::get_instance() {
-    return type1_instance;
-}
-
-TBoss4Type2 *TBoss4DarkFalz::get_type2_instance() {
-    return type2_instance;
-}
-
-TBoss4Type3 *TBoss4DarkFalz::get_type3_instance() {
-    return type3_instance;
-}
-
 // clang-format off
 TBoss4DarkFalzState dark_falz_state_table[16] = {
     { "EDITOR", 0, 0, &TBoss4DarkFalz::update_leader_editor, 0 },
@@ -537,9 +523,9 @@ TBoss4DarkFalzState dark_falz_state_table[16] = {
     { "DEMO_WARP1", &TBoss4DarkFalz::init_timer, 0, 0, &TBoss4DarkFalz::update_demo_warp1 },
     { "ZAKO", &TBoss4DarkFalz::enter_zako, 0, &TBoss4DarkFalz::check_timeout, &TBoss4DarkFalz::play_zako_sound },
     { "APP TYPE1", &TBoss4DarkFalz::start_effect, 0, &TBoss4DarkFalz::update_leader_app_type1, &TBoss4DarkFalz::update_intro_demo },
-    { "TYPE1", &TBoss4DarkFalz::spawn_type1, 0, &TBoss4DarkFalz::request_action_7, &TBoss4DarkFalz::spawn_ancient_trap },
+    { "TYPE1", &TBoss4DarkFalz::spawn_type1, 0, &TBoss4DarkFalz::request_type2_appearance, &TBoss4DarkFalz::spawn_ancient_trap },
     { "APP TYPE2", &TBoss4DarkFalz::start_demo1, 0, &TBoss4DarkFalz::update_leader_app_type2, &TBoss4DarkFalz::update_spawn_type2_countdown },
-    { "TYPE2", &TBoss4DarkFalz::update_parts, 0, &TBoss4DarkFalz::request_action_9, &TBoss4DarkFalz::update_type2 },
+    { "TYPE2", &TBoss4DarkFalz::update_parts, 0, &TBoss4DarkFalz::request_type2_death, &TBoss4DarkFalz::update_type2 },
     { "DIE TYPE2", &TBoss4DarkFalz::enter_demo2_phase, 0, &TBoss4DarkFalz::update_leader_die_type2, &TBoss4DarkFalz::update_timer },
     { "GET RING", &TBoss4DarkFalz::enter_get_ring, 0, &TBoss4DarkFalz::update_leader_get_ring, &TBoss4DarkFalz::update_get_ring },
     { "DEMO_WARP2", &TBoss4DarkFalz::init_state, 0, 0, &TBoss4DarkFalz::update_countdown_shrink },

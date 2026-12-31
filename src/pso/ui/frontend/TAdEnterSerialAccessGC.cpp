@@ -49,9 +49,9 @@ const NJS_POINT2 TAdEnterSerialAccessGC::selection_positions[2] = { { 155.0f, 23
 const NJS_POINT2 serial_access_cursor_size = { 330.0f, 20.0f };
 const char *TAdEnterSerialAccessGC::name = "TAdEnterSerialAccessGC";
 
-__declspec(section ".data") NJS_POINT2 serial_entry_status_line_position = { 0.0f, 0.0f };
-__declspec(section ".data") char TAdEnterSerialAccessGC::raw_serial_buffer[12] = { 0 };
-__declspec(section ".data") char TAdEnterSerialAccessGC::access_key_input_buffer[16] = { 0 };
+NJS_POINT2 serial_entry_status_line_position = { 0.0f, 0.0f };
+char TAdEnterSerialAccessGC::raw_serial_buffer[12] = { 0 };
+char TAdEnterSerialAccessGC::access_key_input_buffer[16] = { 0 };
 
 void TAdSelectCurGC::request_navigation_unlock() {
     pending_command = COMMAND_UNLOCK_NAVIGATION;
@@ -194,8 +194,9 @@ void TAdEnterSerialAccessGC::update_access_key_input() {
 
 void TAdEnterSerialAccessGC::update_text_input(serial_entry_field field) {
     char *text = keyboard_control->realloc_buffer();
-    if ((serial_length == 0 && test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_B)) ||
-        (serial_length == 0 && test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B))) {
+    if ((serial_length == 0 &&
+         test_pressed_buttons_with_cstick(&controller_physical_port_bank.controllers[0], BUTTON_B)) ||
+        (serial_length == 0 && test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B))) {
         switch (input_state) {
         case INPUT_STATE_OPEN_ACCESS_KEY:
             break;
@@ -256,7 +257,7 @@ void TAdEnterSerialAccessGC::update_text_input(serial_entry_field field) {
             }
         }
         if (keyboard_control->is_confirmed() && forward_input(this, field, text) == 0) {
-            keyboard_control->clear_keyboard_flag60_bit1();
+            keyboard_control->clear_keyboard_confirmed();
             play_sound_effect(0x53F06, 0, 0, 0);
         }
     }
@@ -321,7 +322,7 @@ TWindowBase *TAdEnterSerialAccessGC::open_message_window(s32 text_index) {
 }
 
 TWindowCallBack *TAdEnterSerialAccessGC::create_draw_callback() {
-    return create_callback(&serial_draw_window_position, &serial_draw_window_size, draw_screen);
+    return TWindowCallBack::create(&serial_draw_window_position, &serial_draw_window_size, draw_screen);
 }
 
 char *TAdEnterSerialAccessGC::hex_to_decimal_string(const char *serial) {
@@ -408,7 +409,7 @@ void TAdEnterSerialAccessGC::format_dashed_serial(char *dst, const char *src, u3
     dst[-1] = 0;
 }
 
-const NJS_COLOR serial_plate_color = { 0xFF };
+const RgbaColor serial_plate_color = { 0xFF };
 const NJS_POINT2 serial_narrow_plate_position = { 234.0f, 230.0f };
 const NJS_POINT2 serial_plate_position_table[3] = { { 258.0f, 230.0f }, { 293.0f, 230.0f }, { 352.0f, 230.0f } };
 
@@ -418,15 +419,15 @@ void TAdEnterSerialAccessGC::draw_serial_plates() {
     ChrSelPlateLayout wide;
     ChrSelPlateLayout narrow;
     u32 i;
-    wide.width = 48.0f;
-    wide.height = 18.0f;
+    wide.size.x = 48.0f;
+    wide.size.y = 18.0f;
     TAdPlyChrSelPlateGC wide_plate(tl_clipout, &wide);
-    narrow.width = 24.0f;
-    narrow.height = 18.0f;
+    narrow.size.x = 24.0f;
+    narrow.size.y = 18.0f;
     TAdPlyChrSelPlateGC narrow_plate(tl_clipout, &narrow);
     {
         NJS_POINT2 pos = serial_narrow_plate_position;
-        NJS_COLOR color = serial_plate_color;
+        RgbaBytes color = serial_plate_color.rgba;
         switch (input_state) {
         case INPUT_STATE_OPEN_ACCESS_KEY:
             break;

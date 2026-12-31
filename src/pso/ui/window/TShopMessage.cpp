@@ -16,7 +16,6 @@
 #include "pso/system/GameModeQueries.h"
 #include "pso/ui/CounterTextLookup.h"
 #include "pso/network/client_id.h"
-#include "pso/ui/hud/SplitScreenQuery.h"
 #include "ArrayCount.h"
 
 TShopMessage::TShopMessage() {

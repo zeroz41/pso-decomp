@@ -10,7 +10,7 @@
 #include "pso/ui/font/MenuFontGlyphs.h"
 #include <ginja/TextureState.h>
 #include "pso/ui/window/TWindowCtrl.h"
-#include "pso/quest/GlobalNewDelete.h"
+#include "pso/system/GlobalNewDelete.h"
 #include "pso/ui/window/PageIndicator.h"
 #include "pso/system/ControllerInput.h"
 #include "pso/ui/window/TextBuilder.h"
@@ -33,14 +33,14 @@ s32 PageIndicator::handle_flip_input() {
     decay_arrow_offset();
     cur = page;
     pad = &controller_input_state.controllers[is_player_input_active(input_port)];
-    if (!test_pressed_buttons_packed(pad, BUTTON_R | BUTTON_L)) {
+    if (!test_pressed_buttons_with_cstick(pad, BUTTON_R | BUTTON_L)) {
         return 0;
     }
     play_sound_effect(0x54100, 0, 0, 0);
-    if (test_pressed_buttons_packed(pad, BUTTON_R)) {
+    if (test_pressed_buttons_with_cstick(pad, BUTTON_R)) {
         cur++;
     }
-    if (test_pressed_buttons_packed(pad, BUTTON_L)) {
+    if (test_pressed_buttons_with_cstick(pad, BUTTON_L)) {
         cur--;
     }
     if (cur < 0) {
@@ -53,7 +53,7 @@ s32 PageIndicator::handle_flip_input() {
         return 0;
     }
     page = cur;
-    if (test_pressed_buttons_packed(pad, BUTTON_R)) {
+    if (test_pressed_buttons_with_cstick(pad, BUTTON_R)) {
         arrow_offset = 10.0f;
     } else {
         arrow_offset = -10.0f;

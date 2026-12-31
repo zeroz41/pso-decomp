@@ -49,21 +49,13 @@ CollisionBody TBoss6MagMine::collision_body_parts[1] = {
 
 const char *TBoss6MagMine::class_name = "TBoss6MagMine";
 
-TBoss6Type2 *TBoss6PlotFalz::get_type2() {
-    return type2_instance;
-}
-
-s32 TBoss6Type2::get_variant() {
-    return variant;
-}
-
 void TBoss6MagMine::spawn_mag_mine_at(const Vec *origin, const Vec *destination) {
     Boss6MagMineSetData set_data;
     TBoss6PlotFalz *boss = TBoss6PlotFalz::get_instance();
     if (boss == NULL || boss->get_scene_state() != TBoss6PlotFalz::STATE_VS_TYPE2) {
         return;
     }
-    copy_set_entry(&set_data.placement, boss->get_set_entry());
+    set_data.placement = *boss->get_set_entry();
     VecCopy(&set_data.origin, origin);
     VecCopy(&set_data.destination, destination);
     set_data.placement.room = 1;
@@ -153,8 +145,8 @@ void TBoss6MagMine::run_task() {
     }
     VecCopy(&prev_position, &position);
     static void (TBoss6MagMine::*const handlers[STATE_COUNT])() = {
-        &TBoss6MagMine::state_0, &TBoss6MagMine::state_1, &TBoss6MagMine::state_2,
-        &TBoss6MagMine::state_3, &TBoss6MagMine::state_4,
+        &TBoss6MagMine::update_drop,    &TBoss6MagMine::update_rise, &TBoss6MagMine::update_armed,
+        &TBoss6MagMine::update_explode, &TBoss6MagMine::update_dead,
     };
     void (TBoss6MagMine::*handler)() = handlers[state];
     if (handler) {
@@ -190,7 +182,7 @@ void TBoss6MagMine::run_task() {
     }
 }
 
-void TBoss6MagMine::state_0() {
+void TBoss6MagMine::update_drop() {
     flight_velocity.y += -0.25f;
     if (flight_velocity.y < -20.0f) {
         flight_velocity.y = -20.0f;
@@ -203,7 +195,7 @@ void TBoss6MagMine::state_0() {
     }
 }
 
-void TBoss6MagMine::state_1() {
+void TBoss6MagMine::update_rise() {
     position.x = destination.x;
     position.z = destination.z;
     position.y += 1.0f;
@@ -214,7 +206,7 @@ void TBoss6MagMine::state_1() {
     }
 }
 
-void TBoss6MagMine::state_2() {
+void TBoss6MagMine::update_armed() {
     f32 frame;
     if (is_player_in_range() != 0) {
         state_timer = 150;
@@ -230,7 +222,7 @@ void TBoss6MagMine::state_2() {
     }
 }
 
-void TBoss6MagMine::state_3() {
+void TBoss6MagMine::update_explode() {
     explode();
     spawn_particle_effect_with_flags(&position, 251, PARTICLE_FLAG_ANY_DISTANCE);
     spawn_particle_effect_with_flags(&position, 252, PARTICLE_FLAG_ANY_DISTANCE);
@@ -238,14 +230,14 @@ void TBoss6MagMine::state_3() {
     queue_destruction();
 }
 
-void TBoss6MagMine::state_4() {
+void TBoss6MagMine::update_dead() {
     spawn_particle_effect_with_flags(&position, 252, PARTICLE_FLAG_ANY_DISTANCE);
     queue_destruction();
 }
 
 s32 TBoss6MagMine::is_player_in_range() {
     Vec d;
-    s32 n = TLobby::get_registered_player_count();
+    s32 n = get_registered_player_count();
     s32 i;
     TObjPlayer *player;
     for (i = 0; i < n; i++) {
@@ -263,7 +255,7 @@ s32 TBoss6MagMine::is_player_in_range() {
 }
 
 void TBoss6MagMine::explode() {
-    s32 n = TLobby::get_registered_player_count();
+    s32 n = get_registered_player_count();
     s32 i;
     for (i = 0; i < n; i++) {
         TObjPlayer *player = TObjPlayer::get_player_data(i);

@@ -2,6 +2,7 @@
 #include "pso/effect/TEffHit.h"
 #include "pso/system/vector.h"
 #include "pso/system/task/TObject.h"
+#include "pso/object/base/TObjAction.h"
 const char *TEffHit::class_name = "TEffHit";
 
 void TEffHit::create(const Vec *position) {

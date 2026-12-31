@@ -75,7 +75,7 @@ s32 get_vector_from_path(CurvePathPoint *points, f32 scale, s32 count, s32 step,
 
 #pragma pop
 
-s32 TBoss8Dragon::eval_bezier_curve(CurvePathPoint *pts, int count, int closed, Vec *out, f32 t) {
+s32 eval_bezier_curve(CurvePathPoint *pts, int count, int closed, Vec *out, f32 t) {
     s32 n;
     s32 i;
     f32 u;
@@ -149,5 +149,5 @@ s32 compute_bezier_curve_point(CurvePathPoint *points, f32 scale, s32 count, s32
     if (ratio >= 1.0f) {
         return 1;
     }
-    return TBoss8Dragon::eval_bezier_curve(points, count, closed, out, ratio);
+    return eval_bezier_curve(points, count, closed, out, ratio);
 }

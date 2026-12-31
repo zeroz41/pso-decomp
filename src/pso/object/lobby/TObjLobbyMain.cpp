@@ -26,7 +26,7 @@
 
 // One model per lobby theme; the themes with a motion have it in the motion
 // list at the index lobby_main_model_motions gives.
-__declspec(section ".data") const char *bm_obj_lobby_main_model_names[19] = {
+const char *bm_obj_lobby_main_model_names[19] = {
     "lobby_kusabatake_waku.gj",
     "lobby_chou_nobana.gj",
     "lobby_obj_funsui.gj",
@@ -47,7 +47,7 @@ __declspec(section ".data") const char *bm_obj_lobby_main_model_names[19] = {
     "lobby_obj_wday_main.gj",
     NULL,
 };
-__declspec(section ".data") const char *bm_obj_lobby_main_motion_names[6] = {
+const char *bm_obj_lobby_main_motion_names[6] = {
     "lobby_fuusya_waku.njm", "lobby_nijipipe_waku.njm", "lobby_planet_waku.njm",
     "lobby_kabocya_l.njm",   "lobby_obj_vday_main.njm", NULL,
 };

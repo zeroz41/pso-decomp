@@ -2,12 +2,13 @@
 #include "pso/camera/TCameraCtrl.h"
 #include <ginja/AngleLookup.h>
 #include "pso/render/render_util.h"
-#include "pso/math/TMath.h"
+#include "pso/system/NinjaTypes.h"
 #include "pso/ui/MenuText.h"
 #include "pso/ui/keyboard/KeyBoardMenu.h"
 #include "pso/system/task/TObject.h"
 #include "AngleUnits.h"
 #include "pso/system/TextGroup.h"
+#include "types.h"
 
 const char *TChCrTagInformationStr::class_name = "TChCrTagInformationStr";
 s32 char_creation_tag_info_selected_index = -1;
@@ -72,7 +73,7 @@ void TChCrTagInformationStr::render() {
     if (alpha != 0.0f) {
         TCameraCtrl::restore_full_screen_view();
         set_depth_buffer_settings_1();
-        vec2f pos = { 315.0f, 280.0f }; // the first line; each line goes 20 below the last
+        NJS_POINT2 pos = { 315.0f, 280.0f }; // the first line; each line goes 20 below the last
         f32 radius_step;
         f32 spread;
         f32 sq;
@@ -109,4 +110,22 @@ void TChCrTagInformationStr::render() {
 
 TChCrTagInformationStr *TChCrTagInformationStr::create(TObject *parent, s32 index) {
     return new TChCrTagInformationStr(parent, index);
+}
+
+void clear_char_creation_tag_selection_2(void) {
+    char_creation_tag_info_selected_index = -1;
+}
+
+void clear_char_creation_tag_selection(void) {
+    char_creation_tag_info_selected_index = -1;
+}
+
+void select_char_creation_tag_info(TObject *o, s32 index) {
+    if (index == char_creation_tag_info_selected_index || index < -1 || index >= 15) {
+        return;
+    }
+    char_creation_tag_info_selected_index = index;
+    if (index != -1) {
+        TChCrTagInformationStr::create(o, index);
+    }
 }

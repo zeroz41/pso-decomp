@@ -17,8 +17,8 @@
 
 TWindowItemBar::TWindowItemBar(StatusGaugeLayout *source, s32 client) : TWindowItem(client) {
     width = 0.0f;
-    x = source->pos[0];
-    y = source->pos[1];
+    x = source->pos.x;
+    y = source->pos.y;
     depth = source->depth;
     length = source->length;
     color = source->color;
@@ -69,8 +69,8 @@ void TWindowItemBar::render(WindowDrawContext *ctx) {
     } else {
         len = width;
     }
-    pos.x = ctx->inner_x + this->x;
-    pos.y = ctx->inner_y + this->y;
+    pos.x = ctx->inner_position.x + this->x;
+    pos.y = ctx->inner_position.y + this->y;
     depth = -1.0f / __fmadds(0.299f, this->depth, ctx->depth);
     begin_screen_draw(1);
     set_texture_list(hud_texlist);

@@ -61,4 +61,62 @@ extern const u8 photon_blast_slots[3];
 
 LAYOUT_ASSERT(MagStatsSize, sizeof(MagStats) == 0x10);
 
+inline s16 MagStats::get_mind_level() const {
+    return mind / 100;
+}
+
+inline s16 MagStats::get_def_level() const {
+    return def / 100;
+}
+
+inline s16 MagStats::get_dex_level() const {
+    return dex / 100;
+}
+
+inline s16 MagStats::get_pow_level() const {
+    return pow / 100;
+}
+
+struct MagNodeOscillationState {
+    // Flags 0xE0: the node does not oscillate.
+    void disable();
+    s32 is_disabled();
+    // Bits 0-2: the model node it turns; bits 5-7: the axis (x, y, z).
+    int node_index();
+    int uses_x();
+    int uses_y();
+    int uses_z();
+    s32 get_angle();
+    // One frame: value swings between minimum and maximum by speed (bit 3:
+    // rising), or with bit 4 set steps by maximum and wraps to minimum.
+    void update();
+
+    s8 flags;
+    s8 speed;
+    s16 value, minimum, maximum;
+};
+
+LAYOUT_ASSERT(MagOscillationStateSize, sizeof(MagNodeOscillationState) == 8);
+
+inline void MagNodeOscillationState::disable() {
+    flags = -32;
+}
+
+inline u8 MagStats::get_color() {
+    return color;
+}
+
+inline s16 MagStats::get_iq() {
+    return iq;
+}
+
+inline s16 MagStats::get_synchro() {
+    return synchro;
+}
+
+inline MagStats *MagStats::init() {
+    clear();
+    return this;
+}
+
 #endif

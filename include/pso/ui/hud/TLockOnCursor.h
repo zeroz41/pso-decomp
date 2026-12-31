@@ -8,7 +8,7 @@
 #include "pso/ui/hud/TMainCursor.h"
 #include "pso/player/TargetCursorList.h"
 #include "pso/ui/hud/LockOnPaletteOverride.h"
-#include "pso/ui/hud/MarkerColor.h"
+#include "pso/render/ConstantColorDraw.h"
 
 // A priority and an index into the player's action palette.
 struct CollisionBody;
@@ -76,7 +76,11 @@ struct LockOnTargetRecord : public TargetCursorRecord {
     LockOnTargetRecord();
     ~LockOnTargetRecord();
     s16 get_part();
-    u16 get_entity_id();
+
+    u16 get_entity_id() {
+        return id;
+    }
+
     // Bit 1: the selected (primary) target, drawn by its own TMainCursor.
     int is_primary();
     void set_primary();
@@ -95,7 +99,11 @@ struct LockOnTargetRecordList {
     LockOnTargetRecordList();
     ~LockOnTargetRecordList();
     void clear();
-    LockOnTargetRecord *get_record(s32 index);
+
+    LockOnTargetRecord *get_record(s32 index) {
+        return &records[index];
+    }
+
     s32 get_count();
     void set_count(s32 count);
 };
@@ -185,7 +193,7 @@ public:
     u16 unk_4;
 
     LockOnTargetPart();
-    void set_target_part(u16 part, s32 index, s32 flag);
+    void set_target_part(u16 actor_id, s32 collider, s32 flag);
     void reset_target_part_entry();
 };
 
@@ -225,7 +233,7 @@ struct TLockOnCursor : public TObject {
     u16 target_id; // read by get_target_id()
     ActionPriorityList action_list;
     LockOnTasks tasks;
-    MarkerColor marker;
+    ConstantColorDraw color_draw;
     LockOnActionSlot action_slots[4]; // inferred: one action palette tag and its targets each (find_by_palette_tag)
     LockOnSelection selection;
     LockOnTargetPart target_part;
@@ -240,7 +248,7 @@ struct TLockOnCursor : public TObject {
     void renderSecondaryCursor(CollisionBody *body, s16 mode, s32 tag_slot);
     virtual void run_task();
     static void free_cursor_resources();
-    int is_inactive();
+    int is_target_reticle_shown();
     LockOnActionSlot *get_action_slot(s32 i);
     // Copies the best of an action slot's sorted candidates into its target_records.
     void publish_target_list(s32 slot);
@@ -264,12 +272,37 @@ struct TLockOnCursor : public TObject {
     void init_slots();
     void init_slot(s32 i);
     void reset_slots();
-    void set_cursor_pos(u16 part, s32 index);
-    int is_cursor_clear();
-    void set_flags_bit2();
-    void set_flags_bit1();
-    void clear_flag_1_at_1c();
+    void set_cursor_pos(u16 actor_id, s32 collider);
+    int is_cursor_enabled();
+    void hide_target_reticle();
+    void disable_cursor();
+    void enable_cursor();
 };
 
 LAYOUT_ASSERT(TLockOnCursor_size, sizeof(TLockOnCursor) == 0x52C);
+
+inline void TLockOnCursor::hide_target_reticle() {
+    flags.set(2);
+}
+
+inline void TLockOnCursor::disable_cursor() {
+    flags.set(1);
+}
+
+inline void TLockOnCursor::enable_cursor() {
+    flags.clear(1);
+}
+
+inline s32 LockOnNearestTarget::get_candidate_part_index() {
+    return candidate_part_index;
+}
+
+inline f32 LockOnNearestTarget::get_published_target_dist() {
+    return published_target_dist;
+}
+
+inline u16 LockOnNearestTarget::get_published_target_id() {
+    return published_target_id;
+}
+
 #endif

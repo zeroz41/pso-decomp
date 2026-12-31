@@ -10,8 +10,8 @@
 // init_color writes the four floats and the five bytes that follow; the
 // constructor walks that array, not the menu object itself.
 struct TMainMenuEntryPosition {
-    f32 target[2];
-    f32 current[2];
+    NJS_POINT2 target;
+    NJS_POINT2 current;
 };
 
 // Texture coordinates of one main menu label (main_menu_label_uv_table).
@@ -43,7 +43,6 @@ struct TMainMenuEntry {
     void init_row_entry(NJS_POINT2 *row, s8 icon, s8 fade);
     void update_item_tween();
     void init_color();
-    void copy_color_entry(TMainMenuEntry *src);
 };
 
 LAYOUT_ASSERT(TMainMenuEntry_size, sizeof(TMainMenuEntry) == 0x18);

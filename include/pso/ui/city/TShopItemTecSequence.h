@@ -46,6 +46,4 @@ struct TShopItemTecSequence : public TShopSequence {
 LAYOUT_ASSERT(TShopItemTecSequence_size, sizeof(TShopItemTecSequence) == 0x38);
 LAYOUT_ASSERT(TShopItemTecSequence_choice_menu_offset, offsetof(TShopItemTecSequence, choice_menu) == 0x30);
 
-int get_shop_tool_stock_count(int slot);
-
 #endif

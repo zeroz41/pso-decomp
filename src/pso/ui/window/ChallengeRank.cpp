@@ -6,6 +6,7 @@
 #include "pso/quest/challenge/ChallengeMode.h"
 #include "ArrayCount.h"
 #include "pso/quest/challenge/TChallenge.h"
+#include "pso/object/ending/TObjOnlineEnding.h"
 
 s32 TChallenge::count_cleared_stages(ChallengeRecord *record, s32 slot) {
     s32 n;
@@ -127,4 +128,11 @@ s32 get_challenge_title_color(u16 client_index) {
         return -1;
     }
     return challenge_title_color(&record->challenge);
+}
+
+s32 TObjOnlineEnding::get_card_window_value() {
+    if (get_character_save_record(0xFFFF) == NULL) {
+        return 999;
+    }
+    return get_character_save_record(0xFFFF)->challenge.tombstone.deaths;
 }

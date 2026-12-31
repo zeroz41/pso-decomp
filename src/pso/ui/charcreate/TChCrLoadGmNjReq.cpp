@@ -54,7 +54,7 @@ TChCrLoadGmNjReq::TChCrLoadGmNjReq(TObject *parent, TChCrLoadGmNjReqArgs *args) 
     loaded_bml = 0;
     slot_claimed = 0;
     lifetime_remaining = 5370;
-    state = 0;
+    state = STATE_START_LOAD;
 }
 
 TChCrLoadGmNjReq::~TChCrLoadGmNjReq() {
@@ -72,10 +72,10 @@ void TChCrLoadGmNjReq::run_task() {
         return;
     }
     switch (state) {
-    case 0:
+    case STATE_START_LOAD:
         start_character_load_task();
         return;
-    case 1:
+    case STATE_LOADING:
         update_model_load();
         return;
     }
@@ -93,7 +93,7 @@ void TChCrLoadGmNjReq::start_character_load_task() {
         loaded_bml = request;
         if (request != NULL) {
             load_timer = 300;
-            state = 1;
+            state = STATE_LOADING;
         }
     }
 }

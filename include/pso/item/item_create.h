@@ -11,8 +11,6 @@ struct Vec;
 // Bit 0 is set on entering Pioneer 2; apply_sync_item_state then respawns floor 0's missing items.
 extern FlagWord floor_item_respawn_requested;
 
-void set_boss_buf_entry(int value, u16 index);
-int get_sync_counter(u16 index);
 s32 get_item_data(const TItemData *item);
 void forward_message(char *buf, TItemData *item);
 void mark_selected();
@@ -64,8 +62,6 @@ void send_6xA2_box_drop_request(TObjAction *box, const Vec *position, s32 random
 
 ItemCombination *find_eligible_combination_recipe(TObjPlayer *player, TItemData *item);
 
-void item_class_slot7_load(void);
-
 // The one equipped item item combines with, or NULL when none or several do.
 TItem *find_unique_combination_target(TObjPlayer *player, TItemData *item);
 
@@ -88,5 +84,7 @@ u8 get_next_matching_special_index(u8 slot);
 void cleanup_game_objects();
 void free_item_globals();
 void init_game_resources();
+
+s32 get_item_data_value(TItem *item);
 
 #endif

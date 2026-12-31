@@ -26,18 +26,6 @@ const char *TWindowReturnCity::class_name = "TWindowReturnCity";
 
 int TWindowReturnCity::client_scan_index;
 
-void TWindowCtrl::set_return_city_open() {
-    if (instance != NULL) {
-        instance->flags |= 0x20;
-    }
-}
-
-void TWindowCtrl::clear_return_city_open() {
-    if (instance != NULL) {
-        instance->flags &= ~0x20;
-    }
-}
-
 void reset_return_city_scan_on_floor_load(void) {
     TWindowReturnCity::client_scan_index = 4;
 }
@@ -53,7 +41,7 @@ TWindowReturnCity::TWindowReturnCity(TObject *parent, s32 client) : TObject(pare
         206.0f);
     yes_no_window->set_menu_selected_index(1);
     TWindowCtrl::hide_client_lock_on_window(this->client);
-    TWindowCtrl::set_close_flag();
+    TWindowCtrl::block_menus();
     TWindowCtrl::set_return_city_open();
     state = STATE_INIT;
 }
@@ -79,7 +67,7 @@ void TWindowReturnCity::run_task() {
             if ((query_battle_state() == 0) || ((s32)client_scan_index != 4)) {
                 TWindowCtrl::clear_return_city_open();
                 TWindowCtrl::show_client_lock_on_window(client);
-                TWindowCtrl::clear_flag_2();
+                TWindowCtrl::unblock_menus();
                 queue_destruction();
                 state = STATE_DONE;
                 return;
@@ -87,7 +75,7 @@ void TWindowReturnCity::run_task() {
             if (yes_no_window->is_cancelled()) {
                 TWindowCtrl::clear_return_city_open();
                 TWindowCtrl::show_client_lock_on_window(client);
-                TWindowCtrl::clear_flag_2();
+                TWindowCtrl::unblock_menus();
                 queue_destruction();
                 state = STATE_DONE;
                 return;
@@ -102,7 +90,7 @@ void TWindowReturnCity::run_task() {
                 if (selected_value == 1) {
                     TWindowCtrl::clear_return_city_open();
                     TWindowCtrl::show_client_lock_on_window(client);
-                    TWindowCtrl::clear_flag_2();
+                    TWindowCtrl::unblock_menus();
                     queue_destruction();
                     state = STATE_DONE;
                 }

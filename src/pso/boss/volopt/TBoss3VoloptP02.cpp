@@ -2,7 +2,6 @@
 #include "pso/network/protocol/protocol_types.h"
 #include "pso/object/base/EntityId.h"
 #include "pso/enemy/EnemyRtIndex.h"
-#define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/object/base/TObjBase.h"
 
 #include "types.h"
@@ -63,6 +62,7 @@
 #include "pso/map/FloorArea.h"
 #include "ArrayCount.h"
 #include "fused.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
 
 const char *TBoss3VoloptP02_name = "TBoss3VoloptP02";
 
@@ -94,22 +94,6 @@ static BreakUpParamRow death_breakup_params = { 20, 0.06f, 3.0f, 0.9f, 0.2f, 0.5
 static BreakUpParamRow part_breakup_params = { 20, 0.06f, 1.5f, 0.9f, 0.12f, 0.55f, 0.5f };
 static s16 part_breakup_node_ids[5] = { 2, 0x12, 0x32, 0x22, 0x29 };
 
-static inline f32 max_f32(f32 a, f32 b) {
-    return (a > b) ? a : b;
-}
-
-static inline f32 min_f32(f32 a, f32 b) {
-    return (a < b) ? a : b;
-}
-
-static inline s32 max_s32(s32 a, s32 b) {
-    return (a > b) ? a : b;
-}
-
-static inline s32 min_s32(s32 a, s32 b) {
-    return (a < b) ? a : b;
-}
-
 static u8 lbl_804FF008[40];
 static s16 wave_delays[3];
 static TBreakUpMdlInfo *breakup_models[5];
@@ -137,8 +121,8 @@ static u8 *node_27_color;
 static u8 *node_3f_color;
 
 void VoloptPartsMessage::init() {
-    header.subcommand = SUBCMD_6x18_VOL_OPT2_BOSS_ACTIONS;
-    header.size = 3;
+    subcommand = SUBCMD_6x18_VOL_OPT2_BOSS_ACTIONS;
+    size = 3;
 }
 
 void VoloptPartsMessage::send() {
@@ -148,15 +132,15 @@ void VoloptPartsMessage::send() {
 
 void VoloptPartsMessage::swap() {
     s32 i;
-    ((G_ClientIDHeader *)&header)->bswap();
+    bswap_header();
     for (i = 0; i < ARRAY_COUNT(part_hp); i++) {
         bswap_16((u16 *)&part_hp[i]);
     }
 }
 
 void VoloptPhase2Message::init() {
-    header.subcommand = SUBCMD_6x85_VOL_OPT_PHASE2_BOSS_ACTIONS;
-    header.size = 5;
+    subcommand = SUBCMD_6x85_VOL_OPT_PHASE2_BOSS_ACTIONS;
+    size = 5;
 }
 
 void VoloptPhase2Message::send() {
@@ -409,7 +393,7 @@ void TBoss3VoloptP02::dispatch_state() {
 void TBoss3VoloptP02::render() {
     if (!(actorFlags & ACTOR_FLAG_HIDDEN) && (this->update_object_view_visibility(400.0f, 40.0f) != 0)) {
         if (fade.updateFromCamera(&body_center) != 0) {
-            fade.set_flags_and_apply_damage_color();
+            fade.begin_fade_render();
         }
         set_texture_list(texlist);
         select_actor_lighting(this);
@@ -426,7 +410,7 @@ void TBoss3VoloptP02::render() {
         pop_matrix();
         restore_scene_lighting();
         end_effect_render();
-        fade.clear_flag_and_notify();
+        fade.end_fade_render();
     }
 }
 
@@ -696,7 +680,8 @@ void TBoss3VoloptP02::update_front_attack() {
     if (behavior_flags & BEHAVIOR_FLAG_PART_A_BROKEN) {
         next_action = MODE_IDLE;
     }
-    duration = max_s32(get_int_param(4) + 120, 10);
+    duration = get_int_param(4) + 120;
+    duration = MAX(duration, 10);
     target = get_player_by_client_id(targetId);
     switch ((s32)state) {
     case STATE_ENTER:
@@ -963,7 +948,8 @@ void TBoss3VoloptP02::update_pillar_heal_state() {
             play_sound_effect(0x4003A80B, &position, 0, 0);
         }
         t = 0.083333336f * (this->frame - 18.0f);
-        f = min_f32(max_f32(t, 0.0f), 1.0f);
+        f = MAX(t, 0.0f);
+        f = MIN(f, 1.0f);
         node_27_color[7] = (s8)(255.0f * f);
         if (this->frame >= 38.0f) {
             Vec out;
@@ -989,7 +975,7 @@ void TBoss3VoloptP02::update_pillar_heal_state() {
             }
             n = get_int_param(3) / 5;
             create_boss_health_font(&body_center, (s32)0xFF00FF00, 30, "HP", n);
-            hp = min_s32(hp + n, hpmax);
+            hp = MIN(hp + n, hpmax);
             for (s32 i = 0; i < ARRAY_COUNT(part_hp); i++) {
                 if (part_hp[i] > 0) {
                     s32 v = part_hp[i] + n;
@@ -1001,7 +987,7 @@ void TBoss3VoloptP02::update_pillar_heal_state() {
                 }
             }
             timer = 60;
-            hp = min_s32(hp + 10, hpmax);
+            hp = MIN(hp + 10, hpmax);
             heal_emitter = (TObject *)create_particle_emitter(&position, 418);
             state = PILLAR_HEAL_STEP_HEAL;
             play_sound_effect(0x4002AB0E, &position, 0, 0);
@@ -1089,7 +1075,7 @@ void TBoss3VoloptP02::update_death_sequence() {
         cam.play(0x160A);
         rotation.y = 0;
         set_scripted_camera_origin(&boss3_volopt_spawn_pos, &boss3_volopt_spawn_pos, &rotation);
-        TObjPlayer::freeze_all_players();
+        TObjPlayer::hold_all_players_for_service();
         TWindowCtrl::suppress_all_slots();
         state = DEATH_STEP_PLAY_CAMERA;
         break;
@@ -1327,7 +1313,7 @@ void TBoss3VoloptP02::broadcast_values() {
     VoloptPartsMessage message;
     s32 i;
     message.init();
-    message.header.entity_id = entity_id;
+    message.entity_id = entity_id;
     for (i = 0; i < ARRAY_COUNT(message.part_hp); i++) {
         message.part_hp[i] = part_hp[i];
     }
@@ -1341,7 +1327,7 @@ void handle_6x18_vol_opt2_boss_actions(game_subcommand *subcommand) {
     u32 bit;
     s32 j;
     message->swap();
-    boss = (TBoss3VoloptP02 *)find_entity_by_id(message->header.entity_id);
+    boss = (TBoss3VoloptP02 *)find_entity_by_id(message->entity_id);
     if (boss != NULL) {
         for (i = 0; i < ARRAY_COUNT(boss->part_hp); i++) {
             boss->part_hp[i] = message->part_hp[i];
@@ -1716,7 +1702,7 @@ void TBoss3VoloptP02::distribute_part_damage() {
     s32 i;
     s32 dmg;
     u32 mask;
-    actorFlags &= ~0x200000;
+    actorFlags &= ~ACTOR_FLAG_ATTACKING;
     flags = behavior_flags;
     if (flags & BEHAVIOR_FLAG_HAS_PART_HP) {
         n = 0;

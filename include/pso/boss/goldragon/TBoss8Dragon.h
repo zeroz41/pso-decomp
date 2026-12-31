@@ -6,7 +6,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/render/TCloseUpAlpha.h"
 #include "pso/enemy/dd/TObjEneDD_ST.h"
-#include "pso/boss/derolle/AccelerationCurve.h"
+#include "pso/system/MotionCurves.h"
 
 #include "pso/math/CurvePathPoint.h"
 #include "pso/system/SubtractiveRng.h"
@@ -436,7 +436,7 @@ public:
     s32 is_near_target();
     void calc_forward_point(f32 *x, f32 *z);
     void update_position_history(); // as TBoss1Dragon::update_position_history
-    void set_state_22();
+    void request_fade_mode();
     // Nonzero once the dragon has left MODE_APPEARANCE (update_appearance_state).
     s32 has_appeared();
     void check_death();
@@ -457,7 +457,6 @@ public:
     void sweep_head_fall_spheres_early();
     void render_nodes_flagged();
     void copy_vectors();
-    static s32 eval_bezier_curve(CurvePathPoint *points, int count, int closed, Vec *out, f32 t);
     static void get_camera_offsets(Vec *target_offset, Vec *eye_offset);
     void render_body_model();
     void select_freeze_target();

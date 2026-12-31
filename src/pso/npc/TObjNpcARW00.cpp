@@ -47,7 +47,7 @@ void TObjNpcARW00::free_resources() {
         gvm_texture_handle = NULL;
     }
     if (static_model != NULL) {
-        TLobby::free_nodes_with_id(static_model);
+        free_resource_files_with_root(static_model);
         static_model = NULL;
     }
 }

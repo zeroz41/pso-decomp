@@ -27,7 +27,7 @@
 #include <ginja/MatrixReflect.h>
 #include <ginja/MatrixStack.h>
 #include "pso/object/base/TObjAction.h"
-#include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/system/GameModeQueries.h"
 
 extern const char *bm_o_rock_jungle_motion_names[1];
 
@@ -61,11 +61,6 @@ NJS_TEXLIST *rock_jungle_s01_texture_resource;
 
 const char *rock_jungle_s01_name = "TORockJungleS01";
 
-// The original reaches each texture-list name with its own lis/addi while the
-// L01 constructor reaches its .rodata from one pooled base: pool_data is off
-// for this function only.
-#pragma pool_data off
-
 void TORockJungleS01::load_resources() {
     BmlResource *resource;
 
@@ -85,8 +80,6 @@ void TORockJungleS01::load_resources() {
     }
     TObjNpcEnemy::register_ginja(0x3E, get_model(0), get_jungle_rock_texture_resource(0), 5.0f, 0.0f);
 }
-
-#pragma pool_data reset
 
 void TORockJungleS01::free_globals() {
     if (rock_jungle_s01_texture_resource != NULL) {
@@ -197,13 +190,13 @@ void TORockJungleM01::pre_draw() {
         fade_active = fade.isFading();
     }
     if (fade_active != 0) {
-        fade.set_flags_and_apply_damage_color();
+        fade.begin_fade_render();
     }
 }
 
 void TORockJungleM01::post_draw() {
     if (fade_active != 0) {
-        fade.clear_flag_and_notify();
+        fade.end_fade_render();
     }
     set_cull_none();
 }
@@ -324,13 +317,13 @@ void TORockJungleL01::pre_draw() {
         fade_active = fade.isFading();
     }
     if (fade_active != 0) {
-        fade.set_flags_and_apply_damage_color();
+        fade.begin_fade_render();
     }
 }
 
 void TORockJungleL01::post_draw() {
     if (fade_active != 0) {
-        fade.clear_flag_and_notify();
+        fade.end_fade_render();
     }
     set_cull_none();
 }

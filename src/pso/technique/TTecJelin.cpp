@@ -59,7 +59,7 @@ TTecJelin::TTecJelin(TObjBase *source, Vec *pos, TargetCursorList *list, s32 lev
     s32 r;
     m_name = tec_jelin_class_name_ptr;
     has_targets = 1;
-    copy_technique_target_list(&targets, list);
+    targets = *list;
     init_tech_params();
     VecCopy(&position, pos);
     if (collidable != NULL) {
@@ -128,7 +128,7 @@ void TTecJelin::apply_to_target(TObjAction *target) {
 
 void TTecJelin::init_tech_params() {
     TechniqueParams *res = calc_technique_parameters(TECHNIQUE_JELLEN, this->level, NO_ENTITY_ID);
-    this->params.copy(res);
+    this->params = *res;
     this->params.power = (f32)(this->params.power_per_level * this->level);
 }
 

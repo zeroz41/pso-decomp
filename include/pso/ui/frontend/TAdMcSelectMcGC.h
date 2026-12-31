@@ -40,7 +40,10 @@ public:
     virtual void run_task();
     static void release_selected_entry();
     static void init_memorycard();
-    void set_render_direct(s32 v); // stores render_direct; defined in TAdMcSelectGC.cpp
+
+    void set_render_direct(s32 v) {
+        render_direct = v;
+    }
 };
 
 LAYOUT_ASSERT(TAdMcSelectMcGC_size, sizeof(TAdMcSelectMcGC) == 0x134);

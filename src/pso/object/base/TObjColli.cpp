@@ -28,7 +28,6 @@
 #include "pso/network/protocol/subcmd_6x.h"
 #include "pso/system/task/TObject.h"
 #include "pso/network/TLobby.h"
-#include "pso/network/UpdateObjectStateCmd.h"
 #include <ginja/MatrixReflect.h>
 #include "pso/player/PlayerSlots.h"
 #include "pso/quest/QuestFloorDesignation.h"
@@ -38,6 +37,7 @@
 #include "pso/map/TSetManager.h"
 #include "ArrayCount.h"
 #include "pso/object/base/TObjColli.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
 
 s32 entity_table_count;
 s32 registered_player_count;
@@ -56,10 +56,10 @@ s32 TObjColli::access_object_saved_state(QuestObjectEntry *saved_state, s16 load
         return 0;
     }
     if (load == 0) {
-        quest_object_entries[index].copy_from(saved_state);
+        quest_object_entries[index] = *saved_state;
     }
     if (load == 1) {
-        saved_state->copy_from(&quest_object_entries[index]);
+        *saved_state = quest_object_entries[index];
     }
     return 1;
 }
@@ -142,7 +142,7 @@ CollisionBody *TObjColli::init_collision_body_parts(const CollisionBody *bodies,
         body_count = count;
         this->bodies = new CollisionBody[body_count];
         for (i = 0; i < body_count; i++) {
-            copy_collision_body(&this->bodies[i], bodies++);
+            this->bodies[i] = *(bodies++);
         }
         refresh_collision_body_centers(this);
     }
@@ -474,7 +474,7 @@ s32 test_player_overlap_with_players(TObjColli *, TObjColli *source, Vec *pos, C
                 hit = refresh_actor_body_spheres(a, b);
                 if (hit != NULL) {
                     if (out != NULL) {
-                        copy_collision_body(out, hit);
+                        *out = *hit;
                     }
                     return 1;
                 }
@@ -703,25 +703,16 @@ s32 TObjColli::resolve_actor_sphere_contact(TObjColli *, CollisionBody *contact)
     return 0;
 }
 
-void copy_collision_sphere(CollisionSphere *dst, CollisionSphere *src) {
-    *dst = *src;
-}
-
 s32 test_collider_sphere_overlap_xz(Vec, CollisionBody *body, CollisionSphere *out) {
     CollisionSphere sphere;
     VecCopy(&sphere.center, &body->center);
     sphere.center.y = 0.0f;
     sphere.radius = body->radius;
     if (out != NULL) {
-        copy_collision_sphere(out, &sphere);
+        *out = sphere;
         return 1;
     }
     return 0;
-}
-
-CollisionBox *copy_collision_box(CollisionBox *dst, const CollisionBox *src) {
-    *dst = *src;
-    return dst;
 }
 
 s32 build_collision_box_corners(Vec origin, s32 facing, CollisionBody *body, CollisionBox *out) {
@@ -769,7 +760,7 @@ s32 build_collision_box_corners(Vec origin, s32 facing, CollisionBody *body, Col
     }
     pop_matrix();
     if (out != NULL) {
-        copy_collision_box(out, &box);
+        *out = box;
         return 1;
     }
     return 0;
@@ -953,7 +944,7 @@ void TObjColli::send_object_state_update(QuestObjectEntry *source) {
     QuestObjectEntry state;
     FloorObjectSetRow *entry;
     if (source != NULL) {
-        state.copy_from(source);
+        state = *source;
     } else {
         access_object_saved_state(&state, 1);
     }
@@ -961,7 +952,7 @@ void TObjColli::send_object_state_update(QuestObjectEntry *source) {
     if (entry != NULL) {
         G_UpdateObjectState_6x0B packet;
         packet.init();
-        packet.header.entity_id = entity_id;
+        packet.entity_id = entity_id;
         packet.flags = state.flags;
         packet.object_index = entry->placement.set_index;
         packet.send();
@@ -973,7 +964,7 @@ void handle_6x0B_update_object_state(game_subcommand *subcommand) {
     QuestObjectEntry state;
     TObjColli *object;
     bswap_object_state(packet);
-    object = find_entity_by_id(packet->header.entity_id);
+    object = find_entity_by_id(packet->entity_id);
     if (object != NULL) {
         object->access_object_saved_state(&state, 1);
         state.flags = packet->flags;

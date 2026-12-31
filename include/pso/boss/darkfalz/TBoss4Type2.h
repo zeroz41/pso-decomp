@@ -63,17 +63,24 @@ public:
     virtual void render();
     virtual void run_hit_reaction();
     virtual void run_death_reaction();
-    virtual void clear_harmful_statuses();
-    virtual void apply_shock_status();
-    virtual void apply_movement_ailment(CollisionBody *);
-    virtual void apply_confusion_status();
-    virtual void apply_slow_status();
-    virtual void apply_paralysis();
-    virtual void apply_poison_status();
+
+    virtual void apply_poison_status() {}
+
+    virtual void apply_paralysis() {}
+
+    virtual void apply_slow_status() {}
+
+    virtual void apply_confusion_status() {}
+
+    virtual void apply_movement_ailment(CollisionBody *) {}
+
+    virtual void apply_shock_status() {}
+
+    virtual void clear_harmful_statuses() {}
+
     static TBoss4Type2 *create(TBoss4FormSetData *set_data);
     static TBoss4Zanzo *create_zanzo(TObject *parent, TBoss4ZanzoParams *params);
     static TObjDFJisin *create_jisin(TObject *parent, s32 angle);
-    static s32 pick_weighted_random(s32 n, f32 *weights, s32 *values);
     f32 compute_wave_offset(f32 t);
     void init_hanger();
     s32 get_phase();
@@ -194,5 +201,14 @@ struct TBoss4Type2Action {
 struct BishiSpawnOffset {
     f32 x, z;
 };
+
+inline void TBoss4Type2::get_demo2_params(u16 *a, u16 *b, u16 *out) {
+    s32 i;
+    *a = local_attacker_id;
+    *b = attacker_id;
+    for (i = 0; i < 4; i++) {
+        out[i] = get_attack_credit_slot(i);
+    }
+}
 
 #endif

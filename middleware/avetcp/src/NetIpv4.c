@@ -68,7 +68,6 @@ static inline u16 ip_header_checksum(void *p, s16 n)
 
 #pragma push
 #pragma opt_propagation off
-#pragma opt_common_subs on
 
 s16 ipv4_input(u8 *ip, s16 len, s16 iface)
 {
@@ -297,8 +296,6 @@ s16 ipv4_input(u8 *ip, s16 len, s16 iface)
 }
 #pragma pop
 
-#pragma push
-#pragma opt_common_subs on
 s16 AT_IP4_Forward(u32 dst, u32 src, u8 *pkt, s16 len, s16 iface)
 {
   u16 frag;
@@ -468,10 +465,7 @@ s16 AT_IP4_Forward(u32 dst, u32 src, u8 *pkt, s16 len, s16 iface)
   }
   return r;
 }
-#pragma pop
 
-#pragma push
-#pragma opt_common_subs on
 s16 AT_IP4_Send(NetPacket *pkt, u32 dst, u32 src, u8 ttl, u8 tos, u8 df, u8 proto)
 {
   s16 rem;
@@ -662,7 +656,6 @@ s16 AT_IP4_Send(NetPacket *pkt, u32 dst, u32 src, u8 ttl, u8 tos, u8 df, u8 prot
   while (last != 1);
   return 0;
 }
-#pragma pop
 /* The IPv4 pseudo-header a TCP or UDP checksum covers (RFC 793, RFC 768). */
 typedef struct Ipv4PseudoHeader { s32 src; s32 dst; u8 zero; s8 proto; u16 len; } Ipv4PseudoHeader;
 

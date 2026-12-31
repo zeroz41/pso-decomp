@@ -22,7 +22,7 @@ public:
 
 TItem *create_s_berills_hands_weapon(TItemData *item);
 
-// The texture list holding the shared capture texture (defined in TObjPlayer_80083594.cpp).
+// The texture list holding the shared capture texture (defined in CameraCapture.cpp).
 extern NJS_TEXLIST shared_capture_texture_list;
 NJS_TEXLIST *get_shared_capture_texture_list(void);
 

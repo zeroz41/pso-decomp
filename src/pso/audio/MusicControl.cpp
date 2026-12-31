@@ -74,18 +74,14 @@ s32 music_fade_frames_remaining;
 s32 bgm_stream_active;
 s16 music_current_slot;
 
-extern char music_slot_entries[2][32];
 void *bgm_stream_buffers[32];
-extern const char *bgm_stream_files[];
 
-__declspec(section ".data") s32 music_slot_cues[2];
-__declspec(section ".data") s32 music_slot_progress[2];
-__declspec(section ".data") s32 music_slot_sample_counts[2];
-__declspec(section ".data") f32 music_fade_volumes[2];
-__declspec(section ".data") char music_slot_entries[2][32];
+s32 music_slot_cues[2];
+s32 music_slot_progress[2];
+s32 music_slot_sample_counts[2];
+f32 music_fade_volumes[2];
+char music_slot_entries[2][32];
 u8 music_afs_work_buffer[536];
-
-extern TLoadCtrlProgram *music_programs[];
 
 // The four .acx streams start_bgm_stream starts by index.
 // MusyX allocation hooks; init_adx_audio_system hands a copy to sndSetHooks (name inferred from that use).
@@ -216,10 +212,6 @@ void musyx_free_hook(void *p) {
     xfree(p);
 }
 
-#pragma push
-// snd_hooks is addressed by its own symbol here, not off a pooled .rodata base.
-#pragma pool_data off
-
 void init_adx_audio_system(void) {
     s32 i;
 
@@ -266,8 +258,6 @@ void init_adx_audio_system(void) {
     music_slot_entries[0][0] = 0;
     bgm_stream_active = 0;
 }
-
-#pragma pop
 
 void shutdown_buffers() {
     s32 i;
@@ -373,7 +363,7 @@ void start_music_crossfade(s32 frames) {
     music_fade_step = music_fade_full_scale / (f32)frames;
 }
 
-void TLoadCtrl::step() {
+void stop_all_audio_streams() {
     stop_audio_streams();
     stop_cue_stream();
 }
@@ -530,7 +520,7 @@ void start_bgm_stream(s32 index) {
     }
     if (bgm_stream_active == 0) {
         u8 *buf;
-        TLoadCtrl::step();
+        stop_all_audio_streams();
         // the stream is marked busy before the read starts
         bgm_stream_active = 1;
         buf = (u8 *)bgm_stream_buffers[0];

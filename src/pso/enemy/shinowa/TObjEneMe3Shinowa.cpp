@@ -1,4 +1,3 @@
-#include "pso/render/GinjaTextureEntryCopy.h"
 #include "pso/object/base/ActorFlags.h"
 #include "pso/system/memory.h"
 #include "pso/system/EnemyBmlResource.h"
@@ -34,7 +33,7 @@
 #include <stddef.h>
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/boss/volopt/TBoss3Volopt.h"
-#include "pso/boss/derolle/TObjBoss2Tunnel_Snapshot.h"
+#include "pso/system/GameUtil.h"
 #include "pso/enemy/shinowa/TObjEneMe3ShinowaReal.h"
 #include "pso/technique/TTecResta.h"
 #include "pso/technique/TTecSifta.h"
@@ -68,6 +67,17 @@
 #include "ArrayCount.h"
 #include "pso/enemy/EnemyStateEvent.h"
 #include "pso/enemy/EnemyRtIndex.h"
+#include "pso/boss/volopt/TBoss3VoloptP01.h"
+#include "pso/system/scene/OfflineGameScene.h"
+
+// The Shinowa code's constant objects.
+
+extern const BreakUpParamRow shinowa_mirage_breakup_params = { 20, 0.07f, 2.0f, 0.97f, 0.2f, 2.0f, 1.5f };
+extern const s32 shinowa_mirage_stats_param_ids[2] = { 6, 19 };
+extern const s32 shinowa_mirage_attack_param_ids[2] = { 6, 71 };
+extern const s32 shinowa_mirage_resistance_param_ids[2] = { 6, 19 };
+extern const s32 shinowa_mirage_movement_param_ids[2] = { 6, 16 };
+
 BmlResource *TObjEneMe3ShinowaMirage::bml_resource;
 s32 TObjEneMe3ShinowaMirage::render_node_index;
 TBreakUpMdlInfo *TObjEneMe3ShinowaMirage::breakup_model;
@@ -78,15 +88,15 @@ SampledMotionPoints *TObjEneMe3ShinowaMirage::attack_trail;
 // Per-variant battle-param rows (TObjEneMe3Stelth names the same four
 // stelth_stats/attack/resistance/movement_params).
 Vec TObjEneMe3ShinowaMirage::node_origin;
-__declspec(section ".data") player_stats *TObjEneMe3ShinowaMirage::battle_stats_params[2];
-__declspec(section ".data") AttackParams *TObjEneMe3ShinowaMirage::battle_attack_params[2];
-__declspec(section ".data") ActorParamBlock *TObjEneMe3ShinowaMirage::battle_resistance_params[2];
-__declspec(section ".data") TObjEneMe3ShinowaParams *TObjEneMe3ShinowaMirage::battle_movement_params[2];
+player_stats *TObjEneMe3ShinowaMirage::battle_stats_params[2];
+AttackParams *TObjEneMe3ShinowaMirage::battle_attack_params[2];
+ActorParamBlock *TObjEneMe3ShinowaMirage::battle_resistance_params[2];
+TObjEneMe3ShinowaParams *TObjEneMe3ShinowaMirage::battle_movement_params[2];
 
 // Copy of the model's texture list (the mirage swaps the first three texture addresses).
-__declspec(section ".data") NJS_TEXLIST TObjEneMe3ShinowaMirage::alternate_texture_list;
+NJS_TEXLIST TObjEneMe3ShinowaMirage::alternate_texture_list;
 Vec TObjEneMe3ShinowaMirage::body_node_position;
-s32 *TObjEneMe3ShinowaMirage::material_color_pointers[4];
+s32 *TObjEneMe3ShinowaMirage::material_color_pointers[3];
 
 EnemyMoveParams TObjEneMe3ShinowaMirage::init_params = {
     225.0f,
@@ -101,28 +111,28 @@ CollisionBody shinowa_mirage_model_init_data[1] = {
 // clang-format on
 extern "C" {
 
-__declspec(section ".data") const char *bm_ene_me3_shinowa_model_names[2] = {
-    shinowa_model,
+const char *bm_ene_me3_shinowa_model_names[2] = {
+    "me3_y_me3.nj",
     NULL,
 };
 }
 
 const char *bm_ene_me3_shinowa_motion_names[11] = {
-    shinowa_apper_motion,
-    shinowa_backstep_motion,
-    shinowa_damage_motion,
-    shinowa_death_motion,
-    shinowa_f_attack_motion,
-    shinowa_sword_motion,
-    shinowa_transform_motion,
-    shinowa_t_wait_motion,
-    shinowa_wait_motion,
-    shinowa_walk_motion,
+    "apper_me3_y_me3.njm",
+    "backstep_me3_y_me3.njm",
+    "damage_me3_y_me3.njm",
+    "death_me3_y_me3.njm",
+    "f_attack_me3_y_me3.njm",
+    "sword_me3_y_me3.njm",
+    "transform_me3_y_me3.njm",
+    "t_wait_me3_y_me3.njm",
+    "wait_me3_y_me3.njm",
+    "walk_me3_y_me3.njm",
     NULL,
 };
 
 BmlResourceDescriptor shinowa_mirage_resource_descriptor = {
-    shinowa_bml, bm_ene_me3_shinowa_model_names, bm_ene_me3_shinowa_motion_names, 1, 10,
+    "bm_ene_me3_shinowa.bml", bm_ene_me3_shinowa_model_names, bm_ene_me3_shinowa_motion_names, 1, 10,
 };
 
 TObjMotionAction shinowa_mirage_motion_param_table[11] = {
@@ -177,7 +187,7 @@ void load_shinowa_mirage_resources() {
     TObjEneMe3ShinowaMirage::alternate_texture_list.nbTexture = n;
     TObjEneMe3ShinowaMirage::alternate_texture_list.textures = new NJS_TEXNAME[n];
     for (i = 0; i < n; i++) {
-        copy_ginja_texture_entry(&TObjEneMe3ShinowaMirage::alternate_texture_list.textures[i], &src->textures[i]);
+        TObjEneMe3ShinowaMirage::alternate_texture_list.textures[i] = src->textures[i];
     }
     for (i = 0; i < 3; i++) {
         TObjEneMe3ShinowaMirage::alternate_texture_list.textures[i + 3].texture =
@@ -453,7 +463,7 @@ s32 TObjEneMe3Shinowa::check_body_collision_at(s32 angle, f32 length) {
     check_enemy_body_collisions();
     res = (body->flags &
            (COLLISION_BODY_TOUCHES_PLAYER | COLLISION_BODY_TOUCHES_ENEMY | COLLISION_BODY_TOUCHES_OBJECT)) != 0;
-    copy_collision_body(body, shinowa_mirage_model_init_data);
+    *body = *shinowa_mirage_model_init_data;
     body->flags = b;
     rotation.y = a;
     return res;
@@ -531,7 +541,7 @@ s32 TObjEneMe3Shinowa::update_effect() {
 
     cur_mode = mode;
     if (cur_mode == MODE_FADE_APPEAR || cur_mode == MODE_VANISH || (behavior_flags & 0x80000)) {
-        fade.set_flags_and_apply_damage_color();
+        fade.begin_fade_render();
     }
     return 0;
 }
@@ -541,7 +551,7 @@ void TObjEneMe3Shinowa::dispatch_if_active() {
 
     cur_mode = mode;
     if (cur_mode == MODE_FADE_APPEAR || cur_mode == MODE_VANISH || (behavior_flags & 0x80000)) {
-        fade.clear_flag_and_notify();
+        fade.end_fade_render();
     }
 }
 
@@ -1612,9 +1622,6 @@ void TObjEneMe3Shinowa::update_mirage() {
     }
 }
 
-#pragma push
-#pragma pool_data off
-
 // Debug viewer: the mirage and gold-texture switches, then the model posed in
 // action parameters[2] at frame parameters[3] (unposed when mode is not 0).
 void TObjEneMe3Shinowa::render_demo() {
@@ -1692,8 +1699,6 @@ void TObjEneMe3Shinowa::render_demo() {
         end_effect_render();
     }
 }
-
-#pragma pop
 
 TObjEneMe3ShinowaReal *TObjEneMe3ShinowaReal::create(EnemyPlacement *set_data) {
     return new TObjEneMe3ShinowaReal(tl_04, set_data);
@@ -2037,7 +2042,7 @@ s32 TObjEneMe3ShinowaMirage::update_effect() {
 }
 
 void TObjEneMe3ShinowaMirage::dispatch_if_active() {
-    fade.clear_flag_and_notify();
+    fade.end_fade_render();
 }
 
 void TObjEneMe3ShinowaMirage::apply_effect_pair() {}

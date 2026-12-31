@@ -25,16 +25,36 @@ struct TAdMcSelectCursorGC : public TObject {
     u32 m_138;
     u32 render_direct;
     void render_cursor();
-    s32 get_slot_index();
-    void set_render_direct(s32 mode);
+
+    s32 get_slot_index() {
+        return selected_slot;
+    }
+
+    void set_render_direct(s32 mode) {
+        render_direct = mode;
+    }
+
     virtual void render();
     virtual void run_task();
     static TAdMcSelectCursorGC *get_instance(TObject *parent);
+
+    // The cursor if one exists, else NULL.
+    static TAdMcSelectCursorGC *find_instance() {
+        return instance;
+    }
+
     static void release_cursor_entry();
     static void init_resource();
     static TAdMcCheckGC *get_cursor_type(int slot);
-    void unlock_selection(); // clears selection_locked; defined in TAdMcSelectGC.cpp
-    void lock_selection();   // sets selection_locked to 1; defined in TAdMcSelectGC.cpp
+
+    void unlock_selection() {
+        selection_locked = 0;
+    }
+
+    void lock_selection() {
+        selection_locked = 1;
+    }
+
     // returns selected_slot, the selected slot; defined in TAdMcSelectMcGC.cpp, its only caller
     s32 get_selected_slot();
 };

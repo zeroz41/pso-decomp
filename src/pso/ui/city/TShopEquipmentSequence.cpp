@@ -6,7 +6,6 @@
 #include "pso/ui/city/TShopEquipmentListWindow.h"
 #include "pso/system/ControllerInput.h"
 #include "pso/ui/CounterTextLookup.h"
-#include "pso/ui/window/MesetaWindowCreate.h"
 #include "pso/ui/window/TWindowMeseta.h"
 #include "pso/ui/city/TShopSequence.h"
 #include "pso/ui/window/TWindowAddition.h"
@@ -76,7 +75,7 @@ TShopEquipmentSequence::~TShopEquipmentSequence() {
 void TShopEquipmentSequence::update_state() {
     switch (state) {
     case ARMS_SHOP_RESTORE_PLAYER_STATE:
-        TShopSequence::restore_player_state();
+        TShopSequence::hold_player_for_service();
         set_state(ARMS_SHOP_OPEN_GREETING);
         return;
     case ARMS_SHOP_OPEN_GREETING:
@@ -124,13 +123,12 @@ void TShopEquipmentSequence::open_greeting() {
 void TShopEquipmentSequence::update_buy_sell_choice() {
     s32 r;
     if (choice_menu == NULL) {
-        s32 id = player->get_entity_id();
-        choice_menu = create_window_menu(get_window_layout_position(43), 2, id);
+        choice_menu = create_window_menu(get_window_layout_position(43), 2, player->get_entity_id());
         choice_menu->add_text_entry(get_shop_text(SHOP_TEXT_BUY), 6, 0);
         choice_menu->add_text_entry(get_shop_text(SHOP_TEXT_SELL), 6, 1);
         choice_menu->calc_window_size();
         choice_menu->align_menu_entry_positions();
-        choice_menu->set_ready_flag();
+        choice_menu->disable_cursor_wrap();
         choice_menu->set_position_xy(get_scale(), get_scale());
     }
     if (choice_menu != NULL && choice_menu->is_decided()) {

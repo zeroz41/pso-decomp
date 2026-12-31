@@ -57,7 +57,7 @@ static const NJS_POINT2 time_set_menu_pos = {
     10.0f + (time_set_message_pos[1] + time_set_message_size[1]),
 };
 static const f32 time_set_menu_width = time_set_message_size[0] - 40.0f;
-static f32 time_set_calendar_pos[2] = {
+static NJS_POINT2 time_set_calendar_pos = {
     FUSED_ADD_MUL(time_set_message_pos[0], 0.5f, time_set_message_size[0]),
     (time_set_message_pos[1] + time_set_message_size[1]) - 85.0f,
 };
@@ -879,8 +879,8 @@ void TAdTimeSetGC::restart_main_phase() {
 }
 
 s32 TAdTimeSetGC::is_decide_pressed() {
-    if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_A) ||
-        test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_A)) {
+    if (test_pressed_buttons_with_cstick(&controller_physical_port_bank.controllers[0], BUTTON_A) ||
+        test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_A)) {
         return 1;
     }
     return 0;
@@ -1014,12 +1014,10 @@ T_ATS_DrawCalendar *T_ATS_DrawCalendar::create() {
 T_ATS_DrawCalendar::T_ATS_DrawCalendar(TObject *parent) : TObject(parent) {
     m_name = name;
     visible = 0;
-    copy_vec2(&pos, time_set_calendar_pos);
+    pos = time_set_calendar_pos;
 }
 
 T_ATS_DrawCalendar::~T_ATS_DrawCalendar() {}
-
-#pragma pool_data off
 
 void T_ATS_DrawCalendar::render() {
     char buf[36];
@@ -1029,7 +1027,7 @@ void T_ATS_DrawCalendar::render() {
     s32 wd;
 
     if (visible != 0) {
-        T_ATS_DrawCalendarPos p = pos;
+        NJS_POINT2 p = pos;
         s = get_localized_text_entry(TEXT_GROUP_SYSTEM_CARD_CHECK, TEXT_SYSTEM_CARD_CHECK_CALENDAR);
         draw_menu_font_string_white(s, __fnmsubs(0.5f, (f32)calc_text_width(s), p.x), p.y);
         p.y += 30.0f;
@@ -1056,64 +1054,12 @@ void T_ATS_DrawCalendar::render() {
     }
 }
 
-#pragma pool_data reset
-
 void T_ATS_DrawCalendar::enable_calendar_draw() {
     visible = 1;
 }
 
 void T_ATS_DrawCalendar::disable_calendar_draw() {
     visible = 0;
-}
-
-// The CharacterPreview/TAdPlyStatusGC accessors. Deferred code generation emits the functions of the unit
-// last-to-first, so these come first in .text.
-void TAdPlyStatusGC::close_window(s32 index) {
-    window_offset_index = index;
-    if (window != NULL) {
-        window->close();
-        window = NULL;
-    }
-}
-
-void TAdPlyStatusGC::set_status_index(int index) {
-    ply_status_index = index;
-}
-
-TAdPlyStatusGC *TAdPlyStatusGC::get_index() {
-    return ply_status_gc_instance;
-}
-
-void TAdPlyStatusGC::set_status_param(CharacterPreview *preview) {
-    ply_status_preview = preview;
-}
-
-NJS_TEXLIST *CharacterPreview::get_status_sub() {
-    return &body_textures.list;
-}
-
-NJS_OBJECT *CharacterPreview::get_body_model() {
-    return body_model;
-}
-
-NJS_TEXLIST *CharacterPreview::get_status_data() {
-    return &other_textures.list;
-}
-
-NJS_OBJECT *CharacterPreview::get_attachment_model() {
-    return part_models[2];
-}
-
-NJS_OBJECT *CharacterPreview::get_head_model() {
-    return part_models[1];
-}
-
-NJS_TEXLIST *CharacterPreview::get_chara_making_data() {
-    return &head_textures.list;
-}
-
-NJS_OBJECT *CharacterPreview::get_hair_model() {
-    return part_models[0];
 }
 
 // The static initialisers are compiled here, at the end of the file.

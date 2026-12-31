@@ -2,7 +2,7 @@
 #define PSO_UI_CHARCREATE_TCHCRTAGNAME_H
 
 #include "types.h"
-#include "pso/math/TMath.h"
+#include "pso/system/NinjaTypes.h"
 #include "pso/ui/charcreate/TChCrTag.h"
 
 class TChCrTagName : public TChCrTag {
@@ -22,7 +22,7 @@ public:
     f32 m_slide_start;
     f32 m_slide_end;
     s32 m_frame;
-    vec2f pos;
+    NJS_POINT2 pos;
 
 public:
     static TChCrTagName *create(s32 index);

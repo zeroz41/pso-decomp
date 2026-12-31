@@ -27,7 +27,7 @@ public:
     const char *get_difficulty_name(s8 difficulty);
     const char *get_game_mode_name(s8 mode);
     const char *get_episode_name(s8 episode);
-    int get_flag_4_bit();
+    int has_content();
 };
 
 LAYOUT_ASSERT(TWindowItemTeamStatus_size, sizeof(TWindowItemTeamStatus) == 0x28);

@@ -36,6 +36,7 @@
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 #include "pso/object/base/ActorStatusFlags.h"
+#include "pso/system/scene/TScene.h"
 
 extern const Vec beast_zero_vector = { 0.0f, 0.0f, 0.0f };
 
@@ -164,11 +165,11 @@ void TObjEneZako::refresh_target() {
     if (appearing == 1) {
         targetId = NO_ENTITY_ID;
         set_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
-    } else if (test_actor_flags(0x1000)) {
+    } else if (test_actor_flags(ACTOR_FLAG_RETREATING)) {
         if (--retreat_timer < 0) {
             targetId = NO_ENTITY_ID;
             retreat_timer = 0;
-            set_actor_flags(0x1000);
+            set_actor_flags(ACTOR_FLAG_RETREATING);
         } else {
             targetId = find_nearest_visible_player(NULL, movementParameters->search_range);
         }
@@ -350,12 +351,12 @@ void TObjEneZako::beast_idle_update() {
     }
     refresh_collision_body_centers(this);
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
-    clear_actor_flags(0x04240000);
+    clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_ATTACKING | ACTOR_FLAG_INVULNERABLE);
     clear_collision_body_flags(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
 }
 
 void TObjEneZako::run_move_action() {
-    if (test_actor_flags(0x1000)) {
+    if (test_actor_flags(ACTOR_FLAG_RETREATING)) {
         mode = MODE_GROUP_CHASE;
     }
     switch (mode) {
@@ -481,7 +482,7 @@ void TObjEneZako::beast_update_approach() {
     }
     update_collisions();
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
-    clear_actor_flags(0x200000);
+    clear_actor_flags(ACTOR_FLAG_ATTACKING);
 }
 
 void TObjEneZako::beast_update_group_chase() {
@@ -501,7 +502,7 @@ void TObjEneZako::beast_update_group_chase() {
         if (d < r * r) {
             mode = MODE_APPROACH;
             phase = 0;
-            clear_actor_flags(0x1000);
+            clear_actor_flags(ACTOR_FLAG_RETREATING);
             retreat_timer = 0;
         }
     }
@@ -569,7 +570,7 @@ void TObjEneZako::run_attack_action() {
         } else {
             requested_action = 4;
         }
-        set_actor_flags(0x200000);
+        set_actor_flags(ACTOR_FLAG_ATTACKING);
         clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
         clear_collision_body_flags(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
         break;
@@ -611,7 +612,7 @@ void TObjEneZako::beast_update_attack() {
     case ATTACK_PHASE_REST:
         timer--;
         if (timer < 0) {
-            clear_actor_flags(0x200000);
+            clear_actor_flags(ACTOR_FLAG_ATTACKING);
             timer = 0;
             select_post_attack_mode();
         }
@@ -634,7 +635,7 @@ void TObjEneZako::run_hit_reaction() {
         mode = MODE_HURT;
         requested_action = 6;
     }
-    clear_actor_flags(0x240000);
+    clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_ATTACKING);
 }
 
 void TObjEneZako::beast_update_hurt() {
@@ -667,7 +668,7 @@ void TObjEneZako::beast_update_hurt() {
         clear_collision_body_flags(0, COLLISION_BODY_HIT);
         if ((s32)subtype == 0) {
             if ((f32)hp < (f32)hpmax * parameters[0]) {
-                clear_actor_flags(0x1000);
+                clear_actor_flags(ACTOR_FLAG_RETREATING);
                 retreat_timer = (s16)(BEAST_TARGET_HOLD_BASE_FRAMES * (BEAST_TARGET_HOLD_BASE_SCALE + parameters[0]));
             }
         }
@@ -724,7 +725,7 @@ void TObjEneZako::update_target_near_flag() {
     if (((TObjBase *)target)->get_entity_id() < FIRST_ENEMY_ID && is_actor_cadence_frame(30)) {
         player = (TObjPlayer *)target;
         dist = horizontal_distance_squared(&player->position, &position);
-        switch (player->appearance.classFlags & CLASS_FLAG_TYPE_MASK) {
+        switch (player->appearance.class_flags & CLASS_FLAG_TYPE_MASK) {
         case CLASS_FLAG_HUNTER:
             if (test_actor_flags(ACTOR_FLAG_TARGET_NEAR)) {
                 if (BEAST_HUNTER_NEAR_EXIT_DISTANCE_SQ < dist) {

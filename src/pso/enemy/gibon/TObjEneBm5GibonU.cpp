@@ -15,6 +15,30 @@
 #include "pso/enemy/EnemyStateEvent.h"
 #include "pso/enemy/EnemyRtIndex.h"
 #include "pso/object/base/AttackKind.h"
+#include "types.h"
+#include "pso/system/scene/OfflineGameScene.h"
+
+// Battle-param row ids of the normal and the leader variant, read by load_resources.
+
+static const u32 gibon_stats_param_ids[2] = {
+    59,
+    60,
+};
+
+static const u32 gibon_attack_param_ids[2] = {
+    59,
+    60,
+};
+
+static const u32 gibon_resistance_param_ids[2] = {
+    59,
+    60,
+};
+
+static const u32 gibon_movement_param_ids[2] = {
+    59,
+    60,
+};
 
 struct NJS_OBJECT;
 #include "pso/camera/TCameraCtrl.h"
@@ -28,7 +52,6 @@ struct NJS_OBJECT;
 #include <ginja/ChunkModelDraw.h>
 #include "pso/enemy/TObjEnemy.h"
 #include "pso/effect/particle/TParticleCtrl.h"
-#include "types.h"
 #include "pso/system/AreaSound.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/network/TLobby.h"
@@ -47,7 +70,7 @@ struct NJS_OBJECT;
 #include "pso/technique/TTecZondeEff.h"
 #include "pso/boss/volopt/TBoss3Volopt.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
-#include "pso/boss/derolle/TObjBoss2Tunnel_Snapshot.h"
+#include "pso/system/GameUtil.h"
 
 #include "pso/enemy/epsilon/TObjEneEpsilon.h"
 #include "pso/enemy/berura/TObjEneRe7Berura.h"
@@ -131,15 +154,16 @@ TObjMotionAction gibon_u_action_table[17] = {
 };
 const char *bm5_gibon_u_class_name = "TObjEneBm5GibonU";
 const NpcAnimationBinding bm5_gibon_u_spawn_params = { NULL, gibon_u_action_table, 0, 1, 17 };
-__declspec(section ".data") player_stats *gibon_stats_params[2];
-__declspec(section ".data") AttackParams *gibon_attack_params[2];
-__declspec(section ".data") ActorParamBlock *gibon_resistance_params[2];
-__declspec(section ".data") u8 *gibon_battle_movement_params[2];
-__declspec(section ".data") f32 bm5_gibon_u_zero_vector[3]; // zeroed by the resource loader, never read
 }
 
-__declspec(section ".data") TObjEneBm5GibonUList bm5_gibon_u_pack_member_list;
-__declspec(section ".data") TObjEneBm5GibonUList bm5_gibon_u_instance_list;
+player_stats *gibon_stats_params[2];
+AttackParams *gibon_attack_params[2];
+ActorParamBlock *gibon_resistance_params[2];
+u8 *gibon_battle_movement_params[2];
+f32 bm5_gibon_u_zero_vector[3]; // zeroed by the resource loader, never read
+
+TObjEneBm5GibonUList bm5_gibon_u_pack_member_list;
+TObjEneBm5GibonUList bm5_gibon_u_instance_list;
 
 extern "C" {
 s32 bm5_gibon_u_render_node_index;
@@ -856,7 +880,7 @@ void TObjEneBm5GibonU::sleeping_state(s32 msg) {
             this->transition_enemy_state(STATE_ALERTED);
             return;
         }
-        if ((this->current_target) != 0U) {
+        if (this->current_target != NULL) {
             this->enemy_copy_target_destination();
             this->set_anim_by_state();
             entity = (u8 *)find_entity_by_id(this->leader_id);
@@ -1011,7 +1035,7 @@ void TObjEneBm5GibonU::roaming_state(s32 msg) {
         this->destination.z = __fmadds(radius, cos_table_lookup(angle), this->group_anchor.z);
         this->desired_speed = __fmadds(0.7f, this->random_ratio(), 0.3f);
         this->current_speed = 0.0f;
-        this->stopping_distance = 2.0f + TObjBoss2Tunnel::calc_scaled_value(512, this->desired_speed);
+        this->stopping_distance = 2.0f + calc_scaled_value(512, this->desired_speed);
         this->update_velocity();
         break;
     case ENEMY_STATE_DECIDE:
@@ -1050,7 +1074,7 @@ void TObjEneBm5GibonU::roaming_state(s32 msg) {
                 this->state_timer = 0;
                 this->pick_wander_destination();
                 this->desired_speed = this->rand_range(0.3f, 1.0f);
-                this->stopping_distance = 2.0f + TObjBoss2Tunnel::calc_scaled_value(512, this->desired_speed);
+                this->stopping_distance = 2.0f + calc_scaled_value(512, this->desired_speed);
             }
             this->play_speed = 1.05f * this->current_speed;
             enemy_turn_and_move_on_ground(512.0f * this->current_speed, this->current_speed);
@@ -1074,7 +1098,7 @@ void TObjEneBm5GibonU::roaming_state(s32 msg) {
                 this->pick_wander_destination();
                 this->desired_speed = this->rand_range(0.3f, 1.0f);
                 this->current_speed = 0.0f;
-                this->stopping_distance = 2.0f + TObjBoss2Tunnel::calc_scaled_value(512, this->desired_speed);
+                this->stopping_distance = 2.0f + calc_scaled_value(512, this->desired_speed);
                 this->substate = ROAMING_SUBSTATE_WALK;
                 this->requested_action = 1;
             }
@@ -1514,7 +1538,7 @@ void TObjEneBm5GibonU::returning_state(s32 msg) {
         this->desired_speed = 1.6f;
         this->substate = 0;
         VecCopy(home, &this->position);
-        TObjBoss2Tunnel::calc_scaled_value(512, 1.6f);
+        calc_scaled_value(512, 1.6f);
         this->base_heading = this->rotation.y;
         if (this->enemy_has_live_target() != 0) {
             dir.x = sin_table_lookup(this->rotation.y);
@@ -2130,9 +2154,9 @@ void TObjEneBm5GibonU::render() {
             set_texture_list(this->texlist);
             push_matrix();
             if (this->mode == STATE_APPEARING || this->mode == STATE_SPOT_APPEARING) {
-                appear_fade.set_flags_and_apply_damage_color();
+                appear_fade.begin_fade_render();
             } else if (fade != 0) {
-                camera_fades[cam].set_flags_and_apply_damage_color();
+                camera_fades[cam].begin_fade_render();
             }
             post_translate_matrix(&position.x);
             rotate_matrix_y(0, this->rotation.y);
@@ -2162,9 +2186,9 @@ void TObjEneBm5GibonU::render() {
             }
             set_chunk_model_node_callback(NULL);
             if (this->mode == STATE_APPEARING || this->mode == STATE_SPOT_APPEARING) {
-                appear_fade.clear_flag_and_notify();
+                appear_fade.end_fade_render();
             } else if (fade != 0) {
-                camera_fades[cam].clear_flag_and_notify();
+                camera_fades[cam].end_fade_render();
             }
             pop_matrix();
             this->update_primary_light();
@@ -2189,9 +2213,6 @@ void TObjEneBm5GibonU::run_demo_task() {
         update_center_position();
     }
 }
-
-#pragma push
-#pragma pool_data off
 
 void TObjEneBm5GibonU::render_debug() {
     Vec v;
@@ -2256,8 +2277,6 @@ void TObjEneBm5GibonU::render_debug() {
     v.y += 50.0f;
     debug_draw_line(&body_center, &v, 0xFFC0C0C0, 0xFF6060FF);
 }
-
-#pragma pop
 
 void TObjEneBm5GibonU::play_walk_footsteps() {
     if (this->is_passing_frame(12.0f) || this->is_passing_frame(28.0f)) {
@@ -2328,9 +2347,9 @@ s32 TObjEneBm5GibonU::check_hit_sphere(int angle, f32 scale) {
     hit = (body->flags &
            (COLLISION_BODY_TOUCHES_PLAYER | COLLISION_BODY_TOUCHES_ENEMY | COLLISION_BODY_TOUCHES_OBJECT)) != 0;
     if (is_leader == 1) {
-        copy_collision_body(body, &gibon_collision_body_templates[1]);
+        *body = gibon_collision_body_templates[1];
     } else {
-        copy_collision_body(body, &gibon_collision_body_templates[0]);
+        *body = gibon_collision_body_templates[0];
     }
     body->flags = saved_flags;
     rotation.y = saved_rotation;

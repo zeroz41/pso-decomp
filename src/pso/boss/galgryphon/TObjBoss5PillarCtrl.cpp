@@ -8,16 +8,9 @@
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 #include "pso/system/BmlResource.h"
 #include "pso/system/NinjaTypes.h"
-#include "pso/boss/goldragon/DragonAttackRange.h"
+#include "pso/boss/galgryphon/TObjBoss5Ctrl.h"
 
 const char *TObjBoss5PillarCtrl::name = "TObjBoss5PillarCtrl";
-
-void TObjBoss5Pillar::play_sound_once() {
-    if (this->state == STATE_WAITING) {
-        play_sound_effect(0x4003A819, 0, 0, 0);
-        this->state = STATE_PLAYING;
-    }
-}
 
 void TObjBoss5PillarCtrl::load_resources() {
     load_pillar_stub();

@@ -19,7 +19,7 @@ extern const f32 duel_number_uv_table[6][2] = {
     { 0.0f, 170.0f }, { 0.0f, 0.0f }, { 64.0f, 0.0f }, { 128.0f, 0.0f }, { 192.0f, 0.0f }, { 0.0f, 85.0f },
 };
 
-TDuelEffectNumber::TDuelEffectNumber(TObject *parent, f32 *screen_pos, s32 digit_value) : TObject(parent) {
+TDuelEffectNumber::TDuelEffectNumber(TObject *parent, const f32 *screen_pos, s32 digit_value) : TObject(parent) {
     m_name = class_name;
     pos[0] = screen_pos[0];
     pos[1] = screen_pos[1];

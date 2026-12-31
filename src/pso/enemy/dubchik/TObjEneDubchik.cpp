@@ -5,7 +5,6 @@
 #include "pso/object/base/EntityId.h"
 #include "pso/enemy/EnemyRtIndex.h"
 #include "pso/object/base/AttackKind.h"
-#define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/system/EnemyBmlResource.h"
 #include "pso/system/BmlResource.h"
 #include "pso/enemy/EnemyMovement.h"
@@ -58,6 +57,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/enemy/saver/TObjEneSaver.h"
+#include "pso/effect/enemy/TeneFakeTecThunderEff.h"
 #include "ArrayCount.h"
 
 extern "C" {
@@ -73,16 +73,16 @@ extern "C" {
 
 // What get_battle_stats_params / get_battle_attack_params / get_battle_resistance_params / get_battle_movement_params
 // (0x1B + variant) return; the behavior table spans 0x50 bytes in the original, only [0] and [1] are read.
-__declspec(section ".data") player_stats *dubchik_stats_params[2];
-__declspec(section ".data") AttackParams *dubchik_attack_params[2];
-__declspec(section ".data") ActorParamBlock *dubchik_resistance_params[2];
+player_stats *dubchik_stats_params[2];
+AttackParams *dubchik_attack_params[2];
+ActorParamBlock *dubchik_resistance_params[2];
 TObjEneDubchikBehaviorParams *dubchik_movement_params[20];
 NJS_OBJECT *dubchik_part0_nodes[4];
 NJS_OBJECT *dubchik_part1_nodes[12];
 NJS_OBJECT *dubchik_part2_nodes[42];
 // The two claw edges (nodes 28/36 and 46/50) sampled over scratch01 [0] and scratch02 [1].
-__declspec(section ".data") SampledMotionPoints *dubchik_scratch_trail0_points[2];
-__declspec(section ".data") SampledMotionPoints *dubchik_scratch_trail1_points[2];
+SampledMotionPoints *dubchik_scratch_trail0_points[2];
+SampledMotionPoints *dubchik_scratch_trail1_points[2];
 
 const char *bm_ene_dubchik_model_names[] = {
     "me2_y_me2.nj",
@@ -104,8 +104,8 @@ BmlResourceDescriptor bm_ene_dubchik_resource_descriptor = {
 const char *dubchik_class_name = "TObjEneDubchik";
 extern "C" {
 
-__declspec(section ".data") f32 dubchik_walk_speed_by_variant[2] = { 0.37037036f, 0.5703704f };
-__declspec(section ".data") s32 dubchik_walk_action_by_variant[2] = { 1, 19 };
+f32 dubchik_walk_speed_by_variant[2] = { 0.37037036f, 0.5703704f };
+s32 dubchik_walk_action_by_variant[2] = { 1, 19 };
 
 // Installed as TObjMotion::action_table by the constructor.
 TObjMotionAction dubchik_action_table[20] = {
@@ -131,10 +131,10 @@ BreakUpParamRow dubchik_breakup_params = { 20, 0.06f, 1.5f, 0.9f, 0.12f, 0.55f, 
 
 EnemyMoveParams dubchik_movement = { 150.0f, 0.37037036f, 0x400, { 0x1E0000, 0, 1, 0 } };
 
-__declspec(section ".data") s16 dubchik_part0_node_ids[3] = { 20, 21, -1 };
+s16 dubchik_part0_node_ids[3] = { 20, 21, -1 };
 s16 dubchik_part1_node_ids[6] = { 43, 49, 50, 51, 52, -1 };
 s16 dubchik_part2_node_ids[9] = { 23, 26, 29, 31, 32, 33, 35, 36, -1 };
-__declspec(section ".data") s16 dubchik_part_root_node_ids[3] = { 20, 43, 23 };
+s16 dubchik_part_root_node_ids[3] = { 20, 43, 23 };
 }
 
 s32 TObjEneDubchik::undo_large_move() {
@@ -236,11 +236,6 @@ TObjEneDubchik::~TObjEneDubchik() {
     delete saver;
 }
 
-// The model and texture files the loader opens (defined at the end of the file).
-inline const char *dubchik_bml_filename();
-inline const char *dubchik_v2_gvm_filename();
-inline const char *dubchik_gvm_filename();
-
 void TObjEneDubchik::load_resources() {
     SampledMotionPoints **t;
     NJS_OBJECT *nodes[3];
@@ -250,15 +245,15 @@ void TObjEneDubchik::load_resources() {
     NJS_OBJECT *mdl;
     NJS_OBJECT *n;
     if (TObjEneDD::check_v2_mode()) {
-        dubchik_resource = load_enemy_bml_resource_named(&bm_ene_dubchik_resource_descriptor, dubchik_bml_filename());
+        dubchik_resource = load_enemy_bml_resource_named(&bm_ene_dubchik_resource_descriptor, "bm_ene_dubchik_a.bml");
     } else {
         dubchik_resource = new BmlResource(5, &bm_ene_dubchik_resource_descriptor, 0, 0, NULL);
     }
     dubchik_texlist = dubchik_resource->models[1].texlist;
     if (TObjEneDD::check_v2_mode()) {
-        dubchik_variant_texlist = LoadPvmFileTls(dubchik_v2_gvm_filename());
+        dubchik_variant_texlist = LoadPvmFileTls("me2_y_me2_z_a.gvm");
     } else {
-        dubchik_variant_texlist = LoadPvmFileTls(dubchik_gvm_filename());
+        dubchik_variant_texlist = LoadPvmFileTls("me2_y_me2_z.gvm");
     }
     n = find_model_node(dubchik_resource->models[1].model, 23);
     n->sibling = NULL;
@@ -426,7 +421,7 @@ void TObjEneDubchik::render() {
                 draw_chunk_object(model);
             } else if (behavior_flags & 4) {
                 if (fade.has_visible_opacity()) {
-                    fade.set_flags_and_apply_damage_color();
+                    fade.begin_fade_render();
                     visible = 1;
                     if (defer_render() != 0) {
                         visible = 0;
@@ -438,7 +433,7 @@ void TObjEneDubchik::render() {
                             draw_motion_model();
                         }
                     }
-                    fade.clear_flag_and_notify();
+                    fade.end_fade_render();
                 } else {
                     drew = 0;
                 }
@@ -591,7 +586,7 @@ void TObjEneDubchik::update_knockback() {
             play_sound_effect(remap_sound_for_area(0x4003A806), &position, 0, 0);
             knockback_timer = get_int_parameter(2);
         }
-        actorFlags &= ~0x200000;
+        actorFlags &= ~ACTOR_FLAG_ATTACKING;
         break;
     case KNOCKBACK_STEP_SLIDE:
         advance_animation();
@@ -655,7 +650,7 @@ void TObjEneDubchik::update_fall_apart() {
     }
     switch ((s32)state) {
     case STATE_ENTER:
-        actorFlags &= ~0x200000;
+        actorFlags &= ~ACTOR_FLAG_ATTACKING;
         behavior_flags &= ~0x800000;
         set_invuln_flags();
         requested_action = 4;
@@ -786,7 +781,7 @@ void TObjEneDubchik::update_scratch() {
             a = 12;
         }
         requested_action = a;
-        actorFlags |= 0x200000;
+        actorFlags |= ACTOR_FLAG_ATTACKING;
         saver->clear_segments();
         state = STATE_RUN;
     }
@@ -841,7 +836,7 @@ void TObjEneDubchik::update_scratch() {
         }
         break;
     case STATE_LEAVE:
-        actorFlags &= ~0x200000;
+        actorFlags &= ~ACTOR_FLAG_ATTACKING;
         break;
     }
 }
@@ -1062,7 +1057,7 @@ void TObjEneDubchik::update_return_home() {
         if (xz_distance_squared(&position, &home_position) < 100.0f) {
             requested_action = 5;
             advance_animation();
-            behavior_flags &= 0xFE7FFFFF;
+            behavior_flags &= ~0x1800000;
             update_if_active(MODE_WAIT);
         }
         return;
@@ -1155,21 +1150,4 @@ void TObjEneDubchik::update_dying() {
         set_actor_flags(ACTOR_FLAG_DEAD);
         queue_destruction();
     }
-}
-
-// The loader's file names are local statics of inline accessors, so the loader addresses each by its own
-// symbol (not through the unit's .rodata base). They follow the unit's other .rodata, so they are defined last.
-inline const char *dubchik_bml_filename() {
-    static const char bm_ene_dubchik_a_bml_filename[] = "bm_ene_dubchik_a.bml";
-    return bm_ene_dubchik_a_bml_filename;
-}
-
-inline const char *dubchik_v2_gvm_filename() {
-    static const char me2_y_me2_z_a_gvm_filename[] = "me2_y_me2_z_a.gvm";
-    return me2_y_me2_z_a_gvm_filename;
-}
-
-inline const char *dubchik_gvm_filename() {
-    static const char me2_y_me2_z_gvm_filename[] = "me2_y_me2_z.gvm";
-    return me2_y_me2_z_gvm_filename;
 }

@@ -1,9 +1,10 @@
-// SEABED01/02's scene hooks in area_initializer_dispatch_table (FloorTransitionData.cpp): cleanup, then init.
+// SEABED01/02's scene hooks in area_initializer_dispatch_table (FloorTransition.cpp): cleanup, then init.
 #include "pso/map/area/SeabedScene.h"
 #include "types.h"
 #include "pso/map/FloorResourceCallbacks.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/network/TLobby.h"
+#include "pso/system/scene/AreaResourceLoad.h"
 #include "pso/audio/MusicControl.h"
 #include "pso/object/base/TObjAction.h"
 #include "pso/system/task/TMainTask.h"
@@ -15,19 +16,20 @@
 #include "pso/quest/QuestStoryFlags.h"
 #include "pso/map/FloorWaveEvents.h"
 #include "pso/audio/SoundPlayback.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 s32 init_seabed_area() {
     floor_area area;
 
     load_floor_sound_bank(get_current_floor_area());
-    if (TLobby::load_area_resources() != 0) {
+    if (load_area_resources() != 0) {
         return 0;
     }
     init_area_lights();
     if (!is_split_screen()) {
         new TEffMirror(tl_particlemodel);
     }
-    TLobby::create_tasks();
+    create_area_tasks();
     debug_area_hook(0);
     if (is_split_screen()) {
         play_area_music("w_b.adx");
@@ -53,5 +55,5 @@ void cleanup_seabed_area() {
     stop_audio_streams();
     unload_current_floor_resources();
     update_current_floor();
-    TLobby::clear_session_buffers();
+    free_area_resources();
 }

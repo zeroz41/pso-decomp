@@ -118,7 +118,7 @@ WindowDescriptor window_chat_symbol_settings = {
 TWindowChatSymbol::TWindowChatSymbol(const NJS_POINT2 *position, const NJS_POINT2 *size)
     : TWindowBase(&window_chat_symbol_settings, 4, position) {
     this->m_name = class_name;
-    set_size((f32 *)size);
+    set_size(const_cast<NJS_POINT2 *>(size));
     this->selected_preset = 0;
     this->always_visible = 0;
 }
@@ -136,12 +136,12 @@ void TWindowChatSymbol::render() {
 
     c_arg = draw_default_entry();
     if (c_arg->open_tick < 0) {
-        c_arg->scale[0] = (f32)this->open_tick / 7.5f;
-        c_arg->scale[1] = c_arg->scale[0];
+        c_arg->scale.x = (f32)this->open_tick / 7.5f;
+        c_arg->scale.y = c_arg->scale.x;
     }
     draw_quest_message_frame(c_arg);
-    c_arg->inner_x = __fmadds(0.5f, frame_size[0] - 136.0f, c_arg->inner_x);
-    c_arg->inner_y = __fmadds(0.5f, this->frame_size[1] - 90.0f, c_arg->inner_y);
+    c_arg->inner_position.x = __fmadds(0.5f, frame_size.x - 136.0f, c_arg->inner_position.x);
+    c_arg->inner_position.y = __fmadds(0.5f, this->frame_size.y - 90.0f, c_arg->inner_position.y);
     draw_visible_window_entries(this, &this->entry_list, c_arg);
 }
 
@@ -188,9 +188,9 @@ void set_symbol_chat_parts(WindowLayoutEntries *entries, SymbolChatPayload *payl
     } while (j < ARRAY_COUNT(payload->parts));
 }
 
-void get_symbol_chat_frame_size(WindowLayoutEntries *entries, f32 *size) {
-    size[0] = 136.0f;
-    size[1] = 90.0f;
+void get_symbol_chat_frame_size(WindowLayoutEntries *entries, NJS_POINT2 *size) {
+    size->x = 136.0f;
+    size->y = 90.0f;
 }
 
 void apply_face_appearance_sprite(WindowLayoutEntries *entries, u8 appearance) {
@@ -246,15 +246,15 @@ void TWindowSubSymbolChatPartsSet::setup_part_sprites(TWindowItemTexture *part_s
     if (code <= 0x12) {
         uv = &symbol_chat_parts_set_part_uv_table[uv_index];
         part_sprite->set_sprite_dimensions(31.0f, 31.0f);
-        shortcut_icon->x = part_sprite->x - 5.0f;
-        shortcut_icon->y = part_sprite->y;
+        shortcut_icon->pos.x = part_sprite->pos.x - 5.0f;
+        shortcut_icon->pos.y = part_sprite->pos.y;
         shortcut_icon->set_sprite_dimensions(50.0f, 40.0f);
         shortcut_icon->set_sprite_uv_from_pixels(uv->x, uv->y);
         alternate->hide();
     } else {
         part_sprite->set_sprite_dimensions(30.0f, 30.0f);
-        alternate->x = part_sprite->x;
-        alternate->y = part_sprite->y;
+        alternate->pos.x = part_sprite->pos.x;
+        alternate->pos.y = part_sprite->pos.y;
         shortcut_icon->hide();
     }
     part_sprite->set_sprite_uv_from_pixels(u, v);
@@ -293,10 +293,10 @@ void TWindowSubSymbolChatPartsSet::set_part_sprite(TWindowItemTexture *sprite, s
     } else {
         size = &symbol_chat_part_size_table[2];
     }
-    sprite->x = __fnmsubs(0.5f, size->x, sprite->x);
-    sprite->y = __fnmsubs(0.5f, size->y, sprite->y);
-    sprite->w = size->x;
-    sprite->h = size->y;
+    sprite->pos.x = __fnmsubs(0.5f, size->x, sprite->pos.x);
+    sprite->pos.y = __fnmsubs(0.5f, size->y, sprite->pos.y);
+    sprite->size.x = size->x;
+    sprite->size.y = size->y;
     e = &symbol_chat_part_uv_table[id];
     sprite->set_sprite_uv_from_pixels(e->x, e->y);
     if (flip_u != 0) {
@@ -308,8 +308,8 @@ void TWindowSubSymbolChatPartsSet::set_part_sprite(TWindowItemTexture *sprite, s
 }
 
 void TWindowSubSymbolChatPartsSet::set_pos(TWindowItemTexture *sprite, s16 x, s16 y) {
-    sprite->x = 32.0f + (f32)x;
-    sprite->y = (f32)y;
+    sprite->pos.x = 32.0f + (f32)x;
+    sprite->pos.y = (f32)y;
 }
 
 int TWindowSubSymbolChatPartsSet::get_parts_color(int index) {

@@ -17,4 +17,8 @@ extern s32 registered_player_count;
 extern s32 registered_enemy_count;
 extern s32 registered_object_count;
 
+inline int get_registered_object_count(void) {
+    return registered_object_count;
+}
+
 #endif

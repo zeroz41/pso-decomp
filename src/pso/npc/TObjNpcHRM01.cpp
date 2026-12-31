@@ -37,7 +37,7 @@ void TObjNpcHRM01::free_shared_objects() {
         body_texture_gvm_handle = NULL;
     }
     if (shared_object_resource != NULL) {
-        TLobby::free_nodes_with_id(shared_object_resource);
+        free_resource_files_with_root(shared_object_resource);
         shared_object_resource = NULL;
     }
 }

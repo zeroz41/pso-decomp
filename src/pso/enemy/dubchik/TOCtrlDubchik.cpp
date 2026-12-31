@@ -50,37 +50,6 @@ static const char *ctrl_dubchik_name = "TOCtrlDubchik";
 // The switch's loaded BML resource (load_shared_resource loads it).
 BmlResource *ctrl_dubchik_shared_resource;
 
-void TOCtrlDubchik::apply_knockback_from_attacker(TObjBase *, f32) {}
-
-s32 TOCtrlDubchik::roll_physical_accuracy(TObjAction *attacker, s32 collider, f32 accuracy) {
-    if (mode != MODE_WAITING) {
-        return TObjAction::roll_physical_accuracy(attacker, collider, accuracy);
-    }
-    return 0;
-}
-
-s32 TOCtrlDubchik::try_start_action(TObjAction *attacker, s32 collider, f32 accuracy) {
-    if (mode != MODE_WAITING) {
-        return TObjAction::try_start_action(attacker, collider, accuracy);
-    }
-    return 0;
-}
-
-f32 TOCtrlDubchik::receive_direct_attack(TObjBase *attacker, DirectAttackPayload payload, CollisionBody *hit, s32,
-                                         s32) {
-    if (mode != MODE_WAITING) {
-        return TObjAction::receive_direct_attack(attacker, payload, hit, -1, -1);
-    }
-    return 0.0f;
-}
-
-s32 TOCtrlDubchik::select_melee_contact_body(TObjAction *source, f32 factor) {
-    if (mode != MODE_WAITING) {
-        return TObjAction::select_melee_contact_body(source, factor);
-    }
-    return 0;
-}
-
 TOCtrlDubchik::TOCtrlDubchik(TObject *parent, EnemyPlacement *set_data) : TObjEnemy(parent) {
     m_name = ctrl_dubchik_name;
     apply_set_data(set_data);
@@ -293,7 +262,7 @@ void TOCtrlDubchik::complete_and_destroy() {
         exchange_object_state(&state, 0);
         apply_enemy_state(&state);
         kill_room_dubchiks();
-        set_flag8();
+        finish_set_entry();
         queue_destruction();
     }
 }
@@ -333,10 +302,3 @@ f32 TOCtrlDubchik::receive_weapon_special_attack(TObjAction *attacker, Collision
 }
 
 void TOCtrlDubchik::run_demo_task() {}
-
-// Clears the two part offsets the constructor zeroes and render reads. Dead-stripped from the game:
-// only its 0.0 literal remains.
-void TOCtrlDubchik::clear_part_offsets() {
-    part_spread = 0.0f;
-    effect_scale = 0.0f;
-}

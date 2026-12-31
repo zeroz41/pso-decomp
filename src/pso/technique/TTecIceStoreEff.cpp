@@ -7,7 +7,7 @@
 #include "pso/system/vector.h"
 #include "pso/audio/SoundRequests.h"
 
-__declspec(section ".data") u32 ice_technique_charge_particle_ids[2] = { 187, 188 };
+u32 ice_technique_charge_particle_ids[2] = { 187, 188 };
 
 TTecIceStoreEff::TTecIceStoreEff(TObjPlayer *actor, TObject *parent) : TObject(parent) {
     m_actor = actor;
@@ -27,7 +27,7 @@ void TTecIceStoreEff::run_task() {
             spawn_particle_effect(&m_position, ice_technique_charge_particle_ids[i]);
         }
     }
-    if (!m_actor->is_technique_charging()) {
+    if (!m_actor->is_charging()) {
         queue_destruction();
     } else if (m_age >= 180) {
         queue_destruction();

@@ -33,23 +33,6 @@ CollisionBody boss8_dragon_eff_tail_init_data[17] = {
     { { 0.0f, 0.0f, 0.0f }, 10.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY },
 };
 // clang-format on
-BmlResource *boss8_eff_tail_bml_resource;
-NJS_TEXLIST *dragon_tail_gvm_texture_handle;
-
-void TBoss8DragonEffTail::load_statics() {
-    boss8_eff_tail_bml_resource = load_enemy_bml_resource(&bm_obj_boss1_common_j_resource_descriptor);
-    dragon_tail_gvm_texture_handle = LoadPvmFileTls(obj_boss1_common_j_texture_filename);
-}
-
-void TBoss8DragonEffTail::free_statics() {
-    if (dragon_tail_gvm_texture_handle != NULL) {
-        release_texture_list(dragon_tail_gvm_texture_handle);
-        safe_free(dragon_tail_gvm_texture_handle);
-        dragon_tail_gvm_texture_handle = NULL;
-    }
-    delete boss8_eff_tail_bml_resource;
-    boss8_eff_tail_bml_resource = 0;
-}
 
 TBoss8DragonEffTail::TBoss8DragonEffTail(TBoss8Dragon *dragon, Vec *nodes)
     : TObjEneDD_Damage(NULL, dragon, boss8_dragon_eff_tail_init_data, 17) {
@@ -58,7 +41,7 @@ TBoss8DragonEffTail::TBoss8DragonEffTail(TBoss8Dragon *dragon, Vec *nodes)
     data = boss8_dragon_eff_tail_init_data;
     m_name = name;
     for (i = 1; i < 17; i++) {
-        copy_collision_body(&bodies[i], data);
+        bodies[i] = *data;
     }
     this->dragon = dragon;
     this->nodes = nodes;
@@ -130,7 +113,7 @@ void TBoss8DragonEffTail::run_task() {
     {
         AreaAttackContact params = boss8_dragon_tail_attack_params;
         this->dragon->reset_tail_hp();
-        call_vt16_with_default(&params, this->attack_history);
+        deliver_physical(&params, this->attack_history);
     }
     this->dragon->reload_boss_stats();
 }

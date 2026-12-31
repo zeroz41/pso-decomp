@@ -31,10 +31,10 @@ const u32 text_control_color_palette[10] = {
     0xFFFF00FF, 0xFFFFFF00, 0xFFFFFFFF, 0xFFFF8080, 0xFF8080FF,
 };
 
-__declspec(section ".data") u32 *menu_font_glyph_pixel_buffers[2];
+u32 *menu_font_glyph_pixel_buffers[2];
 GinjaTextureInput menu_font_render_rects[2];
 NJS_TEXNAME menu_font_texnames[2];
-__declspec(section ".data") NJS_TEXLIST menu_font_texture_list[1] = { { menu_font_texnames, 2 } };
+NJS_TEXLIST menu_font_texture_list[1] = { { menu_font_texnames, 2 } };
 s32 menu_font_char_advance_table[191] = {
     7,  9,  13, 11, 15, 14, 7,  8,  8,  11, 11, 7,  11, 7,  11, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 7,  7,  9,
     11, 9,  10, 15, 13, 12, 13, 12, 11, 11, 13, 12, 8,  11, 12, 11, 15, 12, 13, 11, 13, 12, 11, 13, 12, 13, 15, 12,
@@ -57,13 +57,6 @@ s32 menu_font_upload_flags;
 MenuGlyphEntry *menu_font_glyph_table;
 u8 menu_font_upload_epoch;
 TObject *menu_font_object;
-
-static inline void clear_words(u32 *p, s32 count) {
-    s32 n;
-    for (n = 0; n < count; n++) {
-        *p++ = 0;
-    }
-}
 
 s32 TWindowCtrl::get_pulse_color() {
     if (instance == NULL) {
@@ -90,10 +83,22 @@ void load_menu_font(void) {
     load_texture_list(menu_font_texture_list);
     for (m = 0; m < 2; m++) {
         menu_font_glyph_pixel_buffers[m] = menu_font_texture_list[0].textures[m].texture->surface->header.pixels;
-        clear_words(menu_font_glyph_pixel_buffers[m], MENU_FONT_PAGE_SIZE / sizeof(u32));
+        {
+            u32 *p = menu_font_glyph_pixel_buffers[m];
+            s32 n;
+            for (n = 0; n < (s32)(MENU_FONT_PAGE_SIZE / sizeof(u32)); n++) {
+                *p++ = 0;
+            }
+        }
     }
     menu_font_palette = new s16[MENU_FONT_PALETTE_ENTRIES];
-    clear_words((u32 *)menu_font_palette, 64);
+    {
+        u32 *p = (u32 *)menu_font_palette;
+        s32 n;
+        for (n = 0; n < 64; n++) {
+            *p++ = 0;
+        }
+    }
     menu_font_palette[0] = 0xFFF;
     menu_font_palette[1] = 0x3FFF;
     menu_font_palette[2] = 0x5FFF;

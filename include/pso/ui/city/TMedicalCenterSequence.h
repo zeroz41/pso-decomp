@@ -26,7 +26,7 @@ struct TMedicalCenterSequence : public TShopSequence {
     TMedicalCenterSequence(TObject *parent, TObjPlayer *player);
     virtual ~TMedicalCenterSequence();
     virtual void close_window();
-    virtual void restore_player_state();
+    virtual void hold_player_for_service();
     void update_state();
     static void clear_window_slots();
     static void clear_slot_data();

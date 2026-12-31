@@ -3,6 +3,11 @@
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
 
+const f32 item_drop_u32_scale = 4294967296.0f;
+const f32 item_drop_one = 1.0f;
+const u8 item_unidentified_flag = 0x80;
+const f32 item_drop_rand_reciprocal = (1.0f / 32768.0f);
+
 TItemDropSub *TItemDropSub::instance;
 
 const char *item_drop_sub_class_name = "TItemDropSub";

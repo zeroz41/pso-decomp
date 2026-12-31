@@ -7,7 +7,6 @@
 #include "pso/ui/city/TShopArmorListWindow.h"
 #include "pso/ui/window/TWindowBase.h"
 #include "pso/system/ControllerInput.h"
-#include "pso/ui/window/MesetaWindowCreate.h"
 #include "pso/ui/window/TWindowMeseta.h"
 #include "pso/ui/city/TShopSequence.h"
 #include "pso/ui/window/TWindowAddition.h"
@@ -81,7 +80,7 @@ TShopEquipmentGearSequence::~TShopEquipmentGearSequence() {
 void TShopEquipmentGearSequence::update_state() {
     switch (state) {
     case GUARDS_SHOP_RESTORE_PLAYER_STATE:
-        TShopSequence::restore_player_state();
+        TShopSequence::hold_player_for_service();
         set_state(GUARDS_SHOP_OPEN_GREETING);
         return;
     case GUARDS_SHOP_OPEN_GREETING:
@@ -127,7 +126,7 @@ void TShopEquipmentGearSequence::update_buy_sell_choice() {
         choice_menu->add_text_entry(get_shop_text(SHOP_TEXT_SELL), 6, 1);
         choice_menu->calc_window_size();
         choice_menu->align_menu_entry_positions();
-        choice_menu->set_ready_flag();
+        choice_menu->disable_cursor_wrap();
         choice_menu->set_position_xy(get_scale(), get_scale());
     }
     if (choice_menu != NULL && choice_menu->is_decided()) {

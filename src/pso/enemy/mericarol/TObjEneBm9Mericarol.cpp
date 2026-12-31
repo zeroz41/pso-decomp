@@ -64,24 +64,37 @@
 #include "pso/enemy/EnemyStateEvent.h"
 #include "pso/enemy/EnemyRtIndex.h"
 #include "pso/object/base/AttackKind.h"
+#include "pso/system/scene/OfflineGameScene.h"
+
+// The battle-parameter ids of the three species, one table per getter.
+
+static const u32 mericarol_species_stats_param_ids[3] = {
+    58,
+    69,
+    70,
+};
+
+static const u32 mericarol_species_attack_param_ids[3] = {
+    58,
+    69,
+    70,
+};
+
+static const u32 mericarol_species_resistance_param_ids[3] = {
+    58,
+    69,
+    70,
+};
+
+static const u32 mericarol_species_movement_param_ids[3] = {
+    58,
+    69,
+    70,
+};
 
 // inferred: the per-species colour the constructor gives its two TAttackTrace_Polygon effects.
 static const u32 mericarol_species_effect_colors[TObjEneBm9Mericarol::SPECIES_COUNT] = { 0xFFFD42E3, 0xFF39374B,
                                                                                          0xFFDEFB46 };
-
-static const char mericarol_body_model_name[] = "bm9_s_meri_body.nj";
-static const char mericarol_attack_motion_name[] = "atack_bm9_s_meri_body.njm";
-static const char mericarol_damage_motion_name[] = "damage_bm9_s_meri_body.njm";
-static const char mericarol_dead_motion_name[] = "dead_bm9_s_meri_body.njm";
-static const char mericarol_fire_motion_name[] = "fire_bm9_s_meri_body.njm";
-static const char mericarol_laugh_motion_name[] = "laugh_bm9_s_meri_body.njm";
-static const char mericarol_wait_motion_name[] = "wait_bm9_s_meri_body.njm";
-static const char mericarol_wait2_motion_name[] = "wait2_bm9_s_meri_body.njm";
-static const char mericarol_wake_motion_name[] = "wake_bm9_s_meri_body.njm";
-static const char mericarol_archive_name[] = "bm_ene_bm9_s_mericarol.bml";
-static const char mericarol_low_detail_body_model_name[] = "lo_bm9_s_meri_body.nj";
-static const char mericarol_low_detail_archive_name[] = "bm_ene_bm9_s_mericarol_low.bml";
-static const char bm9_mericarol_class_name_string[] = "TObjEneBm9Mericarol";
 
 EnemyMoveParams mericarol_movement_params = {
     225.0f,
@@ -97,34 +110,34 @@ CollisionBody mericarol_collision_bodies[2] = {
 };
 // clang-format on
 
-__declspec(section ".data") const char *mericarol_model_names[2] = {
-    mericarol_body_model_name,
+const char *mericarol_model_names[2] = {
+    "bm9_s_meri_body.nj",
     NULL,
 };
 
 const char *mericarol_motion_names[9] = {
-    mericarol_attack_motion_name, mericarol_damage_motion_name, mericarol_dead_motion_name,
-    mericarol_fire_motion_name,   mericarol_laugh_motion_name,  mericarol_wait_motion_name,
-    mericarol_wait2_motion_name,  mericarol_wake_motion_name,   NULL,
+    "atack_bm9_s_meri_body.njm", "damage_bm9_s_meri_body.njm", "dead_bm9_s_meri_body.njm",
+    "fire_bm9_s_meri_body.njm",  "laugh_bm9_s_meri_body.njm",  "wait_bm9_s_meri_body.njm",
+    "wait2_bm9_s_meri_body.njm", "wake_bm9_s_meri_body.njm",   NULL,
 };
 
 BmlResourceDescriptor mericarol_bml_descriptor = {
-    mericarol_archive_name, mericarol_model_names, mericarol_motion_names, 1, 8,
+    "bm_ene_bm9_s_mericarol.bml", mericarol_model_names, mericarol_motion_names, 1, 8,
 };
 
-__declspec(section ".data") const char *mericarol_low_model_names[2] = {
-    mericarol_low_detail_body_model_name,
+const char *mericarol_low_model_names[2] = {
+    "lo_bm9_s_meri_body.nj",
     NULL,
 };
 
 const char *mericarol_low_motion_names[9] = {
-    mericarol_attack_motion_name, mericarol_damage_motion_name, mericarol_dead_motion_name,
-    mericarol_fire_motion_name,   mericarol_laugh_motion_name,  mericarol_wait_motion_name,
-    mericarol_wait2_motion_name,  mericarol_wake_motion_name,   NULL,
+    "atack_bm9_s_meri_body.njm", "damage_bm9_s_meri_body.njm", "dead_bm9_s_meri_body.njm",
+    "fire_bm9_s_meri_body.njm",  "laugh_bm9_s_meri_body.njm",  "wait_bm9_s_meri_body.njm",
+    "wait2_bm9_s_meri_body.njm", "wake_bm9_s_meri_body.njm",   NULL,
 };
 
 BmlResourceDescriptor mericarol_low_bml_descriptor = {
-    mericarol_low_detail_archive_name, mericarol_low_model_names, mericarol_low_motion_names, 1, 8,
+    "bm_ene_bm9_s_mericarol_low.bml", mericarol_low_model_names, mericarol_low_motion_names, 1, 8,
 };
 
 TObjMotionAction mericarol_motion_actions[9] = {
@@ -133,6 +146,7 @@ TObjMotionAction mericarol_motion_actions[9] = {
     { MOTION_MODE_ONCE, 0, 2, 0.5f, 0 }, { MOTION_MODE_LOOP, 0, 4, 0.6f, 0 },  { MOTION_MODE_LOOP, 0, 0, 0.7f, 0 },
 };
 
+const char *bm9_mericarol_class_name = "TObjEneBm9Mericarol";
 static const NpcAnimationBinding mericarol_animation_binding = { NULL, mericarol_motion_actions, 3, 1, 9 };
 static const Vec mericarol_shadow_scale = { 2.0f, 1.0f, 2.0f };
 static const Vec mericarol_variant_shadow_scale = { 2.0f, 1.0f, 2.0f };
@@ -142,8 +156,7 @@ player_stats *mericarol_species_stats_params[TObjEneBm9Mericarol::SPECIES_COUNT]
 AttackParams *mericarol_species_attack_params[TObjEneBm9Mericarol::SPECIES_COUNT];
 ActorParamBlock *mericarol_species_resistance_params[TObjEneBm9Mericarol::SPECIES_COUNT];
 TObjEneBm9MericarolParams *mericarol_species_movement_params[TObjEneBm9Mericarol::SPECIES_COUNT];
-f32 mericarol_zero_vector[4]; // zeroed by the resource loader, never read
-const char *bm9_mericarol_class_name = bm9_mericarol_class_name_string;
+f32 mericarol_zero_vector[3]; // zeroed by the resource loader, never read
 SampledMotionPoints *mericarol_trail0_points;
 SampledMotionPoints *mericarol_trail1_points;
 BmlResource *mericarol_bml;
@@ -412,9 +425,9 @@ void TObjEneBm9Mericarol::update_body_colliders() {
     bodies->offset.y = body_center.y - position.y;
 }
 
-void TObjEneBm9Mericarol::set_child_flags() {}
+void TObjEneBm9Mericarol::enable_collision_body() {}
 
-void TObjEneBm9Mericarol::clear_child_flags() {}
+void TObjEneBm9Mericarol::disable_collision_body() {}
 
 s32 TObjEneBm9Mericarol::check_hit_flag() {
     if (this->flags & 2) {
@@ -426,7 +439,7 @@ s32 TObjEneBm9Mericarol::check_hit_flag() {
 
 TObjPlayer *TObjEneBm9Mericarol::find_nearby_target() {
     TObjPlayer *best = NULL;
-    s32 n = TLobby::get_registered_player_count();
+    s32 n = get_registered_player_count();
     TObjPlayer *pl;
     s32 i;
     for (i = 0; i < n; i++) {
@@ -491,7 +504,7 @@ void TObjEneBm9Mericarol::state_fade_in(s32 reason) {
     case ENEMY_STATE_ENTER:
         requested_action = 2;
         set_intangible();
-        clear_child_flags();
+        disable_collision_body();
         flags |= 0x28;
         flags &= ~0x10;
         set_next_mode(STATE_WAIT);
@@ -521,7 +534,7 @@ void TObjEneBm9Mericarol::state_wait(s32 reason) {
     case ENEMY_STATE_ENTER:
         requested_action = 2;
         clear_intangible();
-        clear_child_flags();
+        disable_collision_body();
         flags &= ~0x28;
         set_next_mode(STATE_WAIT);
         this->enemy_clear_target();
@@ -553,7 +566,7 @@ void TObjEneBm9Mericarol::state_chase_target(s32 reason) {
             requested_action = 3;
         }
         clear_intangible();
-        set_child_flags();
+        enable_collision_body();
         flags &= ~0x28;
         set_next_mode(STATE_CHASE_TARGET);
         state_timer = 0;
@@ -618,7 +631,7 @@ void TObjEneBm9Mericarol::state_shoot(s32 reason) {
     case ENEMY_STATE_ENTER:
         requested_action = 0;
         clear_intangible();
-        set_child_flags();
+        enable_collision_body();
         flags &= ~8;
         flags |= 0x20;
         set_next_mode(STATE_CHASE_TARGET);
@@ -671,7 +684,7 @@ void TObjEneBm9Mericarol::state_attack(s32 reason) {
     case ENEMY_STATE_ENTER:
         requested_action = 8;
         clear_intangible();
-        set_child_flags();
+        enable_collision_body();
         flags &= ~8;
         flags |= 0x20;
         set_next_mode(STATE_CHASE_TARGET);
@@ -897,7 +910,7 @@ void TObjEneBm9Mericarol::state_curse(s32 reason) {
         requested_action = 2;
         clear_intangible();
         set_invulnerable();
-        clear_child_flags();
+        disable_collision_body();
         flags &= ~8;
         flags |= 0x20;
         state_step = 0;
@@ -941,7 +954,7 @@ void TObjEneBm9Mericarol::state_damaged(s32 reason) {
     case ENEMY_STATE_ENTER:
         requested_action = 5;
         clear_intangible();
-        clear_child_flags();
+        disable_collision_body();
         flags &= ~0x28;
         debug_effect_hook(242);
         play_sound_effect(remap_sound_for_area(0x3AA0C), &position, 0, 0);
@@ -982,7 +995,7 @@ void TObjEneBm9Mericarol::state_die(s32 reason) {
     case ENEMY_STATE_ENTER:
         requested_action = 6;
         clear_intangible();
-        clear_child_flags();
+        disable_collision_body();
         flags &= ~0x28;
         refresh_and_send_entity_flags();
         debug_effect_hook(242);
@@ -1039,7 +1052,7 @@ void TObjEneBm9Mericarol::state_laugh(s32 reason) {
     case ENEMY_STATE_ENTER:
         requested_action = 7;
         clear_intangible();
-        clear_child_flags();
+        disable_collision_body();
         flags &= ~0x28;
         set_next_mode(STATE_CHASE_TARGET);
         state_step = 0;
@@ -1249,14 +1262,14 @@ void TObjEneBm9Mericarol::render() {
     }
     if (flags & 8) {
         if (appear_fade.has_visible_opacity()) {
-            appear_fade.set_flags_and_apply_damage_color();
+            appear_fade.begin_fade_render();
             if (defer_render() == 0) {
                 draw();
             }
-            appear_fade.clear_flag_and_notify();
+            appear_fade.end_fade_render();
         }
     } else if (vis != 0) {
-        fade->set_flags_and_apply_damage_color();
+        fade->begin_fade_render();
         if (defer_render() == 0) {
             if (detail == 1) {
                 draw();
@@ -1264,7 +1277,7 @@ void TObjEneBm9Mericarol::render() {
                 draw_motion_model();
             }
         }
-        fade->clear_flag_and_notify();
+        fade->end_fade_render();
     } else if (detail == 1) {
         draw();
     } else {

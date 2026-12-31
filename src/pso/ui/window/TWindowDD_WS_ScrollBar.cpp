@@ -42,19 +42,8 @@ f32 scroll_track_bottom_v1 = 100.0f * scroll_texel_scale;
 f32 scroll_thumb_v0 = 72.0f * scroll_texel_scale;
 f32 scroll_thumb_v1 = 86.0f * scroll_texel_scale;
 
-__declspec(section ".data") NJS_POINT2 scroll_bar_position = { scroll_bar_x, scroll_bar_y };
+NJS_POINT2 scroll_bar_position = { scroll_bar_x, scroll_bar_y };
 WindowDescriptor scroll_bar_descriptor = { { scroll_bar_width, scroll_bar_height }, scroll_bar_depth, 0, 3 };
-
-// Edges of a span around its centre.
-// span_start/span_end: the original computes the bar's x edges through
-// an inline helper, whose return value schedules differently from a plain `c - t`.
-static inline f32 span_start(f32 center, f32 half_extent) {
-    return center - half_extent;
-}
-
-static inline f32 span_end(f32 center, f32 half_extent) {
-    return center + half_extent;
-}
 
 TWindowDD_WS_ScrollBar *TWindowDD_WS_ScrollBar::create() {
     return new TWindowDD_WS_ScrollBar;
@@ -104,8 +93,6 @@ void TWindowDD_WS_ScrollBar::render() {
     f32 lo;
     f32 hi;
     f32 d;
-    f32 x0;
-    f32 step;
     f32 top;
     f32 bot;
     f32 range;
@@ -115,7 +102,7 @@ void TWindowDD_WS_ScrollBar::render() {
     tex = get_draw_count(hud_texlist);
     reset_window_vertices(verts, word_select_inverse_depth(draw_depth, 0.0f), -1);
     uv = word_select_quad_points[6];
-    s = rect->scale[1];
+    s = rect->scale.y;
     v = verts;
     for (i = 0; i < 8; i++) {
         v->u = uv->x;
@@ -124,9 +111,9 @@ void TWindowDD_WS_ScrollBar::render() {
         v++;
     }
 
-    half = 0.5f * frame_size[1];
+    half = 0.5f * frame_size.y;
     t = half * s;
-    c = frame_position[1] + half;
+    c = frame_position.y + half;
     lo = c - t;
     hi = c + t;
     if (t < scroll_bar_tile_height) {
@@ -139,20 +126,22 @@ void TWindowDD_WS_ScrollBar::render() {
     verts[4].y = verts[5].y = hi - d;
     verts[6].y = verts[7].y = hi;
 
-    half = 0.5f * frame_size[0];
-    c = frame_position[0] + half;
-    step = scroll_bar_tile_width * rect->scale[0];
-    t = half * rect->scale[0];
-    x0 = span_start(c, t);
+    half = 0.5f * frame_size.x;
+    c = frame_position.x + half;
+    d = scroll_bar_tile_width * rect->scale.x;
+    t = half * rect->scale.x;
+    // Left and right edge of the first tile column.
+    t = c - t;
+    d = t + d;
     v = verts;
     for (i = 0; i < 4; i++) {
-        v[0].x = x0;
-        v[1].x = x0 + step;
+        v[0].x = t;
+        v[1].x = d;
         v += 2;
     }
-    half = 0.5f * scroll_arrow_size * rect->scale[0];
-    quad[0] = span_start(c, half);
-    quad[2] = span_end(c, half);
+    half = 0.5f * scroll_arrow_size * rect->scale.x;
+    quad[0] = c - half;
+    quad[2] = c + half;
     draw_window_vertices(verts, 8, tex, 1);
 
     z = word_select_inverse_depth(draw_depth, 0.1f);

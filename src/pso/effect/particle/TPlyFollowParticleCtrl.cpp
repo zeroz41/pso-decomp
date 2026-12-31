@@ -10,7 +10,7 @@
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/boss/galgryphon/TBoss5Gryphon.h"
 #include "pso/player/TPlayerFootStamp.h"
-#include "pso/quest/GlobalNewDelete.h"
+#include "pso/system/GlobalNewDelete.h"
 #include "pso/effect/particle/TPlyFollowParticleCtrl.h"
 #include "pso/player/TPlyPtclObjectLeftHand.h"
 #include "pso/player/TPlyPtclObjectRightHand.h"

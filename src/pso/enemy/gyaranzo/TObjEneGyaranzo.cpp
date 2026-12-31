@@ -1,4 +1,3 @@
-#define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/enemy/EnemyPlacement.h"
 #include <stddef.h>
 #include "types.h"
@@ -62,6 +61,7 @@
 #include "ArrayCount.h"
 #include "pso/enemy/EnemyRtIndex.h"
 #include "pso/object/base/ActorStatusFlags.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 LAYOUT_ASSERT(GyaranzoPositionOffset, offsetof(TObjEneGyaranzo, position) == 0x38);
 
@@ -379,7 +379,7 @@ void TObjEneGyaranzo::render() {
             fade = &camera_fades[camera];
             fade->update_fast();
             if (fade->updateFromCamera(&body_center) != 0) {
-                fade->set_flags_and_apply_damage_color();
+                fade->begin_fade_render();
                 if (defer_render() != 0) {
                     model_render_flags = saved_model_render_flags;
                     return;
@@ -396,13 +396,13 @@ void TObjEneGyaranzo::render() {
                 draw_chunk_object(model);
             } else if (behavior_flags & 4) {
                 if (appear_fade.has_visible_opacity()) {
-                    appear_fade.set_flags_and_apply_damage_color();
+                    appear_fade.begin_fade_render();
                     if (detail == 1) {
                         draw();
                     } else {
                         draw_motion_model();
                     }
-                    appear_fade.clear_flag_and_notify();
+                    appear_fade.end_fade_render();
                 } else {
                     draw_shadow = 0;
                 }
@@ -418,7 +418,7 @@ void TObjEneGyaranzo::render() {
                 Vec shadow_scale = { 3.0f, 3.0f, 3.0f };
                 draw_ground_shadow(&shadow_scale, 0);
             }
-            fade->clear_flag_and_notify();
+            fade->end_fade_render();
         }
     }
 }
@@ -516,14 +516,14 @@ void TObjEneGyaranzo::run_hit_reaction() {
             behavior_flags |= 1;
             return;
         }
-        clear_actor_flags(0x200200);
+        clear_actor_flags(ACTOR_FLAG_HIT | ACTOR_FLAG_ATTACKING);
     }
 }
 
 void TObjEneGyaranzo::update_damaged() {
     switch ((s32)state) {
     case STATE_ENTER:
-        actorFlags &= ~0x200000;
+        actorFlags &= ~ACTOR_FLAG_ATTACKING;
         requested_action = 3;
         state = STATE_RUN;
     case STATE_RUN: {
@@ -663,9 +663,6 @@ void TObjEneGyaranzo::spawn_missile() {
     play_sound_effect(this->remap_sound_for_area(0x4003B20D), &position, 0, 0);
 }
 
-// pool_data off: each chip's initializer template is reached with its own lis/addi.
-#pragma pool_data off
-
 void TObjEneGyaranzo::spawn_hit_fragments() {
     Vec pos = position;
     pos.y += 25.0f;
@@ -720,8 +717,6 @@ void TObjEneGyaranzo::spawn_hit_fragments() {
     new TObjChip(tl_05, &third);
 }
 
-#pragma pool_data reset
-
 void TObjEneGyaranzo::break_off_parts() {
     s32 start;
     s32 end;
@@ -773,8 +768,6 @@ void TObjEneGyaranzo::break_off_parts() {
         }
     }
 }
-
-#pragma pool_data off
 
 void TObjEneGyaranzo::spawn_missile_volley() {
     Vec pos;
@@ -831,13 +824,6 @@ void TObjEneGyaranzo::spawn_missile_volley() {
     play_sound_effect(remap_sound_for_area(0x4003AD0A), &position, 0, 0);
 }
 
-#pragma pool_data reset
-
-void EnemyTargetCandidate::copy_from(const EnemyTargetCandidate *source) {
-    id = source->id;
-    distance_squared = source->distance_squared;
-}
-
 void TObjEneGyaranzo::select_targets() {
     s32 count;
     s32 n;
@@ -887,17 +873,17 @@ void TObjEneGyaranzo::select_targets() {
         switch (n) {
         case 0:
             for (i = 0; i < ARRAY_COUNT(TObjGyaranzoMissile_target_slots); i++) {
-                TObjGyaranzoMissile_target_slots[i].copy_from(&def);
+                TObjGyaranzoMissile_target_slots[i] = def;
             }
             break;
         case 2:
             for (i = n; i < ARRAY_COUNT(TObjGyaranzoMissile_target_slots); i++) {
-                TObjGyaranzoMissile_target_slots[i].copy_from(&TObjGyaranzoMissile_target_slots[i % n]);
+                TObjGyaranzoMissile_target_slots[i] = TObjGyaranzoMissile_target_slots[i % n];
             }
             break;
         default:
             for (i = n; i < ARRAY_COUNT(TObjGyaranzoMissile_target_slots); i++) {
-                TObjGyaranzoMissile_target_slots[i].copy_from(&TObjGyaranzoMissile_target_slots[best]);
+                TObjGyaranzoMissile_target_slots[i] = TObjGyaranzoMissile_target_slots[best];
             }
             break;
         }
@@ -908,9 +894,9 @@ void TObjEneGyaranzo::select_targets() {
             if (TObjGyaranzoMissile_target_slots[i].distance_squared >
                 TObjGyaranzoMissile_target_slots[j].distance_squared) {
                 EnemyTargetCandidate tmp;
-                tmp.copy_from(&TObjGyaranzoMissile_target_slots[i]);
-                TObjGyaranzoMissile_target_slots[i].copy_from(&TObjGyaranzoMissile_target_slots[j]);
-                TObjGyaranzoMissile_target_slots[j].copy_from(&tmp);
+                tmp = TObjGyaranzoMissile_target_slots[i];
+                TObjGyaranzoMissile_target_slots[i] = TObjGyaranzoMissile_target_slots[j];
+                TObjGyaranzoMissile_target_slots[j] = tmp;
             }
         }
     }

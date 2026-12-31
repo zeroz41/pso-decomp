@@ -8,12 +8,11 @@
 #include "pso/system/ControllerInput.h"
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/system/ControllerInputState.h"
-__declspec(section ".rodata") extern const char trade_message_class_name[23] = "TWindowSubTradeMessage";
-__declspec(section ".rodata") extern const f32 trade_message_window_dimensions[2] = { 282.0f, 120.0f };
-__declspec(section ".sdata") const char *trade_message_names[2] = { trade_message_class_name, 0 };
+const char *trade_message_name = "TWindowSubTradeMessage";
+extern const f32 trade_message_window_dimensions[2] = { 282.0f, 120.0f };
 
 TWindowSubTradeMessage::TWindowSubTradeMessage(TWindowMainMenu *parent, s32 index) : TObject(parent) {
-    m_name = trade_message_names[0];
+    m_name = trade_message_name;
     parentWindow = parent;
     playerIndex = index;
     messageWindow = 0;
@@ -35,8 +34,8 @@ void TWindowSubTradeMessage::run_task() {
     case STATE_INIT:
         state = STATE_MESSAGE;
     case STATE_MESSAGE:
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[idx], BUTTON_B) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
+        if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[idx], BUTTON_B) ||
+            test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B)) {
             play_sound_effect(0x52F16, 0, 0, 0);
             parentWindow->on_submenu_closed();
             state = STATE_CLOSED;

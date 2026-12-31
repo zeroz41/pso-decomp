@@ -46,10 +46,17 @@ struct TObjEneGyaranzo : public TObjEnemyCustom {
     void init_params_from_table();
     virtual void run_hit_reaction();
     virtual void run_death_reaction();
-    virtual void run_idle_action();
-    virtual s32 is_target_in_attack_range();
-    virtual void run_move_action();
-    virtual void run_miss_reaction();
+
+    virtual void run_miss_reaction() {}
+
+    virtual void run_move_action() {}
+
+    virtual s32 is_target_in_attack_range() {
+        return 0;
+    }
+
+    virtual void run_idle_action() {}
+
     virtual s32 update_movement_status();
     virtual s32 update_shock_clock();
     void cancel_appearance();
@@ -101,8 +108,14 @@ struct GyaranzoParameters {
 };
 
 extern GyaranzoParameters *gyaranzo_missile_param_table;
+
 // Entries of gyaranzo_missile_param_table.
-f32 get_gyaranzo_missile_float_parameter(s32 i);
-s32 get_gyaranzo_missile_int_parameter(s32 i);
+inline f32 get_gyaranzo_missile_float_parameter(s32 i) {
+    return gyaranzo_missile_param_table->floats[i];
+}
+
+inline s32 get_gyaranzo_missile_int_parameter(s32 i) {
+    return gyaranzo_missile_param_table->ints[i];
+}
 
 #endif

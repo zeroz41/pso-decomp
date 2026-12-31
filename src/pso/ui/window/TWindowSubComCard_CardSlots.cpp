@@ -6,7 +6,6 @@
 #include "types.h"
 #include "pso/player/GuildCardEntry.h"
 #include "pso/player/GuildCardSaveData.h"
-#include "pso/network/protocol/SendGuildCardPacket.h"
 #include "pso/ui/chat/ShortMail.h"
 #include "pso/ui/window/TWindowBreakIn.h"
 #include "pso/ui/window/TWindowSubComCard_CardSlots.h"
@@ -26,6 +25,7 @@
 #include "ArrayCount.h"
 #include "pso/player/SectionId.h"
 #include "pso/player/PlayerClassFlags.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
 
 void clear_entry_active_flag(GuildCardEntry *entry);
 
@@ -124,7 +124,7 @@ s32 fill_guild_card_from_player(GuildCardEntry *card, u32 client) {
     card->flags |= 3;
     strncpy(card->name, player->get_name(), sizeof(card->name) - 1);
     card->name[sizeof(card->name) - 1] = 0;
-    card->char_class = player->appearance.classId;
+    card->char_class = player->appearance.char_class;
     card->section_id = player->get_section_id();
     language = player->get_language();
     player_tag = &player->guild_card_tag;

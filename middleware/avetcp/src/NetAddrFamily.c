@@ -54,18 +54,15 @@ s16 AT_IP_SetSrcFromDst(NetworkAddress *src, NetworkAddress *dst) {
 
     switch (dst->family) {
     case 4:
-        {
-        u32 v = src->ipv4;
-        if (v != 0) {
+        if (src->ipv4 != 0) {
             return 0;
         }
-        rt = AT_IP4_RouteSearch(dst->ipv4, v);
+        rt = AT_IP4_RouteSearch(dst->ipv4, src->ipv4);
         if (rt == NULL) {
             return -6;
         }
         src->family = 4;
         return AT_IP4_SrcAddrSel(&src->ipv4, rt->gateway, rt->iface);
-        }
     case 6:
         ok = NetIPv6IsUnspecified(src->address);
         if (ok == 0) {
@@ -98,14 +95,12 @@ s16 AT_IP_IsReachable(NetworkAddress *dst, NetworkAddress *src) {
 }
 
 s16 NetValidateLocalAddress(NetworkAddress* address) {
-    u32 ip;
     switch ((s32)address->family) {
     case 0:
         return 0;
     case 4:
-        ip = address->ipv4;
-        if (ip != 0) {
-            return ipv4_iface_for_address(ip);
+        if (address->ipv4 != 0) {
+            return ipv4_iface_for_address(address->ipv4);
         }
         return 0;
     case 6:

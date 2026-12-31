@@ -31,9 +31,11 @@
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
 #include "fused.h"
+#include "pso/system/scene/OfflineGameScene.h"
+#include "pso/player/TPlyCharData.h"
 
 LAYOUT_ASSERT(palette_children_offset, offsetof(TWindowActionPalette, entry_list) == 0x24);
-LAYOUT_ASSERT(palette_x_offset, offsetof(TWindowActionPalette, frame_position[0]) == 0x40);
+LAYOUT_ASSERT(palette_x_offset, offsetof(TWindowActionPalette, frame_position.x) == 0x40);
 LAYOUT_ASSERT(palette_resources_offset, offsetof(TWindowActionPalette, resources) == 0x60);
 LAYOUT_ASSERT(palette_help_highlight_frames_offset, offsetof(TWindowActionPalette, help_highlight_frames) == 0x6C);
 LAYOUT_ASSERT(palette_scale_offset, offsetof(TWindowActionPalette, scale) == 0x70);
@@ -111,15 +113,6 @@ WindowDescriptor twindow_action_palette_layout = {
     0xB28,
 };
 
-// update_palette_item_count_label is the first caller of these two: their copies close the TU.
-void TWindowItem::hide() {
-    flags |= 2;
-}
-
-void TWindowItem::show() {
-    flags &= ~2;
-}
-
 TWindowActionPalette::TWindowActionPalette(s32 slot)
     : TWindowBase(&twindow_action_palette_layout, (s16)slot, get_window_layout_position(31)) {
     u32 i;
@@ -161,7 +154,7 @@ void TWindowActionPalette::run_task() {
         open_tick = 0x01000000;
     }
     slot = is_player_input_active(client_index);
-    if (test_previous_buttons_packed(&controller_input_state.controllers[slot], get_palette_button(client_index))) {
+    if (test_held_buttons_with_cstick(&controller_input_state.controllers[slot], get_palette_button(client_index))) {
         help_highlight_frames = 3;
     }
     help = static_cast<TWindowItemTexture *>(get_array_entry(0));
@@ -267,7 +260,7 @@ void TWindowActionPalette::draw_frame(WindowDrawContext *ctx) {
     ctx->transform_quad(&frame);
     draw_textured_quad_at_depth(&frame.x0, depth);
     end_screen_draw();
-    if (scanline_crosses_window(ctx, &ctx->inner_x, &ctx->inner_w)) {
+    if (scanline_crosses_window(ctx, &ctx->inner_position.x, &ctx->inner_w)) {
         begin_window_sweep_draw(2);
         draw_window_sweep_strip(&frame, ctx);
         end_window_sweep_draw(2);
@@ -353,15 +346,15 @@ void TWindowActionPalette::spawn_action_palette_slot_light(s32 slot) {
         return;
     }
     if (is_split_screen()) {
-        hw = 0.5f * frame_size[0];
+        hw = 0.5f * frame_size.x;
         s = scale.x;
-        pt.x = __fmadds(s, __fmadds(0.5f, e->w, e->x) - hw, __fmadds(hw, s, frame_position[0]));
-        hw2 = 0.5f * frame_size[1];
+        pt.x = __fmadds(s, __fmadds(0.5f, e->size.x, e->pos.x) - hw, __fmadds(hw, s, frame_position.x));
+        hw2 = 0.5f * frame_size.y;
         s2 = scale.y;
-        pt.y = __fmadds(s2, __fmadds(0.5f, e->h, e->y) - hw2, __fmadds(hw2, s2, frame_position[1]));
+        pt.y = __fmadds(s2, __fmadds(0.5f, e->size.y, e->pos.y) - hw2, __fmadds(hw2, s2, frame_position.y));
     } else {
-        pt.x = __fmadds(0.5f, e->w, frame_position[0] + e->x);
-        pt.y = __fmadds(0.5f, e->h, frame_position[1] + e->y);
+        pt.x = __fmadds(0.5f, e->size.x, frame_position.x + e->pos.x);
+        pt.y = __fmadds(0.5f, e->size.y, frame_position.y + e->pos.y);
     }
     TWindowEffectLight::create(&pt, kind, client_index);
 }
@@ -450,8 +443,8 @@ void update_palette_item_count_label(TWindowItemNumber *label, TWindowItemTextur
     label->color = icon->color;
     label->value = v;
     label->calc_size();
-    label->x = FUSED_ADD_MUL(icon->x - -25.0f, 0.5f, label->width);
-    label->y = icon->y - -28.0f;
+    label->x = FUSED_ADD_MUL(icon->pos.x - -25.0f, 0.5f, label->width);
+    label->y = icon->pos.y - -28.0f;
 }
 
 #pragma pop

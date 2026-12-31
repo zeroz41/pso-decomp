@@ -29,6 +29,7 @@
 #include "pso/audio/SoundPlayback.h"
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 extern "C" {
 s32 sndFXCtrl(int, int, int);
@@ -939,8 +940,4 @@ void SoundRequestVoice::clamp_reverb(f32 scale) {
         reverb_value = 1.0f;
     }
     reverb = reverb_value;
-}
-
-void SoundRequestVoice::set_owner(TSeSound *owner) {
-    this->owner = owner;
 }

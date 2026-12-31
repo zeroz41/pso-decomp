@@ -11,7 +11,7 @@ TBoss6Type1Action boss6_type1_action_table[TBoss6Type1::ACTION_COUNT] = {
     { "APPEAR", 2, TBoss6Type1::ACTIVE_PARTS_NODE_POINT_BODIES, &TBoss6Type1::init_effect_slot_1, 0, &TBoss6Type1::update_appear },
     { "RND_FLOAT", 2, TBoss6Type1::ACTIVE_PARTS_NODE_POINT_BODIES, &TBoss6Type1::init_attack_timers, &TBoss6Type1::choose_next_action, &TBoss6Type1::tick_countdown },
     { "RND_MOVE", 2, TBoss6Type1::ACTIVE_PARTS_NODE_POINT_BODIES, &TBoss6Type1::start_attack, 0, &TBoss6Type1::update_attack_countdown_reset },
-    { "KAKUSAN", 11, TBoss6Type1::ACTIVE_PARTS_NODE_POINT_BODIES, &TBoss6Type1::init_state_90, 0, &TBoss6Type1::update_kakusan },
+    { "KAKUSAN", 11, TBoss6Type1::ACTIVE_PARTS_NODE_POINT_BODIES, &TBoss6Type1::init_kakusan, 0, &TBoss6Type1::update_kakusan },
     { "KAKUSAN_MV", 11, TBoss6Type1::ACTIVE_PARTS_NODE_POINT_BODIES, &TBoss6Type1::init_hp_state, 0, &TBoss6Type1::update_action_timer },
     { "SWORD", 13, TBoss6Type1::ACTIVE_PARTS_NODE_POINT_BODIES, &TBoss6Type1::set_phase_timer_3E, 0, &TBoss6Type1::update_timer_state },
     { "SWORD2", 13, TBoss6Type1::ACTIVE_PARTS_NODE_POINT_BODIES, &TBoss6Type1::set_phase_timer_3E, 0, &TBoss6Type1::update_timer_state },
@@ -32,7 +32,7 @@ TBoss6Type1Action boss6_type1_action_table[TBoss6Type1::ACTION_COUNT] = {
     { "TAILATK_MV", 14, TBoss6Type1::ACTIVE_PARTS_NODE_POINT_BODIES, &TBoss6Type1::init_dice_state, 0, &TBoss6Type1::update_attack_timer2 },
     { "FLLSR_MV", 15, TBoss6Type1::ACTIVE_PARTS_NODE_POINT_BODIES, &TBoss6Type1::act_fllsr_mv, 0, &TBoss6Type1::update_fllsr_mv },
     { "SCREAM", 20, 0, &TBoss6Type1::act_scream, 0, &TBoss6Type1::update_timer },
-    { "CHAL_UD", 0, TBoss6Type1::ACTIVE_PARTS_NODE_POINT_BODIES, &TBoss6Type1::set_phase_90, &TBoss6Type1::start_action_if_idle, &TBoss6Type1::update_charge },
+    { "CHAL_UD", 0, TBoss6Type1::ACTIVE_PARTS_NODE_POINT_BODIES, &TBoss6Type1::act_chal_ud, &TBoss6Type1::start_action_if_idle, &TBoss6Type1::update_charge },
     { "CHAL_FLOAT", 0, TBoss6Type1::ACTIVE_PARTS_NODE_POINT_BODIES, &TBoss6Type1::init_hp_and_state, &TBoss6Type1::idle_chal_float, &TBoss6Type1::tick_trap_countdown },
     { "GOTO_CENTOP", 3, 0, &TBoss6Type1::init_state, 0, &TBoss6Type1::update_timer_transition },
     { "CENTOP_D", 0, 0, &TBoss6Type1::act_centop_d, 0, &TBoss6Type1::tick_flee_countdown },
@@ -147,7 +147,7 @@ void TBoss6Type1::update_attack_countdown_reset() {
     }
 }
 
-void TBoss6Type1::init_state_90() {
+void TBoss6Type1::init_kakusan() {
     action_duration = 90;
     action_timer = 90;
     spawn_effect_slot(0);
@@ -312,10 +312,10 @@ void TBoss6Type1::update_fllsr_mv() {
     }
     rotate_around_center(action_timer, action_duration);
     if ((action_timer <= laser_fire_time) && (action_timer >= 30)) {
-        increase_field_clamped_max();
+        grow_laser_scale();
         check_laser_hits();
     } else {
-        decrease_field_clamped_min();
+        shrink_laser_scale();
     }
     if (action_timer >= 30) {
         sound = 0x4003B50C;
@@ -359,7 +359,7 @@ void TBoss6Type1::update_timer() {
     }
 }
 
-void TBoss6Type1::set_phase_90() {
+void TBoss6Type1::act_chal_ud() {
     action_duration = 90;
     action_timer = 90;
     latch_hp();
@@ -496,7 +496,7 @@ void TBoss6Type1::advance_plot_to_state2() {
     action_duration = 300;
     action_timer = 300;
     plot_falz->free_child();
-    plot_falz->set_state_2();
+    plot_falz->start_quake_shake();
     spawn_map_csn();
     play_sound_effect(0x40039C13, &position, 0, 0);
     release_effect_slot(0);

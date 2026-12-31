@@ -60,12 +60,12 @@ struct PlayerSyncRecord {
     void set_power_materials_used(u8 v);
 
     // TObjPlayer's class flag bytes (init_class_flags), kept in the last m_present byte of items 13-15.
-    u8 get_class_flag_0();
+    u8 get_mag_level();
     u8 get_class_flag_1();
-    u8 get_class_flag_2();
-    void set_class_flag_0(u8 v);
+    u8 get_battle_mode();
+    void set_mag_level(u8 v);
     void set_class_flag_1(u8 v);
-    void set_class_flag_2(u8 v);
+    void set_battle_mode(u8 v);
 };
 
 LAYOUT_ASSERT(PlayerSyncRecordHpOffset, offsetof(PlayerSyncRecord, current_hp) == 0x22);
@@ -78,10 +78,9 @@ LAYOUT_ASSERT(PlayerSyncRecordSize, sizeof(PlayerSyncRecord) == 0x48C);
 
 // 6x70: A player's state, display data and inventory, sent to a joining player. The subcommand
 // header's size is 0 and total_size holds the packet's size in bytes. Sent by
-// TLobby::send_6x70_player_data; received by handle_6x70_sync_player_disp_and_inventory. Size checked:
+// send_6x70_player_data; received by handle_6x70_sync_player_disp_and_inventory. Size checked:
 // the sender allocates and sends 0x494 bytes.
-struct PlayerSyncPacket : game_subcommand {
-    G_ClientIDHeader header;
+struct PlayerSyncPacket : G_ClientIDHeader {
     s32 total_size;
     PlayerSyncRecord record;
 };

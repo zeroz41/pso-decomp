@@ -27,7 +27,7 @@ public:
     void set_technique_state(s32 v);
     s32 get_state();
     void decrement_state();
-    s32 test_flag_2();
+    s32 are_techniques_disabled();
     f32 get_charge_step();
     void set_charge_step(f32 step);
     void set_field18(f32 v);
@@ -76,5 +76,85 @@ public:
 LAYOUT_ASSERT(PlayerTechniqueStateSize, sizeof(PlayerTechniqueState) == 0x84);
 LAYOUT_ASSERT(PlayerTechniqueStateLearnedLevels, offsetof(PlayerTechniqueState, learned_levels) == 0x48);
 LAYOUT_ASSERT(PlayerTechniqueStateLevels, offsetof(PlayerTechniqueState, levels) == 0x5C);
+
+void split_capped_value(u8 level, u8 *capped, u8 *overflow);
+
+s32 is_invalid_slot(u8 level);
+
+inline u8 PlayerTechniqueState::get_technique_level(s16 technique) const {
+    return levels[technique];
+}
+
+inline void PlayerTechniqueState::set_technique_id(s16 v) {
+    technique = v;
+}
+
+inline u8 PlayerTechniqueState::get_learned_level(s16 technique) const {
+    return learned_levels[technique];
+}
+
+inline u8 get_item_count_max() {
+    return 255;
+}
+
+inline void PlayerTechniqueState::enable_techniques() {
+    flags.clear(2);
+}
+
+inline PlayerTechniqueState::PlayerTechniqueState() {
+    reset_tech_state();
+}
+
+inline void PlayerTechniqueState::set_technique_state(s32 v) {
+    state = v;
+}
+
+inline void PlayerTechniqueState::set_level(u8 v) {
+    level = v;
+}
+
+inline s32 PlayerTechniqueState::are_techniques_disabled() {
+    return flags.test_flags_any(2);
+}
+
+inline void PlayerTechniqueState::decrement_state() {
+    state--;
+}
+
+inline f32 PlayerTechniqueState::get_charge_step() {
+    return charge_step;
+}
+
+inline void PlayerTechniqueState::set_charge_step(f32 step) {
+    charge_step = step;
+}
+
+inline PhotonBlastTarget *PlayerTechniqueState::get_technique_data() {
+    return targets;
+}
+
+inline void PlayerTechniqueState::set_tech_override(u8 v) {
+    level_override = v;
+}
+
+inline void PlayerTechniqueState::set_technique_level(s16 technique, u8 level) {
+    levels[technique] = level;
+}
+
+inline PhotonBlastTarget *PlayerTechniqueState::get_target(s32 slot) {
+    return &targets[slot];
+}
+
+inline void PlayerTechniqueState::clear_technique_level(s16 technique) {
+    learned_levels[technique] = 0xFF;
+}
+
+inline void PlayerTechniqueState::set_field_1c(f32 v) {
+    pad_1c = v;
+}
+
+inline void PlayerTechniqueState::set_field18(f32 v) {
+    pad_18 = v;
+}
 
 #endif

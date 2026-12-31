@@ -11,8 +11,8 @@
 #include "pso/system/task/TMainTask.h"
 #include "AngleUnits.h"
 
-const s32 basic_shot_angle_table[6] = { 0, ANGLE_DEGREES(12), -ANGLE_DEGREES(12), ANGLE_DEGREES(25), -ANGLE_DEGREES(25),
-                                        0 };
+const s32 basic_shot_angle_table[5] = { 0, ANGLE_DEGREES(12), -ANGLE_DEGREES(12), ANGLE_DEGREES(25),
+                                        -ANGLE_DEGREES(25) };
 
 TItemWpnSpreadGun::~TItemWpnSpreadGun() {}
 

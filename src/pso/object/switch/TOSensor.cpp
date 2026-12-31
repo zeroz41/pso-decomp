@@ -11,6 +11,7 @@
 #include "pso/network/protocol/protocol_types.h"
 #include "pso/system/vector.h"
 #include "pso/player/PlayerSlots.h"
+#include "pso/system/scene/TScene.h"
 
 const char *sensor_class_name = "TOSensor";
 
@@ -34,7 +35,7 @@ s32 TOSensor::is_confirm_pressed() {
         player = get_player_by_client_id(local_client_id);
         switch (mode) {
         case 1:
-            if (player != NULL && player->test_actor_flags(0x400000)) {
+            if (player != NULL && player->test_actor_flags(ACTOR_FLAG_CASTING)) {
                 if (horizontal_distance_squared(&player->position, &position) < activate_range * activate_range) {
                     is_on = 1;
                 }
@@ -61,7 +62,7 @@ void TOSensor::update_armed_switch() {
             G_SwitchStateChanged_6x05 cmd;
             trigger_activate_sound();
             cmd.init();
-            cmd.header.client_id = entity_id;
+            cmd.entity_id = entity_id;
             cmd.client_id = local_client_id;
             cmd.switch_id = switch_id;
             cmd.floor = get_current_floor();

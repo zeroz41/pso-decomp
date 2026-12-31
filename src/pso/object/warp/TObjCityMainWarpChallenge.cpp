@@ -54,37 +54,11 @@
 #include "pso/system/byteswap.h"
 #include "pso/ui/window/TWindowMenuIconLine.h"
 #include "ArrayCount.h"
+#include "pso/system/scene/TScene.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
 
 const char *TObjCityMainWarpChallenge::class_name = "TObjCityMainWarpChallenge";
 s32 city_main_warp_destination_id;
-
-void TWindowMenuIconLine::disable_input() {
-    state_flags |= 0x40;
-}
-
-void TWindowMenuIconLine::set_close_flag() {
-    state_flags |= 0x80;
-}
-
-int TWindowSubTradeMain::get_warp_state() {
-    return quest_warp_enabled;
-}
-
-void G_SetBossWarpState_6x6A::init() {
-    header.subcommand = SUBCMD_6x6A_SET_BOSS_WARP_STATE;
-    header.size = 2;
-}
-
-void G_SetBossWarpState_6x6A::bswap() {
-    ((G_ClientIDHeader *)&header)->bswap();
-    bswap_16((u16 *)&state);
-    bswap_16(&unused);
-}
-
-void G_SetBossWarpState_6x6A::send() {
-    bswap();
-    send_subcommand(this);
-}
 
 TObjCityMainWarpChallenge::TObjCityMainWarpChallenge(TObject *parent, ObjectSetData *set_data)
     : TObjAreaWarp(parent, set_data) {
@@ -219,9 +193,9 @@ void TObjCityMainWarpChallenge::update_warp_dialogs() {
                     TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRANSPORTER_CONFIRM_PLAYERS),
                     get_window_layout_position(54), 368.0f);
                 this->yes_no_window->set_menu_selected_index(1);
-                this->yes_no_window->set_choice_menu_flag70_bit10();
+                this->yes_no_window->set_choice_cursor_ignores_main_stick();
                 TWindowCtrl::begin_client_keyboard_hold(local_client_id);
-                request_active_window_close();
+                disable_chat_dpad_shortcuts();
                 TWindowCtrl::suppress_slot(local_client_id);
             }
         }
@@ -243,19 +217,19 @@ void TObjCityMainWarpChallenge::update_warp_dialogs() {
         this->player_list_window = create_check_box_window_for_local_client(get_window_layout_position(52), pos);
         if (this->player_list_window != 0) {
             this->player_list_window->disable_input();
-            this->player_list_window->set_close_flag();
+            this->player_list_window->hide_selection_bar();
             for (i = 0; i < this->player_count; i++) {
                 this->player_list_window->dispatch_without_flags(this->player_names[i], i);
             }
         }
-        request_active_window_close();
+        disable_chat_dpad_shortcuts();
     }
     if (this->player_list_window != 0) {
         for (j = 0; j < this->player_count; j++) {
             this->player_list_window->advance_matching_entries(this->player_in_range[j] != 0, j);
             color = 0xF0F0F0FF;
             if (this->state == BOSS_WARP_STATE_ACTIVATED && (player = get_player_by_client_id(j)) != NULL &&
-                (player)->check_player_flag1()) {
+                (player)->has_movement_hold()) {
                 color = 0xFFFF00FF;
             }
             this->player_list_window->set_item_color(color, j);
@@ -483,7 +457,7 @@ void TObjCityMainWarpChallenge::update_warp_window() {
                     menu_window->align_menu_entry_positions();
                 }
                 TWindowCtrl::begin_client_keyboard_hold(local_client_id);
-                request_active_window_close();
+                disable_chat_dpad_shortcuts();
                 TWindowCtrl::suppress_slot(local_client_id);
             }
         } else {
@@ -492,7 +466,7 @@ void TObjCityMainWarpChallenge::update_warp_window() {
                 menu_window = NULL;
             }
             TWindowCtrl::end_client_keyboard_hold(local_client_id);
-            TWindowCtrl::clear_flag();
+            TWindowCtrl::enable_chat_dpad_shortcuts();
             TWindowCtrl::unsuppress_slot(local_client_id);
         }
         if (player_on_dest_floor == 0) {
@@ -505,7 +479,7 @@ void TObjCityMainWarpChallenge::update_warp_window() {
             menu_window = NULL;
         }
         TWindowCtrl::end_client_keyboard_hold(local_client_id);
-        TWindowCtrl::clear_flag();
+        TWindowCtrl::enable_chat_dpad_shortcuts();
         TWindowCtrl::unsuppress_slot(local_client_id);
         break;
     }
@@ -551,7 +525,7 @@ void TObjCityMainWarpChallenge::release_warp_effect(s32 client) {
 void TObjCityMainWarpChallenge::send_6x6A_set_boss_warp_state(u16 value) {
     G_SetBossWarpState_6x6A pkt;
     pkt.init();
-    pkt.header.entity_id = entity_id;
+    pkt.entity_id = entity_id;
     pkt.state = value;
     pkt.send();
 }
@@ -570,7 +544,7 @@ void TObjCityMainWarpChallenge::close_windows() {
         player_list_window = NULL;
     }
     TWindowCtrl::end_client_keyboard_hold(local_client_id);
-    TWindowCtrl::clear_flag();
+    TWindowCtrl::enable_chat_dpad_shortcuts();
     TWindowCtrl::unsuppress_slot(local_client_id);
 }
 

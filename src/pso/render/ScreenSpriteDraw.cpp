@@ -10,7 +10,7 @@
 #include <ginja/DebugFont.h>
 #include "pso/render/render_util.h"
 #include "pso/render/ScreenSpriteDraw.h"
-#include "pso/map/FloorTransition.h"
+#include "pso/render/ScreenSprite.h"
 #include <ginja/ScreenPrimitiveDraw.h>
 #include "pso/system/byteswap.h"
 #include "pso/system/main_loop.h"
@@ -43,6 +43,17 @@
 #include "pso/ui/LoadingInfoIcon.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/system/MallocLoadFilePrc.h"
+#include <dolphin/gx/GXFrameBuffer.h>
+#include <ginja/GinjaDrawUtil.h>
+#include <ginja/SceneFog.h>
+#include <ginja/GinjaMaterial.h>
+#include <ginja/ModelDrawCallback.h>
+#include "pso/render/GinjaMotionDraw.h"
+#include <ginja/RenderSbssGlobals.h>
+#include <ginja/ModelDrawContext.h>
+#include "pso/system/NinjaTypes.h"
+#include <dolphin/gx/GXTransform.h>
+#include <dolphin/mtx.h>
 
 extern "C" {
 int current_line_width = 12;
@@ -141,7 +152,7 @@ void render_tick(void) {
     run_end_of_render_tasks();
 }
 
-void TObjPlayer::render_tree(NJS_OBJECT *model) {
+void render_tree(NJS_OBJECT *model) {
     NJS_OBJECT *node;
 
     node = model;
@@ -161,7 +172,7 @@ void TObjPlayer::render_tree(NJS_OBJECT *model) {
 
 void draw_motion(NJS_OBJECT *model, NJS_MOTION *motion, f32 frame) {
     bind_motion_context(motion, frame);
-    TObjPlayer::render_tree(model);
+    render_tree(model);
 }
 
 void bswap_u32_in_place(u32 *p) {
@@ -350,8 +361,8 @@ void draw_polygon_2d(NJS_POINT2COL *poly, s32 count, u32 flags, f32 depth) {
         tmp.tex = poly->tex;
         tmp.num = 2;
         draw_color_lines(poly, count, flags | 0x10, depth);
-        copy_vec2(&v[0], &poly->p[0]);
-        copy_vec2(&v[1], &poly->p[poly->num - 1]);
+        v[0] = poly->p[0];
+        v[1] = poly->p[poly->num - 1];
         copy_u32(&c[0].color, &poly->col[0].color);
         copy_u32(&c[1].color, &poly->col[poly->num - 1].color);
         draw_color_lines(&tmp, 2, flags, depth);
@@ -572,4 +583,94 @@ void draw_with_camera(NJS_SPRITE *sprite, s32 frame_index, s32 flags, f32 depth)
     TCameraCtrl::restore_full_screen_view();
     draw_screen_sprite(sprite, frame_index, flags, depth);
     TCameraCtrl::restore_saved_view();
+}
+
+void set_copy_clear_color_argb(u32 argb, s32, s32) {
+    GXColor c;
+    c.a = argb >> 24;
+    c.r = argb >> 16;
+    c.g = argb >> 8;
+    c.b = argb;
+    GXSetCopyClear(c, GX_MAX_Z24);
+}
+
+void end_effect_render() {
+    enable_scene_fog();
+    apply_scene_fog();
+}
+
+void begin_effect_render() {
+    disable_scene_fog();
+    apply_scene_fog();
+}
+
+void render_matrix_chain(NJS_OBJECT *model) {
+    Mtx34 normal_matrix;
+    Mtx34 inverse;
+    NJS_OBJECT *node;
+
+    node = model;
+    do {
+        push_matrix();
+        compose_motion_node_matrix(node);
+        if (model_node_callback != NULL) {
+            model_node_callback(node);
+        }
+        if ((node->model != NULL) && !(node->evalflags & NJD_EVAL_HIDE)) {
+            GXLoadPosMtxImm(*current_matrix, GX_PNMTX0);
+            PSMTXInverse(*current_matrix, inverse);
+            PSMTXTranspose(inverse, normal_matrix);
+            GXLoadNrmMtxImm(normal_matrix, GX_PNMTX0);
+            model_draw_context->draw(node->model);
+        }
+        if (node->child != NULL) {
+            render_matrix_chain(node->child);
+        }
+        pop_matrix();
+        node = node->sibling;
+    } while (node != NULL);
+}
+
+void draw_ginja_motion(NJS_OBJECT *model, NJS_MOTION *motion, f32 frame) {
+    bind_motion_context(motion, frame);
+    model_draw_context->draw = draw_ginja_model_lists;
+    prepare_ginja_model();
+    render_matrix_chain(model);
+    end_ginja_model_draw();
+}
+
+void render_model_tree(NJS_OBJECT *model) {
+    Mtx34 normal_matrix;
+    Mtx34 inverse;
+    NJS_OBJECT *node;
+
+    node = model;
+    do {
+        push_matrix();
+        apply_motion_node_transform(node);
+        if (model_node_callback != NULL) {
+            model_node_callback(node);
+        }
+        if ((node->model != NULL) && !(node->evalflags & NJD_EVAL_HIDE)) {
+            GXLoadPosMtxImm(*current_matrix, GX_PNMTX0);
+            PSMTXInverse(*current_matrix, inverse);
+            PSMTXTranspose(inverse, normal_matrix);
+            GXLoadNrmMtxImm(normal_matrix, GX_PNMTX0);
+            model_draw_context->draw(node->model);
+        }
+        if (node->child != NULL) {
+            render_model_tree(node->child);
+        }
+        pop_matrix();
+        node = node->sibling;
+    } while (node != NULL);
+}
+
+void draw_ginja_motion_link(NJS_OBJECT *model, NJS_MOTION_LINK *link, f32 frame) {
+    bind_motion_blend_channels(link, frame);
+    ModelDrawContext *g = model_draw_context;
+    g->draw = draw_ginja_model_lists;
+    prepare_ginja_model();
+    render_model_tree(model);
+    end_ginja_model_draw();
 }

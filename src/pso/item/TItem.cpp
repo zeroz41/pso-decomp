@@ -74,6 +74,8 @@
 #include "pso/map/FloorMapSelection.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/technique/TechniqueId.h"
+#include "pso/system/scene/TScene.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
 
 // The two colours of the present box, by wrapping colour (box_color).
 NJS_ARGB item_box_primary_colors[6] = {
@@ -129,6 +131,7 @@ void init_item_system() {
 }
 
 #include "pso/item/TItemHelpers.h"
+#include "pso/item/TItemBuff.h"
 
 void free_item_system() {
     free_item_globals();
@@ -168,7 +171,7 @@ void TItem::operator delete(void *p) {
 TItem::TItem(TObject *parent, TItemData *item) : TObjColli(parent) {
     m_name = name;
     set_actor_flags(ACTOR_FLAG_ITEM);
-    copy_collision_body(&collision_body, &item_collider_body);
+    collision_body = item_collider_body;
     cursor_action.set_pick_up();
     set_collision_body(&collision_body);
     owner_client_id = NO_ENTITY_ID;
@@ -255,9 +258,9 @@ void TItem::render_shadows() {
             saved_model_render_flags = model_render_flags;
             saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
             saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
-            copy_argb(&saved_model_draw_color, &model_material_color);
+            saved_model_draw_color = model_material_color;
             render_equipped_shadow();
-            copy_argb(&model_material_color, &saved_model_draw_color);
+            model_material_color = saved_model_draw_color;
             chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
             chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
             model_render_flags = saved_model_render_flags;
@@ -316,7 +319,7 @@ void TItem::interact(u16 client) {
         if ((get_player_by_client_id(id))->can_pickup_item_by_id(this) != 0 && !has_interactor()) {
             TObjColli::interact(client);
             G_PickUpItemRequest_6x5A cmd;
-            cmd.header.client_id = client;
+            cmd.entity_id = client;
             cmd.item_id = get_item_id();
             cmd.floor = get_current_floor();
             cmd.send();
@@ -369,7 +372,7 @@ void TItem::handle_pickup(s16 floor, TObjPlayer *player) {
     remove_item_condition_at(floor, get_item_id());
     if (player != NULL && player->pickup_item(this) != NULL) {
         set_mode(ITEM_MODE_OWNED);
-        set_flag8();
+        finish_set_entry();
     }
 }
 
@@ -394,7 +397,7 @@ void send_drop_stacked_item(TItemData *data, u16 client, f32 *pos) {
         item_desync_detected = 1;
         return;
     }
-    cmd.header.client_id = client;
+    cmd.entity_id = client;
     cmd.floor = get_current_floor();
     cmd.room_id = player->get_room();
     cmd.pos.x = pos[0];
@@ -414,7 +417,7 @@ void handle_6x5D_drop_stacked_item(game_subcommand *subcommand) {
         drop.z = cmd->pos.z;
         drop.room_id = cmd->room_id;
         drop.item.copy_from(&cmd->item_data);
-        if (cmd->header.size * 4 == sizeof(G_DropStackedItem_DC_6x5D)) {
+        if (cmd->size * 4 == sizeof(G_DropStackedItem_DC_6x5D)) {
             cmd->item_data.convert_from_version(0);
         } else {
             cmd->item_data.convert_from_version(2);
@@ -435,7 +438,7 @@ void buy_item_for_client(TItemData *data, u16 client) {
 
 void send_buy_shop_item(TItemData *data, u16 client) {
     G_BuyShopItem_6x5E cmd;
-    cmd.header.client_id = client;
+    cmd.entity_id = client;
     cmd.item_data.copy_from(data);
     cmd.item_data.encode_for_network();
     cmd.send();
@@ -444,9 +447,9 @@ void send_buy_shop_item(TItemData *data, u16 client) {
 void handle_6x5E_buy_shop_item(game_subcommand *subcommand) {
     G_BuyShopItem_6x5E *cmd = static_cast<G_BuyShopItem_6x5E *>(subcommand);
     cmd->bswap();
-    if (cmd->header.is_remote()) {
+    if (cmd->is_remote()) {
         cmd->item_data.decode_from_network();
-        give_item_to_client(cmd->header.client_id, &cmd->item_data);
+        give_item_to_client(cmd->entity_id, &cmd->item_data);
     }
 }
 
@@ -895,7 +898,7 @@ void TItem::begin_offset_material_color(const NJS_ARGB *color) {
 
 void TItem::end_material_color() {
     if (item_render_state.test_flags_any(ITEM_RENDER_MATERIAL)) {
-        copy_argb(&model_material_color, &saved_model_draw_color);
+        model_material_color = saved_model_draw_color;
         model_render_flags = saved_model_render_flags;
         item_render_state.clear(ITEM_RENDER_MATERIAL);
     }
@@ -1351,7 +1354,7 @@ void TItem::render_present_box() {
         saved_model_render_flags = model_render_flags;
         saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
         saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
-        copy_argb(&saved_model_draw_color, &model_material_color);
+        saved_model_draw_color = model_material_color;
         model_render_flags |= 0x10;
         set_draw_list_mask(3);
         ::begin_effect_render();
@@ -1367,7 +1370,7 @@ void TItem::render_present_box() {
         ::end_effect_render();
         set_default_alpha_blend();
         restore_draw_list_mask();
-        copy_argb(&model_material_color, &saved_model_draw_color);
+        model_material_color = saved_model_draw_color;
         chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
         chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
         model_render_flags = saved_model_render_flags;

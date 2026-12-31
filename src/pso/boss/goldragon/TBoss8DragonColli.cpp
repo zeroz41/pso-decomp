@@ -42,7 +42,7 @@ TBoss8DragonColli_C::TBoss8DragonColli_C(TObject *parent, s32 count, Vec *offset
     zero = 0.0f;
     z = scale * (body_count - 1);
     for (i = 0; i < body_count; i++) {
-        copy_collision_body(e, &boss8_collision_segment_desc);
+        *e = boss8_collision_segment_desc;
         e->offset.x = zero;
         e->offset.y = zero;
         e->offset.z = z;

@@ -26,8 +26,12 @@
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/network/client_id.h"
 #include "ArrayCount.h"
+#include "pso/ui/font/TNECFontEORFunction.h"
+#include "pso/ui/font/MenuFontGlyphs.h"
 
 char *chat_log_lines[30];
+THeap *scroll_win_chat_log_heap;
+char *chat_last_line_buffer;
 
 const char *TWindowMessageLog::class_name = "TWindowMessageLog";
 
@@ -82,7 +86,7 @@ TWindowMessageLog::TWindowMessageLog(const NJS_POINT2 *position, s32 client) : T
     f32 bar_width;
     m_name = class_name;
     set_message_log_window();
-    bar_width = this->target_size[0] - 8.0f;
+    bar_width = this->target_size.x - 8.0f;
     extent.y = 0.0f;
     extent.x = bar_width;
     scroll_bar = new WindowScrollBar(&extent);
@@ -237,8 +241,8 @@ s32 find_free_chat_log_slot() {
 
 // Grows or shrinks the window to a new height over 3 ticks.
 void TWindowMessageLog::set_target_height(f32 height) {
-    if (height != target_size[1]) {
-        target_size[1] = height;
+    if (height != target_size.y) {
+        target_size.y = height;
         tween_ticks = 3;
     }
 }
@@ -280,9 +284,9 @@ void TWindowMessageLog::update_fade_offset() {
     f32 height_change;
     f32 old_height;
 
-    old_height = this->frame_size[1];
+    old_height = this->frame_size.y;
     update_fade();
-    height_change = this->frame_size[1] - old_height;
+    height_change = this->frame_size.y - old_height;
     if (height_change != 0.0f) {
         this->target_scroll_y -= height_change;
         this->scroll_offset[1] -= height_change;
@@ -301,7 +305,7 @@ void TWindowMessageLog::update_scroll_position() {
     }
     first_entry = static_cast<TWindowItemString *>(this->get_array_entry(first_line));
     last_entry = static_cast<TWindowItemString *>(this->get_array_entry(last_line));
-    extent.x = (this->frame_size[0] - 4.0f) - 9.0f;
+    extent.x = (this->frame_size.x - 4.0f) - 9.0f;
     extent.y = (last_entry->y + last_entry->height) - first_entry->y;
     scroll_bar->set_extent(&extent);
     this->clamp_scroll_offset();
@@ -310,7 +314,7 @@ void TWindowMessageLog::update_scroll_position() {
 void TWindowMessageLog::clamp_scroll_offset() {
     NJS_POINT2 range;
     range.x = 0.0f;
-    range.y = this->frame_size[1] - 20.0f;
+    range.y = this->frame_size.y - 20.0f;
     if (scroll_bar->clamp_offset(scroll_offset, &range) != 0) {
         this->target_scroll_y = this->scroll_offset[1];
     }
@@ -343,4 +347,73 @@ void TWindowMessageLog::load_chat_history() {
     }
     complete_reveal();
     this->clamp_scroll_offset();
+}
+
+void free_chat_last_line() {
+    if (chat_last_line_buffer != NULL) {
+        scroll_win_chat_log_heap->heap_free(chat_last_line_buffer);
+        chat_last_line_buffer = NULL;
+    }
+}
+
+void copy_clipped_text(char *dst, const char *src, s32 size) {
+    s32 sjis = 0;
+    const char *next;
+    s32 len;
+    s32 n;
+    s8 c;
+    if (dst != NULL && size > 0) {
+        if (src == NULL || size <= 1) {
+            *dst = 0;
+            return;
+        }
+        len = strlen(src) + 1;
+        if (current_language == LANGUAGE_JAPANESE) {
+            sjis = 1;
+        }
+        while (size < len) {
+            if (*src == 0 || len <= 0 || size <= 1) {
+                if (size > 0) {
+                    *dst = 0;
+                }
+                return;
+            }
+            next = parse_text_control_codes(src, &sjis, 0);
+            if (next != src) {
+                n = next - src;
+                if (n >= size) {
+                    *dst = 0;
+                    return;
+                }
+                strncpy(dst, src, n);
+                src = next;
+                dst += n;
+                size -= n;
+                len -= n;
+            } else {
+                len--;
+                c = *src++;
+                if (sjis != 0 && ((c & 0xE0) == 0x80 || (c & 0xE0) == 0xE0)) {
+                    src++;
+                    len--;
+                }
+            }
+        }
+        strncpy(dst, src, len);
+        dst[len] = 0;
+    }
+}
+
+void clear_chat_log() {
+    s32 i;
+    for (i = ARRAY_COUNT(chat_log_lines) - 1; i >= 0; i--) {
+        if (chat_log_lines[i] != NULL) {
+            scroll_win_chat_log_heap->heap_free(chat_log_lines[i]);
+            chat_log_lines[i] = NULL;
+        }
+    }
+    if (chat_last_line_buffer != NULL) {
+        scroll_win_chat_log_heap->heap_free(chat_last_line_buffer);
+        chat_last_line_buffer = NULL;
+    }
 }

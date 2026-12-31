@@ -1,3 +1,4 @@
+#include "pso/map/FloorPopulation.h"
 #include "pso/object/TObjParticle.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/system/vector.h"
@@ -7,6 +8,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/object/base/TObjAction.h"
 #include "ArrayCount.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 extern "C" {
 const char *obj_particle_class_name = "TObjParticle";
@@ -87,7 +89,7 @@ TObjParticle::~TObjParticle() {
         emitter->queue_destruction();
         emitter = NULL;
     }
-    mask_object_set_row_flags(-3);
+    mask_object_set_row_flags(~SET_ROW_SPAWNED);
 }
 
 void TObjParticle::run_task() {

@@ -21,14 +21,6 @@
 // in .rodata, so the name is defined ahead of the functions.
 const char *TWindowChoiceSetting::class_name = "TWindowChoiceSetting";
 
-int TWindowMenuInfomation::is_selected() {
-    return (this->state_flags & 0x20) != 0;
-}
-
-int TWindowMenuInfomation::is_open() {
-    return (this->state_flags & 0x2) != 0;
-}
-
 s16 TWindowChoiceSetting::get_index() {
     return this->index;
 }
@@ -46,36 +38,36 @@ void TWindowChoiceSetting::run_task() {
     ControllerInputContext *input;
     ControllerInputContext *pad;
     ControllerInputContext *context;
-    if (!is_selected() && !is_open()) {
-        if (this->state_flags & 0x10) {
+    if (!is_selected() && !is_decided()) {
+        if (this->state_flags & STATE_FLAG_CURSOR_IGNORES_MAIN_STICK) {
             input = &controller_input_state.controllers[0];
-            if (test_buttons_press_or_repeat(input, BUTTON_UP, 6, 1) ||
-                test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_UP, 6, 1)) {
+            if (test_buttons_press_or_repeat_with_cstick(input, BUTTON_UP, 6, 1) ||
+                test_buttons_press_or_repeat_with_cstick(&controller_input_state.keyboard, BUTTON_UP, 6, 1)) {
                 move_cursor_prev();
             }
-            if (test_buttons_press_or_repeat(input, BUTTON_DOWN, 6, 1) ||
-                test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_DOWN, 6, 1)) {
+            if (test_buttons_press_or_repeat_with_cstick(input, BUTTON_DOWN, 6, 1) ||
+                test_buttons_press_or_repeat_with_cstick(&controller_input_state.keyboard, BUTTON_DOWN, 6, 1)) {
                 move_next_choice();
             }
         } else {
             pad = &controller_input_state.controllers[0];
-            if (test_buttons_press_or_repeat_color(pad, BUTTON_UP, 6, 1) ||
-                test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_UP, 6, 1)) {
+            if (test_buttons_press_or_repeat_with_sticks(pad, BUTTON_UP, 6, 1) ||
+                test_buttons_press_or_repeat_with_cstick(&controller_input_state.keyboard, BUTTON_UP, 6, 1)) {
                 move_cursor_prev();
             }
-            if (test_buttons_press_or_repeat_color(pad, BUTTON_DOWN, 6, 1) ||
-                test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_DOWN, 6, 1)) {
+            if (test_buttons_press_or_repeat_with_sticks(pad, BUTTON_DOWN, 6, 1) ||
+                test_buttons_press_or_repeat_with_cstick(&controller_input_state.keyboard, BUTTON_DOWN, 6, 1)) {
                 move_next_choice();
             }
         }
         context = &controller_input_state.controllers[0];
-        if (test_pressed_buttons_packed(context, BUTTON_A) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_A)) {
-            draw();
+        if (test_pressed_buttons_with_cstick(context, BUTTON_A) ||
+            test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_A)) {
+            decide();
         }
-        if (test_pressed_buttons_packed(context, BUTTON_B) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
-            request_close();
+        if (test_pressed_buttons_with_cstick(context, BUTTON_B) ||
+            test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B)) {
+            cancel();
         }
     }
     if ((f32)this->open_tick >= 7.5f) {
@@ -124,19 +116,19 @@ void TWindowChoiceSetting::shrink_to_selected_entry() {
     if (!(flags & 1)) {
         choice_flags = flags | 1;
         entry = (TWindowItemString *)get_array_entry(get_index());
-        target_size[1] = 20.0f + entry->height;
+        target_size.y = 20.0f + entry->height;
         if (window_flags & 0x40) {
-            target_size[1] += 6.0f;
+            target_size.y += 6.0f;
         }
         tween_ticks = 3;
     }
 }
 
-void TWindowChoiceSetting::begin_scroll(f32 height) {
+void TWindowChoiceSetting::expand_to_height(f32 height) {
     u16 flags = choice_flags;
     if (flags & 1) {
         choice_flags = flags & 0xFFFE;
-        target_size[1] = height;
+        target_size.y = height;
         tween_ticks = 3;
     }
 }
@@ -160,7 +152,7 @@ void TWindowChoiceSetting::update_scroll_tween() {
         scroll_offset[1] = target;
         return;
     }
-    FUSED_ADD_TO(target, 0.5f, this->target_size[1] - this->frame_size[1]);
+    FUSED_ADD_TO(target, 0.5f, this->target_size.y - this->frame_size.y);
     scroll_offset[1] += (target - scroll_offset[1]) / (f32)steps;
 }
 

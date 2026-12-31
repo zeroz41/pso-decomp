@@ -18,8 +18,6 @@ struct TObjTombstoneDropRates {
 
 void set_tombstone_drop_rates(TObjTombstoneDropRates *rates);
 
-void copy_tombstone_spot(TObjTombstoneSpot *destination, const TObjTombstoneSpot *source);
-
 struct TObjTombstone : public TObjColli {
     TObjTombstone(TObject *parent, s32 client, TObjTombstoneSpot *spot);
     TObjTombstone(TObject *parent, s32 client, const TObjTombstoneRecord *src);

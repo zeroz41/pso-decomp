@@ -42,7 +42,6 @@
 #include "pso/ui/window/TWindowMainMenu.h"
 #include "pso/ui/window/TWindowSubEquipKind.h"
 #include "pso/player/PlayerSlots.h"
-#include "pso/ui/window/HelpWindowToggle.h"
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/ui/window/TWindowSubEquipKind.h"
@@ -60,22 +59,6 @@ extern const NJS_POINT2 mag_feed_equip_kind_window_size = { 308.0f, 124.0f };
 extern const f32 mag_message_window_size[2] = { 214.0f, 184.0f };
 
 extern "C" const char mag_empty_line[] = "";
-
-TItemData *TWindowHelpItem::get_mag_state() {
-    return active_item;
-}
-
-void TWindowHelpItem::enable_help_toggle() {
-    help_flags &= ~8;
-}
-
-void TWindowHelpItem::disable_help_toggle() {
-    help_flags |= 8;
-}
-
-bool is_mag_full(TItemMag *mag) {
-    return (mag->feeds_while_full < 2.0f) == 0;
-}
 
 int TWindowSubMagPhoton::is_cancelled() {
     return result_flags & 2;
@@ -166,7 +149,7 @@ void TWindowSubMag::run_task() {
         help->unlock_page_flip();
         list->refresh_equip_list_by_type(2);
         list->clear_decided();
-        list->start_scroll(188.0f);
+        list->expand_to_height(188.0f);
         state = STATE_MAG_LIST;
     case STATE_MAG_LIST:
         update_displayed_item();
@@ -198,7 +181,7 @@ void TWindowSubMag::run_task() {
             help->enable_help_toggle();
             call_if_split_screen(help, client_id);
         }
-        list->start_scroll(188.0f);
+        list->expand_to_height(188.0f);
         if (card == NULL) {
             card = (TWindowMenu *)create_action_menu(list->get_cursor_value());
         }
@@ -232,8 +215,8 @@ void TWindowSubMag::run_task() {
         }
         break;
     case STATE_FEED_MAG:
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[port], BUTTON_B) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
+        if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[port], BUTTON_B) ||
+            test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B)) {
             play_sound_effect(0x52F16, 0, 0, 0);
             state = STATE_OPEN_FEED_LIST;
         } else if (TWindowSubItem::is_usable(player)) {
@@ -315,7 +298,7 @@ void TWindowSubMag::run_task() {
         }
         break;
     case STATE_WAIT_FOR_ACTION_UNUSED:
-        if (player->is_action_active() == 0) {
+        if (player->is_item_drop_pending() == 0) {
             state = STATE_OPEN_MAG_LIST;
         }
         break;
@@ -334,7 +317,7 @@ TWindowSubEquipKind *TWindowSubMag::setup_list() {
     equip_kind_window = create_equip_kind_window(window_layout_position, &mag_equip_kind_window_size, this->client_id);
     equip_kind_window->ensure_status_display(TWindowSubStatusDisp::get_message_10(TEXT_MENU_MAG_TITLE));
     equip_kind_window->set_depth(get_main_menu_layer_depth(parent, 0));
-    equip_kind_window->set_flag70_bit10();
+    equip_kind_window->set_cursor_ignores_main_stick();
     equip_kind_window->refresh_equip_list_by_type(2);
     return equip_kind_window;
 }
@@ -347,20 +330,9 @@ TWindowSubEquipKind *TWindowSubMag::create_list() {
         create_equip_kind_window(window_layout_position, &mag_feed_equip_kind_window_size, this->client_id);
     equip_kind_window->ensure_status_display(TWindowSubStatusDisp::get_message_10(TEXT_MENU_ITEM_LIST_TITLE));
     equip_kind_window->set_depth(get_main_menu_layer_depth(parent, 2));
-    equip_kind_window->set_flag70_bit10();
+    equip_kind_window->set_cursor_ignores_main_stick();
     equip_kind_window->refresh_usable_item_list();
     return equip_kind_window;
-}
-
-extern "C" {
-
-// dead-stripped: only its literals survive. 2.0f is pooled after create_action_menu's
-// 172.0f and ahead of run_task's literals, but its one live user is_mag_full is generated last (deferred
-// codegen runs this file bottom-up), so a function generated between create_action_menu and create_list
-// used it first. Minimal body after is_mag_full's check.
-static int is_mag_fed_full(TItemMag *mag) {
-    return mag->feeds_while_full >= 2.0f;
-}
 }
 
 void *TWindowSubMag::create_action_menu(s32 id) {
@@ -372,7 +344,7 @@ void *TWindowSubMag::create_action_menu(s32 id) {
     window = create_titled_window_menu(get_window_layout_position(8), 2,
                                        TWindowSubStatusDisp::get_message_10(TEXT_MENU_SELECT_TITLE), client_id);
     window->set_depth(get_main_menu_layer_depth(parent, 1));
-    if (((s32(*)(TItemMag *))is_mag_full)(item) != 0) {
+    if (is_mag_full(item) != 0) {
         window->add_gray_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_GIVE_ITEMS), 6,
                                     MAG_MENU_ACTION_GIVE_ITEMS);
     } else {
@@ -387,7 +359,7 @@ void *TWindowSubMag::create_action_menu(s32 id) {
         window->add_gray_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_PHOTON_BLAST), 6,
                                     MAG_MENU_ACTION_PHOTON_BLAST);
     }
-    window->set_flag70_bit10();
+    window->set_cursor_ignores_main_stick();
     window->update_layout_height(172.0f);
     window->align_menu_entry_positions();
     return window;
@@ -431,7 +403,7 @@ TWindowMessage *TWindowSubMag::create_learned_blast_toast() {
     } else {
         scale = 1.0f;
     }
-    copy_vec2(&pos, get_window_layout_position(14));
+    pos = *get_window_layout_position(14);
     FUSED_SUB_FROM(pos.x, FUSED_MUL_ADD(0.5f, n, 4.0f), scale);
     size.x = 8.0f + n;
     size.y = 40.0f;

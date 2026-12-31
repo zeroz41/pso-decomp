@@ -3,18 +3,18 @@
 #include "pso/system/task/TObject.h"
 #include "pso/ui/charcreate/CharacterAppearance.h"
 #include "types.h"
-#include "pso/math/TMath.h"
+#include "pso/system/NinjaTypes.h"
 #include "pso/render/RgbaColor.h"
 
-extern "C" vec2f creation_name_panel_position[];
+extern "C" NJS_POINT2 creation_name_panel_position[];
 
-struct CharacterAppearanceFields;
+struct disp_data_part2;
 
 struct TKeyBoardControl;
 
 class TObjCMName : public TObject {
 public:
-    CharacterAppearanceFields *appearance;
+    disp_data_part2 *appearance;
     s32 initialized;
     TKeyBoardControl *keyboard;
     s32 ticks;

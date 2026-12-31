@@ -2,6 +2,9 @@
 #define PSO_OBJECT_BASE_TOBJACTION_H
 #include "types.h"
 #include "pso/object/base/TObjMotion.h"
+#include "pso/player/PlayerStats.h"
+#include "pso/player/PlayerAttackParams.h"
+#include "pso/system/vector.h"
 #include "pso/map/CsnGroundCandidates.h"
 #include "pso/system/SubtractiveRng.h"
 #include "pso/item/WeaponAttribute.h"
@@ -34,7 +37,6 @@ enum entity_stat_change {
 // One row of a character's status effects (status_effect_slot).
 struct StatusEffect {
     StatusEffect();
-    StatusEffect &operator=(StatusEffect &src);
     void clear();
     void bswap();
     s32 type;
@@ -122,6 +124,11 @@ public:
     // Thunder and ice resistance (element_resist 1 and 2), named as in the item help window.
     s16 get_eth();
     s16 get_eic();
+    s16 get_dfp();
+    // Fire, dark and light resistance (element_resist 0, 3 and 4).
+    s16 get_efr();
+    s16 get_edk();
+    s16 get_elt();
     s32 recalc_combat_stats(player_stats *base_stats, AttackParams *attack_stats, ActorParamBlock *resistance_stats,
                             f32 xscale, f32 yscale);
     s32 set_motion_params(player_stats *base_stats);
@@ -182,11 +189,11 @@ public:
     virtual int should_run_miss_reaction();
     virtual int was_hit();
     virtual int is_actor_dead(); // ACTOR_FLAG_DEAD, set just before run_death_reaction
-    virtual int test_flag_1000();
+    virtual int is_retreating();
     virtual s32 update_poison_status();
     virtual s32 update_action_hold_status();
     virtual s32 update_slow_status();
-    virtual s32 update_flag30_timer();
+    virtual s32 update_confuse_timer();
     virtual s32 update_movement_status();
     virtual s32 update_shock_clock();
     virtual s32 update_attack_stat_status();
@@ -257,8 +264,14 @@ public:
     u16 find_nearest_hittable_enemy(Vec *direction, f32 range);
     // The nearest visible player on the current floor, with its direction if requested.
     u16 find_nearest_visible_player(Vec *direction, f32 range);
-    void set_hit_receive_state();
+    s16 get_ata();
     s32 add_actor_hp(s16 amount);
+    void set_meseta(s32 meseta);
+    void set_tp_bonus(s16);
+    void set_hp_bonus(s16);
+    void set_tp(s16 tp);
+    s32 get_tp_bonus();
+    s32 get_hp_bonus();
     s32 add_actor_hp_bonus(s32 amount);
     s32 add_actor_tp(s16 amount);
     s32 add_actor_tp_bonus(s32 amount);
@@ -371,13 +384,280 @@ LAYOUT_ASSERT(TObjActionGroundNormalOffset, offsetof(TObjAction, ground_normal) 
 
 LAYOUT_ASSERT(TObjActionAttackCreditSlotsOffset, offsetof(TObjAction, attack_credit_slots) == 0xFC);
 
-void obj_copyVec2_0(DirectAttackPayload *d, DirectAttackPayload *s);
-
 f32 atan2_float(f32 y, f32 x);
 void enemy_set_heading_velocity(f32 speed, TObjEnemy *enemy, s32 heading);
 f32 fabs_float(f32 x);
 s32 get_current_floor(void);
 BOOL is_split_screen(void);
-f32 newton_sqrtf(f32 x);
+
+inline void TObjAction::get_pos(Vec *out) {
+    VecCopy(out, &this->body_center);
+}
+
+inline Vec *VecCopy(Vec *dst, const Vec *src) {
+    dst->x = src->x;
+    dst->y = src->y;
+    dst->z = src->z;
+    return dst;
+}
+
+inline s32 TObjAction::actor_rand_int(s32 range) {
+    return (s32)((f32)range * random_ratio());
+}
+
+inline s32 TObjAction::is_locally_controlled() {
+    return (u8)(this->control_state == CONTROL_STATE_LOCAL);
+}
+
+inline s16 TObjAction::get_eic() {
+    return this->element_resist[ELEMENT_ICE];
+}
+
+inline s16 TObjAction::get_eth() {
+    return this->element_resist[ELEMENT_THUNDER];
+}
+
+inline s16 TObjAction::get_dfp() {
+    return dfp;
+}
+
+inline s16 TObjAction::get_efr() {
+    return element_resist[ELEMENT_FIRE];
+}
+
+inline s16 TObjAction::get_edk() {
+    return element_resist[ELEMENT_DARK];
+}
+
+inline s16 TObjAction::get_elt() {
+    return element_resist[ELEMENT_LIGHT];
+}
+
+inline void TObjAction::adjust_dfp(int amount) {
+    this->dfp = (this->dfp + amount);
+}
+
+inline s16 TObjAction::get_base_dfp() {
+    return this->base_dfp;
+}
+
+inline void TObjAction::adjust_atp_range(int amount) {
+    this->atp_range = (this->atp_range + amount);
+}
+
+inline s16 TObjAction::get_base_atp_range() {
+    return this->base_atp_range;
+}
+
+inline void TObjAction::adjust_atp(int amount) {
+    this->atp = (this->atp + amount);
+}
+
+inline s16 TObjAction::get_base_atp() {
+    return this->base_atp;
+}
+
+inline void TObjAction::adjust_evp(int amount) {
+    this->evp = (this->evp + amount);
+}
+
+inline f32 TObjAction::get_status_effect_amount(s32 i) {
+    return this->status_effects[i].amount;
+}
+
+inline s16 TObjAction::get_base_evp() {
+    return (this->base_evp);
+}
+
+inline void StatusEffect::clear() {
+    this->type = 0;
+    this->amount = 0.0f;
+    this->timer = 0;
+}
+
+inline s32 TObjAction::get_status_effect_type(s32 i) {
+    return this->status_effects[i].type;
+}
+
+inline void TObjAction::set_attack_credit_slot(s32 index, u16 id) {
+    attack_credit_slots[index] = id;
+}
+
+inline u16 TObjAction::get_attack_credit_slot(s32 index) {
+    return attack_credit_slots[index];
+}
+
+inline void TObjAction::clear_attack_credit_slot(s32 index) {
+    attack_credit_slots[index] = 0xFFFF;
+}
+
+inline s32 TObjAction::is_remotely_controlled() {
+    return this->control_state == CONTROL_STATE_REMOTE;
+}
+
+inline s16 TObjAction::get_actor_tp() {
+    return this->tp;
+}
+
+inline s32 TObjAction::get_actor_meseta() {
+    return this->stat_block->meseta;
+}
+
+inline int TObjAction::obj_getPtr2B0_1C() {
+    return this->stat_block->exp;
+}
+
+inline s16 TObjAction::get_tpmax() {
+    return this->tpmax;
+}
+
+inline s16 TObjAction::get_actor_hp() {
+    return this->hp;
+}
+
+inline s32 TObjAction::has_target_attribute(u32 mask) {
+    return (u8)((this->target_attribute_mask & mask) != 0);
+}
+
+inline s16 TObjAction::get_special_power() {
+    return this->special_power;
+}
+
+inline s16 TObjAction::get_special_kind() {
+    return this->special_kind;
+}
+
+inline s32 TObjAction::is_local_npc() {
+    return this->control_state == CONTROL_STATE_LOCAL_NPC;
+}
+
+inline s16 TObjAction::get_actor_attack_params_atp_min() {
+    return this->attack_params->get_atp_min();
+}
+
+inline s16 AttackParams::get_atp_min() {
+    return this->atp_min;
+}
+
+inline void TObjAction::set_status_effect_timer(s32 i, s32 timer) {
+    this->status_effects[i].timer = timer;
+}
+
+inline void TObjAction::set_status_effect_type(s32 i, s32 type) {
+    this->status_effects[i].type = type;
+}
+
+inline void TObjAction::set_status_effect_amount(s32 i, f32 amount) {
+    this->status_effects[i].amount = amount;
+}
+
+inline s16 TObjAction::test_immunity_flags(s32 mask) {
+    return (s16)(this->immunity_flags & mask);
+}
+
+inline s32 TObjAction::get_status_effect_timer(s32 i) {
+    return this->status_effects[i].timer;
+}
+
+inline s32 TObjAction::get_attack_angle() {
+    return this->attack_params->get_attack_angle();
+}
+
+inline s32 AttackParams::get_attack_angle() {
+    return attack_angle;
+}
+
+inline f32 TObjAction::get_attack_range() {
+    return this->attack_params->get_attack_range();
+}
+
+inline f32 AttackParams::get_attack_range() {
+    return attack_range;
+}
+
+inline f32 AttackParams::get_damage_radius() {
+    return damage_radius;
+}
+
+inline s32 TObjAction::add_status_effect_timer(s32 i, s32 frames) {
+    return this->status_effects[i].timer += frames;
+}
+
+inline s16 TObjAction::get_attack_params_ata() {
+    return this->attack_params->get_ata();
+}
+
+inline s16 AttackParams::get_ata() {
+    return this->ata;
+}
+
+inline s16 TObjAction::get_stats_atp_max() {
+    return this->attack_params->get_atp_max();
+}
+
+inline s16 AttackParams::get_atp_max() {
+    return this->atp_max;
+}
+
+inline void TObjAction::clear_immunity_flags() {
+    this->immunity_flags = 0;
+}
+
+inline void TObjAction::add_target_attributes(u32 v) {
+    (this->target_attribute_mask) |= v;
+}
+
+inline StatusEffect::StatusEffect() {
+    clear();
+}
+
+inline s16 TObjAction::get_ata() {
+    return this->ata;
+}
+
+#include "pso/system/float_math.h"
+
+#include "pso/network/protocol/subcmd_6x.h"
+
+inline void TObjAction::set_meseta(s32 meseta) {
+    this->stat_block->meseta = meseta;
+}
+
+inline void TObjAction::set_tp_bonus(s16 v) {
+    this->tp_bonus = v;
+}
+
+inline void TObjAction::set_hp_bonus(s16 v) {
+    this->hp_bonus = v;
+}
+
+inline void TObjAction::set_tp(s16 value) {
+    tp = value;
+}
+
+inline s32 TObjAction::get_tp_bonus() {
+    return tp_bonus;
+}
+
+inline s32 TObjAction::get_hp_bonus() {
+    return hp_bonus;
+}
+
+inline void DirectAttackPayload::bswap() {
+    bswap_32((u32 *)&kind);
+    bswap_32((u32 *)&power);
+}
+
+inline s32 TObjAction::is_in_fixed_pose() {
+    return control_state == CONTROL_STATE_FIXED_POSE;
+}
+
+inline player_stats *TObjAction::get_stats() {
+    return stat_block;
+}
+
+inline void TObjMotion::clear_motion_flags(s32 flags) {
+    motion_flags &= ~flags;
+}
 
 #endif

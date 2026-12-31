@@ -7,7 +7,6 @@
 #include "pso/enemy/EnemyStateEvent.h"
 #include "pso/enemy/EnemyRtIndex.h"
 
-#define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/object/base/TObjBase.h"
 
 #include <ginja/MotionContext.h>
@@ -51,7 +50,7 @@ struct NJS_OBJECT;
 
 #include "pso/boss/barbaray/TBoss7LaserPtcl.h"
 #include "pso/map/CsnQuery.h"
-#include "pso/boss/TBoss7LaserImpact.h"
+#include "pso/boss/barbaray/TBoss7LaserImpact.h"
 #include "pso/network/protocol/subcmd_6x.h"
 #include <ginja/MatrixStack.h>
 #include "pso/boss/barbaray/TBoss7TentacleNeedle.h"
@@ -63,6 +62,7 @@ struct NJS_OBJECT;
 #include "pso/boss/goldragon/TBoss8Dragon.h"
 
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
+#include "pso/system/GameUtil.h"
 #include "pso/map/FloorResourceCallbacks.h"
 #include "pso/boss/barbaray/TObjBoss7Tunnel.h"
 #include "pso/boss/barbaray/TObjBoss7RaftSplash.h"
@@ -141,6 +141,15 @@ extern TObjMotionAction de_rol_le_c_action_table[TBoss7DeRolLeC::MOTION_COUNT];
 #include "pso/quest/QuestStoryFlags.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "fused.h"
+
+const f32 boss7_sea_level_y = -10.0f;
+const f32 boss7_tunnel_splash_y = -5.0f;
+const f32 boss7_joint_breakup_scale = 2.5f;
+const f32 boss7_deck_y = 1.15f;
+const f32 boss7_deck_max_x = 76.0f;
+const f32 boss7_deck_min_x = -75.0f;
+const f32 boss7_deck_max_z = 76.0f;
+const f32 boss7_deck_min_z = -75.0f;
 
 extern const s32 boss7_derolle_c_body_point_node_ids[21] = { 24, 26, 28, 29,  30,  31,  34,  69,  74,  95, 96,
                                                              97, 98, 99, 100, 101, 102, 103, 104, 105, -1 };
@@ -566,77 +575,6 @@ extern const CollisionBody boss7_derolle_c_collision_body = { { 0.0f, 0.0f, 0.0f
                                                               { 0.0f, 0.0f, 0.0f },
                                                               0.0f };
 
-extern const char boss7_de_rol_le_c_model_name_boss2_b_derorure_body_nj[] = "boss2_b_derorure_body.nj";
-
-extern const char boss7_de_rol_le_c_model_name_boss2_b_derorure_tentacle_nj[] = "boss2_b_derorure_tentacle.nj";
-
-extern const char boss7_de_rol_le_c_model_name_boss2_b_helm_break_nj[] = "boss2_b_helm_break.nj";
-
-extern const char boss7_de_rol_le_c_model_name_boss2_b_shell_break_nj[] = "boss2_b_shell_break.nj";
-
-extern const char boss7_de_rol_le_c_model_name_ikada_h_hahen_gj[] = "ikada_h_hahen.gj";
-
-extern const char boss7_de_rol_le_c_model_name_hige_at01_tentacle_nj[] = "hige_at01_tentacle.nj";
-
-extern const char boss7_de_rol_le_c_motion_name_beam02_boss2_b_body_njm[] = "beam02_boss2_b_body.njm";
-
-extern const char boss7_de_rol_le_c_motion_name_beamwait_boss2_b_body_njm[] = "beamwait_boss2_b_body.njm";
-
-extern const char boss7_de_rol_le_c_motion_name_beam_a_boss2_b_body_njm[] = "beam_a_boss2_b_body.njm";
-
-extern const char boss7_de_rol_le_c_motion_name_beam_b_boss2_b_body_njm[] = "beam_b_boss2_b_body.njm";
-
-extern const char boss7_de_rol_le_c_motion_name_beam_c_boss2_b_body_njm[] = "beam_c_boss2_b_body.njm";
-
-extern const char boss7_de_rol_le_c_motion_name_bite_lloop_boss2_b_body_njm[] = "bite_lloop_boss2_b_body.njm";
-
-extern const char boss7_de_rol_le_c_motion_name_bite_rloop_boss2_b_body_njm[] = "bite_rloop_boss2_b_body.njm";
-
-extern const char boss7_de_rol_le_c_motion_name_ed_boss2_b_derorure_body_njm[] = "ed_boss2_b_derorure_body.njm";
-
-extern const char boss7_de_rol_le_c_motion_name_op_boss2_b_derorure_body_njm[] = "op_boss2_b_derorure_body.njm";
-
-extern const char boss7_de_rol_le_c_motion_name_fd02_boss2_b_body_njm[] = "fd02_boss2_b_body.njm";
-
-extern const char boss7_de_rol_le_c_motion_name_fjump_boss2_b_body_njm[] = "fjump_boss2_b_body.njm";
-
-extern const char boss7_de_rol_le_c_motion_name_forward_boss2_b_body_njm[] = "forward_boss2_b_body.njm";
-
-extern const char boss7_de_rol_le_c_motion_name_lrjump_boss2_b_body_njm[] = "lrjump_boss2_b_body.njm";
-
-extern const char boss7_de_rol_le_c_motion_name_l_bite_boss2_b_body_njm[] = "l_bite_boss2_b_body.njm";
-
-extern const char boss7_de_rol_le_c_motion_name_rljump_boss2_b_body_njm[] = "rljump_boss2_b_body.njm";
-
-extern const char boss7_de_rol_le_c_motion_name_r_bite_boss2_b_body_njm[] = "r_bite_boss2_b_body.njm";
-
-extern const char boss7_de_rol_le_c_motion_name_scatter_boss2_b_body_njm[] = "scatter_boss2_b_body.njm";
-
-extern const char boss7_de_rol_le_c_motion_name_tloop_boss2_b_tentacle_njm[] = "tloop_boss2_b_tentacle.njm";
-
-extern const char boss7_de_rol_le_c_motion_name_hige_down_hige_down_tentacle_njm[] = "hige_down_hige_down_tentacle.njm";
-
-extern const char boss7_de_rol_le_c_motion_name_hige_up_hige_up_tentacle_njm[] = "hige_up_hige_up_tentacle.njm";
-
-extern const char boss7_de_rol_le_c_motion_name_hige_wait_hige_wait_tentacle_njm[] = "hige_wait_hige_wait_tentacle.njm";
-
-extern const char bm_boss7_de_rol_le_c_bml_filename[] = "bm_boss7_de_rol_le_c.bml";
-
-const char TBoss7DeRolLeC::class_name_string[] = "TBoss7DeRolLeC";
-
-const char *TBoss7DeRolLeC::class_name = TBoss7DeRolLeC::class_name_string;
-
-extern const Vec boss7_derolle_c_joint_start_position = { 10000.0f, 10000.0f, 10000.0f };
-
-// Where handle_intro_camera_state spawns effect 527 at frames 85 (far) and 98 (near).
-extern const Vec boss7_derolle_c_intro_effect_far_point = { 0.0f, 0.0f, -600.0f };
-
-extern const Vec boss7_derolle_c_intro_effect_near_point = { 0.0f, 0.0f, -275.0f };
-
-extern const Vec boss7_derolle_c_death_effect_point = { 0.0f, 0.0f, -520.0f };
-
-extern const Angle3 boss7_derolle_c_zero_angles = { 0, 0, 0 };
-
 Vec boss7_derolle_c_model_scale = { 2.5f, 2.5f, 2.5f };
 
 Vec boss7_derolle_c_part_transform_template[4] = {
@@ -666,49 +604,51 @@ FloorResourceCallbacks boss7_derolle_c_load_callbacks[6] = {
     { TBoss7BreakParts_Mask::load_static_resource, TBoss7BreakParts_Mask::destroy_instance },
     { TBoss7Crawfish::load_static_resource, TBoss7Crawfish::destroy_instance },
     { TBoss7TentacleNeedle::load_static_resource, TBoss7TentacleNeedle::destroy_instance },
-    { load_static_resource, TBoss7LaserImpact::destroy_instance },
+    { TBoss7LaserImpact::load_static_resource, TBoss7LaserImpact::destroy_instance },
 };
 
 EnemyMoveParams boss7_derolle_c_movement = { 225.0f, 0.0f, 0x600, { 0, 0, 0, 0 } };
 
 const char *bm_boss7_de_rol_le_c_model_names[7] = {
-    boss7_de_rol_le_c_model_name_boss2_b_derorure_body_nj,
-    boss7_de_rol_le_c_model_name_boss2_b_derorure_tentacle_nj,
-    boss7_de_rol_le_c_model_name_boss2_b_helm_break_nj,
-    boss7_de_rol_le_c_model_name_boss2_b_shell_break_nj,
-    boss7_de_rol_le_c_model_name_ikada_h_hahen_gj,
-    boss7_de_rol_le_c_model_name_hige_at01_tentacle_nj,
+    "boss2_b_derorure_body.nj",
+    "boss2_b_derorure_tentacle.nj",
+    "boss2_b_helm_break.nj",
+    "boss2_b_shell_break.nj",
+    "ikada_h_hahen.gj",
+    "hige_at01_tentacle.nj",
     NULL,
 };
 
 const char *bm_boss7_de_rol_le_c_motion_names[22] = {
-    boss7_de_rol_le_c_motion_name_beam02_boss2_b_body_njm,
-    boss7_de_rol_le_c_motion_name_beamwait_boss2_b_body_njm,
-    boss7_de_rol_le_c_motion_name_beam_a_boss2_b_body_njm,
-    boss7_de_rol_le_c_motion_name_beam_b_boss2_b_body_njm,
-    boss7_de_rol_le_c_motion_name_beam_c_boss2_b_body_njm,
-    boss7_de_rol_le_c_motion_name_bite_lloop_boss2_b_body_njm,
-    boss7_de_rol_le_c_motion_name_bite_rloop_boss2_b_body_njm,
-    boss7_de_rol_le_c_motion_name_ed_boss2_b_derorure_body_njm,
-    boss7_de_rol_le_c_motion_name_op_boss2_b_derorure_body_njm,
-    boss7_de_rol_le_c_motion_name_fd02_boss2_b_body_njm,
-    boss7_de_rol_le_c_motion_name_fjump_boss2_b_body_njm,
-    boss7_de_rol_le_c_motion_name_forward_boss2_b_body_njm,
-    boss7_de_rol_le_c_motion_name_lrjump_boss2_b_body_njm,
-    boss7_de_rol_le_c_motion_name_l_bite_boss2_b_body_njm,
-    boss7_de_rol_le_c_motion_name_rljump_boss2_b_body_njm,
-    boss7_de_rol_le_c_motion_name_r_bite_boss2_b_body_njm,
-    boss7_de_rol_le_c_motion_name_scatter_boss2_b_body_njm,
-    boss7_de_rol_le_c_motion_name_tloop_boss2_b_tentacle_njm,
-    boss7_de_rol_le_c_motion_name_hige_down_hige_down_tentacle_njm,
-    boss7_de_rol_le_c_motion_name_hige_up_hige_up_tentacle_njm,
-    boss7_de_rol_le_c_motion_name_hige_wait_hige_wait_tentacle_njm,
-    NULL,
+    "beam02_boss2_b_body.njm",          "beamwait_boss2_b_body.njm",
+    "beam_a_boss2_b_body.njm",          "beam_b_boss2_b_body.njm",
+    "beam_c_boss2_b_body.njm",          "bite_lloop_boss2_b_body.njm",
+    "bite_rloop_boss2_b_body.njm",      "ed_boss2_b_derorure_body.njm",
+    "op_boss2_b_derorure_body.njm",     "fd02_boss2_b_body.njm",
+    "fjump_boss2_b_body.njm",           "forward_boss2_b_body.njm",
+    "lrjump_boss2_b_body.njm",          "l_bite_boss2_b_body.njm",
+    "rljump_boss2_b_body.njm",          "r_bite_boss2_b_body.njm",
+    "scatter_boss2_b_body.njm",         "tloop_boss2_b_tentacle.njm",
+    "hige_down_hige_down_tentacle.njm", "hige_up_hige_up_tentacle.njm",
+    "hige_wait_hige_wait_tentacle.njm", NULL,
 };
 
 BmlResourceDescriptor bm_boss7_de_rol_le_c_resource_descriptor = {
-    bm_boss7_de_rol_le_c_bml_filename, bm_boss7_de_rol_le_c_model_names, bm_boss7_de_rol_le_c_motion_names, 6, 21,
+    "bm_boss7_de_rol_le_c.bml", bm_boss7_de_rol_le_c_model_names, bm_boss7_de_rol_le_c_motion_names, 6, 21,
 };
+
+const char *TBoss7DeRolLeC::class_name = "TBoss7DeRolLeC";
+
+extern const Vec boss7_derolle_c_joint_start_position = { 10000.0f, 10000.0f, 10000.0f };
+
+// Where handle_intro_camera_state spawns effect 527 at frames 85 (far) and 98 (near).
+extern const Vec boss7_derolle_c_intro_effect_far_point = { 0.0f, 0.0f, -600.0f };
+
+extern const Vec boss7_derolle_c_intro_effect_near_point = { 0.0f, 0.0f, -275.0f };
+
+extern const Vec boss7_derolle_c_death_effect_point = { 0.0f, 0.0f, -520.0f };
+
+extern const Angle3 boss7_derolle_c_zero_angles = { 0, 0, 0 };
 
 TObjMotionAction de_rol_le_c_action_table[TBoss7DeRolLeC::MOTION_COUNT] = {
     { MOTION_MODE_ONCE, 0, 8, 0.7f, ACTION_NO_BLEND_IN | ACTION_NO_BLEND_OUT },
@@ -733,14 +673,6 @@ TObjMotionAction de_rol_le_c_action_table[TBoss7DeRolLeC::MOTION_COUNT] = {
 s32 particle_pos_index_table[3] = { 0, 5, 9 };
 
 f32 boss7_derolle_c_particle_limits[3] = { 32.0f, 30.0f, 30.0f };
-
-extern "C" {
-
-static inline void add_crawfish_slot_base(CrawfishSlotOffset &offset) {
-    offset.value += 11;
-    offset.value = (s16)offset.value;
-}
-}
 
 NJS_OBJECT boss7_derolle_light_pool[11];
 
@@ -850,7 +782,7 @@ TBoss7DeRolLeC::TBoss7DeRolLeC(TObject *parent, EnemyPlacement *set_data) : TObj
     model = get_bml_model(boss7_derolle_c_bml_resource, 0);
     texlist = get_bml_texlist(boss7_derolle_c_bml_resource, 0);
     save_joint_polygons();
-    copy_collision_body(&collision_body, &boss7_derolle_c_collision_body);
+    collision_body = boss7_derolle_c_collision_body;
     set_collision_body(&collision_body);
     transform_part_positions();
     motion_flags = 0;
@@ -1203,7 +1135,7 @@ void TBoss7DeRolLeC::set_state_and_send(s32 state) {
     if (((state - MODE_TENTACLE_ATTACK_AT_0) <= 1U) || ((state - MODE_TENTACLE_VOLLEY_AT_0) <= 1U) ||
         (state == MODE_TENTACLE_NEEDLE_BARRAGE) || (state == MODE_LASER_ATTACK)) {
         pa.init();
-        pa.header.client_id = this->entity_id;
+        pa.entity_id = this->entity_id;
         pa.what = state;
         pa.action_index = this->action_index;
         pa.target_client_id = this->target_id;
@@ -1211,7 +1143,7 @@ void TBoss7DeRolLeC::set_state_and_send(s32 state) {
         return;
     }
     pb.init();
-    pb.header.client_id = this->entity_id;
+    pb.entity_id = this->entity_id;
     pb.what = state;
     pb.action_index = this->action_index;
     pb.send();
@@ -1452,7 +1384,7 @@ void TBoss7DeRolLeC::pick_random_target() {
     TObjPlayer *p;
     s32 idx;
     s32 i;
-    n = TLobby::get_registered_player_count();
+    n = get_registered_player_count();
     if (n == 0) {
         enemy_clear_target();
         return;
@@ -1529,7 +1461,7 @@ void handle_6xA9_barba_ray_boss_actions(game_subcommand *subcommand) {
     G_BarbaRayBossActions_6xA9 *cmd = static_cast<G_BarbaRayBossActions_6xA9 *>(subcommand);
     TBoss7DeRolLeC *boss;
     cmd->bswap();
-    boss = (TBoss7DeRolLeC *)get_enemy_entity(cmd->header.client_id);
+    boss = (TBoss7DeRolLeC *)get_enemy_entity(cmd->entity_id);
     if (boss != NULL) {
         boss->init_from_param(cmd);
     }
@@ -1539,7 +1471,7 @@ void handle_6xAA_barba_ray_boss_actions(game_subcommand *subcommand) {
     G_BarbaRayBossActions_6xAA *cmd = static_cast<G_BarbaRayBossActions_6xAA *>(subcommand);
     TBoss7DeRolLeC *boss;
     cmd->bswap();
-    boss = (TBoss7DeRolLeC *)get_enemy_entity(cmd->header.client_id);
+    boss = (TBoss7DeRolLeC *)get_enemy_entity(cmd->entity_id);
     if (boss != NULL) {
         boss->set_params(cmd);
     }
@@ -3019,7 +2951,7 @@ void TBoss7DeRolLeC::handle_tentacle_attack_state(u32 event, s32 position_index)
                     v.x = r * sin_table_lookup(ang);
                     v.y = -1.85f;
                     v.z = r * cos_table_lookup(ang);
-                    TObjBoss2Tunnel::adjust_to_ground(&v, &v);
+                    adjust_to_ground(&v, &v);
                 }
                 tentacles[state_ints[1]]->start_attack_at_position(&v, state_ints[3]);
                 state_ints[1]++;
@@ -3760,7 +3692,7 @@ void TBoss7DeRolLeC::handle_tentacle_volley_state(u32 event, s32 position_index)
                         v.x = scale * sin_table_lookup(r);
                         v.y = -1.85f;
                         v.z = scale * cos_table_lookup(r);
-                        TObjBoss2Tunnel::adjust_to_ground(&v, &v);
+                        adjust_to_ground(&v, &v);
                     }
                     for (j = 0; j != ARRAY_COUNT(tentacles); j++) {
                         tentacles[j]->start_attack_at_position(&v, state_ints[3]);
@@ -3977,7 +3909,7 @@ void TBoss7DeRolLeC::render() {
         saved_model_render_flags = model_render_flags;
         saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
         saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
-        copy_argb(&saved_model_draw_color, &model_material_color);
+        saved_model_draw_color = model_material_color;
         enable_model_depth_write();
         begin_effect_render();
         push_matrix();
@@ -3992,7 +3924,7 @@ void TBoss7DeRolLeC::render() {
         }
         pop_matrix();
         end_effect_render();
-        copy_argb(&model_material_color, &saved_model_draw_color);
+        model_material_color = saved_model_draw_color;
         chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
         chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
         model_render_flags = saved_model_render_flags;
@@ -4054,26 +3986,20 @@ void TBoss7DeRolLeC::save_joint_polygons() {
     }
 }
 
-#pragma push
-#pragma opt_propagation off
-#pragma opt_lifetimes off
-
 void TBoss7DeRolLeC::spawn_crawfish_child(s16 slot, const Vec *position, Angle3 *angle, s32 flags) {
     EnemyPlacement set;
     u16 id;
     TObject *child;
     if (crawfish_parent != NULL && slot > 0) {
         u16 base_id = this->get_entity_id();
-        CrawfishSlotOffset offset;
-        offset.value = slot;
-        add_crawfish_slot_base(offset);
-        id = offset.value + base_id;
+        slot += 11;
+        id = slot + base_id;
         for (child = crawfish_parent->m_down; child != NULL; child = child->m_next) {
             if (id == ((TObjBase *)child)->get_entity_id()) {
                 return;
             }
         }
-        set.enemy_index = set_index + offset.value;
+        set.enemy_index = set_index + slot;
         set.child_count = 1;
         set.floor = 0;
         set.id = id;
@@ -4097,8 +4023,6 @@ void TBoss7DeRolLeC::spawn_crawfish_child(s16 slot, const Vec *position, Angle3 
         new TBoss7Crawfish(crawfish_parent, &set);
     }
 }
-
-#pragma pop
 
 s16 TBoss7DeRolLeC::find_free_crawfish_slot() {
     u8 used[36];
@@ -4213,8 +4137,4 @@ void TBoss7DeRolLeC::update_attached_orientation() {
         aimed_emitter->set_position(&emitter_points[0]);
         aimed_emitter->set_direction(&ang);
     }
-}
-
-f32 get_zero_scale(void) {
-    return 0.0f;
 }

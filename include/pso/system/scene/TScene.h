@@ -16,8 +16,6 @@ struct TextureUvAnimation {
     u16 id;
     u16 texture;
     f32 u, v, du, dv;
-
-    void copy_from(TextureUvAnimation *src);
 };
 
 // One entry of the material info file: the indirect-texture effect of a material id.
@@ -170,10 +168,33 @@ SceneMaterialSection *find_scene_room_by_id(s32 id);
 extern s32 scene_resource_index;
 extern s32 ult_map_flag;
 extern s32 current_lobby_id;
+
+inline int get_current_lobby_id(void) {
+    return current_lobby_id;
+}
+
 extern s32 area_total;
+
+inline int get_area_total(void) {
+    return area_total;
+}
+
 extern s8 floor_scene_ready_flag;
 extern s32 reflection_pass_active;
 extern f32 visibility_radius_margin;
+
+inline void TScene::end_reflection_pass() {
+    reflection_pass_active = 0;
+}
+
+inline void TScene::set_visibility_radius_margin(f32 margin) {
+    visibility_radius_margin = margin;
+}
+
+inline void TScene::begin_reflection_pass() {
+    reflection_pass_active = 1;
+}
+
 // The floor the scene last loaded (TScene stores it; TObjAction::get_current_floor returns it).
 extern s32 current_floor_index;
 
@@ -188,5 +209,17 @@ NJS_OBJECT *resolve_indirect_node_record(void *, SceneMaterialStatic *record);
 NJS_OBJECT *resolve_indirect_object_record(void *, SceneMaterialAnimated *record);
 
 s32 player_auxiliary_surfaces_enabled();
+
+inline void TScene::reset_counter() {
+    floor_scene_ready_flag = 0;
+}
+
+inline void TScene::set_ready() {
+    floor_scene_ready_flag = 1;
+}
+
+inline s32 get_current_floor(void) {
+    return current_floor_index;
+}
 
 #endif

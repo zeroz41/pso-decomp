@@ -1,5 +1,4 @@
 #include "pso/player/TPlyCharData.h"
-#define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/system/CharacterSaveRecordLookup.h"
 #include "pso/ui/frontend/TAdChrSelPlyPlateGC.h"
 #include "types.h"
@@ -35,8 +34,8 @@ s32 TAdPlyStatusGC::window_offset_index;
 u32 ply_status_index;
 s32 TAdPlyStatusGC::is_shown;
 
-// Status window size handed to TAdEnterSerialAccessGC::create_callback.
-static const NJS_POINT2 ply_status_window_position = { 199.0f, 112.0f };
+// Status window size handed to TWindowCallBack::create.
+static const NJS_POINT2 ply_status_window_size = { 199.0f, 112.0f };
 // Status window position per TAdPlyStatusGC::window_offset_index.
 static const NJS_POINT2 ply_status_window_offset_table[3] = {
     { 426.0f, 250.0f },
@@ -146,7 +145,7 @@ void TAdPlyStatusGC::update_shown() {
             guide_button->setup_button(&buttons[0]);
         }
         port = get_status_window_port();
-        if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[port], BUTTON_X)) {
+        if (test_pressed_buttons_with_cstick(&controller_physical_port_bank.controllers[port], BUTTON_X)) {
             state = STATE_HIDDEN;
         }
     }
@@ -167,7 +166,7 @@ void TAdPlyStatusGC::update_hidden() {
             guide_button->setup_button(&buttons[1]);
         }
         port = get_status_window_port();
-        if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[port], BUTTON_X)) {
+        if (test_pressed_buttons_with_cstick(&controller_physical_port_bank.controllers[port], BUTTON_X)) {
             state = STATE_SHOWN;
         }
     }
@@ -189,8 +188,7 @@ void TAdPlyStatusGC::set_load_state(s32 load_result) {
 }
 
 TWindowBase *TAdPlyStatusGC::create_status_window(const NJS_POINT2 *position) {
-    TWindowBase *status_window =
-        TAdEnterSerialAccessGC::create_callback(position, &ply_status_window_position, draw_status_window);
+    TWindowBase *status_window = TWindowCallBack::create(position, &ply_status_window_size, draw_status_window);
     status_window->set_depth(60000.0f);
     return status_window;
 }
@@ -263,15 +261,11 @@ void TAdPlyStatusGC::format_status_strings(char (*text)[16]) {
 
 void TAdPlyStatusGC::draw_status_window(TWindowCallBack *window, WindowDrawContext *draw_context) {
     char text[3][16];
-    StatusPortraitQuad quad;
-    NJS_POINT2 labels[3];
-    NJS_POINT2 values[3];
-    s32 i;
 
     window->draw_window_frame(draw_context);
     if (ply_status_preview != NULL && ply_status_preview->is_unloaded() && is_shown != 0 &&
         ply_status_preview->get_status_sub()->textures->texture != NULL) {
-        quad = ply_status_portrait_quad;
+        StatusPortraitQuad quad = ply_status_portrait_quad;
         quad.values[0] = ply_status_portrait_quad.values[0] + ply_status_window_offset_table[window_offset_index].x;
         quad.values[2] = ply_status_portrait_quad.values[2] + ply_status_window_offset_table[window_offset_index].x;
         quad.values[1] = ply_status_portrait_quad.values[1] + ply_status_window_offset_table[window_offset_index].y;
@@ -282,6 +276,9 @@ void TAdPlyStatusGC::draw_status_window(TWindowCallBack *window, WindowDrawConte
         draw_textured_quad_at_depth(&quad.values[0], 0.8f);
         end_screen_draw();
     }
+    NJS_POINT2 labels[3];
+    NJS_POINT2 values[3];
+    s32 i;
     format_status_strings(text);
     set_text_draw_params(draw_context, 1, 1, 0.8f, 100000.0f);
     for (i = 0; i < ARRAY_COUNT(ply_status_window_points_first); i++) {

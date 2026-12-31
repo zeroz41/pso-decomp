@@ -34,45 +34,30 @@
 #include <stdlib.h>
 #include <ginja/TextureState.h>
 #include "AngleUnits.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 BmlResource *fish_area_bml_resource;
 fish_area_id fish_area;
 
-extern const char fish_model_name_lobby_suisou_sakana01_yellow_gj[] = "lobby_suisou_sakana01_yellow.gj";
-extern const char fish_model_name_lobby_suisou_sakana02_red_gj[] = "lobby_suisou_sakana02_red.gj";
-extern const char fish_model_name_lobby_suisou_sakana03_bule_gj[] = "lobby_suisou_sakana03_bule.gj";
-extern const char fish_motion_name_lobby_suisou_sakana01_yellow_njm[] = "lobby_suisou_sakana01_yellow.njm";
-extern const char fish_motion_name_lobby_suisou_sakana02_red_njm[] = "lobby_suisou_sakana02_red.njm";
-extern const char fish_motion_name_lobby_suisou_sakana03_bule_njm[] = "lobby_suisou_sakana03_bule.njm";
-extern const char bm_sakana_obj_lobby_bml_filename[] = "bm_sakana_obj_lobby.bml";
-extern const char fish_model_name_sakana_jungle21_gj[] = "sakana_jungle21.gj";
-extern const char fish_model_name_sakana_jungle22_gj[] = "sakana_jungle22.gj";
-extern const char fish_model_name_sakana_jungle23_gj[] = "sakana_jungle23.gj";
-extern const char fish_motion_name_sakana_jungle21_njm[] = "sakana_jungle21.njm";
-extern const char fish_motion_name_sakana_jungle22_njm[] = "sakana_jungle22.njm";
-extern const char fish_motion_name_sakana_jungle23_njm[] = "sakana_jungle23.njm";
-extern const char bm_sakana_obj_jungle2_bml_filename[] = "bm_sakana_obj_jungle2.bml";
-extern const char fish_model_name_sakana_jungle51_gj[] = "sakana_jungle51.gj";
-extern const char fish_model_name_sakana_jungle52_gj[] = "sakana_jungle52.gj";
-extern const char fish_model_name_sakana_jungle53_gj[] = "sakana_jungle53.gj";
-extern const char fish_motion_name_sakana_jungle51_njm[] = "sakana_jungle51.njm";
-extern const char fish_motion_name_sakana_jungle52_njm[] = "sakana_jungle52.njm";
-extern const char fish_motion_name_sakana_jungle53_njm[] = "sakana_jungle53.njm";
-extern const char bm_sakana_obj_jungle5_bml_filename[] = "bm_sakana_obj_jungle5.bml";
-extern const char fish_model_name_sakana01_obj1_gj[] = "sakana01_obj1.gj";
-extern const char fish_model_name_sakana02_obj1_gj[] = "sakana02_obj1.gj";
-extern const char fish_model_name_sakana03_obj1_gj[] = "sakana03_obj1.gj";
-extern const char fish_motion_name_sakana01_obj1_njm[] = "sakana01_obj1.njm";
-extern const char fish_motion_name_sakana02_obj1_njm[] = "sakana02_obj1.njm";
-extern const char fish_motion_name_sakana03_obj1_njm[] = "sakana03_obj1.njm";
-extern const char bm_sakana_obj_seabed1_bml_filename[] = "bm_sakana_obj_seabed1.bml";
-extern const char fish_model_name_sakana04_obj1_gj[] = "sakana04_obj1.gj";
-extern const char fish_model_name_sakana05_obj1_gj[] = "sakana05_obj1.gj";
-extern const char fish_model_name_sakana06_obj1_gj[] = "sakana06_obj1.gj";
-extern const char fish_motion_name_sakana04_obj1_njm[] = "sakana04_obj1.njm";
-extern const char fish_motion_name_sakana05_obj1_njm[] = "sakana05_obj1.njm";
-extern const char fish_motion_name_sakana06_obj1_njm[] = "sakana06_obj1.njm";
-extern const char bm_sakana_obj_seabed2_bml_filename[] = "bm_sakana_obj_seabed2.bml";
+// clang-format off
+TObjFishAreaResource fish_resource_name_table[FISH_AREA_COUNT] = {
+    { { "lobby_suisou_sakana01_yellow.gj", "lobby_suisou_sakana02_red.gj", "lobby_suisou_sakana03_bule.gj", NULL },
+      { "lobby_suisou_sakana01_yellow.njm", "lobby_suisou_sakana02_red.njm", "lobby_suisou_sakana03_bule.njm", NULL },
+      { "bm_sakana_obj_lobby.bml", fish_resource_name_table[FISH_AREA_LOBBY].models, fish_resource_name_table[FISH_AREA_LOBBY].motions, 3, 3 } },
+    { { "sakana_jungle21.gj", "sakana_jungle22.gj", "sakana_jungle23.gj", NULL },
+      { "sakana_jungle21.njm", "sakana_jungle22.njm", "sakana_jungle23.njm", NULL },
+      { "bm_sakana_obj_jungle2.bml", fish_resource_name_table[FISH_AREA_JUNGLE2].models, fish_resource_name_table[FISH_AREA_JUNGLE2].motions, 3, 3 } },
+    { { "sakana_jungle51.gj", "sakana_jungle52.gj", "sakana_jungle53.gj", NULL },
+      { "sakana_jungle51.njm", "sakana_jungle52.njm", "sakana_jungle53.njm", NULL },
+      { "bm_sakana_obj_jungle5.bml", fish_resource_name_table[FISH_AREA_JUNGLE5].models, fish_resource_name_table[FISH_AREA_JUNGLE5].motions, 3, 3 } },
+    { { "sakana01_obj1.gj", "sakana02_obj1.gj", "sakana03_obj1.gj", NULL },
+      { "sakana01_obj1.njm", "sakana02_obj1.njm", "sakana03_obj1.njm", NULL },
+      { "bm_sakana_obj_seabed1.bml", fish_resource_name_table[FISH_AREA_SEABED1].models, fish_resource_name_table[FISH_AREA_SEABED1].motions, 3, 3 } },
+    { { "sakana04_obj1.gj", "sakana05_obj1.gj", "sakana06_obj1.gj", NULL },
+      { "sakana04_obj1.njm", "sakana05_obj1.njm", "sakana06_obj1.njm", NULL },
+      { "bm_sakana_obj_seabed2.bml", fish_resource_name_table[FISH_AREA_SEABED2].models, fish_resource_name_table[FISH_AREA_SEABED2].motions, 3, 3 } },
+};
+// clang-format on
 
 // Per fish area and fish kind: animation frame step, then the motion's frame count.
 extern const f32 fish_frame_step_table[FISH_AREA_COUNT][3] = {
@@ -83,29 +68,8 @@ extern const f32 fish_frame_count_table[FISH_AREA_COUNT][3] = { { 30.0f, 30.0f, 
                                                                 { 5.0f, 5.0f, 5.0f },
                                                                 { 30.0f, 30.0f, 30.0f },
                                                                 { 30.0f, 30.0f, 30.0f } };
-extern const char fish_class_name_string[] = "TObjFish";
 
-const char *fish_class_name = fish_class_name_string;
-
-// clang-format off
-TObjFishAreaResource fish_resource_name_table[FISH_AREA_COUNT] = {
-    { { fish_model_name_lobby_suisou_sakana01_yellow_gj, fish_model_name_lobby_suisou_sakana02_red_gj, fish_model_name_lobby_suisou_sakana03_bule_gj, NULL },
-      { fish_motion_name_lobby_suisou_sakana01_yellow_njm, fish_motion_name_lobby_suisou_sakana02_red_njm, fish_motion_name_lobby_suisou_sakana03_bule_njm, NULL },
-      { bm_sakana_obj_lobby_bml_filename, fish_resource_name_table[FISH_AREA_LOBBY].models, fish_resource_name_table[FISH_AREA_LOBBY].motions, 3, 3 } },
-    { { fish_model_name_sakana_jungle21_gj, fish_model_name_sakana_jungle22_gj, fish_model_name_sakana_jungle23_gj, NULL },
-      { fish_motion_name_sakana_jungle21_njm, fish_motion_name_sakana_jungle22_njm, fish_motion_name_sakana_jungle23_njm, NULL },
-      { bm_sakana_obj_jungle2_bml_filename, fish_resource_name_table[FISH_AREA_JUNGLE2].models, fish_resource_name_table[FISH_AREA_JUNGLE2].motions, 3, 3 } },
-    { { fish_model_name_sakana_jungle51_gj, fish_model_name_sakana_jungle52_gj, fish_model_name_sakana_jungle53_gj, NULL },
-      { fish_motion_name_sakana_jungle51_njm, fish_motion_name_sakana_jungle52_njm, fish_motion_name_sakana_jungle53_njm, NULL },
-      { bm_sakana_obj_jungle5_bml_filename, fish_resource_name_table[FISH_AREA_JUNGLE5].models, fish_resource_name_table[FISH_AREA_JUNGLE5].motions, 3, 3 } },
-    { { fish_model_name_sakana01_obj1_gj, fish_model_name_sakana02_obj1_gj, fish_model_name_sakana03_obj1_gj, NULL },
-      { fish_motion_name_sakana01_obj1_njm, fish_motion_name_sakana02_obj1_njm, fish_motion_name_sakana03_obj1_njm, NULL },
-      { bm_sakana_obj_seabed1_bml_filename, fish_resource_name_table[FISH_AREA_SEABED1].models, fish_resource_name_table[FISH_AREA_SEABED1].motions, 3, 3 } },
-    { { fish_model_name_sakana04_obj1_gj, fish_model_name_sakana05_obj1_gj, fish_model_name_sakana06_obj1_gj, NULL },
-      { fish_motion_name_sakana04_obj1_njm, fish_motion_name_sakana05_obj1_njm, fish_motion_name_sakana06_obj1_njm, NULL },
-      { bm_sakana_obj_seabed2_bml_filename, fish_resource_name_table[FISH_AREA_SEABED2].models, fish_resource_name_table[FISH_AREA_SEABED2].motions, 3, 3 } },
-};
-// clang-format on
+const char *fish_class_name = "TObjFish";
 
 void TObjFish::load_area_resource() {
     // Use one base for every descriptor, as in the original loader.
@@ -293,7 +257,7 @@ void TObjFish::run_task() {
         }
         if ((k & 7) == 0 && f->timer == 0) {
             TObjColli *pl;
-            TLobby::get_registered_player_count();
+            get_registered_player_count();
             pl = find_entity_by_id(local_client_id);
             best = 900.0f;
             if (pl != NULL) {

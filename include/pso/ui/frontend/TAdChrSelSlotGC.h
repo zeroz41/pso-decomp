@@ -3,14 +3,12 @@
 #include "types.h"
 #include "pso/system/task/TObject.h"
 #include <stddef.h>
+#include "pso/system/NinjaTypes.h"
 
 struct CharacterSlotQuad {
     f32 left, top, right, bottom, u0, v0, u1, v1;
 };
 
-struct CharacterSlotPosition {
-    f32 x, y;
-};
 struct NJS_TEXLIST;
 
 // The slot texture's file name and texture list, one entry per language.
@@ -31,7 +29,7 @@ public:
     virtual void render();
     s32 frame;
     CharacterSlotQuad quads[5];
-    CharacterSlotPosition positions[5];
+    NJS_POINT2 positions[5];
     u32 alpha[5];
     u32 colors[5];
     s32 visible[5];
@@ -40,11 +38,14 @@ public:
 public:
     void draw_slot_icons();
     void reset_all_slots();
-    void init_slot_entry(s32 slot, const CharacterSlotPosition *position);
-    void init_slot(s32 slot, const CharacterSlotPosition *position);
-    void hide_slot_entry(s32 i);  // hides slot entry i (visible[i + 2])
-    void hide_slot(s32 i);        // hides slot i (visible[i])
-    void set_select_index(s32 v); // stores enabled
+    void init_slot_entry(s32 slot, const NJS_POINT2 *position);
+    void init_slot(s32 slot, const NJS_POINT2 *position);
+    void hide_slot_entry(s32 i); // hides slot entry i (visible[i + 2])
+    void hide_slot(s32 i);       // hides slot i (visible[i])
+
+    void set_select_index(s32 v) {
+        enabled = v;
+    }
 };
 
 LAYOUT_ASSERT(SlotQuadsOffset, offsetof(TAdChrSelSlotGC, quads) == 0x20);

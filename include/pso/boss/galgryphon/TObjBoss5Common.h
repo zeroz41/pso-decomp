@@ -13,6 +13,7 @@ public:
     static BmlResource *model_archive;
     static NJS_TEXLIST *texture_list;
     static void load_resources();
+    static void free_resources();
 };
 
 #endif

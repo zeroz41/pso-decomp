@@ -29,8 +29,7 @@ enum volopt_boss_action {
 
 // The 6x15 Vol Opt boss action message: action selects what the part with the
 // matching id does (see handle_6x15_vol_opt_boss_actions).
-struct TBoss3VoloptActionPacket : game_subcommand {
-    G_EntityIDHeader header;
+struct TBoss3VoloptActionPacket : G_EntityIDHeader {
     s16 action;
     u16 target_id;
     s16 param;
@@ -42,8 +41,7 @@ struct TBoss3VoloptActionPacket : game_subcommand {
 };
 
 // The 6x16 message: the shuffled P01 order and how many of them to make primary.
-struct TBoss3VoloptTargetsPacket : game_subcommand {
-    G_EntityIDHeader header;
+struct TBoss3VoloptTargetsPacket : G_EntityIDHeader {
     s8 order[VOLOPT_WALL_COUNT];
     s16 count;
 
@@ -53,8 +51,7 @@ struct TBoss3VoloptTargetsPacket : game_subcommand {
 };
 
 // The 6x84 message: the 6x16 targets plus the technique the primary P01s cast.
-struct TBoss3VoloptAttackPacket : game_subcommand {
-    G_EntityIDHeader header;
+struct TBoss3VoloptAttackPacket : G_EntityIDHeader {
     s8 order[VOLOPT_WALL_COUNT];
     s16 count;
     s16 tech;
@@ -66,8 +63,7 @@ struct TBoss3VoloptAttackPacket : game_subcommand {
 };
 
 // The 6x17 message: moves the entity id to pos facing rotation_y.
-struct TBoss3VoloptPositionPacket : game_subcommand {
-    G_EntityIDHeader header;
+struct TBoss3VoloptPositionPacket : G_EntityIDHeader {
     Vec pos;
     s32 rotation_y;
 

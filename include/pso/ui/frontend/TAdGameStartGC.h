@@ -4,8 +4,11 @@
 #include "types.h"
 #include "pso/system/task/TObject.h"
 #include "pso/ui/frontend/TAdGameStartSubGC.h"
+#include "pso/network/protocol/protocol_types.h"
+#include "pso/network/protocol/subcmd_6x.h"
+#include "pso/network/TGameProtocol.h"
+#include "pso/system/byteswap.h"
 
-struct G_SetEndingHexLineParam_6x92;
 class TAdGameStartShadowGC;
 class TAdGameStartBackGC;
 class TAdGameStartLineGC;
@@ -25,9 +28,21 @@ public:
     void create_effects();
     s32 is_active();
 
-    static void bswap_6x92(G_SetEndingHexLineParam_6x92 *cmd);
-    static void send_6x92(G_SetEndingHexLineParam_6x92 *cmd);
-    static void init_6x92(G_SetEndingHexLineParam_6x92 *p);
+    static void bswap_6x92(G_SetEndingHexLineParam_6x92 *cmd) {
+        cmd->bswap_header();
+        bswap_32(&cmd->client_id);
+        bswap_32((u32 *)&cmd->value);
+    }
+
+    static void send_6x92(G_SetEndingHexLineParam_6x92 *cmd) {
+        bswap_6x92(cmd);
+        send_subcommand(cmd);
+    }
+
+    static void init_6x92(G_SetEndingHexLineParam_6x92 *p) {
+        p->subcommand = SUBCMD_6x92_SET_ENDING_HEX_LINE_PARAM;
+        p->size = 3;
+    }
 
     GameStartLetterLayout m_letters[8];
     s32 m_frame;

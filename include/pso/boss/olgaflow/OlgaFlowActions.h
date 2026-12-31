@@ -44,8 +44,7 @@ struct Boss6Type2FlowAction {
 // 6xA4: Olga Flow's first form action. Sent by TBoss6Type1::send_6xA4_action and
 // send_flow_action_if_idle; received by handle_6xA4_olga_flow_boss_actions. The header holds the
 // boss's entity id; initialize sets the header size to 5 words.
-struct OlgaFlowActionMsg : game_subcommand {
-    G_ClientIDHeader header;
+struct OlgaFlowActionMsg : G_ClientIDHeader {
     Boss6FlowAction flow;
     s8 is_upside_down;
     s8 target_mode;
@@ -60,8 +59,7 @@ struct OlgaFlowActionMsg : game_subcommand {
 // 6xA5: Olga Flow's second form action. Sent by TBoss6Type2::send_action_packet and
 // send_action_packet_if_idle; received by handle_6xA5_olga_flow_boss_actions. initialize sets the
 // header size to 5 words.
-struct OlgaFlowType2ActionMsg : game_subcommand {
-    G_ClientIDHeader header;
+struct OlgaFlowType2ActionMsg : G_ClientIDHeader {
     Boss6Type2FlowAction flow;
     u8 random_factor;
     s8 next_motion;
@@ -87,8 +85,7 @@ LAYOUT_ASSERT(OlgaFlowType2ActionMsg_sync_offset, offsetof(OlgaFlowType2ActionMs
 
 // 6xA3: Olga Flow's plot phase and spawn variant. Sent by TBoss6PlotFalz::send_6xA3_action;
 // received by handle_6xA3_olga_flow_boss_actions. initialize sets the header size to 5 words.
-struct OlgaFlowPlotActionMsg : game_subcommand {
-    G_ClientIDHeader header;
+struct OlgaFlowPlotActionMsg : G_ClientIDHeader {
     s8 phase;
     s8 mode;
     u8 reserved_06[14];

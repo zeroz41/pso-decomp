@@ -3,6 +3,7 @@
 #include "pso/map/FloorArea.h"
 #include "pso/map/FloorResourceCallbacks.h"
 #include "pso/network/TLobby.h"
+#include "pso/system/scene/AreaResourceLoad.h"
 #include "pso/audio/SoundPlayback.h"
 #include "pso/object/base/TObjAction.h"
 #include "pso/audio/MusicControl.h"
@@ -12,7 +13,6 @@
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/object/ambient/TObjRainCtrl.h"
 #include "pso/map/FloorWaveEvents.h"
-#include "pso/boss/galgryphon/Boss5PillarCleanup.h"
 
 // Load and release hooks run by run_load_callback_table / call_funcs_reverse.
 FloorResourceCallbacks gryphon_area_scene_callbacks[1] = {
@@ -22,7 +22,7 @@ FloorResourceCallbacks gryphon_area_scene_callbacks[1] = {
 s32 init_gryphon_area(void) {
     LightEntry l;
     load_floor_sound_bank(get_current_floor_area());
-    if (TLobby::load_area_resources() != 0) {
+    if (load_area_resources() != 0) {
         return 0;
     }
     TParticleCtrl::init_heap(0x100000);
@@ -42,7 +42,7 @@ s32 init_gryphon_area(void) {
     l.color.g = 0.7f;
     l.color.b = 0.74f;
     init_map_lights(&l);
-    TLobby::create_tasks();
+    create_area_tasks();
     TObjRainCtrl::create();
     TObjBoss5Ctrl::create();
     play_area_music("gryphon.adx");
@@ -57,5 +57,5 @@ void cleanup_gryphon_area(void) {
     TParticleCtrl::free_heap();
     update_current_floor();
     unload_current_floor_resources();
-    TLobby::clear_session_buffers();
+    free_area_resources();
 }

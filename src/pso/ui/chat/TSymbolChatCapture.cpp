@@ -52,14 +52,14 @@ void TSymbolChatCapture::run_task() {
 void TSymbolChatCapture::capture_symbol_chat(u16 slot, SymbolChatPayload *chat) {
     if (entries != NULL) {
         s32 i = slot;
-        TLobby::copy_symbol_chat_entry(&entries[i], chat);
+        entries[i] = *chat;
         timers[i] = 120;
     }
 }
 
 void TSymbolChatCapture::get_recent_symbol_chat(u16 slot, SymbolChatPayload *buf) {
     if (entries != NULL) {
-        TLobby::copy_symbol_chat_entry(buf, &entries[slot]);
+        *buf = entries[slot];
         return;
     }
     buf->clear();

@@ -717,15 +717,6 @@ extern packet *server_packet;
 
 #include "pso/item/TItem.h"
 
-void TProtocol::recv_pso_regist_check(packet &pkt) {
-    packet_header tmp = pkt.pkt.header;
-    tmp.bswap();
-    m_regist_state = tmp.flags;
-    if (m_recv_handlers.handle_18_90_9A_recv_pso_regist_check != nullptr) {
-        m_recv_handlers.handle_18_90_9A_recv_pso_regist_check(tmp.flags);
-    }
-}
-
 void TProtocol::RcvPsoRegistConnect(packet &pkt) {
     TRecvPsoRegistConnect tmp = as(TRecvPsoRegistConnect &, pkt);
     tmp.bswap();
@@ -826,10 +817,14 @@ void TProtocol::SndRoomChange(int idx) {
     }
 }
 
-// The linker removed a function here that nothing calls; it used TRecvGenerateID::bswap, which is
-// why that bswap is generated at this point. Its name and the rest of its body are unknown.
-void bswap_generate_id_packet(TRecvGenerateID &pkt) {
-    pkt.bswap();
+// Nothing calls it and the linker removed it: only its packet's bswap is left, generated at this point. The Dreamcast
+// release names two senders between SndRoomChange and SndPsoDataLong2, SndRoomInfo and SndGenerateID; the packet type
+// makes it this one. Parameter and body are inferred.
+void TProtocol::SndGenerateID(TRecvGenerateID &packet) {
+    if (m_connected) {
+        packet.bswap();
+        send(&packet, sizeof(packet));
+    }
 }
 
 void TProtocol::SndPsoDataLong2(u32 flags, long_game_command &packet, size_t size) {
@@ -1291,16 +1286,6 @@ void TProtocol::RcvRoomInfo(packet &pkt) {
     }
 };
 
-LobbyListEntry &LobbyListEntry::operator=(const LobbyListEntry &other) {
-#ifdef __MWERKS__
-    __memcpy(&tag, &other.tag, sizeof(tag));
-#else
-    tag = other.tag;
-#endif
-    smth = other.smth;
-    return *this;
-}
-
 void TProtocol::RcvGenerateID(packet &pkt) {
     TRecvGenerateID tmp = as(TRecvGenerateID &, pkt);
     tmp.bswap();
@@ -1516,24 +1501,6 @@ void TProtocol::RcvTextList(packet &pkt) {
         m_recv_handlers.handle_1F_recv_text_list(m_entry_count, m_game_entries, tmp.pad_entries[0]);
     }
 };
-
-GameListEntry &GameListEntry::operator=(const GameListEntry &other) {
-#ifdef __MWERKS__
-    __memcpy(&tag, &other.tag, sizeof(tag));
-#else
-    tag = other.tag;
-#endif
-    difficulty_tag = other.difficulty_tag;
-    num_players = other.num_players;
-#ifdef __MWERKS__
-    __memcpy(name, other.name, sizeof(name));
-#else
-    memmove(name, other.name, sizeof(name));
-#endif
-    episode = other.episode;
-    flags = other.flags;
-    return *this;
-}
 
 void TProtocol::RcvGameList(packet &pkt) {
     typedef TMenuList<GameListEntry, 64, 1> game_list;

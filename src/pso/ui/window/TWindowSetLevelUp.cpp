@@ -1,4 +1,3 @@
-#define TOBJECT_OUT_OF_LINE_HELPERS
 #include "types.h"
 #include "pso/system/TextGroup.h"
 #include "pso/system/task/TObject.h"
@@ -12,10 +11,6 @@
 #include "pso/player/PlayerSlots.h"
 
 const char *TWindowSetLevelUp::class_name = "TWindowSetLevelUp";
-
-void TWindowShop::set_capacity(s32 capacity) {
-    this->capacity = capacity;
-}
 
 void PlayerLevelStats::copy_stat_block(const PlayerLevelStats *src) {
     __memcpy(this, src, sizeof(PlayerRequirementStats));

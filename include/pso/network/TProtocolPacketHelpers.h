@@ -49,11 +49,6 @@ inline void TSendClientConfig::bswap() {
     header.bswap();
 }
 
-inline TPlyClientConfig &TPlyClientConfig::operator=(const TPlyClientConfig &other) {
-    __memcpy(this, &other, sizeof(*this));
-    return *this;
-}
-
 inline void TSendDownloadHead::bswap() {
     header.bswap();
 }

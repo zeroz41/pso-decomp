@@ -11,7 +11,6 @@
 #include "pso/ui/window/TWindowSubComCard_CardSlots.h"
 #include "pso/ui/window/TextBuilder.h"
 #include "pso/ui/chat/SymbolChatCommand.h"
-#include "pso/ui/window/HelpWindowToggle.h"
 #include "pso/ui/window/TWindowMenu.h"
 #include "pso/ui/window/TWindowSubComCardList.h"
 #include "pso/ui/window/TWindowSubCustomEquip.h"
@@ -48,7 +47,7 @@ TWindowSubComCardList::TWindowSubComCardList(const NJS_POINT2 *position, GuildCa
     set_reveal_all_entries();
     set_selected_index(0);
     refresh_page();
-    set_flag70_bit10();
+    set_cursor_ignores_main_stick();
     set_scroll_target(223.0f, 184.0f);
 }
 
@@ -67,7 +66,7 @@ TWindowSubComCardList::TWindowSubComCardList(const NJS_POINT2 *position) : TWind
     set_reveal_all_entries();
     set_selected_index(0);
     refresh_page();
-    set_flag70_bit10();
+    set_cursor_ignores_main_stick();
     set_scroll_target(223.0f, 184.0f);
 }
 

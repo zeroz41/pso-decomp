@@ -22,7 +22,7 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/quest/QuestFlagCommand.h"
 
-s16 quest_floor_designations[20];
+s16 quest_floor_designations[FLOOR_COUNT];
 u8 *quest_dat_buffer;
 
 char *get_offline_quest_filename_buffer_b(void) {
@@ -37,7 +37,7 @@ u8 *TQuestListVM::get_quest_dat() {
     return quest_data_output_cursor;
 }
 
-void TLobby::init_id_tables() {
+void init_set_drop_ids() {
     s32 i;
     s32 n = 0;
     for (i = 0; i < SET_OBJECT_ROW_COUNT; i++) {
@@ -62,7 +62,7 @@ void open_session(const char *path) {
         if (quest != NULL) {
             read_disc_file(path, quest);
             populate_quest_floor_sets();
-            TLobby::init_id_tables();
+            init_set_drop_ids();
             floor_set_flags = 1;
             safe_free(quest_dat_buffer);
             quest_dat_buffer = NULL;
@@ -70,10 +70,10 @@ void open_session(const char *path) {
     }
 }
 
-void TLobby::update_and_reset(u8 *quest) {
+void reload_quest_floor_sets(u8 *quest) {
     quest_dat_buffer = quest;
     populate_quest_floor_sets();
-    init_id_tables();
+    init_set_drop_ids();
     floor_set_flags = 1;
     quest_dat_buffer = NULL;
 }
@@ -88,13 +88,13 @@ void setup_quest_list() {
         open_session(get_offline_quest_filename_buffer_b());
         break;
     case QUEST_SOURCE_ONLINE:
-        TLobby::update_and_reset(TQuestListOnline::get_quest_list_flag());
+        reload_quest_floor_sets(TQuestListOnline::get_quest_list_flag());
         break;
     case QUEST_SOURCE_MEMCARD_DOWNLOAD:
-        TLobby::update_and_reset(TQuestListVM::get_quest_dat());
+        reload_quest_floor_sets(TQuestListVM::get_quest_dat());
         break;
     case QUEST_SOURCE_ONLINE_CHALLENGE:
-        TLobby::rebuild_all(TQuestListOnline::get_quest_list_flag());
+        load_quest_floor_data(TQuestListOnline::get_quest_list_flag());
         break;
     case QUEST_SOURCE_OFFLINE_FILE_REFRESH:
         refresh_quest_list(get_offline_quest_filename_buffer_b());
@@ -108,7 +108,7 @@ void setup_quest_list() {
     sum_floor_enemy_counts();
 }
 
-s32 TLobby::handle_msg_type1(s32 floor) {
+s32 load_quest_object_sets(s32 floor) {
     s32 type;
     s32 next_offset;
     s32 record_floor;
@@ -142,7 +142,7 @@ s32 TLobby::handle_msg_type1(s32 floor) {
     return 0;
 }
 
-s32 TLobby::handle_msg_type2(s32 floor) {
+s32 load_quest_enemy_sets(s32 floor) {
     s32 type;
     s32 next_offset;
     s32 record_floor;
@@ -211,8 +211,8 @@ void populate_quest_floor_sets(void) {
     for (i = 0; i < FLOOR_COUNT; i++) {
         switch (quest_floor_designations[i]) {
         case QUEST_FLOOR_DESIGNATION_QUEST_DATA:
-            TLobby::handle_msg_type1(i);
-            TLobby::handle_msg_type2(i);
+            load_quest_object_sets(i);
+            load_quest_enemy_sets(i);
             load_quest_encounter_section(i);
             break;
         case QUEST_FLOOR_DESIGNATION_CURRENT_AREA_SETS:
@@ -233,8 +233,8 @@ void populate_quest_floor_sets(void) {
             break;
         }
     }
-    TLobby::init_sub_state();
-    TLobby::rebuild_entry();
+    clear_all_object_set_row_flags();
+    clear_all_enemy_set_row_flags();
     free_map_set_file();
 }
 
@@ -284,25 +284,25 @@ void set_quest_floor_designation_ex(s16 mode, s32 floor, s32 area, s32 layout, s
     }
 }
 
-void TLobby::rebuild_all(u8 *quest) {
+void load_quest_floor_data(u8 *quest) {
     quest_dat_buffer = quest;
-    handle_msg_type1_for_idle_slots();
-    init_sub_state();
+    load_quest_object_sets_of_quest_floors();
+    clear_all_object_set_row_flags();
     init_item_drop_rng();
     init_floor_encounter_sections();
-    free_boss4rock();
-    rebuild_entry();
-    init_id_tables();
+    free_challenge_event_shuffle();
+    clear_all_enemy_set_row_flags();
+    init_set_drop_ids();
     floor_set_flags = 1;
     quest_dat_buffer = NULL;
 }
 
-void TLobby::handle_msg_type1_for_idle_slots() {
+void load_quest_object_sets_of_quest_floors() {
     s32 i;
     for (i = 0; i < FLOOR_COUNT; i++) {
         switch (quest_floor_designations[i]) {
         case QUEST_FLOOR_DESIGNATION_QUEST_DATA:
-            handle_msg_type1(i);
+            load_quest_object_sets(i);
             break;
         case QUEST_FLOOR_DESIGNATION_CURRENT_AREA_SETS:
         case QUEST_FLOOR_DESIGNATION_DESIGNATED_AREA_SETS:
@@ -312,14 +312,14 @@ void TLobby::handle_msg_type1_for_idle_slots() {
     }
 }
 
-void TLobby::init_floor_encounter_sections() {
+void init_floor_encounter_sections() {
     s32 i;
     s32 ok;
     for (i = 0; i < FLOOR_COUNT; i++) {
         ok = 0;
         switch (quest_floor_designations[i]) {
         case QUEST_FLOOR_DESIGNATION_QUEST_DATA:
-            if (handle_msg_type2(i) != 0) {
+            if (load_quest_enemy_sets(i) != 0) {
                 ok = 1;
             }
             if (ok == 1) {
@@ -332,7 +332,7 @@ void TLobby::init_floor_encounter_sections() {
             break;
         }
         if (ok == 0) {
-            init_buffers(i, (QuestChunkHeader *)quest_dat_buffer);
+            init_challenge_enemy_set_buffers(i, (QuestChunkHeader *)quest_dat_buffer);
         }
     }
 }
@@ -366,7 +366,7 @@ void refresh_quest_list(const char *path) {
         quest = (u8 *)alloc(size);
         if (quest != NULL) {
             read_disc_file(path, quest);
-            TLobby::rebuild_all(quest);
+            load_quest_floor_data(quest);
             safe_free(quest);
         }
     }

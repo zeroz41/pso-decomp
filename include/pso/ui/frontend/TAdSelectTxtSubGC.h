@@ -2,7 +2,7 @@
 #define PSO_UI_FRONTEND_TADSELECTTXTSUBGC_H
 
 #include "pso/system/task/TObject.h"
-#include "pso/math/TMath.h"
+#include "pso/system/NinjaTypes.h"
 #include "pso/ui/window/WindowDrawContext.h"
 #include "types.h"
 
@@ -23,7 +23,7 @@ public:
     s32 m_texture;
     TexturedQuad m_rest;
     TexturedQuad m_quad;
-    vec2f m_origin;
+    NJS_POINT2 m_origin;
     f32 m_center_x;
     f32 m_center_y;
     f32 m_scale_x;

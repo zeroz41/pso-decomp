@@ -223,19 +223,13 @@ struct TObjEneMe1Canadin : public TObjEneDD_ST {
     void wake_leader();
     void hover_toward(f32 height);
     void approach_hover_y(f32 height);
-    void set_flag3c8_bit40();
-    void set_flag3c8_bit20();
-    void set_flag3c8_bit8();
+    void order_vanish();
+    void order_self_destruct();
+    void report_wave_returned();
     void start_formation();
     void order_activation(TObjAction *target, s32 delay);
     void update_fade_sequence();
 };
-
-// Battle-param row ids of the three kinds (CanadinData), read by load_resources through get_battle_*_params.
-extern const u32 canadin_stats_param_ids[3];
-extern const u32 canadin_attack_param_ids[3];
-extern const u32 canadin_resistance_param_ids[3];
-extern const u32 canadin_movement_param_ids[3];
 
 LAYOUT_ASSERT(TObjEneMe1Canadin_size, sizeof(TObjEneMe1Canadin) == 0x4CC);
 

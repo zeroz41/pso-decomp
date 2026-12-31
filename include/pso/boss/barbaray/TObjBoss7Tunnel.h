@@ -47,7 +47,6 @@ public:
     // spawns table[spawn_index] each 800 units of scroll; at count it wraps to 0, or holds
     // the last entry when hold_last is set
     void update_spawn_timer(const s32 *table, s32 count, s32 hold_last);
-    void double_scroll_speed();
     void advance_effect_timer();
     // Helpers at the end of the tunnel file, called by its segments (TObjBoss7TunnelSegment).
     void copy_position(const Vec *position);
@@ -69,9 +68,24 @@ public:
     static void stop_sway();
     // FLAG_STOPPED: set when the tunnel reaches its end (PHASE_STOPPED).
     static s32 has_stopped();
+
     // Twins of TObjBoss2Tunnel's detach_children/release_children/create_parent_object (TObjBoss7Tunnel_ParticleParent.cpp).
-    static void detach_children(TParticleCtrl *particle, const Vec *offset);
-    static void release_children(TParticleCtrl *particle, f32 speed);
+    static void detach_children(TParticleCtrl *particle, const Vec *offset) {
+        TParticleBehaiv *child;
+        while ((child = (TParticleBehaiv *)particle->m_down) != NULL) {
+            vec3_add_to(&child->step, offset);
+            child->set_parent(particle_parent);
+        }
+    }
+
+    static void release_children(TParticleCtrl *particle, f32 speed) {
+        TParticleBehaiv *child;
+        while ((child = (TParticleBehaiv *)particle->m_down) != NULL) {
+            child->step.z += speed;
+            child->set_parent(particle_parent);
+        }
+    }
+
     static void create_parent_object();
     static TObject *particle_parent;
     // Clears boss2_tunnel_state_flags (init_boss7_tunnel).

@@ -19,9 +19,43 @@ BmlResourceDescriptor particle_regular_bml_descriptor = { "bm_tec_regurar.bml", 
                                                           bm_tec_regurar_motion_names, 3, 0 };
 const char *particle_entry_path = "particleentry.dat";
 
-void free_system() {
-    delete[] particle_global_entry_table;
-    particle_global_entry_table = 0;
+s32 particle_pool_limit = 1;
+
+void load_particle_entry_resources(void) {
+    char name[32];
+    floor_area area;
+    memset(name, 0, sizeof(name));
+    strcpy(name, "particleentrya");
+    area = get_current_floor_area();
+    if (area < 10) {
+        if (area < 0) {
+            return;
+        }
+        sprintf(name, "particleentrya0%d.dat", area);
+    } else {
+        sprintf(name, "particleentrya%d.dat", area);
+    }
+    particle_area_entry_table = new ParticleParam[64];
+    read_disc_file(name, particle_area_entry_table);
+    TParticleCtrl::regular_bml_resource = new BmlResource(1, &particle_regular_bml_descriptor, 0, 0, NULL);
+    TParticleCtrl::texture_list = LoadPvmFileTls("tecregular.gvm");
+}
+
+ParticleParam *TParticleCtrl::get_particle_by_index(s32 particle_index) {
+    if (particle_index >= 512) {
+        return &particle_area_entry_table[particle_index - 512];
+    }
+    return &particle_global_entry_table[particle_index];
+}
+
+void init_particle_buffer() {
+    s32 size;
+    particle_global_entry_table = new ParticleParam[512];
+    size = read_disc_file(particle_entry_path, particle_global_entry_table);
+    particle_pool_limit = 0;
+    if (size >= 0) {
+        particle_pool_limit = (u32)size / sizeof(ParticleParam);
+    }
 }
 
 void TParticleCtrl::free_all() {
@@ -38,51 +72,7 @@ void TParticleCtrl::free_all() {
     }
 }
 
-void init_particle_buffer() {
-    s32 size;
-    particle_global_entry_table = new ParticleParam[512];
-    size = read_disc_file(particle_entry_path, particle_global_entry_table);
-    particle_pool_limit = 0;
-    if (size >= 0) {
-        particle_pool_limit = (u32)size / sizeof(ParticleParam);
-    }
+void free_system() {
+    delete[] particle_global_entry_table;
+    particle_global_entry_table = 0;
 }
-
-ParticleParam *TParticleCtrl::get_particle_by_index(s32 particle_index) {
-    if (particle_index >= 512) {
-        return &particle_area_entry_table[particle_index - 512];
-    }
-    return &particle_global_entry_table[particle_index];
-}
-
-extern char particle_entry_file_name[];
-extern char particle_area_entry_file_format_0[];
-extern char particle_area_entry_file_format[];
-extern char particle_texture_file_name[];
-
-void load_particle_entry_resources(void) {
-    char name[32];
-    floor_area area;
-    memset(name, 0, sizeof(name));
-    strcpy(name, particle_entry_file_name);
-    area = get_current_floor_area();
-    if (area < 10) {
-        if (area < 0) {
-            return;
-        }
-        sprintf(name, particle_area_entry_file_format_0, area);
-    } else {
-        sprintf(name, particle_area_entry_file_format, area);
-    }
-    particle_area_entry_table = new ParticleParam[64];
-    read_disc_file(name, particle_area_entry_table);
-    TParticleCtrl::regular_bml_resource = new BmlResource(1, &particle_regular_bml_descriptor, 0, 0, NULL);
-    TParticleCtrl::texture_list = LoadPvmFileTls(particle_texture_file_name);
-}
-
-__declspec(section ".rodata") extern char particle_entry_file_name[] = "particleentrya";
-__declspec(section ".rodata") extern char particle_area_entry_file_format_0[] = "particleentrya0%d.dat";
-__declspec(section ".rodata") extern char particle_area_entry_file_format[] = "particleentrya%d.dat";
-__declspec(section ".rodata") extern char particle_texture_file_name[] = "tecregular.gvm";
-
-s32 particle_pool_limit = 1;

@@ -20,6 +20,8 @@
 #include "pso/system/SoundEffect.h"
 #include <ginja/MatrixReflect.h>
 #include "pso/render/render_util.h"
+#include "pso/system/scene/OfflineGameScene.h"
+#include "pso/system/scene/TScene.h"
 
 // The default constant-material colour (owner unit not split yet; 27 files
 // declare it with their own types, see the lane report).
@@ -180,7 +182,7 @@ void TOKeyAncient03::trigger_deactivate_sound() {
 void TOKeyAncient03::send_switch_changed(s32 flags) {
     G_SwitchStateChanged_6x05 cmd;
     cmd.init();
-    cmd.header.client_id = entity_id;
+    cmd.entity_id = entity_id;
     cmd.client_id = local_client_id;
     cmd.switch_id = switch_id;
     cmd.floor = get_current_floor();

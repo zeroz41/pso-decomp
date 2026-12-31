@@ -18,5 +18,16 @@ s32 capture_local_player(TPlyCharData *record);
 // Run on the character the select screen picked.
 void begin_action_from_char_select(void);
 s32 sync_char_select_state(void);
+
+inline int on_local_player_created(TObjPlayer *player) {
+    return sync_char_select_state();
+}
+
 void init_battle_selection(void);
+
+// Gives character the count items of source and the stats of class cls at level (PlayerCharacterRecord.cpp).
+s32 init_character_items_and_stats(s8 cls, s32 count, TPlyInventoryItem *source, s32 level, TPlyCharData *character);
+
+void init_class_starting_inventory(TPlyCharData *character);
+
 #endif

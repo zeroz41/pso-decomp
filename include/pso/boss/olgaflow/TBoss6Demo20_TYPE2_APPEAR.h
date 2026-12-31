@@ -47,4 +47,6 @@ typedef struct ParticleScheduleEntry {
     s32 src;
 } ParticleScheduleEntry;
 
+extern s32 boss6_type2_appear_motion_indices[];
+
 #endif

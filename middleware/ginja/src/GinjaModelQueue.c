@@ -45,8 +45,6 @@ void flush_model_draw_queue(void) {
     }
 }
 
-#pragma push
-#pragma use_lmw_stmw off
 void draw_queued_models(u32 count) {
     u32 i;
     for (i = 0; i < count; i++) {
@@ -58,7 +56,6 @@ void draw_queued_models(u32 count) {
     }
     GXSetCurrentMtx(0);
 }
-#pragma pop
 
 GinjaModelQueue model_draw_queue_state;
 void* model_draw_queue_models[10];

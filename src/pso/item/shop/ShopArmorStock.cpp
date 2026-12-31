@@ -12,24 +12,13 @@
 #include "ArrayCount.h"
 #include "pso/system/Difficulty.h"
 #include "pso/item/ItemType.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 s32 shop_armor_stock_generated_flags[4];
 s32 shop_armor_stock_counts[4];
 TItemData *shop_armor_stock_buffers[4];
 ArmorRandomTables *armor_random_rel;
 s32 shop_armor_stock_level;
-
-void ShopPool::clear() {
-    count = 0;
-}
-
-void ShopPool::push(u8 entry) {
-    s32 n = count;
-    if (n < ARRAY_COUNT(entries)) {
-        count = n + 1;
-        entries[n] = entry;
-    }
-}
 
 void ShopPool::shuffle() {
     s32 i;
@@ -102,7 +91,7 @@ void free_armor_random_table(void) {
         index -= 1;
     } while (i >= 0);
     if (armor_random_rel != NULL) {
-        TLobby::free_nodes_with_id(armor_random_rel);
+        free_resource_files_with_root(armor_random_rel);
         armor_random_rel = NULL;
     }
 }

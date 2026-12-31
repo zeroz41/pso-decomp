@@ -42,16 +42,6 @@ LAYOUT_ASSERT(TItemAttacker_size, sizeof(TItemAttacker) == 0x50);
 
 // Timer callback: delivers the attacker's delayed weapon hit.
 void deliver_attacker_timer_hit(TObject *attacker);
-// Releases item_buff_buffer back to the temporary buffer or the heap.
-void free_item_buff();
-extern s32 item_buffer_temp_mode;
-extern void *item_buff_buffer;
-
 void spawn_item_attacker(TObject *parent, const Vec *position, s32 frames, DelayedWeaponHit *attack_record);
-void *create_item_buff(s32 size);
-// Two 512-byte scratch buffers (init_item_chunk_buffers allocates them) used for item name and
-// description text.
-extern char *item_nj_chunk_buffer_table[];
-char *get_item_chunk_buffer(int index);
 
 #endif

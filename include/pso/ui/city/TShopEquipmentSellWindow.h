@@ -64,7 +64,6 @@ struct TShopEquipmentSellWindow : public TShopWindowBase {
     void close();
     void handle_selection();
     void build_sell_list();
-    static s32 get_item_data_value(TItem *item);
 };
 
 LAYOUT_ASSERT(TShopSellEntry_size, sizeof(TShopSellEntry) == 0x1C);
@@ -72,4 +71,5 @@ LAYOUT_ASSERT(TShopEquipmentSellWindow_size, sizeof(TShopEquipmentSellWindow) ==
 LAYOUT_ASSERT(TShopEquipmentSellWindow_entries_offset, offsetof(TShopEquipmentSellWindow, entries) == 0x28);
 LAYOUT_ASSERT(TShopEquipmentSellWindow_sequence_offset, offsetof(TShopEquipmentSellWindow, sequence) == 0x388);
 LAYOUT_ASSERT(TShopEquipmentSellWindow_confirm_menu_offset, offsetof(TShopEquipmentSellWindow, confirm_menu) == 0x390);
+
 #endif

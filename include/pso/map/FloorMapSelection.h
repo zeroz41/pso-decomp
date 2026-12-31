@@ -23,10 +23,6 @@ extern s32 pending_story_episode;
 // The current episode: set by select_episode, or put back by restore_story_select (EPISODE_NONE
 // if nothing was saved).
 extern int selected_episode;
-// The model file suffixes TSceneSora::load_sky_resources puts on a floor's sky name.
-extern const char sky_model_ext_s_njm[];
-extern const char sky_model_ext_sm_gj[];
-extern const char sky_model_ext_s_gj[];
 // Picks EPISODE_1 or EPISODE_2 and resets the floor map registry for it.
 void select_episode(s32 episode);
 // Copies the game variations' (terrain, entities) pairs into the floor map registry.

@@ -52,6 +52,6 @@ struct TBoss7TentacleNeedle : public TObject {
 LAYOUT_ASSERT(TBoss7TentacleNeedle_size, sizeof(TBoss7TentacleNeedle) == 0x7C);
 
 extern NJS_OBJECT *boss7_tentacle_needle_model;
-extern NJS_MOTION *boss7_tentacle_needle_motions[4];
+extern NJS_MOTION *boss7_tentacle_needle_motions[3];
 
 #endif

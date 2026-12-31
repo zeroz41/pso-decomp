@@ -29,7 +29,7 @@ void TTecDarkStoreEff::run_task() {
         for (int i = 0; i < ARRAY_COUNT(dark_technique_charge_effect_ids); ++i)
             spawn_particle_effect(&m_position, dark_technique_charge_effect_ids[i]);
     }
-    if (!m_actor->is_technique_charging())
+    if (!m_actor->is_charging())
         queue_destruction();
     else if (m_age >= 180)
         queue_destruction();
@@ -46,14 +46,8 @@ void TechniqueBoostTable::clear() {
     }
 }
 
-void TechniqueBoost::copy_from(TechniqueBoost *src) {
-    technique = src->technique;
-    flags = src->flags;
-    amount = src->amount;
-}
-
 void TechniqueBoostTable::set(s32 index, TechniqueBoost *boost) {
     if (index < ARRAY_COUNT(boosts)) {
-        boosts[index].copy_from(boost);
+        boosts[index] = *boost;
     }
 }

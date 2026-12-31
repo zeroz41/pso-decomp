@@ -47,8 +47,8 @@ inline int TPlyGuildCardTag::operator==(TPlyGuildCardTag &other) {
 }
 
 inline void TPlyCharData::bswap() {
-    for (int i = 0; i < ARRAY_COUNT(m_inventory.m_items); i++) {
-        m_inventory.m_items[i].bswap();
+    for (int i = 0; i < ARRAY_COUNT(m_items); i++) {
+        m_items[i].bswap();
     }
     m_disp_part2.bswap();
     m_stats.bswap();

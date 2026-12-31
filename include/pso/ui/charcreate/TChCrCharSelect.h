@@ -50,4 +50,16 @@ struct ClassGroupRange {
     s32 max;
 };
 
+inline char_select_input_mode_id TChCrCharSelect::get_input_mode() {
+    return input_mode;
+}
+
+inline int TChCrCharSelect::get_selected_char() {
+    return selected_char_index;
+}
+
+inline int TChCrCharSelect::get_instance() {
+    return selected_slot_index;
+}
+
 #endif

@@ -84,8 +84,8 @@ void TWindowMessage::render() {
 
 void set_message_window_size(const void *extent, u32 rows) {
     const f32 *size = static_cast<const f32 *>(extent);
-    message_window_settings.size[0] = size[0];
-    message_window_settings.size[1] = size[1];
+    message_window_settings.size.x = size[0];
+    message_window_settings.size.y = size[1];
     message_window_layout_entries.rows = rows;
 }
 
@@ -128,14 +128,14 @@ s32 TWindowMessage::append_line_colored(const char *text, s32 flags, s32 color) 
     }
     e = (TWindowItemString *)get_array_entry(next_line);
     rec = &lines[next_line];
-    if (e->get_text() != 0U) {
+    if (e->get_text() != NULL) {
         scroll_up_line(e);
     }
     if (flags & 0x80) {
         next_line_y = scroll_offset[1];
     }
     if (flags & 0x10) {
-        lim = (scroll_offset[1] + frame_size[1]) - 20.0f;
+        lim = (scroll_offset[1] + frame_size.y) - 20.0f;
         if (next_line_y < lim) {
             next_line_y = lim;
         }
@@ -166,7 +166,7 @@ s32 TWindowMessage::append_line_colored(const char *text, s32 flags, s32 color) 
     if (flags & 0x400) {
         e->flags |= 0x200;
     }
-    y = frame_size[0] - 8.0f;
+    y = frame_size.x - 8.0f;
     if (window_flags & 0x80) {
         y -= 5.0f;
     }
@@ -184,8 +184,8 @@ s32 TWindowMessage::append_line_colored(const char *text, s32 flags, s32 color) 
     next_line_y += 2.0f + e->height;
     if (flags & 1) {
         target_scroll_y = (next_line_y - e->height) - 2.0f;
-    } else if (next_line_y > (scroll_offset[1] + frame_size[1]) - 20.0f) {
-        lim = next_line_y - (frame_size[1] - 20.0f);
+    } else if (next_line_y > (scroll_offset[1] + frame_size.y) - 20.0f) {
+        lim = next_line_y - (frame_size.y - 20.0f);
         if (target_scroll_y < lim) {
             target_scroll_y = lim;
         }
@@ -210,7 +210,7 @@ s32 TWindowMessage::add_label_value_line(const char *label, const char *value, u
     e = (TWindowItemString *)get_array_entry(next_line);
     r = append_line_colored(get_shared_text_buffer(), flags | 2, -1);
     if (r != 0) {
-        x = 0.5f * (target_size[0] - 8.0f);
+        x = 0.5f * (target_size.x - 8.0f);
         x -= (f32)calc_text_width(label);
         FUSED_SUB_FROM(x, 0.5f, (f32)calc_text_width(sep));
         e->x = x;
@@ -348,4 +348,22 @@ void TWindowMessage::complete_reveal() {
             e->reveal_all();
         }
     }
+}
+
+s32 TWindowMessage::is_message_window_ready() {
+    TWindowItemString *e;
+    u32 i;
+    if (!is_window_reveal_complete()) {
+        return 0;
+    }
+    if (scroll_offset[1] != target_scroll_y) {
+        return 0;
+    }
+    for (i = 0; i < line_count; i++) {
+        e = (TWindowItemString *)get_array_entry(i);
+        if (e->get_text() != NULL && !(e->flags & 0x10)) {
+            return 0;
+        }
+    }
+    return 1;
 }

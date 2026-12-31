@@ -1,15 +1,15 @@
 #ifndef PSO_UI_CHARCREATE_TCHCRTAGPLGRAPHIC_H
 #define PSO_UI_CHARCREATE_TCHCRTAGPLGRAPHIC_H
 #include "pso/ui/charcreate/TChCrTag.h"
-#include "pso/math/TMath.h"
+#include "pso/system/NinjaTypes.h"
 #include "types.h"
 
 // One row of the class illustration layout table.
 struct TChCrTagPlGraphicLayout {
     f32 m_scale;
     f32 m_depth;
-    vec2f pos;
-    vec2f selected_pos;
+    NJS_POINT2 pos;
+    NJS_POINT2 selected_pos;
 };
 
 class TChCrTagPlGraphic : public TChCrTag {
@@ -29,7 +29,7 @@ public:
     f32 m_alpha;
     f32 m_depth;
     f32 m_scale;
-    vec2f pos;
+    NJS_POINT2 pos;
 };
 
 LAYOUT_ASSERT(TChCrTagPlGraphic_size, sizeof(TChCrTagPlGraphic) == 0x50);

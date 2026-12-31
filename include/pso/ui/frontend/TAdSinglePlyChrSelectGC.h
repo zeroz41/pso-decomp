@@ -9,7 +9,7 @@ struct NJS_POINT2;
 #include "pso/ui/frontend/CardSaveCheck.h"
 
 struct CreationTextureCacheEntry;
-struct CharacterAppearanceFields;
+struct disp_data_part2;
 struct OSContext;
 class TAdGuideTxtGC;
 class TAdChrSelPlayerGC;
@@ -155,10 +155,10 @@ struct TAdSinglePlyChrSelectGC : public TObject {
     void handle_menu_selection();
     void handle_slot_selection();
     void finish_character_selection_transition();
-    void run_state_4();
-    void run_state_3();
-    void run_state_2();
-    void run_state_1();
+    void add_cursor_entries();
+    void wait_guild_card_load();
+    void load_guild_card_file();
+    void check_guild_card_file();
     static int get_flag_count();
     static int get_selected_count();
     static int get_data();
@@ -268,6 +268,11 @@ extern TPlyCharData *selected_character_data;
 extern CharacterSaveRecord *active_character_save_record;
 extern GuildCardSaveData *guild_card_save_payload;
 extern SystemSaveData *system_save_payload;
+
+inline SystemSaveData *TAdSinglePlyChrSelectGC::get_global_state() {
+    return system_save_payload;
+}
+
 extern SystemSaveData *secondary_card_system_save_payload;
 extern card_load_sequence_state_id card_load_sequence_state;
 extern s32 character_save_card_slot;
@@ -304,5 +309,33 @@ inline int TAdSinglePlyChrSelectGC::get_selected_count() {
 inline int TAdSinglePlyChrSelectGC::get_flag_count() {
     return character_save_file_block_count;
 }
+
+inline GuildCardSaveData *TAdSinglePlyChrSelectGC::get_state() {
+    return guild_card_save_payload;
+}
+
+// CodeWarrior: the original calls GuildCardEntry's generated constructor, which placement new reaches only past a null check.
+#ifdef __MWERKS__
+extern "C" {
+
+// The generated GuildCardEntry constructor (emitted in TWindowSubComCard_CardSlots.cpp).
+void *__ct__14GuildCardEntryFv(void *card);
+}
+
+inline void *TAdSinglePlyChrSelectGC::init_guild_card_tag() {
+    __ct__14GuildCardEntryFv(this);
+    return this;
+}
+#else
+#include <new>
+#include "pso/player/GuildCardEntry.h"
+
+inline void *TAdSinglePlyChrSelectGC::init_guild_card_tag() {
+    new (this) GuildCardEntry;
+    return this;
+}
+#endif
+
+#include "pso/ui/frontend/TAdSinglePlyChrSelectGC_Accessors.h"
 
 #endif

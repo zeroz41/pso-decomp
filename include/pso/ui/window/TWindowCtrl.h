@@ -33,6 +33,19 @@ struct TWindowCtrl : public TObject {
     static const char *class_name;
     TWindowCtrl(TObject *parent);
     virtual ~TWindowCtrl();
+
+    // Bits of flags.
+    enum flag_id {
+        FLAG_AREA_MAP_OPEN = 0x1,
+        FLAG_MENUS_BLOCKED = 0x2, // block_menus: the chat is suspended and the main menu stays shut
+        FLAG_QUEST_WINDOW_OPEN = 0x4,
+        FLAG_SHORT_LIST_OPEN = 0x8,
+        FLAG_QUEST_BOARD_OPEN = 0x10,
+        FLAG_RETURN_CITY_OPEN = 0x20,
+        FLAG_BALLOON_SLOT_0 = 0x40,  // balloon slot n is taken: FLAG_BALLOON_SLOT_0 << n, four slots
+        FLAG_BALLOON_SLOT_3 = 0x200, // the slot of balloons with a fixed place
+    };
+
     static TWindowCtrl *instance;
     u16 flags;
     s16 tick;      // frames since the windows opened; the open sequence and the pulse colour read it
@@ -54,18 +67,18 @@ struct TWindowCtrl : public TObject {
     ChatShortcut submission;
     virtual void run_task();
     virtual void render();
-    static s32 get_flag_bit3();
-    static void clear_flag_2();
-    static void set_close_flag();
+    static s32 is_short_list_open();
+    static void unblock_menus();
+    static void block_menus();
     static s32 get_pulse_color();
-    static s32 get_flag_bit0();
-    static void clear_flag();
+    static s32 is_area_map_open();
+    static void enable_chat_dpad_shortcuts();
     static void start_client_countdown(s32 client);
     static s32 is_client_countdown_done(s32 client);
     static void start_submit_cooldown();
     static s32 is_submit_cooldown_clear();
-    static void update_focused();
-    static s32 get_active_sub();
+    static void suspend_chat();
+    static s32 is_chat_input_open();
     static s32 is_chat_window_in_use();
     // Flag 0x10 is held while a quest board is open.
     static void set_quest_board_open();
@@ -108,12 +121,12 @@ struct TWindowCtrl : public TObject {
     static void begin_client_keyboard_hold(s32 client);
     static void end_client_keyboard_hold(s32 client);
     static s32 is_slot_suppressed(s32 client);
-    static const NJS_POINT2 *get_message_by_type(s8 type, s32 client_id);
+    static const NJS_POINT2 *get_balloon_slot_position(s8 slot, s32 client_id);
     static void release_slot(s8 *slot);
-    static void close_windows_by_flags(u16 flags);
+    static void close_speaker_balloons(u16 speaker_id);
     static TWindowFukidasi *open_balloon(u16 player, SymbolChatPayload *payload, s32 flags, s32 client);
-    static TWindowFukidasi *open(u16 id, const char *text, s32 flags);
-    static TWindowFukidasi *open_default(u16 id, const char *text);
+    static TWindowFukidasi *open_text_balloon(u16 id, const char *text, s32 flags);
+    static TWindowFukidasi *open_text_balloon(u16 id, const char *text);
     static void create_level_up_window(const PlayerLevelStats *stats, s32 client);
     static void append_client_message(s32 client, const char *text, s32 mode);
     static void append_client_message(s32 client, const char *text);
@@ -127,7 +140,7 @@ struct TWindowCtrl : public TObject {
     void handle_controller();
     void update_trade_request_window();
     void update_com_card_window();
-    void update_window_visibility();
+    void update_chat_window();
     void update();
     void update_open_sequence();
     static void shutdown();
@@ -137,17 +150,17 @@ struct TWindowCtrl : public TObject {
     static void try_open_battle_menu(s32 client_id, s16 key);
     static s32 query_window(s32 client_id, PlayerWindowQuery query);
     static void call_window_method(s32 client_id, PlayerWindowCommand command);
-    static s32 get_flag_bit4();
-    static s32 get_flag_bit5();
-    static s32 get_display_flag();
+    static s32 is_quest_board_open();
+    static s32 is_return_city_open();
+    static s32 are_menus_blocked();
     static TWindowMessageLog *get_message_log();
-    static void set_flag_active();
-    static void clear_flag_8();
-    static void set_flag_bit0();
-    static void clear_active_flag();
-    static void set_flag_bit2();
-    static void clear_flag_bit2();
-    s32 is_flag_bit2_set();
+    static void set_short_list_open();
+    static void clear_short_list_open();
+    static void set_area_map_open();
+    static void clear_area_map_open();
+    static void set_quest_window_open();
+    static void clear_quest_window_open();
+    s32 is_quest_window_open();
     static void set_window_id(u16 id);
     static u16 get_window_id();
     void update_party_status_rows();
@@ -167,16 +180,59 @@ s32 is_com_card_window_open(void);
 void complete_actor_speech_balloons(u16 id);
 s32 is_actor_speech_balloon_done(u16 id);
 const char *get_party_member_name(s32 n);
-s32 is_chat_flag2_clear(const TWindowChat *chat);
+s32 chat_has_input_open(const TWindowChat *chat);
 void destroy_com_card_window(void);
 s32 is_player_input_active(s32 client);
 void send_card_window_state();
 
-inline s32 TWindowCtrl::get_flag_bit0() {
+inline s32 TWindowCtrl::is_area_map_open() {
     if (instance == NULL) {
         return 0;
     }
-    return instance->flags & 1;
+    return instance->flags & FLAG_AREA_MAP_OPEN;
+}
+
+inline void TWindowCtrl::set_quest_board_open() {
+    if (instance != NULL) {
+        instance->flags |= FLAG_QUEST_BOARD_OPEN;
+    }
+}
+
+inline void TWindowCtrl::clear_quest_board_open() {
+    if (instance != NULL) {
+        instance->flags &= ~FLAG_QUEST_BOARD_OPEN;
+    }
+}
+
+inline s32 TWindowCtrl::is_short_list_open() {
+    if (instance == NULL) {
+        return 0;
+    }
+    return (instance->flags >> 3U) & 1;
+}
+
+inline void TWindowCtrl::clear_return_city_open() {
+    if (instance != NULL) {
+        instance->flags &= ~FLAG_RETURN_CITY_OPEN;
+    }
+}
+
+inline void TWindowCtrl::set_return_city_open() {
+    if (instance != NULL) {
+        instance->flags |= FLAG_RETURN_CITY_OPEN;
+    }
+}
+
+inline void TWindowCtrl::set_short_list_open() {
+    if (instance != NULL) {
+        instance->flags |= FLAG_SHORT_LIST_OPEN;
+    }
+}
+
+inline void TWindowCtrl::clear_short_list_open() {
+    if (instance != NULL) {
+        instance->flags &= ~FLAG_SHORT_LIST_OPEN;
+    }
 }
 
 #endif

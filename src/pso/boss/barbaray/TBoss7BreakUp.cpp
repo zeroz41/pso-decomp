@@ -25,6 +25,14 @@
 #include "pso/boss/derolle/RandomAngle.h"
 #include "ArrayCount.h"
 
+static const f32 boss7_breakup_gravity = 0.2f;
+static const f32 boss7_breakup_fade_step = 0.05f;
+static const f32 boss7_breakup_spread_xz = 1.1f;
+static const f32 boss7_breakup_rise_min = 2.0f;
+static const f32 boss7_breakup_rise_max = 6.0f;
+static const f32 boss7_breakup_drift_max = 5.0f;
+static const f32 boss7_breakup_spin_scale = 3400.0f;
+
 // The model node each joint index breaks off.
 static const s32 joint_breakup_nodes[6] = { 1, 6, 12, 18, 24, 29 };
 
@@ -52,7 +60,7 @@ s32 BarbaRayBreakupPiece::update() {
             if (y < boss7_deck_y) {
                 x = position.x;
                 z = position.z;
-                if (x <= boss7_deck_max_x && x >= boss7_deck_min_x && z <= 76.0f && z >= -75.0f) {
+                if (x <= boss7_deck_max_x && x >= boss7_deck_min_x && z <= boss7_deck_max_z && z >= boss7_deck_min_z) {
                     velocity.y = vy * boss7_breakup_bounce;
                     state = STATE_FADING;
                 } else if (y < boss7_sea_level_y) {
@@ -76,7 +84,7 @@ s32 BarbaRayBreakupPiece::update() {
         angles[2] += spin * 2;
         break;
     case STATE_SINKING:
-        position.y = __fmadds(boss7_breakup_gravity, velocity.y, position.y);
+        position.y = __fmadds(0.2f, velocity.y, position.y);
         position.z += velocity.z;
         break;
     }
@@ -305,25 +313,8 @@ void TBoss7BreakParts_Mask::render() {
     current_scene_light->debug_scene_light_hook();
 }
 
-NJS_TEXLIST *get_multiplay_texture_list() {
-    return multiplay_texture_f512_handle;
-}
-
 f32 boss7_breakup_sea_level_y = boss7_sea_level_y;
 
 const f32 boss7_breakup_one = 1.0f;
 const f32 boss7_breakup_zero = 0.0f;
 const f32 boss7_breakup_bounce = -0.8f;
-const f32 boss7_breakup_rise_min = 2.0f;
-const f32 boss7_breakup_rise_max = 6.0f;
-const f32 boss7_breakup_drift_max = 5.0f;
-const f32 boss7_breakup_spin_scale = 3400.0f;
-const f32 boss7_breakup_spread_xz = 1.1f;
-const f32 boss7_breakup_gravity = 0.2f;
-const f32 boss7_breakup_fade_step = 0.05f;
-const f32 boss7_sea_level_y = -10.0f;
-const f32 boss7_tunnel_splash_y = -5.0f;
-const f32 boss7_joint_breakup_scale = 2.5f;
-const f32 boss7_deck_y = 1.15f;
-const f32 boss7_deck_max_x = 76.0f;
-const f32 boss7_deck_min_x = -75.0f;

@@ -22,18 +22,6 @@
 
 const char *TWindowCheckBox::class_name = "TWindowCheckBox";
 
-int TWindowMenuIconLine::is_input_disabled() {
-    return (this->state_flags & 0x40) != 0;
-}
-
-int TWindowItem::is_flag_4_set() const {
-    return flags & 0x4;
-}
-
-s32 TWindowItemIconLine::get_item() {
-    return item;
-}
-
 TWindowCheckBox::TWindowCheckBox(const NJS_POINT2 *position, s32 client) : TWindowMenuIconLine(position, 5, client) {
     init_check_box(client);
 }
@@ -48,35 +36,35 @@ void TWindowCheckBox::run_task() {
     ControllerInputContext *input2;
     ControllerInputContext *context;
     if (!this->is_input_disabled() && !this->is_decided() && this->is_open_and_unblocked()) {
-        if (state_flags & 0x10) {
+        if (state_flags & STATE_FLAG_CURSOR_IGNORES_MAIN_STICK) {
             input = &controller_input_state.controllers[controller_index];
-            if (test_buttons_press_or_repeat(input, BUTTON_UP, 6, 1) ||
-                test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_UP, 6, 1)) {
-                this->move_cursor();
+            if (test_buttons_press_or_repeat_with_cstick(input, BUTTON_UP, 6, 1) ||
+                test_buttons_press_or_repeat_with_cstick(&controller_input_state.keyboard, BUTTON_UP, 6, 1)) {
+                this->move_cursor_prev();
             }
-            if (test_buttons_press_or_repeat(input, BUTTON_DOWN, 6, 1) ||
-                test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_DOWN, 6, 1)) {
+            if (test_buttons_press_or_repeat_with_cstick(input, BUTTON_DOWN, 6, 1) ||
+                test_buttons_press_or_repeat_with_cstick(&controller_input_state.keyboard, BUTTON_DOWN, 6, 1)) {
                 this->move_cursor_next();
             }
         } else {
             input2 = &controller_input_state.controllers[controller_index];
-            if (test_buttons_press_or_repeat_color(input2, BUTTON_UP, 6, 1) ||
-                test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_UP, 6, 1)) {
-                this->move_cursor();
+            if (test_buttons_press_or_repeat_with_sticks(input2, BUTTON_UP, 6, 1) ||
+                test_buttons_press_or_repeat_with_cstick(&controller_input_state.keyboard, BUTTON_UP, 6, 1)) {
+                this->move_cursor_prev();
             }
-            if (test_buttons_press_or_repeat_color(input2, BUTTON_DOWN, 6, 1) ||
-                test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_DOWN, 6, 1)) {
+            if (test_buttons_press_or_repeat_with_sticks(input2, BUTTON_DOWN, 6, 1) ||
+                test_buttons_press_or_repeat_with_cstick(&controller_input_state.keyboard, BUTTON_DOWN, 6, 1)) {
                 this->move_cursor_next();
             }
         }
         context = &controller_input_state.controllers[controller_index];
-        if (test_pressed_buttons_packed(context, BUTTON_A) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_A)) {
+        if (test_pressed_buttons_with_cstick(context, BUTTON_A) ||
+            test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_A)) {
             this->sync_level_field();
         }
-        if (test_pressed_buttons_packed(context, BUTTON_B) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
-            this->set_flag4();
+        if (test_pressed_buttons_with_cstick(context, BUTTON_B) ||
+            test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B)) {
+            this->cancel();
         }
     }
     this->center_list_selection();
@@ -157,7 +145,7 @@ void TWindowCheckBox::advance_matching_entries(s32 finalize, s32 item) {
     TWindowItemIconLine *e;
     for (i = 0; i < entry_capacity; i++) {
         e = static_cast<TWindowItemIconLine *>(get_array_entry(i));
-        if (e != NULL && e->is_flag_4_set() && item == e->get_item()) {
+        if (e != NULL && e->has_content() && item == e->get_item()) {
             if (finalize != 0) {
                 e->finalize_state();
             } else {
@@ -172,7 +160,7 @@ void TWindowCheckBox::set_item_color(u32 color, s32 item) {
     TWindowItemIconLine *e;
     for (i = 0; i < entry_capacity; i++) {
         e = static_cast<TWindowItemIconLine *>(get_array_entry(i));
-        if (e != NULL && e->is_flag_4_set() && item == e->get_item()) {
+        if (e != NULL && e->has_content() && item == e->get_item()) {
             e->category_style = color;
             e->style = color;
         }

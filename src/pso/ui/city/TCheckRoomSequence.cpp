@@ -1,6 +1,5 @@
 #include "pso/system/memory.h"
 #include "pso/system/CharacterSaveRecordLookup.h"
-#include "pso/ui/window/MesetaWindowCreate.h"
 #include "types.h"
 #include "pso/ui/window/TWindowDeposit.h"
 #include "pso/ui/window/TWindowMeseta.h"
@@ -36,10 +35,10 @@
 #include "pso/item/shop/ShopItemSort.h"
 #include <ginja/MemoryMove.h>
 #include "pso/object/base/TObjBase.h"
-#include "pso/ui/hud/SplitScreenQuery.h"
 #include "pso/item/Meseta.h"
 #include "ArrayCount.h"
 #include "pso/item/ItemType.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 const char *check_room_sequence_name = "TCheckRoomSequence";
 s32 lbl_805D6160;
@@ -77,7 +76,7 @@ void TWindowInputNumber::set_scale(f32 x, f32 y) {
 }
 
 int TWindowInputNumber::is_confirmed() {
-    return (this->inputFlags & 0x2) != 0;
+    return (this->inputFlags & INPUT_FLAG_CONFIRMED) != 0;
 }
 
 s32 TWindowInputNumber::get_value() {
@@ -85,7 +84,7 @@ s32 TWindowInputNumber::get_value() {
 }
 
 int TWindowInputNumber::is_cancelled() {
-    return (this->inputFlags & 0x4) != 0;
+    return (this->inputFlags & INPUT_FLAG_CANCELLED) != 0;
 }
 
 #pragma pop
@@ -113,9 +112,9 @@ void TCheckRoomSequence::copy_item_to_bank_entry(BankItemRecord *entry, TItemDat
     entry->item.data1.data_u8[3] = item->data1.data_u8[3];
     entry->item.data1.data_u8[4] = item->data1.data_u8[4];
     entry->item.data1.data_u8[5] = item->data1.data_u8[5];
-    entry->item.data1.weapon.attributes[0].copy(&item->data1.weapon.attributes[0]);
-    entry->item.data1.weapon.attributes[1].copy(&item->data1.weapon.attributes[1]);
-    entry->item.data1.weapon.attributes[2].copy(&item->data1.weapon.attributes[2]);
+    entry->item.data1.weapon.attributes[0] = item->data1.weapon.attributes[0];
+    entry->item.data1.weapon.attributes[1] = item->data1.weapon.attributes[1];
+    entry->item.data1.weapon.attributes[2] = item->data1.weapon.attributes[2];
     entry->item.id = item->id;
     entry->item.data2.data_u32 = item->data2.data_u32;
     entry->amount = 1;
@@ -129,9 +128,9 @@ void TCheckRoomSequence::copy_data(BankItemRecord *record, TItemData *dst) {
     dst->data1.data_u8[3] = record->item.data1.data_u8[3];
     dst->data1.data_u8[4] = record->item.data1.data_u8[4];
     dst->data1.data_u8[5] = record->item.data1.data_u8[5];
-    dst->data1.weapon.attributes[0].copy(&record->item.data1.weapon.attributes[0]);
-    dst->data1.weapon.attributes[1].copy(&record->item.data1.weapon.attributes[1]);
-    dst->data1.weapon.attributes[2].copy(&record->item.data1.weapon.attributes[2]);
+    dst->data1.weapon.attributes[0] = record->item.data1.weapon.attributes[0];
+    dst->data1.weapon.attributes[1] = record->item.data1.weapon.attributes[1];
+    dst->data1.weapon.attributes[2] = record->item.data1.weapon.attributes[2];
     dst->id = record->item.id;
     dst->data2.data_u32 = record->item.data2.data_u32;
 }
@@ -456,7 +455,7 @@ TCheckRoomSequence::~TCheckRoomSequence() {
 
 void TCheckRoomSequence::update_state() {
     static StateHandler fns[CHECK_ROOM_STATE_COUNT] = {
-        (StateHandler)&TCheckRoomSequence::restore_player_state,
+        (StateHandler)&TCheckRoomSequence::hold_player_for_service,
         (StateHandler)&TCheckRoomSequence::open_bank,
         (StateHandler)&TCheckRoomSequence::handle_root_choice,
         (StateHandler)&TCheckRoomSequence::handle_deposit_choice,
@@ -482,8 +481,8 @@ void TCheckRoomSequence::update_state() {
     }
 }
 
-void TCheckRoomSequence::restore_player_state() {
-    TShopSequence::restore_player_state();
+void TCheckRoomSequence::hold_player_for_service() {
+    TShopSequence::hold_player_for_service();
     copy_bank_from_card_window(get_split_screen_slot());
     set_state(CHECK_ROOM_OPEN_BANK);
 }
@@ -534,7 +533,7 @@ void TCheckRoomSequence::handle_root_choice() {
                 choice_menu->add_text_entry(get_shop_text(SHOP_TEXT_TAKE), 6, 1);
                 choice_menu->calc_window_size();
                 choice_menu->align_menu_entry_positions();
-                choice_menu->set_ready_flag();
+                choice_menu->disable_cursor_wrap();
                 choice_menu->set_position_xy(get_scale(), get_scale());
             }
             menu_step = CHECK_ROOM_MENU_STEP_WAIT;
@@ -572,7 +571,7 @@ void TCheckRoomSequence::handle_root_choice() {
                 choice_menu->add_text_entry(get_shop_text(SHOP_TEXT_DELETE), 6, 1);
                 choice_menu->calc_window_size();
                 choice_menu->align_menu_entry_positions();
-                choice_menu->set_ready_flag();
+                choice_menu->disable_cursor_wrap();
                 choice_menu->set_position_xy(get_scale(), get_scale());
             }
             menu_step = CHECK_ROOM_MENU_STEP_WAIT;
@@ -614,7 +613,7 @@ void TCheckRoomSequence::handle_deposit_choice() {
             choice_menu->add_text_entry(get_shop_text(SHOP_TEXT_ITEM), 6, 1);
             choice_menu->calc_window_size();
             choice_menu->align_menu_entry_positions();
-            choice_menu->set_ready_flag();
+            choice_menu->disable_cursor_wrap();
             choice_menu->set_position_xy(get_scale(), get_scale());
         }
         display_shop_message(SHOP_TEXT_CHECK_ROOM_WHAT_TO_DEPOSIT, 1);
@@ -656,7 +655,7 @@ void TCheckRoomSequence::handle_withdraw_choice() {
             choice_menu->add_text_entry(get_shop_text(SHOP_TEXT_ITEM), 6, 1);
             choice_menu->calc_window_size();
             choice_menu->align_menu_entry_positions();
-            choice_menu->set_ready_flag();
+            choice_menu->disable_cursor_wrap();
             choice_menu->set_position_xy(get_scale(), get_scale());
         }
         display_shop_message(SHOP_TEXT_CHECK_ROOM_WHAT_TO_TAKE, 1);

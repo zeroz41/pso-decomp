@@ -6,6 +6,7 @@
 #include <dolphin/mtx/GeoTypes.h>
 #include "pso/object/CursorAction.h"
 #include "pso/object/base/TObjBase.h"
+#include "pso/object/base/CollisionActorLookup.h"
 #include "pso/system/data/FlagWord.h"
 
 struct QuestObjectEntry;
@@ -73,8 +74,7 @@ struct CollisionBody {
     f32 defense; // per-body defense value the bosses fill in from their parameter blocks (0 for plain bodies); name inferred
 };
 
-// *dst = *src, the copy CodeWarrior 1.3.2 generates (TBoss1DragonColli's TU).
-void copy_collision_body(CollisionBody *dst, const CollisionBody *src);
+struct TObjPlayer;
 
 class TObjColli : public TObjBase {
 public:
@@ -87,8 +87,8 @@ public:
     CollisionBody *find_actor_body_contact(TObjColli *target, f32 limit);
     void set_collision_body_flags(s32, s32);
     void clear_collision_body_flags(s32, u32);
-    // actorFlags & flags.
-    s32 test_actor_flags(u32 flags);
+    void set_hit_receive_state();
+    static TObjPlayer *get_player_data(int index);
     s32 access_object_saved_state(QuestObjectEntry *saved_state, s16 load);
     void clear_hit_receive_state();
     // 1 when actor is set and obj_is_hit_receivable(actor) holds.
@@ -122,7 +122,7 @@ public:
     void send_object_state_update(QuestObjectEntry *saved_state);
     // A player (client id, NO_ENTITY_ID for none) uses the action button on it.
     virtual void interact(u16 client);
-    s32 set_flag8();
+    s32 finish_set_entry();
     s32 has_interactor();
     s32 get_cursor_action();
     void set_shadow_flag();
@@ -170,12 +170,47 @@ struct ActorBodyHit {
     s32 body; // index into target->bodies
 };
 
-void copy_actor_body_hit(ActorBodyHit *destination, const ActorBodyHit *source);
-
 struct game_subcommand;
 void handle_6x0B_update_object_state(game_subcommand *subcommand);
 
 void free_main_cursor_resources(void);
 void load_main_cursor_resources(void);
+
+inline void TObjColli::interact(u16 client) {
+    this->interactor = client;
+}
+
+inline s32 obj_is_hit_receivable(const TObjColli *target) {
+    return target->hit_receive_state == 1;
+}
+
+extern TObjColli *entity_table[396];
+
+inline TObjPlayer *TObjColli::get_player_data(int index) {
+    return (TObjPlayer *)entity_table[index];
+}
+
+inline void TObjColli::set_hit_receive_state() {
+    hit_receive_state = 1;
+}
+
+inline s32 TObjColli::get_cursor_action() {
+    return cursor_action.get();
+}
+
+// The actor table's counts (the variables are in TObjColli.cpp, get_registered_player_count is in TBoss1Dragon.cpp).
+s32 get_registered_player_count();
+
+inline int get_entity_table_count() {
+    return entity_table_count;
+}
+
+inline void TObjColli::clear_shadow_flag() {
+    this->m_flags &= ~RENDERING_SHADOWS;
+}
+
+inline void TObjColli::set_shadow_flag() {
+    this->m_flags |= RENDERING_SHADOWS;
+}
 
 #endif

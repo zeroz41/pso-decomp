@@ -12,7 +12,8 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/object/base/TObjAction.h"
-#include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/system/GameModeQueries.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 const char *shop_sequence_class_name = "TShopSequence";
 
@@ -32,11 +33,11 @@ TShopSequence::~TShopSequence() {
     }
 }
 
-void TShopSequence::restore_player_state() {
+void TShopSequence::hold_player_for_service() {
     s32 client;
 
     if (player != NULL) {
-        player->init_effect_5f0();
+        player->begin_service_hold();
         if (is_split_screen_active() != 1) {
             client = 0;
             do {
@@ -66,7 +67,7 @@ void TShopSequence::close_window() {
                 client += 1;
             } while (client < 4);
         }
-        player->clear_lobby_flag();
+        player->end_service_hold();
     }
 }
 

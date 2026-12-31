@@ -750,25 +750,13 @@ static inline s32 match_prefix4(u8 *p, u8 *q) {
     return i;
 }
 
-#pragma push
-#pragma opt_common_subs off
 s32 count_matching_name_prefix(s32 idx, u8 *name) {
-    u8 *p;
-    u8 *q = name;
-    s32 i;
-    p = ask_name_index_table[idx];
-    for (i = 0; i < 4; i++, p++, q++) {
-        u8 c = *p;
-        if (c != *q || c == 0) {
-            break;
-        }
-    }
+    s32 i = match_prefix4(ask_name_index_table[idx], name);
     if (i < 4 && name[i] != 0) {
         i++;
     }
     return i;
 }
-#pragma pop
 
 s32 has_name_mismatch(s32 row, u8 *key) {
     s32 i = match_prefix4(ask_name_index_table[row + 1], key);

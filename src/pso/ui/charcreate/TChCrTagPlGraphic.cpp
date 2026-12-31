@@ -55,7 +55,7 @@ TChCrTagPlGraphic::TChCrTagPlGraphic(TObject *parent, s32 index) : TChCrTag(pare
     e = &tag_player_graphic_layout_table[m_index];
     m_depth = e->m_depth;
     m_scale = e->m_scale;
-    copy_vec2(&pos, const_cast<vec2f *>(&e->pos));
+    pos = e->pos;
 }
 
 TChCrTagPlGraphic::~TChCrTagPlGraphic() {}
@@ -116,13 +116,13 @@ void TChCrTagPlGraphic::render() {
 }
 
 void TChCrTagPlGraphic::draw_class_illustration() {
-    vec2f position;
-    vec2f size;
+    NJS_POINT2 position;
+    NJS_POINT2 size;
     f32 value;
     f32 alpha;
     s32 id;
     if (!(m_alpha <= 0.0f)) {
-        copy_vec2(&position, &pos);
+        position = pos;
         value = m_scale;
         size.x = size.y = value;
         alpha = m_alpha;

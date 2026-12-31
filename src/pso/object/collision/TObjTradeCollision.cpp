@@ -10,6 +10,7 @@
 #include "pso/object/base/TObjAction.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/render/NinjaUtil.h"
+#include "pso/system/scene/TScene.h"
 
 const char *trade_collision_name = "TObjTradeCollision";
 

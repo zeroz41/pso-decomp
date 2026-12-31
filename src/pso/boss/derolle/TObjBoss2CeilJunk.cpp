@@ -12,6 +12,7 @@
 #include <ginja/ProjectedStripDraw.h>
 
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
+#include "pso/system/GameUtil.h"
 #include "pso/boss/derolle/TBoss2DeRolLe.h"
 #include "pso/enemy/dd/TObjEneDD.h"
 #include "pso/camera/TCameraCtrl.h"
@@ -48,7 +49,7 @@ TObjBoss2CeilJunk::TObjBoss2CeilJunk(TObject *parent, const Vec *position) : TOb
     m_name = name;
     VecCopy(&this->position, position);
     kind = (s32)(6.0f * ((1.0f / 32768.0f) * (f32)rand()));
-    if (TObjBoss2Tunnel::adjust_to_ground_with_normal(&this->position, &prev_position, &ground_normal) == 0) {
+    if (adjust_to_ground_with_normal(&this->position, &prev_position, &ground_normal) == 0) {
         state = STATE_FALLING_INTO_WATER;
     } else {
         state = STATE_FALLING_ONTO_GROUND;
@@ -117,7 +118,7 @@ void TObjBoss2CeilJunk::run_task() {
         position.y += velocity.y;
         if (position.y - home_position.y < 30.0f) {
             hit = 0;
-            n = TLobby::get_registered_player_count();
+            n = get_registered_player_count();
             top = position.y - velocity.y;
             bottom = position.y - height_offset_table[kind];
             rad = 10.0f + radius_table[kind];

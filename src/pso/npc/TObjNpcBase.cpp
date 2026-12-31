@@ -50,13 +50,14 @@
 #include "pso/system/MallocLoadFilePrc.h"
 #include "pso/enemy/EnemyTargeting.h"
 #include "pso/object/CursorAction.h"
-#include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
+#include "pso/system/GameModeQueries.h"
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 
 const char *TObjNpcBase::class_name = "TObjNpcBase";
 
-player_stats npc_default_battle_stats = { { 0 }, 0, 20.0f, 0.0f, 0, 0, 0 };
+player_stats npc_default_battle_stats = { 0, 0, 0, 0, 0, 0, 0, 0, 20.0f, 0.0f, 0, 0, 0 };
 EnemyMoveParams npc_movement_parameters = { 100.0f, 0.5f, 0x400 };
 CollisionBody npc_base_collision_body_desc = { { 0.0f, 10.0f, 0.0f },
                                                5.0f,
@@ -67,34 +68,6 @@ CollisionBody npc_base_collision_body_desc = { { 0.0f, 10.0f, 0.0f },
                                                    COLLISION_BODY_INTERACT };
 
 BmlMotionEntry **npc_town_motion_data;
-
-void G_StopAtPosition_6x3E::init() {
-    is_near_enemy = 0;
-    angle = 0;
-    floor = -1;
-    room = -1;
-    pos.z = 0.0f;
-    pos.y = 0.0f;
-    pos.x = 0.0f;
-    header.subcommand = SUBCMD_6x3E_STOP_AT_POSITION;
-    header.size = sizeof(G_StopAtPosition_6x3E) / 4;
-}
-
-void G_StopAtPosition_6x3E::bswap() {
-    header.bswap();
-    bswap_16((u16 *)&is_near_enemy);
-    bswap_16((u16 *)&angle);
-    bswap_16((u16 *)&floor);
-    bswap_16((u16 *)&room);
-    bswap_32((u32 *)&pos.x);
-    bswap_32((u32 *)&pos.y);
-    bswap_32((u32 *)&pos.z);
-}
-
-void G_StopAtPosition_6x3E::send() {
-    bswap();
-    send_subcommand(this);
-}
 
 void CursorAction::set_npc_talk() {
     kind = CURSOR_ACTION_NPC_TALK;
@@ -160,7 +133,7 @@ void TObjNpcBase::load_resources() {
 
 void TObjNpcBase::free_static() {
     if (npc_town_motion_data != NULL) {
-        TLobby::free_nodes_with_id(npc_town_motion_data);
+        free_resource_files_with_root(npc_town_motion_data);
         npc_town_motion_data = NULL;
     }
 }
@@ -385,7 +358,7 @@ void TObjNpcBase::update_conversation() {
             phase = CONVERSATION_BEGIN;
             request_action(MOTION_STAND);
             pkt1.init();
-            pkt1.header.client_id = target->get_entity_id();
+            pkt1.entity_id = target->get_entity_id();
             VecCopy(&pkt1.pos, &target->position);
             pkt1.angle = ang + ANGLE_DEGREES(180);
             pkt1.send();
@@ -396,7 +369,7 @@ void TObjNpcBase::update_conversation() {
                 rotation.y = ang;
                 request_action(MOTION_STAND);
                 pkt2.init();
-                pkt2.header.client_id = target->get_entity_id();
+                pkt2.entity_id = target->get_entity_id();
                 VecCopy(&pkt2.pos, &target->position);
                 pkt2.angle = rotation.y + ANGLE_DEGREES(180);
                 pkt2.send();
@@ -470,7 +443,7 @@ void TObjNpcBase::update_conversation() {
             }
             if (target != 0 && local_client_id == target->get_entity_id()) {
                 player = get_player_by_client_id(local_client_id);
-                if (player != NULL && player->check_player_flag1()) {
+                if (player != NULL && player->has_movement_hold()) {
                     send_release_hold(player);
                 }
             }
@@ -558,9 +531,6 @@ void TObjNpcBase::setup_common() {
     apply_set_params(0, 1);
 }
 
-#pragma push
-#pragma pool_data off
-
 void TObjNpcBase::draw_debug_info() {
     home_rotation_y = rotation.y;
     uses_area_flags = 0;
@@ -589,5 +559,3 @@ void TObjNpcBase::draw_debug_info() {
 void TObjNpcBase::vfunc_91() {}
 
 void TObjNpcBase::vfunc_92() {}
-
-#pragma pop

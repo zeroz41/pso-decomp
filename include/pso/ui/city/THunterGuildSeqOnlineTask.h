@@ -18,7 +18,7 @@ public:
 };
 
 // TObject::m_name strings of the online hunter-guild sequence classes (.sdata, defined in
-// THunterGuildSeqOnlineTask.cpp in this order).
+// THunterGuildSeqOnline.cpp in this order).
 extern const char *hunter_guild_seq_online_task_name;
 extern const char *hunter_guild_seq_online_server_name;
 extern const char *hunter_guild_seq_online_client_name;

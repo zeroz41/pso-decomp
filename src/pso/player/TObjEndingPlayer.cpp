@@ -32,6 +32,7 @@ BmlMotionEntry **player_ending_motion_object;
 
 #include "pso/boss/darkfalz/TBoss4DarkFalz.h"
 #include "pso/player/TPlyInventory.h"
+#include "pso/object/base/TObjMotionInline.h"
 
 EquippedWeaponAndMag::EquippedWeaponAndMag() {
     s32 i;
@@ -75,7 +76,7 @@ void create_player_ending_motion() {
 }
 
 void free_player_ending_motion() {
-    TLobby::free_nodes_with_id(player_ending_motion_object);
+    free_resource_files_with_root(player_ending_motion_object);
     player_ending_motion_object = NULL;
     TObjPlayer::free_shared_data();
 }
@@ -110,9 +111,9 @@ void TObjEndingPlayer::render() {
 
 TObjEndingPlayer *TObjEndingPlayer::create(TPlyCharData *data) {
     EndingPlayerRecord record;
-    copy_player_visual_record(&record.visual, &data->m_disp_part2);
+    record.visual = data->m_disp_part2;
     record.stats = data->m_stats;
-    copy_equipped_weapon_and_mag(data->m_inventory.m_num_items, data->m_inventory.get_items(), record.equipment.items);
+    copy_equipped_weapon_and_mag(data->m_num_items, data->get_items(), record.equipment.items);
     return new TObjEndingPlayer(tl_03, &record);
 }
 
@@ -125,7 +126,7 @@ Vec *TObjEndingPlayer::set_position_from(const Vec *pos) {
 }
 
 // Creates and equips a new item of the given group and kind.
-void TObjPlayer::trade_item_by_group_kind(s16 group, s16 kind) {
+void TObjEndingPlayer::trade_item_by_group_kind(s16 group, s16 kind) {
     TItemData item_data;
     item_data.init();
     item_data.data1.data_u8[1] = group;
@@ -135,7 +136,7 @@ void TObjPlayer::trade_item_by_group_kind(s16 group, s16 kind) {
 }
 
 // Creates the item `item_data` describes and equips it, deleting the item in its slot first.
-void TObjPlayer::process_trade_target(TItemData *item_data) {
+void TObjEndingPlayer::process_trade_target(TItemData *item_data) {
     TItem *item;
 
     item_data->id = advance_item_id_counter(get_entity_id());

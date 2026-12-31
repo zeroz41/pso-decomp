@@ -53,6 +53,19 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/object/base/AttackKind.h"
+#include "pso/effect/particle/ParticleFactory.h"
+#include <ginja/GinjaMaterialState.h>
+#include "pso/system/GameModeQueries.h"
+#include <ginja/TextureState.h>
+#include "pso/render/NinjaUtil.h"
+#include "pso/render/model_render_state.h"
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixTransforms.h>
+#include <ginja/MatrixReflect.h>
+#include <ginja/ChunkModelDraw.h>
+#include <ginja/ChunkModelNodeCallback.h>
+#include <ginja/DebugFont.h>
+#include "pso/boss/DragonAttackParams.h"
 
 const char *re2_flower_class_name = re2_flower_class_name_string;
 // The variant's movement block (get_battle_movement_params of re2_flower_movement_param_ids), set by the constructor.
@@ -79,7 +92,6 @@ CollisionBody re2_flower_tower_collision_bodies[2] = {
     { { 0.0f, 0.0f, 0.0f }, 20.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f }
 };
 
-__declspec(section ".data")
 const char *bm_ene_re2_flower_model_names[2] = { re2_flower_model_name_re2_b_flower_root_nj, NULL };
 const char *bm_ene_re2_flower_motion_names[8] = {
     re2_flower_motion_name_attack_re2_b_root_njm, re2_flower_motion_name_damege_re2_b_root_njm,
@@ -118,8 +130,7 @@ void load_re2_flower_resources(void) {
     __memcpy(&binding, &re2_flower_animation_binding, sizeof(binding));
     binding.motions = re2_flower_bml_resource->motions;
     models = re2_flower_bml_resource->models;
-    TObjNpcEnemy::register_animated_chunk(0x37, models->model, models->texlist, &binding, re2_flower_five,
-                                          re2_flower_zero);
+    TObjNpcEnemy::register_animated_chunk(0x37, models->model, models->texlist, &binding, 5.0f, 0.0f);
 }
 
 TObjEnemy *TObjEneRe2Flower::create(EnemyPlacement *set_data) {
@@ -184,11 +195,11 @@ TObjEneRe2Flower::TObjEneRe2Flower(TObject *parent, EnemyPlacement *set_data) : 
     } else {
         initialize_enemy_state(RT_INDEX_POISON_LILY);
     }
-    wall_reach = re2_flower_five;
+    wall_reach = 5.0f;
     enemy_init_acquire_period(30);
     enemy_init_validate_period(30);
     base_yaw = rotation.y;
-    draw_offset_y = re2_flower_zero;
+    draw_offset_y = 0.0f;
     pad_3cc = 0;
     retarget_counter = 0;
     hit_cooldown = 0;
@@ -203,7 +214,7 @@ TObjEneRe2Flower::TObjEneRe2Flower(TObject *parent, EnemyPlacement *set_data) : 
     swing_count = 0;
     pad_41c = 0;
     target_angle = 0;
-    sink_depth = re2_flower_zero;
+    sink_depth = 0.0f;
     charge_effect = NULL;
     sync_center_offset();
     update_body_colliders();
@@ -320,7 +331,7 @@ void TObjEneRe2Flower::update_body_colliders() {
     set_part_local_pos(node_points, 0);
 }
 
-void TObjEneRe2Flower::set_child_flags() {
+void TObjEneRe2Flower::enable_collision_body() {
     if (is_tower_variant()) {
         bodies[0].flags |= COLLISION_BODY_ENABLED;
         return;
@@ -328,7 +339,7 @@ void TObjEneRe2Flower::set_child_flags() {
     bodies[1].flags |= COLLISION_BODY_ENABLED;
 }
 
-void TObjEneRe2Flower::clear_child_flags() {
+void TObjEneRe2Flower::disable_collision_body() {
     if (is_tower_variant()) {
         bodies[0].flags &= ~COLLISION_BODY_ENABLED;
         return;
@@ -356,7 +367,7 @@ TObjPlayer *TObjEneRe2Flower::find_target_in_range() {
     TObjPlayer *result = NULL;
     TObjPlayer *p;
     s32 i;
-    n = TLobby::get_registered_player_count();
+    n = get_registered_player_count();
     for (i = 0; i < n; i++) {
         p = TObjPlayer::get_player_data(i);
         if (is_valid_target(p) && !p->is_remotely_controlled()) {
@@ -430,7 +441,7 @@ void TObjEneRe2Flower::state_fade_in(s32 reason) {
     case ENEMY_STATE_ENTER:
         requested_action = 1;
         set_intangible();
-        clear_child_flags();
+        disable_collision_body();
         flags |= 8;
         set_next_mode(STATE_WAIT);
         enemy_clear_target();
@@ -463,7 +474,7 @@ void TObjEneRe2Flower::state_wait(s32 reason) {
     case ENEMY_STATE_ENTER:
         requested_action = 1;
         clear_intangible();
-        clear_child_flags();
+        disable_collision_body();
         flags &= ~8;
         set_next_mode(STATE_WAIT);
         enemy_clear_target();
@@ -498,7 +509,7 @@ void TObjEneRe2Flower::state_chase_target(s32 reason) {
             requested_action = 2;
         }
         clear_intangible();
-        set_child_flags();
+        enable_collision_body();
         flags &= ~8;
         set_next_mode(STATE_CHASE_TARGET);
         state_timer = 0;
@@ -559,7 +570,7 @@ void TObjEneRe2Flower::state_shoot(s32 reason) {
     case ENEMY_STATE_ENTER:
         requested_action = 0;
         clear_intangible();
-        set_child_flags();
+        enable_collision_body();
         flags &= ~8;
         set_next_mode(STATE_CHASE_TARGET);
         charge_effect = NULL;
@@ -615,7 +626,7 @@ void TObjEneRe2Flower::state_attack(s32 reason) {
     case ENEMY_STATE_ENTER:
         requested_action = 7;
         clear_intangible();
-        set_child_flags();
+        enable_collision_body();
         flags &= ~8;
         set_next_mode(STATE_CHASE_TARGET);
         state_step = 0;
@@ -633,16 +644,16 @@ void TObjEneRe2Flower::state_attack(s32 reason) {
         enemy_validate_retained_target();
         switch (state_timer) {
         case 0:
-            if (is_passing_frame((frame_count - re2_flower_one) - play_speed)) {
+            if (is_passing_frame((frame_count - 1.0f) - play_speed)) {
                 swing_count++;
                 if ((f32)swing_count >= 3.0f) {
                     state_timer = 1;
-                    play_speed = re2_flower_zero;
+                    play_speed = 0.0f;
                 }
-            } else if (is_passing_frame(re2_flower_ten)) {
+            } else if (is_passing_frame(10.0f)) {
                 if (enemy_check_target_valid() != 0) {
-                    if (current_target->select_melee_contact_body(this, re2_flower_one) != 0) {
-                        current_target->receive_physical_attack(this, re2_flower_one);
+                    if (current_target->select_melee_contact_body(this, 1.0f) != 0) {
+                        current_target->receive_physical_attack(this, 1.0f);
                         current_target->apply_knockback_from_attacker(this, 3.0f);
                     }
                 }
@@ -671,7 +682,7 @@ void TObjEneRe2Flower::state_curse(s32 reason) {
         requested_action = 1;
         clear_intangible();
         set_invulnerable();
-        clear_child_flags();
+        disable_collision_body();
         flags &= ~8;
         state_step = 0;
         state_timer = 0;
@@ -719,7 +730,7 @@ void TObjEneRe2Flower::state_damaged(s32 reason) {
     case ENEMY_STATE_ENTER:
         requested_action = 4;
         clear_intangible();
-        clear_child_flags();
+        disable_collision_body();
         flags &= ~8;
         debug_effect_hook(242);
         play_sound_effect(remap_sound_for_variant(0x4003AB13), &position, 0, 0);
@@ -759,12 +770,12 @@ void TObjEneRe2Flower::state_die(s32 reason) {
     case ENEMY_STATE_ENTER:
         requested_action = 5;
         clear_intangible();
-        clear_child_flags();
+        disable_collision_body();
         flags &= ~8;
         refresh_and_send_entity_flags();
         debug_effect_hook(242);
         state_step = 0;
-        sink_depth = re2_flower_zero;
+        sink_depth = 0.0f;
         play_sound_effect(remap_sound_for_variant(0x4003A812), &position, 0, 0);
         play_effect_if_v2(-0x200);
         return;
@@ -780,10 +791,10 @@ void TObjEneRe2Flower::state_die(s32 reason) {
             advance_animation();
             if (test_motion_held()) {
                 state_step = 1;
-                x = re2_flower_ten * sin_table_lookup(rotation.y);
-                effect_pos.y = re2_flower_zero;
+                x = 10.0f * sin_table_lookup(rotation.y);
+                effect_pos.y = 0.0f;
                 effect_pos.x = x;
-                effect_pos.z = re2_flower_ten * cos_table_lookup(rotation.y);
+                effect_pos.z = 10.0f * cos_table_lookup(rotation.y);
                 vec3_add_to(&effect_pos, &position);
                 if (is_tower_variant()) {
                     spawn_dead_spot_kind0_scale7_5(&effect_pos, 50);
@@ -822,5 +833,274 @@ void TObjEneRe2Flower::state_destroy(s32 reason) {
     case ENEMY_STATE_DECIDE:
         queue_destruction();
         return;
+    }
+}
+
+void TObjEneRe2Flower::state_laugh(s32 reason) {
+    switch (reason) {
+    case ENEMY_STATE_ENTER:
+        requested_action = 6;
+        clear_intangible();
+        disable_collision_body();
+        flags &= ~8;
+        set_next_mode(STATE_CHASE_TARGET);
+        state_step = 0;
+        play_sound_effect(remap_sound_for_variant(0x4003A315), &position, 0, 0);
+        play_effect_if_v2(-0x200);
+        return;
+    case ENEMY_STATE_DECIDE:
+        if (is_passing_frame(frame_count - 1.0f)) {
+            transition_enemy_state(STATE_CHASE_TARGET);
+        }
+        update_ground_contact();
+        update_body_colliders();
+        return;
+    case ENEMY_STATE_UPDATE:
+        advance_animation();
+        state_step++;
+        noop();
+        return;
+    case ENEMY_STATE_LEAVE:
+        flags &= ~2;
+    case 1:
+        return;
+    }
+}
+
+void TObjEneRe2Flower::state_self_destruct(s32 reason) {
+    s32 step;
+    Vec v;
+    switch (reason) {
+    case ENEMY_STATE_ENTER:
+        requested_action = 1;
+        clear_intangible();
+        disable_collision_body();
+        flags &= ~8;
+        set_next_mode(STATE_SELF_DESTRUCT);
+        if (!(flags & 4)) {
+            flags |= 4;
+            state_step = 0;
+            target_angle = 0;
+            state_timer = 1;
+            blink_level = 0;
+            hit_cooldown = 0;
+        }
+        break;
+    case 1:
+    case ENEMY_STATE_LEAVE:
+        break;
+    case ENEMY_STATE_DECIDE:
+        if (state_step > 450) {
+            actorFlags |= ACTOR_FLAG_DEAD;
+            transition_enemy_state(STATE_DIE);
+            VecCopy(&v, &position);
+            v.y += 5.0f;
+            spawn_particle_effect_with_flags(&v, 211, PARTICLE_FLAG_ANY_DISTANCE);
+            {
+                DragonAttackParams prm = re2_flower_tower_attack_params;
+                prm.contact.recoil = prm.attack.power = re2_flower_movement_params->values.floats[0];
+                if (is_tower_variant()) {
+                    setup_attack_at_owner(&prm);
+                } else {
+                    setup_attack_at_owner(&enemy_dd_attack_param_block);
+                }
+            }
+            play_sound_effect(remap_sound_for_variant(0x4003A311), &position, 0, 0);
+        }
+        break;
+    case ENEMY_STATE_UPDATE:
+        advance_animation();
+        if (hit_cooldown > 0) {
+            hit_cooldown--;
+            if (hit_cooldown == 0) {
+                clear_attack_receipts();
+            }
+        }
+        if (check_v2_mode()) {
+            state_step += 20;
+        } else {
+            state_step += 1;
+        }
+        if (state_step < 300) {
+            step = 17;
+            rotation.y += 0x400;
+        } else if (state_step < 360) {
+            step = 34;
+            rotation.y += 0x800;
+        } else if (state_step < 435) {
+            step = 68;
+            rotation.y += 0x1000;
+        } else {
+            step = 68;
+        }
+        if (state_step < 435) {
+            if (state_timer == 0) {
+                blink_level += step;
+                if (blink_level > 0xFF) {
+                    blink_level = 0xFF - (blink_level - 0xFF);
+                    state_timer = 1;
+                    play_sound_effect(remap_sound_for_variant(0x4003AD10), &position, 0, 0);
+                }
+            } else {
+                blink_level -= step;
+                if (blink_level < 0) {
+                    blink_level = -blink_level;
+                    state_timer = 0;
+                }
+            }
+        } else {
+            blink_level = 0xFF;
+        }
+        update_ground_contact();
+        update_body_colliders();
+        noop();
+        break;
+    }
+}
+
+void TObjEneRe2Flower::notify_bomb_hit() {
+    flags |= 0x2;
+}
+
+void TObjEneRe2Flower::run_demo_task() {}
+
+void update_effect_sequence(NJS_OBJECT *) {
+    switch (re2_flower_node_index) {
+    case 1:
+        rotate_matrix_y(0, re2_flower_node_yaw);
+        break;
+    case 14:
+        push_matrix();
+        forward_split_screen_view_matrix();
+        matrix_mult_vec_array(NULL, re2_flower_node_points, re2_flower_node_points, 2);
+        pop_matrix();
+        break;
+    }
+    re2_flower_node_index += 1;
+}
+
+void TObjEneRe2Flower::render() {
+    s32 visible;
+    GinjaTextureState *save8;
+    GinjaTextureState *save14;
+    if (check_demo_mode()) {
+        render_demo();
+        return;
+    }
+    if (mode == STATE_DESTROY) {
+        return;
+    }
+    if (is_online()) {
+        if (is_tower_variant()) {
+            visible = classify_actor_view_detail(600.0f, 600.0f, 25.0f);
+        } else {
+            visible = classify_actor_view_detail(view_detail_near_depth, view_detail_far_depth, 25.0f);
+        }
+    } else if (update_object_view_visibility(400.0f, 25.0f) != 0) {
+        visible = 1;
+    } else {
+        visible = 0;
+    }
+    if (visible != 0) {
+        if (mode != STATE_DIE) {
+            Vec v = re2_flower_shadow_scale[0];
+            draw_ground_shadow(&v, 0);
+        }
+        update_secondary_light();
+        if (!is_tower_variant() && is_rare_variant()) {
+            save8 = texlist->textures[0].texture;
+            save14 = texlist->textures[1].texture;
+            texlist->textures[0].texture = texlist->textures[2].texture;
+            texlist->textures[1].texture = texlist->textures[3].texture;
+        }
+        set_texture_list(texlist);
+        push_matrix();
+        post_translate_matrix(&position.x);
+        rotate_matrix_y(0, base_yaw);
+        saved_model_render_flags = model_render_flags;
+        set_alpha_ref_override(0);
+        enable_model_depth_write();
+        translate_matrix(0, 0.0f, draw_offset_y, 0.0f);
+        re2_flower_node_yaw = rotation.y - base_yaw;
+        re2_flower_node_points = &node_points[0];
+        node_points[0].x = 0.0f;
+        node_points[0].y = 2.0f;
+        node_points[0].z = 0.0f;
+        node_points[1].x = 0.0f;
+        node_points[1].y = 7.0f;
+        node_points[1].z = 0.0f;
+        scale_matrix(0, 1.3f, 1.3f, 1.3f);
+        set_chunk_model_node_callback(update_effect_sequence);
+        if (mode == STATE_SELF_DESTRUCT) {
+            s32 c = (blink_level & 0xFF) << 16;
+            re2_flower_node_index = -1;
+            toggle_particle_effect();
+            draw_with_alt_model(c);
+            end_effect_render();
+        } else {
+            re2_flower_node_index = 0;
+            toggle_particle_effect();
+            if (flags & 8) {
+                if (appear_fade.has_visible_opacity()) {
+                    appear_fade.begin_fade_render();
+                    if (defer_render() == 0) {
+                        draw();
+                    }
+                    appear_fade.end_fade_render();
+                }
+            } else if (visible == 1) {
+                draw();
+            } else {
+                draw_motion_model();
+            }
+            end_effect_render();
+        }
+        set_chunk_model_node_callback(0);
+        restore_alpha_ref();
+        model_render_flags = saved_model_render_flags;
+        pop_matrix();
+        update_primary_light();
+        if (!is_tower_variant() && is_rare_variant()) {
+            texlist->textures[0].texture = save8;
+            texlist->textures[1].texture = save14;
+        }
+        return;
+    }
+    node_points[0].x = position.x;
+    node_points[0].y = 2.0f + position.y;
+    node_points[0].z = position.z;
+    node_points[1].x = position.x;
+    node_points[1].y = 7.0f + position.y;
+    node_points[1].z = position.z;
+}
+
+void TObjEneRe2Flower::render_demo() {
+    GinjaTextureState *save8;
+    GinjaTextureState *save14;
+    if (update_object_view_visibility(400.0f, 25.0f) == 0) {
+        return;
+    }
+    Vec v = re2_flower_demo_shadow_scale[0];
+    draw_ground_shadow(&v, 0);
+    if (!is_tower_variant() && is_rare_variant()) {
+        save8 = texlist->textures[0].texture;
+        save14 = texlist->textures[1].texture;
+        texlist->textures[0].texture = texlist->textures[2].texture;
+        texlist->textures[1].texture = texlist->textures[3].texture;
+    }
+    set_texture_list(texlist);
+    push_matrix();
+    post_translate_matrix(&position.x);
+    rotate_matrix_y(0, rotation.y);
+    enable_model_depth_write();
+    toggle_particle_effect();
+    set_alpha_ref_override(0);
+    draw_chunk_object(model);
+    restore_alpha_ref();
+    end_effect_render();
+    pop_matrix();
+    if (!is_tower_variant() && is_rare_variant()) {
+        texlist->textures[0].texture = save8;
+        texlist->textures[1].texture = save14;
     }
 }

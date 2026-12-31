@@ -41,10 +41,9 @@
 #include <ginja/GinjaMaterial.h>
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/system/GameModeQueries.h"
 
 extern "C" {
-__declspec(section ".data")
 const char *fe_obj_hako_i_rail_model_names[3] = { "fe_obj_hako_i_rail.gj", "fe_obj_hako_ido.gj", NULL };
 const char *fe_obj_hako_i_rail_motion_names[1] = { NULL };
 BmlResourceDescriptor container_ido_resource_descriptor = { "fe_obj_hako_i_rail.bml", fe_obj_hako_i_rail_model_names,
@@ -216,7 +215,7 @@ void TObjContainerIdo::render() {
             fading = fade.updateFromCamera(&position);
         }
         if (fading != 0) {
-            fade.set_flags_and_apply_damage_color();
+            fade.begin_fade_render();
         }
         {
             NJS_TEXLIST *textures = container_ido_textures;
@@ -237,7 +236,7 @@ void TObjContainerIdo::render() {
         draw_ginja_object(get_bml_model(container_ido_model_archive, 1));
         pop_matrix();
         if (fading != 0) {
-            fade.clear_flag_and_notify();
+            fade.end_fade_render();
         }
     }
 }

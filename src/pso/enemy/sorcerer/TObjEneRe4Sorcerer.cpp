@@ -1,6 +1,5 @@
 
 
-#define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/map/Episode.h"
 #include "pso/map/CsnGroundQuery.h"
@@ -104,6 +103,7 @@
 #include "ArrayCount.h"
 #include "pso/enemy/EnemyStateEvent.h"
 #include "pso/enemy/EnemyRtIndex.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 extern "C" {
 
@@ -384,7 +384,7 @@ s32 TObjEneRe4Sorcerer::select_attack_target(f32 ranger_range_sq, f32 range_sq) 
         id = NO_ENTITY_ID;
         o1 = find_entity_by_id(this->bit_ids[0]);
         o2 = find_entity_by_id(this->bit_ids[1]);
-        first = TLobby::get_registered_player_count();
+        first = get_registered_player_count();
         n = first + get_enemy_count();
         for (i = first; i < n; i++) {
             p = (TObjAction *)TObjPlayer::get_player_data(i);
@@ -409,7 +409,7 @@ s32 TObjEneRe4Sorcerer::select_attack_target(f32 ranger_range_sq, f32 range_sq) 
         f32 e;
         tA = NO_ENTITY_ID;
         tB = tA;
-        m = TLobby::get_registered_player_count();
+        m = get_registered_player_count();
         for (j = 0; j < m; j++) {
             q = (TObjAction *)TObjPlayer::get_player_data(j);
             if (is_alive((TObjBase *)q)) {
@@ -953,16 +953,16 @@ void TObjEneRe4Sorcerer::update_attack_state(s32 reason) {
         case ATTACK_STEP_CAST:
             if ((this->frame >= 11.0f) && (step == ATTACK_STEP_CAST)) {
                 if (bit != NULL) {
-                    state = bit->get_state();
+                    state = bit->get_cast_state();
                 } else {
-                    state = 3;
+                    state = TObjEneRe4Bit::CAST_STATE_KILLED;
                 }
                 switch (state) {
-                case 2:
+                case TObjEneRe4Bit::CAST_STATE_RAISED:
                     this->state_step = ATTACK_STEP_FINISH;
                     this->cast_technique();
                     break;
-                case 3:
+                case TObjEneRe4Bit::CAST_STATE_KILLED:
                     this->state_step = ATTACK_STEP_FINISH;
                     break;
                 }
@@ -1028,7 +1028,7 @@ void TObjEneRe4Sorcerer::update_warp_state(s32 reason) {
         switch (state_timer) {
         case WARP_STEP_SEARCH_PLAYERS:
             mask = 0;
-            n = TLobby::get_registered_player_count();
+            n = get_registered_player_count();
             *t = 0.0f;
             for (i = 0; i < n; i++) {
                 p = (TObjAction *)TObjPlayer::get_player_data(i);
@@ -1049,7 +1049,7 @@ void TObjEneRe4Sorcerer::update_warp_state(s32 reason) {
             }
             break;
         case WARP_STEP_SEARCH_ENEMIES:
-            j = TLobby::get_registered_player_count();
+            j = get_registered_player_count();
             n = j + get_enemy_count();
             *t = 0.0f;
             for (; j < n; j++) {
@@ -1149,16 +1149,16 @@ void TObjEneRe4Sorcerer::update_cure_state(s32 reason) {
         case CURE_STEP_CAST:
             if ((this->frame >= 11.0f) && (step == CURE_STEP_CAST)) {
                 if (bit != NULL) {
-                    state = bit->get_state();
+                    state = bit->get_cast_state();
                 } else {
-                    state = 3;
+                    state = TObjEneRe4Bit::CAST_STATE_KILLED;
                 }
                 switch (state) {
-                case 2:
+                case TObjEneRe4Bit::CAST_STATE_RAISED:
                     this->state_step = CURE_STEP_FINISH;
                     this->cast_resta();
                     break;
-                case 3:
+                case TObjEneRe4Bit::CAST_STATE_KILLED:
                     this->state_step = CURE_STEP_FINISH;
                     break;
                 }
@@ -1309,12 +1309,12 @@ void TObjEneRe4Sorcerer::render() {
         toggle_particle_effect();
         draw_model = 1;
         if (behavior_flags & 4) {
-            fade.set_flags_and_apply_damage_color();
+            fade.begin_fade_render();
             if (defer_render() != 0) {
                 draw_model = 0;
             }
         } else if (fading != 0) {
-            camera_fade->set_flags_and_apply_damage_color();
+            camera_fade->begin_fade_render();
             if (defer_render() != 0) {
                 draw_model = 0;
             }
@@ -1335,14 +1335,14 @@ void TObjEneRe4Sorcerer::render() {
             } else {
                 draw_motion_model();
             }
-            model_render_flags &= 0xFEFFFFFF;
+            model_render_flags &= ~0x1000000;
             set_chunk_model_node_callback(NULL);
             pop_matrix();
         }
         if (behavior_flags & 4) {
-            fade.clear_flag_and_notify();
+            fade.end_fade_render();
         } else if (fading != 0) {
-            camera_fade->clear_flag_and_notify();
+            camera_fade->end_fade_render();
         }
         model_render_flags = saved_model_render_flags;
         update_primary_light();

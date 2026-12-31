@@ -10,6 +10,7 @@
 #include "pso/system/ControllerInputState.h"
 #include "pso/enemy/EnemyStateEvent.h"
 #include "pso/enemy/EnemyRtIndex.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
 
 struct NJS_OBJECT;
 
@@ -115,6 +116,7 @@ struct NJS_OBJECT;
 #include "pso/boss/derolle/TObjBoss2CeilJunk.h"
 
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
+#include "pso/system/GameUtil.h"
 #include "pso/boss/derolle/TObjBoss2RaftSplash.h"
 
 #include "pso/enemy/berura/TObjEneRe7Berura.h"
@@ -132,6 +134,15 @@ struct NJS_OBJECT;
 #include "pso/system/BmlResourceDescriptor.h"
 
 #include <stddef.h>
+
+const f32 boss2_water_level = -10.0f;
+const f32 boss2_tunnel_splash_y = -5.0f;
+const f32 boss2_model_scale = 2.0f;
+const f32 breakup_floor_height = 1.15f;
+const f32 boss2_platform_max = 76.0f;
+const f32 boss2_platform_min = -75.0f;
+const f32 boss2_platform_max_z = 76.0f;
+const f32 boss2_platform_min_z = -75.0f;
 
 // The model nodes whose positions derolle_capture_node_points records into node_positions, -1 ended.
 const s32 derolle_position_node_ids[21] = {
@@ -383,8 +394,8 @@ Vec derolle_capture_origin;     // the node-local point derolle_capture_node_poi
 NJS_OBJECT derolle_breakup_stub_nodes[11];
 
 void TBoss2DeRolLe::init_6x14(DeRolLeActionTargetPacket *packet) {
-    packet->header.subcommand = SUBCMD_6x14_DE_ROL_LE_BOSS_ACTIONS_WITH_TARGET;
-    packet->header.size = 3;
+    packet->subcommand = SUBCMD_6x14_DE_ROL_LE_BOSS_ACTIONS_WITH_TARGET;
+    packet->size = 3;
 }
 
 void TBoss2DeRolLe::update_and_send(DeRolLeActionTargetPacket *packet) {
@@ -393,8 +404,8 @@ void TBoss2DeRolLe::update_and_send(DeRolLeActionTargetPacket *packet) {
 }
 
 void TBoss2DeRolLe::init_6x13(DeRolLeActionPacket *packet) {
-    packet->header.subcommand = SUBCMD_6x13_DE_ROL_LE_BOSS_ACTIONS;
-    packet->header.size = 2;
+    packet->subcommand = SUBCMD_6x13_DE_ROL_LE_BOSS_ACTIONS;
+    packet->size = 2;
 }
 
 void TBoss2DeRolLe::send_6x13(DeRolLeActionPacket *packet) {
@@ -403,13 +414,13 @@ void TBoss2DeRolLe::send_6x13(DeRolLeActionPacket *packet) {
 }
 
 void TBoss2DeRolLe::swap_6x13_fields(DeRolLeActionPacket *packet) {
-    packet->header.bswap();
+    packet->bswap_header();
     bswap_16((u16 *)&packet->state);
     bswap_16((u16 *)&packet->sequence_index);
 }
 
 void TBoss2DeRolLe::swap_endian(DeRolLeActionTargetPacket *packet) {
-    packet->header.bswap();
+    packet->bswap_header();
     bswap_16((u16 *)&packet->state);
     bswap_16((u16 *)&packet->sequence_index);
     bswap_32((u32 *)&packet->target_id);
@@ -562,7 +573,7 @@ void TBoss2DeRolLe::load_resources() {
     TBoss2Tentacle::load_shared_model();
     TBoss2Mine::load_resources();
     for (k = 0; k < ARRAY_COUNT(derolle_mine_offsets); k++) {
-        TObjBoss2Tunnel::adjust_to_ground(&derolle_mine_offsets[k], &TBoss2DeRolLe::mine_ground_targets[k]);
+        adjust_to_ground(&derolle_mine_offsets[k], &TBoss2DeRolLe::mine_ground_targets[k]);
     }
     TBoss2Fin::init_effect_table();
     res = TBoss2DeRolLe_Define::model_archive;
@@ -965,7 +976,7 @@ void TBoss2DeRolLe::set_state_and_send(s32 state) {
     dispatch_action(state, ENEMY_STATE_SEND_REQUEST);
     if (state == MODE_LAUNCH_TARGET_MINES || (state - MODE_TENTACLE_VOLLEY_AT_0) <= 1U || state == MODE_LASER_ATTACK) {
         init_6x14(&target_packet);
-        target_packet.header.client_id = entity_id;
+        target_packet.entity_id = entity_id;
         target_packet.state = state;
         target_packet.sequence_index = action_index;
         target_packet.target_id = target_id;
@@ -973,7 +984,7 @@ void TBoss2DeRolLe::set_state_and_send(s32 state) {
         return;
     }
     init_6x13(&packet);
-    packet.header.client_id = entity_id;
+    packet.entity_id = entity_id;
     packet.state = state;
     packet.sequence_index = action_index;
     send_6x13(&packet);
@@ -1274,7 +1285,7 @@ void TBoss2DeRolLe::pick_random_target() {
     s32 j;
     s32 i;
 
-    n = TLobby::get_registered_player_count();
+    n = get_registered_player_count();
     if (n == 0) {
         enemy_clear_target();
         return;
@@ -1364,7 +1375,7 @@ void handle_6x13_de_rol_le_boss_actions(game_subcommand *subcommand) {
     DeRolLeActionPacket *packet = static_cast<DeRolLeActionPacket *>(subcommand);
     TBoss2DeRolLe *boss;
     TBoss2DeRolLe::swap_6x13_fields(packet);
-    boss = (TBoss2DeRolLe *)get_enemy_entity(packet->header.client_id);
+    boss = (TBoss2DeRolLe *)get_enemy_entity(packet->entity_id);
     if (boss != NULL) {
         boss->init_from_param(packet);
     }
@@ -1374,7 +1385,7 @@ void handle_6x14_de_rol_le_boss_actions_with_target(game_subcommand *subcommand)
     DeRolLeActionTargetPacket *packet = static_cast<DeRolLeActionTargetPacket *>(subcommand);
     TBoss2DeRolLe *boss;
     TBoss2DeRolLe::swap_endian(packet);
-    boss = (TBoss2DeRolLe *)get_enemy_entity(packet->header.client_id);
+    boss = (TBoss2DeRolLe *)get_enemy_entity(packet->entity_id);
     if (boss != NULL) {
         boss->set_params(packet);
     }
@@ -2805,7 +2816,7 @@ void TBoss2DeRolLe::handle_tentacle_volley_state(u32 reason, s32 side) {
                     v.x = r * sin_table_lookup(a);
                     v.y = -1.85f;
                     v.z = r * cos_table_lookup(a);
-                    TObjBoss2Tunnel::adjust_to_ground(&v, &v);
+                    adjust_to_ground(&v, &v);
                 }
                 tentacles[state_ints[1]]->start_attack_at_target(&v, state_ints[3]);
                 state_ints[1]++;
@@ -3681,20 +3692,13 @@ void derolle_capture_node_points(NJS_OBJECT *) {
 
 void TBoss2DeRolLe::derolle_begin_node_capture() {
     derolle_capture_node_index = 0;
-    copy_argb(&derolle_capture_color, &body_color);
+    derolle_capture_color = body_color;
     derolle_capture_flags = state_flags;
     derolle_capture_position_index = 0;
     derolle_capture_positions = node_positions;
     derolle_capture_tentacle_matrices = tentacle_matrices;
     derolle_capture_node_matrices = node_matrices;
     derolle_capture_part_points = part_points;
-}
-
-void copy_argb(NJS_ARGB *dst, NJS_ARGB *src) {
-    dst->a = src->a;
-    dst->r = src->r;
-    dst->g = src->g;
-    dst->b = src->b;
 }
 
 void TBoss2DeRolLe::render() {
@@ -3737,7 +3741,7 @@ void TBoss2DeRolLe::render() {
     {
         NJS_ARGB saved;
         col = &scene_light_state.color;
-        copy_argb(&saved, col);
+        saved = *col;
         if (TObjBoss2Tunnel::is_fog_on()) {
             scene_light_state.color.r = 0.3f;
             scene_light_state.color.g = 0.4f;
@@ -3746,7 +3750,7 @@ void TBoss2DeRolLe::render() {
             ambient_light_instance->update_stub();
         }
         this->draw();
-        copy_argb(col, &saved);
+        *col = saved;
     }
     set_chunk_model_node_callback(NULL);
     current_scene_light->debug_scene_light_hook();
@@ -3815,7 +3819,7 @@ void TBoss2DeRolLe::render_body() {
         idx = 16;
     }
     motion = motion_list[action_table[idx].motion].motion;
-    if (test_previous_buttons_packed(&controller_input_state.controllers[2], BUTTON_A)) {
+    if (test_held_buttons_with_cstick(&controller_input_state.controllers[2], BUTTON_A)) {
         max = motion->nbFrame - 1;
         this->frame += parameters[2];
         while (this->frame < 0.0f) {

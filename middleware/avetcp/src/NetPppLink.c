@@ -65,8 +65,6 @@ s16 ppp_link_init(void) {
     return r;
 }
 
-#pragma push
-#pragma optimization_level 3
 s16 ppp_link_send_packet(s16 ch, s16 mode, u8 *addr, NetPacket *packet) {
     s16 len;
     PppFrame *pkt;
@@ -88,10 +86,7 @@ s16 ppp_link_send_packet(s16 ch, s16 mode, u8 *addr, NetPacket *packet) {
     unlock_mutex(net_thread_state.mutex);
     return 0;
 }
-#pragma pop
 
-#pragma push
-#pragma optimization_level 3
 s16 ppp_link_forward_packet(s16 ch, u8 *addr, NetPacket *packet) {
     s16 len;
     PppFrame *pkt;
@@ -113,7 +108,6 @@ s16 ppp_link_forward_packet(s16 ch, u8 *addr, NetPacket *packet) {
     unlock_mutex(net_thread_state.mutex);
     return 0;
 }
-#pragma pop
 
 s32 ppp_link_free_buffer(s16 ch, u8 *addr) {
     PppLink *p = &lobby_net_buffer_desc_b;

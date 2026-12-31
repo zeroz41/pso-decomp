@@ -23,9 +23,16 @@ struct ShortMailEntry {
     s8 flags;
     u8 padding[3];
 
-    s32 get_sender_card_id();
+    s32 get_sender_card_id() {
+        return sender_card_id;
+    }
+
     u32 get_id();
-    char *get_sender_name();
+
+    char *get_sender_name() {
+        return sender_name;
+    }
+
     char *get_body();
     s8 get_flags();
     void set_replied();
@@ -53,5 +60,24 @@ ShortMailEntry *find_short_mail_by_id(u32 id);
 s32 find_free_short_mail_slot();
 void clear_short_mails();
 void remove_short_mail_at(s32 idx);
+
+void send_simple_mail(s32 target_card_id, void *message);
+
+void clear_new_mail_flag();
+int get_short_mail_entry_count();
+void clear_com_card_active();
+
+inline void ShortMailEntry::set_replied() {
+    flags &= ~0xA;
+    flags |= 4;
+}
+
+inline char *ShortMailEntry::get_body() {
+    return body;
+}
+
+inline s8 ShortMailEntry::get_flags() {
+    return flags;
+}
 
 #endif

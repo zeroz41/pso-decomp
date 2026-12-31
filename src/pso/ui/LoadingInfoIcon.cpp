@@ -40,7 +40,7 @@ NJS_TEXNAME loading_texture_names[3] = {
     { "f256_nowloading_b", 0, 0 },
     { "f064_mahourot", 0, 0 },
 };
-__declspec(section ".data") NJS_TEXLIST loading_texture_list = { loading_texture_names, 3 };
+NJS_TEXLIST loading_texture_list = { loading_texture_names, 3 };
 ProjectedVertex title_pulse_color_table[4] = {
     { 528.0f, 289.0f, 0.5f, 0xB4000000 },
     { 592.0f, 289.0f, 0.5f, 0xB4000000 },

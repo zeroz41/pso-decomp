@@ -38,16 +38,6 @@ struct RadarPlayerMarker {
 struct TObjPlayer;
 struct ControllerInputContext;
 
-// One radar camera per map mode (radar_map_view_state[3]); copy_transform copies every camera
-// field of the source.
-struct RadarMapViewState {
-    NJS_CAMERA camera;
-
-    void copy_transform(const RadarMapViewState *source);
-};
-
-LAYOUT_ASSERT(RadarMapViewState_size, sizeof(RadarMapViewState) == 0x28);
-
 struct RadarScissorRect {
     f32 x0;
     f32 y0;
@@ -67,7 +57,8 @@ struct RadarViewportRect {
 
 LAYOUT_ASSERT(RadarViewportRect_size, sizeof(RadarViewportRect) == 0x14);
 
-extern RadarMapViewState radar_map_view_state[3];
+// One radar camera per map mode.
+extern NJS_CAMERA radar_map_view_state[3];
 
 // TRaderMapCore::view_mode.
 enum radar_view_mode_id {
@@ -135,10 +126,9 @@ struct TRaderMapCore : public TObjBase {
     void reset_marker_scale();
     static s32 block_region_by_id(s16 id);
     static s32 reveal_region_by_id(s16 id);
-    void set_marker_shown(s32 slot, s32 shown);
-    void set_target_flag();
+    void set_target_marker_shown(s32 slot, s32 shown);
     void draw_player_markers();
-    void setup_overhead_projection(RadarMapViewState *view);
+    void setup_overhead_projection(NJS_CAMERA *view);
     void begin_map_view(radar_view_mode_id mode);
     void setup_view(radar_view_mode_id mode);
     void render_region_records(radar_view_mode_id mode);

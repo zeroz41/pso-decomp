@@ -10,7 +10,7 @@
 #include "pso/system/GbaDownloadRuntime.h"
 #include "pso/system/GbaAramCache.h"
 #include "pso/quest/QuestOpcodeHandlers.h"
-#include "pso/ui/frontend/TAdWarningBaseGC.h"
+#include "pso/system/TJoyBootCache.h"
 #include "pso/system/date.h"
 #include "pso/network/TLobby.h"
 #include "pso/render/TDLGraph.h"
@@ -47,18 +47,18 @@ void gba_clear_identifiers(void) {
     gba_identifier_slot_plus_1 = 0;
 }
 
-#pragma push
-#pragma optimization_level 1
-
 void gba_joyboot_set_send_buffer(u8 *buffer, s32 length) {
+    GbaJoybootState *state;
+    s32 i;
     gba_joyboot_send_buffer = buffer;
     gba_joyboot_send_length = length;
     gba_joyboot_status = 0;
-    reset_joyboot_state(gba_joyboot_states);
+    state = gba_joyboot_states;
+    for (i = 0; i < ARRAY_COUNT(gba_joyboot_states); i++, state++) {
+        reset_joyboot_state(state);
+    }
     gba_download_state = GBA_DOWNLOAD_IDLE;
 }
-
-#pragma pop
 
 void update_gba_joyboot_transfer(void) {
     probe_gba_device();
@@ -195,8 +195,8 @@ void gba_download_load_from_aram(s32 unused) {
         return;
     }
     if (gba_download_data_buffer != NULL) {
-        TAdWarningBaseGC::load_from_aram_sync(gba_download_data_buffer);
-        gba_download_data_size = TAdWarningBaseGC::get_alloc_size();
+        TJoyBootCache::load_from_aram_sync(gba_download_data_buffer);
+        gba_download_data_size = TJoyBootCache::get_alloc_size();
         return;
     }
     gba_download_data_size = 0;

@@ -1,6 +1,7 @@
 #ifndef PSO_PLAYER_PLAYERREF_H
 #define PSO_PLAYER_PLAYERREF_H
 #include "types.h"
+#include "pso/object/base/EntityId.h"
 
 struct TObjPlayer;
 
@@ -23,5 +24,24 @@ public:
 };
 
 LAYOUT_ASSERT(PlayerRef_size, sizeof(PlayerRef) == 0x8);
+
+inline u16 PlayerRef::get_client_id() {
+    return client_id;
+}
+
+inline PlayerRef::PlayerRef() {
+    client_id = reserved = NO_ENTITY_ID;
+    player = 0;
+}
+
+inline void PlayerRef::set_client_id(u16 id) {
+    client_id = id;
+}
+
+inline PlayerRef::~PlayerRef() {}
+
+inline TObjPlayer *PlayerRef::get_player() {
+    return player;
+}
 
 #endif

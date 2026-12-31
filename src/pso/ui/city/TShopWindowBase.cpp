@@ -11,7 +11,7 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/ControllerInput.h"
 #include "pso/object/base/TObjBase.h"
-#include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/system/GameModeQueries.h"
 
 const char *TShopWindowBase::class_name = "TShopWindowBase";
 
@@ -34,7 +34,7 @@ s32 TShopWindowBase::is_decide_pressed() {
     if (controller_input_state.controllers[player->get_controller_port()].pressed_buttons & BUTTON_A) {
         return 1;
     }
-    if (test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_A)) {
+    if (test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_A)) {
         return 1;
     }
     return 0;
@@ -44,7 +44,7 @@ s32 TShopWindowBase::is_cancel_pressed() {
     if (controller_input_state.controllers[player->get_controller_port()].pressed_buttons & BUTTON_B) {
         return 1;
     }
-    return test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B) ? 1 : 0;
+    return test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B) ? 1 : 0;
 }
 
 u16 TShopWindowBase::get_player_entity_id() {
@@ -67,5 +67,3 @@ f32 TShopWindowBase::get_scale() {
     }
     return 1.0f;
 }
-
-void TShopWindowBase::update_state() {}

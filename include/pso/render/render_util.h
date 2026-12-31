@@ -21,8 +21,6 @@ struct DepthAlphaState {
     u8 z_update;             // GXSetZMode update enable
     u8 alpha_ref;            // reference for the material alpha compare
     u32 draw_list_mask;      // Ginja draw-list mask
-
-    void copy(DepthAlphaState *src);
 };
 
 extern DepthAlphaState depth_buffer_settings;
@@ -97,9 +95,7 @@ f32 vec_distance_squared(Vec *a, Vec *b);
 s32 is_near_zero(f32 value);
 s32 vec_has_nonfinite(Vec *v);
 
-f64 sqrt_double(f64 x);
-
-// What a MarkerColor constant-colour draw saved (restored by MarkerColor::restore_model_draw_state).
+// What a ConstantColorDraw constant-colour draw saved (restored by ConstantColorDraw::restore_model_draw_state).
 extern u32 color_draw_saved_render_flags;
 extern u32 color_draw_saved_and_mask;
 extern u32 color_draw_saved_or_mask;
@@ -110,14 +106,12 @@ extern NJS_ARGB player_feedback_light_color;
 
 void restore_saved_depth_alpha_state(void);
 
-// The 8-byte object __sinit_ZeroedGlobalObject_cpp constructs and registers for destruction; only its first word
-// is ever set.
+// The object __sinit_ZeroedGlobalObject_cpp constructs and registers for destruction.
 class ZeroedGlobalObject {
 public:
     ZeroedGlobalObject();
     ~ZeroedGlobalObject();
     s32 first_word;
-    u8 pad_4[4];
 };
 
 // Debug-draw entry points; their bodies are compiled out of the release game.

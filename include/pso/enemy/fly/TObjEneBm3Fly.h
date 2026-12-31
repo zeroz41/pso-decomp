@@ -104,7 +104,7 @@ struct TObjEneBm3Fly : public TObjEneDD_ST {
     void clamp_flight_height();
     void store_position();
     void update_state_flag();
-    void update_collide_flag();
+    void update_shadow_flag();
     void circle_destination(s32 angle);
     void update_height_offset();
     void update();

@@ -21,7 +21,7 @@ public:
 public:
     static TObjCMAssignMenu *create(TObject *parent, cm_appearance_kind_id kind);
 
-    CharacterAppearanceFields *appearance;
+    disp_data_part2 *appearance;
     s32 enabled;
     cm_appearance_kind_id kind;
     s32 value;

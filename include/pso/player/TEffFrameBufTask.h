@@ -3,7 +3,7 @@
 #include "types.h"
 #include "pso/system/task/TObject.h"
 
-// One of the two camera capture passes TLobby::create_tasks starts: flags 1 draws the captured
+// One of the two camera capture passes create_area_tasks starts: flags 1 draws the captured
 // overlay over the screen, flags 0 captures the viewport into the capture texture.
 class TEffFrameBufTask : public TObject {
 public:

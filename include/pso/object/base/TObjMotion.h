@@ -189,4 +189,15 @@ LAYOUT_ASSERT(WorldActorModelOffset, offsetof(TObjBase, model) == 0x34);
 LAYOUT_ASSERT(MotionActionsOffset, offsetof(TObjMotion, action_table) == 0xD8);
 LAYOUT_ASSERT(MotionListOffset, offsetof(TObjMotion, motion_list) == 0xDC);
 LAYOUT_ASSERT(JointMatricesOffset, offsetof(TObjMotion, joint_matrices) == 0xE0);
+
+inline int TObjMotion::is_motion_blending() {
+    return (motion_flags & MOTION_BLENDING) != 0;
+}
+
+inline void TObjMotion::init(s16 action) {
+    disable_motion_blend();
+    change_action(action);
+    enable_motion_blend();
+}
+
 #endif

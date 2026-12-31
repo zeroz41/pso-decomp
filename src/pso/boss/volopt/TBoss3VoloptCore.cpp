@@ -1,4 +1,3 @@
-#define TOBJECT_OUT_OF_LINE_HELPERS
 #include "types.h"
 #include "pso/render/NinjaUtil.h"
 #include "pso/boss/volopt/TBoss3VoloptCore.h"
@@ -63,20 +62,6 @@ static CollisionBody core_body_parts[1] = {
     { { 0.0f, 0.0f, 0.0f }, 0.001f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
 // clang-format on
-
-void TObjEnemyCustom::set_state(s32 action) {
-    s16 current = mode;
-    if (current != action) {
-        previous_action = current;
-        next_action = action;
-    }
-}
-
-void TObjEnemyCustom::update_if_active(s32 action) {
-    if (!(behavior_flags & 1)) {
-        set_state(action);
-    }
-}
 
 TObjAction *TObjPlayer::get_hit_actor(int index) {
     return (TObjAction *)hit_actor_table[index];
@@ -334,7 +319,7 @@ void TBoss3VoloptCore::update_grabbed_state() {
         if (test_actor_flags(ACTOR_FLAG_HIDDEN)) {
             behavior_flags |= 0x40000;
         }
-        clear_actor_flags(0x02200200);
+        clear_actor_flags(ACTOR_FLAG_HIT | ACTOR_FLAG_ATTACKING | ACTOR_FLAG_HIDDEN);
         referenceHp = hp;
         this->requested_action = 3;
         play_sound_effect(0x4003A81F, NULL, 0, 0);
@@ -681,4 +666,8 @@ void TBoss3VoloptCore::set_grabbed_state(s32 delay) {
         core->update_if_active(MODE_TOPPLE);
         core->delay = delay;
     }
+}
+
+TBoss3VoloptCore *TBoss3VoloptCore::create(TBoss3Volopt *parent, u16 id, s32 group) {
+    return new TBoss3VoloptCore(parent, id, group);
 }

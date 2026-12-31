@@ -26,7 +26,7 @@ struct ChoiceSearchOption {
 
 // C0: the choice search options the server offers, the answer to
 // TProtocol::send_choice_search_options_request; header.flags is the entry count.
-// TProtocol::handle_cmd_C0 passes them to TLobby::handle_choice_search_options.
+// TProtocol::handle_cmd_C0 passes them to handle_choice_search_options.
 struct TRecvChoiceSearchOptions {
     packet_header header;
     ChoiceSearchOption entries[56];
@@ -59,7 +59,7 @@ struct ChoiceSearchResult {
 };
 
 // C4: the players the choice search found. TProtocol::handle_cmd_C4 passes them to
-// TLobby::handle_choice_search_results.
+// handle_choice_search_results.
 struct ChoiceSearchResultList {
     ChoiceSearchResultList();
 
@@ -94,9 +94,6 @@ struct TPlyChoiceSearchConfig;
 
 // Keeps, of the selections, the categories the server offers (in its order) with the option picked before.
 void rebuild_choice_search_selections(ChoiceSearchSelections *selections, TRecvChoiceSearchOptions *chr_select);
-
-// Copies the five selections of src to dest (rebuild_choice_search_selections saves the old ones with it).
-ChoiceSearchSelections *copy_choice_search_block(ChoiceSearchSelections *dest, const ChoiceSearchSelections *src);
 int quest_hack_check_b_stub(void);
 int quest_hack_check_a_stub(void);
 
@@ -105,6 +102,9 @@ void set_value_by_key(ChoiceSearchSelection *arr, u16 key, s32 val);
 
 // The option picked in the category `parent_choice_id` of the five selections, or 0.
 s32 find_choice_search_value(ChoiceSearchSelection *selections, u16 parent_choice_id);
+
+// The option `choice_id` if the server offers it in the category `parent_choice_id`, else 0.
+u32 find_table_entry_id(TRecvChoiceSearchOptions *options, u16 parent_choice_id, u32 choice_id);
 
 // Copies the saved choice search selections into the search request.
 void copy_choice_search_selections(ChoiceSearchSelection *selections, TPlyChoiceSearchConfig *config);

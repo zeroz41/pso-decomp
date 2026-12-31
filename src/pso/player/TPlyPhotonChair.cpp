@@ -25,13 +25,16 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/npc/ChaoNpcSpawn.h"
 #include "pso/player/SectionId.h"
+#include "pso/macros.h"
+#include "pso/player/PhotonChairSeat.h"
+#include "pso/player/TObjPlayerActions.h"
+#include "pso/object/base/EntityId.h"
+#include "pso/player/TPlyMotionCtrl.h"
 
 extern const char *bm_ply_photon_chair_model_names[3];
 extern const char *bm_ply_photon_chair_motion_names[3];
 extern BmlResourceDescriptor photon_chair_resource_descriptor;
-__declspec(section ".data")
 const char *bm_ply_photon_chair_model_names[3] = { "fs_obj_isu_meka.nj", "fs_obj_lobby_isu.nj", NULL };
-__declspec(section ".data")
 const char *bm_ply_photon_chair_motion_names[3] = { "fs_obj_isu_meka.njm", "fs_obj_lobby_isu.njm", NULL };
 BmlResourceDescriptor photon_chair_resource_descriptor = { "bm_ply_photon_chair.bml", bm_ply_photon_chair_model_names,
                                                            bm_ply_photon_chair_motion_names, 2, 2 };
@@ -42,13 +45,6 @@ const NJS_ARGB section_id_color_table[SECTION_ID_COUNT] = {
     { 1.0f, 0.7f, 0.0f, 1.0f }, { 1.0f, 1.0f, 0.7f, 0.7f }, { 1.0f, 0.5f, 0.0f, 0.0f }, { 1.0f, 1.0f, 0.5f, 0.0f },
     { 1.0f, 0.6f, 0.5f, 0.0f }, { 1.0f, 1.0f, 1.0f, 1.0f },
 };
-
-void TPlyPhotonChair::free_instance() {
-    if (chao_npc_instance_handle != NULL) {
-        delete chao_npc_instance_handle;
-        chao_npc_instance_handle = NULL;
-    }
-}
 
 void TDrawableModel::reset() {
     model = NULL;
@@ -92,8 +88,8 @@ void TMotionModel::set_speed(f32 speed) {
     this->speed = speed;
 }
 
-void MarkerColor::get_color(NJS_ARGB *out) {
-    copy_argb(out, &color);
+void ConstantColorDraw::get_color(NJS_ARGB *out) {
+    *out = color;
 }
 
 void TPlyPhotonChair::set_owner_id(s32 owner_id) {
@@ -119,7 +115,7 @@ TPlyPhotonChair::TPlyPhotonChair(s32 owner_id, TObject *parent) : TObjBase(paren
         queue_destruction();
         return;
     }
-    marker.set_color(const_cast<NJS_ARGB *>(&section_id_color_table[player->get_section_id()]));
+    color_draw.set_color(const_cast<NJS_ARGB *>(&section_id_color_table[player->get_section_id()]));
     texlist = get_bml_texlist(shared_model_resource, 1);
     lobby_seat.set_model(get_bml_model(shared_model_resource, 1));
     lobby_seat.set_motion(get_bml_motion(shared_model_resource, 1));
@@ -185,7 +181,7 @@ void TPlyPhotonChair::render() {
     NJS_ARGB half_color;
     TObjPlayer *player = get_player_by_client_id(get_owner_id());
     if (player != NULL) {
-        marker.get_color(&color);
+        color_draw.get_color(&color);
         {
             half_color.a = color.a;
             half_color.r = 0.5f * color.r;
@@ -198,23 +194,50 @@ void TPlyPhotonChair::render() {
         position.z = node_pos.z;
         copy_xyz(&rotation, &player->rotation);
         if (player->is_inactive()) {
-            marker.save_model_draw_state();
+            color_draw.save_model_draw_state();
             set_texture_list(texlist);
             push_matrix();
             post_translate_matrix(&position.x);
             rotate_matrix_y(NULL, rotation.y);
             scale_current_matrix(&scale.x);
             if (TMainTask::get_render_pass() != 0) {
-                marker.begin_constant_color_draw(&color);
+                color_draw.begin_constant_color_draw(&color);
                 lobby_seat.draw_model();
             } else {
-                marker.begin_constant_color_draw(&half_color);
+                color_draw.begin_constant_color_draw(&half_color);
                 meka_seat.draw_model();
             }
             pop_matrix();
-            marker.restore_model_draw_state();
+            color_draw.restore_model_draw_state();
         }
     }
 }
+
+void PhotonChairSeat::reset() {
+    animation = get_no_action();
+    owner_id = NO_ENTITY_ID;
+    delay_6xB0 = delay_6xAF = pad_4 = 0;
+}
+
+PhotonChairSeat::~PhotonChairSeat() {}
+
+int PhotonChairSeat::create_chair() {
+    TPlyPhotonChair *chair;
+
+    for (TPlyPhotonChair *node = (TPlyPhotonChair *)tl_05->m_down; node != NULL;
+         node = (TPlyPhotonChair *)node->m_next) {
+        if (node->has_name(TPlyPhotonChair::class_name) && owner_id == node->get_owner_id() &&
+            node->is_owner_seated()) {
+            return 0;
+        }
+    }
+    chair = new TPlyPhotonChair(owner_id, tl_05);
+    if (chair == NULL) {
+        return 0;
+    }
+    return 1;
+}
+
+void PhotonChairSeat::update() {}
 
 BmlResource *TPlyPhotonChair::shared_model_resource;

@@ -210,7 +210,7 @@ void TORockCaveBrakable::run_task() {
         }
         break;
     case STATE_BROKEN:
-        set_flag8();
+        finish_set_entry();
         queue_destruction();
         break;
     }

@@ -24,7 +24,7 @@ extern const TObjChipParams wreck_ancient_brakable_debris_param_table;
 }
 
 struct TOWreckAncient : public TObjColli {
-    static const CollisionBody collision_body_templates[7];
+    static CollisionBody collision_body_templates[7];
     TOWreckAncient(s32 model_index);
     virtual ~TOWreckAncient();
     virtual void render();

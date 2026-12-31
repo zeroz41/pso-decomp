@@ -19,26 +19,6 @@ const char *TWindowSubLog::class_name = "TWindowSubLog";
 const NJS_POINT2 message_log_window_position = { 17.0f, 36.0f };
 const f32 message_log_window_extent[2] = { 303.0f, 408.0f };
 
-void TWindowChat::set_close_after_send() {
-    flags |= 0x200;
-}
-
-void TWindowMainMenu::hide_for_subwindow() {
-    update_trade_submenu();
-}
-
-void TWindowMainMenu::set_log_active() {
-    menu_flags |= 8;
-}
-
-void TWindowMainMenu::restore_after_subwindow() {
-    show_child_window();
-}
-
-void TWindowMainMenu::clear_log_active() {
-    menu_flags &= ~8;
-}
-
 TWindowSubLog::TWindowSubLog(TObject *parent, s32 client) : TObject(parent) {
     m_name = class_name;
     parent_menu = static_cast<TWindowMainMenu *>(parent);
@@ -69,11 +49,11 @@ TWindowSubLog::~TWindowSubLog() {
 
 void TWindowSubLog::run_task() {
     ControllerInputContext *context;
-    if (chat->is_mode_bit4() && (chat_accept_submission(&submission) != 0)) {
-        chat->consume_active_flag();
+    if (chat->has_submission() && (chat_accept_submission(&submission) != 0)) {
+        chat->consume_submission();
     }
-    if (chat->is_visible()) {
-        chat->consume_input_active_flag();
+    if (chat->is_input_cancelled()) {
+        chat->consume_input_cancelled();
     }
     if (chat->is_chat_in_use()) {
         log_window->set_target_height(200.0f);
@@ -81,17 +61,17 @@ void TWindowSubLog::run_task() {
     }
     log_window->set_target_height(408.0f);
     context = &controller_input_state.controllers[0];
-    if (test_previous_buttons_packed(context, BUTTON_UP) ||
-        test_previous_buttons_color(&controller_input_state.keyboard, BUTTON_UP)) {
+    if (test_held_buttons_with_cstick(context, BUTTON_UP) ||
+        test_held_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_UP)) {
         log_window->add_pending_scroll(-6.0f);
     }
-    if (test_previous_buttons_packed(context, BUTTON_DOWN) ||
-        test_previous_buttons_color(&controller_input_state.keyboard, BUTTON_DOWN)) {
+    if (test_held_buttons_with_cstick(context, BUTTON_DOWN) ||
+        test_held_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_DOWN)) {
         log_window->advance_scroll(6.0f);
     }
-    if ((log_window->target_size[1] == log_window->frame_size[1]) &&
-        (test_pressed_buttons_packed(context, BUTTON_B) ||
-         test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B))) {
+    if ((log_window->target_size.y == log_window->frame_size.y) &&
+        (test_pressed_buttons_with_cstick(context, BUTTON_B) ||
+         test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B))) {
         play_sound_effect(0x52F16, 0, 0, 0);
         parent_menu->on_submenu_closed();
         parent_menu->clear_log_active();

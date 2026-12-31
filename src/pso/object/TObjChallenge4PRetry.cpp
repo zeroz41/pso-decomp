@@ -15,6 +15,7 @@
 #include "pso/boss/darkfalz/TBoss4DarkFalz.h"
 #include "pso/boss/olgaflow/TBoss6EmptyWarp.h"
 #include "pso/network/TLobby.h"
+#include "pso/quest/QuestActiveFlag.h"
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/ui/window/TWindowCtrl.h"
 #include "pso/ui/window/TWindowMenu.h"
@@ -43,7 +44,7 @@ const char *obj_challenge4p_retry_class_name = "TObjChallenge4PRetry";
 }
 
 s32 retry_selection_value_table[3] = { 1, 0, 0 };
-__declspec(section ".data") f32 message_window_position[2] = { 360.0f, 125.0f };
+f32 message_window_position[2] = { 360.0f, 125.0f };
 
 void *TObjChallenge4PRetry::create(TObject *parent) {
     void *o = new TObjChallenge4PRetry(parent);
@@ -138,7 +139,7 @@ void TObjChallenge4PRetry::update_challenge_4p_retry() {
     if (player->is_controls_locked()) {
         return;
     }
-    if (!test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_A)) {
+    if (!test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_A)) {
         return;
     }
     send_giveup_to_all_players();
@@ -175,7 +176,7 @@ void TObjChallenge4PRetry::giveup_window_handle_select() {
         close_message_window();
         queue_destruction();
         if (is_quest_active() == 1) {
-            TLobby::clear_quest_active_flag();
+            clear_quest_active_flag();
             quest_source = QUEST_SOURCE_NONE;
             request_area_reload();
         }
@@ -228,7 +229,7 @@ void TObjChallenge4PRetry::play_effect_all_players() {
     do {
         player = get_player_by_client_id(i);
         if (player != NULL) {
-            if (!player->check_player_flag1()) {
+            if (!player->has_movement_hold()) {
                 send_impose_hold(player, -1);
             }
         }
@@ -251,7 +252,7 @@ void TObjChallenge4PRetry::send_giveup_to_all_players() {
 
     for (client = 0; client < 4; client++) {
         TObjPlayer *player = get_player_by_client_id(client);
-        if ((player != NULL) && player->check_player_flag1()) {
+        if ((player != NULL) && player->has_movement_hold()) {
             send_release_hold(player);
         }
         TWindowCtrl::unsuppress_slot(client);

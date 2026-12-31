@@ -18,12 +18,6 @@ static const NJS_POINT2 sn_ak_pass_confirm_info_window_pos = { 85.0f, 131.0f };
 static const NJS_POINT2 sn_ak_pass_confirm_message_pos = { 44.0f, 231.0f };
 static const NJS_POINT2 sn_ak_pass_confirm_message_size = { 552.0f, 140.0f };
 
-void TAdYesNoBaseGC::render_dialog() {
-    if (TMainTask::get_render_pass() == 1) {
-        return;
-    }
-}
-
 TAdSnAkPassConfirmGC::TAdSnAkPassConfirmGC(TObject *parent) : TAdYesNoBaseGC(parent) {
     m_name = TAdSnAkPassConfirmGC_class_name;
     new TAdTitleGC(this, 17);

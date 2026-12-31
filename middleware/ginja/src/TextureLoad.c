@@ -62,8 +62,6 @@ s32 load_texture_entry(NJS_TEXLIST *list, s32 index) {
 
 u8 *gvm_stream_cursor;
 
-#pragma push
-#pragma use_lmw_stmw off
 s32 read_gvrt_file_header(NJS_TEXLIST *list, s32 index) {
     s32 global_index;
     s32 id;
@@ -110,7 +108,6 @@ s32 read_gvrt_file_header(NJS_TEXLIST *list, s32 index) {
     DVDClose(pfile);
     return 1;
 }
-#pragma pop
 
 s32 load_texture_from_memory(NJS_TEXLIST *list, s32 index) {
     s32 global_index;
@@ -281,8 +278,6 @@ void copy_4word_struct(void *dst, void *src) {
     d[3] = t;
 }
 
-#pragma push
-#pragma use_lmw_stmw off
 void replace_gvm_texture_directory(NJS_TEXLIST* list, s32 stride, const GvmTextureHeader* header) {
     u16 image;
     s32 off;
@@ -332,7 +327,6 @@ void replace_gvm_texture_directory(NJS_TEXLIST* list, s32 stride, const GvmTextu
         index++;
     }
 }
-#pragma pop
 
 s32 calc_gvm_entry_stride(u16 flags) {
     s32 r = 2;
@@ -372,8 +366,6 @@ void seek_gvrt_chunk(void) {
     } while (magic != FOURCC_LE('G', 'V', 'R', 'T'));
 }
 
-#pragma push
-#pragma use_lmw_stmw off
 s32 load_gvm_texture_archive(void *buf, NJS_TEXLIST *list) {
     s32 id;
     s32 tlut_name = -1;
@@ -440,7 +432,6 @@ s32 load_gvm_texture_archive(void *buf, NJS_TEXLIST *list) {
     }
     return 1;
 }
-#pragma pop
 
 void bswap_u32(u32 *p) {
     u32 v = *p;

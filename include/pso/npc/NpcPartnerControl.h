@@ -130,8 +130,8 @@ void send_npc_create_pk_at(u16 controller_id, u16 npc_client_id, s32 npc_type, V
 void send_npc_stop_6x69(s32 npc_client_id);
 void send_npc_control_6x69(s32 controller_id);
 
-void apply_to_battle_player_slot(u16 client, s16 photon_blast);
-void end_camera_pan_for_client(u16 client);
+void use_player_animation(u16 client, s16 anim);
+void try_end_service_hold_for_client(u16 client);
 void update_player_field(u16 client, s32 frames);
 void reset_player_lobby_model(u16 client);
 void send_inter_level_warp_all(s32 value);

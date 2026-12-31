@@ -8,7 +8,6 @@
 #include "pso/player/TPlayerBattleCtrl.h"
 #include "pso/player/TBgmVolOfs.h"
 #include "pso/audio/SoundRequests.h"
-#include "pso/network/BattleModeDataCmd.h"
 #include "pso/player/PlayerTrapCounts.h"
 #include "pso/ui/window/TWindowBase.h"
 #include "pso/item/TItem.h"
@@ -19,6 +18,7 @@
 #include "pso/player/TPlayerBattleCtrl4P.h"
 #include "pso/quest/BattleRules.h"
 #include "pso/network/TLobby.h"
+#include "pso/quest/QuestActiveFlag.h"
 #include "pso/player/TPlayBgmDelay.h"
 #include "pso/object/trap/TOMineTrap.h"
 #include "pso/ui/window/TWindowCtrl.h"
@@ -65,7 +65,6 @@
 #include "ArrayCount.h"
 
 TPlayerBattleCtrl4P *TPlayerBattleCtrl4P::instance;
-extern const char *TPlayerBattleCtrl4P_player_name_formats[];
 s32 TPlayerBattleCtrl4P::reload_ready;
 BattleRanking split_screen_battle_rankings[4];
 char team_matchup_message_buffer[256];
@@ -381,10 +380,10 @@ void TPlayerBattleCtrl4P::open_result_windows() {
     for (i = 0; i < 4; i++) {
         player = get_player_by_client_id(i);
         if (player != NULL) {
-            if (!player->check_player_flag1()) {
+            if (!player->has_movement_hold()) {
                 hold_player(i, 1);
             }
-            player->release_attached_resource();
+            player->disable_lock_on_cursor();
         }
     }
     set_phase_state(WAIT_FOR_RESULT_WINDOW_CLOSE);
@@ -413,7 +412,7 @@ void TPlayerBattleCtrl4P::update_rematch_menu() {
             menu_window->add_text_entry(message_table[3], 6, BATTLE_REMATCH_EXIT);
             menu_window->calc_window_size();
             menu_window->align_menu_entry_positions();
-            menu_window->set_ready_flag();
+            menu_window->disable_cursor_wrap();
         }
         if (menu_window != NULL) {
             if (menu_window->is_decided()) {
@@ -448,7 +447,7 @@ void TPlayerBattleCtrl4P::close_rematch_menu() {
     }
     for (i = 0; i < 4; i++) {
         player = get_player_by_client_id(i);
-        if (player != NULL && player->check_player_flag1()) {
+        if (player != NULL && player->has_movement_hold()) {
             release_player(i, 1);
         }
     }
@@ -463,7 +462,7 @@ void TPlayerBattleCtrl4P::wait_for_rematch_menu_button() {
     if (player->is_controls_locked()) {
         return;
     }
-    if (!test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B | BUTTON_A)) {
+    if (!test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_B | BUTTON_A)) {
         return;
     }
     set_phase_state(UPDATE_REMATCH_MENU);
@@ -542,7 +541,7 @@ void TPlayerBattleCtrl4P::begin_battle_reload_fade() {
 void TPlayerBattleCtrl4P::finish_battle_reload() {
     if (reload_ready != 0) {
         reset_players();
-        TLobby::set_fade_params(reset_ctrl_to_default);
+        begin_fade_in_from_black(reset_ctrl_to_default);
         set_phase_state(IDLE_RELOAD_DONE);
     }
 }
@@ -555,7 +554,7 @@ void TPlayerBattleCtrl4P::return_to_hunters_guild() {
 }
 
 void TPlayerBattleCtrl4P::end_quest_and_reset_rules(TObject *) {
-    TLobby::clear_quest_active_flag();
+    clear_quest_active_flag();
     quest_source = QUEST_SOURCE_NONE;
     request_area_reload();
     lobby_rule_settings.reset_settings_to_default();
@@ -719,7 +718,7 @@ void TPlayerBattleCtrl4P::update_all_players() {
     i = 0;
     do {
         if ((p = get_player_by_client_id(i)) != NULL) {
-            p->release_attached_resource();
+            p->disable_lock_on_cursor();
         }
         i += 1;
     } while (i < 4);
@@ -738,16 +737,11 @@ s32 TPlayerBattleCtrl4P::get_time_limit() {
     return rule_data->time_limit * 60;
 }
 
-#pragma push
-
-#pragma opt_lifetimes off
-
 void TPlayerBattleCtrl4P::apply_rule_configuration(s32 use_rules) {
     s32 w;
     s32 i;
     s32 flag;
     s32 t;
-    s32 j;
     TObjPlayer *p;
     lobby_rule_settings.reset_settings_to_default();
     if (use_rules != 0) {
@@ -775,9 +769,9 @@ void TPlayerBattleCtrl4P::apply_rule_configuration(s32 use_rules) {
         lobby_rule_settings.set_time_limit(rule_data->time_limit);
         lobby_rule_settings.set_death_tech_level_up((u8)rule_data->death_tech_level_up);
         flag = 0;
-        if ((((s32)rule_data->is_teams) == 1) && (TLobby::get_registered_player_count() == 4)) {
+        if ((((s32)rule_data->is_teams) == 1) && (get_registered_player_count() == 4)) {
             t = 1;
-            for (j = 0; j < ARRAY_COUNT(player_teams); j++) {
+            for (s32 j = 0; j < ARRAY_COUNT(player_teams); j++) {
                 p = get_player_by_client_id(j);
                 if (p != 0) {
                     t = 1 - t;
@@ -795,7 +789,7 @@ void TPlayerBattleCtrl4P::apply_rule_configuration(s32 use_rules) {
             flag = 1;
         }
         lobby_rule_settings.set_is_teams((u8)(flag != 0));
-        for (j = 0; j < 4; j++) {
+        for (s32 j = 0; j < 4; j++) {
             p = get_player_by_client_id(j);
             if (p != 0) {
                 p->battle_score.damage_given.set_bonus_weight(battle_player_give_damage_score);
@@ -812,14 +806,12 @@ void TPlayerBattleCtrl4P::apply_rule_configuration(s32 use_rules) {
         }
         lobby_rule_settings.set_section_id(1);
     }
-    for (j = 0; j < 4; j++) {
+    for (s32 j = 0; j < 4; j++) {
         if (get_player_by_client_id(j) != NULL) {
             apply_battle_rules_to_players();
         }
     }
 }
-
-#pragma pop
 
 void TPlayerBattleCtrl4P::hold_player(u16 client_id, s32 hold_input) {
     s32 id;
@@ -832,7 +824,7 @@ void TPlayerBattleCtrl4P::hold_player(u16 client_id, s32 hold_input) {
     }
     if (hold_input != 0) {
         TWindowCtrl::begin_client_keyboard_hold(id);
-        request_active_window_close();
+        disable_chat_dpad_shortcuts();
         TWindowCtrl::suppress_slot(id);
     }
 }
@@ -887,8 +879,8 @@ s32 TPlayerBattleCtrl4P::calculate_rankings() {
                 if (split_screen_battle_rankings[j].client_id != NO_ENTITY_ID &&
                     split_screen_battle_rankings[i].score < split_screen_battle_rankings[j].score) {
                     BattleRanking tmp = split_screen_battle_rankings[i];
-                    copy_battle_ranking(&split_screen_battle_rankings[i], &split_screen_battle_rankings[j]);
-                    copy_battle_ranking(&split_screen_battle_rankings[j], &tmp);
+                    split_screen_battle_rankings[i] = split_screen_battle_rankings[j];
+                    split_screen_battle_rankings[j] = tmp;
                 }
             }
         }
@@ -923,7 +915,7 @@ void TPlayerBattleCtrl4P::release_player(u16 client_id, s32 release_input) {
     }
     if (release_input != 0) {
         TWindowCtrl::end_client_keyboard_hold(client_id);
-        TWindowCtrl::clear_flag();
+        TWindowCtrl::enable_chat_dpad_shortcuts();
         TWindowCtrl::unsuppress_slot(client_id);
     }
 }
@@ -993,9 +985,6 @@ void TPlayerBattleCtrl4P::request_timed_event() {
     timed_event_state = BATTLE_TIMED_EVENT_COLLECT_SCORES;
 }
 
-// show_score_results' strings are not pooled: each is addressed on its own.
-#pragma pool_data off
-
 void TPlayerBattleCtrl4P::show_score_results() {
     char buf[64];
     BattleRanking *e;
@@ -1014,8 +1003,6 @@ void TPlayerBattleCtrl4P::show_score_results() {
     }
     notify_lobby("start.adx", 60);
 }
-
-#pragma pool_data reset
 
 void TPlayerBattleCtrl4P::update_players() {
     s32 i;
@@ -1101,7 +1088,7 @@ void TPlayerBattleCtrl4P::reset_score_counters() {
 
 void TPlayerBattleCtrl4P::notify_lobby(const char *file, s32 duration) {
     play_cue_stream_file(file);
-    show_duel_result_window(-50, duration);
+    start_bgm_volume_offset(-50, duration);
 }
 
 void TPlayerBattleCtrl4P::reset_phase() {
@@ -1219,8 +1206,8 @@ s32 TPlayerBattleCtrl4P::close_windows_on_button() {
     for (i = 0; i < ARRAY_COUNT(player_windows); i++) {
         if ((p = get_player_by_client_id(i)) != NULL) {
             if (player_windows[i] != NULL) {
-                if (test_pressed_buttons_packed(&controller_input_state.controllers[p->get_controller_port()],
-                                                BUTTON_B)) {
+                if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[p->get_controller_port()],
+                                                     BUTTON_B)) {
                     player_windows[i]->close();
                     player_windows[i] = 0;
                 } else {

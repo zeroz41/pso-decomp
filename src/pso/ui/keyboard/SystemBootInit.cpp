@@ -28,7 +28,7 @@
 #include "pso/effect/particle/ParticleDefinition.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
-#include "pso/boss/derolle/DisplayCopyFilter.h"
+#include "pso/render/DisplayCopyFilter.h"
 #include "pso/item/TItemReverseTech.h"
 #include "pso/map/TSetManager.h"
 #include <ginja/MatrixVector.h>
@@ -37,7 +37,7 @@
 #include "pso/player/PlayerLevelTable.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/player/PrsTextureLoad.h"
-#include "pso/quest/GlobalNewDelete.h"
+#include "pso/system/GlobalNewDelete.h"
 #include "pso/system/scene/OfflineGameScene.h"
 #include "pso/system/scene/TEnding.h"
 #include "pso/ui/TVMSave.h"
@@ -51,7 +51,7 @@
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC_CardSequence.h"
 #include "pso/ui/frontend/TAdTrialModemChkGC.h"
-#include "pso/ui/frontend/TAdWarningBaseGC.h"
+#include "pso/system/TJoyBootCache.h"
 #include "pso/ui/window/TWindowSnapShot.h"
 #include "pso/network/TLobby.h"
 #include "pso/map/FloorWaveEvents.h"
@@ -60,10 +60,9 @@
 #include "pso/system/scene/OnlineLobbyScene.h"
 #include "pso/audio/SoundRequests.h"
 #include "pso/audio/SoundPlayback.h"
-#include "pso/player/PlayerDataLoad.h"
+#include "pso/system/save/MemCardWorkArea.h"
 #include "pso/ui/LoadingInfoIcon.h"
 #include "pso/ui/font/TNECFontEORFunction.h"
-#include "pso/system/MainFrame.h"
 #include "pso/ui/frontend/OpeningMovie.h"
 #include <ginja/DebugFont.h>
 #include "pso/render/GinjaTexture.h"
@@ -220,7 +219,7 @@ void init_game_systems(void) {
     load_info_icon();
     alloc_item_drop_memory_pool();
     alloc_player_motion_aram();
-    TAdWarningBaseGC::init_heap();
+    TJoyBootCache::init_heap();
     load_ask_dictionary();
     request_chara_making_archives();
     load_effect_resources();
@@ -228,7 +227,7 @@ void init_game_systems(void) {
     init_particle_buffer();
     GXSetPixelFmt(GX_PF_RGBA6_Z24, GX_ZC_LINEAR);
     init_disc_error_messages();
-    init_keyboard_buffer();
+    init_network_settings();
     TAdPlayerLoadGC::load_banner_files();
     load_player_data();
     init_account_entries();
@@ -395,4 +394,13 @@ void poll_input_devices_frame(void) {
     flush_input();
     update_pad_rumble();
     reset_state_byte();
+}
+
+s32 is_game_scene_phase(MainPhaseState *state) {
+    u8 result = 0;
+    s32 phase = state->cur;
+    if (phase == MAIN_PHASE_OFFLINE_GAME || phase == MAIN_PHASE_ONLINE) {
+        result = 1;
+    }
+    return result;
 }

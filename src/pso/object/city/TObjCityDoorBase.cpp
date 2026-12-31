@@ -37,25 +37,21 @@
 #include "pso/system/GameModeQueries.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/player/PlayerSlots.h"
-#include "pso/ui/hud/SplitScreenQuery.h"
 #include "ArrayCount.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
-__declspec(section ".rodata") CollisionBody city_door_init_params = { { 0.0f, 0.0f, 0.0f }, 0.0f, 0.0f, 1, 0x10003,
-                                                                      { 0.0f, 0.0f, 0.0f }, 0.0f };
-__declspec(section ".rodata") CityDoorParams city_door_shop_params = { 1.0f,  3600.0f, 6400.0f, 2.0f,
-                                                                       25.0f, 800.0f,  30.0f };
-__declspec(section ".rodata") CityDoorParams city_door_guild_params = { 2.0f,  3600.0f, 6400.0f, 2.0f,
-                                                                        24.0f, 800.0f,  30.0f };
-__declspec(section ".rodata") CityDoorParams city_door_warp_params = { 1.0f, 8100.0f, 14400.0f, 50.0f,
-                                                                       6.5f, 800.0f,  70.0f };
-__declspec(section
-           ".rodata") CityDoorParams city_door_med_params = { 1.0f, 3600.0f, 6400.0f, 4.0f, 25.0f, 800.0f, 30.0f };
-__declspec(section ".rodata") Vec city_door_lobby_collision_vertices[] = {
-    { -14.0f, 0.0f, -38.0f }, { -14.0f, 40.0f, -38.0f }, { -10.0f, 0.0f, -12.0f }, { -10.0f, 40.0f, -12.0f },
-    { -2.0f, 0.0f, 2.0f },    { -2.0f, 40.0f, 2.0f },    { 12.0f, 0.0f, 12.0f },   { 12.0f, 40.0f, 12.0f },
-    { 38.0f, 0.0f, 16.0f },   { 38.0f, 40.0f, 16.0f }
-};
-__declspec(section ".rodata") extern const u16 city_door_lobby_quad_triangle_indices[] = { 1, 0, 3, 3, 0, 2 };
+static const CollisionBody city_door_init_params = { { 0.0f, 0.0f, 0.0f }, 0.0f, 0.0f, 1, 0x10003,
+                                                     { 0.0f, 0.0f, 0.0f }, 0.0f };
+static const CityDoorParams city_door_shop_params = { 1.0f, 3600.0f, 6400.0f, 2.0f, 25.0f, 800.0f, 30.0f };
+static const CityDoorParams city_door_guild_params = { 2.0f, 3600.0f, 6400.0f, 2.0f, 24.0f, 800.0f, 30.0f };
+static const CityDoorParams city_door_warp_params = { 1.0f, 8100.0f, 14400.0f, 50.0f, 6.5f, 800.0f, 70.0f };
+static const CityDoorParams city_door_med_params = { 1.0f, 3600.0f, 6400.0f, 4.0f, 25.0f, 800.0f, 30.0f };
+static const Vec city_door_lobby_collision_vertices[] = { { -14.0f, 0.0f, -38.0f }, { -14.0f, 40.0f, -38.0f },
+                                                          { -10.0f, 0.0f, -12.0f }, { -10.0f, 40.0f, -12.0f },
+                                                          { -2.0f, 0.0f, 2.0f },    { -2.0f, 40.0f, 2.0f },
+                                                          { 12.0f, 0.0f, 12.0f },   { 12.0f, 40.0f, 12.0f },
+                                                          { 38.0f, 0.0f, 16.0f },   { 38.0f, 40.0f, 16.0f } };
+extern const u16 city_door_lobby_quad_triangle_indices[] = { 1, 0, 3, 3, 0, 2 };
 
 s32 get_challenge_state() {
     if (challenge_task == NULL) {
@@ -105,7 +101,7 @@ s32 TObjCityDoorBase::is_any_city_player_in_range(const Vec *center, f32 range_s
     return 0;
 }
 
-void TObjCityDoorBase::begin_state_1() {
+void TObjCityDoorBase::open_if_player_in_range() {
     if (check_player_in_range(params->open_range_sq)) {
         phase = PHASE_OPENING;
         city_door_play_open_sound();
@@ -158,7 +154,7 @@ void TObjCityDoorBase::city_door_play_open_sound() {
 void TObjCityDoorBase::dispatch_state() {
     switch (phase) {
     case PHASE_CLOSED:
-        begin_state_1();
+        open_if_player_in_range();
         return;
     case PHASE_OPENING:
         city_door_tick_opening();

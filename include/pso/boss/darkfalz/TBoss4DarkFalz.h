@@ -75,12 +75,12 @@ struct TBoss4DarkFalz : public TObjEnemy {
     void init_state();
     void enter_get_ring();
     void update_timer();
-    void request_action_9();
+    void request_type2_death();
     void update_parts();
     void update_spawn_type2_countdown();
     void start_demo1();
     void spawn_ancient_trap();
-    void request_action_7();
+    void request_type2_appearance();
     void spawn_type1();
     void update_intro_demo();
     void start_effect();
@@ -110,7 +110,7 @@ struct TBoss4DarkFalz : public TObjEnemy {
     void place_players_for_demo();
     void refresh_player_equipment();
     void end_player_camera_pans();
-    void freeze_all_players();
+    void hold_all_players_for_service();
     void update_roar_sound_timer();
     static void free_global_instance();
     static int get_instance_count();
@@ -179,7 +179,7 @@ struct TBoss4FormSetData {
 };
 
 // The placement the constructor was given (child_count 0x200), kept with child_count cleared;
-// the spawners copy it (copy_set_entry) and renumber it with alloc_child_ids.
+// the spawners copy it and renumber it with alloc_child_ids.
 extern EnemyPlacement dark_falz_set_entry;
 // Which Dark Falz form the fight is in (2 from the third form on).
 extern s32 dark_falz_form_index;
@@ -192,4 +192,37 @@ LAYOUT_ASSERT(TBoss4DarkFalz_state_timer_offset, offsetof(TBoss4DarkFalz, state_
 LAYOUT_ASSERT(TBoss4DarkFalz_size, sizeof(TBoss4DarkFalz) == 0x3AC);
 LAYOUT_ASSERT(TBoss4DarkFalz_cinematic_position_offset, offsetof(TBoss4DarkFalz, cinematic_position) == 0x39C);
 LAYOUT_ASSERT(TBoss4DarkFalz_cinematic_angle_offset, offsetof(TBoss4DarkFalz, cinematic_angle) == 0x3A8);
+
+inline TBoss4Type1 *TBoss4DarkFalz::get_instance() {
+    return type1_instance;
+}
+
+inline TBoss4Type2 *TBoss4DarkFalz::get_type2_instance() {
+    return type2_instance;
+}
+
+inline TBoss4Type3 *TBoss4DarkFalz::get_type3_instance() {
+    return type3_instance;
+}
+
+int is_boss_phase_reached();
+
+// Counts a minion that died or sank.
+inline void TBoss4DarkFalz::count_minion_lost() {
+    minions_lost += 1;
+}
+
+// Counts a spawned minion (get_live_minion_count returns minions_spawned - minions_lost).
+inline void TBoss4DarkFalz::count_minion_spawned() {
+    minions_spawned += 1;
+}
+
+inline int TBoss4DarkFalz::get_instance_count() {
+    return dark_falz_form_index;
+}
+
+inline s32 TBoss4DarkFalz::get_live_minion_count() {
+    return minions_spawned - minions_lost;
+}
+
 #endif

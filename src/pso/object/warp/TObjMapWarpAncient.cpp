@@ -22,6 +22,7 @@
 #include "pso/object/base/TObjAction.h"
 #include "pso/render/psoLoadTexture.h"
 #include "pso/ui/frontend/TAdVIConfigGC.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 const char *bm_o_warp_ancient_model_names[7] = {
     "dd_obj3_swarp_ksita.gj",

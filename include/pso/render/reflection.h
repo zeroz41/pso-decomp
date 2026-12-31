@@ -15,12 +15,18 @@ void reset_reflection_tev_stages();
 void play_reflection_particles(s16 effect_id);
 void destroy_reflection_target();
 void create_reflection_target();
-// Forces the next reflection pass even when the player's floor ray missed.
-void request_reflection_render();
 extern u8 scene_sora_recon_active_flag;
+
+// Forces the next reflection pass even when the player's floor ray missed.
+inline void request_reflection_render() {
+    scene_sora_recon_active_flag = 1;
+}
 
 // Finds a reflective floor (collision flag 0x4000) below pos; writes its point and normal to plane.
 s32 find_reflective_floor(const Vec *pos, ReflectionPlane *plane);
+// Pushes the mirror matrix of the reflective floor under the local player (collision mask `mask`);
+// 0 when there is none.
+s32 reflect_matrix_at_floor(Vec *pos, s32 mask);
 void load_reflection_texture(void);
 // Map section callback while the reflection is up: projects the reflection
 // texture onto sections drawn with flag 0x80.

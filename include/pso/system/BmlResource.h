@@ -20,7 +20,6 @@ LAYOUT_ASSERT(BmlModelEntry_texlist_offset, offsetof(BmlModelEntry, texlist) == 
 struct NJS_MOTION;
 
 struct BmlMotionEntry {
-    BmlMotionEntry &operator=(BmlMotionEntry &other);
     u32 unknown;
     // The players' and the NPCs' motions keep their angle keys packed as
     // NJS_MKEY_SA, which set_motion_packed_rotation samples.

@@ -80,12 +80,12 @@ void TWindowSoundBalance::run_task() {
         handle_lr_input();
         handle_gain_input();
         input = &controller_input_state.controllers[0];
-        if (test_pressed_buttons_packed(input, BUTTON_A) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_A)) {
+        if (test_pressed_buttons_with_cstick(input, BUTTON_A) ||
+            test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_A)) {
             play_open_sound();
         }
-        if (test_pressed_buttons_packed(input, BUTTON_B) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
+        if (test_pressed_buttons_with_cstick(input, BUTTON_B) ||
+            test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B)) {
             handle_cancel();
         }
     }
@@ -98,22 +98,22 @@ void TWindowSoundBalance::render() {
     WindowDrawContext *entry = draw_default_entry();
     draw_window_frame(entry);
     draw_visible_window_entries(this, &entry_list, entry);
-    entry->inner_x += 174.0f;
+    entry->inner_position.x += 174.0f;
     entry->inner_w -= 348.0f;
     apply_balance(entry);
 }
 
 void TWindowSoundBalance::handle_lr_input() {
     ControllerInputContext *input = &controller_input_state.controllers[0];
-    if (test_buttons_press_or_repeat_color(input, BUTTON_UP | BUTTON_DOWN, 6, 1) ||
-        test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_UP | BUTTON_DOWN, 6, 1)) {
+    if (test_buttons_press_or_repeat_with_sticks(input, BUTTON_UP | BUTTON_DOWN, 6, 1) ||
+        test_buttons_press_or_repeat_with_cstick(&controller_input_state.keyboard, BUTTON_UP | BUTTON_DOWN, 6, 1)) {
         play_sound_effect(0x54100, NULL, 0, 0);
-        if (test_buttons_press_or_repeat_color(input, BUTTON_UP, 6, 1) ||
-            test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_UP, 6, 1)) {
+        if (test_buttons_press_or_repeat_with_sticks(input, BUTTON_UP, 6, 1) ||
+            test_buttons_press_or_repeat_with_cstick(&controller_input_state.keyboard, BUTTON_UP, 6, 1)) {
             this->selection = (this->selection - 1);
         }
-        if (test_buttons_press_or_repeat_color(input, BUTTON_DOWN, 6, 1) ||
-            test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_DOWN, 6, 1)) {
+        if (test_buttons_press_or_repeat_with_sticks(input, BUTTON_DOWN, 6, 1) ||
+            test_buttons_press_or_repeat_with_cstick(&controller_input_state.keyboard, BUTTON_DOWN, 6, 1)) {
             this->selection = (this->selection + 1);
         }
         if (this->selection < 0) {
@@ -130,8 +130,8 @@ void TWindowSoundBalance::handle_gain_input() {
     s16 gain;
     s16 range;
     s16 step;
-    if (test_previous_buttons_color(input, BUTTON_LEFT | BUTTON_RIGHT) ||
-        test_previous_buttons_color(&controller_input_state.keyboard, BUTTON_LEFT | BUTTON_RIGHT)) {
+    if (test_held_buttons_with_sticks(input, BUTTON_LEFT | BUTTON_RIGHT) ||
+        test_held_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_LEFT | BUTTON_RIGHT)) {
         if (selection != 0) {
             gain = sound_effect_gain;
             range = 100;
@@ -140,12 +140,12 @@ void TWindowSoundBalance::handle_gain_input() {
             range = 250;
         }
         step = 0.025f * range;
-        if (test_previous_buttons_color(input, BUTTON_RIGHT) ||
-            test_previous_buttons_color(&controller_input_state.keyboard, BUTTON_RIGHT)) {
+        if (test_held_buttons_with_sticks(input, BUTTON_RIGHT) ||
+            test_held_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_RIGHT)) {
             gain += step;
         }
-        if (test_previous_buttons_color(input, BUTTON_LEFT) ||
-            test_previous_buttons_color(&controller_input_state.keyboard, BUTTON_LEFT)) {
+        if (test_held_buttons_with_sticks(input, BUTTON_LEFT) ||
+            test_held_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_LEFT)) {
             gain -= step;
         }
         if (gain > 0)

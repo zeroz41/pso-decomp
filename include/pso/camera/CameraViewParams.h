@@ -26,7 +26,6 @@ struct CameraViewParams {
     s32 begin_override();
     void apply_if_overridden();
     void apply();
-    void copy_view_state(const CameraViewParams *src);
     // Never called; the game keeps only its constants.
     void set_fullscreen_defaults();
 };

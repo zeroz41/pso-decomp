@@ -16,6 +16,7 @@
 #include "pso/system/TLoadCtrl.h"
 #include "pso/object/base/EntityId.h"
 #include "AngleUnits.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 ParticleParam *particle_global_entry_table;
 ParticleParam *particle_area_entry_table;
@@ -31,7 +32,7 @@ void TParticleBehaiv::set_draw_scale(f32 x, f32 y) {
 
 void TParticleBehaiv::set_tint_color(NJS_ARGB *rgba) {
     flags |= 0x100;
-    copy_argb(&tint, rgba);
+    tint = *rgba;
 }
 
 void TParticleBehaiv::attach_model(NJS_OBJECT *model, NJS_TEXLIST *texlist, NJS_MOTION *motion, s32 loop, f32 speed) {

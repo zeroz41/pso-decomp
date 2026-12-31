@@ -25,7 +25,7 @@ f32 pow(f32 x, f32 y) {
     return (f32)pow((f64)x, (f64)y);
 }
 
-TDuelEffectString::TDuelEffectString(TObject *parent, f32 *screen_pos, s32 banner_kind) : TObject(parent) {
+TDuelEffectString::TDuelEffectString(TObject *parent, const f32 *screen_pos, s32 banner_kind) : TObject(parent) {
     m_name = class_name;
     pos[0] = screen_pos[0];
     pos[1] = screen_pos[1];

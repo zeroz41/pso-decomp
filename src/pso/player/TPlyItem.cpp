@@ -546,12 +546,6 @@ s32 TPlyItem::swap_items(s32 item_id, s32 other_id) {
     return 1;
 }
 
-InventorySortEntry &InventorySortEntry::operator=(InventorySortEntry &other) {
-    key = other.key;
-    val = other.val;
-    return *this;
-}
-
 void InventorySortBuffer::sort_by_key() {
     InventorySortEntry t;
     s32 n = count;
@@ -705,7 +699,7 @@ void *reset(TPlyInventoryItem *item) {
 s32 selected_character_has_item(s32 id) {
     s32 i;
     TPlyInventoryItem *p;
-    TPlyInventory *list = reinterpret_cast<TPlyInventory *>(TAdSinglePlyChrSelectGC::get_char_index(0xFFFF));
+    TPlyCharData *list = TAdSinglePlyChrSelectGC::get_char_index(0xFFFF);
     if (list == NULL) {
         return 0;
     }
@@ -719,7 +713,7 @@ s32 selected_character_has_item(s32 id) {
 }
 
 void remove_list_entry_by_id(s32 id) {
-    TPlyInventory *selected = reinterpret_cast<TPlyInventory *>(TAdSinglePlyChrSelectGC::get_char_index(0xFFFF));
+    TPlyCharData *selected = TAdSinglePlyChrSelectGC::get_char_index(0xFFFF);
     s32 i;
     s32 n;
     TPlyInventoryItem *p;
@@ -801,9 +795,9 @@ void TSearchPos::reset_placement_search_ring() {
 }
 
 void *TSearchPos::find_obstruction(CollisionBodySet *probe) {
-    s32 end = TLobby::get_lobby_flag();
+    s32 end = get_entity_table_count();
     s32 i;
-    for (i = TLobby::get_registered_player_count() + TObjEneDD::get_enemy_count(); i < end; i++) {
+    for (i = get_registered_player_count() + TObjEneDD::get_enemy_count(); i < end; i++) {
         TObjPlayer *a = TObjPlayer::get_player_data(i);
         if (a != 0 && a->bodies != 0 && !(a->actorFlags & ACTOR_FLAG_DEAD)) {
             if (10000.0f > horizontal_distance_squared(&probe->position, &a->position)) {
@@ -967,11 +961,6 @@ void start_placement_search(TPutPosCtrl *queue, Vec *pos, TObjBase *source) {
     queue->get_slot(0)->reserve();
     TSearchPutPos::create(queue, source, pos, 0);
     queue->increment_count();
-}
-
-PlacementSlot &PlacementSlot::operator=(const PlacementSlot &other) {
-    state = other.state;
-    return *this;
 }
 
 void TPutItemCtrl::add_drops(Vec *position, TObjPlayer *owner, PendingItemDrop *drops, s32 count) {

@@ -25,7 +25,7 @@ NJS_TEXNAME texture_logo_e_texnames[24] = {
     { "st_logo01", 0, 0 },     { "st_logo02", 0, 0 },     { "st_logo03", 0, 0 },     { "st_logo04", 0, 0 },
     { "st_logo05", 0, 0 },     { "st_logo06", 0, 0 },     { "st_logo07", 0, 0 },     { "st_logo08", 0, 0 },
 };
-__declspec(section ".data") NJS_TEXLIST texture_logo_e_descriptor = { texture_logo_e_texnames, 24 };
+NJS_TEXLIST texture_logo_e_descriptor = { texture_logo_e_texnames, 24 };
 const char *TAdSEGAlogo::class_name = "TAdSEGAlogo";
 
 NJS_TEXLIST *logo_texture_e_handle;

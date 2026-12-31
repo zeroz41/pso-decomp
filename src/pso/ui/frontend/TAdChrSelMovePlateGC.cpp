@@ -51,7 +51,7 @@ void TAdChrSelMovePlateGC::init_plate_rects() {
     }
 }
 
-void TAdChrSelMovePlateGC::add_plate_rect(CharacterSlotPosition *position) {
+void TAdChrSelMovePlateGC::add_plate_rect(NJS_POINT2 *position) {
     quads[count].values[0] = position->x;
     quads[count].values[1] = position->y;
     quads[count].values[2] = 180.0f + position->x;

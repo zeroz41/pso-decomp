@@ -11,7 +11,7 @@
 // The label call passes the label size as a fourth float, which the white-text helper ignores.
 extern "C" s32 draw_menu_font_string_white(const char *, f32, f32, f32);
 
-extern const GuideButtonPoint guide_button_atlas_origins[4] = {
+extern const NJS_POINT2 guide_button_atlas_origins[4] = {
     { 212.0f, 78.0f },
     { 190.0f, 78.0f },
     { 234.0f, 78.0f },
@@ -71,7 +71,7 @@ void TAdGuideButtonGC::run_task() {
 }
 
 void TAdGuideButtonGC::update_trail_quads() {
-    GuideButtonPoint d[8];
+    NJS_POINT2 d[8];
     u32 i;
     if (this->duration == this->frame) {
         if (this->settled_frames < 8) {
@@ -103,8 +103,8 @@ void TAdGuideButtonGC::update_trail_quads() {
 void TAdGuideButtonGC::setup_button(GuideButtonSpec *spec) {
     s32 i;
     this->kind = spec->kind;
-    copy_vec2(&this->from, &spec->from);
-    copy_vec2(&this->to, &spec->to);
+    this->from = spec->from;
+    this->to = spec->to;
     this->alpha_step = spec->alpha_step;
     this->duration = spec->duration;
     this->label = spec->label;

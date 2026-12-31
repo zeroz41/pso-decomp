@@ -34,8 +34,6 @@ s32 lobby_net_config_load_state;
 NetworkInfoConfig *lobby_net_config_buffer __attribute__((aligned(32)));
 void *lobby_net_config_card_base __attribute__((aligned(32)));
 
-#pragma scheduling off
-#pragma peephole off
 void update_network_info_load(void) {
     NetworkInfoLoadState *s;
     u32 crc;
@@ -286,7 +284,6 @@ void update_network_info_exists(void) {
     }
 }
 
-#pragma optimization_level 2
 void init_network_config_defaults(void) {
     s16 i;
     memset(lobby_net_config_buffer, 0, sizeof(*lobby_net_config_buffer));

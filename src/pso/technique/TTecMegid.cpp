@@ -179,7 +179,7 @@ void TTecMegid::apply_to_target(TObjAction *target) {
 
 void TTecMegid::init_parameters() {
     TechniqueParams *scaled = calc_technique_parameters(TECHNIQUE_MEGID, level, NO_ENTITY_ID);
-    params.copy(scaled);
+    params = *scaled;
     if (level >= 15 && !is_technique_ready()) {
         params.power = (f32)(tech_high_level_linear_power_table[TECHNIQUE_MEGID].base +
                              tech_high_level_linear_power_table[TECHNIQUE_MEGID].per_level * level);

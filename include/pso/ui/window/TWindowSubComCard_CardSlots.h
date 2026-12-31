@@ -3,6 +3,8 @@
 
 #include "types.h"
 #include "pso/player/GuildCardEntry.h"
+#include <stddef.h>
+#include "pso/network/protocol/protocol_types.h"
 
 void send_guild_card_to_client(s32 client_id);
 s32 has_free_card_slot(GuildCardEntry *cards, s32 count);
@@ -22,6 +24,7 @@ extern "C" {
 void __as__16TPlyGuildCardTagFRC16TPlyGuildCardTag(void *dst, void *src);
 }
 
-extern GuildCardEntry *own_guild_card;
+// The 6x06 packet (G_SendGuildCard_6x06) is defined with the card, in GuildCardEntry.h.
+void handle_6x06_send_guild_card(game_subcommand *subcommand);
 
 #endif

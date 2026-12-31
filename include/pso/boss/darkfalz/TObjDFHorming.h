@@ -51,8 +51,6 @@ LAYOUT_ASSERT(TObjDFHorming_size, sizeof(TObjDFHorming) == 0x380);
 
 struct TBoss4DarkFalz;
 struct EnemyPlacement;
-// Copies one EnemyPlacement and returns dst; every boss spawner that clones a placement template calls it.
-EnemyPlacement *copy_set_entry(EnemyPlacement *dst, const EnemyPlacement *src);
 
 // One arena zone of the fight (push_players_out_of_zone): players farther than radius from the center of
 // the zone being entered who stand inside another zone land at landing, spread from it along their offset

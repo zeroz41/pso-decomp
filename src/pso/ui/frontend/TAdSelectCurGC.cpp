@@ -59,8 +59,8 @@ void free_select_cursor_texture() {
 TAdSelectCurGC::TAdSelectCurGC(TObject *parent, const NJS_POINT2 *position, const NJS_POINT2 *size) : TObject(parent) {
     s32 i;
     m_name = name;
-    copy_vec2(&entry_positions[0], const_cast<NJS_POINT2 *>(position));
-    copy_vec2(&cursor_size, const_cast<NJS_POINT2 *>(size));
+    entry_positions[0] = *position;
+    cursor_size = *size;
     selected_index = 0;
     entry_count = 0;
     confirmation = 0;
@@ -84,8 +84,8 @@ void TAdSelectCurGC::run_task() {
     if (navigation_locked == 0 && confirmation == 0 && (s32)entry_count != 0) {
         if (wait_directions_released != 0) {
             u8 t = 0;
-            if (test_previous_buttons_remapped(&controller_input_state.controllers[0], BUTTON_UP) == 0 &&
-                test_previous_buttons_remapped(&controller_input_state.controllers[0], BUTTON_DOWN) == 0) {
+            if (test_held_buttons_on_cstick(&controller_input_state.controllers[0], BUTTON_UP) == 0 &&
+                test_held_buttons_on_cstick(&controller_input_state.controllers[0], BUTTON_DOWN) == 0) {
                 t = 1;
             }
             ok = t;
@@ -93,13 +93,13 @@ void TAdSelectCurGC::run_task() {
             ok = 1;
         }
         if (ok != 0) {
-            if (test_buttons_press_or_repeat_color(&controller_input_state.controllers[0], BUTTON_UP, 6, 1) ||
-                test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_UP, 6, 1)) {
+            if (test_buttons_press_or_repeat_with_sticks(&controller_input_state.controllers[0], BUTTON_UP, 6, 1) ||
+                test_buttons_press_or_repeat_with_cstick(&controller_input_state.keyboard, BUTTON_UP, 6, 1)) {
                 play_sound_effect(0x54100, 0, 0, 0);
                 selected_index--;
             }
-            if (test_buttons_press_or_repeat_color(&controller_input_state.controllers[0], BUTTON_DOWN, 6, 1) ||
-                test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_DOWN, 6, 1)) {
+            if (test_buttons_press_or_repeat_with_sticks(&controller_input_state.controllers[0], BUTTON_DOWN, 6, 1) ||
+                test_buttons_press_or_repeat_with_cstick(&controller_input_state.keyboard, BUTTON_DOWN, 6, 1)) {
                 play_sound_effect(0x54100, 0, 0, 0);
                 selected_index++;
             }
@@ -111,8 +111,8 @@ void TAdSelectCurGC::run_task() {
             selected_index = entry_count - 1;
         }
         if (confirmation_disabled == 0 &&
-            (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_A) ||
-             test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_A))) {
+            (test_pressed_buttons_with_cstick(&controller_physical_port_bank.controllers[0], BUTTON_A) ||
+             test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_A))) {
             play_sound_effect(0x52D01, 0, 0, 0);
             confirmation = 1;
         }
@@ -148,7 +148,7 @@ void TAdSelectCurGC::run_task() {
 
 void TAdSelectCurGC::append_entry(const void *position) {
     if (entry_count < ARRAY_COUNT(entry_positions)) {
-        copy_vec2(&entry_positions[entry_count], const_cast<void *>(position));
+        entry_positions[entry_count] = *static_cast<const NJS_POINT2 *>(position);
         quads[entry_count].x0 = cursor_end_cap_width + entry_positions[entry_count].x;
         quads[entry_count].y0 = entry_positions[entry_count].y;
         quads[entry_count].x1 = quads[entry_count].x0 + (cursor_size.x - cursor_end_caps_width);

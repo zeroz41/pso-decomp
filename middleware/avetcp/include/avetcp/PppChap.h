@@ -7,15 +7,7 @@
 #include <avetcp/PppFsm.h>
 
 /* PppChap.c: PPP (LCP/IPCP/CHAP/PAP, MD5), the connection state machine and the stack's buffer streams. */
-typedef struct PppChapAuthenticationState PppChapAuthenticationState;
 typedef struct PppHeader PppHeader;
-struct PppChapAuthenticationState {
-    char peer_id[128];
-    char secret[128];
-    PppChap options;
-    PppFsmProtocol proto;
-};
-LAYOUT_ASSERT(PppChapAuthenticationState_size, sizeof(PppChapAuthenticationState) == 0x150);
 /* A PPP control packet header (RFC 1661): code, identifier and length. */
 struct PppHeader { u8 code; u8 id; s16 len; };
 LAYOUT_ASSERT(PppHeader_size_check, sizeof(PppHeader) == 4);
@@ -87,7 +79,6 @@ extern u8 lcp_read_byte_buffer;
 extern s16 lobby_modem_connect_state;
 extern s16 ppp_auth_failed;
 extern s16 lobby_modem_error;
-extern PppChapAuthenticationState ppp_chap_authentication_state;
 extern const char chap_protocol_name[5];
 extern const char chap_failure_message[7];
 extern s32 ppp_opened_count; /* PppFsm.c */

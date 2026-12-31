@@ -86,12 +86,12 @@ void TWindowSubQuestBoardSelect::run_task() {
     if (!this->is_open()) {
         this->select_next();
         handle_page_input();
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_A) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_A)) {
+        if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_A) ||
+            test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_A)) {
             this->handle_decide();
         }
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
+        if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_B) ||
+            test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B)) {
             this->handle_cancel();
         }
     }
@@ -117,16 +117,18 @@ void TWindowSubQuestBoardSelect::handle_page_input() {
     ControllerInputContext *p;
     s8 d;
     if (!this->is_shortcut_active() &&
-        (test_buttons_press_or_repeat(p = &controller_input_state.controllers[0], BUTTON_LEFT | BUTTON_RIGHT, 6, 1) ||
-         test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_LEFT | BUTTON_RIGHT, 6, 1))) {
+        (test_buttons_press_or_repeat_with_cstick(p = &controller_input_state.controllers[0],
+                                                  BUTTON_LEFT | BUTTON_RIGHT, 6, 1) ||
+         test_buttons_press_or_repeat_with_cstick(&controller_input_state.keyboard, BUTTON_LEFT | BUTTON_RIGHT, 6,
+                                                  1))) {
         play_sound_effect(0x54100, 0, 0, 0);
         d = 0;
-        if (test_buttons_press_or_repeat(p, BUTTON_RIGHT, 6, 1) ||
-            test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_RIGHT, 6, 1)) {
+        if (test_buttons_press_or_repeat_with_cstick(p, BUTTON_RIGHT, 6, 1) ||
+            test_buttons_press_or_repeat_with_cstick(&controller_input_state.keyboard, BUTTON_RIGHT, 6, 1)) {
             d = 1;
         }
-        if (test_buttons_press_or_repeat(p, BUTTON_LEFT, 6, 1) ||
-            test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_LEFT, 6, 1)) {
+        if (test_buttons_press_or_repeat_with_cstick(p, BUTTON_LEFT, 6, 1) ||
+            test_buttons_press_or_repeat_with_cstick(&controller_input_state.keyboard, BUTTON_LEFT, 6, 1)) {
             d--;
         }
         if (d != 0) {
@@ -178,8 +180,8 @@ void TWindowSubQuestBoardSelect::draw_selection_leader_line(WindowDrawContext *c
     }
     e = static_cast<TWindowItemString *>(get_array_entry(slot + 2));
     draw_selection_corners(ctx, &e->x, 56.0f, 0.3f);
-    x = ctx->inner_x + e->x;
-    y = ctx->inner_y + e->y;
+    x = ctx->inner_position.x + e->x;
+    y = ctx->inner_position.y + e->y;
     if (ctx->open_tick < 6) {
         alpha = (u32)(0.16666667f * (f32)(ctx->open_tick * 255)) << 24;
     } else {
@@ -196,8 +198,8 @@ void TWindowSubQuestBoardSelect::draw_selection_leader_line(WindowDrawContext *c
     d.num = 3;
     v[0].x = 28.0f + x;
     v[0].y = 7.0f + y;
-    x2 = ctx->inner_x + e->x;
-    y2 = ctx->inner_y + e->y;
+    x2 = ctx->inner_position.x + e->x;
+    y2 = ctx->inner_position.y + e->y;
     v[1].x = x2;
     v[1].y = 20.0f + y2;
     v[2].x = x2 + e->width;
@@ -267,20 +269,4 @@ void TWindowSubQuestBoardSelect::update_slot_title() {
     entry_1->set_text_entry_string(str, 0);
     entry_1->measure_text(100000.0f);
     entry_1->x = 385.0f - entry_1->width;
-}
-
-void TWindowCtrl::set_quest_board_open() {
-    if (instance != NULL) {
-        instance->flags |= 0x10;
-    }
-}
-
-void TWindowCtrl::clear_quest_board_open() {
-    if (instance != NULL) {
-        instance->flags &= ~0x10;
-    }
-}
-
-void TWindowSubQuestBoardSelect::clear_decided() {
-    state_flags &= ~1;
 }

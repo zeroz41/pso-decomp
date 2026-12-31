@@ -21,6 +21,14 @@ struct VectorXZF {
     void bswap();
 };
 
+// The velocity the hit packets carry: copied as two words and byte-swapped by
+// its own helper, not by VectorXZF::bswap.
+// Used by our code; size not checked against a sender yet.
+struct PacketVelocityXZ {
+    f32 xz[2];
+    void bswap();
+};
+
 // An item lying on the floor: its floor, position, room, drop number and the item. Used by our code
 // (TItem, FloorItemSync).
 struct FloorItem {
@@ -36,36 +44,38 @@ struct FloorItem {
     void clear();
 };
 
-// What every game subcommand (6x) is: pso_command_dispatch_table's handlers take one and read it as
-// their own packet. It starts with a game_command_header.
+// What every game subcommand (6x) is: the subcommand, its size in 4-byte words and the client, enemy
+// or object it is about (or a parameter). pso_command_dispatch_table's handlers take one and read
+// it as their own packet. The compiler-made operator= of every packet copies it first.
 struct game_subcommand {
+    u8 subcommand;
+    u8 size;
+    u16 entity_id;
     // Sends the subcommand to one client; this console's own id runs it here instead.
     void send_to_client(u32 client_id);
     // Sends the subcommand to the other clients without running it here.
     void send();
+    // Byte-swaps entity_id; a packet's own bswap calls it before it swaps its fields.
+    void bswap_header();
 };
 
-// The header of most game subcommands: the subcommand, its size in 4-byte words and the client it
-// is about. Used by our code.
-struct G_ClientIDHeader {
-    u8 subcommand;
-    u8 size;
-    u16 client_id;
+// Sends a 6x subcommand to every client and runs it here too (TGameProtocol.cpp).
+void send_subcommand(game_subcommand *cmd);
+
+// The header of most game subcommands: entity_id is the client the subcommand is about. Used by
+// our code.
+struct G_ClientIDHeader : game_subcommand {
     // Whether the command came from another client.
     s32 is_remote();
     s32 is_local(u16 client);
+    // The swap of a packet that has no fields of its own.
     void bswap();
 };
 
-// Header helpers of the 6x packets: send swaps the header, operator= copies it.
-void bswap_g_client_id_header(G_ClientIDHeader *header);
-void assign_subcommand_header(G_ClientIDHeader *dst, G_ClientIDHeader *src);
-G_ClientIDHeader *copy_subcommand_header(G_ClientIDHeader *dst, const G_ClientIDHeader *src);
-
 // 6x05: a floor switch was set or cleared (TOKey's TU sends and handles it).
-struct G_SwitchStateChanged_6x05 : game_subcommand {
-    G_ClientIDHeader header; // client_id: the object that changed it
-    u16 client_id;           // the sender's client id, or 0; never read, and bswap leaves it big-endian
+struct G_SwitchStateChanged_6x05 : G_ClientIDHeader {
+    // entity_id: the object that changed it
+    u16 client_id; // the sender's client id, or 0; never read, and bswap leaves it big-endian
     u16 unused2;
     u16 switch_id;
     s8 floor;
@@ -78,26 +88,14 @@ struct G_SwitchStateChanged_6x05 : game_subcommand {
 
 // The header of subcommands about an enemy or object instead of a client. Used by our code (the
 // Vol Opt packets).
-struct G_EntityIDHeader {
-    u8 subcommand;
-    u8 size;
-    u16 entity_id;
-};
+struct G_EntityIDHeader : game_subcommand {};
 
 // A subcommand header whose third field is a parameter. Used by our code: dispatch_6x_subcommand
 // reads the number and size of every subcommand it runs through it.
-struct G_ParameterHeader : game_subcommand {
-    u8 subcommand;
-    u8 size;
-    u16 param;
-};
+struct G_ParameterHeader : game_subcommand {};
 
 // A subcommand header whose third field is not used. Used by our code.
-struct G_UnusedHeader {
-    u8 subcommand;
-    u8 size;
-    u16 unused;
-};
+struct G_UnusedHeader : game_subcommand {};
 
 // A player's records: our code carries them as TPlyChallenge (packet_classes.h).
 
@@ -108,12 +106,24 @@ struct TelepipeState {
     u32 room_id;
     Vec pos;
     u32 angle_y;
-    void send_telepipe_packet();
-    void reset();
-    void init_fields(u16 owner);
-    s32 get_floor();
-    // Places the pipe: owner, floor, room and position, facing the way its owner faces.
-    void write_telepipe_record(u16 owner, s16 floor_index, const Vec *position, s32 room);
 };
+
+inline void G_SwitchStateChanged_6x05::send() {
+    bswap();
+    send_subcommand(this);
+}
+
+inline G_SwitchStateChanged_6x05 *G_SwitchStateChanged_6x05::init() {
+    init_6x04_packet();
+    subcommand = SUBCMD_6x05_SWITCH_STATE_CHANGED;
+    size = 3;
+    return this;
+}
+
+inline void G_SwitchStateChanged_6x05::init_6x04_packet() {
+    unused2 = 0;
+    subcommand = SUBCMD_6x04_LEGACY_ACTIVATE_SWITCH_BY_TOKEN;
+    size = 2;
+}
 
 #endif

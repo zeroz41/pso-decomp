@@ -25,6 +25,12 @@ public:
     s32 completion_mask;
     s32 load_slot;
     s32 *completion_flags;
+
+    enum state_id {
+        STATE_START_LOAD = 0, // start_character_load_task: until the load buffer and a slot are free
+        STATE_LOADING = 1,    // update_model_load
+    };
+
     s32 state;
     char name[48];
     // The model-list terminator also serves as the empty motion list.

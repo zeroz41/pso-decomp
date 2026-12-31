@@ -167,8 +167,6 @@ void NetReceiveMessage(NetQueueHandle handle, void* destination, s32 size) {
     }
 }
 
-#pragma push
-#pragma opt_common_subs on
 void send_message_queue(NetQueueHandle handle, void *source, s32 size)
 {
   s32 index;
@@ -199,7 +197,6 @@ void send_message_queue(NetQueueHandle handle, void *source, s32 size)
     }
   }
 }
-#pragma pop
 
 void clear_slot_for_handle(NetQueueHandle handle) {
     s32 index;
@@ -212,20 +209,16 @@ void clear_slot_for_handle(NetQueueHandle handle) {
 }
 
 s16 create_message_queue(NetQueueHandle *out) {
-    NetworkMessageQueueSlot *s;
     s32 i;
-    s32 off;
     for (i = 0; i < 2; i++) {
         if (network_message_queue_slot_table[i].active == 0) break;
     }
     if (i >= 2) {
         return -1;
     }
-    off = i * sizeof(NetworkMessageQueueSlot);
-    s = (NetworkMessageQueueSlot *)((u8 *)network_message_queue_slot_table + off);
-    OSInitMessageQueue(&s->queue, s->pending, 32);
-    s->active = 1;
-    *out = ((NetworkMessageQueueSlot *)((u8 *)network_message_queue_slot_table + off))->handle;
+    OSInitMessageQueue(&network_message_queue_slot_table[i].queue, network_message_queue_slot_table[i].pending, 32);
+    network_message_queue_slot_table[i].active = 1;
+    *out = network_message_queue_slot_table[i].handle;
     return 0;
 }
 
@@ -246,19 +239,15 @@ void NetReleaseMutex(NetMutexHandle handle) {
 }
 
 s16 create_mutex(NetMutexHandle *out) {
-    NetworkMutexSlot *m;
     s32 i;
-    s32 off;
     for (i = 0; i < ARRAY_COUNT(network_mutex_slot_table); i++) {
         if (network_mutex_slot_table[i].active == 0) break;
     }
     if (i >= ARRAY_COUNT(network_mutex_slot_table)) {
         return -1;
     }
-    off = i * sizeof(NetworkMutexSlot);
-    m = (NetworkMutexSlot *)((u8 *)network_mutex_slot_table + off);
-    OSInitMutex(&m->mutex);
-    m->active = 1;
-    *out = ((NetworkMutexSlot *)((u8 *)network_mutex_slot_table + off))->handle;
+    OSInitMutex(&network_mutex_slot_table[i].mutex);
+    network_mutex_slot_table[i].active = 1;
+    *out = network_mutex_slot_table[i].handle;
     return 0;
 }

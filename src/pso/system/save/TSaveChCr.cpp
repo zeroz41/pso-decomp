@@ -1,4 +1,3 @@
-#define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/system/save/CardSaveFile.h"
 #include "pso/system/save/CardFileInfo.h"
 #include "types.h"
@@ -26,8 +25,6 @@
 #include "pso/player/PlayerCharacterRecord.h"
 #include "pso/system/ControllerInputState.h"
 #include "pso/system/TextGroup.h"
-
-extern TSaveChCrStateActions save_chcr_state_actions[];
 
 const char *TSaveChCr::class_name = "TSaveChCr";
 

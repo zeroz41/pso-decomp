@@ -160,16 +160,11 @@ TObject *TAdMcCheckGC::create(s32 message) {
     menu = create_window_menu_default(&mc_check_window_positions[this->card_slot], 1);
     menu->add_text_entry(get_localized_text_entry(TEXT_GROUP_CHARACTER_CARD_ERRORS, message), 0x20, 0);
     menu->disable_input();
-    menu->set_status_flag_80();
+    menu->hide_selection_highlight();
     menu->calc_layout_height(190.0f);
     return menu;
 }
 
 void TAdMcCheckGC::render() {}
-
-void clear_draw_record(IndirectDrawRecord *record) {
-    record->texlist = NULL;
-    record->model = NULL;
-}
 
 TAdMcCheckGC *memcard_cursor_instance_table[2] = { NULL, NULL };

@@ -19,7 +19,7 @@
 #include "pso/map/FloorArea.h"
 #include "ArrayCount.h"
 
-__declspec(section ".data") f32 member_name_window_pos[2] = { 219.0f, 100.0f };
+f32 member_name_window_pos[2] = { 219.0f, 100.0f };
 
 extern "C" {
 const char *member_check_name_ptr = "TMemberCheck";
@@ -60,7 +60,7 @@ void TMemberCheck::open_member_name_window() {
     member_window = create_check_box_window_for_local_client(get_window_layout_position(189), member_name_window_pos);
     if (member_window != 0) {
         member_window->disable_input();
-        member_window->set_close_flag();
+        member_window->hide_selection_bar();
         for (i = 0; i < ARRAY_COUNT(names); i++) {
             TObjPlayer *p = get_player_by_client_id(i);
             if (p != 0) {
@@ -163,20 +163,4 @@ s32 is_near_designated_player(void) {
         return 0;
     }
     return 1;
-}
-
-s32 get_offline_instance(s32 client_id) {
-    return THunterGuildSeqOffline::instance_table[client_id];
-}
-
-THunterGuildSeqOffline *THunterGuildSeqOffline::create(TObjPlayer *player) {
-    return new THunterGuildSeqOffline(tl_05, player);
-}
-
-s32 get_online_server_instance(s32 client_id) {
-    return hunter_guild_online_server_instance_table[client_id];
-}
-
-s32 get_online_client_instance(s32 client_id) {
-    return hunter_guild_online_client_instance_table[client_id];
 }

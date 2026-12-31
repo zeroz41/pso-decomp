@@ -1,4 +1,3 @@
-#define TOBJECT_OUT_OF_LINE_HELPERS
 
 #include "pso/enemy/EnemyPlacement.h"
 #include "pso/object/base/CollisionActorLookup.h"
@@ -83,16 +82,14 @@
 #include <ginja/ChunkModelDraw.h>
 #include "pso/object/base/ActorCollision.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
+#include "pso/system/GameUtil.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
 #include "pso/enemy/EnemyStateEvent.h"
 #include "pso/enemy/EnemyRtIndex.h"
-
-// TObjBoss2Tunnel_Snapshot.cpp's debug chunk model.
-
-// TObjEneDD.cpp's view-detail distances.
+#include "pso/system/scene/OfflineGameScene.h"
 
 player_stats *recobox_stats_params;
 AttackParams *recobox_attack_params;
@@ -614,9 +611,6 @@ void TObjEneRecobox::state_death(s32 reason) {
     }
 }
 
-#pragma push
-#pragma pool_data off
-
 // Called from state_death: breaks the box into three
 // debris chips (models 3-5 of the Recobox archive, textures of model 3).
 void TObjEneRecobox::spawn_debris_chips() {
@@ -671,8 +665,6 @@ void TObjEneRecobox::spawn_debris_chips() {
     new TObjChip(tl_05, &chip1);
     new TObjChip(tl_05, &chip2);
 }
-
-#pragma pop
 
 s32 TObjEneRecobox::is_below_child_limit(u16 id) {
     s32 n = 0;
@@ -822,7 +814,7 @@ void TObjEneRecobox::render() {
                         return;
                     }
                     fading_in = 1;
-                    this->fade.set_flags_and_apply_damage_color();
+                    this->fade.begin_fade_render();
                 } else {
                     model_render_flags = saved_model_render_flags;
                     chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
@@ -840,7 +832,7 @@ void TObjEneRecobox::render() {
                     chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
                     return;
                 }
-                camera_fade->set_flags_and_apply_damage_color();
+                camera_fade->begin_fade_render();
             }
             update_secondary_light();
             set_texture_list(texlist);
@@ -866,9 +858,9 @@ void TObjEneRecobox::render() {
             pop_matrix();
             update_primary_light();
             if (fading_in != 0) {
-                this->fade.clear_flag_and_notify();
+                this->fade.end_fade_render();
             } else if (camera_fading != 0) {
-                camera_fade->clear_flag_and_notify();
+                camera_fade->end_fade_render();
             }
             model_render_flags = saved_model_render_flags;
             chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
@@ -877,10 +869,6 @@ void TObjEneRecobox::render() {
     }
     VecCopy(&body_center, &position);
 }
-
-// pool_data off: each debug string is reached with its own lis/addi.
-#pragma push
-#pragma pool_data off
 
 void TObjEneRecobox::draw_with_debug_info() {
     if (get_target_info() != 0) {
@@ -925,8 +913,6 @@ void TObjEneRecobox::draw_with_debug_info() {
     draw_chunk_object(debug_chunk_object);
     pop_matrix();
 }
-
-#pragma pop
 
 s32 TObjEneRecobox::render_trap_model_if_visible() {
     if ((s32)main_task.get_task_flags() & 0x20) {

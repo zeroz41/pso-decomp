@@ -21,33 +21,13 @@
 #include <ginja/DebugFont.h>
 #include "pso/system/ControllerInput.h"
 #include "pso/player/PlayerSlots.h"
+#include "pso/system/scene/TScene.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
 
 const char *key_class_name = "TOKey";
 
-void CursorAction::set_use() {
-    kind = CURSOR_ACTION_USE;
-}
-
-void G_SwitchStateChanged_6x05::init_6x04_packet() {
-    unused2 = 0;
-    header.subcommand = SUBCMD_6x04_LEGACY_ACTIVATE_SWITCH_BY_TOKEN;
-    header.size = 2;
-}
-
-G_SwitchStateChanged_6x05 *G_SwitchStateChanged_6x05::init() {
-    init_6x04_packet();
-    header.subcommand = SUBCMD_6x05_SWITCH_STATE_CHANGED;
-    header.size = 3;
-    return this;
-}
-
-void G_SwitchStateChanged_6x05::send() {
-    bswap();
-    send_subcommand(this);
-}
-
 void G_SwitchStateChanged_6x05::bswap() {
-    header.bswap();
+    bswap_header();
     bswap_16(&switch_id);
 }
 
@@ -324,7 +304,8 @@ s32 TOKey::is_confirm_pressed() {
     if (m == KEY_MODE_ONCE && is_on == 1) {
         return 0;
     }
-    if (is_local_player_in_range() && test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_A)) {
+    if (is_local_player_in_range() &&
+        test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_A)) {
         return 1;
     }
     return 0;
@@ -361,7 +342,7 @@ s32 TOKey::is_any_player_in_range() {
 void TOKey::send_switch_on() {
     G_SwitchStateChanged_6x05 cmd;
     cmd.init();
-    cmd.header.client_id = entity_id;
+    cmd.entity_id = entity_id;
     cmd.client_id = 0;
     cmd.switch_id = switch_id;
     cmd.floor = get_current_floor();
@@ -376,7 +357,7 @@ void TOKey::interact(u16 client) {
     if (m != KEY_MODE_NONE && (m != KEY_MODE_ONCE || is_on != 1)) {
         player = get_player_by_client_id(client);
         if (player != NULL) {
-            player->start_camera_pan(0xC, calc_angle_to(&player->position, &position));
+            player->try_request_action(0xC, calc_angle_to(&player->position, &position));
             press_timer = press_delay;
             press_pending = 1;
         }
@@ -388,7 +369,7 @@ void handle_6x05_write_switch_flag(game_subcommand *subcommand) {
     TObjColli *entity;
 
     cmd->bswap();
-    entity = find_entity_by_id(cmd->header.client_id);
+    entity = find_entity_by_id(cmd->entity_id);
     if (entity != NULL) {
         ((TOKey *)entity)->handle_switch_trigger(cmd);
         return;

@@ -4,7 +4,6 @@
 #include "pso/system/EnemyBmlResource.h"
 #include "pso/effect/particle/ParticleFactory.h"
 #include <ginja/GinjaMaterialState.h>
-#include "pso/render/GinjaTextureEntryCopy.h"
 #include "pso/effect/GroundContactSound.h"
 #include <stddef.h>
 #include <ginja/TextureState.h>
@@ -86,12 +85,20 @@
 #include "pso/enemy/EnemyStateEvent.h"
 #include "pso/enemy/EnemyRtIndex.h"
 #include "pso/object/base/ActorStatusFlags.h"
+#include "pso/boss/volopt/TBoss3VoloptP01.h"
+#include "pso/enemy/deldepth/DelDepthData.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
-// Class names the two constructors store in m_name (.sdata).
-const char *me3_stelth_class_name = stelth_class_name;
-const char *me3_stelth_real_class_name = stelth_real_class_name;
+// The Stelth code's constant objects.
 
-extern StelthBehaviorParams *stelth_movement_params[];
+extern const NJS_ARGB me3_stelth_offset_vec = { -0.8f, 0.0f, 0.0f, 0.0f };
+extern const BreakUpParamRow me3_stelth_breakup_params = { 20, 0.07f, 2.0f, 0.97f, 0.2f, 2.0f, 1.5f };
+// Battle-param row ids, one list per table TObjEneMe3Stelth::load_shared_resources reads.
+extern const s32 stelth_stats_param_ids[2] = { 6, 19 };
+extern const s32 stelth_attack_param_ids[2] = { 6, 71 };
+extern const s32 stelth_resistance_param_ids[2] = { 6, 19 };
+extern const s32 stelth_movement_param_ids[2] = { 6, 16 };
+
 extern CollisionBody me3_stelth_collision_body_template;
 BmlResource *me3_stelth_bml_resource;
 s32 me3_stelth_render_node_index;
@@ -99,13 +106,13 @@ TBreakUpMdlInfo *me3_stelth_breakup_model;
 SampledMotionPoints *me3_stelth_trail_buffer;
 s32 stelth_projection_texture_handle;
 f32 me3_stelth_zero_vector[3]; // zeroed by the resource loader, never read
-__declspec(section ".data") player_stats *stelth_stats_params[2];
-__declspec(section ".data") AttackParams *stelth_attack_params[2];
-__declspec(section ".data") ActorParamBlock *stelth_resistance_params[2];
-__declspec(section ".data") StelthBehaviorParams *stelth_movement_params[2];
-__declspec(section ".data") NJS_TEXLIST me3_stelth_alternate_texture_list;
+player_stats *stelth_stats_params[2];
+AttackParams *stelth_attack_params[2];
+ActorParamBlock *stelth_resistance_params[2];
+StelthBehaviorParams *stelth_movement_params[2];
+NJS_TEXLIST me3_stelth_alternate_texture_list;
 f32 me3_stelth_body_node_position[3];
-u32 *me3_stelth_material_color_pointers[4];
+u32 *me3_stelth_material_color_pointers[3];
 
 EnemyMoveParams me3_stelth_shared_params = { 225.0f, 0.0f, 0x600, { 0, 0, 0, 0 } };
 CollisionBody me3_stelth_collision_body_template = {
@@ -117,30 +124,42 @@ CollisionBody me3_stelth_collision_body_template = {
     { 0.0f, 0.0f, 0.0f },
     0.0f,
 };
-__declspec(section ".data") const char *stelth_model_names[2] = {
-    stelth_model,
+const char *stelth_model_names[2] = {
+    "me3_y_me3.gj",
     NULL,
 };
 const char *stelth_motion_names[12] = {
-    stelth_t_wait_motion,    stelth_apper_motion, stelth_backstep_motion, stelth_bareta_motion,
-    stelth_damage_motion,    stelth_death_motion, stelth_f_attack_motion, stelth_sword_motion,
-    stelth_transform_motion, stelth_wait_motion,  stelth_walk_motion,     NULL,
+    "t_wait_me3_y_me3.njm",      "apper_me3_y_me3.njm", "backstep_me3_y_me3_1.njm", "bareta_me3_y_me3.njm",
+    "damage_me3_y_me3.njm",      "death_me3_y_me3.njm", "f_attack_me3_y_me3.njm",   "sword_me3_y_me3.njm",
+    "transform_me3_y_me3_1.njm", "wait_me3_y_me3.njm",  "walk_me3_y_me3.njm",       NULL,
 };
 BmlResourceDescriptor stelth_bml_resource_desc = {
-    stelth_bml, stelth_model_names, stelth_motion_names, 1, 11,
+    "bm_ene_me3_stelthshinowa.bml", stelth_model_names, stelth_motion_names, 1, 11,
 };
-__declspec(section ".data") const char *stelth_low_model_names[2] = {
-    stelth_low_model,
+const char *stelth_low_model_names[2] = {
+    "lo_me3_y_me3.gj",
     NULL,
 };
 const char *stelth_low_motion_names[12] = {
-    stelth_t_wait_motion,    stelth_apper_motion, stelth_backstep_motion, stelth_bareta_motion,
-    stelth_damage_motion,    stelth_death_motion, stelth_f_attack_motion, stelth_sword_motion,
-    stelth_transform_motion, stelth_wait_motion,  stelth_walk_motion,     NULL,
+    "t_wait_me3_y_me3.njm",      "apper_me3_y_me3.njm", "backstep_me3_y_me3_1.njm", "bareta_me3_y_me3.njm",
+    "damage_me3_y_me3.njm",      "death_me3_y_me3.njm", "f_attack_me3_y_me3.njm",   "sword_me3_y_me3.njm",
+    "transform_me3_y_me3_1.njm", "wait_me3_y_me3.njm",  "walk_me3_y_me3.njm",       NULL,
 };
 BmlResourceDescriptor me3_stelth_bml_resource_desc = {
-    stelth_low_bml, stelth_low_model_names, stelth_low_motion_names, 1, 11,
+    "bm_ene_me3_beril_low.bml", stelth_low_model_names, stelth_low_motion_names, 1, 11,
 };
+
+// Class names the two constructors store in m_name (.sdata).
+const char *me3_stelth_class_name = "TObjEneMe3Stelth";
+const char *me3_stelth_real_class_name = "TObjEneMe3StelthReal";
+
+extern const NpcAnimationBinding stelth_attack_binding_desc_a = { NULL, me3_stelth_animation_descriptors, 9, 10, 13 };
+extern const NpcAnimationBinding stelth_attack_binding_desc_b = { NULL, me3_stelth_animation_descriptors, 0, 0, 13 };
+extern const NJS_ARGB stelth_render_color_a = { -0.8f, 0.0f, 0.0f, 0.0f };
+extern const NJS_ARGB stelth_render_color_b = { 0.5f, 0.0f, 0.0f, 0.0f };
+extern const NJS_ARGB me3_stelth_render_color = { 0.5f, 0.0f, 0.0f, 0.0f };
+extern const NJS_ARGB me3_stelth_secondary_render_color = { 0.5f, 0.0f, 0.0f, 0.0f };
+extern const Vec stelth_foie_origin_offset = { 0.0f, 0.0f, 0.0f };
 TObjMotionAction me3_stelth_animation_descriptors[13] = {
     { MOTION_MODE_LOOP, 0, 0, 0.5f, ACTION_NO_BLEND_IN },
     { MOTION_MODE_ONCE, 0, 1, 0.7f, ACTION_NO_BLEND_IN },
@@ -191,7 +210,7 @@ void TObjEneMe3Stelth::load_shared_resources() {
     me3_stelth_alternate_texture_list.nbTexture = n;
     me3_stelth_alternate_texture_list.textures = new NJS_TEXNAME[n];
     for (i = 0; i < n; i++) {
-        copy_ginja_texture_entry(&me3_stelth_alternate_texture_list.textures[i], &src->textures[i]);
+        me3_stelth_alternate_texture_list.textures[i] = src->textures[i];
     }
     for (i = 0; i < 3; i++) {
         me3_stelth_alternate_texture_list.textures[i].texture =
@@ -468,7 +487,7 @@ s32 TObjEneMe3Stelth::test_body_collision(s32 angle, f32 distance) {
     rotation.y = angle;
     check_enemy_body_collisions();
     res = (s->flags & 0x380000) != 0;
-    copy_collision_body(s, &me3_stelth_collision_body_template);
+    *s = me3_stelth_collision_body_template;
     s->flags = b;
     rotation.y = a;
     return res;
@@ -533,17 +552,17 @@ s32 TObjEneMe3Stelth::check_target_in_range() {
 
 void TObjEneMe3Stelth::select_next_attack_state() {}
 
-s32 TObjEneMe3Stelth::apply_fade_if_flag_4() {
+s32 TObjEneMe3Stelth::begin_fade_render() {
     if (behavior_flags & 4) {
-        fade.set_flags_and_apply_damage_color();
+        fade.begin_fade_render();
         return 1;
     }
     return 0;
 }
 
-s32 TObjEneMe3Stelth::clear_fade_if_flag_4() {
+s32 TObjEneMe3Stelth::end_fade_render() {
     if (behavior_flags & 4) {
-        fade.clear_flag_and_notify();
+        fade.end_fade_render();
         return 1;
     }
     return 0;
@@ -1636,7 +1655,7 @@ void TObjEneMe3Stelth::render() {
         toggle_particle_effect();
         saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
         saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
-        copy_argb(&saved_model_draw_color, &model_material_color);
+        saved_model_draw_color = model_material_color;
         if (is_split_screen()) {
             s32 i;
             for (i = 0; i < 3; i++) {
@@ -1647,7 +1666,7 @@ void TObjEneMe3Stelth::render() {
             draw = 1;
             if (stealthed != 0) {
                 if (behavior_flags & 8) {
-                    fade.set_flags_and_apply_damage_color();
+                    fade.begin_fade_render();
                 } else {
                     model_render_flags |= 0x820;
                     NJS_ARGB c = stelth_render_color_a;
@@ -1657,7 +1676,7 @@ void TObjEneMe3Stelth::render() {
                 if (defer_render() != 0) {
                     draw = 0;
                 }
-            } else if (apply_fade_if_flag_4() != 0) {
+            } else if (begin_fade_render() != 0) {
                 if (defer_render() != 0) {
                     draw = 0;
                 }
@@ -1683,10 +1702,10 @@ void TObjEneMe3Stelth::render() {
             }
             if (stealthed != 0) {
                 if (behavior_flags & 8) {
-                    fade.clear_flag_and_notify();
+                    fade.end_fade_render();
                 }
             } else {
-                clear_fade_if_flag_4();
+                end_fade_render();
             }
         } else {
             s32 i;
@@ -1713,7 +1732,7 @@ void TObjEneMe3Stelth::render() {
                     *me3_stelth_material_color_pointers[i] = material_color;
                 }
             }
-            apply_fade_if_flag_4();
+            begin_fade_render();
             push_matrix();
             post_translate_matrix(&position.x);
             translate_matrix(0, 0.0f, body_offset_y, 0.0f);
@@ -1735,12 +1754,12 @@ void TObjEneMe3Stelth::render() {
             }
             set_model_node_callback(0);
             pop_matrix();
-            clear_fade_if_flag_4();
+            end_fade_render();
             if (stealthed != 0) {
                 reset_particle_tev();
             }
         }
-        copy_argb(&model_material_color, &saved_model_draw_color);
+        model_material_color = saved_model_draw_color;
         chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
         chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
         end_effect_render();
@@ -1764,23 +1783,23 @@ void TObjEneMe3Stelth::draw_with_debug_info() {
     f32 frame;
     if (get_target_info() != 0) {
         if (starts_stealthed()) {
-            debug_printf_at(pack_debug_text_position(0, 2), stelth_debug_stelth_enable);
+            debug_printf_at(pack_debug_text_position(0, 2), "STELTH:ENABLE");
         } else {
-            debug_printf_at(pack_debug_text_position(0, 2), stelth_debug_stelth_disable);
+            debug_printf_at(pack_debug_text_position(0, 2), "STELTH:DISABLE");
         }
         if (is_angle_in_range()) {
-            debug_printf_at(pack_debug_text_position(15, 2), stelth_debug_appear_ground);
+            debug_printf_at(pack_debug_text_position(15, 2), "APPEAR:GROUND");
         } else {
-            debug_printf_at(pack_debug_text_position(15, 2), stelth_debug_appear_roof);
+            debug_printf_at(pack_debug_text_position(15, 2), "APPEAR:ROOF");
         }
-        queue_debug_text(pack_debug_text_position(0, 4), stelth_debug_tecniq_attack);
-        queue_debug_text(pack_debug_text_position(0, 3), stelth_debug_stelth_on);
-        queue_debug_text(pack_debug_text_position(0, 6), stelth_debug_stelth_off);
-        queue_debug_text(pack_debug_text_position(0, 5), stelth_debug_warp);
+        queue_debug_text(pack_debug_text_position(0, 4), "TECNIQ ATTACK % (+0.4f)");
+        queue_debug_text(pack_debug_text_position(0, 3), "STELTH ON %     (+0.3f)");
+        queue_debug_text(pack_debug_text_position(0, 6), "STELTH OFF %    (+0.1f)");
+        queue_debug_text(pack_debug_text_position(0, 5), "WARP %          (+0.5f)");
         if (is_alternate_variant()) {
-            debug_printf_at(pack_debug_text_position(0, 9), stelth_debug_tex_spigell);
+            debug_printf_at(pack_debug_text_position(0, 9), "TEX:SINOWA=SPIGELL");
         } else {
-            debug_printf_at(pack_debug_text_position(0, 9), stelth_debug_tex_berill);
+            debug_printf_at(pack_debug_text_position(0, 9), "TEX:SINOWA=BERILL");
         }
     }
     flag = is_alternate_variant();
@@ -2088,7 +2107,7 @@ s32 TObjEneMe3Stelth::check_move_collision(Vec *pos) {
     result = (body->flags & COLLISION_BODY_TOUCHES_OBJECT) != 0;
     VecCopy(&this->position, &sp);
     clear_hit_actors();
-    copy_collision_body(body, &me3_stelth_collision_body_template);
+    *body = me3_stelth_collision_body_template;
     body->flags = saved;
     return result;
 }

@@ -15,7 +15,7 @@ class ModelNodePositionCapture;
 struct OlgaFlowType2ActionMsg;
 struct Boss6GridBytes;
 struct NJS_OBJECT;
-struct CharacterAppearanceFields;
+struct disp_data_part2;
 struct CollisionBody;
 struct NJS_MOTION;
 struct TBoss6Mag;
@@ -43,7 +43,6 @@ struct TBoss6Type2MotionTrack {
     f32 blend_step;
     NJS_MOTION *prev_motion;
     f32 prev_frame;
-    void copy_from(TBoss6Type2MotionTrack *src);
 };
 
 // A head joint aim_toward_point turns: render adds aim_angle to the node's rest angle.
@@ -54,7 +53,7 @@ struct TBoss6Type2Joint {
 };
 
 // The body's motion: its TBoss6Type2__motion_table row, that row's mode and the tracks it plays.
-// init_motion_entries clears it with copy_block.
+// init_motion_entries clears it by assigning the zero block.
 struct MotionIndexBlock {
     s32 motion_index;
     s32 motion_mode;
@@ -81,8 +80,6 @@ struct Boss6PlayerLook {
     NJS_OBJECT *hair_model;
     NJS_OBJECT *attachment_model;
 };
-
-void copy_texlist(NJS_TEXLIST *dst, NJS_TEXLIST *src);
 
 struct Boss6BodySpawnParams;
 
@@ -230,7 +227,7 @@ struct TBoss6Type2 : public TObjEnemy {
     f32 low_hp_turn_speed;
     f32 berserk_damage_scale; // scales rock_damage while berserk
     s32 info_stat_duration;   // INFO_STAT's state_timer
-    s32 latched_hp;           // copy_anim_state stores hp; calc_field4f0_delta returns the damage since
+    s32 latched_hp;           // copy_anim_state stores hp; get_latched_hp_loss returns the damage since
     s32 damage_total;         // add_damage sums it (doubled in some states)
     u32 prev_hp;              // last update's hp
     f32 hit_flash;            // run_hit_reaction sets 1, it fades out over 15 updates
@@ -250,7 +247,7 @@ struct TBoss6Type2 : public TObjEnemy {
     // BML entries 0xB and 0xA (cache_fish_params); grab_player puts them on the grabbed player.
     NJS_TEXLIST *grab_texlists[2];
     NJS_OBJECT *grab_models[2];
-    CharacterAppearanceFields *grab_appearance; // the possessed player's appearance, drawn by boss6type2_draw_models
+    disp_data_part2 *grab_appearance; // the possessed player's appearance, drawn by boss6type2_draw_models
     Boss6PlayerLook saved_look;
     Vec node_positions[19];      // body node positions, captured each draw
     Vec prev_node_positions[19]; // last update's node_positions
@@ -260,7 +257,7 @@ struct TBoss6Type2 : public TObjEnemy {
 
     void update_lower_contact_delta();
     void set_screen_pos();
-    s32 calc_field4f0_delta();
+    s32 get_latched_hp_loss();
     s32 snap_to_ground();
     void request_player_camera_offsets(f32 a, f32 b);
     void init_parts();
@@ -292,9 +289,9 @@ struct TBoss6Type2 : public TObjEnemy {
     void init_range();
     void update_target();
     s32 push_players_away(const Vec *target, f32 range);
-    void set_owner_flag_bit0();
-    void set_child_flags();
-    void clear_part_flags();
+    void enable_body_2_collision();
+    void enable_node_point_bodies();
+    void disable_collision_bodies();
     void update_parts_flags();
     void advance_position();
     void copy_vec_array();
@@ -348,7 +345,7 @@ struct TBoss6Type2 : public TObjEnemy {
     void drop_rocks_before_timer_end();
     void init_timer();
     void update_attack_sequence();
-    void update_state_34();
+    void update_dpb_rock_drop();
     void init_timers_and_copy_pos();
     void update_timer();
     void update_when_timer_zero();
@@ -392,7 +389,6 @@ struct TBoss6Type2 : public TObjEnemy {
     void act_niramu();
     void update_info_stat();
     void act_wait();
-    static MotionIndexBlock *copy_block(MotionIndexBlock *d, const MotionIndexBlock *s);
     void pick_walk_target(Boss6GridBytes *grid);
     void change_motion(s32 motion);
     void spawn_sword_wave();
@@ -486,5 +482,9 @@ struct Boss6Type2LegEffect {
     s32 particle_slot;
     f32 ground_height;
 };
+
+inline s32 TBoss6Type2::get_variant() {
+    return variant;
+}
 
 #endif

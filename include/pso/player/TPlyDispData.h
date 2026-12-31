@@ -4,11 +4,13 @@
 #include "types.h"
 #include "pso/macros.h"
 #include "pso/network/protocol/protocol.h"
-#include "pso/math/TMath.h"
+#include "pso/system/NinjaTypes.h"
 #include "pso/player/TPlyGuildCardTag.h"
 #include "pso/player/PlayerStats.h"
 #include "pso/player/TPlyDispConfig.h"
 
+// The player's visual record, 0x50 bytes: the second part of the display data the server sends and the save file
+// holds (TPlyDispData), TObjPlayer::appearance, and what character creation edits.
 struct disp_data_part2 {
     void bswap();
     void clear();
@@ -27,25 +29,28 @@ struct disp_data_part2 {
     s8 char_class;
     s8 v2_flags;
     u8 version;
-    u32 v1_flags;
+    u32 class_flags; // CLASS_FLAG_*
 
+    // The appearance choices: fields by name, or by cm_appearance_kind_id through appearance_data.
     union {
         struct {
-            u16 costume;
-            u16 skin;
-            u16 face;
-            u16 head;
-            u16 hair;
-            u16 hair_r;
-            u16 hair_g;
-            u16 hair_b;
-        } appearance;
+            s16 costume;
+            s16 skin; // an android's body colour
+            s16 face;
+            s16 head;
+            s16 hair;
+            s16 hair_r;
+            s16 hair_g;
+            s16 hair_b;
+        } parts;
 
-        u16 appearance_data[8];
+        s16 appearance_data[8];
     };
 
-    vec2f proportions;
+    NJS_POINT2 proportions; // x the width; y the body height the mag scales its follow height by
 };
+
+LAYOUT_ASSERT(disp_data_part2_size, sizeof(disp_data_part2) == 0x50);
 
 class TPlyDispData {
 public:

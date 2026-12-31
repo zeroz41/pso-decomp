@@ -2,7 +2,7 @@
 #include "pso/ui/window/WindowLayoutRecord.h"
 #include "types.h"
 #include "pso/ui/window/WindowDrawContext.h"
-#include "pso/render/ColorCopy.h"
+#include "pso/render/RgbaColor.h"
 #include "pso/ui/window/TWindowItemBar.h"
 #include "pso/ui/window/TWindowItemBarDouble.h"
 #include "pso/system/memory.h"
@@ -99,8 +99,8 @@ void TWindowItemBarDouble::render(WindowDrawContext *context) {
         hi = avail;
     }
     if (!(hi <= 0.0f) || (this->flags & 8)) {
-        pos.x = context->inner_x + this->x;
-        pos.y = context->inner_y + this->y;
+        pos.x = context->inner_position.x + this->x;
+        pos.y = context->inner_position.y + this->y;
         sz = this->depth;
         scale = -1.0f / __fmadds(0.299f, sz, context->depth);
         begin_screen_draw(1);
@@ -124,31 +124,22 @@ void TWindowItemBarDouble::calc_bar_width() {
     shown = (s16)target;
 }
 
-void copy4(void *destination, const void *source) {
-    u8 *dst = static_cast<u8 *>(destination);
-    const u8 *src = static_cast<const u8 *>(source);
-    dst[0] = src[0];
-    dst[1] = src[1];
-    dst[2] = src[2];
-    dst[3] = src[3];
-}
-
 void TWindowItemBarDouble::start_text_color_transition(u32 rgb, f32 time) {
-    ColorBytes c;
+    RgbaBytes c;
     if (goal_color != rgb) {
         goal_color = rgb;
-        c.channels.r = rgb >> 16;
-        c.channels.g = rgb >> 8;
-        c.channels.b = rgb;
-        fade_target.r = c.channels.r;
-        fade_target.g = c.channels.g;
-        fade_target.b = c.channels.b;
-        // The fade starts from the gauge colour's top three bytes: alpha, red and green.
-        copy4(&c.word, &color);
+        c.r = rgb >> 16;
+        c.g = rgb >> 8;
+        c.b = rgb;
+        fade_target.r = c.r;
+        fade_target.g = c.g;
+        fade_target.b = c.b;
+        // The fade starts from the first three bytes of the gauge colour, which holds alpha, red and green there.
+        c = *reinterpret_cast<const RgbaBytes *>(&color);
         time = 1.0f / time;
-        fade_current.r = c.word.argb.a;
-        fade_current.g = c.word.argb.r;
-        fade_current.b = c.word.argb.g;
+        fade_current.r = c.r;
+        fade_current.g = c.g;
+        fade_current.b = c.b;
         fade_step.r = time * (fade_target.r - fade_current.r);
         fade_step.g = time * (fade_target.g - fade_current.g);
         fade_step.b = time * (fade_target.b - fade_current.b);

@@ -34,4 +34,8 @@ LAYOUT_ASSERT(WeaponTrailCountOffset, offsetof(TItemEffectWeapon, vertex_count) 
 LAYOUT_ASSERT(WeaponTrailColorOffset, offsetof(TItemEffectWeapon, color) == 0x24);
 LAYOUT_ASSERT(WeaponTrailSize, sizeof(TItemEffectWeapon) == 0x2C);
 
+inline void TItemEffectWeapon::set_flags(u32 mask) {
+    flags |= mask;
+}
+
 #endif

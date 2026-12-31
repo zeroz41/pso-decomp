@@ -7,7 +7,7 @@
 #include "pso/ui/frontend/TAdStorySelectGC.h"
 #include "pso/ui/frontend/TAdDrawLineCtrl.h"
 #include "pso/ui/keyboard/KeyBoardMenu.h"
-#include "pso/ui/frontend/MultiChrSelectSlot.h"
+#include "pso/ui/frontend/TAdMultiPlyChrSelectGC.h"
 #include "pso/object/lobby/TObjPathObj.h"
 
 #include "types.h"
@@ -24,8 +24,7 @@
 #include "pso/system/TextGroup.h"
 #include "pso/system/ControllerInputState.h"
 
-__declspec(section ".rodata") extern const char TAdStorySelectGC_class_name_string[] = "TAdStorySelectGC";
-const char *TAdStorySelectGC::class_name = TAdStorySelectGC_class_name_string;
+const char *TAdStorySelectGC::class_name = "TAdStorySelectGC";
 
 s32 story_select_cursor;
 
@@ -96,8 +95,8 @@ void TAdStorySelectGC::run_task() {
         break;
     case 0:
     default:
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
+        if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_B) ||
+            test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B)) {
             play_sound_effect(0x52F16, 0, 0, 0);
             TAdMultiChgGameModeGC::open_single_ply_chr_select_scene();
         }

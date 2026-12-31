@@ -8,12 +8,11 @@ struct FloorObjectSetRow;
 
 // One entry per quest object (ObjectSetData::set_index): the state flags the
 // 6x0B update carries; drop_id_base seeds the ids of the items the object
-// drops (TLobby::init_id_tables).
+// drops (init_set_drop_ids).
 struct QuestObjectEntry {
     s16 flags;
     u16 drop_id_base;
 
-    void copy_from(QuestObjectEntry *src);
     void bswap();
 };
 
@@ -55,5 +54,19 @@ void bswap_enemy_set_rows(EnemySetRecord *rows, u32 byte_size);
 
 // The offline quest's second file name (offline_quest_filename_buffer_b).
 char *get_offline_quest_filename_buffer_b(void);
+
+void init_floor_encounter_sections();
+
+void load_quest_object_sets_of_quest_floors();
+
+void load_quest_floor_data(u8 *quest);
+
+s32 load_quest_enemy_sets(s32 floor);
+
+s32 load_quest_object_sets(s32 floor);
+
+void reload_quest_floor_sets(u8 *quest);
+
+void init_set_drop_ids();
 
 #endif

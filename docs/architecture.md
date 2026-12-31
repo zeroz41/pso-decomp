@@ -46,14 +46,14 @@ the data it owns, defined in [`config/GPOE8P/psov3/splits.txt`](../config/GPOE8P
 from one source file of the same name. The linker keeps the order of the object file, whose functions are in
 address order. The game code is built with deferred code generation (`-inline off,deferred`), which generates a
 file's functions at its end, last defined first, so a game unit's source lists them from the highest address down.
-The game files the original compiled in source order start with `#pragma defer_codegen off` (TLobby.cpp is
-built `-inline off` instead) and list their functions in address order, as most library units do; a few files
-switch deferral off or on for a stretch (see step 4 of "Recovering a function" in CONTRIBUTING.md).
+The game files the original compiled in source order are built `-inline off` (`GAME_EXCEPTIONS` in
+[`configure.py`](../configure.py)) and list their functions in address order, as most library units do; `TPlyItem.cpp`
+turns deferral on for its first functions, up to a `#pragma pop` (see step 4 of "Recovering a function" in CONTRIBUTING.md).
 
 A unit is linked when every function and data section in it matches; the build then takes its bytes from the
 compiled object instead of the original. [`linked_units.txt`](../config/GPOE8P/psov3/linked_units.txt) lists those
 units. [`configure.py`](../configure.py) declares the compilers: the game code is built with one (`GAME_COMPILER`,
-CodeWarrior GC/2.6), each prebuilt library with its own (the SDK, runtime, MetroTRK and the middleware in
+CodeWarrior GC/1.3.2), each prebuilt library with its own (the SDK, runtime, MetroTRK and the middleware in
 `MIDDLEWARE`), and the few files built with other compilers or flags are listed with their evidence
 (`GAME_EXCEPTIONS`).
 
@@ -90,11 +90,11 @@ alignment. Many are still provisional and move as units are folded together or s
   that first calls it, so a unit can hold some code of another class.
 - The game code is built with `-sym on`, as the original was: functions defined in headers (inline or not, and the
   compiler-generated functions they use) go to extra `.text` sections after the unit's own code and its `__sinit`.
-  Code the original has in that tail lives in a header private to its unit, named after it (`TLobbyHelpers.h`
-  for `TLobby.cpp`, `RenderUtilHelpers.h` for `render_util.cpp`; `TMainCursor.cpp` has four). Only that unit
-  includes it, at the point the header's comment names, after defining `<UNIT>_CPP` (`TLOBBY_CPP`); the header
-  stops with `#error` otherwise.
-  `TObjActionHelpers.h`, `CameraHelpers.h` and `EnemyEffectHelpers.h` are ordinary shared headers.
+  An inline member lives in its class header, or in an inline header beside it (`<Class>Inline.h`, or a name that
+  says which group it holds) when the functions form a group of their own in that tail. The helpers of `TItem.cpp` and `TProtocol.cpp` are private to their unit (`TItemHelpers.h`,
+  `TProtocolPacketHelpers.h`, `TProtocolHelpers.h`, `TProtocolLateHelpers.h`): only that unit includes them, at the
+  point the header's comment names, after defining `<UNIT>_CPP` (`TPROTOCOL_CPP`); the header stops with `#error`
+  otherwise. Other `*Helpers.h` files are ordinary shared headers.
 - `middleware/<library>/` holds the prebuilt middleware, one folder per library in configure.py's `MIDDLEWARE`
   (MusyX's two entries share `musyx`): `musyx` (Factor 5 MusyX), `cri` (CRI ADX, LSC, SJ, MFCI and GCRNA), `ginja`
   (Sega's Ginja model library), `ask` (ACCESS's kana-kanji conversion), `keyboard` (the keyboard driver), `mcfs`
@@ -111,7 +111,10 @@ alignment. Many are still provisional and move as units are folded together or s
 [dtk-template](https://github.com/encounter/dtk-template). decomp-toolkit splits the original executable into
 per-unit objects using `config/GPOE8P/psov3/config.yml`, the units are compiled, and the linker rebuilds
 `PsoV3.dol` from compiled objects for linked units and original objects for the rest. objdiff compares every unit
-with its original object and writes `build/GPOE8P/report.json`.
+with its original object and writes `build/GPOE8P/report.json`. For that report,
+[`tools/linker_view.py`](../tools/linker_view.py) first writes a copy of each compiled object without the weak data
+and literals the linker drops (`build/GPOE8P/linker_view/`). The objdiff GUI reads the compiled object itself, so a data
+section can show those extra bytes there although the report counts it as exact.
 
 About a hundred SDK, runtime, MetroTRK and MusyX functions were written in assembly by Nintendo and Metrowerks. The
 source keeps their signatures; before compiling, [`tools/orig_asm.py`](../tools/orig_asm.py) writes each body from

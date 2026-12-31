@@ -68,16 +68,16 @@ struct TBoss4Type1 : public TObjEnemy {
     void update_attack_countdown();
     void update_state();
     void set_motion_for_state();
-    void tick_countdown_set_state7();
+    void tick_countdown_to_hakiend();
     void update_spawn_uro();
     void start_motion_for_index();
-    void tick_state_398_timer();
+    void tick_dead_timer();
     void update_dead_idle();
     void init_dead_state();
     void update_move_stnd_pos();
     void update_state_transition();
     void init_movestndpos_state();
-    void update_flag800_state();
+    void update_waitnext();
     void update_appear();
     void check_state_if_idle();
     void init_appear_state();
@@ -168,5 +168,20 @@ class TObject;
 // Shared by the first and second combat forms.
 void apply_tenchu_hits(TObject *source);
 void spawn_tenchu_furu(TObject *parent);
+
+// Dark Falz's first form ignores every status ailment.
+inline void TBoss4Type1::clear_harmful_statuses() {}
+
+inline void TBoss4Type1::apply_shock_status() {}
+
+inline void TBoss4Type1::apply_movement_ailment(CollisionBody *) {}
+
+inline void TBoss4Type1::apply_confusion_status() {}
+
+inline void TBoss4Type1::apply_slow_status() {}
+
+inline void TBoss4Type1::apply_paralysis() {}
+
+inline void TBoss4Type1::apply_poison_status() {}
 
 #endif

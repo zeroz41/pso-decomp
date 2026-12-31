@@ -60,196 +60,10 @@
 #include "AngleUnits.h"
 #include "ArrayCount.h"
 #include "pso/enemy/EnemyRtIndex.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 extern SampledMotionPoints *beast_attack_left_trail;
 extern SampledMotionPoints *beast_attack_right_trail;
-
-void TObjEneBeast::run_demo_task() {}
-
-void TObjEneBeast::play_group_chase_sound() {
-    play_sound_effect(0x4003E431, &position, 0, 0);
-}
-
-void TObjEneBeast::play_death_sound() {
-    play_sound_effect(0x4003AB2D, &position, 0, 0);
-    play_effect_if_v2(-0x200);
-}
-
-void TObjEneBeast::play_hurt_sound() {
-    play_sound_effect(0x4003A32E, &position, 0, 0);
-    play_effect_if_v2(-0x100);
-}
-
-void TObjEneBeast::play_attack_sound() {
-    play_sound_effect(0x4003A62F, &position, 0, 0);
-    play_effect_if_v2(-0x100);
-}
-
-void TObjEneBeast::play_alert_sound() {
-    play_sound_effect(0x4003A82C, &position, 0, 0);
-    play_effect_if_v2(-0x200);
-}
-
-void TObjEneBeast::spawn_death_effect() {
-    Vec stack;
-    stack.x = 0.0f;
-    stack.y = 10.0f;
-    stack.z = 0.5f * this->stat_block->proportions;
-    push_matrix_from(&identity_matrix);
-    rotate_matrix_y(0, this->rotation.y);
-    rotate_vector_by_matrix(0, &stack, &stack);
-    pop_matrix();
-    vec3_add_to(&stack, &this->position);
-    spawn_effect_at_ground(&stack, 35);
-    spawn_dead_spot_kind2_scale7_5(&stack, 15);
-}
-
-void TObjEneBeast::update_attack_trail() {
-    Vec trail[2];
-    Vec *entry;
-    s32 idx;
-    TAttackTrace_Polygon *eff;
-    if (this->frame < 12.0f) {
-        switch (this->requested_action) {
-        case 3:
-            entry = beast_attack_left_trail->lookup(this->frame);
-            idx = 0;
-            break;
-        case 4:
-            entry = beast_attack_right_trail->lookup(this->frame);
-            idx = 1;
-            break;
-        default:
-            entry = 0;
-            break;
-        }
-        if (entry != 0) {
-            push_matrix();
-            set_matrix_identity(0);
-            post_translate_matrix(&position.x);
-            rotate_matrix_y(0, this->rotation.y);
-            matrix_mult_vec_array(NULL, entry, trail, 2);
-            pop_matrix();
-            eff = attack_trails[idx];
-            if (eff != NULL) {
-                eff->add_segment(&trail[0], &trail[1]);
-            }
-        }
-    }
-}
-
-void TObjEneBeast::select_subtype() {
-    s32 kind = subtype;
-    if (kind < 0) {
-        subtype = SUBTYPE_BOOMA;
-    } else if (kind > SUBTYPE_GIGOBOOMA) {
-        subtype = SUBTYPE_GIGOBOOMA;
-    }
-    switch (subtype) {
-    case SUBTYPE_GIGOBOOMA:
-        variant = 1;
-        set_param(RT_INDEX_GIGOBOOMA);
-        return;
-    case SUBTYPE_GOBOOMA:
-        variant = 2;
-        set_param(RT_INDEX_GOBOOMA);
-        return;
-    default:
-        variant = 0;
-        set_param(RT_INDEX_BOOMA);
-        return;
-    }
-}
-
-void TObjEneBeast::beast_update_appear() {
-    switch (phase) {
-    case APPEAR_PHASE_START:
-    default:
-        if (appearing != 1) {
-            phase = APPEAR_PHASE_DONE;
-        } else {
-            phase = APPEAR_PHASE_MOTION;
-            requested_action = 11;
-            set_collision_body_flags(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
-            set_actor_flags(ACTOR_FLAG_INVULNERABLE);
-            play_sound_effect(0x4003AB32, &position, 0, 0);
-        }
-        break;
-    case APPEAR_PHASE_MOTION:
-        if (action_flags != 0x20U) {
-            phase = APPEAR_PHASE_DONE;
-            appearing = 0;
-            requested_action = 0;
-            clear_collision_body_flags(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
-            clear_actor_flags(ACTOR_FLAG_INVULNERABLE);
-        }
-        break;
-    case APPEAR_PHASE_DONE:
-        mode = MODE_IDLE;
-        break;
-    }
-    advance_animation();
-}
-
-void TObjEneBeast::render() {
-    s32 drawMode;
-    s32 fade;
-    s32 cam;
-    s32 doDraw;
-
-    cam = 0;
-    if (is_split_screen()) {
-        cam = TCameraCtrl::get_camera_mode();
-    }
-    drawMode = classify_actor_view_detail(200.0f, 400.0f, 30.0f);
-    if (drawMode == 0) {
-        return;
-    }
-    fade = 0;
-    if (TObjEneDD::check_v2_mode()) {
-        camera_fades[cam].update();
-        fade = camera_fades[cam].updateFromCamera(&body_center);
-    }
-    saved_model_render_flags = model_render_flags;
-    select_actor_lighting(this);
-    set_texture_list(texlist);
-    push_matrix();
-    translate_matrix(0, 0.0f, corpse_offset_y, 0.0f);
-    post_translate_matrix(&position.x);
-    rotate_matrix_y(0, rotation.y);
-    if (check_demo_mode() == 1) {
-        draw_chunk_object(model);
-    } else {
-        toggle_particle_effect();
-        doDraw = 1;
-        if (fade != 0) {
-            camera_fades[cam].set_flags_and_apply_damage_color();
-            if (defer_render() != 0) {
-                doDraw = 0;
-            }
-        }
-        if (doDraw != 0) {
-            if (drawMode == 1) {
-                draw();
-            } else {
-                draw_motion_model();
-            }
-        }
-        end_effect_render();
-        if (fade != 0) {
-            camera_fades[cam].clear_flag_and_notify();
-        }
-    }
-    pop_matrix();
-    restore_scene_lighting();
-    if (mode >= 10 || mode < 8) {
-        Vec v;
-        v.x = 1.5f;
-        v.y = 1.0f;
-        v.z = 2.0f;
-        draw_ground_shadow(&v, 0);
-    }
-}
 
 #include "pso/enemy/saver/TObjEneSaver.h"
 #include "pso/system/task/TMainTask.h"
@@ -281,7 +95,6 @@ BmlResourceDescriptor beast_resource_descriptor = {
 };
 // inferred: stored to the object's name field by the constructor
 const char *beast_class_name = "TObjEneBeast";
-extern const char beast_a_bml_filename[25];
 TObjMotionAction beast_action_table[12] = {
     { MOTION_MODE_LOOP, 0, 9, 0.6f, 0x1 },   { MOTION_MODE_CHAIN, 0, 7, 0.6f, 0x20 },
     { MOTION_MODE_LOOP, 2, 11, 0.5f, 0x1 },  { MOTION_MODE_CHAIN, 0, 1, 0.65f, 0x4 },
@@ -303,11 +116,6 @@ CollisionBody beast_collision_body_table[3] = {
 };
 // clang-format on
 
-TObjEnemy *TObjEneBeast::create(EnemyPlacement *set_data) {
-    TObjControl *control = new TObjControl(tl_04);
-    return new TObjEneBeast(control, set_data);
-}
-
 player_stats **beast_stats_params;
 AttackParams **beast_attack_params;
 ActorParamBlock **beast_resistance_params;
@@ -315,97 +123,6 @@ f32 **beast_battle_movement_params;
 BmlResource *ene_beast_bml_resource;
 SampledMotionPoints *beast_attack_left_trail;
 SampledMotionPoints *beast_attack_right_trail;
-
-void free_beast_resources(void) {
-    if (beast_stats_params != NULL) {
-        delete[] beast_stats_params;
-        beast_stats_params = NULL;
-    }
-    if (beast_attack_params != NULL) {
-        delete[] beast_attack_params;
-        beast_attack_params = NULL;
-    }
-    if (beast_resistance_params != NULL) {
-        delete[] beast_resistance_params;
-        beast_resistance_params = NULL;
-    }
-    if (beast_battle_movement_params != NULL) {
-        delete[] beast_battle_movement_params;
-        beast_battle_movement_params = NULL;
-    }
-    if (beast_attack_right_trail != NULL) {
-        delete beast_attack_right_trail;
-        beast_attack_right_trail = NULL;
-    }
-    if (beast_attack_left_trail != NULL) {
-        delete beast_attack_left_trail;
-        beast_attack_left_trail = NULL;
-    }
-    if (ene_beast_bml_resource != NULL) {
-        delete ene_beast_bml_resource;
-        ene_beast_bml_resource = NULL;
-    }
-}
-
-void TObjEneBeast::load_resources() {
-    BmlResource *p;
-    s32 i;
-
-    if (TObjEneDD::check_v2_mode()) {
-        ene_beast_bml_resource = load_enemy_bml_resource_named(&beast_resource_descriptor, beast_a_bml_filename);
-        beast_collision_body_table[0].radius = 10.0f;
-        beast_collision_body_table[1].radius = 10.0f;
-        beast_collision_body_table[2].radius = 9.0f;
-    } else {
-        p = new BmlResource(1, &beast_resource_descriptor, 0, 0, NULL);
-        ene_beast_bml_resource = p;
-        beast_collision_body_table[0].radius = 7.0f;
-        beast_collision_body_table[1].radius = 7.0f;
-        beast_collision_body_table[2].radius = 8.0f;
-    }
-    beast_attack_left_trail = new SampledMotionPoints(2, 7.0f, 12.0f, 1.0f);
-    beast_attack_right_trail = new SampledMotionPoints(2, 7.0f, 12.0f, 1.0f);
-    beast_attack_left_trail->sample_two_nodes(
-        ene_beast_bml_resource->models->model,
-        (NJS_MOTION *)ene_beast_bml_resource->motions[beast_action_table[3].motion].motion, 5, 8);
-    beast_attack_right_trail->sample_two_nodes(
-        ene_beast_bml_resource->models->model,
-        (NJS_MOTION *)ene_beast_bml_resource->motions[beast_action_table[4].motion].motion, 10, 13);
-    beast_stats_params = new player_stats *[3];
-    beast_attack_params = new AttackParams *[3];
-    beast_resistance_params = new ActorParamBlock *[3];
-    beast_battle_movement_params = new f32 *[3];
-    beast_stats_params[0] = get_battle_stats_params(75);
-    beast_stats_params[1] = get_battle_stats_params(76);
-    beast_stats_params[2] = get_battle_stats_params(77);
-    beast_attack_params[0] = get_battle_attack_params(78);
-    beast_attack_params[1] = get_battle_attack_params(79);
-    beast_attack_params[2] = get_battle_attack_params(80);
-    beast_resistance_params[0] = get_battle_resistance_params(74);
-    beast_resistance_params[1] = get_battle_resistance_params(75);
-    beast_resistance_params[2] = get_battle_resistance_params(76);
-    beast_battle_movement_params[0] = (f32 *)get_battle_movement_params(74);
-    beast_battle_movement_params[1] = (f32 *)get_battle_movement_params(75);
-    beast_battle_movement_params[2] = (f32 *)get_battle_movement_params(76);
-    {
-        s16 ids[3] = { 2, 3, 4 };
-        NpcAnimationBinding q = { NULL, beast_action_table, 0, 2, 12 };
-        q.motions = ene_beast_bml_resource->motions;
-        for (i = 0; i < ARRAY_COUNT(beast_collision_body_table); i++) {
-            TObjNpcEnemy::register_animated_chunk(ids[i], ene_beast_bml_resource->models[i].model,
-                                                  ene_beast_bml_resource->models[i].texlist, &q,
-                                                  beast_collision_body_table[i].radius, 0.0f);
-        }
-    }
-}
-
-// Archive loaded instead of beast_resource_descriptor's when TObjEneDD::check_v2_mode() is set. Defined after
-// load_resources (it follows that function's initialisers and is not pooled there); the declaration above it would
-// otherwise send it to .data.
-// inferred: from the string
-__declspec(section ".rodata") const char beast_a_bml_filename[25] = "bm_ene_re8_b_beast_a.bml";
-
-#pragma defer_codegen on
 
 void TObjEneBeast::select_model_record(s32 i) {
     model = ene_beast_bml_resource->models[i].model;
@@ -485,3 +202,278 @@ TObjEneBeast::~TObjEneBeast() {
     unlink_enemy_group_relations();
     free_collision_body_parts();
 }
+
+void TObjEneBeast::load_resources() {
+    BmlResource *p;
+    s32 i;
+
+    if (TObjEneDD::check_v2_mode()) {
+        ene_beast_bml_resource = load_enemy_bml_resource_named(&beast_resource_descriptor, "bm_ene_re8_b_beast_a.bml");
+        beast_collision_body_table[0].radius = 10.0f;
+        beast_collision_body_table[1].radius = 10.0f;
+        beast_collision_body_table[2].radius = 9.0f;
+    } else {
+        p = new BmlResource(1, &beast_resource_descriptor, 0, 0, NULL);
+        ene_beast_bml_resource = p;
+        beast_collision_body_table[0].radius = 7.0f;
+        beast_collision_body_table[1].radius = 7.0f;
+        beast_collision_body_table[2].radius = 8.0f;
+    }
+    beast_attack_left_trail = new SampledMotionPoints(2, 7.0f, 12.0f, 1.0f);
+    beast_attack_right_trail = new SampledMotionPoints(2, 7.0f, 12.0f, 1.0f);
+    beast_attack_left_trail->sample_two_nodes(
+        ene_beast_bml_resource->models->model,
+        (NJS_MOTION *)ene_beast_bml_resource->motions[beast_action_table[3].motion].motion, 5, 8);
+    beast_attack_right_trail->sample_two_nodes(
+        ene_beast_bml_resource->models->model,
+        (NJS_MOTION *)ene_beast_bml_resource->motions[beast_action_table[4].motion].motion, 10, 13);
+    beast_stats_params = new player_stats *[3];
+    beast_attack_params = new AttackParams *[3];
+    beast_resistance_params = new ActorParamBlock *[3];
+    beast_battle_movement_params = new f32 *[3];
+    beast_stats_params[0] = get_battle_stats_params(75);
+    beast_stats_params[1] = get_battle_stats_params(76);
+    beast_stats_params[2] = get_battle_stats_params(77);
+    beast_attack_params[0] = get_battle_attack_params(78);
+    beast_attack_params[1] = get_battle_attack_params(79);
+    beast_attack_params[2] = get_battle_attack_params(80);
+    beast_resistance_params[0] = get_battle_resistance_params(74);
+    beast_resistance_params[1] = get_battle_resistance_params(75);
+    beast_resistance_params[2] = get_battle_resistance_params(76);
+    beast_battle_movement_params[0] = (f32 *)get_battle_movement_params(74);
+    beast_battle_movement_params[1] = (f32 *)get_battle_movement_params(75);
+    beast_battle_movement_params[2] = (f32 *)get_battle_movement_params(76);
+    {
+        s16 ids[3] = { 2, 3, 4 };
+        NpcAnimationBinding q = { NULL, beast_action_table, 0, 2, 12 };
+        q.motions = ene_beast_bml_resource->motions;
+        for (i = 0; i < ARRAY_COUNT(beast_collision_body_table); i++) {
+            TObjNpcEnemy::register_animated_chunk(ids[i], ene_beast_bml_resource->models[i].model,
+                                                  ene_beast_bml_resource->models[i].texlist, &q,
+                                                  beast_collision_body_table[i].radius, 0.0f);
+        }
+    }
+}
+
+void free_beast_resources(void) {
+    if (beast_stats_params != NULL) {
+        delete[] beast_stats_params;
+        beast_stats_params = NULL;
+    }
+    if (beast_attack_params != NULL) {
+        delete[] beast_attack_params;
+        beast_attack_params = NULL;
+    }
+    if (beast_resistance_params != NULL) {
+        delete[] beast_resistance_params;
+        beast_resistance_params = NULL;
+    }
+    if (beast_battle_movement_params != NULL) {
+        delete[] beast_battle_movement_params;
+        beast_battle_movement_params = NULL;
+    }
+    if (beast_attack_right_trail != NULL) {
+        delete beast_attack_right_trail;
+        beast_attack_right_trail = NULL;
+    }
+    if (beast_attack_left_trail != NULL) {
+        delete beast_attack_left_trail;
+        beast_attack_left_trail = NULL;
+    }
+    if (ene_beast_bml_resource != NULL) {
+        delete ene_beast_bml_resource;
+        ene_beast_bml_resource = NULL;
+    }
+}
+
+TObjEnemy *TObjEneBeast::create(EnemyPlacement *set_data) {
+    TObjControl *control = new TObjControl(tl_04);
+    return new TObjEneBeast(control, set_data);
+}
+
+void TObjEneBeast::render() {
+    s32 drawMode;
+    s32 fade;
+    s32 cam;
+    s32 doDraw;
+
+    cam = 0;
+    if (is_split_screen()) {
+        cam = TCameraCtrl::get_camera_mode();
+    }
+    drawMode = classify_actor_view_detail(200.0f, 400.0f, 30.0f);
+    if (drawMode == 0) {
+        return;
+    }
+    fade = 0;
+    if (TObjEneDD::check_v2_mode()) {
+        camera_fades[cam].update();
+        fade = camera_fades[cam].updateFromCamera(&body_center);
+    }
+    saved_model_render_flags = model_render_flags;
+    select_actor_lighting(this);
+    set_texture_list(texlist);
+    push_matrix();
+    translate_matrix(0, 0.0f, corpse_offset_y, 0.0f);
+    post_translate_matrix(&position.x);
+    rotate_matrix_y(0, rotation.y);
+    if (check_demo_mode() == 1) {
+        draw_chunk_object(model);
+    } else {
+        toggle_particle_effect();
+        doDraw = 1;
+        if (fade != 0) {
+            camera_fades[cam].begin_fade_render();
+            if (defer_render() != 0) {
+                doDraw = 0;
+            }
+        }
+        if (doDraw != 0) {
+            if (drawMode == 1) {
+                draw();
+            } else {
+                draw_motion_model();
+            }
+        }
+        end_effect_render();
+        if (fade != 0) {
+            camera_fades[cam].end_fade_render();
+        }
+    }
+    pop_matrix();
+    restore_scene_lighting();
+    if (mode >= 10 || mode < 8) {
+        Vec v;
+        v.x = 1.5f;
+        v.y = 1.0f;
+        v.z = 2.0f;
+        draw_ground_shadow(&v, 0);
+    }
+}
+
+void TObjEneBeast::beast_update_appear() {
+    switch (phase) {
+    case APPEAR_PHASE_START:
+    default:
+        if (appearing != 1) {
+            phase = APPEAR_PHASE_DONE;
+        } else {
+            phase = APPEAR_PHASE_MOTION;
+            requested_action = 11;
+            set_collision_body_flags(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
+            set_actor_flags(ACTOR_FLAG_INVULNERABLE);
+            play_sound_effect(0x4003AB32, &position, 0, 0);
+        }
+        break;
+    case APPEAR_PHASE_MOTION:
+        if (action_flags != 0x20U) {
+            phase = APPEAR_PHASE_DONE;
+            appearing = 0;
+            requested_action = 0;
+            clear_collision_body_flags(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
+            clear_actor_flags(ACTOR_FLAG_INVULNERABLE);
+        }
+        break;
+    case APPEAR_PHASE_DONE:
+        mode = MODE_IDLE;
+        break;
+    }
+    advance_animation();
+}
+
+void TObjEneBeast::select_subtype() {
+    s32 kind = subtype;
+    if (kind < 0) {
+        subtype = SUBTYPE_BOOMA;
+    } else if (kind > SUBTYPE_GIGOBOOMA) {
+        subtype = SUBTYPE_GIGOBOOMA;
+    }
+    switch (subtype) {
+    case SUBTYPE_GIGOBOOMA:
+        variant = 1;
+        set_param(RT_INDEX_GIGOBOOMA);
+        return;
+    case SUBTYPE_GOBOOMA:
+        variant = 2;
+        set_param(RT_INDEX_GOBOOMA);
+        return;
+    default:
+        variant = 0;
+        set_param(RT_INDEX_BOOMA);
+        return;
+    }
+}
+
+void TObjEneBeast::update_attack_trail() {
+    Vec trail[2];
+    Vec *entry;
+    s32 idx;
+    TAttackTrace_Polygon *eff;
+    if (this->frame < 12.0f) {
+        switch (this->requested_action) {
+        case 3:
+            entry = beast_attack_left_trail->lookup(this->frame);
+            idx = 0;
+            break;
+        case 4:
+            entry = beast_attack_right_trail->lookup(this->frame);
+            idx = 1;
+            break;
+        default:
+            entry = 0;
+            break;
+        }
+        if (entry != 0) {
+            push_matrix();
+            set_matrix_identity(0);
+            post_translate_matrix(&position.x);
+            rotate_matrix_y(0, this->rotation.y);
+            matrix_mult_vec_array(NULL, entry, trail, 2);
+            pop_matrix();
+            eff = attack_trails[idx];
+            if (eff != NULL) {
+                eff->add_segment(&trail[0], &trail[1]);
+            }
+        }
+    }
+}
+
+void TObjEneBeast::spawn_death_effect() {
+    Vec stack;
+    stack.x = 0.0f;
+    stack.y = 10.0f;
+    stack.z = 0.5f * this->stat_block->proportions;
+    push_matrix_from(&identity_matrix);
+    rotate_matrix_y(0, this->rotation.y);
+    rotate_vector_by_matrix(0, &stack, &stack);
+    pop_matrix();
+    vec3_add_to(&stack, &this->position);
+    spawn_effect_at_ground(&stack, 35);
+    spawn_dead_spot_kind2_scale7_5(&stack, 15);
+}
+
+void TObjEneBeast::play_alert_sound() {
+    play_sound_effect(0x4003A82C, &position, 0, 0);
+    play_effect_if_v2(-0x200);
+}
+
+void TObjEneBeast::play_attack_sound() {
+    play_sound_effect(0x4003A62F, &position, 0, 0);
+    play_effect_if_v2(-0x100);
+}
+
+void TObjEneBeast::play_hurt_sound() {
+    play_sound_effect(0x4003A32E, &position, 0, 0);
+    play_effect_if_v2(-0x100);
+}
+
+void TObjEneBeast::play_death_sound() {
+    play_sound_effect(0x4003AB2D, &position, 0, 0);
+    play_effect_if_v2(-0x200);
+}
+
+void TObjEneBeast::play_group_chase_sound() {
+    play_sound_effect(0x4003E431, &position, 0, 0);
+}
+
+void TObjEneBeast::run_demo_task() {}

@@ -56,12 +56,12 @@ void TWindowSubSymbolChatPartsSet::run_task() {
     }
     if (!this->is_active()) {
         handle_cursor_input();
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_A) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_A)) {
+        if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_A) ||
+            test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_A)) {
             handle_decide();
         }
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
+        if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_B) ||
+            test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B)) {
             handle_cancel();
         }
     }
@@ -81,45 +81,45 @@ void TWindowSubSymbolChatPartsSet::render() {
     WindowDrawContext *c_arg;
 
     c_arg = reinterpret_cast<WindowDrawContext *>(draw_default_entry());
-    copy_vec2(&saved_pos, &c_arg->inner_x);
-    copy_vec2(&saved_scale, c_arg->scale);
+    saved_pos = c_arg->inner_position;
+    saved_scale = c_arg->scale;
     if (c_arg->open_tick < 0) {
-        c_arg->scale[0] = (f32)this->open_tick / 7.5f;
-        c_arg->scale[1] = c_arg->scale[0];
+        c_arg->scale.x = (f32)this->open_tick / 7.5f;
+        c_arg->scale.y = c_arg->scale.x;
     }
     draw_quest_message_frame(c_arg);
-    c_arg->inner_x += this->offset_x;
-    c_arg->inner_y += this->offset_y;
-    c_arg->scale[0] *= this->scale;
-    ctx = c_arg->scale[1];
-    c_arg->scale[1] = ctx * this->scale;
+    c_arg->inner_position.x += this->offset_x;
+    c_arg->inner_position.y += this->offset_y;
+    c_arg->scale.x *= this->scale;
+    ctx = c_arg->scale.y;
+    c_arg->scale.y = ctx * this->scale;
     draw_visible_window_entries(this, &this->entry_list, c_arg);
     this->draw_selected_part_cursor(c_arg);
-    copy_vec2(&c_arg->inner_x, &saved_pos);
-    copy_vec2(c_arg->scale, &saved_scale);
+    c_arg->inner_position = saved_pos;
+    c_arg->scale = saved_scale;
     this->heading_display->render(c_arg);
 }
 
 void TWindowSubSymbolChatPartsSet::handle_cursor_input() {
     s16 x;
     ControllerInputContext *camera_ctrl = &controller_input_state.controllers[0];
-    if (test_previous_buttons_packed(camera_ctrl, BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT) ||
-        test_previous_buttons_color(&controller_input_state.keyboard,
-                                    BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT)) {
-        if (test_previous_buttons_packed(camera_ctrl, BUTTON_RIGHT) ||
-            test_previous_buttons_color(&controller_input_state.keyboard, BUTTON_RIGHT)) {
+    if (test_held_buttons_with_cstick(camera_ctrl, BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT) ||
+        test_held_buttons_with_sticks(&controller_input_state.keyboard,
+                                      BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT)) {
+        if (test_held_buttons_with_cstick(camera_ctrl, BUTTON_RIGHT) ||
+            test_held_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_RIGHT)) {
             this->cursor_x += 1;
         }
-        if (test_previous_buttons_packed(camera_ctrl, BUTTON_LEFT) ||
-            test_previous_buttons_color(&controller_input_state.keyboard, BUTTON_LEFT)) {
+        if (test_held_buttons_with_cstick(camera_ctrl, BUTTON_LEFT) ||
+            test_held_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_LEFT)) {
             this->cursor_x -= 1;
         }
-        if (test_previous_buttons_packed(camera_ctrl, BUTTON_UP) ||
-            test_previous_buttons_color(&controller_input_state.keyboard, BUTTON_UP)) {
+        if (test_held_buttons_with_cstick(camera_ctrl, BUTTON_UP) ||
+            test_held_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_UP)) {
             this->cursor_y -= 1;
         }
-        if (test_previous_buttons_packed(camera_ctrl, BUTTON_DOWN) ||
-            test_previous_buttons_color(&controller_input_state.keyboard, BUTTON_DOWN)) {
+        if (test_held_buttons_with_cstick(camera_ctrl, BUTTON_DOWN) ||
+            test_held_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_DOWN)) {
             this->cursor_y += 1;
         }
         switch (selection_mode) {
@@ -165,7 +165,7 @@ void TWindowSubSymbolChatPartsSet::toggle_selected_part() {
     case SYMBOL_CHAT_PARTS_SET_ADD_FACE_PART:
     case SYMBOL_CHAT_PARTS_SET_MOVE_FACE_PART:
         if ((u32)second_part_index < 12 &&
-            test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_X)) {
+            test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_X)) {
             if (*mirror_mode_out != 0) {
                 *mirror_mode_out = 0;
             } else {
@@ -237,8 +237,8 @@ void TWindowSubSymbolChatPartsSet::draw_selected_part_cursor(WindowDrawContext *
     case SYMBOL_CHAT_PARTS_SET_ADD_OBJECT_PART:
     case SYMBOL_CHAT_PARTS_SET_MOVE_OBJECT_PART:
         e = get_part_sprite(first_part_index);
-        corner.x = e->x - 3.0f;
-        corner.y = e->y - 3.0f;
+        corner.x = e->pos.x - 3.0f;
+        corner.y = e->pos.y - 3.0f;
         draw_selection_corners(ctx, &corner.x, 38.0f, 0.1f);
         break;
     case SYMBOL_CHAT_PARTS_SET_ADD_FACE_PART:
@@ -292,6 +292,7 @@ s32 TWindowSubSymbolChatPartsSet::start_part_move(s8 *color, s32 *mirror_mode) {
     s16 part_index;
     s32 face_part_count;
     s32 skip;
+    s32 j;
     TWindowItemTexture *part_flags;
     TWindowItemTexture *second_entry;
     TWindowItemTexture *third_entry;
@@ -329,18 +330,17 @@ s32 TWindowSubSymbolChatPartsSet::start_part_move(s8 *color, s32 *mirror_mode) {
         return 0;
     }
     color_out = color;
-    i = 0;
     selection_mode = SYMBOL_CHAT_PARTS_SET_MOVE_OBJECT_PART;
     skip = part_id - face_part_count;
-    for (; i < ARRAY_COUNT(data_ptr->object_parts); i++) {
-        if (is_object_part_set(instance, i)) {
+    for (j = 0; j < ARRAY_COUNT(data_ptr->object_parts); j++) {
+        if (is_object_part_set(instance, j)) {
             if (skip-- <= 0) {
-                sign = (u32)i >> 31U;
-                object_part = data_ptr->object_parts[i];
-                first_part_index = i;
-                second_part_index = i;
-                cursor_x = ((i & 1) ^ sign) - sign;
-                cursor_y = i / 2;
+                sign = (u32)j >> 31U;
+                object_part = data_ptr->object_parts[j];
+                first_part_index = j;
+                second_part_index = j;
+                cursor_x = ((j & 1) ^ sign) - sign;
+                cursor_y = j / 2;
                 part_id = (s16)(u8)object_part;
                 *color_out = (object_part >> 8U) & 7;
                 *flip_u_out = (object_part >> 11U) & 1;

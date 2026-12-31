@@ -557,8 +557,6 @@ s32 is_non_initial_kana_code(u8 cmd) {
     return is_non_initial_kana(cmd);
 }
 
-#pragma push
-#pragma opt_common_subs off
 // Inferred: true for the characters that end a name (space, punctuation, SJIS-range markers).
 inline s32 is_name_break_char(u8 c) {
     if (c >= 0xA0) {
@@ -582,7 +580,6 @@ inline s32 is_name_break_char(u8 c) {
 }
 AskSegment *find_segments_at(s32 pos, s32 end, u8 a, u8 b) {
     s32 n;
-    const AskSlot *slot;
     const AskMatchToken *sub;
     const AskMatchToken *e;
     AskSegment *head = NULL;
@@ -592,9 +589,7 @@ AskSegment *find_segments_at(s32 pos, s32 end, u8 a, u8 b) {
         }
         return (AskSegment *)-1;
     }
-    slot = &ask_slot_chain_table[pos];
-    e = slot->tokens;
-    if (e == (const AskMatchToken *)-1) {
+    if ((e = ask_slot_chain_table[pos].tokens) == (const AskMatchToken *)-1) {
         return (AskSegment *)-1;
     }
     if (e == NULL && is_name_break_char(ask_scratch_storage[pos])) {
@@ -634,7 +629,7 @@ AskSegment *find_segments_at(s32 pos, s32 end, u8 a, u8 b) {
         }
     }
     // Entries continued by the segments that follow them.
-    for (sub = slot->tokens; sub != NULL; sub -= (s8)sub->d) {
+    for (sub = ask_slot_chain_table[pos].tokens; sub != NULL; sub -= (s8)sub->d) {
         if (a == 0 || can_connect_word_class(a, b, sub->a)) {
             AskSegment *r;
             n = ask_lz_match_strings[sub->off];
@@ -663,7 +658,6 @@ AskSegment *find_segments_at(s32 pos, s32 end, u8 a, u8 b) {
     }
     return head;
 }
-#pragma pop
 
 const AskMatchToken *find_longest_match_entry(u8 *text, s32 remaining, s32 *length) {
     const u8 *s;

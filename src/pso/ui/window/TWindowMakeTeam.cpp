@@ -21,6 +21,7 @@
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/system/GameModeQueries.h"
 #include "pso/system/Difficulty.h"
+#include "pso/ui/window/TextBuilder.h"
 
 const char *TWindowMakeTeam::class_name = "TWindowMakeTeam";
 const char *make_team_empty_text = "";
@@ -75,15 +76,15 @@ void TWindowMakeTeam::run_task() {
             sub_menu->close();
             sub_menu = NULL;
         }
-        m_menu->clear_flag_and_release2();
+        m_menu->clear_decided();
         update_ok_button();
         this->state = STATE_MENU;
     case STATE_MENU:
-        if (m_menu->get_flag() != 0) {
+        if (m_menu->is_cancelled() != 0) {
             this->flags |= 2;
             this->state = STATE_DONE;
-        } else if (m_menu->is_open()) {
-            open_entry(m_menu->update_selected_entry());
+        } else if (m_menu->is_decided()) {
+            open_entry(m_menu->get_selected_entry_id());
         }
         break;
     case STATE_OPEN_TEAM_NAME_KEYBOARD: {
@@ -91,7 +92,7 @@ void TWindowMakeTeam::run_task() {
         keyboard = kb;
         keyboard->set_sub_position(get_window_layout_position(203));
         keyboard->set_depth(38500.0f);
-        keyboard->set_composer_flag62_bit4();
+        keyboard->reject_blank_composer_text();
         keyboard->set_text(name);
         m_menu->set_entry_string_by_id(NULL, MAKE_TEAM_ENTRY_TEAM_NAME);
         this->state = STATE_TEAM_NAME_KEYBOARD;

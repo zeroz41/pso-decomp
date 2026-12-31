@@ -46,6 +46,7 @@ struct ParticleCtrlHandle {
     TParticleCtrl *validate_ctrl();
     // Queues the emitter's destruction while it is still alive.
     void destroy_particle();
+    void reset_particle_ctrl();
 };
 
 // TObjPlayer + 0x754, the battle-rule score. The duel result window shows the

@@ -28,12 +28,10 @@
 #include "pso/object/base/AttackKind.h"
 #include "pso/object/base/ActorStatusFlags.h"
 
-BmlResource *TObjBoss1Common::model_archive;
-NJS_TEXLIST *TObjBoss1Common::texture_list;
 s32 TObjBoss1Crater::instance_count;
 
 // The crater's hit: kind and power (run_task replaces both), the body radius the ctor gives it, and the
-// recoil pair run_task passes to call_vt13_with_default.
+// recoil pair run_task passes to deliver_direct.
 
 extern const DragonAttackParams boss1_crater_attack_params = { ATTACK_KIND_FIRE, 50.0f, 20.0f, { 0.0f, 1 } };
 const char *TObjBoss1Crater::name = "TObjBoss1Crater";
@@ -171,7 +169,7 @@ void TObjBoss1Crater::run_task() {
         params.attack.power = ((TBoss1Dragon *)owner)->get_crater_attack_power();
         params.attack.kind = attack_kind;
         n = attack_target_list_count(attack_history);
-        if (call_vt13_with_default(&boss1_crater_attack_params.contact, &params.attack, attack_history) != 0) {
+        if (deliver_direct(&boss1_crater_attack_params.contact, &params.attack, attack_history) != 0) {
             s32 m = attack_target_list_count(attack_history);
             for (s32 j = n; j < m; j++) {
                 hit_timers[j] = 60;
@@ -201,20 +199,6 @@ void TObjBoss1Crater::render() {
     rotate_matrix_y(0, rotation.y);
     model_render_flags |= 0x01000000;
     draw_chunk_object(TObjBoss1Common::model_archive->models[0].model);
-    model_render_flags &= 0xFEFFFFFF;
+    model_render_flags &= ~0x1000000;
     pop_matrix();
-}
-
-void load_dragon_ground_assets() {
-    switch (TBoss1Dragon::isV2Mode()) {
-    case 0:
-        TObjBoss1Common::model_archive = load_enemy_bml_resource(&dragon_ground_resource_descriptor);
-        TObjBoss1Common::texture_list = LoadPvmFileTls(dragon_common_texture_filename);
-        break;
-    case 1:
-        TObjBoss1Common::model_archive =
-            load_enemy_bml_resource_named(&dragon_ground_resource_descriptor, dragon_common_alternate_bml_filename);
-        TObjBoss1Common::texture_list = LoadPvmFileTls(dragon_common_alternate_texture_filename);
-        break;
-    }
 }

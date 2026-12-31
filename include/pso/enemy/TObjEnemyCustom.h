@@ -38,10 +38,6 @@ struct TObjEnemyCustom : public TObjEnemy {
     u16 find_nearest_enemy(Vec *out, f32 radius);
     BOOL select_nearest_target(f32 radius);
 
-    bool has_target() const {
-        return target != NULL;
-    }
-
     BOOL find_target_in_range(f32 radius);
     u16 pick_random_nearby_player(f32 radius);
     void pick_open_direction(f32 *dir, f32 reach, f32 radius);
@@ -95,5 +91,19 @@ s32 collect_visible_nodes(NJS_OBJECT *root, NJS_OBJECT **out);
 // 1 when this client acts for the floor: always outside MAIN_PHASE_ONLINE; in it, when it is the
 // designated client on this floor, else the next client (in slot order) on this floor.
 s32 is_local_client_floor_leader(void);
+
+inline void TObjEnemyCustom::update_if_active(s32 action) {
+    if (!(behavior_flags & 1)) {
+        set_state(action);
+    }
+}
+
+inline void TObjEnemyCustom::set_state(s32 action) {
+    s16 current = mode;
+    if (current != action) {
+        previous_action = current;
+        next_action = action;
+    }
+}
 
 #endif

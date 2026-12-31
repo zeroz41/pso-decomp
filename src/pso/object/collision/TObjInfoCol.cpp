@@ -13,6 +13,7 @@
 #include "pso/network/TLobby.h"
 #include "pso/network/client_id.h"
 #include "pso/player/PlayerSlots.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
 
 extern "C" {
 const char *info_col_class_name = "TObjInfoCol";
@@ -32,7 +33,7 @@ void TObjInfoCol::run_task() {
     if (is_target_in_range(radius * radius) != 1) {
         return;
     }
-    if (!test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_A)) {
+    if (!test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_A)) {
         return;
     }
     player = get_player_by_client_id(local_client_id);
@@ -57,7 +58,7 @@ s32 TObjInfoCol::is_target_in_range(f32 radius_squared) {
 }
 
 void G_Unknown_6x78::bswap() {
-    header.bswap();
+    bswap_header();
     bswap_16(&client_id);
     bswap_16(&unused1);
     bswap_32(&unused2);

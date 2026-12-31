@@ -10,19 +10,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/object/base/EntityId.h"
-
-void CapturedTarget::clear() {
-    uid = NO_ENTITY_ID;
-    collider_index = 0;
-}
-
-CapturedTarget::CapturedTarget() {
-    clear();
-}
-
-CapturedTargetList::CapturedTargetList() {
-    clear_lockon_list();
-}
+#include "pso/system/scene/TScene.h"
 
 TItemWpnOriginalShot::~TItemWpnOriginalShot() {}
 

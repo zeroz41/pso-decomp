@@ -10,15 +10,17 @@
 #include "pso/boss/goldragon/Boss8DemoObjects.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/map/FloorPopulation.h"
-#include "pso/boss/goldragon/TBoss8DragonEffTail.h"
+#include "pso/boss/dragon/ObjBoss1CommonJResource.h"
 #include "pso/boss/goldragon/TObjBoss8Piller.h"
 #include "pso/camera/TObjLiveCamera.h"
 #include "pso/map/area/AreaScene.h"
 #include "pso/map/FloorResourceCallbacks.h"
+#include "pso/system/scene/OfflineGameScene.h"
+#include "pso/system/scene/TScene.h"
 
 // Load and release hooks in pairs, run forwards by run_load_callback_table and backwards by call_funcs_reverse.
 FloorResourceCallbacks static_resource_callback_table[5] = {
-    { TBoss8DragonEffTail::load_statics, TBoss8DragonEffTail::free_statics },
+    { load_boss8_dragon_ground_assets, free_boss8_dragon_ground_assets },
     { reset_live_camera_ctrl_globals, release_live_camera_ctrl_globals },
     { TObjLiveCamera::load_static_resource, TObjLiveCamera::free_static_resource },
     { TObjBoss8Piller::load_resource_descriptor, TObjBoss8Piller::free_held_object },

@@ -21,4 +21,8 @@ LAYOUT_ASSERT(EventShuffleCountOffset, offsetof(EventShuffleTable, count) == 12)
 
 LAYOUT_ASSERT(EventShuffleCapacityOffset, offsetof(EventShuffleTable, capacity) == 0x10);
 
+void init_event_shuffle_table(EventShuffleTable *event_shuffle_table, s32 count);
+void shuffle_event_entries(EventShuffleTable *event_shuffle_table);
+s32 next_event_shuffle_entry(EventShuffleTable *s);
+
 #endif

@@ -190,7 +190,7 @@ struct TObjEneBm5Wolf : public TObjEneDD_ST {
     s32 update_target_acquisition_by_rank();
     void play_footsteps();
     f32 calc_death_slide_speed(f32 speed);
-    int get_flag_bit0();
+    int has_odd_entity_id();
     s32 calc_lunge_aim();
     void schedule_pack_reaction(s32 delay, u16 attacker_id);
     void appearing_state(s32 event);
@@ -205,6 +205,12 @@ extern const u32 wolf_stats_param_ids[2];
 extern const u32 wolf_attack_param_ids[2];
 extern const u32 wolf_resistance_param_ids[2];
 extern const u32 wolf_movement_param_ids[2];
+
+// The rows themselves, looked up by load_resources (normal, leader).
+extern player_stats *wolf_stats_params[];
+extern AttackParams *wolf_attack_params[];
+extern ActorParamBlock *wolf_resistance_params[];
+extern BattleMovementParams *wolf_movement_params[];
 
 LAYOUT_ASSERT(WolfOffset_current_target, offsetof(TObjEneBm5Wolf, current_target) == 0x390);
 LAYOUT_ASSERT(WolfOffset_destination, offsetof(TObjEneBm5Wolf, destination) == 0x394);

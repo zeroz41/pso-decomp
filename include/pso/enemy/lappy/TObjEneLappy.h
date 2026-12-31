@@ -75,8 +75,8 @@ struct TObjEneLappy : public TObjEnemy {
     virtual void run_miss_reaction();
     virtual void run_hit_reaction();
     virtual void run_death_reaction();
-    void set_flag_1();
-    void clear_flag_1();
+    void show_node();
+    void hide_node();
     void set_speed_params(s32);
     void update_miss();
     void update_dying();
@@ -120,8 +120,4 @@ LAYOUT_ASSERT(TObjEneLappy_size, sizeof(TObjEneLappy) == 0x3A4);
 // The Rappy model archive load_resources picks, shared with the town NPC TObjNpcLappy.
 extern BmlResource *rappy_bml_resource;
 
-// The rare and the normal Rappy texture archives TObjEneLappy::load_resources picks from. The unit
-// defines them after that function, which reaches each with its own lis/addi.
-extern const char re3_b_lappy_base_niji_gvm[];
-extern const char re3_b_lappy_base_ao_gvm[];
 #endif

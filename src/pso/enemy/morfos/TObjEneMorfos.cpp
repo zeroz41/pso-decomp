@@ -66,6 +66,29 @@
 #include "pso/system/Difficulty.h"
 #include "pso/enemy/EnemyStateEvent.h"
 #include "pso/enemy/EnemyRtIndex.h"
+#include "pso/system/scene/OfflineGameScene.h"
+
+// The morfos enemy's constant tables.
+
+const s32 morfos_attack_param_ids[2] = {
+    64,
+    80,
+};
+
+const s32 morfos_stats_params_index[2] = {
+    0,
+    0,
+};
+
+const s32 morfos_attack_params_index[2] = {
+    0,
+    1,
+};
+
+const s32 morfos_resistance_params_index[2] = {
+    0,
+    0,
+};
 
 // The battle-param row ids load_static_data reads, one each.
 static const s32 morfos_stats_param_ids[1] = { 64 };
@@ -412,7 +435,7 @@ s32 TObjEneMorfos::select_target_in_view() {
     cosLim = cos_table_lookup(ANGLE_DEGREES(15));
     dx = sin_table_lookup(rotation.y);
     dz = cos_table_lookup(rotation.y);
-    n = TLobby::get_registered_player_count();
+    n = get_registered_player_count();
     for (i = 0; i < n; i++) {
         p = TObjPlayer::get_player_data(i);
         if (!is_alive(p)) {
@@ -901,7 +924,7 @@ void TObjEneMorfos::state_rotating_projectile_burst(s32 ev) {
         case ROTATING_PROJECTILE_BURST_STEP_SPIN: {
             old = rotation.y;
             rotation.y += morfos_battle_movement_params->attack_turn_step;
-            n = TLobby::get_registered_player_count();
+            n = get_registered_player_count();
             for (i = 0; i < n; i++) {
                 pl = TObjPlayer::get_player_data(i);
                 if (is_alive(pl)) {
@@ -1195,18 +1218,18 @@ void TObjEneMorfos::render_part(s32 idx, s32 mode) {
     set_chunk_model_node_callback(record_camera_path_point);
     if (morfos_flags & 2) {
         if (body_fade.has_visible_opacity()) {
-            body_fade.set_flags_and_apply_damage_color();
+            body_fade.begin_fade_render();
             if (main_task.get_task_flags() & 0x200) {
                 this->draw();
             }
-            body_fade.clear_flag_and_notify();
+            body_fade.end_fade_render();
         }
     } else if (vis != 0) {
-        part->set_flags_and_apply_damage_color();
+        part->begin_fade_render();
         if (main_task.get_task_flags() & 0x200) {
             this->draw();
         }
-        part->clear_flag_and_notify();
+        part->end_fade_render();
     } else if (!(main_task.get_task_flags() & 0x200)) {
         if (mode == 1) {
             this->draw();
@@ -1288,9 +1311,9 @@ void TObjEneMorfos::draw_body() {
         rotate_matrix_y(0, rotation.y);
         if (morfos_flags & 2) {
             if (wall_fade.has_visible_opacity()) {
-                wall_fade.set_flags_and_apply_damage_color();
+                wall_fade.begin_fade_render();
                 draw_chunk_model(morfos_instance->models[2].model->model);
-                wall_fade.clear_flag_and_notify();
+                wall_fade.end_fade_render();
             }
         } else {
             draw_chunk_model(morfos_instance->models[2].model->model);

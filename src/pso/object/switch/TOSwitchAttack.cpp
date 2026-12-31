@@ -1,4 +1,3 @@
-#define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/object/switch/TOSwitchAttackSub.h"
 #include "types.h"
@@ -24,6 +23,7 @@
 #include "pso/object/base/ActorCollision.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/object/base/AttackKind.h"
+#include "pso/system/scene/TScene.h"
 
 const char *switch_attack_name = "TOSwitchAttack";
 const char *switch_attack_sub_name = "TOSwitchAttackSub";
@@ -53,6 +53,7 @@ void TOSwitchAttack::run_task() {
     TObjColli *q;
     s32 n;
     s32 i;
+    s32 j;
     TObjAction *p;
     s32 end;
     CollisionBody *rec;
@@ -79,7 +80,7 @@ void TOSwitchAttack::run_task() {
     }
     r = is_current_floor_switch_set(trigger_switch);
     if (r == 1 && trigger_state == 0) {
-        n = TLobby::get_registered_player_count();
+        n = get_registered_player_count();
         for (i = 0; i != n; i++) {
             p = resolve_hittable_target(i, 0);
             if (p != NULL) {
@@ -93,14 +94,14 @@ void TOSwitchAttack::run_task() {
             }
         }
         end = n + TObjEneDD::get_enemy_count();
-        for (i = n; i != end; i++) {
-            q = find_entity_by_id(i);
+        for (j = n; j != end; j++) {
+            q = find_entity_by_id(j);
             if (q != NULL) {
                 s32 k;
                 rec = q->bodies;
                 for (k = 0; k != q->body_count; k++, rec++) {
                     if (horizontal_distance_squared(&rec->center, &position) < range_sq) {
-                        TObjAction *p2 = resolve_hittable_target(i, k);
+                        TObjAction *p2 = resolve_hittable_target(j, k);
                         if (p2 != NULL) {
                             DirectAttackPayload b;
                             b.kind = ATTACK_KIND_PHYSICAL;

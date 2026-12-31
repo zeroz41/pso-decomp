@@ -132,7 +132,7 @@ void TItemProUnit::apply_owner_bonuses() {
             }
             level = owner->technique_state.get_cast_technique_level(i);
             if (level != 0xFF) {
-                limit = get_technique_learn_limit(owner->appearance.classId, i);
+                limit = get_technique_learn_limit(owner->appearance.char_class, i);
                 bonus = technique_bonus;
                 total = level + bonus;
                 if (limit < total) {

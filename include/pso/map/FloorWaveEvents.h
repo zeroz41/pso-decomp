@@ -110,4 +110,8 @@ void relink_objects(s16 a, s16 b);
 void run_floor_cleanup_callbacks(int area);
 s32 get_drop_item_mode();
 
+s32 is_scene_ready();
+
+s32 run_current_floor_initialize_callbacks();
+
 #endif

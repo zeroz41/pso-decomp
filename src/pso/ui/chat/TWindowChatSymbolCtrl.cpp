@@ -34,7 +34,7 @@ TWindowChatSymbolCtrl::TWindowChatSymbolCtrl(TObject *parent) : TObject(parent) 
         }
         i += 1;
     } while (i < 12);
-    preset_list->set_flag70_bit10();
+    preset_list->set_cursor_ignores_main_stick();
     preset_list->set_scroll_target(220.0f, 120.0f);
     preset_list->align_menu_entry_positions();
     chat_symbol = new TWindowChatSymbol(&symbol_chat_menu_position, &symbol_chat_menu_size);

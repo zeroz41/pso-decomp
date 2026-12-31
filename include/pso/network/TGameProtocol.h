@@ -3,6 +3,7 @@
 
 #include "pso/system/task/TObject.h"
 #include "types.h"
+#include "pso/network/protocol/protocol_types.h"
 
 class TGameProtocol : public TObject {
 public:
@@ -29,12 +30,10 @@ void dispatch_6x_subcommand(game_subcommand *subcommand);
 // pso_command_dispatch_table, the handlers allowed on the current floor area only.
 void recv_pso_data_buf(u8 *cursor, size_t size);
 
-// Sends a 6x subcommand to every client and runs it here too.
-void send_subcommand(game_subcommand *cmd);
 // Sends a 6x subcommand to the leader (or runs it here offline).
 void send_subcommand_to_leader(game_subcommand *cmd);
 // Sends a 6x subcommand to every client (queued per client in a game) and runs it here too.
-void broadcast_subcommand(void *cmd);
+void broadcast_subcommand(game_subcommand *subcommand);
 
 void handle_6x02(game_subcommand *subcommand);
 void handle_6x03(game_subcommand *subcommand);

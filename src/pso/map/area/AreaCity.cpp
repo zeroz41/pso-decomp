@@ -3,12 +3,13 @@
 #include "pso/map/FloorArea.h"
 #include "pso/map/FloorResourceCallbacks.h"
 #include "pso/network/TLobby.h"
+#include "pso/system/scene/AreaResourceLoad.h"
 #include "pso/audio/SoundPlayback.h"
 #include "pso/object/ambient/TObjLight_SceneLights.h"
 #include "pso/item/shop/ShopArmorStock.h"
 #include "pso/item/shop/ShopToolStock.h"
 #include "pso/item/shop/ShopWeaponStock.h"
-#include "pso/object/city/CityTraffic.h"
+#include "pso/object/city/TObjCityAirCar_Car.h"
 #include "pso/object/collision/TObjBgmColCtrl.h"
 #include "pso/quest/TQuestBgmCtrl.h"
 #include "pso/quest/TQuestListChallenge.h"
@@ -46,14 +47,14 @@ FloorResourceCallbacks TLobby_scene_load_callback_table[12] = {
 s32 init_city_area(void) {
     load_floor_sound_bank(get_current_floor_area());
     init_city_area_stub();
-    if (TLobby::load_area_resources() != 0) {
+    if (load_area_resources() != 0) {
         return 0;
     }
     init_area_lights();
     init_shop_world_context();
     run_load_callback_table(TLobby_scene_load_callback_table, sizeof(TLobby_scene_load_callback_table));
     lobby_rule_settings.reset_settings_to_default();
-    TLobby::create_tasks();
+    create_area_tasks();
     TObjBgmColCtrl::create_controller();
     if (get_current_floor_area() == AREA_PIONEER2_EP1) {
         new TObjCityAirCar_Ctrl(tl_05);
@@ -70,5 +71,5 @@ void cleanup_city_area(void) {
     call_funcs_reverse(TLobby_scene_load_callback_table, sizeof(TLobby_scene_load_callback_table));
     unload_current_floor_resources();
     update_current_floor();
-    TLobby::clear_session_buffers();
+    free_area_resources();
 }

@@ -24,6 +24,10 @@
 #include <ginja/DebugFont.h>
 #include "ArrayCount.h"
 
+static const f32 breakup_gravity = 0.2f;
+static const f32 breakup_fade_step = 0.05f;
+static const f32 breakup_spread_scale = 1.1f;
+
 extern const f32 breakup_unit;
 extern const f32 breakup_zero;
 extern const f32 breakup_bounce_factor;
@@ -31,10 +35,6 @@ extern const f32 breakup_rise_speed_min;
 extern const f32 breakup_rise_speed_max;
 extern const f32 breakup_back_speed_max;
 extern const f32 breakup_spin_max;
-extern const f32 breakup_spread_scale;
-extern const f32 breakup_gravity;
-extern const f32 breakup_fade_step;
-extern const f32 breakup_floor_height;
 
 TBreakUpMdlInfo *joint_breakup_model;
 TBreakUpMdlInfo *body_breakup_model;
@@ -63,7 +63,8 @@ s32 TBoss2BreakParts_Base::move_piece(BreakupPiece *piece) {
             if (pos_y < breakup_floor_height) {
                 x = piece->pos.x;
                 z = piece->pos.z;
-                if ((x <= boss2_platform_max) && (x >= boss2_platform_min) && (z <= 76.0f) && (z >= -75.0f)) {
+                if ((x <= boss2_platform_max) && (x >= boss2_platform_min) && (z <= boss2_platform_max_z) &&
+                    (z >= boss2_platform_min_z)) {
                     piece->vel.y = (vel_y * breakup_bounce_factor);
                     piece->state = BreakupPiece::STATE_FADING;
                 } else if (pos_y < boss2_water_level) {
@@ -87,7 +88,7 @@ s32 TBoss2BreakParts_Base::move_piece(BreakupPiece *piece) {
         piece->ang_z = (piece->ang_z + (spin * 2));
         break;
     case BreakupPiece::STATE_SINKING:
-        piece->pos.y = __fmadds(breakup_gravity, piece->vel.y, piece->pos.y);
+        piece->pos.y = __fmadds(0.2f, piece->vel.y, piece->pos.y);
         piece->pos.z = (piece->pos.z + piece->vel.z);
         break;
     }
@@ -335,12 +336,3 @@ extern const f32 breakup_back_speed_max = 5.0f;
 extern const f32 breakup_spin_max = 3400.0f;
 extern const f32 random_unit_scale = (1.0f / 32768.0f);
 extern const f32 random_angle_range = 65536.0f;
-extern const f32 breakup_spread_scale = 1.1f;
-extern const f32 breakup_gravity = 0.2f;
-extern const f32 breakup_fade_step = 0.05f;
-extern const f32 boss2_water_level = -10.0f;
-extern const f32 boss2_tunnel_splash_y = -5.0f;
-extern const f32 boss2_model_scale = 2.0f;
-extern const f32 breakup_floor_height = 1.15f;
-extern const f32 boss2_platform_max = 76.0f;
-extern const f32 boss2_platform_min = -75.0f;

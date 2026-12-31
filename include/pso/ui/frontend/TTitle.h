@@ -59,7 +59,7 @@ struct TitleTextureFilenameTable {
     const char *archive[5];
 };
 
-__declspec(section ".data") extern NJS_TEXLIST title_texture_list;
+extern NJS_TEXLIST title_texture_list;
 extern NJS_SPRITE lobby_record_table[46];
 
 #endif

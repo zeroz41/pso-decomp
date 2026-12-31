@@ -52,8 +52,6 @@ s32 ppp_get_opt(s32 cmd, s32 arg) {
 
 s16 ppp_set_dial_string(NetSession *cfg) {
     u32 plen;
-    u8 *p;
-    u8 **pname = &lobby_net_session_state.cmd;
     u32 len;
     u8 *buf = lobby_net_session_state.cmd;
 
@@ -67,9 +65,8 @@ s16 ppp_set_dial_string(NetSession *cfg) {
             return PPP_ERROR_MODEM;
         }
         NetMemcpy(buf, cfg->req.arg, plen);
-        p = buf + plen;
-        NetMemcpy(p, cfg->phone_number, len);
-        p[len] = 0;
+        NetMemcpy(&buf[plen], cfg->phone_number, len);
+        buf[plen + len] = 0;
     } else {
         if (len > 59) {
             return PPP_ERROR_MODEM;
@@ -77,7 +74,7 @@ s16 ppp_set_dial_string(NetSession *cfg) {
         NetMemcpy(buf, cfg->phone_number, len);
         buf[len] = 0;
     }
-    if (start_modem_dial((const char *)*pname, cfg->req.type) < 0) {
+    if (start_modem_dial((const char *)lobby_net_session_state.cmd, cfg->req.type) < 0) {
         return PPP_ERROR_MODEM;
     }
     return PPP_ERROR_NONE;
@@ -204,20 +201,17 @@ s32 ppp_start(NetConnectCfg *cfg) {
     return -1;
 }
 
-s16 ppp_get_link_status(NetLinkStatus *status)
+/* Fills everything in the status that comes from the protocol blocks. */
+static inline void ppp_fill_link_status(NetLinkStatus *status, PppProtoBlocks *blocks)
 {
-  u8 *base;
-  IpcpConfig *b;
-  u32 *peer_addr;
   PppFsm *ipv6cp;
   PppFsm *ipcp;
   Ipv6cpConfig *a;
-  u32 v0;
+  IpcpConfig *b;
   u32 v1;
-  lock_mutex(net_thread_state.mutex);
-  base = (u8 *)&ppp_proto_blocks;
-  ipv6cp = &((PppProtoBlocks *)base)->ipv6cp;
-  ipcp = &((PppProtoBlocks *)base)->ipcp;
+  u32 v0;
+  ipv6cp = &blocks->ipv6cp;
+  ipcp = &blocks->ipcp;
   a = ipv6cp->ipv6cp_config;
   b = ipcp->ipcp_config;
   if (ipcp->state == PPP_FSM_OPENED)
@@ -229,7 +223,7 @@ s16 ppp_get_link_status(NetLinkStatus *status)
     status->link_up = 0;
   }
   status->addr_local = b->local.want.our_addr;
-  *(peer_addr = &status->addr_peer) = b->local.want.his_addr;
+  status->addr_peer = b->local.want.his_addr;
   status->dns_local_primary = b->local.want.dns[0];
   status->dns_local_secondary = b->local.want.dns[1];
   status->dns_peer_primary = b->peer.want.dns[0];
@@ -250,6 +244,12 @@ s16 ppp_get_link_status(NetLinkStatus *status)
   v1 = a->local.current.words[3];
   NetMemcpy(status->addr[2], &v0, 4);
   NetMemcpy(status->addr[3], &v1, 4);
+}
+
+s16 ppp_get_link_status(NetLinkStatus *status)
+{
+  lock_mutex(net_thread_state.mutex);
+  ppp_fill_link_status(status, &ppp_proto_blocks);
   status->state = lobby_modem_connect_state;
   status->result_code = lobby_modem_reply_value;
   status->error = lobby_modem_error;

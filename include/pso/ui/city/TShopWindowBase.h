@@ -63,4 +63,6 @@ inline void TShopWindowBase::display_guild_message(s32 index, s32 flags) {}
 
 inline void TShopWindowBase::display_message(const char *text, s32 flags) {}
 
+inline void TShopWindowBase::update_state() {}
+
 #endif

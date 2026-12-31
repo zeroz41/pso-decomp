@@ -73,7 +73,7 @@ void TTitleMenu::render() {
         begin_effect_render();
         TCameraCtrl::restore_full_screen_view();
         saved_model_render_flags = model_render_flags;
-        copy_argb(&saved_model_draw_color, &model_material_color);
+        saved_model_draw_color = model_material_color;
         if (state == TITLE_MENU_PROMPT) {
             model_render_flags |= 0x10;
             set_constant_material(&color);
@@ -102,7 +102,7 @@ void TTitleMenu::render() {
             }
             set_default_alpha_blend();
         }
-        copy_argb(&model_material_color, &saved_model_draw_color);
+        model_material_color = saved_model_draw_color;
         model_render_flags = saved_model_render_flags;
         TCameraCtrl::restore_saved_view();
         end_effect_render();
@@ -112,24 +112,24 @@ void TTitleMenu::render() {
 void TTitleMenu::handle_cursor_input() {
     ControllerInputContext *input = &controller_physical_port_bank.controllers[0];
     color.a = 1.0f;
-    if (test_buttons_press_or_repeat_color(input, BUTTON_UP, 6, 1) ||
-        test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_UP, 6, 1)) {
+    if (test_buttons_press_or_repeat_with_sticks(input, BUTTON_UP, 6, 1) ||
+        test_buttons_press_or_repeat_with_cstick(&controller_input_state.keyboard, BUTTON_UP, 6, 1)) {
         cursor -= 1;
         if (cursor < 0) {
             cursor = 3;
         }
         play_sound_effect(0x54100, 0, 0, 0);
     }
-    if (test_buttons_press_or_repeat_color(input, BUTTON_DOWN, 6, 1) ||
-        test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_DOWN, 6, 1)) {
+    if (test_buttons_press_or_repeat_with_sticks(input, BUTTON_DOWN, 6, 1) ||
+        test_buttons_press_or_repeat_with_cstick(&controller_input_state.keyboard, BUTTON_DOWN, 6, 1)) {
         cursor += 1;
         if (cursor >= 4) {
             cursor = 0;
         }
         play_sound_effect(0x54100, 0, 0, 0);
     }
-    if (test_pressed_buttons_packed(input, BUTTON_A) ||
-        test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_A)) {
+    if (test_pressed_buttons_with_cstick(input, BUTTON_A) ||
+        test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_A)) {
         state = TITLE_MENU_CONFIRMED;
         play_sound_effect(0x40042309, 0, 0, 0);
     }
@@ -137,8 +137,8 @@ void TTitleMenu::handle_cursor_input() {
 
 void TTitleMenu::update_title_prompt() {
     float wave;
-    if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_START) ||
-        test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_A)) {
+    if (test_pressed_buttons_with_cstick(&controller_physical_port_bank.controllers[0], BUTTON_START) ||
+        test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_A)) {
         play_sound_effect(0x52D01, 0, 0, 0);
         state = TITLE_MENU_CURSOR;
     }

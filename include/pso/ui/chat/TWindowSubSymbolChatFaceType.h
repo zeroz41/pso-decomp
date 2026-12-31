@@ -50,4 +50,12 @@ struct SymbolChatFaceTypeWindowLayout {
     SpritePartLayoutRecord rec[4];
 };
 
+inline s32 TWindowSubSymbolChatFaceType::is_open() {
+    return this->result_flags & 1;
+}
+
+inline s32 TWindowSubSymbolChatFaceType::is_cancelled() {
+    return result_flags & 2;
+}
+
 #endif

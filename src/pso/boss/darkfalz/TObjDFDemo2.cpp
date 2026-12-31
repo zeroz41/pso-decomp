@@ -29,8 +29,7 @@
 #include "AngleUnits.h"
 
 const char *TObjDFDemo2::name = "TObjDFDemo2";
-__declspec(section ".rodata") Angle3 df_demo2_zero_camera_angles = { 0, 0, 0 };
-__declspec(section ".data") s32 TObjDFDemo2::motion_index_table[2] = { 18, 17 };
+s32 TObjDFDemo2::motion_index_table[2] = { 18, 17 };
 CameraPlayback df_demo2_camera_playback = { 0, 0, 0, 0.0f, 0.5f };
 
 TObjDFDemo2 *TObjDFDemo2::create(TObject *parent, const Vec *position, s32 angle, s32 variant) {
@@ -55,7 +54,7 @@ TObjDFDemo2::TObjDFDemo2(TObject *parent, const Vec *position, s32 angle, s32 va
     this->frame = -0.5f;
     activate_camera_mode(CAMERA_MODE_SCRIPTED);
     {
-        Angle3 p = df_demo2_zero_camera_angles;
+        Angle3 p = { 0, 0, 0 };
         p.y = this->angle;
         set_scripted_camera_origin(&this->camera_position, &this->camera_position, &p);
     }

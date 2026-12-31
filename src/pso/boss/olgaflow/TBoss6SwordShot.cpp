@@ -1,4 +1,3 @@
-#define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/boss/olgaflow/TBoss6SwordWave.h"
 #include "pso/boss/olgaflow/TBoss6SwordShot.h"
@@ -35,8 +34,7 @@ const char *TBoss6SwordWave::name = TBoss6SwordWave::class_name_string;
 const char *TBoss6SwordShot::name = TBoss6SwordShot::class_name_string;
 
 // The wave's rock bitmap has 256 bit slots (Boss6WaveArcMask::angle_to_bit maps an angle to one); a range that wraps
-// is unwrapped by one bitmap length. The code loads it from .sdata2 ahead of run_task's float literals: a file
-// constant read through an inlined reference, emitted at its first user (the TBoss6Type2.cpp form).
+// is unwrapped by one bitmap length.
 static const s32 wave_bit_count = 256;
 
 void Boss6WaveArcMask::clear_all() {
@@ -143,10 +141,6 @@ void TBoss6SwordWave::run_task() {
 
 void TBoss6SwordWave::render() {}
 
-inline const s32 &get_wave_bit_count() {
-    return wave_bit_count;
-}
-
 void TBoss6SwordWave::break_rocks_in_wave() {
     Vec rock;
     Vec offset;
@@ -196,7 +190,8 @@ void TBoss6SwordWave::break_rocks_in_wave() {
         lo = arcs.angle_to_bit(angle_a);
         hi = arcs.angle_to_bit(angle_b);
         if (hi < lo) {
-            hi += get_wave_bit_count();
+            const s32 &bits = wave_bit_count;
+            hi += bits;
         }
         for (; lo <= hi; lo++) {
             arcs.clear_bit(lo);
@@ -212,7 +207,7 @@ void TBoss6SwordWave::check_player_hits() {
     s32 damage;
     f32 distance;
     Vec offset;
-    count = TLobby::get_registered_player_count();
+    count = get_registered_player_count();
     for (i = 0; i < count; i++) {
         player = TObjPlayer::get_player_data(i);
         if (TBoss6PlotFalz::is_active(player)) {
@@ -315,7 +310,7 @@ void TBoss6SwordShot::run_task() {
 
 void TBoss6SwordShot::damage_players_in_radius() {
     Vec offset;
-    s32 count = TLobby::get_registered_player_count();
+    s32 count = get_registered_player_count();
     for (s32 i = 0; i < count; i++) {
         TObjPlayer *player = TObjPlayer::get_player_data(i);
         if (TBoss6PlotFalz::is_active(player)) {

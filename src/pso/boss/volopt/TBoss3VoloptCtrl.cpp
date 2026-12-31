@@ -16,7 +16,8 @@
 #include "pso/player/PlayerCommands.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/network/client_id.h"
-#include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/system/GameModeQueries.h"
+#include "pso/system/scene/TScene.h"
 static const char *TBoss3VoloptCtrl_name = "TBoss3VoloptCtrl";
 
 TBoss3VoloptCtrl::TBoss3VoloptCtrl() : TObject(tl_02) {
@@ -38,7 +39,7 @@ void TBoss3VoloptCtrl::run_task() {
             if (volopt_resources_loaded == 0) {
                 TBoss3Volopt::move_to_arena(1);
                 activate_camera_mode(CAMERA_MODE_FIXED);
-                TObjPlayer::freeze_all_players();
+                TObjPlayer::hold_all_players_for_service();
                 play_area_music("vol_opt2.adx");
                 if (get_main_phase() != MAIN_PHASE_ONLINE) {
                     if (is_split_screen_active() == 1) {
@@ -81,7 +82,7 @@ void TBoss3VoloptCtrl::dispatch_state(state_id state) {
         unhide_room_set_objects(get_current_floor(), 0, 3);
     case STATE_NO_FIGHT_SEAL_CLOSED:
         unhide_room_set_objects(get_current_floor(), 0, 2);
-        set_wave_object_flags(get_current_floor(), 0, 2, -0x11, 0);
+        set_wave_object_flags(get_current_floor(), 0, 2, ~SET_ROW_WAVE_STARTED, 0);
         return;
     case STATE_DEFEATED_SEAL_OPEN:
         unhide_room_set_objects(get_current_floor(), 0, 3);

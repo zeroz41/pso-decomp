@@ -7,7 +7,7 @@ class TCloseUpAlpha : public TFadeBase {
 public:
     TCloseUpAlpha();
     virtual ~TCloseUpAlpha();
-    virtual void set_flags_and_apply_damage_color();
+    virtual void begin_fade_render();
     void activate_and_dispatch();
     // Fades out while position is closer than 28 to the camera, back in otherwise; nonzero while faded.
     s32 updateFromCamera(const Vec *position);

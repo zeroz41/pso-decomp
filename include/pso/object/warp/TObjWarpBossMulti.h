@@ -10,7 +10,7 @@ struct NJS_TEXLIST;
 struct NJS_OBJECT;
 
 // The boss warp's models, motions and texture lists from bm_obj_warpboss.bml (or its _ancient /
-// _jungle variant by area), loaded by load_boss_warp_resources; defined in TObjWarpBossMulti.cpp.
+// _jungle variant by area), loaded by load_boss_warp_resources; defined in TObjWarpBoss.cpp.
 void load_boss_warp_resources();
 NJS_OBJECT *get_boss_warp_base_model(void);
 NJS_OBJECT *get_boss_warp_confirmation_model(void);

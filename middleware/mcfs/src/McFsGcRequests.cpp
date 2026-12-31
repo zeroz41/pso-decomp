@@ -90,12 +90,8 @@ s32 take_card_open_result(s32 channel, s32 *card_detail) {
     return r;
 }
 
-#pragma push
-#pragma opt_dead_assignments off
 s32 begin_card_file_request(s32 chan, const char *name) {
     s32 i;
-    s32 *pc;
-    s32 idx;
     if (get_load_state() < 1) {
         return -1;
     }
@@ -105,29 +101,24 @@ s32 begin_card_file_request(s32 chan, const char *name) {
     if (load_request_slots[chan].kind != 0) {
         return -4;
     }
-    i = 0;
-    while (i < ARRAY_COUNT(card_open_files)) {
+    for (i = 0; i < ARRAY_COUNT(card_open_files); i++) {
         if (card_open_files[i].in_use == 0) {
             break;
         }
-        i++;
     }
     if (i == ARRAY_COUNT(card_open_files)) {
         return -204;
     }
     card_open_files[i].in_use = 1;
-    pc = &card_open_files[i].channel;
-    *pc = chan;
-    idx = *pc;
-    load_request_slots[idx].kind = 3;
-    load_request_slots[idx].step = 8;
-    load_request_slots[idx].status = 200;
-    memset(load_request_slots[idx].name, 0, sizeof(load_request_slots[idx].name));
-    strcpy(load_request_slots[*pc].name, name);
-    load_request_slots[*pc].file_index = i;
+    card_open_files[i].channel = chan;
+    load_request_slots[card_open_files[i].channel].kind = 3;
+    load_request_slots[card_open_files[i].channel].step = 8;
+    load_request_slots[card_open_files[i].channel].status = 200;
+    memset(load_request_slots[card_open_files[i].channel].name, 0, sizeof(load_request_slots[card_open_files[i].channel].name));
+    strcpy(load_request_slots[card_open_files[i].channel].name, name);
+    load_request_slots[card_open_files[i].channel].file_index = i;
     return i;
 }
-#pragma pop
 
 void unmount_card(s32 chan) {
     CARDUnmount(chan);

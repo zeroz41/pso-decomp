@@ -50,7 +50,7 @@ const f32 enter_base_message_window_position[2] = { 46.0f, 110.0f };
 
 const f32 enter_base_message_window_size[2] = { 548.0f, 120.0f };
 
-// create_default_callback: the two rects passed to TAdEnterSerialAccessGC::create_callback.
+// create_default_callback: the position and size passed to TWindowCallBack::create.
 const NJS_POINT2 enter_base_callback_position = { 73.0f, 220.0f };
 
 const NJS_POINT2 enter_base_callback_size = { 494.0f, 60.0f };
@@ -84,9 +84,9 @@ const f32 password_field_box_size[2] = { 466.0f, 18.0f };
 
 const f32 password_field_text_pos[2] = { 87.0f, 230.0f };
 
-const NJS_COLOR entry_field_box_color = { 0xFF };
+const RgbaColor entry_field_box_color = { 0xFF };
 
-const NJS_COLOR password_field_box_color = { 0xFF };
+const RgbaColor password_field_box_color = { 0xFF };
 
 // inferred: per-field mode passed to the TKeyBoardControl ctor by create_keyboard_control.
 const KeyboardModes serial_keyboard_mode_table = { 3, 3, 2, 0 };
@@ -292,8 +292,7 @@ TWindowBase *show_message_window(void *owner, s32 message_index) {
 }
 
 TWindowCallBack *TAdEnterBaseGC::create_default_callback() {
-    return TAdEnterSerialAccessGC::create_callback(&enter_base_callback_position, &enter_base_callback_size,
-                                                   render_entry_window);
+    return TWindowCallBack::create(&enter_base_callback_position, &enter_base_callback_size, render_entry_window);
 }
 
 TKeyBoardControl *TAdEnterSerialAccessGC::create_keyboard_control(TObject *parent, serial_entry_field field) {
@@ -311,7 +310,7 @@ TKeyBoardControl *TAdEnterSerialAccessGC::create_keyboard_control(TObject *paren
         kb->set_text(get_serial_text(parent, field));
     }
     if (field != SERIAL_ENTRY_FIELD_PROVIDER_PASSWORD) {
-        kb->set_composer_flag62_bit4();
+        kb->reject_blank_composer_text();
     }
     return kb;
 }
@@ -341,10 +340,10 @@ void entry_window_render_stub(void) {}
 void draw_entry_field_box(void) {
     ChrSelPlateLayout layout;
     const f32 *src = entry_field_box_size;
-    layout.width = src[0];
-    layout.height = src[1];
+    layout.size.x = src[0];
+    layout.size.y = src[1];
     TAdPlyChrSelPlateGC plate(tl_clipout, &layout);
-    NJS_COLOR w = entry_field_box_color;
+    RgbaBytes w = entry_field_box_color.rgba;
     plate.draw_selection_plate(const_cast<NJS_POINT2 *>(&entry_field_box_pos), w, 0);
 }
 
@@ -356,10 +355,10 @@ void draw_masked_password_field(WindowDrawContext *context) {
     char *q;
     if (password_entry_keyboard_control != 0) {
         ChrSelPlateLayout layout;
-        layout.width = password_field_box_size[0];
-        layout.height = password_field_box_size[1];
+        layout.size.x = password_field_box_size[0];
+        layout.size.y = password_field_box_size[1];
         TAdPlyChrSelPlateGC plate(tl_clipout, &layout);
-        NJS_COLOR w = password_field_box_color;
+        RgbaBytes w = password_field_box_color.rgba;
         plate.draw_selection_plate(const_cast<NJS_POINT2 *>(&password_field_box_pos), w, 0);
         str = password_entry_keyboard_control->realloc_buffer();
         len = strlen(str);

@@ -86,8 +86,8 @@ void TAdAgreementBaseGC::update_state() {
                 next_state = STATE_DECLINE;
                 break;
             }
-        } else if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_B) ||
-                   test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
+        } else if (test_pressed_buttons_with_cstick(&controller_physical_port_bank.controllers[0], BUTTON_B) ||
+                   test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B)) {
             state = STATE_CLOSING;
             next_state = STATE_CANCEL;
         }
@@ -120,8 +120,7 @@ void TAdAgreementBaseGC::update_state() {
 }
 
 TWindowCallBack *TAdAgreementBaseGC::create_agreement_callback() {
-    return TAdEnterSerialAccessGC::create_callback(&agreement_text_window_pos, &agreement_text_window_size,
-                                                   draw_agreement_text);
+    return TWindowCallBack::create(&agreement_text_window_pos, &agreement_text_window_size, draw_agreement_text);
 }
 
 void TAdAgreementBaseGC::on_cancel() {

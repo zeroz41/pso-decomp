@@ -49,18 +49,14 @@ struct TObjEneSlimeWaterBomb;
 void capture_slime_tail_node(NJS_OBJECT *);
 void reset_slime_tail_node_index(void);
 void get_slime_tail_pose(SlimeTailPose *dst);
-SlimeTailPose *copy_slime_tail_pose(SlimeTailPose *dst, SlimeTailPose *src);
 
 // The node callback's scratch pose; draw_body copies it into pose (get_slime_tail_pose).
-struct SlimeTailNodeCapture {
-    SlimeTailPose pose;
-    u8 pad_3C[0x4];
-};
-
-extern SlimeTailNodeCapture slime_tail_node_capture;
+extern SlimeTailPose slime_tail_node_capture;
 
 extern BmlResource *slime_bml_resource;
 
 void push_material_color_override(f32 alpha, f32 r, f32 g, f32 b);
+
+extern const char slime_tail_attack_class_name_string[];
 
 #endif

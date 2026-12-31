@@ -323,7 +323,7 @@ void TTecGiFoieEff::run_task() {
 
 void TTecGiFoie::calc_params() {
     TechniqueParams *scaled = calc_technique_parameters(TECHNIQUE_GIFOIE, level, NO_ENTITY_ID);
-    params.copy(scaled);
+    params = *scaled;
     if (level >= 15 && !is_technique_ready()) {
         params.power = (f32)(tech_high_level_linear_power_table[TECHNIQUE_GIFOIE].base +
                              tech_high_level_linear_power_table[TECHNIQUE_GIFOIE].per_level * level);

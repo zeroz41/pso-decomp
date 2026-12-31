@@ -13,8 +13,8 @@ class TFadeInOut : public TFadeBase {
 public:
     TFadeInOut();
     virtual ~TFadeInOut();
-    virtual void set_flags_and_apply_damage_color();
-    virtual void clear_flag_and_notify();
+    virtual void begin_fade_render();
+    virtual void end_fade_render();
     // Picks the fade direction from the camera distance; FALSE once the
     // object has faded out completely.
     s32 update_visibility(const Vec *pos);
@@ -30,5 +30,9 @@ public:
 };
 
 LAYOUT_ASSERT(TFadeInOutSize, sizeof(TFadeInOut) == 0x20);
+
+inline void TFadeInOut::set_fade_distance(f32 distance) {
+    fade_distance = distance;
+}
 
 #endif

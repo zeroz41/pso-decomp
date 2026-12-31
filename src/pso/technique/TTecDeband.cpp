@@ -17,6 +17,7 @@
 #include "pso/object/base/AttackKind.h"
 #include "pso/audio/SoundRequests.h"
 #include "pso/system/SoundEffect.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 const char *TTecDeband::class_name = "TTecDeband";
 
@@ -41,7 +42,7 @@ TTecDeband::TTecDeband(TObjBase *owner, Vec *pos, TargetCursorList *target_list,
     TObjColli *t;
     m_name = class_name;
     use_targets = 1;
-    copy_technique_target_list(&targets, target_list);
+    targets = *target_list;
     update_effect_params();
     t = target;
     if (t != NULL) {
@@ -117,7 +118,7 @@ void TTecDeband::apply_to_player(TObjPlayer *player) {
 
 void TTecDeband::update_effect_params() {
     TechniqueParams *res = calc_technique_parameters(TECHNIQUE_DEBAND, this->level, NO_ENTITY_ID);
-    params.copy(res);
+    params = *res;
     this->params.power = (f32)(this->params.power_per_level * this->level);
 }
 

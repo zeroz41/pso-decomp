@@ -117,8 +117,6 @@ void debug_printf_at(s32 position, const char *fmt, ...) {
     queue_debug_text(position, buf);
 }
 
-#pragma push
-#pragma use_lmw_stmw off
 static inline void put_debug_text_vertex(s32 x, s32 y, u32 color, s32 s, s32 t) {
     GXPosition3s16(x, y, -1);
     GXColor1u32(color);
@@ -184,7 +182,6 @@ void render_debug_text(u32 enabled) {
     debug_text_record_cursor = debug_text_records;
     debug_text_pool_cursor = debug_text_pool;
 }
-#pragma pop
 
 asm void vec3_add_to(Vec *dst, const Vec *src) {
 #include "orig_asm/DebugFont/vec3_add_to.inc"

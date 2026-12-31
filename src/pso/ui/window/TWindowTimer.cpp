@@ -73,7 +73,7 @@ TWindowTimer *TWindowTimer::create() {
 }
 
 void TWindowTimer::draw_tab(WindowDrawContext *context) {
-    draw_window_tab(context, &context->inner_x, -64.0f, 3);
+    draw_window_tab(context, &context->inner_position.x, -64.0f, 3);
 }
 
 void TWindowTimer::set_time(u32 secs) {
@@ -121,15 +121,15 @@ void TWindowTimer::update_chat_parts() {
     } else {
         window_layout_position = get_window_layout_position(34);
     }
-    copy_vec2(target_position, const_cast<NJS_POINT2 *>(window_layout_position));
+    target_position = *window_layout_position;
 }
 
 #pragma push
 #pragma fp_contract on
 
 void TWindowTimer::ease_window_timer_position() {
-    FUSED_ADD_TO(frame_position[0], 0.21f, target_position[0] - frame_position[0]);
-    FUSED_ADD_TO(frame_position[1], 0.21f, target_position[1] - frame_position[1]);
+    FUSED_ADD_TO(frame_position.x, 0.21f, target_position.x - frame_position.x);
+    FUSED_ADD_TO(frame_position.y, 0.21f, target_position.y - frame_position.y);
 }
 
 #pragma pop

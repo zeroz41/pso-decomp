@@ -75,8 +75,8 @@ void TAdSelectGameModeGC::run_task() {
                                                     cursor->selection_index() + TEXT_GAME_MODE_SELECT_FIRST_GUIDE));
     }
     cached_mode_value = cursor->selection_index();
-    if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_B) ||
-        test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
+    if (test_pressed_buttons_with_cstick(&controller_physical_port_bank.controllers[0], BUTTON_B) ||
+        test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B)) {
         play_sound_effect(0x52F16, 0, 0, 0);
         TAdMultiChgGameModeGC::open_time_set_scene();
         return;
@@ -116,7 +116,3 @@ void TAdSelectGameModeGC::call_enable_camera() {
 }
 
 void TAdSelectGameModeGC::render() {}
-
-int on_local_player_created(TObjPlayer *player) {
-    return sync_char_select_state();
-}

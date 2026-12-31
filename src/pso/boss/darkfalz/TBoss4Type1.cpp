@@ -64,6 +64,7 @@
 #include "pso/enemy/EnemyRtIndex.h"
 #include "pso/object/base/AttackKind.h"
 #include "pso/object/base/ActorStatusFlags.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 const char *TBoss4Type1::name = "TBoss4Type1";
 f32 lbl_80485AE0[10] = { 0.0f, 0.0f, 0.0f, 25.0f, 2.0f, 25.0f, 0.5f, 0.5f, 0.5f, 0.5f };
@@ -71,12 +72,12 @@ s32 boss4_type1_tenchu_hit_effect_ids[2] = { 251, 252 };
 // clang-format off
 TBoss4Type1State boss4_type1_states[11] = {
     { "APPEAR", 0, &TBoss4Type1::init_appear_state, &TBoss4Type1::check_state_if_idle, &TBoss4Type1::update_appear },
-    { "WAITNEXT", 0, 0, &TBoss4Type1::update_flag800_state, 0 },
+    { "WAITNEXT", 0, 0, &TBoss4Type1::update_waitnext, 0 },
     { "MOVESTNDPOS", 0, &TBoss4Type1::init_movestndpos_state, &TBoss4Type1::update_state_transition, &TBoss4Type1::update_move_stnd_pos },
-    { "DEAD", 1, &TBoss4Type1::init_dead_state, &TBoss4Type1::update_dead_idle, &TBoss4Type1::tick_state_398_timer },
+    { "DEAD", 1, &TBoss4Type1::init_dead_state, &TBoss4Type1::update_dead_idle, &TBoss4Type1::tick_dead_timer },
     { "WAITKILL", -1, 0, 0, 0 },
     { "HAKILOOP", 2, &TBoss4Type1::start_motion_for_index, 0, &TBoss4Type1::update_spawn_uro },
-    { "PAKULOOP", 2, &TBoss4Type1::start_motion_for_index, 0, &TBoss4Type1::tick_countdown_set_state7 },
+    { "PAKULOOP", 2, &TBoss4Type1::start_motion_for_index, 0, &TBoss4Type1::tick_countdown_to_hakiend },
     { "HAKIEND", 4, &TBoss4Type1::set_motion_for_state, &TBoss4Type1::update_state, &TBoss4Type1::update_attack_countdown },
     { "BEAM_L", 11, &TBoss4Type1::init_child_and_set_timer, &TBoss4Type1::update_scale_state, &TBoss4Type1::update_tech_charge },
     { "BEAM_R", 12, &TBoss4Type1::init_child_and_set_timer, &TBoss4Type1::update_scale_state, &TBoss4Type1::update_tech_charge },
@@ -109,7 +110,8 @@ TBoss4Type1Motion boss4_type1_motion_states[15] = {
     { DARK_FALZ_MOTION_CHAIN, 0, { 80, 78, 77, 77, 77, 61 } },
 };
 f32 player_collider_radius_table[6] = { 75.0f, 60.0f, 60.0f, 60.0f, 40.0f, 30.0f };
-TBoss4Type1XZ boss4_type1_xz_offset_table[6] = {
+// Offsets on the ground plane: each point's y is the z offset.
+NJS_POINT2 boss4_type1_xz_offset_table[6] = {
     { 0.0f, 0.0f }, { 50.0f, 0.0f }, { 0.0f, 50.0f }, { -50.0f, 0.0f }, { 0.0f, -80.0f }, { 0.0f, 0.0f },
 };
 ModelNodePositionEntry boss4_type1_node_capture_entries[3] = {
@@ -142,7 +144,7 @@ Vec boss4_type2_motion_vec_table[4] = {
     { -175.0f, 0.0f, 0.0f },
 };
 s32 boss4_type1_turn_motion_ids[3] = { 2, 5, 8 };
-TBoss4Type1XZ boss4_type1_turn_xz_offsets[3] = { { 130.0f, 0.0f }, { 0.0f, 130.0f }, { -130.0f, 0.0f } };
+NJS_POINT2 boss4_type1_turn_xz_offsets[3] = { { 130.0f, 0.0f }, { 0.0f, 130.0f }, { -130.0f, 0.0f } };
 s32 boss4_type2_state_motion_index_table[3] = { 4, 7, 10 };
 
 extern const s32 boss4_type1_emitter_id_table[8] = { 324, 324, 324, 324, 325, 325, 325, 325 };
@@ -178,7 +180,7 @@ void pick_tenchu_furu_spots_around(const Vec *center, f32 min_dist) {
     out = TBoss4Type2::tenchu_furu_array;
     cnt = 0;
     if (is_split_screen()) {
-        cnt = TLobby::get_registered_player_count();
+        cnt = get_registered_player_count();
         if (cnt > 4) {
             cnt = 4;
         }
@@ -276,7 +278,7 @@ void apply_tenchu_hits(TObject *source) {
         }
         spot++;
     }
-    count = TLobby::get_registered_player_count();
+    count = get_registered_player_count();
     for (n = 0; n < count; n++) {
         player = TObjPlayer::get_player_data(n);
         hit = 0;
@@ -587,7 +589,7 @@ void TBoss4Type1::push_players_out_of_colliders() {
     for (i = 0; i < collider_count; i++) {
         in.x = boss4_type1_xz_offset_table[i].x;
         in.y = 0.0f;
-        in.z = boss4_type1_xz_offset_table[i].z;
+        in.z = boss4_type1_xz_offset_table[i].y;
         matrix_mult_vec(0, &in, &out);
         pts[i].x = out.x;
         pts[i].z = out.z;
@@ -831,9 +833,9 @@ void TBoss4Type1::choose_next_attack() {
     s32 r;
     if (turn == 1) {
         if (hp <= half_hp) {
-            r = TBoss4Type2::pick_weighted_random(3, boss4_type1_low_hp_attack_weights, boss4_type1_low_hp_attacks);
+            r = pick_weighted_random(3, boss4_type1_low_hp_attack_weights, boss4_type1_low_hp_attacks);
         } else {
-            r = TBoss4Type2::pick_weighted_random(2, boss4_type1_attack_weights, boss4_type1_attacks);
+            r = pick_weighted_random(2, boss4_type1_attack_weights, boss4_type1_attacks);
         }
         switch (r) {
         case STATE_BEAM_L:
@@ -904,7 +906,7 @@ void TBoss4Type1::update_follow_camera_offsets() {
     for (i = 0; i < collider_count; i++) {
         in.x = boss4_type1_xz_offset_table[i].x;
         in.y = 0.0f;
-        in.z = boss4_type1_xz_offset_table[i].z;
+        in.z = boss4_type1_xz_offset_table[i].y;
         matrix_mult_vec(0, &in, &out);
         pts[i].x = out.x;
         pts[i].z = out.z;
@@ -968,7 +970,7 @@ void TBoss4Type1::update_appear() {
     }
 }
 
-void TBoss4Type1::update_flag800_state() {
+void TBoss4Type1::update_waitnext() {
     if (actorFlags & ACTOR_FLAG_DEAD) {
         send_state_to_target(STATE_WAITKILL);
         return;
@@ -1008,23 +1010,16 @@ void TBoss4Type1::init_dead_state() {
 
 void TBoss4Type1::update_dead_idle() {}
 
-void TBoss4Type1::tick_state_398_timer() {
+void TBoss4Type1::tick_dead_timer() {
     if (--state_timer < 0) {
         set_state(STATE_WAITKILL);
     }
 }
 
-void copy_vec2(void *dst, void *src) {
-    f32 *src_f32 = (f32 *)src;
-    f32 *dst_f32 = (f32 *)dst;
-    dst_f32[0] = src_f32[0];
-    dst_f32[1] = src_f32[1];
-}
-
 void TBoss4Type1::start_motion_for_index() {
     set_motion_index(boss4_type1_turn_motion_ids[turn]);
     uro_count = 0;
-    copy_vec2(&boss4_type1_xz_offset_table[5], &boss4_type1_turn_xz_offsets[turn]);
+    boss4_type1_xz_offset_table[5] = boss4_type1_turn_xz_offsets[turn];
     collider_count = 6;
     if (state == STATE_HAKILOOP) {
         state_timer = 300;
@@ -1038,7 +1033,7 @@ void TBoss4Type1::update_spawn_uro() {
     Vec *s = &node_positions[turn][1];
     s32 t = state_timer;
     if (t < 262 && (t & 0x1F) == 0 && uro_count < uro_limit) {
-        copy_set_entry(&p.entry, &dark_falz_set_entry);
+        p.entry = dark_falz_set_entry;
         if (owner->alloc_child_ids(&p.entry.enemy_index, &p.entry.id) != 0) {
             p.owner = owner;
             p.entry.room = 1;
@@ -1060,7 +1055,7 @@ void TBoss4Type1::update_spawn_uro() {
     }
 }
 
-void TBoss4Type1::tick_countdown_set_state7() {
+void TBoss4Type1::tick_countdown_to_hakiend() {
     if (--state_timer < 0) {
         collider_count = 5;
         set_state(STATE_HAKIEND);

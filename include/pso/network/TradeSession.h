@@ -12,9 +12,14 @@ class TWindowSubTradeMessage;
 
 // [0] is the local player's side, [1] the trade partner's.
 extern TradeSide trade_window_state[2];
-// The trade session state (.sbss), defined in TradeSession.cpp.
+// The trade session state (.sbss), defined in TradeItemList.cpp.
 extern u16 trade_protocol_flags;
 extern s8 trade_partner_client_id;
+
+inline unsigned char get_trade_mode() {
+    return trade_partner_client_id;
+}
+
 extern u8 trade_proposal_state;
 extern s32 trade_proposal_delay;
 extern TWindowSubTradeMain *trade_main_window;
@@ -58,7 +63,7 @@ enum trade_protocol_flag {
     TRADE_PROTOCOL_FLAG_LOCAL_FINAL_CONFIRM_REQUESTED = 0x80,
     TRADE_PROTOCOL_FLAG_LOCAL_FINAL_CONFIRMED = 0x100,
     TRADE_PROTOCOL_FLAG_PARTNER_FINAL_CONFIRMED = 0x200,
-    // The trade list went to the server (send_trade_list); TLobby::cancel_trade_list_send cancels it, clears the bit.
+    // The trade list went to the server (send_trade_list); cancel_trade_list_send cancels it, clears the bit.
     TRADE_PROTOCOL_FLAG_LIST_SENT = 0x400,
     TRADE_PROTOCOL_FLAG_SESSION_MASK = 0x7F0,
 };
@@ -160,5 +165,11 @@ void handle_trade_result(s32 result);
 const char *get_trade_offer_error();
 void send_trade_proposal_modify();
 const char *get_offer_check_message(s32 client_id, s32 result, s32 item_id);
+
+void cancel_trade_list_send();
+
+void send_modify_trade_proposal(s8 what, s32 item_id, s32 amount);
+
+void send_trade_proposal_result(s8 what, s8 result);
 
 #endif

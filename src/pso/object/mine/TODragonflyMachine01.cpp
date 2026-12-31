@@ -35,40 +35,6 @@ BmlResource *TODragonflyMachine01::model_resource;
 s32 TODragonflyMachine01::node_index;
 s32 TODragonflyMachine01::node_yaw;
 
-void TODummyKeyCave01Sound::play_cave01_key_sound() {
-    s32 area;
-    s32 area_again;
-
-    switch (sound_kind) {
-    case 1:
-        play_sound_effect(0x4005281F, 0, 0, 0);
-        return;
-    case 2:
-        play_sound_effect(0x53F06, 0, 0, 0);
-        return;
-    case 3:
-        area = get_current_floor_area();
-        if ((area != AREA_BATTLE1) && (area != AREA_BATTLE2)) {
-            play_sound_effect(0x52812, 0, 0, 0);
-            return;
-        }
-        break;
-    case 4:
-        area_again = get_current_floor_area();
-        if ((area_again != AREA_BATTLE1) && (area_again != AREA_BATTLE2)) {
-            play_sound_effect(0x52813, 0, 0, 0);
-            return;
-        }
-        break;
-    case 5:
-        play_sound_effect(0x4001C112, 0, 0, 0);
-        return;
-    case 6:
-        play_sound_effect(0x4002A60B, 0, 0, 0);
-        break;
-    }
-}
-
 TODragonflyMachine01::TODragonflyMachine01(ObjectSetData *set_data) {
     m_name = class_name;
     apply_object_set_data(set_data);

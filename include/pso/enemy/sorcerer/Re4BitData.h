@@ -4,20 +4,12 @@
 #include "types.h"
 #include "pso/system/vector.h"
 
-// The Bit's read-only data, defined in its own unit: TObjEneRe4Bit::load_resources loads
-// each table's address on its own, where data the Bit unit defines shares one base.
-// The ids TObjEneRe4Bit::load_resources hands TLobby, one per variant.
+// The Bit's constant tables (TObjEneRe4Bit.cpp): the battle-parameter ids load_resources reads, one per variant.
 extern const s32 re4_bit_stats_param_ids[2];
 extern const s32 re4_bit_attack_param_ids[2];
 extern const s32 re4_bit_resistance_param_ids[2];
 extern const s32 re4_bit_movement_param_ids[2];
-extern const char re4_bit_class_name_string[];
 
-struct Re4BitShadowScale {
-    Vec scale;
-    u32 reserved;
-};
-
-extern const Re4BitShadowScale re4_bit_render_vec;
+extern const Vec re4_bit_render_vec;
 
 #endif

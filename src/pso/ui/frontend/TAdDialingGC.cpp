@@ -89,11 +89,10 @@ void TAdDialingGC::render() {
     update();
 }
 
-__declspec(section ".rodata") extern const NJS_POINT2 dialing_top_rect_position[] = { 0, 28.0f };
-__declspec(section ".rodata") extern const NJS_POINT2 dialing_top_rect_size[] = { 640.0f, 84.0f };
-__declspec(section ".rodata") extern const NJS_POINT2 dialing_bottom_rect_position[] = { 0, 310.0f };
-__declspec(section ".rodata") extern const NJS_POINT2 dialing_bottom_rect_size[] = { 640.0f, 136.0f };
-extern const char dialing_message_format[5] = "%s%s";
+extern const NJS_POINT2 dialing_top_rect_position[] = { 0, 28.0f };
+extern const NJS_POINT2 dialing_top_rect_size[] = { 640.0f, 84.0f };
+extern const NJS_POINT2 dialing_bottom_rect_position[] = { 0, 310.0f };
+extern const NJS_POINT2 dialing_bottom_rect_size[] = { 640.0f, 136.0f };
 
 void TAdDialingGC::render_if_flag_set() {
     if ((this->dial_flags & 1) && ((s32)this->dial_mode == DIAL_MODE_MODEM)) {
@@ -140,7 +139,7 @@ void TAdDialingGC::draw_dialing_status() {
     if (read_dial_prefix(a) == 0) {
         a[0] = 0;
     }
-    sprintf(b, dialing_message_format, a, get_dialing_phone_number());
+    sprintf(b, "%s%s", a, get_dialing_phone_number());
     sprintf(c, get_connection_message_text(TEXT_CONNECTION_MESSAGES_DIALLING), b);
     draw_menu_font_string_white(c, 23.0f, 351.0f);
 }
@@ -375,9 +374,9 @@ void TAdDialingGC::poll_link_state() {
 }
 
 s32 TAdDialingGC::is_dial_cancel_pressed() {
-    if (test_pressed_buttons_packed(&controller_input_state.controllers[0],
-                                    BUTTON_B | BUTTON_A | BUTTON_Z | BUTTON_Y | BUTTON_X) ||
-        test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B | BUTTON_A | BUTTON_Y | BUTTON_X)) {
+    if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[0],
+                                         BUTTON_B | BUTTON_A | BUTTON_Z | BUTTON_Y | BUTTON_X) ||
+        test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B | BUTTON_A | BUTTON_Y | BUTTON_X)) {
         return 1;
     }
     return 0;

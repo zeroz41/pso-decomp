@@ -12,6 +12,7 @@
 #include <ginja/ProjectedStripDraw.h>
 #include "pso/boss/dragon/TObjBoss1Common.h"
 #include "pso/system/BmlResource.h"
+#include "pso/object/base/TObjAction.h"
 
 const char *TObjBoss1Rock::name = "TObjBoss1Rock";
 

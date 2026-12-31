@@ -12,12 +12,20 @@
 #include "pso/system/memory.h"
 #include "pso/network/TLobby.h"
 #include "pso/system/SwitcherLaunch.h"
-#include "pso/player/PlayerDataLoad.h"
+#include "pso/system/save/MemCardWorkArea.h"
 
 void *network_info_work;
 u16 network_info_flags;
 u16 network_config_open;
 int network_lease_time;
+
+void init_network_settings() {
+    network_lease_time = 0;
+    network_config_open = 0;
+    network_info_work = NULL;
+    network_info_work = xmalloc(get_network_config_buffer_size(0));
+    load_network_info();
+}
 
 s32 has_broadband_adapter(void) {
     s32 status;
@@ -160,6 +168,20 @@ s32 has_network_adapter(s32 mode) {
     return 0;
 }
 
+// load_network_info, for one memory card slot: is there a network settings file, then read it.
+enum network_info_load_state {
+    NETWORK_INFO_LOAD_DONE = 0,
+    NETWORK_INFO_LOAD_CHECK_EXISTS = 1,
+    NETWORK_INFO_LOAD_READ = 2,
+};
+
+// Each of the two states sends its request, then waits for the result.
+enum network_info_load_step {
+    NETWORK_INFO_LOAD_STEP_NONE = 0,
+    NETWORK_INFO_LOAD_STEP_REQUEST = 1,
+    NETWORK_INFO_LOAD_STEP_WAIT = 2,
+};
+
 s32 load_network_info(void) {
     LoadNetworkInfoBuf buf;
     LoadNetworkInfoIds ids = { 0, 1 };
@@ -206,76 +228,76 @@ s32 load_network_info(void) {
     for (i = start; i < end; i++) {
         id = ids.v[i];
         running = 1;
-        state = 1;
-        sub = 1;
+        state = NETWORK_INFO_LOAD_CHECK_EXISTS;
+        sub = NETWORK_INFO_LOAD_STEP_REQUEST;
         while (running) {
             update_card_requests();
             update_network_info_request();
             switch (state) {
-            case 0:
+            case NETWORK_INFO_LOAD_DONE:
                 running = 0;
                 break;
-            case 1:
+            case NETWORK_INFO_LOAD_CHECK_EXISTS:
                 switch (sub) {
-                case 1:
+                case NETWORK_INFO_LOAD_STEP_REQUEST:
                     if (request_network_info_exists(id) < 0) {
-                        state = 0;
-                        sub = 0;
+                        state = NETWORK_INFO_LOAD_DONE;
+                        sub = NETWORK_INFO_LOAD_STEP_NONE;
                         break;
                     }
-                    sub = 2;
-                case 2:
+                    sub = NETWORK_INFO_LOAD_STEP_WAIT;
+                case NETWORK_INFO_LOAD_STEP_WAIT:
                     switch (take_network_info_exists_result(&res, &extra)) {
                     case 200:
                         break;
                     case 0:
                         if (res == 0) {
-                            state = 2;
-                            sub = 1;
+                            state = NETWORK_INFO_LOAD_READ;
+                            sub = NETWORK_INFO_LOAD_STEP_REQUEST;
                         } else {
-                            state = 0;
-                            sub = 0;
+                            state = NETWORK_INFO_LOAD_DONE;
+                            sub = NETWORK_INFO_LOAD_STEP_NONE;
                         }
                         break;
                     default:
-                        state = 0;
-                        sub = 0;
+                        state = NETWORK_INFO_LOAD_DONE;
+                        sub = NETWORK_INFO_LOAD_STEP_NONE;
                         break;
                     }
                     break;
                 }
                 break;
-            case 2:
+            case NETWORK_INFO_LOAD_READ:
                 switch (sub) {
-                case 1:
+                case NETWORK_INFO_LOAD_STEP_REQUEST:
                     mem = xmalloc(get_network_info_file_size());
                     if (mem == NULL) {
-                        state = 0;
-                        sub = 0;
+                        state = NETWORK_INFO_LOAD_DONE;
+                        sub = NETWORK_INFO_LOAD_STEP_NONE;
                         break;
                     }
                     if (request_network_info_load(id, mem) < 0) {
                         xfree(mem);
-                        state = 0;
-                        sub = 0;
+                        state = NETWORK_INFO_LOAD_DONE;
+                        sub = NETWORK_INFO_LOAD_STEP_NONE;
                         break;
                     }
-                    sub = 2;
-                case 2:
+                    sub = NETWORK_INFO_LOAD_STEP_WAIT;
+                case NETWORK_INFO_LOAD_STEP_WAIT:
                     switch (take_network_info_request_result(&res, &extra)) {
                     case 200:
                         break;
                     case 0:
                         xfree(mem);
-                        state = 0;
-                        sub = 0;
+                        state = NETWORK_INFO_LOAD_DONE;
+                        sub = NETWORK_INFO_LOAD_STEP_NONE;
                         found = 1;
                         network_info_flags |= NETWORK_INFO_FLAG_LOADED;
                         break;
                     default:
                         xfree(mem);
-                        state = 0;
-                        sub = 0;
+                        state = NETWORK_INFO_LOAD_DONE;
+                        sub = NETWORK_INFO_LOAD_STEP_NONE;
                         break;
                     }
                     break;

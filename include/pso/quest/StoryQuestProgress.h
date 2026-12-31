@@ -16,4 +16,7 @@ struct StoryQuestFlagPair {
     s32 cleared_flag;
 };
 
+extern const StoryQuestFlagPair episode1_story_quest_flag_pairs[];
+extern const StoryQuestFlagPair episode2_story_quest_flag_pairs[];
+
 #endif

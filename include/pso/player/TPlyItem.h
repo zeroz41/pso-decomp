@@ -6,6 +6,7 @@
 #include <stddef.h>
 #include <dolphin/mtx/GeoTypes.h>
 #include "types.h"
+#include "pso/player/TPlyInventory.h"
 struct TItem;
 
 class TItemList;
@@ -18,25 +19,27 @@ class TObjBase;
 struct PlacementSlot {
     s32 state;
     PlacementSlot();
-    PlacementSlot &operator=(const PlacementSlot &other);
     void reserve();
     s32 is_free();
-    s32 is_placed();
+
+    s32 is_placed() {
+        return (u8)(state == 2);
+    }
+
     void set_placed();
     void set_failed();
     void clear();
 };
 
-struct PlacementPosition {
-    PlacementSlot head;
+// A slot and the position its search found.
+struct PlacementPosition : PlacementSlot {
     Vec pos;
     PlacementPosition();
     void set_position(const Vec *v);
 };
 
-// A pending drop: the inventory item ID it came from (-1 for meseta) and the item.
-struct PendingItemDrop {
-    PlacementSlot head;
+// A slot and its pending drop: the inventory item ID it came from (-1 for meseta) and the item.
+struct PendingItemDrop : PlacementSlot {
     s32 source_id;
     TItemData item;
     PendingItemDrop();
@@ -54,7 +57,10 @@ public:
     void increment_count();
     void decrement_count();
     PlacementSlot *get_slot(s32 index);
-    s32 is_first_slot_placed();
+
+    s32 is_first_slot_placed() {
+        return slots[0].is_placed();
+    }
 };
 
 // The queue the telepipe uses: each slot gets the position its search found.
@@ -132,8 +138,6 @@ struct InventorySortEntry {
     TItem *val;
     InventorySortEntry();
     void set_key(TItem *item);
-    // Non-const source: the original reloads other.val after storing key.
-    InventorySortEntry &operator=(InventorySortEntry &other);
 };
 
 // The 8-byte list TPlyItem::sort_items allocates with new and frees with
@@ -146,5 +150,23 @@ struct InventorySortBuffer {
     // Bubble-sorts records by key.
     void sort_by_key();
 };
+
+inline s32 is_count_positive(s32 *count) {
+    return *count > 0;
+}
+
+inline TItemData *TPlyInventoryItem::get_data() {
+    return &m_data;
+}
+
+inline void PendingItemDrop::set_source_id(s32 id) {
+    source_id = id;
+}
+
+inline PendingItemDrop::PendingItemDrop() {}
+
+inline PlacementSlot::PlacementSlot() {
+    state = 0;
+}
 
 #endif

@@ -38,4 +38,20 @@ struct PlayerPadBinding {
 
 LAYOUT_ASSERT(PlayerPadBindingSize, sizeof(PlayerPadBinding) == 0x60);
 
+inline void PlayerPadBinding::set_controller(ControllerInputContext *context) {
+    controller = context;
+}
+
+inline ControllerInputContext *PlayerPadBinding::get_controller() {
+    return controller;
+}
+
+inline void PlayerPadBinding::disable_buttons(u32 mask) {
+    enabled_buttons &= ~mask;
+}
+
+inline void PlayerPadBinding::enable_buttons(u32 mask) {
+    enabled_buttons |= mask;
+}
+
 #endif

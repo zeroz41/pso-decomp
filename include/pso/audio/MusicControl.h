@@ -81,6 +81,13 @@ enum music_sequencer_state {
     MUSIC_SEQUENCER_TRANSITION,
 };
 
+// The two music slots' state (cue, progress, sample count, fade volume, file name).
+extern s32 music_slot_cues[];
+extern s32 music_slot_progress[];
+extern s32 music_slot_sample_counts[];
+extern f32 music_fade_volumes[];
+extern char music_slot_entries[][32];
+
 u8 *get_current_slot_entry();
 void set_and_notify_default();
 void send_neg30();
@@ -100,5 +107,10 @@ void set_dark_falz_music_request(s32 request);
 void set_music_streams_volume(s32 total);
 void stop_cue_stream(void);
 void update_music_sequencer(void);
+
+void stop_all_audio_streams();
+
+extern const char *bgm_stream_files[];
+extern TLoadCtrlProgram *music_programs[];
 
 #endif

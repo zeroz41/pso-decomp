@@ -13,6 +13,7 @@
 #include <ginja/ProjectedStripDraw.h>
 #include "pso/object/base/TObjBase.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/scene/TScene.h"
 
 void TOBase::run_task_stub() {}
 

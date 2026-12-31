@@ -37,9 +37,6 @@ TObjLightSceneLightState scene_light_state;
 PointLight *light_slots[3];
 ActorLight actor_light_table[32];
 ActorLight light_table[8];
-extern "C" {
-__declspec(section ".data") u32 TObjLight__data_80506A5C;
-}
 const char light_entry_file_name[] = "lightentry.bin";
 
 void LightEntry::bswap_data() {
@@ -103,7 +100,7 @@ void register_actor_light(s32 id, TObjLight *light) {
     if (actor_light_count < ARRAY_COUNT(actor_light_table)) {
         actor_light_table[actor_light_count].id = id;
         VecCopy(&actor_light_table[actor_light_count].direction, &light->actor_direction);
-        copy_argb(&actor_light_table[actor_light_count].color, &light->actor_color);
+        actor_light_table[actor_light_count].color = light->actor_color;
         actor_light_count += 1;
     }
 }
@@ -118,7 +115,7 @@ void publish_light_direction_color(u32 id, const Vec *dir, NJS_ARGB *color) {
             if (id == e->id) {
                 light_table[i].id = id;
                 VecCopy(&e->direction, dir);
-                copy_argb(&e->color, color);
+                e->color = *color;
                 add = 0;
                 light_table[i].flags |= 2;
                 break;
@@ -130,7 +127,7 @@ void publish_light_direction_color(u32 id, const Vec *dir, NJS_ARGB *color) {
         if (add) {
             light_table[light_count].id = id;
             VecCopy(&light_table[light_count].direction, dir);
-            copy_argb(&light_table[light_count].color, color);
+            light_table[light_count].color = *color;
             light_table[light_count].flags |= 2;
             light_count++;
         }
@@ -173,11 +170,11 @@ void TObjLight::find_light_params(Vec *dir, NJS_ARGB *color, u32 id) {
         ActorLight *e = &actor_light_table[i];
         if (id == e->id) {
             VecCopy(dir, &e->direction);
-            copy_argb(color, &e->color);
+            *color = e->color;
             return;
         }
     }
-    copy_argb(color, &scene_light_state.color);
+    *color = scene_light_state.color;
     VecCopy(dir, &scene_light_state.view_direction);
 }
 
@@ -521,8 +518,8 @@ PointLight::PointLight(s32 index) {
     light_id = light_type_id_table[index];
     position.x = position.y = position.z = 0.0f;
     apply_position();
-    range[0] = 5.0f;
-    range[1] = 30.0f;
+    range.inner = 5.0f;
+    range.outer = 30.0f;
     apply_range();
     color[0] = 1.0f;
     color[1] = 1.0f;
@@ -540,13 +537,8 @@ void PointLight::apply_position() {}
 
 void PointLight::apply_range() {}
 
-void copy_light_range(f32 *dst, f32 *src) {
-    dst[0] = src[0];
-    dst[1] = src[1];
-}
-
-void PointLight::set_range(f32 *range) {
-    copy_light_range(this->range, range);
+void PointLight::set_range(PointLightRange *range) {
+    this->range = *range;
 }
 
 void PointLight::enable() {}

@@ -4,7 +4,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/ui/charcreate/TChCrTagOccupation.h"
 #include "pso/ui/charcreate/TChCrCharSelect.h"
-#include "pso/math/TMath.h"
+#include "pso/system/NinjaTypes.h"
 #include "fused.h"
 
 const char *chcr_tag_occupation_class_name = "TChCrTagOccupation";
@@ -55,8 +55,8 @@ void TChCrTagOccupation::draw_occupation() {
     f32 s;
     f32 depth;
     s32 id = m_index + 0x39;
-    vec2f pos = { 33.0f, 100.0f };
-    vec2f scale = { 1.0f, 1.0f };
+    NJS_POINT2 pos = { 33.0f, 100.0f };
+    NJS_POINT2 scale = { 1.0f, 1.0f };
     if (m_fade > m_slide_start) {
         t = (m_fade - m_slide_start) / (m_slide_end - m_slide_start);
     } else {

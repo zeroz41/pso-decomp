@@ -3,7 +3,7 @@
 #include "types.h"
 #include "pso/render/render_util.h"
 #include <stddef.h>
-#include "pso/math/TMath.h"
+#include "pso/system/NinjaTypes.h"
 #include "pso/ui/charcreate/TObjCMMainMenu.h"
 #include "pso/ui/UISprite.h"
 #include "pso/ui/charcreate/TChCrEffWall.h"
@@ -41,7 +41,7 @@ void TChCrEffTag::run_task() {
     }
     current_heading = heading;
     if (current_heading >= 0) {
-        targetWidth = 15.0f + (f32)TObjCMMainMenu::get_creation_sprite_id(heading_sprite_ids[current_heading]);
+        targetWidth = 15.0f + (f32)get_creation_sprite_id(heading_sprite_ids[current_heading]);
     }
     target = targetWidth;
     if (width + 12.933333f < target) {
@@ -62,7 +62,7 @@ void TChCrEffTag::run_task() {
 }
 
 void TChCrEffTag::refresh_label() {
-    vec2f pos;
+    NJS_POINT2 pos;
     s32 heading;
     if (label != NULL) {
         label->start_fade_out();
@@ -85,20 +85,20 @@ void TChCrEffTag::render() {
 }
 
 void TChCrEffTag::draw_chcr_tag_frame() {
-    vec2f position;
-    vec2f scale;
+    NJS_POINT2 position;
+    NJS_POINT2 scale;
     position.y = 37.0f;
     position.x = 0.0f;
     scale.x = width / 32.0f;
     scale.y = 1.0f;
     draw_ui_sprite_opaque(52, &position, &scale, -3.0625f);
     position.x = width;
-    TChCrEffWall::draw_default_sprite(53, &position, -3.0625f);
+    draw_default_sprite(53, &position, -3.0625f);
 }
 
 void TChCrEffTag::draw_chcr_tag_heading_frame() {
-    vec2f pos;
+    NJS_POINT2 pos;
     pos.x = 62.0f;
     pos.y = 67.0f;
-    TChCrEffWall::draw_default_sprite(54, &pos, -2.75f);
+    draw_default_sprite(54, &pos, -2.75f);
 }

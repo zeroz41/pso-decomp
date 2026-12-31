@@ -34,7 +34,7 @@ public:
     virtual void render();
     void set_anim_state(s32 new_state);
     void reset_to_idle();
-    void start_anim_rect(PlyPltAnimVec2 *pos);
+    void start_anim_rect(NJS_POINT2 *pos);
     static TAdPlyPltAnimGC *get_or_create(TObject *parent, s32 index);
 };
 

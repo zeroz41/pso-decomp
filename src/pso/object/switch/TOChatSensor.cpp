@@ -5,6 +5,8 @@
 
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 #include "ArrayCount.h"
+#include "pso/system/scene/TScene.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
 
 const char *chat_sensor_name = "TOChatSensor";
 
@@ -59,12 +61,12 @@ TOChatSensorCapture *chat_sensor_capture_instance;
 enum chat_sensor_message_size { CHAT_SENSOR_MESSAGE_SIZE = 256 };
 
 void G_SetSwitchFlagFromTimer_6x93::init() {
-    header.subcommand = SUBCMD_6x93_SET_SWITCH_FLAG_FROM_TIMER;
-    header.size = 3;
+    subcommand = SUBCMD_6x93_SET_SWITCH_FLAG_FROM_TIMER;
+    size = 3;
 }
 
 void G_SetSwitchFlagFromTimer_6x93::bswap() {
-    ((G_ClientIDHeader *)&header)->bswap();
+    bswap_header();
     bswap_16((u16 *)&switch_flag_floor);
     bswap_16(&switch_flag_num);
 }
@@ -80,7 +82,7 @@ void load_chat_sensor(void) {
 
 void TOChatSensor::destroy_global() {
     if (chat_sensor_table != NULL) {
-        TLobby::free_nodes_with_id(chat_sensor_table);
+        free_resource_files_with_root(chat_sensor_table);
         chat_sensor_table = NULL;
     }
 }

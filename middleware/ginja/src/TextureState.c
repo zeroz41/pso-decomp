@@ -63,8 +63,6 @@ s32 copy_texture_pixels(GinjaTextureHeader *header, const void *src) {
     return 0;
 }
 
-#pragma push
-#pragma use_lmw_stmw off
 s32 reference_loaded_texture(u32 id, u32 tlut_name, s32 format, s32 *slot_out) {
     GinjaTextureState *texture;
     s32 index;
@@ -104,7 +102,6 @@ s32 reference_loaded_texture(u32 id, u32 tlut_name, s32 format, s32 *slot_out) {
     texture_states[index].surface->ref_count++;
     return 1;
 }
-#pragma pop
 
 s32 create_texture_state(u32 id, u32 tlut_name, GvrTextureDesc *desc) {
     GinjaTextureState *texture;
@@ -154,8 +151,6 @@ void release_texture_slot(s32 slot) {
     release_texture_state(&texture_states[slot]);
 }
 
-#pragma push
-#pragma use_lmw_stmw off
 s32 bind_texlist_texture(NJS_TEXLIST *list, s32 index, u32 id, u32 tlut_name, GvrTextureDesc *desc, s32 *slot) {
     switch (reference_loaded_texture(id, tlut_name, desc->format, slot)) {
     case -1:
@@ -173,7 +168,6 @@ s32 bind_texlist_texture(NJS_TEXLIST *list, s32 index, u32 id, u32 tlut_name, Gv
     }
     return 0;
 }
-#pragma pop
 
 void notify_texture_state_ready(GinjaTextureState *state) {
 

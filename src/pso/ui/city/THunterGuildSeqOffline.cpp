@@ -39,13 +39,6 @@ THunterGuildSeqOffline *THunterGuildSeqOffline::active_instance;
 
 const char *hunter_guild_seq_offline_class_name = "THunterGuildSeqOffline";
 
-s32 get_online_client_state(void) {
-    if (hunter_guild_seq_online_client_instance != NULL) {
-        return hunter_guild_seq_online_client_instance->state;
-    }
-    return -1;
-}
-
 void THunterGuildSeqOffline::reset_quest_result_callbacks() {
     s32 i;
     for (i = 0; i < ARRAY_COUNT(quest_result_callbacks); i++)
@@ -111,7 +104,7 @@ THunterGuildSeqOffline::~THunterGuildSeqOffline() {
 void THunterGuildSeqOffline::update_state() {
     switch (state) {
     case HUNTER_GUILD_OFFLINE_RESTORE_PLAYER_STATE:
-        restore_player_state();
+        hold_player_for_service();
         break;
     case HUNTER_GUILD_OFFLINE_OPEN_GREETING:
         open_greeting();
@@ -145,8 +138,8 @@ void THunterGuildSeqOffline::update_state() {
     }
 }
 
-void THunterGuildSeqOffline::restore_player_state() {
-    TShopSequence::restore_player_state();
+void THunterGuildSeqOffline::hold_player_for_service() {
+    TShopSequence::hold_player_for_service();
     impose_other_players_hold(this);
     THunterGuildWarning::create_instance(HUNTER_GUILD_WARNING_LEADER_SELECTING);
     set_state(HUNTER_GUILD_OFFLINE_OPEN_GREETING);
@@ -353,7 +346,7 @@ void THunterGuildSeqOffline::on_quest_accepted(TShopWindowBase *) {
 }
 
 void THunterGuildSeqOffline::end_offline_quest(TObject *) {
-    TLobby::clear_quest_active_flag();
+    clear_quest_active_flag();
     quest_source = QUEST_SOURCE_NONE;
     request_area_reload();
 }

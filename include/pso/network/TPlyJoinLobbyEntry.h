@@ -41,40 +41,4 @@ void send_6x6F_quest_flags(s32 client_id);
 
 extern char lobby_ship_name[40];
 
-// Lobby log lines, window titles and messages; defined at the end of TLobby.cpp,
-// after the code that uses them.
-extern const char lobby_debug_udp_open_format[];
-extern const char lobby_debug_make_player_format[];
-extern const char lobby_debug_burst_player_format[];
-extern const char lobby_debug_duplicate_player_format[];
-extern const char lobby_debug_create_player_format[];
-extern const char lobby_debug_rcv_set_flag_format[];
-extern const char lobby_debug_rcv_item_condition_format[];
-extern const char lobby_debug_rcv_object_condition_format[];
-extern const char lobby_debug_rcv_enemy_condition_format[];
-extern const char lobby_window_title_download[];
-extern const char lobby_debug_player_exit_format[];
-extern const char lobby_debug_burst_overwrite_format[];
-extern const char lobby_debug_delete_player_format[];
-extern const char lobby_debug_udp_close_ip_format[];
-extern const char lobby_debug_udp_close_player_format[];
-extern const char lobby_debug_my_player_format[];
-extern const char lobby_list_savedata_format[];
-extern const char lobby_list_duplicate_my_player_format[];
-extern const char lobby_list_block_range_format[];
-extern const char lobby_debug_lobby_start_format[];
-extern const char lobby_debug_game_start_format[];
-extern const char lobby_msg_information_counter[];
-extern const char lobby_window_title_information[];
-extern const char lobby_window_title_ship_select[];
-extern const char lobby_window_title_block_select[];
-extern const char lobby_list_header_block[];
-extern const char lobby_msg_login_success[];
-extern const char lobby_msg_registed[];
-extern const char lobby_msg_name_taken[];
-extern const char lobby_msg_regist_check_ok[];
-extern const char lobby_window_title_block_jump[];
-extern const char lobby_window_title_ship_jump[];
-extern const char lobby_window_title_taisen_team[];
-
 #endif

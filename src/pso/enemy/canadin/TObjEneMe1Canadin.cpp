@@ -36,7 +36,7 @@
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/boss/volopt/TBoss3Volopt.h"
 #include "pso/boss/goldragon/TBoss8Dragon.h"
-#include "pso/boss/derolle/TObjBoss2Tunnel_Snapshot.h"
+#include "pso/system/GameUtil.h"
 
 #include "pso/enemy/gee/TObjEneMe1Gee.h"
 #include "pso/enemy/sinowzoa/TObjEneMe3SinowZoa.h"
@@ -68,6 +68,32 @@
 #include "fused.h"
 #include "pso/enemy/EnemyStateEvent.h"
 #include "pso/enemy/EnemyRtIndex.h"
+
+// The battle-param row ids of the three kinds, which load_resources reads through get_battle_*_params.
+
+static const u32 canadin_stats_param_ids[3] = {
+    7,
+    8,
+    9,
+};
+
+static const u32 canadin_attack_param_ids[3] = {
+    7,
+    8,
+    9,
+};
+
+static const u32 canadin_resistance_param_ids[3] = {
+    7,
+    8,
+    9,
+};
+
+static const u32 canadin_movement_param_ids[3] = {
+    7,
+    8,
+    9,
+};
 
 extern "C" {
 // inferred: the BML resource load_resources reads through bm_ene_me1_mb_resource_descriptor
@@ -270,7 +296,7 @@ void TObjEneMe1Canadin::setup_enemy() {
     work_point.z = 0.0f;
     eff_line = 0;
     particle_emitter = 0;
-    copy_argb(&core_color, (NJS_ARGB *)&me1_canadin_map_core_default_vec4);
+    core_color = me1_canadin_map_core_default_vec4;
     core_color.a = 0.0f;
     fade_mode = FADE_NONE;
     core_color_packed = 0;
@@ -589,7 +615,7 @@ void TObjEneMe1Canadin::update_fade_sequence() {
                 break;
             case 'c':
                 this->fade_mode = FADE_NONE;
-                copy_argb(&this->core_color, (NJS_ARGB *)&canadin_formation_reset_vec4);
+                this->core_color = canadin_formation_reset_vec4;
                 break;
             case 'a':
                 this->core_color.a = 1.0f;
@@ -610,7 +636,7 @@ void TObjEneMe1Canadin::start_fade_sequence(s32 sequence) {
 }
 
 void TObjEneMe1Canadin::set_core_color(const NJS_ARGB *color) {
-    copy_argb(&core_color, (NJS_ARGB *)color);
+    core_color = *(NJS_ARGB *)color;
     pack_color_rgba();
 }
 
@@ -685,7 +711,7 @@ void TObjEneMe1Canadin::order_attack() {
     status_flags |= 0x4;
 }
 
-void TObjEneMe1Canadin::set_flag3c8_bit8() {
+void TObjEneMe1Canadin::report_wave_returned() {
     status_flags |= 0x8;
 }
 
@@ -693,11 +719,11 @@ void TObjEneMe1Canadin::release_from_formation() {
     status_flags |= 0x100000 | 4;
 }
 
-void TObjEneMe1Canadin::set_flag3c8_bit20() {
+void TObjEneMe1Canadin::order_self_destruct() {
     status_flags |= 0x20;
 }
 
-void TObjEneMe1Canadin::set_flag3c8_bit40() {
+void TObjEneMe1Canadin::order_vanish() {
     status_flags |= 0x40;
 }
 
@@ -1449,7 +1475,7 @@ void TObjEneMe1Canadin::state_regroup(s32 msg) {
         actorFlags |= 0x01000000;
         if (kind == 1) {
             leader = (TObjEneMe1Canadin *)find_entity_by_id(leader_id);
-            leader->set_flag3c8_bit8();
+            leader->report_wave_returned();
         }
         attack_count = 0;
         return;
@@ -1803,7 +1829,7 @@ void TObjEneMe1Canadin::render() {
         rotate_matrix_y(0, rotation.y);
         draw_now = 1;
         if ((mode == STATE_APPEAR) || (mode == STATE_VANISH)) {
-            fade.set_flags_and_apply_damage_color();
+            fade.begin_fade_render();
             if (defer_render() != 0) {
                 draw_now = 0;
             }
@@ -1833,7 +1859,7 @@ void TObjEneMe1Canadin::render() {
             }
         }
         if ((mode == STATE_APPEAR) || (mode == STATE_VANISH)) {
-            fade.clear_flag_and_notify();
+            fade.end_fade_render();
         }
         pop_matrix();
         end_effect_render();
@@ -1855,8 +1881,6 @@ void TObjEneMe1Canadin::run_demo_task() {
         this->apply_parameters();
     }
 }
-
-#pragma pool_data off
 
 void TObjEneMe1Canadin::render_demo() {
     if ((get_target_info() != 0) && (kind == 0)) {
@@ -1881,8 +1905,6 @@ void TObjEneMe1Canadin::render_demo() {
         end_effect_render();
     }
 }
-
-#pragma pool_data reset
 
 TObjEnemy *TObjEneMe1CanadinLeader::create(EnemyPlacement *set_data) {
     return new TObjEneMe1CanadinLeader(tl_04, set_data);
@@ -1983,7 +2005,7 @@ s32 TObjEneMe1CanadinLeader::check_retreat_trigger() {
         status_flags &= ~0x40;
         transition_enemy_state(STATE_VANISH);
         for (i = 0; i < member_count; i++) {
-            members[i]->set_flag3c8_bit40();
+            members[i]->order_vanish();
         }
         return 1;
     }
@@ -2005,7 +2027,7 @@ void TObjEneMe1CanadinLeader::remove_member(TObjEneMe1Canadin *member) {
         s32 k = ceil_to_float((f32)member_total / (f32)kind_params->group_size);
         if (member_count <= member_total - k) {
             leader = (TObjEneMe1Canadin *)find_entity_by_id(leader_id);
-            leader->set_flag3c8_bit8();
+            leader->report_wave_returned();
         }
     }
     if (!(status_flags & 0x100000) && member_count <= member_total / 2) {
@@ -2056,7 +2078,7 @@ void TObjEneMe1CanadinLeader::update_formation_state() {
         if (this->fade_mode == FADE_NONE) {
             this->formation_state = FORMATION_STATE_FIRST_WAVE_OUT;
             this->status_flags &= ~8;
-            copy_argb(&this->core_color, (NJS_ARGB *)&canadin_formation_reset_vec4);
+            this->core_color = canadin_formation_reset_vec4;
             for (i = 0; i < this->member_count; i++) {
                 if (this->members[i]->has_status_flag(0x200)) {
                     this->members[i]->order_attack();
@@ -2076,7 +2098,7 @@ void TObjEneMe1CanadinLeader::update_formation_state() {
         break;
     case FORMATION_STATE_ORDER_SECOND_WAVE:
         if (this->fade_mode == FADE_NONE) {
-            copy_argb(&this->core_color, (NJS_ARGB *)&canadin_formation_reset_vec4);
+            this->core_color = canadin_formation_reset_vec4;
             this->formation_state = FORMATION_STATE_SECOND_WAVE_OUT;
             for (i = 0; i < this->member_count; i++) {
                 if (this->members[i]->has_status_flag(0x100)) {
@@ -2095,7 +2117,7 @@ void TObjEneMe1CanadinLeader::update_formation_state() {
     case FORMATION_STATE_RELEASE:
         if (this->fade_mode == FADE_NONE) {
             this->formation_state = FORMATION_STATE_RELEASED;
-            copy_argb(&this->core_color, (NJS_ARGB *)&canadin_formation_reset_vec4);
+            this->core_color = canadin_formation_reset_vec4;
             for (j = 0; j < this->member_count; j++) {
                 this->members[j]->release_from_formation();
             }
@@ -2205,7 +2227,7 @@ void TObjEneMe1CanadinLeader::state_dead(s32 mode) {
     case ENEMY_STATE_ENTER:
         create_breakup_mdl(canadin_leader_breakup_model, NULL, texlist, &body_center, rotation.y);
         for (i = 0; i < member_count; i++) {
-            members[i]->set_flag3c8_bit20();
+            members[i]->order_self_destruct();
         }
         status_flags |= 0x400000;
         play_sound_effect(0x4003B71D, &body_center, 0, 0);

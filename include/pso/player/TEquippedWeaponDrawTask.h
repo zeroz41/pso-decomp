@@ -4,6 +4,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/system/NinjaTypes.h"
 #include <stddef.h>
+#include "ArrayCount.h"
 
 // Draws the equipped weapons TItemWeapon::render_equipped queues (WEAPON_FLAG_DEFERRED_DRAW) in two
 // draw-list passes, and scrolls the texture of drop model 5 each frame.
@@ -49,5 +50,26 @@ struct EquippedItemDrawQueue {
 LAYOUT_ASSERT(EquippedDrawIdsOffset, offsetof(EquippedItemDrawQueue, item_ids) == 0x30);
 LAYOUT_ASSERT(EquippedDrawCountOffset, offsetof(EquippedItemDrawQueue, count) == 0xB0);
 LAYOUT_ASSERT(EquippedDrawQueueSize, sizeof(EquippedItemDrawQueue) == 0xB4);
+
+inline void EquippedItemDrawQueue::push(s32 id) {
+    s32 n = count;
+    if (n < ARRAY_COUNT(item_ids)) {
+        item_ids[n] = (u32)id;
+        count += 1;
+    }
+}
+
+inline void EquippedItemDrawQueue::reset() {
+    u32 *p = item_ids;
+    int i;
+    for (i = 0; i < ARRAY_COUNT(item_ids); i++) {
+        *p++ = -1;
+    }
+    count = 0;
+}
+
+inline EquippedItemDrawQueue::EquippedItemDrawQueue() {
+    reset();
+}
 
 #endif

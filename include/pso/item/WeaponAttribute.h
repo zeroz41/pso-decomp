@@ -18,8 +18,6 @@ enum weapon_attribute_area {
 struct WeaponAttribute {
     u8 area;
     s8 percent;
-
-    void copy(WeaponAttribute *src);
 };
 
 #endif

@@ -11,8 +11,6 @@ struct TDLGraphSample {
     f32 progress;
 };
 
-void copy_graph_sample(TDLGraphSample *dst, TDLGraphSample *src);
-
 // TDLGraph::m_flags (set_graph_param): what the graph draws besides the bar.
 enum dl_graph_flag {
     DL_GRAPH_SHOW_TIME_LEFT = 1, // draw_countdown_timer

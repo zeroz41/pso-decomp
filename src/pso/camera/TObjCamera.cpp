@@ -23,9 +23,10 @@
 #include "pso/enemy/dd/TObjEneDD.h"
 #include "pso/player/PlayerSlots.h"
 #include "ArrayCount.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
-__declspec(section ".data") const char *fe_obj_cam_model_names[2] = { "fe_obj_cam840_841.gj", NULL };
-__declspec(section ".data") const char *fe_obj_cam_motion_names[2] = { "fe_obj_cam840_841.njm", NULL };
+const char *fe_obj_cam_model_names[2] = { "fe_obj_cam840_841.gj", NULL };
+const char *fe_obj_cam_motion_names[2] = { "fe_obj_cam840_841.njm", NULL };
 BmlResourceDescriptor fe_obj_cam_resource_descriptor = { "fe_obj_cam.bml", fe_obj_cam_model_names,
                                                          fe_obj_cam_motion_names, 1, 1 };
 
@@ -42,7 +43,7 @@ const CameraSoundEvent camera_sound_events[8] = {
 
 const char *obj_camera_class_name = "TObjCamera";
 
-const StarLightParameters camera_lamp_params = { 2.5f, 15.0f, { { 0x00, 0xFF, 0x00, 0x00 } }, 0, 10.0f };
+const StarLightParameters camera_lamp_params = { 2.5f, 15.0f, 0x00, 0xFF, 0x00, 0x00, 0, 10.0f };
 
 Vec camera_lamp_positions[8];
 BmlResource *TObjCamera::model_resource;

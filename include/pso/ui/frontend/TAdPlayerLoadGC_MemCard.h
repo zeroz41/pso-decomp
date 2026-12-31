@@ -41,11 +41,6 @@ s32 card_blocks_for_size(s32, s32, u32 size);
 
 extern void *banner_buffers[6];
 
-// The banner and icon image files of the save, copied whole by load_banner_files.
-struct CardBannerFileNames {
-    const char *p[6];
-};
-
 struct DateStamp;
 
 u8 calc_day_in_cycle(DateStamp *date);
@@ -56,11 +51,10 @@ void lobby_frame_stub(void);
 void reset_system(void);
 void system_reset(void);
 
-// Draw a Ginja model posed by a blend of two motions.
-void draw_ginja_motion_link(NJS_OBJECT *model, NJS_MOTION_LINK *link, f32 frame);
-
 struct MonthStartDays {
     s32 v[12];
 };
+
+extern u8 *memcard_work_areas[];
 
 #endif

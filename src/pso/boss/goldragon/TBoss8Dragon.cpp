@@ -53,7 +53,7 @@
 #include "pso/boss/darkfalz/TBoss4Type2.h"
 #include "pso/boss/goldragon/TBoss8DragonEffTail.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
-#include "pso/boss/derolle/TObjBoss2Tunnel_Snapshot.h"
+#include "pso/system/GameUtil.h"
 #include "pso/enemy/shinowa/TObjEneMe3ShinowaReal.h"
 #include "pso/enemy/panarms/TObjEnePanarms.h"
 #include "pso/enemy/berura/TObjEneRe7Berura.h"
@@ -100,6 +100,9 @@
 #include "pso/enemy/EnemyRtIndex.h"
 #include "pso/object/base/AttackKind.h"
 #include "pso/object/base/ActorStatusFlags.h"
+#include "pso/system/scene/OfflineGameScene.h"
+#include "pso/system/scene/TScene.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
 
 extern u16 boss8_dragon_control_client_id;
 AttackParams *boss8_dragon_part_attack_params[5];
@@ -338,12 +341,12 @@ u16 boss8_dragon_control_client_id;
 // (from _802F4380)
 // (from _802F4480)
 void G_GolDragonBossActions_6xA8::init() {
-    header.subcommand = SUBCMD_6xA8_GOL_DRAGON_BOSS_ACTIONS;
-    header.size = sizeof(*this) / 4;
+    subcommand = SUBCMD_6xA8_GOL_DRAGON_BOSS_ACTIONS;
+    size = sizeof(*this) / 4;
 }
 
 void G_GolDragonBossActions_6xA8::bswap() {
-    header.bswap();
+    bswap_header();
     bswap_16((u16 *)&what);
     bswap_16((u16 *)&action_index);
     bswap_32(&target_id);
@@ -373,7 +376,7 @@ void TBoss8Dragon::apply_poison_status() {}
 NJS_OBJECT *TBoss8Dragon::clone_node_tree(NJS_OBJECT *src, NJS_OBJECT *dst, NJS_CNK_MODEL *model) {
     NJS_OBJECT *cur = dst;
     dst = dst + 1;
-    copy_model_node(cur, src);
+    *cur = *src;
     cur->model = model;
     if (src->child != NULL) {
         cur->child = dst;
@@ -832,7 +835,7 @@ void TBoss8Dragon::run_hit_reaction() {}
 
 void TBoss8Dragon::run_miss_reaction() {}
 
-void TBoss8Dragon::set_state_22() {
+void TBoss8Dragon::request_fade_mode() {
     if (this->mode != MODE_FADE) {
         send_action_packet(MODE_FADE);
     }
@@ -885,7 +888,7 @@ void TBoss8Dragon::update_body_colliders() {
 }
 
 s32 TBoss8Dragon::update_long_range_target_acquisition() {
-    return TObjEneDD_ST::update_target_acquisition(1000.0f);
+    return update_target_acquisition(1000.0f);
 }
 
 void TBoss8Dragon::calc_target_vector() {
@@ -1051,7 +1054,7 @@ s32 TBoss8Dragon::select_target_in_front() {
     s32 i;
 
     n = 0;
-    count = TLobby::get_registered_player_count();
+    count = get_registered_player_count();
     if (count > 4) {
         count = 4;
     }
@@ -1210,7 +1213,7 @@ void handle_6xA8_gol_dragon_boss_actions(game_subcommand *subcommand) {
     G_GolDragonBossActions_6xA8 *cmd = static_cast<G_GolDragonBossActions_6xA8 *>(subcommand);
     TBoss8Dragon *boss;
     cmd->bswap();
-    boss = (TBoss8Dragon *)get_enemy_entity(cmd->header.client_id);
+    boss = (TBoss8Dragon *)get_enemy_entity(cmd->entity_id);
     if (boss != NULL) {
         boss->apply_6xA8_action(cmd);
     }
@@ -1234,7 +1237,7 @@ void TBoss8Dragon::send_6xA8_action() {
     G_GolDragonBossActions_6xA8 cmd;
     f32 t;
     cmd.init();
-    cmd.header.client_id = this->entity_id;
+    cmd.entity_id = this->entity_id;
     cmd.what = this->mode;
     cmd.action_index = this->sequenceCursor;
     cmd.target_id = this->target_id;
@@ -1250,7 +1253,7 @@ void TBoss8Dragon::send_action_packet(int action) {
     f32 t;
     this->dispatch_action(action, ENEMY_STATE_SEND_REQUEST);
     cmd.init();
-    cmd.header.client_id = this->entity_id;
+    cmd.entity_id = this->entity_id;
     cmd.what = action;
     cmd.action_index = this->sequenceCursor;
     cmd.target_id = this->target_id;
@@ -1289,9 +1292,6 @@ void TBoss8Dragon::set_destination_to_position() {
     this->destinationX = this->position.x;
     this->destinationZ = this->position.z;
 }
-
-#pragma push
-#pragma pool_data off
 
 void TBoss8Dragon::pick_next_action() {
     s32 index;
@@ -1332,8 +1332,6 @@ void TBoss8Dragon::pick_next_action() {
     } while (restart != 0);
     this->send_action_packet(action);
 }
-
-#pragma pop
 
 void TBoss8Dragon::remap_sequence_after_recovery() {
     if (this->player_controlled != 0) {
@@ -1404,7 +1402,7 @@ void TBoss8Dragon::apply_foot_attack_pair_1() {
 
 void TBoss8Dragon::apply_landing_attack() {
     DragonAttackParams stack;
-    copy_dragon_attack_params(&stack, &boss8_dragon_attack_sphere_params);
+    stack = boss8_dragon_attack_sphere_params;
     stack.radius = boss8_dragon_battle_movement_params[0]->values[3];
     reload_stats_for_phase();
     this->get_state_flags(&stack);
@@ -1479,7 +1477,7 @@ void TBoss8Dragon::sweep_death_body_attack() {
     s32 i;
     reset_hp(NULL, boss8_dragon_part_attack_params[4], NULL);
     clear_pointer_buffer(this->attack_history);
-    copy_dragon_attack_params(&e, &boss8_dragon_head_fall_attack_params);
+    e = boss8_dragon_head_fall_attack_params;
     VecCopy(&v, &this->node_positions[12]);
     e.radius = 15.0f;
     emit_effect(&v, &e, this->attack_history);
@@ -1599,7 +1597,7 @@ void TBoss8Dragon::select_freeze_target() {
     }
     TObjPlayer *player = get_player_by_client_id(client_id);
     if (player != NULL) {
-        player->start_freeze();
+        player->try_begin_service_hold();
     }
     this->target_client_id = client_id;
 }
@@ -1608,7 +1606,7 @@ void TBoss8Dragon::freeze_player_at_self() {
     TObjPlayer *player = get_player_by_client_id(this->target_client_id);
     if (player != NULL) {
         if (player->get_floor() == get_current_floor()) {
-            player->start_freeze();
+            player->try_begin_service_hold();
             player->protection.set_frames(20);
             player->actorFlags &= ~(ACTOR_STATUS_FREEZE | ACTOR_FLAG_TARGET_NEAR);
             VecCopy(&player->position, &this->position);
@@ -1625,7 +1623,7 @@ void TBoss8Dragon::release_grabbed_player() {
     u16 client_id;
     TObjPlayer *player = get_player_by_client_id(this->target_client_id);
     if (player != NULL) {
-        player->end_camera_pan();
+        player->try_end_service_hold();
         player->actorFlags = player->actorFlags & ~ACTOR_FLAG_HIDDEN;
         player->protection.reset();
         player->position.y = 0.0f;
@@ -1881,7 +1879,7 @@ void TBoss8Dragon::update_walking_state(s32 event) {
         this->flags &= ~0x36;
         this->stateStep = 0;
         speed_param = boss8_dragon_battle_movement_params[0]->values[4];
-        this->fallVelocity = (f32)(5.0f + TObjBoss2Tunnel::calc_scaled_value((s32)(320.0f * speed_param), speed_param));
+        this->fallVelocity = (f32)(5.0f + calc_scaled_value((s32)(320.0f * speed_param), speed_param));
         return;
     case ENEMY_STATE_DEBUG_DECIDE:
     case ENEMY_STATE_PLAYER_DECIDE:
@@ -3438,9 +3436,6 @@ void TBoss8Dragon::handle_leap_state(s32 event) {
     }
 }
 
-#pragma push
-#pragma pool_data off
-
 void TBoss8Dragon::update_death_state(s32 event) {
     CameraPlayback cam;
     Angle3 r;
@@ -3567,8 +3562,6 @@ void TBoss8Dragon::update_death_state(s32 event) {
         break;
     }
 }
-
-#pragma pop
 
 void TBoss8Dragon::update_fade_state(s32 event) {
     f32 width;
@@ -4191,7 +4184,7 @@ void TBoss8Dragon::update_vanish_walk_state(s32 event) {
         this->flags = (this->flags | 0x100);
         this->stateStep = 0;
         speed_param = boss8_dragon_battle_movement_params[0]->values[4];
-        this->fallVelocity = (f32)(5.0f + TObjBoss2Tunnel::calc_scaled_value((s32)(320.0f * speed_param), speed_param));
+        this->fallVelocity = (f32)(5.0f + calc_scaled_value((s32)(320.0f * speed_param), speed_param));
         return;
     case ENEMY_STATE_DEBUG_DECIDE:
     case ENEMY_STATE_PLAYER_DECIDE:
@@ -4259,7 +4252,7 @@ void TBoss8Dragon::update_appear_walk_state(s32 event) {
         }
         this->flags |= 0x100;
         speed_param = boss8_dragon_battle_movement_params[0]->values[4];
-        this->fallVelocity = (f32)(5.0f + TObjBoss2Tunnel::calc_scaled_value((s32)(320.0f * speed_param), speed_param));
+        this->fallVelocity = (f32)(5.0f + calc_scaled_value((s32)(320.0f * speed_param), speed_param));
         this->play_se_at_origin(0x4003A315);
         return;
     case ENEMY_STATE_DEBUG_DECIDE:
@@ -4455,8 +4448,8 @@ void TBoss8Dragon::wait_for_players(s32 event) {
         }
         break;
     case ENEMY_STATE_UPDATE:
-        if ((get_player_by_client_id(0) != 0U) || (get_player_by_client_id(1) != 0U) ||
-            (get_player_by_client_id(2) != 0U) || (get_player_by_client_id(3) != 0U)) {
+        if ((get_player_by_client_id(0) != NULL) || (get_player_by_client_id(1) != NULL) ||
+            (get_player_by_client_id(2) != NULL) || (get_player_by_client_id(3) != NULL)) {
             this->stateStep = (s32)(this->stateStep + 1);
         }
         break;
@@ -4737,7 +4730,7 @@ void TBoss8Dragon::draw_with_fade(Vec *pos, s32 view) {
         }
         fade = &this->renderFadeStates[view];
         if (fade->isFading()) {
-            fade->set_flags_and_apply_damage_color();
+            fade->begin_fade_render();
         }
         push_matrix();
         post_translate_matrix(&pos->x);
@@ -4879,9 +4872,6 @@ f32 TBoss8Dragon::receive_direct_attack(TObjBase *attacker, DirectAttackPayload 
     return TObjAction::receive_direct_attack(attacker, payload, collision, tech, flags);
 }
 
-#pragma push
-#pragma pool_data off
-
 void TBoss8Dragon::set_mode_params(s8 mode) {
     this->effect_mode = mode;
     switch (this->effect_mode) {
@@ -4899,5 +4889,3 @@ void TBoss8Dragon::set_mode_params(s8 mode) {
         return;
     }
 }
-
-#pragma pop

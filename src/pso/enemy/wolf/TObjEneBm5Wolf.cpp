@@ -1,4 +1,3 @@
-#define TOBJENEBM5WOLF_CPP
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/system/EnemyBmlResource.h"
 #include "pso/effect/particle/ParticleFactory.h"
@@ -17,7 +16,6 @@
 #include "pso/object/base/TObjAction.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/enemy/wolf/TObjEneBm5Wolf.h"
-#include "pso/enemy/wolf/TObjEneBm5WolfHelpers.h"
 #include <ginja/MatrixReflect.h>
 #include <ginja/MatrixTransforms.h>
 #include <ginja/AngleLookup.h>
@@ -34,7 +32,7 @@
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/boss/goldragon/TBoss8Dragon.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
-#include "pso/boss/derolle/TObjBoss2Tunnel_Snapshot.h"
+#include "pso/system/GameUtil.h"
 #include "pso/enemy/epsilon/TObjEneEpsilon.h"
 #include "pso/enemy/berura/TObjEneRe7Berura.h"
 #include <ginja/TextureState.h>
@@ -96,14 +94,14 @@ TObjMotionAction wolf_action_table[19] = {
 const char *bm5_wolf_class_name = "TObjEneBm5Wolf";
 
 static const NpcAnimationBinding bm5_wolf_spawn_descriptor = { NULL, wolf_action_table, 0, 1, 19 };
+}
 
-__declspec(section ".data") player_stats *wolf_stats_params[2];
-__declspec(section ".data") AttackParams *wolf_attack_params[2];
-__declspec(section ".data") ActorParamBlock *wolf_resistance_params[2];
-__declspec(section ".data") BattleMovementParams *wolf_movement_params[2];
+player_stats *wolf_stats_params[2];
+AttackParams *wolf_attack_params[2];
+ActorParamBlock *wolf_resistance_params[2];
+BattleMovementParams *wolf_movement_params[2];
 s32 bm5_wolf_render_node_index;
 s32 bm5_wolf_render_joint_y_rotation;
-}
 #include <stddef.h>
 #include "pso/boss/volopt/EnemyEffectHelpers.h"
 #include "pso/object/TDeadSpot.h"
@@ -115,8 +113,8 @@ extern "C" {
 Vec bm5_wolf_zero_vector; // zeroed by the resource loader, never read
 }
 
-__declspec(section ".data") TObjEneBm5WolfList bm5_wolf_pack_member_list;
-__declspec(section ".data") TObjEneBm5WolfList bm5_wolf_instance_list;
+TObjEneBm5WolfList bm5_wolf_pack_member_list;
+TObjEneBm5WolfList bm5_wolf_instance_list;
 
 TObjEneBm5WolfNode::TObjEneBm5WolfNode() {
     prev = NULL;
@@ -212,11 +210,6 @@ void TObjEneBm5Wolf::load_resources() {
     }
 }
 
-// A random float below range. Dead-stripped from the game: only its literal remains.
-static f32 actor_rand_float(TObjAction *actor, s32 range) {
-    return (f32)range * actor->random_ratio();
-}
-
 TObjEnemy *TObjEneBm5Wolf::create(EnemyPlacement *set_data) {
     return new TObjEneBm5Wolf(tl_04, set_data);
 }
@@ -255,9 +248,6 @@ TObjEneBm5Wolf *TObjEneBm5Wolf::find_pack_leader(s32 id) {
     return 0;
 }
 
-#pragma push
-#pragma bool off
-
 TObjEneBm5Wolf::TObjEneBm5Wolf(TObject *parent, EnemyPlacement *set_data) : TObjEneDD_ST(parent) {
     s32 n;
     m_name = bm5_wolf_class_name;
@@ -270,8 +260,8 @@ TObjEneBm5Wolf::TObjEneBm5Wolf(TObject *parent, EnemyPlacement *set_data) : TObj
     requested_action = 0;
     set_animation(requested_action);
     set_requested_action(requested_action);
-    n = is_leader;
-    reset_hp(wolf_stats_params[n != 0], wolf_attack_params[n != 0], wolf_resistance_params[n != 0]);
+    n = is_leader ? 1 : 0;
+    reset_hp(wolf_stats_params[n], wolf_attack_params[n], wolf_resistance_params[n]);
     add_native_attribute();
     movementParameters = &bm5_wolf_decision_row;
     if (is_leader != 0) {
@@ -327,8 +317,6 @@ TObjEneBm5Wolf::TObjEneBm5Wolf(TObject *parent, EnemyPlacement *set_data) : TObj
     mode = MODE_ANCHOR;
     dispatch_action(mode, ENEMY_STATE_ENTER);
 }
-
-#pragma pop
 
 TObjEneBm5Wolf::~TObjEneBm5Wolf() {
     if (attack_collider != NULL) {
@@ -613,7 +601,7 @@ f32 TObjEneBm5Wolf::calc_death_slide_speed(f32 speed) {
     return 28.0f / ((this->motion_list[this->action_table[9].motion].motion->nbFrame - 1) / speed);
 }
 
-int TObjEneBm5Wolf::get_flag_bit0() {
+int TObjEneBm5Wolf::has_odd_entity_id() {
     return this->entity_id & 0x1;
 }
 
@@ -624,7 +612,7 @@ s32 TObjEneBm5Wolf::calc_lunge_aim() {
     if (is_target_unobstructed_from(this->current_target) != 0) {
         this->enemy_copy_target_destination();
         this->update_velocity();
-        if ((get_flag_bit0()) != 0) {
+        if ((has_odd_entity_id()) != 0) {
             side_offset = 7.0f;
         } else {
             side_offset = -7.0f;
@@ -996,7 +984,7 @@ void TObjEneBm5Wolf::roaming_state(int event) {
         this->destination.z = __fmadds(radius, cos_table_lookup(angle), this->group_anchor.z);
         this->desired_speed = __fmadds(0.7f, this->random_ratio(), 0.3f);
         this->current_speed = 0.0f;
-        this->stopping_distance = 2.0f + TObjBoss2Tunnel::calc_scaled_value(512, this->desired_speed);
+        this->stopping_distance = 2.0f + calc_scaled_value(512, this->desired_speed);
         this->update_velocity();
         return;
     case ENEMY_STATE_DECIDE:
@@ -1033,7 +1021,7 @@ void TObjEneBm5Wolf::roaming_state(int event) {
                 this->state_timer = 0;
                 choose_roaming_destination();
                 this->desired_speed = this->rand_range(0.3f, 1.0f);
-                this->stopping_distance = 2.0f + TObjBoss2Tunnel::calc_scaled_value(512, this->desired_speed);
+                this->stopping_distance = 2.0f + calc_scaled_value(512, this->desired_speed);
             }
             this->play_speed = 1.1f * this->current_speed;
             walk_speed = this->current_speed;
@@ -1059,7 +1047,7 @@ void TObjEneBm5Wolf::roaming_state(int event) {
                 choose_roaming_destination();
                 this->desired_speed = this->rand_range(0.3f, 1.0f);
                 this->current_speed = 0.0f;
-                this->stopping_distance = 2.0f + TObjBoss2Tunnel::calc_scaled_value(512, this->desired_speed);
+                this->stopping_distance = 2.0f + calc_scaled_value(512, this->desired_speed);
                 this->substate = ROAMING_SUBSTATE_WALK;
                 this->requested_action = 1;
             }
@@ -1490,7 +1478,7 @@ void TObjEneBm5Wolf::returning_state(s32 event) {
         this->desired_speed = 1.6f;
         this->substate = 0;
         VecCopy(home, &this->position);
-        TObjBoss2Tunnel::calc_scaled_value(512, 1.6f);
+        calc_scaled_value(512, 1.6f);
         this->base_heading = this->rotation.y;
         if (this->enemy_has_live_target() != 0) {
             Vec a;
@@ -1572,7 +1560,7 @@ void TObjEneBm5Wolf::repositioning_state(s32 event) {
             if (this->state_timer & 1) {
                 this->target_heading = -this->target_heading;
             }
-            if (get_flag_bit0() == 0) {
+            if (has_odd_entity_id() == 0) {
                 this->target_heading = -this->target_heading;
             }
             this->target_heading += this->rotation.y;
@@ -1898,9 +1886,6 @@ void TObjEneBm5Wolf::update_state() {
     }
 }
 
-#pragma push
-#pragma pool_data off
-
 void TObjEneBm5Wolf::render_debug() {
     f32 frame;
     s32 idx;
@@ -1958,5 +1943,3 @@ void TObjEneBm5Wolf::render_debug() {
         debug_draw_line(&this->body_center, &v, 0xFFC0C0C0, 0xFF6060FF);
     }
 }
-
-#pragma pop

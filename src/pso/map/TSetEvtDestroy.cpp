@@ -10,45 +10,11 @@
 #include "pso/system/task/TObject.h"
 #include "pso/object/container/TObjContainerBase.h"
 #include "pso/npc/NpcPartnerControl.h"
+#include "pso/system/scene/TScene.h"
 
 const char *TSetEvtDestroy_name = "TSetEvtDestroy";
 
 #include "types.h"
-
-void shuffle_event_entries(EventShuffleTable *event_shuffle_table);
-
-void init_event_shuffle_table(EventShuffleTable *event_shuffle_table, s32 count) {
-    s32 off;
-    s32 i = 0;
-    event_shuffle_table->cursor = off = 0;
-    event_shuffle_table->count = count;
-    while (i < event_shuffle_table->count) {
-        *(s32 *)((u8 *)event_shuffle_table->entries + off) = i;
-        i++;
-        off += 4;
-    }
-    shuffle_event_entries(event_shuffle_table);
-    shuffle_event_entries(event_shuffle_table);
-    shuffle_event_entries(event_shuffle_table);
-    shuffle_event_entries(event_shuffle_table);
-}
-
-void shuffle_event_entries(EventShuffleTable *event_shuffle_table) {
-    EventShuffleTable *s = event_shuffle_table;
-    s32 i = 0;
-    for (; i < s->count; i++) {
-        s32 k = item_drop_rng_below(s->rngState, s->count);
-        s32 t = s->entries[i];
-        s->entries[i] = s->entries[k];
-        s->entries[k] = t;
-    }
-}
-
-s32 next_event_shuffle_entry(EventShuffleTable *s) {
-    if (s->count < s->cursor)
-        return 0;
-    return s->entries[s->cursor++];
-}
 
 FloorEventSet *get_area_event_data(s32 floor) {
     if (floor < FLOOR_COUNT) {

@@ -11,7 +11,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "ArrayCount.h"
 
-NJS_TEXLIST *particle_texture_lists[2] = { &shared_effect_texture_list, 0 };
+NJS_TEXLIST *particle_texture_lists[1] = { &shared_effect_texture_list };
 
 extern f32 particle_sprite_atlas_uv_rects[16][4];
 extern f32 particle_full_texture_uv[1][4];

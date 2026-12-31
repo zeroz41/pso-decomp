@@ -1,5 +1,5 @@
 #include "pso/ui/frontend/TAdChrMoveEffectGC.h"
-#include "pso/render/ColorCopy.h"
+#include "pso/render/RgbaColor.h"
 #include "pso/render/TriangleFan3D.h"
 #include "pso/system/vector.h"
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
@@ -104,25 +104,25 @@ void TBoss6Zanzo::draw_trail() {
             for (i = 0; i < point_count - 1; i++) {
                 {
                     Boss6TrailPoint *p = &prev->points[i];
-                    copy4(&colors[0], &p->color);
+                    colors[0].rgba = p->color.rgba;
                     colors[0].rgba.a = prev_alpha * p->color.rgba.a;
                     VecCopy(&positions[0], &p->position);
                 }
                 {
                     Boss6TrailPoint *p = prev->points + i + 1;
-                    copy4(&colors[1], &p->color);
+                    colors[1].rgba = p->color.rgba;
                     colors[1].rgba.a = prev_alpha * p->color.rgba.a;
                     VecCopy(&positions[1], &p->position);
                 }
                 {
                     Boss6TrailPoint *p = frame->points + i + 1;
-                    copy4(&colors[2], &p->color);
+                    colors[2].rgba = p->color.rgba;
                     colors[2].rgba.a = next_alpha * p->color.rgba.a;
                     VecCopy(&positions[2], &p->position);
                 }
                 {
                     Boss6TrailPoint *p = &frame->points[i];
-                    copy4(&colors[3], &p->color);
+                    colors[3].rgba = p->color.rgba;
                     colors[3].rgba.a = next_alpha * p->color.rgba.a;
                     VecCopy(&positions[3], &p->position);
                 }
@@ -136,10 +136,6 @@ void TBoss6Zanzo::draw_trail() {
     }
 }
 
-void copy_boss6_trail_point(Boss6TrailPoint *dest, const Boss6TrailPoint *source) {
-    *dest = *source;
-}
-
 void TBoss6Zanzo::copy_trail_buffer(Boss6TrailFrame *dest, Boss6TrailFrame *source) {
     Boss6TrailPoint *src;
     Boss6TrailPoint *dst;
@@ -151,7 +147,7 @@ void TBoss6Zanzo::copy_trail_buffer(Boss6TrailFrame *dest, Boss6TrailFrame *sour
         end = dst + count;
         src = source->points;
         for (; dst < end; ++dst, ++src)
-            copy_boss6_trail_point(dst, src);
+            *dst = *src;
     }
 }
 
@@ -159,12 +155,12 @@ void TBoss6Zanzo::set_effect_points(const Vec *points, const u32 *colors) {
     Boss6TrailPoint *p;
     Boss6TrailPoint *end;
     const Vec *a2 = points;
-    const u32 *b2 = colors;
+    const RgbaColor *b2 = reinterpret_cast<const RgbaColor *>(colors);
     current->active = 1;
     p = current->points;
     end = p + point_count;
     for (; p < end; ++p, ++a2, ++b2) {
         VecCopy(&p->position, a2);
-        copy4(&p->color, b2);
+        p->color.rgba = b2->rgba;
     }
 }

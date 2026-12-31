@@ -58,7 +58,7 @@ NJS_ARGB door_key_beam_color_table[10] = {
 };
 const char *door_key_class_name = "TObjDoorKey";
 
-NJS_OBJECT *door_key_ginja_model_table[4];
+NJS_OBJECT *door_key_ginja_model_table[3];
 BmlResource *door_key_resource_handle;
 NJS_TEXLIST *door_key_texture_handle;
 u16 door_key_id_counter;

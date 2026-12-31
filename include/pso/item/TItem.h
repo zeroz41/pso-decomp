@@ -6,6 +6,7 @@
 #include "pso/object/base/TObjMotion.h"
 #include "pso/system/NinjaTypes.h"
 #include "pso/system/data/FlagWord.h"
+#include "pso/item/ItemFlags.h"
 
 struct TItemData;
 struct AttackParams;
@@ -14,18 +15,6 @@ struct player_stats;
 class TPlyInventoryItem;
 struct TObjPlayer;
 struct game_subcommand;
-
-// TItem::item_flags and TPlyInventoryItem::m_flags bits.
-enum {
-    ITEM_FLAG_EQUIPPABLE = 0x4,
-    ITEM_FLAG_EQUIPPED = 0x8,
-    ITEM_FLAG_CONSUMABLE = 0x10,
-    ITEM_FLAG_HIDDEN = 0x40,        // the owner is not drawn, so neither is the item
-    ITEM_FLAG_AT_TEKKER = 0x80,     // handed to the tekker for judging
-    ITEM_FLAG_KILL_COUNTER = 0x100, // kill_count counts kills (sealed weapons)
-    ITEM_FLAG_UNSEALED = 0x200,     // the kill count reached its target
-    ITEM_FLAG_WRAPPED = 0x400,      // shown as a present box until unwrapped
-};
 
 // item_render_state bits: what the item model draw switched on.
 enum {
@@ -175,7 +164,11 @@ struct TItem : public TObjColli {
     void hide();
     void show();
     s32 get_item_id();
-    s32 get_item_flags();
+
+    s32 get_item_flags() {
+        return item_flags;
+    }
+
     u8 get_item_group();
     // data1[0] 1 (armour class), data1[1] 3: a unit.
     s32 is_unit();
@@ -266,5 +259,71 @@ void advance_item_system_generation();
 TItem *create_item(TItemData *data);
 void free_item_system();
 void init_item_system();
+
+inline NJS_OBJECT *TItem::get_item_model() {
+    return item_model;
+}
+
+inline u8 TItem::get_item_group() {
+    return this->item_group;
+}
+
+inline s32 TItem::is_equipped() {
+    return test_item_flags(ITEM_FLAG_EQUIPPABLE) != 0 && test_item_flags(ITEM_FLAG_EQUIPPED) != 0;
+}
+
+inline s32 TItem::is_stackable() {
+    return is_item_stackable(get_item_type(), get_item_group());
+}
+
+inline void on_inventory_item_added(TItem *item) {}
+
+inline void TItem::show() {
+    item_flags &= ~ITEM_FLAG_HIDDEN;
+}
+
+inline void TItem::hide() {
+    item_flags |= ITEM_FLAG_HIDDEN;
+}
+
+inline int TItem::is_hidden() {
+    return item_flags & ITEM_FLAG_HIDDEN;
+}
+
+inline u8 TItem::get_item_type() {
+    return item_type;
+}
+
+inline u16 TItem::get_owner_client() {
+    return owner_client_id;
+}
+
+inline s8 TItem::get_mode() {
+    return mode;
+}
+
+inline int TItem::is_at_tekker() {
+    return test_item_flags(ITEM_FLAG_AT_TEKKER);
+}
+
+inline void TItem::add_item_flags(u32 mask) {
+    item_flags |= mask;
+}
+
+inline void TItem::clear_item_flags(u32 mask) {
+    item_flags &= ~mask;
+}
+
+inline u32 TItem::test_item_flags(u32 mask) {
+    return item_flags & mask;
+}
+
+inline u8 TItem::get_motion_type() {
+    return 0;
+}
+
+inline s8 TItem::get_attach_slot() {
+    return 0;
+}
 
 #endif

@@ -12,7 +12,7 @@ struct SymbolChatPreset {
     SymbolChatPayload payload;
 
     void set_entry_name(const char *text);
-    void set_flag_bit9(s32 enable);
+    void set_capture_allowed(s32 enable);
     void set_symbol_index(s32 symbol_index);
     s32 count_empty_slots();
     s32 count_object_parts();
@@ -26,9 +26,9 @@ struct SymbolChatPreset {
     const char *get_symbol_chat_data();
     SymbolChatPayload *get_data_ptr();
     int is_initialized();
-    void set_flag_bit1();
-    void set_flag_bit2();
-    void clear_flag_bit2();
+    void set_initialized();
+    void set_being_edited();
+    void clear_being_edited();
     void clear_entries();
     void bswap_entry();
     char *get_name();
@@ -41,7 +41,7 @@ LAYOUT_ASSERT(SymbolChatPresetPayloadOffset, offsetof(SymbolChatPreset, payload)
 
 SymbolChatPreset *get_symbol_chat_preset(s32 index);
 s32 is_symbol_chat_preset_in_use(const SymbolChatPreset *preset);
-int is_preset_flag_bit9_set(const SymbolChatPreset *preset);
+int is_preset_capture_allowed(const SymbolChatPreset *preset);
 void clear_object_part(SymbolChatPreset *preset, s32 index);
 s32 is_object_part_set(const SymbolChatPreset *preset, s32 index);
 extern SymbolChatPreset symbol_chat_receive_buffer;

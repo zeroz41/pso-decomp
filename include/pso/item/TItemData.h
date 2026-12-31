@@ -2,6 +2,7 @@
 #define PSO_ITEM_TITEMDATA_H
 
 #include "types.h"
+#include "pso/item/ItemType.h"
 #include "pso/item/WeaponAttribute.h"
 #include "pso/item/item_pmt.h"
 #include "pso/player/PlayerStats.h"
@@ -143,7 +144,7 @@ struct TItemData {
     void set_packed_value(u16 kill_count);
     void unpack_from_item(ObjectSetData *set);
     void pack_three_colors(const char *in);
-    s32 calc_action_flags(s32 mask, TObjPlayer *player);
+    u32 calc_action_flags(s32 mask, TObjPlayer *player);
     s32 calc_price();
     // calc_price, or 0 without an item.
     u16 get_packed_value();
@@ -170,5 +171,9 @@ LAYOUT_ASSERT(ItemDataExtensionOffset, offsetof(TItemData, data2) == 0x10);
 struct ItemIconIndexTable {
     s32 w[19];
 };
+
+inline s32 TItemData::is_unit() {
+    return data1.data_u8[0] == ITEM_TYPE_ARMOR && data1.data_u8[1] == ARMOR_GROUP_UNIT;
+}
 
 #endif

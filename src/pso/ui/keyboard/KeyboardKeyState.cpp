@@ -214,7 +214,7 @@ s32 KeyboardKeyState::is_shift_held() {
 }
 
 s32 KeyboardKeyState::is_alt_held() {
-    return is_key_pressed(KEYBOARD_KEY_ALT) != 0;
+    return is_key_pressed(KEYBOARD_KEY_ALT) ? 1 : 0;
 }
 
 s32 KeyboardKeyState::is_menu_key_held() {
@@ -222,7 +222,7 @@ s32 KeyboardKeyState::is_menu_key_held() {
         (hardware_keyboard_state.get_layout() == KEYBOARD_LAYOUT_US)) {
         return 0;
     }
-    return is_key_pressed(KEYBOARD_KEY_MENU) != 0;
+    return is_key_pressed(KEYBOARD_KEY_MENU) ? 1 : 0;
 }
 
 s32 KeyboardKeyState::is_control_held() {
@@ -237,7 +237,7 @@ s32 KeyboardKeyState::is_control_held() {
         (hardware_keyboard_state.get_layout() == KEYBOARD_LAYOUT_DE)) {
         return 0;
     }
-    return is_key_pressed(KEYBOARD_KEY_MENU) != 0;
+    return is_key_pressed(KEYBOARD_KEY_MENU) ? 1 : 0;
 }
 
 s32 KeyboardKeyState::check_input_ready() {
@@ -303,35 +303,3 @@ s32 KeyboardKeyState::append_char(s8 port_index) {
     port = port_index;
     return 1;
 }
-
-void TWindowKeyBoardBase::set_flag62_bit8() {
-    request_flags |= 0x8;
-}
-
-int TWindowKeyBoardBase::is_confirmed() {
-    return state_flags & 0x1;
-}
-
-int TWindowKeyBoardBase::is_cancelled() {
-    return (state_flags & 0x20) != 0;
-}
-
-void TWindowKeyBoardBase::set_flag62_bit2() {
-    request_flags |= 0x2;
-}
-
-int TWindowKeyBoardHard::is_key_held() {
-    return (input_flags & 0x100) != 0;
-}
-
-void TWindowKeyBoardHard::resume_input() {
-    input_flags &= ~0x200;
-}
-
-void TWindowKeyBoardHard::pause_input() {
-    input_flags |= 0x200;
-}
-
-void load_keyboard_resources(void) {}
-
-void free_keyboard_resources(void) {}

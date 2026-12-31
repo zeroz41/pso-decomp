@@ -9,9 +9,6 @@
 #define NETWORK_INFO_FRAME_ALIGN
 #endif
 
-#pragma push
-#pragma scheduling off
-#pragma peephole off
 s32 request_network_info_load(s32 channel NETWORK_INFO_FRAME_ALIGN, void *buffer) {
     switch (get_network_config_mode()) {
     case 0:
@@ -35,11 +32,8 @@ s32 request_network_info_load(s32 channel NETWORK_INFO_FRAME_ALIGN, void *buffer
     network_info_load_state.result = 200;
     return 0;
 }
-#pragma pop
 #undef NETWORK_INFO_FRAME_ALIGN
 
-#pragma push
-#pragma scheduling off
 s32 take_network_info_request_result(s32 *card_result, s32 *card_detail) {
     s32 r;
     s32 t;
@@ -66,4 +60,3 @@ s32 take_network_info_request_result(s32 *card_result, s32 *card_detail) {
     }
     return r;
 }
-#pragma pop

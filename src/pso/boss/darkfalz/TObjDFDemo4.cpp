@@ -1,5 +1,4 @@
 #include "pso/system/BmlAccessors.h"
-#define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/effect/particle/ParticleFactory.h"
 #include "types.h"
 #include "pso/system/ModelNodePositionCapture.h"
@@ -36,21 +35,12 @@ TObjDFDemo4 *TObjDFDemo4::create(TObject *parent, const Vec *position, s32 angle
 }
 
 // The nodes ModelNodeTables::init builds the strips on.
-inline const ModelNodeSpec *strip_nodes() {
-    static const ModelNodeSpec df_demo4_strip_nodes[2] = { { 12, 74, 1 }, { 14, 74, 1 } };
-    return df_demo4_strip_nodes;
-}
+static const ModelNodeSpec df_demo4_strip_nodes[2] = { { 12, 74, 1 }, { 14, 74, 1 } };
 
 // The intro camera: its playback and angles (the yaw is the object's).
-inline const CameraPlayback *intro_camera_playback() {
-    static const CameraPlayback df_demo4_intro_camera_playback = { 0, 3, 0, 0.0f, 0.5f };
-    return &df_demo4_intro_camera_playback;
-}
+static const CameraPlayback df_demo4_intro_camera_playback = { 0, 3, 0, 0.0f, 0.5f };
 
-inline const Angle3 *intro_camera_angles() {
-    static const Angle3 df_demo4_intro_camera_angles = { 0, 0, 0 };
-    return &df_demo4_intro_camera_angles;
-}
+static const Angle3 df_demo4_intro_camera_angles = { 0, 0, 0 };
 
 TObjDFDemo4::TObjDFDemo4(TObject *parent, const Vec *pos, s32 angle) : TObjBase(parent) {
     BmlResource *res;
@@ -72,14 +62,14 @@ TObjDFDemo4::TObjDFDemo4(TObject *parent, const Vec *pos, s32 angle) : TObjBase(
         body_parts[i].motion = get_bml_motion(res, df_demo4_body_motion_ids[i]);
     }
     frame = -0.5f;
-    node_tables.init(strip_nodes(), 2);
+    node_tables.init(df_demo4_strip_nodes, 2);
     for (s32 j = 0; j < ARRAY_COUNT(particle_emitters); j++) {
         particle_emitters[j] = NULL;
     }
     activate_camera_mode(CAMERA_MODE_SCRIPTED);
     {
-        CameraPlayback playback = *intro_camera_playback();
-        Angle3 angles = *intro_camera_angles();
+        CameraPlayback playback = df_demo4_intro_camera_playback;
+        Angle3 angles = df_demo4_intro_camera_angles;
         angles.y = this->angle;
         set_scripted_camera_origin(&this->pos, &this->pos, &angles);
         playback.play(ANGLE_DEGREES(92));

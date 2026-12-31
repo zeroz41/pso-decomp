@@ -397,11 +397,3 @@ s32 TCheckMemoryCard::is_card_ready() {
 void TCheckMemoryCard::select_main_window_controller() {
     use_main_ctrl = 1;
 }
-
-void TCheckMemoryCard::enable_prompt() {
-    prompt = 1;
-}
-
-s32 TCheckMemoryCard::prompt_was_accepted() {
-    return prompt_accepted;
-}

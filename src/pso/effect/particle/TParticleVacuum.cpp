@@ -1,4 +1,3 @@
-#define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/effect/particle/TParticleCtrl.h"
 #include <ginja/MatrixStack.h>
 #include "pso/effect/particle/ParticleDefinition.h"
@@ -34,6 +33,7 @@
 #include <ginja/MatrixReflect.h>
 #include "pso/audio/SoundRequests.h"
 #include "AngleUnits.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 static const Angle3 vacuum_particle_zero_angles = { 0, 0, 0 };
 
@@ -240,23 +240,29 @@ void TParticleVacuum::run_task() {
     t[1] = (fade_in < fade_out) ? fade_in : fade_out;
     if (particle_sprites[sprite_index]->definition->flags & 1) {
         if (flags & 0x100) {
-            ch[0] = fade_particle_channel(__fmadds(p->color_rate[0], t[0], tint.r), t[1]);
-            ch[1] = fade_particle_channel(__fmadds(p->color_rate[1], t[0], tint.g), t[1]);
-            ch[2] = fade_particle_channel(__fmadds(p->color_rate[2], t[0], tint.b), t[1]);
+            ch[0] = FADE_PARTICLE_CHANNEL(__fmadds(p->color_rate[0], t[0], tint.r), t[1]);
+            ch[1] = FADE_PARTICLE_CHANNEL(__fmadds(p->color_rate[1], t[0], tint.g), t[1]);
+            ch[2] = FADE_PARTICLE_CHANNEL(__fmadds(p->color_rate[2], t[0], tint.b), t[1]);
         } else {
-            ch[0] = fade_particle_channel(__fmadds(p->color_rate[0], t[0], p->color_base[0]), t[1]);
-            ch[1] = fade_particle_channel(__fmadds(p->color_rate[1], t[0], p->color_base[1]), t[1]);
-            ch[2] = fade_particle_channel(__fmadds(p->color_rate[2], t[0], p->color_base[2]), t[1]);
+            ch[0] = FADE_PARTICLE_CHANNEL(__fmadds(p->color_rate[0], t[0], p->color_base[0]), t[1]);
+            ch[1] = FADE_PARTICLE_CHANNEL(__fmadds(p->color_rate[1], t[0], p->color_base[1]), t[1]);
+            ch[2] = FADE_PARTICLE_CHANNEL(__fmadds(p->color_rate[2], t[0], p->color_base[2]), t[1]);
         }
         t[1] = 1.0f;
     } else if (flags & 0x100) {
-        ch[0] = clamp_particle_channel(__fmadds(p->color_rate[0], t[0], tint.r));
-        ch[1] = clamp_particle_channel(__fmadds(p->color_rate[1], t[0], tint.g));
-        ch[2] = clamp_particle_channel(__fmadds(p->color_rate[2], t[0], tint.b));
+        ch[0] = __fmadds(p->color_rate[0], t[0], tint.r);
+        ch[0] = CLAMP_PARTICLE_CHANNEL(ch[0]);
+        ch[1] = __fmadds(p->color_rate[1], t[0], tint.g);
+        ch[1] = CLAMP_PARTICLE_CHANNEL(ch[1]);
+        ch[2] = __fmadds(p->color_rate[2], t[0], tint.b);
+        ch[2] = CLAMP_PARTICLE_CHANNEL(ch[2]);
     } else {
-        ch[0] = clamp_particle_channel(__fmadds(p->color_rate[0], t[0], p->color_base[0]));
-        ch[1] = clamp_particle_channel(__fmadds(p->color_rate[1], t[0], p->color_base[1]));
-        ch[2] = clamp_particle_channel(__fmadds(p->color_rate[2], t[0], p->color_base[2]));
+        ch[0] = __fmadds(p->color_rate[0], t[0], p->color_base[0]);
+        ch[0] = CLAMP_PARTICLE_CHANNEL(ch[0]);
+        ch[1] = __fmadds(p->color_rate[1], t[0], p->color_base[1]);
+        ch[1] = CLAMP_PARTICLE_CHANNEL(ch[1]);
+        ch[2] = __fmadds(p->color_rate[2], t[0], p->color_base[2]);
+        ch[2] = CLAMP_PARTICLE_CHANNEL(ch[2]);
     }
     col.argb.a = 254.0f * t[1];
     col.argb.r = 254.0f * ch[0];

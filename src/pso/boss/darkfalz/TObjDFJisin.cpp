@@ -2,7 +2,6 @@
 #include "pso/object/base/EntityId.h"
 #include "pso/system/Difficulty.h"
 #include "pso/object/base/AttackKind.h"
-#define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/boss/darkfalz/TObjDFHorming.h"
 #include "pso/boss/darkfalz/TObjDFUsoTower.h"
 #include "pso/system/BmlResource.h"
@@ -71,10 +70,10 @@ const char *TObjDFYutai::name = "TObjDFYutai";
 // The TU's .data opens with these, ahead of the vtables.
 Vec uso_tower_start_position = { 0.0f, 0.0f, -81.0f }; // name inferred: TObjDFUsoTower's ctor copies it to its position
 Vec dark_falz_jisin_zero_vec = { 0.0f, 0.0f, 0.0f };
-__declspec(section ".data") s32 TObjDFHorming::particle_emitter_id_table[2] = { 224, 244 };
-__declspec(section ".data") YutaiRange yutai_height_range = { 10.0f, 0.0f };
-__declspec(section ".data") YutaiRange yutai_scale_range = { 2.0f, 1.0f };
-__declspec(section ".data") YutaiRange yutai_weight_range = { 0.0f, 0.75f };
+s32 TObjDFHorming::particle_emitter_id_table[2] = { 224, 244 };
+YutaiRange yutai_height_range = { 10.0f, 0.0f };
+YutaiRange yutai_scale_range = { 2.0f, 1.0f };
+YutaiRange yutai_weight_range = { 0.0f, 0.75f };
 
 int TObjDFTenchuFuru::matrix_node_index;
 // World positions transform_node_tree captures at player nodes 59 (where the head and hair are drawn)
@@ -197,31 +196,31 @@ void TObjPlayer::draw_player_model_by_id(s32 client_id, f32 alpha) {
         pop_matrix();
     }
     if (head != NULL) {
-        TCharaMaking::enable_making();
+        TCharaMaking::begin_alpha_test_draw();
         push_matrix();
         post_translate_matrix(&dark_falz_head_node_position.x);
         set_texture_list(head_textures);
         draw_chunk_object(head);
         pop_matrix();
-        TCharaMaking::clear_flag_bit0();
+        TCharaMaking::end_alpha_test_draw();
     }
     if (alpha < 1.0f) {
         end_alpha_blend();
     }
     if (hair != NULL) {
-        TCharaMaking::enable_making();
+        TCharaMaking::begin_alpha_test_draw();
         push_matrix();
         post_translate_matrix(&dark_falz_head_node_position.x);
         set_texture_list(head_textures);
         draw_colored_hair(alpha, hair, &player->appearance, 0);
         pop_matrix();
-        TCharaMaking::clear_flag_bit0();
+        TCharaMaking::end_alpha_test_draw();
     }
 }
 
 void boss6type2_draw_models(NJS_TEXLIST *body_texlist, NJS_TEXLIST *head_texlist, NJS_TEXLIST *part_texlist,
                             NJS_OBJECT *body, NJS_OBJECT *head, NJS_OBJECT *hair, NJS_OBJECT *part,
-                            CharacterAppearanceFields *appearance, f32 alpha) {
+                            disp_data_part2 *appearance, f32 alpha) {
     if (alpha != 0.0f) {
         TObjDFTenchuFuru::draw_node_tree(body);
         if (alpha < 1.0f) {
@@ -237,25 +236,25 @@ void boss6type2_draw_models(NJS_TEXLIST *body_texlist, NJS_TEXLIST *head_texlist
             pop_matrix();
         }
         if (head != NULL) {
-            TCharaMaking::enable_making();
+            TCharaMaking::begin_alpha_test_draw();
             push_matrix();
             post_translate_matrix(&dark_falz_head_node_position.x);
             set_texture_list(head_texlist);
             draw_chunk_object(head);
             pop_matrix();
-            TCharaMaking::clear_flag_bit0();
+            TCharaMaking::end_alpha_test_draw();
         }
         if (alpha < 1.0f) {
             end_alpha_blend();
         }
         if (hair != NULL) {
-            TCharaMaking::enable_making();
+            TCharaMaking::begin_alpha_test_draw();
             push_matrix();
             post_translate_matrix(&dark_falz_head_node_position.x);
             set_texture_list(head_texlist);
             draw_colored_hair(alpha, hair, appearance, 0);
             pop_matrix();
-            TCharaMaking::clear_flag_bit0();
+            TCharaMaking::end_alpha_test_draw();
         }
     }
 }
@@ -300,23 +299,23 @@ void TObjPlayer::draw_player_model_by_client(u16 client_id, NJS_MOTION *motion, 
         pop_matrix();
     }
     if (head != NULL) {
-        TCharaMaking::enable_making();
+        TCharaMaking::begin_alpha_test_draw();
         push_matrix_from(df_captured_matrix_pair[0]);
         set_texture_list(head_textures);
         draw_chunk_object(head);
         pop_matrix();
-        TCharaMaking::clear_flag_bit0();
+        TCharaMaking::end_alpha_test_draw();
     }
     if (alpha < 1.0f) {
         end_alpha_blend();
     }
     if (hair != NULL) {
-        TCharaMaking::enable_making();
+        TCharaMaking::begin_alpha_test_draw();
         push_matrix_from(df_captured_matrix_pair[0]);
         set_texture_list(head_textures);
         draw_colored_hair(alpha, hair, &player->appearance, 0);
         pop_matrix();
-        TCharaMaking::clear_flag_bit0();
+        TCharaMaking::end_alpha_test_draw();
     }
 }
 
@@ -615,10 +614,10 @@ void TObjDFJisin::damage_players_near_point(Vec *point) {
     }
     hit.kind = ATTACK_KIND_SLOW;
     hit.power = 0.0f;
-    for (i = 0; i < TLobby::get_registered_player_count(); i++) {
+    for (i = 0; i < get_registered_player_count(); i++) {
         p = TObjPlayer::get_player_data(i);
         if (p != NULL && is_player_in_boss_area(p->get_entity_id()) &&
-            !(p->appearance.classFlags & CLASS_FLAG_ANDROID) && !(xyz_distance(&pos, &p->position) > 20.0f)) {
+            !(p->appearance.class_flags & CLASS_FLAG_ANDROID) && !(xyz_distance(&pos, &p->position) > 20.0f)) {
             DirectAttackPayload h = hit;
             p->receive_direct_attack(TBoss4DarkFalz::get_type2_instance(), h, NULL, -1, -1);
         }
@@ -859,8 +858,8 @@ void TObjDFYutai::render() {
     if (p == NULL || !is_player_in_boss_area(player_id)) {
         return;
     }
-    s = yutai_scale_range.lerp(t);
-    w = yutai_weight_range.lerp(t);
+    s = FUSED_MUL_ADD(yutai_scale_range.max - yutai_scale_range.min, t, yutai_scale_range.min);
+    w = FUSED_MUL_ADD(yutai_weight_range.max - yutai_weight_range.min, t, yutai_weight_range.min);
     VecCopy(&v, &p->position);
     v.y += __fmadds(t, yutai_height_range.max - yutai_height_range.min, yutai_height_range.min);
     push_matrix();

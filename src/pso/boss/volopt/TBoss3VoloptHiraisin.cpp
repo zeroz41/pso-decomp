@@ -232,7 +232,7 @@ void TBoss3VoloptHiraisin::update_hit() {
     case STATE_LEAVE:
         break;
     case STATE_ENTER:
-        actorFlags &= ~0x200000;
+        actorFlags &= ~ACTOR_FLAG_ATTACKING;
         this->requested_action = 3;
         state = STATE_RUN;
     case STATE_RUN:

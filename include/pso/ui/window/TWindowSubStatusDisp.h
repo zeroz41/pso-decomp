@@ -4,9 +4,12 @@
 struct GuildCardRecord;
 
 #include "types.h"
+#include "pso/system/StringHelpers.h"
 #include <stddef.h>
 #include "pso/ui/window/TWindowBase.h"
 #include "pso/ui/window/WindowLayoutRecord.h"
+#include "pso/ui/window/TObjBagWarnWin.h"
+#include "pso/system/TextGroup.h"
 
 struct PageIndicator;
 struct MenuGlyphEntry;
@@ -71,10 +74,13 @@ struct TWindowSubStatusDisp : public TWindowBase {
     static const char *get_meseta_unit();
     static f32 get_text_reveal_step(s32 client_id);
     static s32 get_message_speed_option(s32 client_id);
-    static void append_play_time(u32 time);
 
     s32 get_display_mode();
 };
+
+inline const char *TWindowSubStatusDisp::get_meseta_unit() {
+    return get_message_text(TEXT_GAME_MESSAGES_MESETA);
+}
 
 void set_gauge_param(void *gauge);
 
@@ -91,7 +97,6 @@ LAYOUT_ASSERT(TWindowSubStatusDisp_offset_scale_x, offsetof(TWindowSubStatusDisp
 LAYOUT_ASSERT(TWindowSubStatusDisp_offset_scale_y, offsetof(TWindowSubStatusDisp, scale_y) == 0x70);
 
 LAYOUT_ASSERT(TWindowSubStatusDisp_size, sizeof(TWindowSubStatusDisp) == 0x74);
-s32 measure_string_len(const char *str);
 
 struct SummaryPageLayout {
     u32 cols;

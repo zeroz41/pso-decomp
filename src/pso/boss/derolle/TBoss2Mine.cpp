@@ -7,6 +7,7 @@
 #include "pso/boss/derolle/TBoss2Mine2.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
+#include "pso/system/GameUtil.h"
 #include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
 #include "pso/render/AltModel.h"
@@ -39,11 +40,11 @@ const NJS_ARGB boss2_mine_render_color = { 0.0f, 0.0f, 0.0f, 0.0f };
 
 extern "C" {
 
-__declspec(section ".data") s32 boss2_mine_stats_param_ids[2] = { 17, 17 };
+s32 boss2_mine_stats_param_ids[2] = { 17, 17 };
 
-__declspec(section ".data") s32 boss2_mine_attack_param_ids[2] = { 15, 15 };
+s32 boss2_mine_attack_param_ids[2] = { 15, 15 };
 
-__declspec(section ".data") s32 boss2_mine_resistance_param_ids[2] = { 17, 17 };
+s32 boss2_mine_resistance_param_ids[2] = { 17, 17 };
 
 EnemyMoveParams boss2_mine_movement[2] = {
     { 225.0f, 0.0f, 0x600, { 0, 0, 0, 0 } },

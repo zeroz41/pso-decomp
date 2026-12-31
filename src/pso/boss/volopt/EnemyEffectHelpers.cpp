@@ -16,10 +16,12 @@
 #include "pso/system/memory.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
+#include "pso/system/GameUtil.h"
 #include "pso/object/base/TObjAction.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/effect/TBreakUpMdl.h"
 #include "pso/effect/TAttackTrace.h"
+#include "pso/effect/GroundContactSound.h"
 
 const char *bm_ene_common_all_model_names[2] = { "ene_common_all.nj", NULL };
 const char *bm_ene_common_all_motion_names[1] = { NULL };
@@ -80,11 +82,6 @@ void spawn_dead_spot_kind1_scale2_5(const Vec *point, s32 delay) {
     TDeadSpot::spawn(point, 1, delay, 2.5f);
 }
 
-// Dead-stripped, see spawn_dead_spot_kind0_scale2_5.
-void spawn_dead_spot_kind0_scale25(const Vec *point, s32 delay) {
-    spawn_dead_spot_dark(point, 0, delay, 25.0f);
-}
-
 void spawn_dead_spot_kind0_scale15(const Vec *point, s32 delay) {
     spawn_dead_spot_dark(point, 0, delay, 15.0f);
 }
@@ -93,11 +90,10 @@ void spawn_dead_spot_kind0_scale7_5(const Vec *point, s32 delay) {
     spawn_dead_spot_dark(point, 0, delay, 7.5f);
 }
 
-// Dead-stripped from the DOL: the selector-0 corner dead spots come in the same
-// 2.5/7.5/15/25 scale set as the selector-1 and selector-2 families above, and
-// only the 7.5 and 15 wrappers survive. The two missing ones left their literals:
-// .sdata2 pools 2.5f ahead of 7.5f/15.0f and 25.0f after them,
-// which first use by the surviving code cannot give. Bodies and names inferred
+// Dead-stripped from the DOL: the selector-0 corner dead spots come in the scale set of the
+// selector-1 and selector-2 families above, and only the 7.5 and 15 wrappers survive.
+// This one left its literal: .sdata2 pools 2.5f ahead of 7.5f/15.0f,
+// which first use by the surviving code cannot give. Body and name inferred
 // from the family.
 void spawn_dead_spot_kind0_scale2_5(const Vec *point, s32 delay) {
     spawn_dead_spot_dark(point, 0, delay, 2.5f);
@@ -106,14 +102,14 @@ void spawn_dead_spot_kind0_scale2_5(const Vec *point, s32 delay) {
 void spawn_effect_at_ground(const Vec *pos, s32 duration) {
     Vec ground;
 
-    TObjBoss2Tunnel::adjust_to_ground(pos, &ground);
+    adjust_to_ground(pos, &ground);
     create_timed_particle_emitter(&ground, 228, 0, duration);
 }
 
 void spawn_ground_effect(const Vec *pos, s32 duration) {
     Vec ground;
 
-    TObjBoss2Tunnel::adjust_to_ground(pos, &ground);
+    adjust_to_ground(pos, &ground);
     create_timed_particle_emitter(&ground, 229, 0, duration);
 }
 
@@ -299,4 +295,61 @@ void toggle_particle_effect() {
         return;
     }
     begin_effect_render();
+}
+
+void play_ground_contact_sound(Vec *pos) {
+    switch (get_current_floor_area()) {
+    case AREA_CENTRAL_CONTROL_AREA:
+    case AREA_JUNGLE_NORTH:
+    case AREA_JUNGLE_EAST:
+    case AREA_MOUNTAIN:
+    case AREA_SEASIDE:
+        play_sound_effect(0x3A841, pos, 0, 0);
+        break;
+    case AREA_SEASIDE_NIGHT:
+        play_sound_effect(0x4003B22C, pos, 0, 0);
+        break;
+    case AREA_SEABED_UPPER:
+    case AREA_SEABED_LOWER:
+        play_sound_effect(0x4003A834, pos, 0, 0);
+        break;
+    }
+}
+
+void play_ground_landing_sound(Vec *pos) {
+    switch (get_current_floor_area()) {
+    case AREA_CENTRAL_CONTROL_AREA:
+    case AREA_JUNGLE_NORTH:
+    case AREA_JUNGLE_EAST:
+    case AREA_MOUNTAIN:
+    case AREA_SEASIDE:
+        play_sound_effect(0x3A840, pos, 0, 0);
+        break;
+    case AREA_SEASIDE_NIGHT:
+        play_sound_effect(0x4003B22B, pos, 0, 0);
+        break;
+    case AREA_SEABED_UPPER:
+    case AREA_SEABED_LOWER:
+        play_sound_effect(0x4003A833, pos, 0, 0);
+        break;
+    }
+}
+
+void play_ground_step_sound(TObject *owner, Vec *pos) {
+    switch (get_current_floor_area()) {
+    case AREA_CENTRAL_CONTROL_AREA:
+    case AREA_JUNGLE_NORTH:
+    case AREA_JUNGLE_EAST:
+    case AREA_MOUNTAIN:
+    case AREA_SEASIDE:
+        play_persistent_sound(0x3A842, owner, pos, 0, 0);
+        break;
+    case AREA_SEASIDE_NIGHT:
+        play_persistent_sound(0x4003B22D, owner, pos, 0, 0);
+        break;
+    case AREA_SEABED_UPPER:
+    case AREA_SEABED_LOWER:
+        play_persistent_sound(0x4003A835, owner, pos, 0, 0);
+        break;
+    }
 }

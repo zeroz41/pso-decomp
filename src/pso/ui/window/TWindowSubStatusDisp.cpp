@@ -250,7 +250,7 @@ void TWindowSubStatusDisp::run_task() {
 void TWindowSubStatusDisp::render() {
     WindowDrawContext *context;
 
-    if (get_player_by_client_id(this->client_index) != 0U) {
+    if (get_player_by_client_id(this->client_index) != NULL) {
         context = this->setup_window_draw_context(&this->scale_x);
         draw_window_frame(context);
         draw_visible_window_entries(this, &this->entry_list, context);
@@ -327,7 +327,7 @@ void TWindowSubStatusDisp::vt0() {
     TWindowItemTexture *portrait;
     TObjPlayer *pl;
     const char *v;
-    CharacterAppearanceFields *st;
+    disp_data_part2 *st;
     if ((f32)this->open_tick > 7.5f) {
         this->open_tick = 7;
     }
@@ -346,9 +346,9 @@ void TWindowSubStatusDisp::vt0() {
         if (st != NULL) {
             v = pl->get_name();
             ((TWindowItemString *)((void *)get_array_entry(0)))->set_text_entry_string(v, 0x20);
-            v = get_class_name_text(st->classId);
+            v = get_class_name_text(st->char_class);
             ((TWindowItemString *)((void *)get_array_entry(3)))->set_text_entry_string(v, 0);
-            v = get_section_id_name(st->section);
+            v = get_section_id_name(st->section_id);
             ((TWindowItemString *)((void *)get_array_entry(4)))->set_text_entry_string(v, 0);
         }
         portrait = (TWindowItemTexture *)get_array_entry(5);
@@ -418,9 +418,9 @@ void TWindowSubStatusDisp::vt12() {
         q = pl->get_stats();
         if (q != NULL) {
             e = (TWindowItemNumber *)get_array_entry(14);
-            e->value = q->stats.mst;
+            e->value = q->mst;
             e = (TWindowItemNumber *)get_array_entry(32);
-            e->value = q->stats.lck;
+            e->value = q->lck;
         }
     }
     if (pl->build_player_equipment_requirement_stats(&cur) != 0) {

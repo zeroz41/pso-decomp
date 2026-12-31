@@ -18,7 +18,7 @@ struct TBoss4Bishi : public TBoss4Zako {
     virtual void run_task();
     virtual void run_death_reaction();
     static TBoss4Bishi *create(TBoss4ZakoSetData *set_data);
-    void enter_state_3();
+    void start_sink();
     void update_rise_state();
     void vt1();
     void update_sink_state();

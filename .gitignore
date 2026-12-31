@@ -23,6 +23,10 @@ build.ninja
 objdiff.json
 compile_commands.json
 
+# tools/link_units.py scan output
+linked_units_blocked.json
+linked_units_pending.txt
+
 # decompctx output
 ctx.*
 *.ctx

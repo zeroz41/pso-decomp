@@ -58,8 +58,9 @@
 #include "pso/object/switch/TSwitch.h"
 #include <ginja/MatrixStack.h>
 #include "pso/ui/TLevelSelect.h"
-#include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/system/GameModeQueries.h"
 #include "ArrayCount.h"
+#include "pso/system/scene/TScene.h"
 
 // The model's light nodes (3-6) the key saw draws with the effect blend.
 NJS_OBJECT *chain_saw_sekigai2m_light_nodes[5];
@@ -576,7 +577,7 @@ void TOTrapChainSawKey::select_model() {
 void TOTrapChainSawKey::hit_player(TObjPlayer *) {
     G_SwitchStateChanged_6x05 cmd;
     cmd.init();
-    cmd.header.client_id = NO_ENTITY_ID;
+    cmd.entity_id = NO_ENTITY_ID;
     cmd.client_id = 0;
     cmd.switch_id = switch_id;
     cmd.floor = get_current_floor();

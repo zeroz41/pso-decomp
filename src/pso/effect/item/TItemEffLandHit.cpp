@@ -63,23 +63,13 @@ void spawn_weapon_impact_effect(TObject *layer, TItemEquipBase *weapon, const Ve
 }
 
 void spawn_wall_hit_particles(s32 item_id, const Vec *pos, Vec *velocity) {
-    spawn_hit_particle_trio(const_cast<Vec *>(pos));
+    spawn_hit_particle_trio(pos);
 }
 
-void spawn_hit_particle_trio(Vec *pos) {
-    HitPositionWords *src = (HitPositionWords *)pos;
-    HitPosition v;
-    s32 z;
-    s32 y;
-    s32 x;
-    x = src->x;
-    y = src->y;
-    z = src->z;
-    v.w.x = x;
-    v.w.y = y;
-    v.w.z = z;
-    spawn_particle_effect(&v.f, 464);
-    spawn_particle_effect(&v.f, 465);
-    v.f.y -= 15.0f;
-    spawn_particle_effect(&v.f, 466);
+void spawn_hit_particle_trio(const Vec *pos) {
+    Vec v = *pos;
+    spawn_particle_effect(&v, 464);
+    spawn_particle_effect(&v, 465);
+    v.y -= 15.0f;
+    spawn_particle_effect(&v, 466);
 }

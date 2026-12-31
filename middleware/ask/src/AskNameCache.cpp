@@ -411,44 +411,36 @@ inline s32 read_cached_name_image(s32 handle, AskNameCacheImage *image) {
     return read_name_image_bytes(handle, image, NAME_CACHE_PAGE_COUNT * NAME_CACHE_PAGE_SIZE);
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 s32 load_name_cache_image(void) {
-    // Keep the decoded name at the retail stack offset.
-    union {
-        char name[80];
-        f64 alignment;
-    } scratch;
+    char name[80];
     u8 *pageStart;
     u8 *record;
     s32 page;
     u8 len;
     AskCachedNameNode *node;
     AskCachedNameNode **link;
+    AskCachedNameNode *allocated;
 
-    size_t cacheAddress = (size_t)&name_cache_image;
     if (seek_or_reopen(0x1400) == -1) {
         return -1;
     }
-    s32 readCount = read_cached_name_image(ask_file_handle, &name_cache_image);
-    if (readCount != NAME_CACHE_PAGE_COUNT * NAME_CACHE_PAGE_SIZE) {
+    if (read_cached_name_image(ask_file_handle, &name_cache_image) != NAME_CACHE_PAGE_COUNT * NAME_CACHE_PAGE_SIZE) {
         return -1;
     }
-    pageStart = reinterpret_cast<u8 *>(&name_cache_image);
+    pageStart = name_cache_image.pages[0];
     for (page = 0; page < NAME_CACHE_PAGE_COUNT; page++, pageStart += NAME_CACHE_PAGE_SIZE) {
         for (record = pageStart;
              (u16)(record[0] + (record[1] << 8)) != 0;
              record += (u16)(record[0] + (record[1] << 8))) {
             len = record[2];
             if ((s16)len != 0) {
-                strncpy(scratch.name, (const char *)(record + 3), (s16)len);
-                scratch.name[(s16)len] = 0;
-                node = find_cached_name_link(scratch.name, cacheAddress, len, link);
+                strncpy(name, (const char *)(record + 3), (s16)len);
+                name[(s16)len] = 0;
+                node = find_cached_name(name, len, &link);
                 if (name_cache_node_list == NULL) {
                     rotate_cache_page();
                 }
-                AskCachedNameNode *allocated = name_cache_node_list;
+                allocated = name_cache_node_list;
                 name_cache_node_list = allocated->next;
                 allocated->encodedRecord = record;
                 allocated->next = node;
@@ -462,8 +454,6 @@ s32 load_name_cache_image(void) {
     }
     return 0;
 }
-
-#pragma pop
 
 u8 *get_buffer_ptr(s32 id) {
     return &name_cache_image.pages[(s16)(id >> 12)][(s16)(id & 0xFFF)];

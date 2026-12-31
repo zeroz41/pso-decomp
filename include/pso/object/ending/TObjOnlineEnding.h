@@ -4,6 +4,7 @@
 #include "types.h"
 #include <stddef.h>
 #include "pso/object/base/TObjMotion.h"
+#include "pso/object/base/ActorCollision.h"
 
 struct TWindowChallengeResult;
 
@@ -50,8 +51,15 @@ struct TObjOnlineEnding : public TObjBase {
     s32 player_count;
     s32 elapsed_frames;
     static s32 get_card_window_value();
-    static int get_instance();
-    static ActorBodyHit *get_attack_entry(int index);
+
+    static int get_instance() {
+        return player_unique_pair_entry_count;
+    }
+
+    static ActorBodyHit *get_attack_entry(int index) {
+        return &player_unique_pair_entries[index];
+    }
+
     void close_window();
     void create_result_window();
     static TObjOnlineEnding *create(TObject *parent);

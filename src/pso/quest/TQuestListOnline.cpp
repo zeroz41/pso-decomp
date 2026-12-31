@@ -304,9 +304,9 @@ void TQuestListOnline::decompress_quest_list_buffers() {
     quest_bin_decompressed_size =
         prs_decompress_buffer(quest_list_online_bin_download_state.buffer, quest_list_online_decompression_cursor);
     online_quest_bin_data = quest_list_online_decompression_cursor;
-    quest_list_online_decompression_cursor += quest_bin_decompressed_size;
     online_quest_list_decompressed_size =
-        prs_decompress_buffer(quest_list_online_dat_download_state.buffer, quest_list_online_decompression_cursor);
+        prs_decompress_buffer(quest_list_online_dat_download_state.buffer,
+                              quest_list_online_decompression_cursor += quest_bin_decompressed_size);
     online_quest_dat_buffer = quest_list_online_decompression_cursor;
     set_state(QUEST_LIST_ONLINE_DOWNLOADED);
 }

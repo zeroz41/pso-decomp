@@ -9,7 +9,7 @@ class TDarkAlpha : public TFadeBase {
 public:
     TDarkAlpha();
     virtual ~TDarkAlpha();
-    virtual void set_flags_and_apply_damage_color();
+    virtual void begin_fade_render();
     virtual s32 decay_value_toward_floor();
     virtual void set_rate_from_divisor(s32);
     virtual void reset_color();

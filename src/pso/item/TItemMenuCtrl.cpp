@@ -7,16 +7,18 @@
 #include "pso/effect/item/TItemEffOrgaFlowShot.h"
 #include "pso/math/ClampedStep.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
+#include "pso/system/GameUtil.h"
 #include "pso/effect/item/TItemEffectWeapon.h"
 #include "pso/object/base/TObjAction.h"
 #include "pso/effect/TEffStarLight2D.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 TItemMenuCtrl *TItemMenuCtrl::instance;
 
 const char *TItemMenuCtrl_name = "TItemMenuCtrl";
 
 s32 decrement_timer(u32 *packed, s32 step) {
-    return TObjBoss2Tunnel::decrement_packed_timer(packed, step);
+    return decrement_packed_timer(packed, step);
 }
 
 void advance_angle_wrap(s32 *angle, s32 blade_speed) {

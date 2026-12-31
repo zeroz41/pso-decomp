@@ -1,6 +1,11 @@
 #ifndef TYPES_H
 #define TYPES_H
 
+// Every C++ file of the game saw math.h before its first constant: see sqrtf there.
+#ifdef __cplusplus
+#include <math.h>
+#endif
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef signed short s16;

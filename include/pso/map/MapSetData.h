@@ -2,6 +2,8 @@
 #define PSO_MAP_MAPSETDATA_H
 
 #include "types.h"
+#include "pso/map/TSetManager.h"
+#include "pso/system/byteswap.h"
 
 struct EventShuffleTableIndexEntry;
 struct AppendRecord;
@@ -32,18 +34,16 @@ QuestChunkHeader *find_type5_header(QuestChunkHeader *chunks, s32 id);
 // entity id and set index, and reserves the extra ids its object type spawns.
 void assign_object_ids(FloorObjectSetRow *rows, s32 count, s32 area);
 
-// --- C functions defined in TSetManager.cpp ---
+// The loaders are in MapSetData.cpp, the event shuffle and item drop RNG functions in ChallengeEnemySet.cpp; the
+// bswap_* functions are inline below.
 EventShuffleTable *construct_event_shuffle_table(EventShuffleTable *table, s32 capacity);
 void select_event_shuffle_table(s16 id);
 void init_item_drop_rng(void);
 void bswap_event_table_entry(EventShuffleTableIndexEntry *entry);
-void copy_event_table_entry(EventShuffleTableIndexEntry *to, EventShuffleTableIndexEntry *from);
 void bswap_item_data_record(AppendRecord *record);
 void bswap_table_header(ItemDataTableHeader *header);
-void copy_challenge_random_event(ChallengeRandomEvent *dst, ChallengeRandomEvent *src);
 void load_floor_object_set(s32 player);
 s32 get_total_object_set_count(void);
-// --- end of C functions
 
 // Id counters of the map set loaders; setup_quest_list resets them.
 extern s32 map_set_object_id_counter;
@@ -64,7 +64,7 @@ struct EnemySetRecord;
 // Fills a challenge enemy's position and rotation from the next entry of the room's shuffle table.
 void pick_random_entry(EnemySetRecord *out);
 
-// The head of item_data_table_buffer: where its AppendRecord table (sorted by h[2], searched by
+// The head of item_data_table_buffer: where its AppendRecord table (sorted by key, searched by
 // lookup_item_data_record) and its PickWeightedEntryEntry table (pick_weighted_entry) start, and their counts.
 struct ItemDataTableHeader {
     s32 record_offset;
@@ -75,9 +75,12 @@ struct ItemDataTableHeader {
 
 struct AppendRecord {
     f32 f[5];
-    s16 h[6];
-
-    void copy_record_entry(const AppendRecord *src);
+    s16 state;
+    s16 variant;
+    s16 key;
+    s16 reserved;
+    s16 child_count_min;
+    s16 child_count_max;
 };
 
 // slot_index indexes lobby_random_slot_id_table (enemy set types, ENEMY_TYPE_*), record_key is the
@@ -140,5 +143,82 @@ s32 load_all_floor_object_sets();
 void free_map_set_file();
 s32 init_handle(s32 size);
 s32 sum_floor_enemy_counts();
+
+int clear_all_enemy_set_row_flags();
+
+int clear_all_object_set_row_flags();
+
+s32 init_floor_enemy_count(s32 floor, EnemySetRecord *source, s32 size);
+
+s32 load_object_set_entries(s32 floor, FloorObjectSetRow *rows, s32 byte_size);
+
+inline void QuestChunkHeader::bswap() {
+    bswap_32((u32 *)&type);
+    bswap_32((u32 *)&size);
+    bswap_32((u32 *)&id);
+    bswap_32((u32 *)&data_size);
+}
+
+inline void bswap_event_table_entry(EventShuffleTableIndexEntry *entry) {
+    bswap_16((u16 *)&entry->id);
+    bswap_16((u16 *)&entry->count);
+    bswap_32((u32 *)&entry->offset);
+}
+
+inline void EventShuffleTableHeader::bswap() {
+    bswap_32((u32 *)&table);
+    bswap_32((u32 *)&data);
+    bswap_32((u32 *)&count);
+}
+
+inline void DestroyEventShuffleTableEntry::bswap() {
+    bswap_32((u32 *)&a);
+    bswap_32((u32 *)&b);
+    bswap_32((u32 *)&c);
+    bswap_32(&d);
+    bswap_32(&e);
+    bswap_32(&f);
+    bswap_16(&g);
+    bswap_16(&h);
+}
+
+inline void bswap_item_data_record(AppendRecord *record) {
+    bswap_32((u32 *)&record->f[0]);
+    bswap_32((u32 *)&record->f[1]);
+    bswap_32((u32 *)&record->f[2]);
+    bswap_32((u32 *)&record->f[3]);
+    bswap_32((u32 *)&record->f[4]);
+    bswap_16((u16 *)&record->state);
+    bswap_16((u16 *)&record->variant);
+    bswap_16((u16 *)&record->key);
+    bswap_16((u16 *)&record->reserved);
+    bswap_16((u16 *)&record->child_count_min);
+    bswap_16((u16 *)&record->child_count_max);
+}
+
+inline void bswap_table_header(ItemDataTableHeader *header) {
+    bswap_32((u32 *)&header->record_offset);
+    bswap_32((u32 *)&header->weighted_offset);
+    bswap_32((u32 *)&header->record_count);
+    bswap_32((u32 *)&header->weighted_count);
+}
+
+inline void ChallengeRandomEvent::swap_endian() {
+    bswap_32(reinterpret_cast<u32 *>(&id));
+    bswap_16(reinterpret_cast<u16 *>(&flags));
+    bswap_16(reinterpret_cast<u16 *>(&eventType));
+    bswap_16(reinterpret_cast<u16 *>(&room));
+    bswap_16(reinterpret_cast<u16 *>(&wave));
+    bswap_16(reinterpret_cast<u16 *>(&minDelay));
+    bswap_16(reinterpret_cast<u16 *>(&maxDelay));
+    bswap_16(reinterpret_cast<u16 *>(&maxWaves));
+    bswap_32(reinterpret_cast<u32 *>(&commandOffset));
+}
+
+inline void ChallengeEventHeader::swap_endian() {
+    bswap_32(reinterpret_cast<u32 *>(&commandOffset));
+    bswap_32(reinterpret_cast<u32 *>(&eventOffset));
+    bswap_32(reinterpret_cast<u32 *>(&eventCount));
+}
 
 #endif

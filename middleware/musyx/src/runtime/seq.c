@@ -215,11 +215,11 @@ void ResetNotes(SynthSeqInstance *o) {
 }
 
 SynthSeqNote *AllocateNote(s32 endTime, u8 section) {
-    SynthSeqNote *n = seqNoteFree;
+    SynthSeqNote *n;
     SynthSeqNote *cur;
     SynthSeqNote *prev;
 
-    if (n != NULL) {
+    if ((n = seqNoteFree) != NULL) {
         if ((seqNoteFree = n->next) != NULL) {
             seqNoteFree->prev = NULL;
         }
@@ -256,8 +256,7 @@ s32 HandleNotes(void) {
     u32 i;
     s32 r;
     for (i = 0; i < 2; i++) {
-        n = seqCurrent->noteUsed[i];
-        if (n == NULL) {
+        if ((n = seqCurrent->noteUsed[i]) == NULL) {
             continue;
         }
         while (n->endTime <= seqCurrent->section[n->section].time[i].high) {
@@ -269,8 +268,7 @@ s32 HandleNotes(void) {
                 seqCurrent->noteKeyOff->prev = n;
             }
             seqCurrent->noteKeyOff = n;
-            n = seqCurrent->noteUsed[i];
-            if (n == NULL) {
+            if ((n = seqCurrent->noteUsed[i]) == NULL) {
                 break;
             }
         }
@@ -344,8 +342,6 @@ u32 GetPublicId(u32 seqId) {
     return pub_id;
 }
 
-#pragma push
-#pragma opt_common_subs on
 u32 seqGetPrivateId(u32 seqId) {
     SynthSeqInstance *si;
     for (si = seqActiveList; si != NULL; si = si->next) {
@@ -360,12 +356,6 @@ u32 seqGetPrivateId(u32 seqId) {
     }
     return 0xFFFFFFFF;
 }
-#pragma pop
-
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
-#pragma opt_common_subs on
 
 static inline void DoPrgChange(SynthSeqInstance *seq, u8 prg, u8 midi) {
     seqMIDIPriority[seqCurrentId][midi] = 0xFFFF;
@@ -569,10 +559,7 @@ u32 seqStartPlay(SynthSeqPage *norm, SynthSeqPage *drum, SynthMidiSetup *midiSet
     seqId = GetPublicId(seqId);
     return seqId;
 }
-#pragma pop
 
-#pragma push
-#pragma opt_common_subs on
 void HandleMasterTrack(u8 secIndex) {
     SynthSeqSection *section = &seqCurrent->section[secIndex];
     if (section->mTrack.base != NULL) {
@@ -590,45 +577,8 @@ void HandleMasterTrack(u8 secIndex) {
         }
     }
 }
-#pragma pop
 
 void StartPause(SynthSeqInstance *si) {
-    if (si->prev != NULL) {
-        si->prev->next = si->next;
-    } else {
-        seqActiveList = si->next;
-    }
-    if (si->next != NULL) {
-        si->next->prev = si->prev;
-    }
-    if ((si->next = seqPausedList) != NULL) {
-        seqPausedList->prev = si;
-    }
-    si->prev = NULL;
-    seqPausedList = si;
-    si->state = 2;
-}
-
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
-#pragma opt_common_subs on
-static inline u32 seqGetPrivateIdInline(u32 seqId) {
-    SynthSeqInstance *si;
-    for (si = seqActiveList; si != NULL; si = si->next) {
-        if (si->publicId == (seqId & ~0x80000000)) {
-            return si->index | (seqId & 0x80000000);
-        }
-    }
-    for (si = seqPausedList; si != NULL; si = si->next) {
-        if (si->publicId == (seqId & ~0x80000000)) {
-            return si->index | (seqId & 0x80000000);
-        }
-    }
-    return 0xFFFFFFFF;
-}
-
-static inline void StartPauseInline(SynthSeqInstance *si) {
     if (si->prev != NULL) {
         si->prev->next = si->next;
     } else {
@@ -660,14 +610,14 @@ static inline void KillNotes(SynthSeqInstance *seq) {
 
 void seqPause(s32 seqId) {
     SynthSeqInstance *si;
-    seqId = seqGetPrivateIdInline(seqId);
+    seqId = seqGetPrivateId(seqId);
     if (seqId == 0xFFFFFFFF) {
         return;
     }
     if ((seqId & 0x80000000) == 0) {
         si = &seqInstance[seqId];
         if (si->state == 1) {
-            StartPauseInline(si);
+            StartPause(si);
             KillNotes(si);
             ResetNotes(si);
         }
@@ -678,16 +628,11 @@ void seqPause(s32 seqId) {
         }
     }
 }
-#pragma pop
 
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
-#pragma opt_common_subs on
 void seqStop(s32 seqId) {
     SynthSeqInstance *si;
 
-    if ((seqId = seqGetPrivateIdInline(seqId)) == 0xFFFFFFFF) {
+    if ((seqId = seqGetPrivateId(seqId)) == 0xFFFFFFFF) {
         return;
     }
 
@@ -729,7 +674,6 @@ void seqStop(s32 seqId) {
         }
     }
 }
-#pragma pop
 
 void seqKillInstancesByGroupID(u16 sgid) {
     SynthSeqInstance *si;
@@ -787,14 +731,10 @@ found:
     }
 }
 
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
-#pragma opt_common_subs on
 void seqContinue(s32 seqId) {
     SynthSeqInstance *si;
 
-    seqId = seqGetPrivateIdInline(seqId);
+    seqId = seqGetPrivateId(seqId);
 
     if ((seqId & 0x80000000) == 0) {
         si = &seqInstance[seqId];
@@ -822,14 +762,9 @@ void seqContinue(s32 seqId) {
         seqInstance[seqId & ~0x80000000].syncCrossInfo.flags &= ~8;
     }
 }
-#pragma pop
 
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
-#pragma opt_common_subs on
 void seqMute(s32 seqId, s32 mask1, s32 mask2) {
-    seqId = seqGetPrivateIdInline(seqId);
+    seqId = seqGetPrivateId(seqId);
     if (seqId == 0xFFFFFFFF) {
         return;
     }
@@ -844,18 +779,13 @@ void seqMute(s32 seqId, s32 mask1, s32 mask2) {
         seqInstance[seqId].syncCrossInfo.trackMute2[1] = mask2;
     }
 }
-#pragma pop
 
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
-#pragma opt_common_subs on
 void seqVolume(u8 volume, u16 time, u32 seqId, u8 mode) {
     u32 i;
     u32 pub_id;
 
     pub_id = seqId;
-    seqId = seqGetPrivateIdInline(seqId);
+    seqId = seqGetPrivateId(seqId);
     if (seqId == 0xFFFFFFFF) {
         return;
     }
@@ -887,12 +817,7 @@ void seqVolume(u8 volume, u16 time, u32 seqId, u8 mode) {
         }
     }
 }
-#pragma pop
 
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
-#pragma opt_common_subs on
 static inline void seqSpeedCrossfade(u32 seqId, u16 speed) {
     u32 i;
 
@@ -908,29 +833,12 @@ static inline void seqSpeedCrossfade(u32 seqId, u16 speed) {
     }
 }
 
-static inline void seqMuteCrossfade(u32 seqId, u32 mask1, u32 mask2) {
-    seqId = seqGetPrivateId(seqId);
-    if (seqId == 0xFFFFFFFF) {
-        return;
-    }
-
-    if ((seqId & 0x80000000) == 0) {
-        seqInstance[seqId].trackMute[0] = mask1;
-        seqInstance[seqId].trackMute[1] = mask2;
-    } else {
-        seqId &= ~0x80000000;
-        seqInstance[seqId].syncCrossInfo.flags |= 0x10;
-        seqInstance[seqId].syncCrossInfo.trackMute2[0] = mask1;
-        seqInstance[seqId].syncCrossInfo.trackMute2[1] = mask2;
-    }
-}
-
 void seqCrossFade(SynthCrossfade *ci, u32 *new_seqId, u8 irq_call) {
     SynthPlayPara pp;
     u32 seqId;
     u16 time;
 
-    seqId = seqGetPrivateIdInline(ci->seqId1);
+    seqId = seqGetPrivateId(ci->seqId1);
 
     if ((ci->flags & 4) != 0) {
         seqInstance[seqId].syncCrossInfo = *ci;
@@ -965,12 +873,12 @@ void seqCrossFade(SynthCrossfade *ci, u32 *new_seqId, u8 irq_call) {
     }
 
     if ((ci->flags & 2) != 0) {
-        if (seqGetPrivateIdInline(ci->seqId2) != 0xFFFFFFFF) {
+        if (seqGetPrivateId(ci->seqId2) != 0xFFFFFFFF) {
             if (irq_call) {
                 seqContinue(ci->seqId2);
                 seqVolume(ci->vol2, ci->time2, ci->seqId2, 0);
                 if ((ci->flags & 0x10) != 0) {
-                    seqMuteCrossfade(ci->seqId2, ci->trackMute2[0], ci->trackMute2[1]);
+                    seqMute(ci->seqId2, ci->trackMute2[0], ci->trackMute2[1]);
                 }
                 if ((ci->flags & 0x20) != 0) {
                     seqSpeedCrossfade(ci->seqId2, ci->speed2);
@@ -1010,7 +918,7 @@ void seqCrossFade(SynthCrossfade *ci, u32 *new_seqId, u8 irq_call) {
             if ((*new_seqId = seqPlaySong(ci->gid2, ci->sid2, ci->arr2, &pp, 1, ci->studio2)) !=
                     0xFFFFFFFF &&
                 (ci->flags & 0x80) != 0) {
-                seqMuteCrossfade(*new_seqId, 0, 0);
+                seqMute(*new_seqId, 0, 0);
             }
         } else {
             if ((*new_seqId = sndSeqPlayEx(ci->gid2, ci->sid2, ci->arr2, &pp, ci->studio2)) !=
@@ -1021,10 +929,7 @@ void seqCrossFade(SynthCrossfade *ci, u32 *new_seqId, u8 irq_call) {
         }
     }
 }
-#pragma pop
 
-#pragma push
-#pragma opt_common_subs on
 u8 *GetStreamValue(u8 *stream, u16 *deltaTime, s16 *deltaData) {
     u8 b1;
     u8 b2;
@@ -1062,10 +967,7 @@ u8 *GetStreamValue(u8 *stream, u16 *deltaTime, s16 *deltaData) {
 
     return stream;
 }
-#pragma pop
 
-#pragma push
-#pragma opt_common_subs on
 SynthSeqEvent *GenerateNextTrackEvent(u8 trackId) {
     SynthSeqTrack *track;
     SynthSeqPatternState *pattern;
@@ -1164,7 +1066,6 @@ SynthSeqEvent *GenerateNextTrackEvent(u8 trackId) {
 
     return NULL;
 }
-#pragma pop
 
 void InsertGlobalEvent(SynthSeqSection *section, SynthSeqEvent *ev) {
     SynthSeqEvent *p = section->globalEventRoot;
@@ -1192,11 +1093,6 @@ void InsertGlobalEvent(SynthSeqSection *section, SynthSeqEvent *ev) {
     }
     ev->next = NULL;
 }
-
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
-#pragma opt_common_subs on
 
 static inline void InitStream(SynthSeqStream *stream, u32 streamDataOffset) {
     u16 delta;
@@ -1363,7 +1259,6 @@ SynthSeqEvent *HandleEvent(SynthSeqEvent *event, u8 secIndex, u32 *loopFlag) {
 
     return GenerateNextTrackEvent(event->trackId);
 }
-#pragma pop
 
 void InitTrackEvents(void) {
     u32 i;
@@ -1409,10 +1304,6 @@ void InitTrackEventsSection(u8 ch) {
     }
 }
 
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
-#pragma opt_common_subs on
 static inline float seqFmodf(float x, float m) {
     float a = __fabsf(m);
     float b = __fabsf(x);
@@ -1481,34 +1372,6 @@ u32 HandleTrackEvents(u8 secIndex, u32 deltaTime) {
     }
     return 1;
 }
-#pragma pop
-
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
-#pragma opt_common_subs on
-
-static inline void HandleMasterTrackInline(u8 secIndex) {
-    SynthSeqSection *section;
-
-    section = &seqCurrent->section[secIndex];
-    if (section->mTrack.base != NULL) {
-        while (section->mTrack.addr->time != -1) {
-            if (section->mTrack.addr->time > section->time[section->timeIndex].high) {
-                break;
-            }
-
-            if ((seqCurrent->arrbase->info & 0x40000000) != 0) {
-                synthSetBpm((section->bpm = section->mTrack.addr->bpm) >> 10, seqCurrentId, secIndex);
-            } else {
-                synthSetBpm(section->mTrack.addr->bpm, seqCurrentId, secIndex);
-                section->bpm = section->mTrack.addr->bpm << 10;
-            }
-
-            ++section->mTrack.addr;
-        }
-    }
-}
 
 static inline void HandleKeyOffNotes(void) {
     SynthSeqNote *n;
@@ -1549,7 +1412,7 @@ void seqHandle(u32 deltaTime) {
         seqFadeOutActive = synthIsFadeOutActive(si->defVGroup);
 
         if (seqCurrent->trackSectionTab == NULL) {
-            HandleMasterTrackInline(0);
+            HandleMasterTrack(0);
             SetTickDelta(seqCurrent->section, deltaTime);
             eventsActive = HandleTrackEvents(0, deltaTime);
             notesActive = HandleNotes();
@@ -1564,7 +1427,7 @@ void seqHandle(u32 deltaTime) {
         } else {
             eventsActive = 0;
             for (i = 0; i < 16; ++i) {
-                HandleMasterTrackInline(i);
+                HandleMasterTrack(i);
                 SetTickDelta(&seqCurrent->section[i], deltaTime);
                 eventsActive |= HandleTrackEvents(i, deltaTime);
             }
@@ -1601,11 +1464,7 @@ void seqHandle(u32 deltaTime) {
         si = nextSi;
     }
 }
-#pragma pop
 
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
 static inline void ClearNotes(void) {
     SynthSeqNote *ln = NULL;
     s32 i;
@@ -1650,7 +1509,6 @@ void seqInit(void) {
     ClearNotes();
     InitPublicIds();
 }
-#pragma pop
 
 SynthSeqInstance *seqCurrent;
 SynthSeqNote *seqNoteFree;

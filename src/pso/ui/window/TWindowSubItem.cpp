@@ -44,8 +44,8 @@
 #include "pso/system/TextGroup.h"
 
 #define BACK_PRESSED(idx)                                                                                              \
-    (test_pressed_buttons_packed(&controller_input_state.controllers[idx], BUTTON_B) ||                                \
-     test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B))
+    (test_pressed_buttons_with_cstick(&controller_input_state.controllers[idx], BUTTON_B) ||                           \
+     test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B))
 const char *TWindowSubItem::class_name = "TWindowSubItem";
 
 // Item list window position (x, y).
@@ -97,7 +97,7 @@ void TWindowSubItemList::gray_out_battle_item_entries() {
 
     for (i = 0; i < entry_capacity; i++) {
         e = (TWindowItemIconLine *)get_array_entry(i);
-        if (e->is_flag_4_set() && (e->get_item() & -0x10) == -0x10) {
+        if (e->has_content() && (e->get_item() & -0x10) == -0x10) {
             e->category_style = 0xFFAAAAAA;
             e->style = 0xFF909090;
             e->suffix_style = 0xFF909090;
@@ -113,7 +113,7 @@ void TWindowSubItemList::gray_out_unusable_entries() {
 
     for (i = 0; i < entry_capacity; i++) {
         e = (TWindowItemIconLine *)get_array_entry(i);
-        if (e->is_flag_4_set() && e->get_item() == -0xFF) {
+        if (e->has_content() && e->get_item() == -0xFF) {
             e->category_style = 0xFFAAAAAA;
             e->suffix_style = 0xFF909090;
             e->flags |= 0x80;
@@ -142,14 +142,14 @@ void TWindowSubItemList::select_cursor_entry() {
 }
 
 void TWindowInputNumber::clear_confirmed() {
-    inputFlags &= ~2;
+    inputFlags &= ~INPUT_FLAG_CONFIRMED;
     if (heading != NULL) {
         heading->set_state(HEADING_STATE_ACTIVE);
     }
 }
 
-void TWindowInputNumber::set_flag_10() {
-    inputFlags |= 0x10;
+void TWindowInputNumber::set_cursor_ignores_main_stick() {
+    inputFlags |= INPUT_FLAG_CURSOR_IGNORES_MAIN_STICK;
 }
 
 TWindowSubItem::TWindowSubItem(TWindowMainMenu *parent, s32 client) : TObject(parent) {
@@ -158,7 +158,7 @@ TWindowSubItem::TWindowSubItem(TWindowMainMenu *parent, s32 client) : TObject(pa
     client_id = client;
     item_list = create_sub_item_list_window(get_window_layout_position(3), &sub_item_list_window_position, client_id);
     item_list->set_depth(get_main_menu_layer_depth(parent_menu, 0));
-    item_list->set_flag70_bit10();
+    item_list->set_cursor_ignores_main_stick();
     help_window = 0;
     purpose_menu = 0;
     confirm_menu = 0;
@@ -434,7 +434,7 @@ void TWindowSubItem::run_task() {
             }
             break;
         case STATE_WAIT_FOR_ACTION:
-            if (p->is_action_active() == 0) {
+            if (p->is_item_drop_pending() == 0) {
                 this->state = STATE_OPEN_ITEM_LIST;
             }
             break;
@@ -461,7 +461,7 @@ TWindowMenu *TWindowSubItem::open_purpose_window(s32 item_id) {
         add_item_purpose_actions(titled_window_menu, item_id);
     }
     titled_window_menu->set_depth(get_main_menu_layer_depth(this->parent_menu, 1));
-    titled_window_menu->set_flag70_bit10();
+    titled_window_menu->set_cursor_ignores_main_stick();
     titled_window_menu->update_layout_height(224.0f);
     titled_window_menu->align_menu_entry_positions();
     return titled_window_menu;
@@ -476,7 +476,7 @@ TWindowMenu *TWindowSubItem::create_menu_window() {
     titled_window_menu->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_SORT_MANUALLY), 6,
                                        ITEM_SORT_MANUALLY);
     titled_window_menu->set_depth(get_main_menu_layer_depth(this->parent_menu, 2));
-    titled_window_menu->set_flag70_bit10();
+    titled_window_menu->set_cursor_ignores_main_stick();
     titled_window_menu->update_layout_height(224.0f);
     titled_window_menu->align_menu_entry_positions();
     return titled_window_menu;
@@ -489,7 +489,7 @@ TWindowInputNumber *TWindowSubItem::create_count_input(s32 maximum) {
     window->create(TWindowSubStatusDisp::get_message_10(TEXT_MENU_AMOUNT_TITLE));
     window->set_depth(get_main_menu_layer_depth(this->parent_menu, 3));
     window->set_value(224.0f);
-    window->set_flag_10();
+    window->set_cursor_ignores_main_stick();
     return window;
 }
 

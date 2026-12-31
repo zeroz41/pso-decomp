@@ -36,3 +36,10 @@ void load_and_spawn_chao_npc(void) {
     TObjNpcEnemy::register_animated_chunk(0xB, resource->models->model, resource->models->texlist, &binding, 5.0f,
                                           0.0f);
 }
+
+void free_chao_npc_resource(void) {
+    if (chao_npc_instance_handle != NULL) {
+        delete chao_npc_instance_handle;
+        chao_npc_instance_handle = NULL;
+    }
+}

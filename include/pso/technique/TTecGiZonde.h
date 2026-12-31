@@ -13,7 +13,7 @@ struct TTecGiZonde : public TTecShoot {
     static void create(TObjBase *caster, Vec *pos, TargetCursorList *targets, s32 level);
     void run_task();
     void init_parameters();
-    TargetCursorList targetList; // copy_technique_target_list fills it from the list create() is handed
+    TargetCursorList targetList; // the constructor copies the list create() is handed
     void deliver_chain_hits();
 };
 

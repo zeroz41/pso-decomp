@@ -182,4 +182,7 @@ struct TObjEneRe7Berura : public TObjEneDD_ST {
 LAYOUT_ASSERT(TObjEneRe7Berura_size, sizeof(TObjEneRe7Berura) == 0x4E4);
 LAYOUT_ASSERT(TObjEneRe7Berura_body_fade, offsetof(TObjEneRe7Berura, body_fade) == 0x3D8);
 LAYOUT_ASSERT(TObjEneRe7Berura_camera_fades, offsetof(TObjEneRe7Berura, camera_fades) == 0x448);
+extern TObjMotionAction re7_berura_animation_definitions[];
+extern AttackParams *re7_berura_attack_params[];
+
 #endif

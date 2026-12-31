@@ -27,10 +27,11 @@
 #include "pso/player/PlayerCommands.h"
 #include "ArrayCount.h"
 #include "pso/system/TextGroup.h"
+#include "pso/system/scene/TScene.h"
 
 s32 logo_clear_flag = 1;
 const char *TAdVIConfigGC::class_name = "TAdVIConfigGC";
-__declspec(section ".data") NJS_POINT2 player_names_window_pos = { 229.0f, 104.0f };
+NJS_POINT2 player_names_window_pos = { 229.0f, 104.0f };
 
 s32 TLogo::check_progressive_ready() {
     if (VIGetDTVStatus() == 0) {
@@ -38,7 +39,7 @@ s32 TLogo::check_progressive_ready() {
         return 0;
     }
     if ((OSGetProgressiveMode() != OS_PROGRESSIVE_MODE_ON) &&
-        !test_previous_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_B)) {
+        !test_held_buttons_with_cstick(&controller_physical_port_bank.controllers[0], BUTTON_B)) {
         TAdVIConfigGC::disable_progressive_mode();
         return 0;
     }
@@ -148,7 +149,7 @@ void WarpPartyCheck::open_player_names_window() {
     win = create_check_box_window_on_layer(get_window_layout_position(90), &player_names_window_pos, local_client_id);
     if (win != 0) {
         win->disable_input();
-        win->set_close_flag();
+        win->hide_selection_bar();
         for (i = 0; i < ARRAY_COUNT(names); i++) {
             p = get_player_by_client_id(i);
             if (p != NULL) {

@@ -56,8 +56,8 @@ void TObjEneDD_Damage::set_position_from(const Vec *pos) {
     VecCopy(&this->position, pos);
 }
 
-s32 TObjEneDD_Damage::call_vt13_with_default(const AreaAttackContact *contact, DirectAttackPayload *attack,
-                                             AreaAttackHistory *history) {
+s32 TObjEneDD_Damage::deliver_direct(const AreaAttackContact *contact, DirectAttackPayload *attack,
+                                     AreaAttackHistory *history) {
     return area_attack_deliver_direct(contact, attack, history, 100.0f);
 }
 
@@ -102,10 +102,10 @@ s32 TObjEneDD_Damage::area_attack_deliver_direct(const AreaAttackContact *contac
 }
 
 s32 TObjEneDD_Damage::deliver_direct_no_history(const AreaAttackContact *contact, DirectAttackPayload *attack) {
-    return call_vt13_with_default(contact, attack, NULL);
+    return deliver_direct(contact, attack, NULL);
 }
 
-void TObjEneDD_Damage::call_vt16_with_default(const AreaAttackContact *contact, AreaAttackHistory *history) {
+void TObjEneDD_Damage::deliver_physical(const AreaAttackContact *contact, AreaAttackHistory *history) {
     area_attack_deliver_physical(contact, history, 100.0f);
 }
 
@@ -157,7 +157,7 @@ s32 TObjEneDD_Damage::area_attack_deliver_physical(const AreaAttackContact *cont
 }
 
 void TObjEneDD_Damage::deliver_physical_no_history(const AreaAttackContact *contact) {
-    this->call_vt16_with_default(contact, 0);
+    this->deliver_physical(contact, 0);
 }
 
 void TObjEneDD_Damage::area_attack_apply_recoil(TObjAction *target, f32 recoil) {

@@ -25,6 +25,8 @@
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/network/client_id.h"
 #include "pso/ui/window/HeadingEntry.h"
+#include "pso/system/ControllerInput.h"
+#include "pso/system/ControllerInputState.h"
 
 WindowDescriptor TWindowSubAreaMapDisp::window_parameters = {
     { 610.0f, 188.0f },
@@ -43,15 +45,15 @@ void TRaderMapCore::clear() {
     view_mode = RADAR_VIEW_FOLLOW;
 }
 
-void TWindowCtrl::clear_active_flag() {
+void TWindowCtrl::clear_area_map_open() {
     if (instance != NULL) {
-        instance->flags &= ~1;
+        instance->flags &= ~FLAG_AREA_MAP_OPEN;
     }
 }
 
-void TWindowCtrl::set_flag_bit0() {
+void TWindowCtrl::set_area_map_open() {
     if (instance != NULL) {
-        instance->flags |= 1;
+        instance->flags |= FLAG_AREA_MAP_OPEN;
     }
 }
 
@@ -85,7 +87,7 @@ TWindowSubAreaMapDisp::~TWindowSubAreaMapDisp() {
         title = NULL;
     }
     if (this->manual_scroll != 0) {
-        TWindowCtrl::clear_active_flag();
+        TWindowCtrl::clear_area_map_open();
         TRaderMapCore::clear();
     }
     delete heading;
@@ -188,19 +190,54 @@ void TWindowSubAreaMapDisp::update_visibility() {
     if (this->manual_scroll != 0) {
         if (this->is_closed()) {
             this->manual_scroll = 0;
-            TWindowCtrl::clear_active_flag();
+            TWindowCtrl::clear_area_map_open();
             TRaderMapCore::clear();
         }
     } else if (!(this->window_flags & 2) && !this->is_closed()) {
         this->manual_scroll = 1;
         TRaderMapCore::open_free_map_view();
         TRaderMapCore::show_radar();
-        TWindowCtrl::set_flag_bit0();
+        TWindowCtrl::set_area_map_open();
         {
             f32 c = 0.0f;
             this->pan_x_speed = c;
             this->pan_y_speed = c;
             this->zoom_speed = c;
         }
+    }
+}
+
+void TWindowSubAreaMapDisp::update_manual_scroll() {
+    ControllerInputContext *pad;
+    if (this->manual_scroll != 0) {
+        pad = &controller_input_state.controllers[0];
+        if (test_held_buttons_with_cstick(pad, BUTTON_UP) ||
+            test_held_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_UP)) {
+            this->pan_y_speed += 6.0f;
+        }
+        if (test_held_buttons_with_cstick(pad, BUTTON_DOWN) ||
+            test_held_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_DOWN)) {
+            this->pan_y_speed -= 6.0f;
+        }
+        if (test_held_buttons_with_cstick(pad, BUTTON_LEFT) ||
+            test_held_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_LEFT)) {
+            this->pan_x_speed += 6.0f;
+        }
+        if (test_held_buttons_with_cstick(pad, BUTTON_RIGHT) ||
+            test_held_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_RIGHT)) {
+            this->pan_x_speed -= 6.0f;
+        }
+        if (test_held_buttons_with_cstick(pad, BUTTON_L)) {
+            this->zoom_speed -= 6.0f;
+        }
+        if (test_held_buttons_with_cstick(pad, BUTTON_R)) {
+            this->zoom_speed += 6.0f;
+        }
+        TRaderMapCore::pan_horizontal(this->pan_x_speed);
+        TRaderMapCore::pan_vertical(this->pan_y_speed);
+        TRaderMapCore::add_zoom_distance(this->zoom_speed);
+        this->pan_x_speed *= 0.8f;
+        this->pan_y_speed *= 0.8f;
+        this->zoom_speed *= 0.8f;
     }
 }

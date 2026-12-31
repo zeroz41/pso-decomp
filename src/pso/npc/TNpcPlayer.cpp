@@ -1,4 +1,3 @@
-#define TNPCPLAYER_CPP
 #include "pso/player/TPlyDispData.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/player/TPlyCharData.h"
@@ -9,6 +8,7 @@
 #include "pso/network/TGameProtocol.h"
 #include "pso/object/base/TObjAction.h"
 #include "pso/npc/TNpcPlayer.h"
+#include "pso/player/PlayerCharacterRecord.h"
 #include "pso/technique/TechniqueId.h"
 #include "types.h"
 #include "pso/network/protocol/subcmd_6x.h"
@@ -56,6 +56,7 @@
 #include "pso/system/Difficulty.h"
 #include "pso/item/ItemType.h"
 #include "pso/object/base/ActorStatusFlags.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
 
 disp_data_part2 *npc_player_char_data_buffer;
 s32 quest_npc_visual_pending;
@@ -768,8 +769,6 @@ void TNpcPlayer::ensure_rock_singleton() {
     }
 }
 
-#include "pso/npc/TNpcPlayerHelpers.h"
-
 TPlyCharData *TNpcPlayer::build_npc_player_record(s32 index) {
     s32 mode;
     s32 diff;
@@ -778,9 +777,9 @@ TPlyCharData *TNpcPlayer::build_npc_player_record(s32 index) {
 
     if (quest_npc_visual_pending != 0) {
         quest_npc_visual_pending = 0;
-        copy_player_visual_record(&npc_player_visual_record, &quest_npc_visual_record);
+        npc_player_visual_record = quest_npc_visual_record;
     } else {
-        copy_player_visual_record(&npc_player_visual_record, &npc_player_char_data_buffer[index]);
+        npc_player_visual_record = npc_player_char_data_buffer[index];
     }
     npc_player_visual_record.bswap();
     delete[] npc_player_char_data_buffer;
@@ -801,27 +800,27 @@ TPlyCharData *TNpcPlayer::build_npc_player_record(s32 index) {
     }
     switch (mode) {
     case DIFFICULTY_NORMAL:
-        send_command(npc_player_visual_record.char_class, 5, npc_player_equipment_normal[index], lvl,
-                     &npc_player_char_data);
+        init_character_items_and_stats(npc_player_visual_record.char_class, 5, npc_player_equipment_normal[index], lvl,
+                                       &npc_player_char_data);
         break;
     case DIFFICULTY_HARD:
-        send_command(npc_player_visual_record.char_class, 5, npc_player_equipment_hard[index], lvl,
-                     &npc_player_char_data);
+        init_character_items_and_stats(npc_player_visual_record.char_class, 5, npc_player_equipment_hard[index], lvl,
+                                       &npc_player_char_data);
         break;
     case DIFFICULTY_VERY_HARD:
-        send_command(npc_player_visual_record.char_class, 5, npc_player_equipment_very_hard[index], lvl,
-                     &npc_player_char_data);
+        init_character_items_and_stats(npc_player_visual_record.char_class, 5, npc_player_equipment_very_hard[index],
+                                       lvl, &npc_player_char_data);
         break;
     case DIFFICULTY_ULTIMATE:
-        send_command(npc_player_visual_record.char_class, 5, npc_player_equipment_ultimate[index], lvl,
-                     &npc_player_char_data);
+        init_character_items_and_stats(npc_player_visual_record.char_class, 5, npc_player_equipment_ultimate[index],
+                                       lvl, &npc_player_char_data);
         break;
     default:
-        send_command(npc_player_visual_record.char_class, 5, npc_player_equipment_very_hard[index], lvl,
-                     &npc_player_char_data);
+        init_character_items_and_stats(npc_player_visual_record.char_class, 5, npc_player_equipment_very_hard[index],
+                                       lvl, &npc_player_char_data);
         break;
     }
-    copy_player_visual_record(&npc_player_char_data.m_disp_part2, &npc_player_visual_record);
+    npc_player_char_data.m_disp_part2 = npc_player_visual_record;
     return &npc_player_char_data;
 }
 
@@ -837,10 +836,10 @@ TPlyCharData *load_npc_player_template(s32 index) {
     npc_player_char_data_buffer = new disp_data_part2[NPC_PLAYER_TEMPLATE_COUNT];
     if (quest_npc_visual_pending != 0) {
         quest_npc_visual_pending = 0;
-        copy_player_visual_record(&npc_player_visual_record, &quest_npc_visual_record);
+        npc_player_visual_record = quest_npc_visual_record;
     } else {
         read_disc_file(npc_player_char_file_name, npc_player_char_data_buffer);
-        copy_player_visual_record(&npc_player_visual_record, &npc_player_char_data_buffer[index]);
+        npc_player_visual_record = npc_player_char_data_buffer[index];
     }
     npc_player_visual_record.bswap();
     delete[] npc_player_char_data_buffer;
@@ -861,27 +860,27 @@ TPlyCharData *load_npc_player_template(s32 index) {
     }
     switch (mode) {
     case DIFFICULTY_NORMAL:
-        TNpcPlayer::send_command(npc_player_visual_record.char_class, 5, npc_player_equipment_normal[index], lvl,
-                                 &npc_player_char_data);
+        init_character_items_and_stats(npc_player_visual_record.char_class, 5, npc_player_equipment_normal[index], lvl,
+                                       &npc_player_char_data);
         break;
     case DIFFICULTY_HARD:
-        TNpcPlayer::send_command(npc_player_visual_record.char_class, 5, npc_player_equipment_hard[index], lvl,
-                                 &npc_player_char_data);
+        init_character_items_and_stats(npc_player_visual_record.char_class, 5, npc_player_equipment_hard[index], lvl,
+                                       &npc_player_char_data);
         break;
     case DIFFICULTY_VERY_HARD:
-        TNpcPlayer::send_command(npc_player_visual_record.char_class, 5, npc_player_equipment_very_hard[index], lvl,
-                                 &npc_player_char_data);
+        init_character_items_and_stats(npc_player_visual_record.char_class, 5, npc_player_equipment_very_hard[index],
+                                       lvl, &npc_player_char_data);
         break;
     case DIFFICULTY_ULTIMATE:
-        TNpcPlayer::send_command(npc_player_visual_record.char_class, 5, npc_player_equipment_ultimate[index], lvl,
-                                 &npc_player_char_data);
+        init_character_items_and_stats(npc_player_visual_record.char_class, 5, npc_player_equipment_ultimate[index],
+                                       lvl, &npc_player_char_data);
         break;
     default:
-        TNpcPlayer::send_command(npc_player_visual_record.char_class, 5, npc_player_equipment_normal[index], lvl,
-                                 &npc_player_char_data);
+        init_character_items_and_stats(npc_player_visual_record.char_class, 5, npc_player_equipment_normal[index], lvl,
+                                       &npc_player_char_data);
         break;
     }
-    copy_player_visual_record(&npc_player_char_data.m_disp_part2, &npc_player_visual_record);
+    npc_player_char_data.m_disp_part2 = npc_player_visual_record;
     return &npc_player_char_data;
 }
 
@@ -912,29 +911,12 @@ TNpcPlayer::TNpcPlayer(u16 leader_id, u16 self_id, int template_id, TObject *par
     still_frames = 0;
     leader_view = new NpcPlayerView(leader_id);
     self_view = new NpcPlayerView(self_id);
-    ai_params.copy(&npc_player_ai_templates[template_index]);
+    ai_params = npc_player_ai_templates[template_index];
     if (self_view != 0 && self_view->player != 0) {
         VecCopy(&goal, &self_view->player->position);
         init_equipment();
     }
     escort_leader = 0;
-}
-
-void TNpcPlayer::AiParams::copy(AiParams *src) {
-    npc_id = src->npc_id;
-    base_level = src->base_level;
-    technique_flags = src->technique_flags;
-    enemy_lock_on_range = src->enemy_lock_on_range;
-    min_distance_from_player = src->min_distance_from_player;
-    max_distance_from_player = src->max_distance_from_player;
-    enemy_unlock_range = src->enemy_unlock_range;
-    block_range = src->block_range;
-    attack_range = src->attack_range;
-    attack_technique_level = src->attack_technique_level;
-    support_technique_level = src->support_technique_level;
-    attack_probability = src->attack_probability;
-    attack_technique_probability = src->attack_technique_probability;
-    escort_keep_distance = src->escort_keep_distance;
 }
 
 TNpcPlayer::TNpcPlayer(u16 leader_id, u16 self_id, int template_id, s32 escort, TObject *parent) : TObject(parent) {
@@ -964,7 +946,7 @@ TNpcPlayer::TNpcPlayer(u16 leader_id, u16 self_id, int template_id, s32 escort, 
     still_frames = 0;
     leader_view = new NpcPlayerView(leader_id);
     self_view = new NpcPlayerView(self_id);
-    ai_params.copy(&npc_player_ai_templates[template_index]);
+    ai_params = npc_player_ai_templates[template_index];
     if (self_view != 0 && self_view->player != 0) {
         VecCopy(&goal, &self_view->player->position);
         init_equipment();
@@ -1479,7 +1461,7 @@ void TNpcPlayer::send_walk_request() {
     G_WalkToPosition_6x40 m;
     m.init();
     if (self_view != 0) {
-        m.header.client_id = self_view->get_client_id();
+        m.entity_id = self_view->get_client_id();
         m.pos.x = move_target.x;
         m.pos.z = move_target.z;
         m.flags = 0;
@@ -1494,7 +1476,7 @@ void TNpcPlayer::send_run_request() {
     G_MoveToPosition_6x41_6x42 m;
     m.init();
     if (self_view != 0) {
-        m.header.client_id = self_view->get_client_id();
+        m.entity_id = self_view->get_client_id();
         m.pos.x = move_target.x;
         m.pos.z = move_target.z;
         m.send();
@@ -1568,7 +1550,7 @@ void TNpcPlayer::request_technique_cast(s32 kind) {
         request_chatter(PARTNER_REMARK_CAST_OTHER_TECHNIQUE);
     }
     if (player->try_camera_action(kind) != 0) {
-        cmd.header.client_id = self_view->get_client_id();
+        cmd.entity_id = self_view->get_client_id();
         cmd.params.technique_number = kind;
         cmd.params.target_count = 1;
         if (kind == TECHNIQUE_RESTA || kind == TECHNIQUE_ANTI) {
@@ -2093,9 +2075,9 @@ s32 NpcPlayerView::scan_nearby_enemies(Vec *pos, f32 range) {
         targets[j].entity_id = NO_ENTITY_ID;
         targets[j].distance_sq = 0.0f;
     }
-    i = TLobby::get_registered_player_count();
+    i = get_registered_player_count();
     range *= range;
-    for (; i < TLobby::get_registered_player_count() + TObjEneDD::get_enemy_count(); i++) {
+    for (; i < get_registered_player_count() + TObjEneDD::get_enemy_count(); i++) {
         actor = (TObjColli *)TObjPlayer::get_player_data(i);
         if (!is_active(actor) || !(actor->actorFlags & ACTOR_FLAG_ENEMY)) {
             continue;
@@ -2208,16 +2190,15 @@ s32 NpcPlayerView::probe_obstacles() {
     }
     VecCopy(&sweep->position, &player->position);
     probe->rotation.y = goal_angle;
-    for (i = TLobby::get_registered_player_count();
-         i < TLobby::get_registered_player_count() + TObjEneDD::get_enemy_count() + get_registered_object_count();
-         i++) {
+    for (i = get_registered_player_count();
+         i < get_registered_player_count() + TObjEneDD::get_enemy_count() + get_registered_object_count(); i++) {
         actor = (TObjColli *)TObjPlayer::get_player_data(i);
         if ((actor != NULL) && !(actor->actorFlags & ACTOR_FLAG_ITEM)) {
             contact = probe->find_actor_body_contact(actor, 10000.0f);
             if (contact != NULL) {
                 if (actor->actorFlags & ACTOR_FLAG_OBJECT) {
                     if (!(contact->flags & 8) && !(contact->flags & 0x100) && !(contact->flags & 0x200)) {
-                        copy_collision_body(&obstacle_body, contact);
+                        obstacle_body = *contact;
                         obstacle_angle = actor->rotation.y;
                         status |= NPC_STATUS_OBSTACLE_AHEAD;
                         return 1;
@@ -2348,7 +2329,7 @@ s32 TNpcPlayer::route_around_object(Vec *out) {
     Vec to;
     Vec toSelf;
     f32 r;
-    copy_collision_body(&info, &self_view->obstacle_body);
+    info = self_view->obstacle_body;
     if (info.shape == COLLISION_SHAPE_SPHERE || info.shape == COLLISION_SHAPE_SPHERE ||
         (info.half_width <= 12.0f && info.shape == COLLISION_SHAPE_BOX && info.half_width == info.radius)) {
         TObjPlayer *t = self_view->player;
@@ -2584,11 +2565,11 @@ void TNpcPlayer::deliver_partner_chatter() {
     if (id != NO_ENTITY_ID) {
         text = get_partner_custom_text(chatter_id, id);
         if (text != 0) {
-            TWindowCtrl::open(id, text, 0x1B);
+            TWindowCtrl::open_text_balloon(id, text, 0x1B);
         } else {
             text = npc_partner_dialogue_state[chatter_id].text;
             if (text[0] != 0) {
-                TWindowCtrl::open(id, text, 0x1B);
+                TWindowCtrl::open_text_balloon(id, text, 0x1B);
             }
         }
     }
@@ -2707,7 +2688,7 @@ void TNpcPlayer::send_partner_attack_stage_request() {
     case 0:
         cmd43.init();
         if (self_view != NULL) {
-            cmd43.header.client_id = self_view->get_client_id();
+            cmd43.entity_id = self_view->get_client_id();
             cmd43.action_type = PLAYER_ATTACK_KIND_NORMAL;
             target = find_active_entity_by_id(self_view->get_target_id());
             if (target != NULL) {
@@ -2725,7 +2706,7 @@ void TNpcPlayer::send_partner_attack_stage_request() {
     case 1:
         cmd44.init();
         if (self_view != NULL) {
-            cmd44.header.client_id = self_view->get_client_id();
+            cmd44.entity_id = self_view->get_client_id();
             cmd44.action_type = PLAYER_ATTACK_KIND_HEAVY;
             target = find_active_entity_by_id(self_view->get_target_id());
             if (target != NULL) {
@@ -2743,7 +2724,7 @@ void TNpcPlayer::send_partner_attack_stage_request() {
     case 2:
         cmd45.init();
         if (self_view != NULL) {
-            cmd45.header.client_id = self_view->get_client_id();
+            cmd45.entity_id = self_view->get_client_id();
             cmd45.action_type = PLAYER_ATTACK_KIND_HEAVY;
             target = find_active_entity_by_id(self_view->get_target_id());
             if (target != NULL) {

@@ -107,11 +107,6 @@ void TDLGraph::init_dl_graph_entries() {
     }
 }
 
-void copy_graph_sample(TDLGraphSample *dst, TDLGraphSample *src) {
-    dst->frame = src->frame;
-    dst->progress = src->progress;
-}
-
 // Records a reading unless the frame or the progress is unchanged; returns whether it did.
 s32 TDLGraph::push_sample(s32 frame, f32 progress) {
     s32 i;
@@ -120,7 +115,7 @@ s32 TDLGraph::push_sample(s32 frame, f32 progress) {
         return 0;
     }
     for (i = ARRAY_COUNT(m_samples) - 1; i > 0; i--) {
-        copy_graph_sample(&m_samples[i], &m_samples[i - 1]);
+        m_samples[i] = m_samples[i - 1];
     }
     m_samples[0].frame = frame;
     m_samples[0].progress = progress;

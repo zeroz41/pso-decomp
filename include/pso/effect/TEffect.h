@@ -48,7 +48,7 @@ struct TextureFrameSlot {
 };
 
 // The particle textures from effect_nt.gvm, bound by load_effect_resources.
-__declspec(section ".data") extern NJS_TEXLIST shared_effect_texture_list;
+extern NJS_TEXLIST shared_effect_texture_list;
 // EFFECT_NT.REL, the effect models.
 extern NJS_OBJECT **effect_rel;
 

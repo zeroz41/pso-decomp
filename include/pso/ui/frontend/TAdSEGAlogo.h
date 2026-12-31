@@ -27,6 +27,10 @@ extern NJS_TEXLIST texture_logo_e_descriptor;
 extern NJS_TEXLIST *logo_texture_e_handle;
 void register_texture_logo_e(void);
 
+inline NJS_TEXLIST *get_logo_texture_e_handle() {
+    return logo_texture_e_handle;
+}
+
 extern int sega_logo_done_flag;
 
 void free_held_object();

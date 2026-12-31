@@ -1,4 +1,3 @@
-#define OFFLINEGAMESCENE_CPP
 #include "pso/system/scene/OfflineGameScene.h"
 #include "pso/quest/TQuestTask.h"
 #include "types.h"
@@ -38,7 +37,6 @@
 #include "pso/map/FloorArea.h"
 #include "pso/map/FloorResourceCallbacks.h"
 #include "pso/ui/frontend/TAdMultiSelGameModeGC.h"
-#include "pso/ui/frontend/MultiSelRuleReset.h"
 #include "pso/quest/challenge/TChallenge4P.h"
 #include "pso/ui/window/TWindowCtrlMain.h"
 #include "pso/ui/window/TWindowCtrl.h"
@@ -58,7 +56,7 @@
 #include "pso/ui/city/THunterGuildSeqOffline.h"
 #include "pso/object/warp/TObjCityMainWarp.h"
 #include "pso/ui/chat/ShortMail.h"
-#include "pso/ui/window/TSnapshotFileSetup.h"
+#include "pso/network/InfoBoardRequests.h"
 #include "pso/ui/window/TWindowSubComCard_CardSlots.h"
 #include "pso/audio/TSeSound.h"
 #include "pso/network/protocol/choice_search.h"
@@ -66,7 +64,7 @@
 #include "pso/object/key/TOKeyJungleMain.h"
 #include "pso/network/TradeProposalCmd.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
-#include "pso/boss/derolle/TObjBoss2Tunnel_Snapshot.h"
+#include "pso/system/GameUtil.h"
 #include "pso/boss/olgaflow/Boss6PlayerSnapshots.h"
 #include "pso/player/TPlyCharData.h"
 #include "pso/player/PlayerSlots.h"
@@ -79,7 +77,7 @@
 #include "pso/system/ControllerInput.h"
 #include "pso/map/FloorTransition.h"
 #include "pso/player/PlayerCommands.h"
-#include "pso/quest/GlobalNewDelete.h"
+#include "pso/system/GlobalNewDelete.h"
 #include <ginja/gjSystem.h>
 #include "pso/map/area/AreaScene.h"
 #include "pso/quest/QuestFlagCommand.h"
@@ -105,7 +103,6 @@
 #include "pso/ui/TVMSave.h"
 #include "pso/item/FloorItemSync.h"
 #include "pso/item/TItemIdCounters.h"
-#include "pso/ui/hud/SplitScreenQuery.h"
 
 // Load and release hooks of the offline game scene, in pairs: init_offline_game_scene runs
 // each load front to back (run_load_callback_table), teardown_scene each release
@@ -150,13 +147,13 @@ FloorResourceCallbacks offline_game_scene_callbacks[48] = {
     { reset_auto_reply_flags_callback, clear_auto_reply_flags },
     { reset_info_board_on_load, reset_info_board_on_unload },
     { init_received_guild_cards, free_received_guild_cards },
-    { reset_com_card_list_callback, TLobby::reset_state },
+    { reset_com_card_list_callback, reset_com_card_list_on_unload },
     { clear_received_symbol_chat, symbol_chat_on_floor_free_stub },
     { reset_choice_search_data, free_choice_search_data },
     { init_char_slots, free_char_slots },
     { init_jungle_key_slots, unload_jungle_key_slots },
     { reset_trade_state_on_scene_load, reset_trade_state_on_scene_unload },
-    { TObjBoss2Tunnel::reset_state, TObjBoss2Tunnel::free_resources },
+    { ScreenSnapshotCard::reset_state, ScreenSnapshotCard::free_resources },
     { load_bg_multi_textures, release_bg_multi_textures },
     { clear_boss6_player_snapshots, NULL },
 };
@@ -181,7 +178,7 @@ void set_view_count(int count) {
     split_screen_view_count = count;
 }
 
-void TLobby::clear_quest_active_flag() {
+void clear_quest_active_flag() {
     quest_active_flag = 0;
 }
 
@@ -209,12 +206,12 @@ void init_offline_game_scene(void) {
     if (is_load_reset_pending()) {
         clear_load_reset_request();
         run_reset_callback();
-        TLobby::clear_reset_callback();
+        clear_reset_callback();
         TLoadCtrl::cleanup_scene();
         TObjPlayer::send_local_player_visible();
         return;
     }
-    TLobby::clear_reset_callback();
+    clear_reset_callback();
     quest_flag_sync_stub();
     offline_scene_init_stub_c();
     apply_char_to_players();
@@ -229,7 +226,7 @@ void init_offline_game_scene(void) {
     main_task.begin_frame();
     main_task.run_task();
     main_task.render_screen_overlay();
-    player_count = TLobby::get_registered_player_count();
+    player_count = get_registered_player_count();
     for (i = 0; i < player_count; i++) {
         player_data = TObjPlayer::get_player_data(i);
         if (player_data != NULL) {
@@ -413,7 +410,7 @@ void run_offline_area_transfer(void) {
     reset_controller_input_state();
     render_tick();
     render_tick();
-    for (i = 0; i < TLobby::get_registered_player_count(); i++) {
+    for (i = 0; i < get_registered_player_count(); i++) {
         TObjPlayer *q = TObjPlayer::get_player_data(i);
         if (q != NULL) {
             q->set_parent(&holder);
@@ -432,7 +429,7 @@ void run_offline_area_transfer(void) {
     main_task.begin_frame();
     main_task.run_task();
     main_task.render_screen_overlay();
-    for (j = 0; j < TLobby::get_registered_player_count(); j++) {
+    for (j = 0; j < get_registered_player_count(); j++) {
         p = TObjPlayer::get_player_data(j);
         if (p != NULL) {
             p->set_parent(tl_03);
@@ -456,7 +453,7 @@ void rebuild_area_keep_players() {
     render_tick();
     TObjPlayer::refresh_player_lobby_headers();
     TObjPlayer::create_active_players();
-    for (i = 0; i < TLobby::get_registered_player_count(); i++) {
+    for (i = 0; i < get_registered_player_count(); i++) {
         TObjPlayer *q = TObjPlayer::get_player_data(i);
         if (q != NULL) {
             q->set_parent(&holder);
@@ -505,7 +502,7 @@ void rebuild_area_keep_players() {
     main_task.begin_frame();
     main_task.run_task();
     main_task.render_screen_overlay();
-    for (j = 0; j < TLobby::get_registered_player_count(); j++) {
+    for (j = 0; j < get_registered_player_count(); j++) {
         p = TObjPlayer::get_player_data(j);
         if (p != NULL) {
             p->set_parent(tl_03);
@@ -527,7 +524,7 @@ void reload_offline_area() {
     render_tick();
     render_tick();
     recreate_split_screen_players();
-    for (i = 0; i < TLobby::get_registered_player_count(); i++) {
+    for (i = 0; i < get_registered_player_count(); i++) {
         TObjPlayer *q = TObjPlayer::get_player_data(i);
         if (q != NULL) {
             q->set_parent(&holder);
@@ -565,13 +562,13 @@ void reload_offline_area() {
     TLoadCtrl::cleanup_scene();
     if (is_load_reset_pending()) {
         clear_load_reset_request();
-        TLobby::clear_reset_callback();
+        clear_reset_callback();
     }
-    TLobby::clear_reset_callback();
+    clear_reset_callback();
     main_task.begin_frame();
     main_task.run_task();
     main_task.render_screen_overlay();
-    for (j = 0; j < TLobby::get_registered_player_count(); j++) {
+    for (j = 0; j < get_registered_player_count(); j++) {
         p = TObjPlayer::get_player_data(j);
         if (p != NULL) {
             p->set_parent(tl_03);
@@ -602,8 +599,6 @@ void TAdSelectGameModeGC::enable_camera() {
     TCameraCtrl::reset_mode();
 }
 
-#include "pso/system/scene/OfflineGameSceneHelpers.h"
-
 void reset_quest_state() {
     TRaderMapCore::free_map_data();
     clear_switch_table();
@@ -616,11 +611,11 @@ void reset_quest_state() {
     }
     clear_enabled_main_warps();
     THunterGuildSeqOffline::reset_quest_result_callbacks();
-    TLobby::clear_quest_active_flag();
-    TLobby::reset_door_state();
+    clear_quest_active_flag();
+    clear_switch_doors_force_closed();
     TObjDoor::reset_instance();
-    TLobby::set_cleanup_flag();
-    TLobby::restore_warp_dest_floor();
+    enable_quest_warp();
+    restore_warp_dest_floor();
     clear_ult_map();
 }
 
@@ -678,7 +673,7 @@ void reset_offline_quest_game() {
     switch_to_fallback_main_phase();
     clear_area_change_pending();
     clear_area_reload_pending();
-    TLobby::clear_quest_active_flag();
+    clear_quest_active_flag();
 }
 
 void reset_offline_game() {
@@ -686,7 +681,7 @@ void reset_offline_game() {
     switch_to_fallback_main_phase();
     clear_area_change_pending();
     clear_area_reload_pending();
-    TLobby::clear_quest_active_flag();
+    clear_quest_active_flag();
 }
 
 TPlyCharData global_character_data;

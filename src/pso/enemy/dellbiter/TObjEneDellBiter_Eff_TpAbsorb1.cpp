@@ -9,7 +9,7 @@
 #include <ginja/AngleLookup.h>
 #include "pso/map/CsnQuery.h"
 #include "pso/enemy/dd/TObjEneDD.h"
-#include "pso/boss/derolle/TObjBoss2Tunnel_Snapshot.h"
+#include "pso/system/GameUtil.h"
 #include "pso/object/base/TObjBase.h"
 #include "AngleUnits.h"
 #include "pso/object/base/AttackKind.h"
@@ -127,7 +127,7 @@ void TObjEneDellBiter_Eff_TpAbsorb1::run_task() {
         }
         attack.kind = dell_biter_tp_absorb_attack.kind;
         attack.power = power;
-        call_vt13_with_default(&dell_biter_tp_absorb_hit_params, &attack, attack_history);
+        deliver_direct(&dell_biter_tp_absorb_hit_params, &attack, attack_history);
         return;
     }
     queue_destruction();

@@ -11,4 +11,18 @@ struct CsnGroundCandidates {
     CsnGroup *groups[16];
 };
 
+#include "ArrayCount.h"
+#include "types.h"
+
+inline void CsnGroundCandidates::clear() {
+    s32 i;
+    for (i = 0; i < ARRAY_COUNT(this->groups); i++) {
+        this->groups[i] = NULL;
+    }
+}
+
+inline CsnGroundCandidates::CsnGroundCandidates() {
+    clear();
+}
+
 #endif

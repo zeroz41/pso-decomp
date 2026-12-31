@@ -70,10 +70,6 @@ struct MagEditData {
     s8 *evolution_stages;
 };
 
-// The files TItemMag::load_data_files reads (TItemMagSub.cpp).
-extern const char item_mag_motion_path[20];
-extern const char item_mag_edit_path[20];
-
 // itemmagmotion.dat, one record per mag motion type (TItemMag::load_data_files).
 extern MagFollowParameters *item_mag_motions;
 
@@ -197,5 +193,44 @@ LAYOUT_ASSERT(MagOffset_trigger_modes, offsetof(TItemMag, trigger_modes) == 0x1C
 LAYOUT_ASSERT(MagOffset_action_cooldown, offsetof(TItemMag, action_cooldown) == 0x1C8);
 LAYOUT_ASSERT(MagOwnerWatchOffset, offsetof(TItemMag, owner_watch) == 0x1D4);
 LAYOUT_ASSERT(MagSize, sizeof(TItemMag) == 0x1E0);
+
+inline s16 TItemMag::get_synchro() {
+    return stats.synchro;
+}
+
+inline s16 TItemMag::get_iq() {
+    return stats.iq;
+}
+
+inline s16 TItemMag::get_mind_level() {
+    return stats.get_mind_level();
+}
+
+inline s16 TItemMag::get_dex_level() {
+    return stats.get_dex_level();
+}
+
+inline s16 TItemMag::get_pow_level() {
+    return stats.get_pow_level();
+}
+
+inline s16 TItemMag::get_def_level() {
+    return stats.get_def_level();
+}
+
+inline int TItemMag::is_local() {
+    return state & MAG_LOCAL;
+}
+
+inline int is_mag_full(TItemMag *mag) {
+    if (mag->feeds_while_full < 2.0f) {
+        return 0;
+    }
+    return 1;
+}
+
+inline u32 TItemMag::is_inactive() {
+    return state & MAG_INACTIVE;
+}
 
 #endif

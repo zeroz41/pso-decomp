@@ -2,7 +2,7 @@
 #include "pso/enemy/EnemyTargeting.h"
 #include "pso/system/BmlAccessors.h"
 #include "types.h"
-#include "pso/quest/GlobalNewDelete.h"
+#include "pso/system/GlobalNewDelete.h"
 #include <ginja/ChunkModelDraw.h>
 #include "pso/object/base/TObjMotion.h"
 #include "pso/enemy/deldepth/TObjEneDelDepth.h"
@@ -122,24 +122,4 @@ void DelDepthMotion::draw_model_part() {
 
 s32 DelDepthMotion::get_type() {
     return motion;
-}
-
-int TObjEneDelDepth::find_nearest_enemy_with_flag(Vec *direction, f32 range) {
-    s32 target_id;
-    this->actorFlags |= ACTOR_FLAG_HIDDEN;
-    target_id = find_nearest_hittable_enemy(direction, range);
-    this->actorFlags &= ~ACTOR_FLAG_HIDDEN;
-    return static_cast<u16>(target_id);
-}
-
-int TObjEneDelDepth::get_flag_bit4() {
-    return (this->actorFlags & 0x10) != 0;
-}
-
-f32 TObjEneDelDepth::get_bomb_speed() {
-    return bombSpeed;
-}
-
-BmlResource *TObjEneDelDepth::get_data() {
-    return shared_resource;
 }

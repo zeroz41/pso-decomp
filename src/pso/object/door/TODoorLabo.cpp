@@ -32,30 +32,29 @@
 #include "pso/render/psoLoadTexture.h"
 #include <ginja/MatrixStack.h>
 #include "pso/quest/QuestFloorDesignation.h"
-#include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/system/GameModeQueries.h"
 #include "ArrayCount.h"
 
 struct BmlResource;
 struct NJS_TEXLIST;
 
 extern "C" {
-__declspec(section ".data") const char *bm_o_door_seabed01_model_names[2] = { "fs_obj_doorx4_atui.gj", NULL };
-__declspec(section ".data") const char *bm_o_door_seabed01_motion_names[2] = { "fs_obj_doorx4_atui.njm", NULL };
+const char *bm_o_door_seabed01_model_names[2] = { "fs_obj_doorx4_atui.gj", NULL };
+const char *bm_o_door_seabed01_motion_names[2] = { "fs_obj_doorx4_atui.njm", NULL };
 BmlResourceDescriptor bm_o_door_seabed01_resource_descriptor = { "bm_o_door_seabed01.bml",
                                                                  bm_o_door_seabed01_model_names,
                                                                  bm_o_door_seabed01_motion_names, 1, 1 };
-__declspec(section ".data") const char *bm_o_door_seabed01_u_model_names[2] = { "fs_obj_doorx4_u.gj", NULL };
-__declspec(section ".data") const char *bm_o_door_seabed01_u_motion_names[2] = { "fs_obj_doorx4_u.njm", NULL };
+const char *bm_o_door_seabed01_u_model_names[2] = { "fs_obj_doorx4_u.gj", NULL };
+const char *bm_o_door_seabed01_u_motion_names[2] = { "fs_obj_doorx4_u.njm", NULL };
 BmlResourceDescriptor bm_o_door_seabed01_u_resource_descriptor = { "bm_o_door_seabed01_u.bml",
                                                                    bm_o_door_seabed01_u_model_names,
                                                                    bm_o_door_seabed01_u_motion_names, 1, 1 };
-__declspec(section ".data")
 const char *bm_obj_door_labo_model_names[3] = { "obj_o_labodoor_l.gj", "obj_o_labodoor_l2.gj", NULL };
-__declspec(section ".data") const char *bm_obj_door_labo_motion_names[2] = { "obj_o_labodoor_l.njm", NULL };
+const char *bm_obj_door_labo_motion_names[2] = { "obj_o_labodoor_l.njm", NULL };
 BmlResourceDescriptor labo_door_resource_descriptor = { "bm_obj_door_labo.bml", bm_obj_door_labo_model_names,
                                                         bm_obj_door_labo_motion_names, 2, 1 };
-__declspec(section ".data") const char *bm_obj_labodoor_nrm_model_names[2] = { "obj_m_cdoor_l.gj", NULL };
-__declspec(section ".data") const char *bm_obj_labodoor_nrm_motion_names[2] = { "obj_m_cdoor_l.njm", NULL };
+const char *bm_obj_labodoor_nrm_model_names[2] = { "obj_m_cdoor_l.gj", NULL };
+const char *bm_obj_labodoor_nrm_motion_names[2] = { "obj_m_cdoor_l.njm", NULL };
 BmlResourceDescriptor labo_door_resource_descriptor_2 = { "bm_obj_labodoor_nrm.bml", bm_obj_labodoor_nrm_model_names,
                                                           bm_obj_labodoor_nrm_motion_names, 1, 1 };
 }
@@ -467,7 +466,6 @@ void free_labo_door_resources(void) {
 }
 
 TODoorLabo::TODoorLabo(TObject *parent, ObjectSetData *set_data) : TODoorFourLightBase(parent, set_data) {
-    FourLightNodeTable tbl;
     s32 i;
 
     m_name = odoor_labo_class_name;
@@ -478,10 +476,12 @@ TODoorLabo::TODoorLabo(TObject *parent, ObjectSetData *set_data) : TODoorFourLig
     motion = get_bml_motion(labo_door_bml_resource, 0);
     animation_end_frame = (f32)motion->nbFrame - 1.0f;
     animation_step = 0.5f;
-    tbl = door_labo_link_table;
-    for (i = 0; i < ARRAY_COUNT(tbl.node); i++) {
-        if (tbl.node[i] != -1) {
-            light_nodes[i] = find_object_node(model, tbl.node[i]);
+    {
+        FourLightNodeTable tbl = door_labo_link_table;
+        for (i = 0; i < ARRAY_COUNT(tbl.node); i++) {
+            if (tbl.node[i] != -1) {
+                light_nodes[i] = find_object_node(model, tbl.node[i]);
+            }
         }
     }
     light_count = 1;

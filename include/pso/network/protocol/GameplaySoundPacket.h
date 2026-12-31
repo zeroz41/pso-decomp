@@ -9,8 +9,7 @@
 // another area. The handler means to play it without a position when client_id is NO_ENTITY_ID,
 // but it reads client_id as an s16 and compares it with 0xFFFF, which is never equal.
 // Size checked: init_6xB2_play_sound sets the header size to 3 words.
-struct G_PlaySound_6xB2 : game_subcommand {
-    G_ClientIDHeader header;
+struct G_PlaySound_6xB2 : G_ClientIDHeader {
     s8 area; // the sender's get_current_floor_area()
     u8 unused;
     u16 client_id;

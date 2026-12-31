@@ -72,4 +72,19 @@ extern FollowCameraInitPose *follow_camera_init_pose_table[4];
 void on_camera_reset();
 void on_view_state_reset();
 
+inline void TCamera::set_target_pos(Vec *pos) {
+    target.x = pos->x;
+    target.y = pos->y;
+    target.z = pos->z;
+}
+
+#include "pso/player/TObjPlayer.h"
+
+inline void TCamera::set_target(TObjPlayer *object) {
+    actor = object;
+    if (object != NULL) {
+        actor_id = object->get_entity_id();
+    }
+}
+
 #endif

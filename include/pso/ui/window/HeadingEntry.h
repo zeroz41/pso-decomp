@@ -6,7 +6,7 @@
 struct WindowDrawContext;
 struct NJS_TEXLIST;
 
-__declspec(section ".data") extern NJS_TEXLIST f256_hyouji_texlist;
+extern NJS_TEXLIST f256_hyouji_texlist;
 
 // HeadingEntry::state: how the heading's tab is drawn (the window_tab_uv_table row) and which
 // colour its text gets. Named after what the windows do when they set it.

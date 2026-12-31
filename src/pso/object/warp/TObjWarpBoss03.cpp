@@ -9,10 +9,6 @@
 
 const char *warp_boss03_name = "TObjWarpBoss03";
 
-TObjBase *TObjWarpJungMain::create(ObjectSetData *set_data) {
-    return new TObjWarpJungMain(tl_05, set_data);
-}
-
 TObjWarpBoss03::TObjWarpBoss03(TObject *parent, ObjectSetData *set_data) : TObjAreaWarp(parent, set_data) {
     m_name = warp_boss03_name;
     warp_range = 20.0f;

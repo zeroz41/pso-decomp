@@ -4,7 +4,6 @@
 #include "types.h"
 #include <stddef.h>
 #include "pso/system/task/TObject.h"
-#include "pso/math/TMath.h"
 #include "pso/system/NinjaTypes.h"
 
 // A selection cell or cursor quad carries screen bounds and texture coordinates.
@@ -18,7 +17,7 @@ struct CharacterSelectionQuad {
 // and render.
 struct TAdChrSelPlyPlateGC : public TObject {
     static const char *name;
-    TAdChrSelPlyPlateGC(TObject *parent, vec2f *pos);
+    TAdChrSelPlyPlateGC(TObject *parent, NJS_POINT2 *pos);
     virtual ~TAdChrSelPlyPlateGC();
     virtual void run_task();
     virtual void render();
@@ -46,7 +45,7 @@ struct TAdChrSelPlyPlateGC : public TObject {
     int get_captured_active_player();
     void set_select_mode(int mode);
     static NJS_TEXLIST *get_cursor_texture_list();
-    static TAdChrSelPlyPlateGC *create_singleton(TObject *parent, vec2f *pos);
+    static TAdChrSelPlyPlateGC *create_singleton(TObject *parent, NJS_POINT2 *pos);
     void draw_slot_tags_shifted();
     void draw_slot_tags();
     void show_selected_slot_tags();
@@ -59,11 +58,11 @@ struct TAdChrSelPlyPlateGC : public TObject {
     s32 ready_count;
     CharacterSelectionQuad quad[8][3]; // Four selection rows, then four confirmation rows.
     f32 cursor[3][8];
-    vec2f home[4][3];
+    NJS_POINT2 home[4][3];
     u8 pad_3e4[0x444 - 0x3e4];
     s32 cursor_alpha[4][3];
     s32 cursor_color[4][3];
-    vec2f pos;
+    NJS_POINT2 pos;
     s32 sel[4][3];
     s32 slot_count[3];
     s32 captured_card_index;
@@ -83,7 +82,6 @@ LAYOUT_ASSERT(CharacterSelectionCursorOffset, offsetof(TAdChrSelPlyPlateGC, curs
 LAYOUT_ASSERT(CharacterSelectionHomeOffset, offsetof(TAdChrSelPlyPlateGC, home) == 0x384);
 LAYOUT_ASSERT(CharacterSelectionAlphaOffset, offsetof(TAdChrSelPlyPlateGC, cursor_alpha) == 0x444);
 LAYOUT_ASSERT(CharacterSelectionPositionOffset, offsetof(TAdChrSelPlyPlateGC, pos) == 0x4A4);
-LAYOUT_ASSERT(CharacterSelectionPositionSize, sizeof(vec2f) == 8);
 LAYOUT_ASSERT(TAdChrSelPlyPlateGC_size, sizeof(TAdChrSelPlyPlateGC) == 0x538);
 
 extern TAdChrSelPlyPlateGC *ad_chr_sel_ply_plate_instance;

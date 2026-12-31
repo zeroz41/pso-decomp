@@ -18,4 +18,8 @@ public:
 
 LAYOUT_ASSERT(LockOnPaletteOverride_size, sizeof(LockOnPaletteOverride) == 0xC);
 
+inline s32 LockOnPaletteOverride::is_active() {
+    return active;
+}
+
 #endif

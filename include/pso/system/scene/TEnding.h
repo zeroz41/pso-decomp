@@ -10,6 +10,10 @@ extern u32 ending_frame_counter;
 // Set by start_secret_ending_scene for the episode 1 secret ending; cleared when TEnding is destroyed.
 extern s32 secret_ending_active;
 
+inline s32 is_secret_ending_active(void) {
+    return secret_ending_active;
+}
+
 class TEnding : public TObject {
 public:
     // phase: run_task creates the TAdEndPlayer after 140 seconds, then starts the screen fade out 10 seconds

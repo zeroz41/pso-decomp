@@ -6,6 +6,7 @@
 #include "pso/macros.h"
 #include "pso/forward.h"
 #include "pso/network/TSocket.h"
+#include "libc/ctype.h"
 #include "pso/system/task/TObject.h"
 #include "pso/network/PSOV3EncryptionTCP.h"
 
@@ -38,6 +39,8 @@ public:
 };
 
 // The C library's letter test (the __ctype_map __letter mask).
-int is_alpha(int c);
+inline int is_alpha(int c) {
+    return __ctype_map[(u8)c] & __letter;
+}
 
 #endif

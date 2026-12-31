@@ -1,6 +1,5 @@
 #include "pso/system/NinjaTypes.h"
 #include <ginja/ChunkModelNodeCallback.h>
-#define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/item/mag/TItemMagSub.h"
 #include <string.h>
 #include "pso/system/task/TObject.h"
@@ -8,6 +7,8 @@
 #include "pso/enemy/berura/TObjEneRe7Berura.h"
 #include "pso/item/TItem.h"
 #include "pso/item/mag/TItemMag.h"
+#include "pso/item/PhotonBlast.h"
+#include "pso/player/PhotonBlastGauge.h"
 #include "pso/item/mag/TItemMagGrowEff.h"
 #include <ginja/AngleLookup.h>
 #include "pso/object/base/TObjAction.h"
@@ -28,9 +29,6 @@
 #include "AngleUnits.h"
 #include "ArrayCount.h"
 #include "fused.h"
-// The mag data files TItemMag::load_data_files reads.
-extern const char item_mag_motion_path[20] = "itemmagmotion.dat";
-extern const char item_mag_edit_path[20] = "ItemMagEdit.prs";
 // MagStats::photon_blasts holds slot 0 in bits 0-2, slot 1 in bits 3-5 and
 // slot 2's rank in bits 6-7; photon_blast_flags has one bit per slot.
 extern const u8 photon_blast_masks[3] = { 0x07, 0x38, 0xC0 };
@@ -50,49 +48,6 @@ void accumulate_mag_axis_oscillation(f32 *out, s32 *phase, MagAxisOscillationPar
 void lerp_follow_anchor(Vec *target, Vec *anchor, f32 *t);
 void mag_accumulate_drift(f32 *out, s32 *phase, f32 *amplitude, s32 *velocity, s8 *offset);
 
-// Inline in the original: the one kept copy follows its first caller,
-// ~TItemMagSub, and the class vtable comes out with it.
-
-u32 TItemMag::is_inactive() {
-    return state & MAG_INACTIVE;
-}
-
-int MagNodeOscillationState::node_index() {
-    return flags & 7;
-}
-
-int MagNodeOscillationState::uses_x() {
-    return ((u8)flags >> 5) & 1;
-}
-
-s32 MagNodeOscillationState::get_angle() {
-    return DEGREES_TO_ANGLE * (f32)value;
-}
-
-int MagNodeOscillationState::uses_y() {
-    return ((u8)flags >> 6) & 1;
-}
-
-int MagNodeOscillationState::uses_z() {
-    return ((u8)flags >> 7) & 1;
-}
-
-void TItemMagSub::set_growth_flag() {
-    set_flags(0x40);
-}
-
-void TItemMagSub::clear_flags(u32 mask) {
-    flags &= ~mask;
-}
-
-void TItemMagSub::clear_growth_flag() {
-    clear_flags(0x40);
-}
-
-void TObject::disallow_rendering_shadows() {
-    m_flags |= DISALLOW_RENDER_SHADOWS;
-}
-
 #pragma fp_contract on
 
 TItemMagSub::TItemMagSub(TObjPlayer *player, TItemMag *mag) : TItemHeapObject(mag) {
@@ -110,8 +65,8 @@ TItemMagSub::TItemMagSub(TObjPlayer *player, TItemMag *mag) : TItemHeapObject(ma
     for (i = 0; i < ARRAY_COUNT(node_ids); i++) {
         node_ids[i] = -1;
     }
-    if (0.5 < player->appearance.height) {
-        owner_height_scale = FUSED_SUB_MUL(1.1f, 0.2f, player->appearance.height);
+    if (0.5 < player->appearance.proportions.y) {
+        owner_height_scale = FUSED_SUB_MUL(1.1f, 0.2f, player->appearance.proportions.y);
     } else {
         owner_height_scale = 1.0f;
     }
@@ -274,7 +229,7 @@ void TItemMagSub::render() {
         drawing = NULL;
         if (test_flags(0x20)) {
             end_effect_render();
-            copy_argb(&model_material_color, &saved_model_draw_color);
+            model_material_color = saved_model_draw_color;
             model_render_flags = saved_model_render_flags;
             clear_flags(0x20);
         }
@@ -286,7 +241,7 @@ void TItemMagSub::render_shadows() {
     saved_model_render_flags = model_render_flags;
     saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
     saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
-    copy_argb(&saved_model_draw_color, &model_material_color);
+    saved_model_draw_color = model_material_color;
     if (model != NULL) {
         drawing = this;
         set_texlist(textures);
@@ -312,13 +267,13 @@ void TItemMagSub::render_shadows() {
         drawing = NULL;
         if (test_flags(0x20)) {
             end_effect_render();
-            copy_argb(&model_material_color, &saved_model_draw_color);
+            model_material_color = saved_model_draw_color;
             model_render_flags = saved_model_render_flags;
             clear_flags(0x20);
         }
     }
     set_default_alpha_blend();
-    copy_argb(&model_material_color, &saved_model_draw_color);
+    model_material_color = saved_model_draw_color;
     chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
     chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
     model_render_flags = saved_model_render_flags;
@@ -411,7 +366,7 @@ void TItemMagSub::apply_node_oscillation(void *node) {
         }
     } else if (test_flags(0x20)) {
         end_effect_render();
-        copy_argb(&model_material_color, &saved_model_draw_color);
+        model_material_color = saved_model_draw_color;
         model_render_flags = saved_model_render_flags;
         clear_flags(0x20);
     }
@@ -513,4 +468,270 @@ void TItemMagGrowEff::run_task() {
     } else {
         queue_destruction();
     }
+}
+
+s32 MagNodeOscillationState::is_disabled() {
+    return (flags & 0xE0) - 0xE0 == 0;
+}
+
+s16 MagStats::get_def_progress() {
+    return def % 100;
+}
+
+s16 MagStats::get_pow_progress() {
+    return pow % 100;
+}
+
+s16 MagStats::get_dex_progress() {
+    return dex % 100;
+}
+
+s16 MagStats::get_mind_progress() {
+    return mind % 100;
+}
+
+void MagNodeOscillationState::update() {
+    s32 next;
+    s16 limit;
+
+    if (!is_disabled()) {
+        if (flags & 0x10) {
+            next = value + maximum;
+            value = next;
+            if ((s16)next != 0 && maximum < value) {
+                value = minimum;
+            }
+        } else if (flags & 8) {
+            value += speed;
+            limit = maximum;
+            if (limit < value) {
+                value = limit;
+                flags &= ~8;
+            }
+        } else {
+            value -= speed;
+            if (value < (limit = minimum)) {
+                value = limit;
+                flags |= 8;
+            }
+        }
+    }
+}
+
+s16 MagStats::get_level() const {
+    return get_def_level() + get_pow_level() + get_mind_level() + get_dex_level();
+}
+
+void MagStats::clear() {
+    def = 500;
+    mind = 0;
+    dex = 0;
+    pow = 0;
+    photon_blasts = 0;
+    photon_blast_flags = 0;
+    iq = 0;
+    synchro = 40;
+    color = 18;
+}
+
+s32 MagStats::get_photon_blast(s32 slot) {
+    int packed;
+    u8 used[PHOTON_BLAST_COUNT];
+    s32 i;
+    u8 rank;
+
+    switch (slot) {
+    case 0:
+        if (photon_blast_flags & photon_blast_slots[0]) {
+            return photon_blasts & photon_blast_masks[0];
+        }
+        break;
+    case 1:
+        if (photon_blast_flags & photon_blast_slots[1]) {
+            return (photon_blasts & photon_blast_masks[1]) >> 3;
+        }
+        break;
+    case 2:
+        if (photon_blast_flags & photon_blast_slots[2]) {
+            memset(used, 0, sizeof(used));
+            packed = photon_blasts;
+            u8 blasts = packed;
+            used[(u8)(blasts & photon_blast_masks[0])] = 1;
+            used[(u8)((blasts & photon_blast_masks[1]) >> 3)] = 1;
+            rank = (blasts & photon_blast_masks[2]) >> 6;
+            for (i = 0; i < ARRAY_COUNT(used); i++) {
+                if (used[i] != 1) {
+                    if (rank == 0) {
+                        return i;
+                    }
+                    rank--;
+                }
+            }
+        }
+        break;
+    }
+    return -1;
+}
+
+s32 MagStats::has_photon_blast(u8 blast) {
+    s32 slot;
+
+    if (blast < PHOTON_BLAST_COUNT) {
+        for (slot = 0; slot != 3; slot++) {
+            if (blast == get_photon_blast(slot)) {
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+void MagStats::add_def(s16 amount) {
+    s16 progress;
+    s16 level;
+    s16 room;
+
+    progress = get_def_progress();
+    if (amount > 0 || (amount < 0 && -amount < progress)) {
+        level = get_level();
+        if (level < 200) {
+            def += amount;
+            return;
+        }
+        if (level == 200) {
+            room = 99 - progress;
+            if (room < amount) {
+                amount = room;
+            }
+            def += amount;
+        }
+    }
+}
+
+void MagStats::add_pow(s16 amount) {
+    s16 progress;
+    s16 level;
+    s16 room;
+
+    progress = get_pow_progress();
+    if (amount > 0 || (amount < 0 && -amount < progress)) {
+        level = get_level();
+        if (level < 200) {
+            pow += amount;
+            return;
+        }
+        if (level == 200) {
+            room = 99 - progress;
+            if (room < amount) {
+                amount = room;
+            }
+            pow += amount;
+        }
+    }
+}
+
+void MagStats::add_dex(s16 amount) {
+    s16 progress;
+    s16 level;
+    s16 room;
+
+    progress = get_dex_progress();
+    if (amount > 0 || (amount < 0 && -amount < progress)) {
+        level = get_level();
+        if (level < 200) {
+            dex += amount;
+            return;
+        }
+        if (level == 200) {
+            room = 99 - progress;
+            if (room < amount) {
+                amount = room;
+            }
+            dex += amount;
+        }
+    }
+}
+
+void MagStats::add_mind(s16 amount) {
+    s16 progress;
+    s16 level;
+    s16 room;
+
+    progress = get_mind_progress();
+    if (amount > 0 || (amount < 0 && -amount < progress)) {
+        level = get_level();
+        if (level < 200) {
+            mind += amount;
+            return;
+        }
+        if (level == 200) {
+            room = 99 - progress;
+            if (room < amount) {
+                amount = room;
+            }
+            mind += amount;
+        }
+    }
+}
+
+void MagStats::add_iq(s32 amount) {
+    iq += amount;
+    if (iq < 0) {
+        iq = 0;
+    }
+    if (iq > 200) {
+        iq = 200;
+    }
+}
+
+void MagStats::add_synchro(s32 amount) {
+    synchro += amount;
+    if (synchro < 0) {
+        synchro = 0;
+    }
+    if (synchro > 120) {
+        synchro = 120;
+    }
+}
+
+void MagStats::add_photon_blast(u8 blast) {
+    u8 rank;
+
+    if (blast >= PHOTON_BLAST_COUNT) {
+        return;
+    }
+    if (has_photon_blast(blast)) {
+        return;
+    }
+    if (!(photon_blast_flags & photon_blast_slots[0])) {
+        photon_blasts |= blast;
+        photon_blast_flags |= photon_blast_slots[0];
+    } else if (!(photon_blast_flags & 2)) {
+        photon_blasts |= blast << 3;
+        photon_blast_flags |= photon_blast_slots[1];
+    } else if (!(photon_blast_flags & 4)) {
+        rank = blast;
+        if ((photon_blasts & photon_blast_masks[0]) < blast) {
+            rank--;
+        }
+        if (((photon_blasts & photon_blast_masks[1]) >> 3) < blast) {
+            rank--;
+        }
+        if (rank < 4) {
+            photon_blasts |= rank << 6;
+        }
+        photon_blast_flags |= photon_blast_slots[2];
+    }
+}
+
+u32 MagOwnerWatch::test_flags(u32 mask) {
+    return flags & mask;
+}
+
+void MagOwnerWatch::set_flags(u32 mask) {
+    flags |= mask;
+}
+
+void MagOwnerWatch::clear_flags(u32 mask) {
+    flags &= ~mask;
 }

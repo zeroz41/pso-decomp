@@ -20,12 +20,22 @@ enum actor_flag_id {
     // Set when damage takes the HP to zero, cleared by TObjAction::resurrect;
     // TObjAction::is_actor_dead reads it.
     ACTOR_FLAG_DEAD = 0x800,
+    // The enemy keeps away from its target: Zako and Merill Lia move with their
+    // group, Lappy backs off, and TObjControl's AI runs the move action instead of
+    // the attack (TObjAction::is_retreating). Zako clears it below an HP threshold.
+    // Nothing in this build sets it from clear: it can only arrive in the state
+    // another client sends.
+    ACTOR_FLAG_RETREATING = 0x1000,
     // Set by TObjAction::apply_action_hold_status; update_action_hold_status
     // clears it when the STATUS_SLOT_ACTION_HOLD timer runs out.
     ACTOR_FLAG_ACTION_HOLD = 0x4000,
     // Set by the Vol Opt parts and the Vol Opt cage; TObjAction::apply_movement_ailment
     // does not freeze an actor that has it.
     ACTOR_FLAG_FREEZE_IMMUNE = 0x8000,
+    // A player has an action waiting in its anim_state (TObjPlayer::begin_service_hold,
+    // try_request_action): try_change_action enters it at the next status-action
+    // phase; a service hold lasts until the bit is cleared (end_service_hold).
+    ACTOR_FLAG_ACTION_REQUEST = 0x10000,
     // TObjPlayer::is_action_available is false and the action palette entries
     // are disabled while it is set. The Olga Flow gravity ball, the Vol Opt
     // cage and the battle mode controllers set it on players.
@@ -40,6 +50,14 @@ enum actor_flag_id {
     // cone; TObjEneZako::update_target_near_flag by the distance to its
     // target (it picks the near move speed).
     ACTOR_FLAG_TARGET_NEAR = 0x100000,
+    // An enemy is in its attack: set where its attack action starts, cleared
+    // where it ends or is broken off. TObjControl's AI decides nothing while it
+    // or CASTING is set.
+    ACTOR_FLAG_ATTACKING = 0x200000,
+    // A player casts a technique or runs a photon blast (set on entering either
+    // action, cleared on leaving it). A TOSensor of mode 1 switches on when the
+    // local player has it in range.
+    ACTOR_FLAG_CASTING = 0x400000,
     // Set and cleared by the ground snap of the enemies (the actor rests on the
     // ground).
     ACTOR_FLAG_ON_GROUND = 0x800000,

@@ -50,271 +50,7 @@
 #include "AngleUnits.h"
 #include "ArrayCount.h"
 #include "pso/enemy/EnemyRtIndex.h"
-
-s16 TObjPlayer::get_atp() {
-    return this->atp;
-}
-
-s16 TObjPlayer::get_atp_range() {
-    return this->atp_range;
-}
-
-void set_object_position(TObjBase *object, const Vec *position) {
-    VecCopy(&object->position, position);
-}
-
-void TObjMotion::set_override_speed(f32 speed) {
-    this->override_speed = speed;
-    set_motion_flags(MOTION_OVERRIDE_SPEED);
-}
-
-void TObjMotion::set_motion_flags(u32 flags) {
-    motion_flags |= flags;
-}
-
-void TObjEneDimedian::run_demo_task() {}
-
-void TObjEneDimedian::play_group_chase_sound() {
-    play_sound_effect(remap_sound_for_area(0x4003AD40), &position, 0, 0);
-    play_effect_if_v2(-0x100);
-}
-
-void TObjEneDimedian::play_death_sound() {
-    play_sound_effect(remap_sound_for_area(0x4003AD3D), &position, 0, 0);
-    play_effect_if_v2(-0x100);
-}
-
-void TObjEneDimedian::play_hurt_sound() {
-    play_sound_effect(remap_sound_for_area(0x4003A83E), &position, 0, 0);
-    play_effect_if_v2(-0x100);
-}
-
-void TObjEneDimedian::play_attack_sound() {
-    play_sound_effect(remap_sound_for_area(0x4003A83F), &position, 0, 0);
-    play_effect_if_v2(-0x100);
-}
-
-void TObjEneDimedian::play_alert_sound() {
-    s32 sound;
-    if (random_ratio() < 0.5f) {
-        sound = remap_sound_for_area(0x4003B23B);
-        play_sound_effect(sound, &position, 0, 0);
-    } else {
-        sound = remap_sound_for_area(0x4003B23C);
-        play_sound_effect(sound, &position, 0, 0);
-    }
-    play_effect_if_v2(-0x100);
-}
-
-void TObjEneDimedian::spawn_death_effect() {
-    s32 area;
-    spawn_dead_spot_kind0_scale7_5(&position, 0);
-    create_particle_emitter_pair(&body_center);
-    area = get_current_floor_area();
-    if ((area == AREA_VR_TEMPLE_ALPHA) || (area == AREA_VR_TEMPLE_BETA)) {
-        play_sound_effect(0x3AD3F, &position, 0, 0);
-        return;
-    }
-    play_sound_effect(remap_sound_for_area(0x4003AD25), &position, 0, 0);
-}
-
-void TObjEneDimedian::update_attack_trail() {
-    Vec trail[2];
-    Vec *e;
-    s32 idx;
-    TAttackTrace_Polygon *eff;
-    if (!(this->frame < 12.0f)) {
-        return;
-    }
-    switch (this->requested_action) {
-    case 3:
-        e = dimedian_attack_left_trail->lookup(this->frame);
-        idx = 0;
-        break;
-    case 4:
-        e = dimedian_attack_right_trail->lookup(this->frame);
-        idx = 1;
-        break;
-    default:
-        e = 0;
-        break;
-    }
-    if (e == 0) {
-        return;
-    }
-    push_matrix();
-    set_matrix_identity(0);
-    post_translate_matrix(&position.x);
-    rotate_matrix_y(0, this->rotation.y);
-    matrix_mult_vec_array(NULL, e, trail, 2);
-    pop_matrix();
-    eff = attack_trails[idx];
-    if (eff != NULL) {
-        eff->add_segment(&trail[0], &trail[1]);
-    }
-}
-
-void TObjEneDimedian::beast_retire_corpse() {
-    this->appearing = 1;
-    if (body_fade.decay_value_toward_floor() == 1) {
-        queue_destruction();
-    }
-}
-
-void TObjEneDimedian::apply_subtype() {
-    s32 kind = subtype;
-    if (kind < 0) {
-        subtype = SUBTYPE_DIMENIAN;
-    } else if (kind > SUBTYPE_SO_DIMENIAN) {
-        subtype = SUBTYPE_SO_DIMENIAN;
-    }
-    switch (subtype) {
-    case SUBTYPE_SO_DIMENIAN:
-        variant = 0;
-        set_param(RT_INDEX_SO_DIMENIAN);
-        return;
-    case SUBTYPE_LA_DIMENIAN:
-        variant = 1;
-        set_param(RT_INDEX_LA_DIMENIAN);
-        return;
-    default:
-        variant = 2;
-        set_param(RT_INDEX_DIMENIAN);
-        return;
-    }
-}
-
-void TObjEneDimedian::beast_update_appear() {
-    advance_animation();
-    switch (this->phase) {
-    case APPEAR_PHASE_START:
-    default:
-        if (this->appearing == 1) {
-            this->phase = APPEAR_PHASE_FADE_IN;
-            play_area_se_with_particle(&position);
-            body_fade.start_fade_in();
-        } else {
-            this->phase = APPEAR_PHASE_DONE;
-        }
-        break;
-    case APPEAR_PHASE_FADE_IN:
-        if (body_fade.advance_toward_max() == 1) {
-            this->phase = APPEAR_PHASE_DONE;
-            this->appearing = 0;
-        }
-        break;
-    case APPEAR_PHASE_DONE:
-        this->mode = MODE_IDLE;
-        break;
-    }
-}
-
-void TObjEneDimedian::render() {
-    s16 saved;
-    s32 vis;
-    s32 fading;
-    s32 camera;
-    s32 d;
-    s32 doDraw;
-    Vec pos;
-    if (actor_frame_tick != dimedian_last_draw_tick[variant]) {
-        dimedian_last_draw_tick[variant] = actor_frame_tick;
-        scroll_chunk_plist_uvs(dimedian_resource_handles[variant], 14, 0, 0);
-    }
-    camera = 0;
-    if (is_split_screen()) {
-        camera = TCameraCtrl::get_camera_mode();
-    }
-    vis = classify_actor_view_detail(200.0f, 400.0f, 30.0f);
-    if (vis == 0) {
-        return;
-    }
-    fading = 0;
-    if (TObjEneDD::check_v2_mode()) {
-        camera_fades[camera].update();
-        fading = camera_fades[camera].updateFromCamera(&body_center);
-    }
-    select_actor_lighting(this);
-    set_texture_list(texlist);
-    push_matrix();
-    post_translate_matrix(&position.x);
-    rotate_matrix_y(0, rotation.y);
-    if (check_demo_mode() == 1) {
-        draw_chunk_object(model);
-    } else {
-        switch (mode) {
-        case MODE_APPEAR:
-        case MODE_IDLE:
-        case MODE_DEAD: {
-            s16 *strip = model->child->sibling->chunk_model->polygon_list;
-            saved = strip[3];
-            strip[3] = (u8)strip[3];
-            break;
-        }
-        }
-        toggle_particle_effect();
-        if (appearing == 1) {
-            if (body_fade.has_visible_opacity()) {
-                saved_model_render_flags = model_render_flags;
-                saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
-                saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
-                body_fade.set_flags_and_apply_damage_color();
-                d = 1;
-                if (defer_render() != 0) {
-                    d = 0;
-                }
-                if (d != 0) {
-                    draw();
-                }
-                body_fade.clear_flag_and_notify();
-                chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
-                chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
-                model_render_flags = saved_model_render_flags;
-            }
-        } else {
-            doDraw = 1;
-            if (fading != 0) {
-                camera_fades[camera].set_flags_and_apply_damage_color();
-                if (defer_render() != 0) {
-                    doDraw = 0;
-                }
-            }
-            if (doDraw != 0) {
-                if (vis == 1) {
-                    draw();
-                } else {
-                    draw_motion_model();
-                }
-            }
-            if (fading != 0) {
-                camera_fades[camera].clear_flag_and_notify();
-            }
-        }
-        end_effect_render();
-        switch (mode) {
-        case MODE_APPEAR:
-        case MODE_IDLE:
-        case MODE_DEAD:
-            model->child->sibling->chunk_model->polygon_list[3] = saved;
-            break;
-        }
-    }
-    pop_matrix();
-    restore_scene_lighting();
-    switch (mode) {
-    case MODE_APPEAR:
-    case MODE_IDLE:
-    case MODE_DEAD:
-    case MODE_RETIRE_CORPSE:
-        break;
-    default:
-        pos.x = 1.5f;
-        pos.y = 1.0f;
-        pos.z = 2.0f;
-        draw_ground_shadow(&pos, 0);
-        break;
-    }
-}
+#include "pso/system/scene/OfflineGameScene.h"
 
 extern "C" const char dimedian_sl_body_model_filename[20] = "df3_sl_wala_body.nj";
 extern "C" const char dimedian_ssl_body_model_filename[24] = "df3_ssl_wala_body.nj";
@@ -334,7 +70,6 @@ extern "C" const char dimedian_walk_motion_filename[28] = "walk_bm1_s_wala_body.
 extern "C" const char dimedian_bml_filename[24] = "bm_ene_df3_dimedian.bml";
 extern "C" const char dimedian_class_name[16] = "TObjEneDimedian";
 
-extern "C" const char dimedian_a_bml_filename[26];
 const char *dimedian_model_name_table[4] = {
     dimedian_sl_body_model_filename,
     dimedian_ssl_body_model_filename,
@@ -380,98 +115,10 @@ CollisionBody dimedian_collision_body_table[3] = {
 };
 // clang-format on
 
-TObjEnemy *TObjEneDimedian::create(EnemyPlacement *set_data) {
-    TObjControl *control = new TObjControl(tl_04);
-    return new TObjEneDimedian(control, set_data);
-}
-
 player_stats **dimedian_stats_params;
 AttackParams **dimedian_attack_params;
 ActorParamBlock **dimedian_resistance_params;
 f32 **dimedian_battle_movement_params;
-
-void TObjEneDimedian::free_resources() {
-    if (dimedian_stats_params != NULL) {
-        delete[] dimedian_stats_params;
-        dimedian_stats_params = NULL;
-    }
-    if (dimedian_attack_params != NULL) {
-        delete[] dimedian_attack_params;
-        dimedian_attack_params = NULL;
-    }
-    if (dimedian_resistance_params != NULL) {
-        delete[] dimedian_resistance_params;
-        dimedian_resistance_params = NULL;
-    }
-    if (dimedian_battle_movement_params != NULL) {
-        delete[] dimedian_battle_movement_params;
-        dimedian_battle_movement_params = NULL;
-    }
-    if (dimedian_attack_right_trail != NULL) {
-        delete dimedian_attack_right_trail;
-        dimedian_attack_right_trail = NULL;
-    }
-    if (dimedian_attack_left_trail != NULL) {
-        delete dimedian_attack_left_trail;
-        dimedian_attack_left_trail = NULL;
-    }
-    if (dimedian_resource_ptr != NULL) {
-        delete dimedian_resource_ptr;
-        dimedian_resource_ptr = NULL;
-    }
-}
-
-void TObjEneDimedian::load_resources() {
-    BmlModelEntry *models;
-    s32 i;
-    if (TObjEneDD::check_v2_mode()) {
-        dimedian_resource_ptr = load_enemy_bml_resource_named(&dimedian_resource_descriptor, dimedian_a_bml_filename);
-    } else {
-        dimedian_resource_ptr = new BmlResource(1, &dimedian_resource_descriptor, 0, 0, NULL);
-    }
-    models = dimedian_resource_ptr->models;
-    dimedian_resource_handles[0] = models[0].model->child->sibling->sibling->chunk_model->polygon_list;
-    dimedian_resource_handles[1] = models[1].model->child->sibling->sibling->chunk_model->polygon_list;
-    dimedian_resource_handles[2] = models[2].model->child->sibling->sibling->chunk_model->polygon_list;
-    dimedian_last_draw_tick[0] = 0;
-    dimedian_last_draw_tick[1] = 0;
-    dimedian_last_draw_tick[2] = 0;
-    dimedian_attack_left_trail = new SampledMotionPoints(2, 7.0f, 12.0f, 1.0f);
-    dimedian_attack_right_trail = new SampledMotionPoints(2, 7.0f, 12.0f, 1.0f);
-    dimedian_attack_left_trail->sample_two_nodes(
-        dimedian_resource_ptr->models->model,
-        (NJS_MOTION *)dimedian_resource_ptr->motions[dimedian_action_table[3].motion].motion, 5, 8);
-    dimedian_attack_right_trail->sample_two_nodes(
-        dimedian_resource_ptr->models->model,
-        (NJS_MOTION *)dimedian_resource_ptr->motions[dimedian_action_table[4].motion].motion, 10, 13);
-    dimedian_stats_params = new player_stats *[3];
-    dimedian_attack_params = new AttackParams *[3];
-    dimedian_resistance_params = new ActorParamBlock *[3];
-    dimedian_battle_movement_params = new f32 *[3];
-    dimedian_stats_params[0] = get_battle_stats_params(83);
-    dimedian_stats_params[1] = get_battle_stats_params(84);
-    dimedian_stats_params[2] = get_battle_stats_params(85);
-    dimedian_attack_params[0] = get_battle_attack_params(90);
-    dimedian_attack_params[1] = get_battle_attack_params(91);
-    dimedian_attack_params[2] = get_battle_attack_params(92);
-    dimedian_resistance_params[0] = get_battle_resistance_params(82);
-    dimedian_resistance_params[1] = get_battle_resistance_params(83);
-    dimedian_resistance_params[2] = get_battle_resistance_params(84);
-    dimedian_battle_movement_params[0] = (f32 *)get_battle_movement_params(82);
-    dimedian_battle_movement_params[1] = (f32 *)get_battle_movement_params(83);
-    dimedian_battle_movement_params[2] = (f32 *)get_battle_movement_params(84);
-    {
-        s16 ids[3] = { 0x1B, 0x1C, 0x1D };
-        NpcAnimationBinding anim = { dimedian_resource_ptr->motions, dimedian_action_table, 0, 2, 12 };
-        for (i = 0; i < ARRAY_COUNT(dimedian_collision_body_table); i++) {
-            TObjNpcEnemy::register_animated_chunk(ids[i], dimedian_resource_ptr->models[i].model,
-                                                  dimedian_resource_ptr->models[i].texlist, &anim,
-                                                  dimedian_collision_body_table[i].radius, 0.0f);
-        }
-    }
-}
-
-extern "C" __declspec(section ".rodata") const char dimedian_a_bml_filename[26] = "bm_ene_df3_dimedian_a.bml";
 
 s16 *dimedian_resource_handles[3];
 s32 dimedian_last_draw_tick[3];
@@ -481,8 +128,6 @@ const char *TObjEneDimedian_name_ref = dimedian_class_name;
 BmlResource *dimedian_resource_ptr;
 SampledMotionPoints *dimedian_attack_left_trail;
 SampledMotionPoints *dimedian_attack_right_trail;
-
-#pragma defer_codegen on
 
 void TObjEneDimedian::load_dimedian_param_entry(s32 i) {
     model = dimedian_resource_ptr->models[i].model;
@@ -573,4 +218,356 @@ TObjEneDimedian::~TObjEneDimedian() {
     }
     unlink_enemy_group_relations();
     free_collision_body_parts();
+}
+
+void TObjEneDimedian::load_resources() {
+    BmlModelEntry *models;
+    s32 i;
+    if (TObjEneDD::check_v2_mode()) {
+        dimedian_resource_ptr =
+            load_enemy_bml_resource_named(&dimedian_resource_descriptor, "bm_ene_df3_dimedian_a.bml");
+    } else {
+        dimedian_resource_ptr = new BmlResource(1, &dimedian_resource_descriptor, 0, 0, NULL);
+    }
+    models = dimedian_resource_ptr->models;
+    dimedian_resource_handles[0] = models[0].model->child->sibling->sibling->chunk_model->polygon_list;
+    dimedian_resource_handles[1] = models[1].model->child->sibling->sibling->chunk_model->polygon_list;
+    dimedian_resource_handles[2] = models[2].model->child->sibling->sibling->chunk_model->polygon_list;
+    dimedian_last_draw_tick[0] = 0;
+    dimedian_last_draw_tick[1] = 0;
+    dimedian_last_draw_tick[2] = 0;
+    dimedian_attack_left_trail = new SampledMotionPoints(2, 7.0f, 12.0f, 1.0f);
+    dimedian_attack_right_trail = new SampledMotionPoints(2, 7.0f, 12.0f, 1.0f);
+    dimedian_attack_left_trail->sample_two_nodes(
+        dimedian_resource_ptr->models->model,
+        (NJS_MOTION *)dimedian_resource_ptr->motions[dimedian_action_table[3].motion].motion, 5, 8);
+    dimedian_attack_right_trail->sample_two_nodes(
+        dimedian_resource_ptr->models->model,
+        (NJS_MOTION *)dimedian_resource_ptr->motions[dimedian_action_table[4].motion].motion, 10, 13);
+    dimedian_stats_params = new player_stats *[3];
+    dimedian_attack_params = new AttackParams *[3];
+    dimedian_resistance_params = new ActorParamBlock *[3];
+    dimedian_battle_movement_params = new f32 *[3];
+    dimedian_stats_params[0] = get_battle_stats_params(83);
+    dimedian_stats_params[1] = get_battle_stats_params(84);
+    dimedian_stats_params[2] = get_battle_stats_params(85);
+    dimedian_attack_params[0] = get_battle_attack_params(90);
+    dimedian_attack_params[1] = get_battle_attack_params(91);
+    dimedian_attack_params[2] = get_battle_attack_params(92);
+    dimedian_resistance_params[0] = get_battle_resistance_params(82);
+    dimedian_resistance_params[1] = get_battle_resistance_params(83);
+    dimedian_resistance_params[2] = get_battle_resistance_params(84);
+    dimedian_battle_movement_params[0] = (f32 *)get_battle_movement_params(82);
+    dimedian_battle_movement_params[1] = (f32 *)get_battle_movement_params(83);
+    dimedian_battle_movement_params[2] = (f32 *)get_battle_movement_params(84);
+    {
+        s16 ids[3] = { 0x1B, 0x1C, 0x1D };
+        NpcAnimationBinding anim = { dimedian_resource_ptr->motions, dimedian_action_table, 0, 2, 12 };
+        for (i = 0; i < ARRAY_COUNT(dimedian_collision_body_table); i++) {
+            TObjNpcEnemy::register_animated_chunk(ids[i], dimedian_resource_ptr->models[i].model,
+                                                  dimedian_resource_ptr->models[i].texlist, &anim,
+                                                  dimedian_collision_body_table[i].radius, 0.0f);
+        }
+    }
+}
+
+void TObjEneDimedian::free_resources() {
+    if (dimedian_stats_params != NULL) {
+        delete[] dimedian_stats_params;
+        dimedian_stats_params = NULL;
+    }
+    if (dimedian_attack_params != NULL) {
+        delete[] dimedian_attack_params;
+        dimedian_attack_params = NULL;
+    }
+    if (dimedian_resistance_params != NULL) {
+        delete[] dimedian_resistance_params;
+        dimedian_resistance_params = NULL;
+    }
+    if (dimedian_battle_movement_params != NULL) {
+        delete[] dimedian_battle_movement_params;
+        dimedian_battle_movement_params = NULL;
+    }
+    if (dimedian_attack_right_trail != NULL) {
+        delete dimedian_attack_right_trail;
+        dimedian_attack_right_trail = NULL;
+    }
+    if (dimedian_attack_left_trail != NULL) {
+        delete dimedian_attack_left_trail;
+        dimedian_attack_left_trail = NULL;
+    }
+    if (dimedian_resource_ptr != NULL) {
+        delete dimedian_resource_ptr;
+        dimedian_resource_ptr = NULL;
+    }
+}
+
+TObjEnemy *TObjEneDimedian::create(EnemyPlacement *set_data) {
+    TObjControl *control = new TObjControl(tl_04);
+    return new TObjEneDimedian(control, set_data);
+}
+
+void TObjEneDimedian::render() {
+    s16 saved;
+    s32 vis;
+    s32 fading;
+    s32 camera;
+    s32 d;
+    s32 doDraw;
+    Vec pos;
+    if (actor_frame_tick != dimedian_last_draw_tick[variant]) {
+        dimedian_last_draw_tick[variant] = actor_frame_tick;
+        scroll_chunk_plist_uvs(dimedian_resource_handles[variant], 14, 0, 0);
+    }
+    camera = 0;
+    if (is_split_screen()) {
+        camera = TCameraCtrl::get_camera_mode();
+    }
+    vis = classify_actor_view_detail(200.0f, 400.0f, 30.0f);
+    if (vis == 0) {
+        return;
+    }
+    fading = 0;
+    if (TObjEneDD::check_v2_mode()) {
+        camera_fades[camera].update();
+        fading = camera_fades[camera].updateFromCamera(&body_center);
+    }
+    select_actor_lighting(this);
+    set_texture_list(texlist);
+    push_matrix();
+    post_translate_matrix(&position.x);
+    rotate_matrix_y(0, rotation.y);
+    if (check_demo_mode() == 1) {
+        draw_chunk_object(model);
+    } else {
+        switch (mode) {
+        case MODE_APPEAR:
+        case MODE_IDLE:
+        case MODE_DEAD: {
+            s16 *strip = model->child->sibling->chunk_model->polygon_list;
+            saved = strip[3];
+            strip[3] = (u8)strip[3];
+            break;
+        }
+        }
+        toggle_particle_effect();
+        if (appearing == 1) {
+            if (body_fade.has_visible_opacity()) {
+                saved_model_render_flags = model_render_flags;
+                saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
+                saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
+                body_fade.begin_fade_render();
+                d = 1;
+                if (defer_render() != 0) {
+                    d = 0;
+                }
+                if (d != 0) {
+                    draw();
+                }
+                body_fade.end_fade_render();
+                chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
+                chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
+                model_render_flags = saved_model_render_flags;
+            }
+        } else {
+            doDraw = 1;
+            if (fading != 0) {
+                camera_fades[camera].begin_fade_render();
+                if (defer_render() != 0) {
+                    doDraw = 0;
+                }
+            }
+            if (doDraw != 0) {
+                if (vis == 1) {
+                    draw();
+                } else {
+                    draw_motion_model();
+                }
+            }
+            if (fading != 0) {
+                camera_fades[camera].end_fade_render();
+            }
+        }
+        end_effect_render();
+        switch (mode) {
+        case MODE_APPEAR:
+        case MODE_IDLE:
+        case MODE_DEAD:
+            model->child->sibling->chunk_model->polygon_list[3] = saved;
+            break;
+        }
+    }
+    pop_matrix();
+    restore_scene_lighting();
+    switch (mode) {
+    case MODE_APPEAR:
+    case MODE_IDLE:
+    case MODE_DEAD:
+    case MODE_RETIRE_CORPSE:
+        break;
+    default:
+        pos.x = 1.5f;
+        pos.y = 1.0f;
+        pos.z = 2.0f;
+        draw_ground_shadow(&pos, 0);
+        break;
+    }
+}
+
+void TObjEneDimedian::beast_update_appear() {
+    advance_animation();
+    switch (this->phase) {
+    case APPEAR_PHASE_START:
+    default:
+        if (this->appearing == 1) {
+            this->phase = APPEAR_PHASE_FADE_IN;
+            play_area_se_with_particle(&position);
+            body_fade.start_fade_in();
+        } else {
+            this->phase = APPEAR_PHASE_DONE;
+        }
+        break;
+    case APPEAR_PHASE_FADE_IN:
+        if (body_fade.advance_toward_max() == 1) {
+            this->phase = APPEAR_PHASE_DONE;
+            this->appearing = 0;
+        }
+        break;
+    case APPEAR_PHASE_DONE:
+        this->mode = MODE_IDLE;
+        break;
+    }
+}
+
+void TObjEneDimedian::apply_subtype() {
+    s32 kind = subtype;
+    if (kind < 0) {
+        subtype = SUBTYPE_DIMENIAN;
+    } else if (kind > SUBTYPE_SO_DIMENIAN) {
+        subtype = SUBTYPE_SO_DIMENIAN;
+    }
+    switch (subtype) {
+    case SUBTYPE_SO_DIMENIAN:
+        variant = 0;
+        set_param(RT_INDEX_SO_DIMENIAN);
+        return;
+    case SUBTYPE_LA_DIMENIAN:
+        variant = 1;
+        set_param(RT_INDEX_LA_DIMENIAN);
+        return;
+    default:
+        variant = 2;
+        set_param(RT_INDEX_DIMENIAN);
+        return;
+    }
+}
+
+void TObjEneDimedian::beast_retire_corpse() {
+    this->appearing = 1;
+    if (body_fade.decay_value_toward_floor() == 1) {
+        queue_destruction();
+    }
+}
+
+void TObjEneDimedian::update_attack_trail() {
+    Vec trail[2];
+    Vec *e;
+    s32 idx;
+    TAttackTrace_Polygon *eff;
+    if (!(this->frame < 12.0f)) {
+        return;
+    }
+    switch (this->requested_action) {
+    case 3:
+        e = dimedian_attack_left_trail->lookup(this->frame);
+        idx = 0;
+        break;
+    case 4:
+        e = dimedian_attack_right_trail->lookup(this->frame);
+        idx = 1;
+        break;
+    default:
+        e = 0;
+        break;
+    }
+    if (e == 0) {
+        return;
+    }
+    push_matrix();
+    set_matrix_identity(0);
+    post_translate_matrix(&position.x);
+    rotate_matrix_y(0, this->rotation.y);
+    matrix_mult_vec_array(NULL, e, trail, 2);
+    pop_matrix();
+    eff = attack_trails[idx];
+    if (eff != NULL) {
+        eff->add_segment(&trail[0], &trail[1]);
+    }
+}
+
+void TObjEneDimedian::spawn_death_effect() {
+    s32 area;
+    spawn_dead_spot_kind0_scale7_5(&position, 0);
+    create_particle_emitter_pair(&body_center);
+    area = get_current_floor_area();
+    if ((area == AREA_VR_TEMPLE_ALPHA) || (area == AREA_VR_TEMPLE_BETA)) {
+        play_sound_effect(0x3AD3F, &position, 0, 0);
+        return;
+    }
+    play_sound_effect(remap_sound_for_area(0x4003AD25), &position, 0, 0);
+}
+
+void TObjEneDimedian::play_alert_sound() {
+    s32 sound;
+    if (random_ratio() < 0.5f) {
+        sound = remap_sound_for_area(0x4003B23B);
+        play_sound_effect(sound, &position, 0, 0);
+    } else {
+        sound = remap_sound_for_area(0x4003B23C);
+        play_sound_effect(sound, &position, 0, 0);
+    }
+    play_effect_if_v2(-0x100);
+}
+
+void TObjEneDimedian::play_attack_sound() {
+    play_sound_effect(remap_sound_for_area(0x4003A83F), &position, 0, 0);
+    play_effect_if_v2(-0x100);
+}
+
+void TObjEneDimedian::play_hurt_sound() {
+    play_sound_effect(remap_sound_for_area(0x4003A83E), &position, 0, 0);
+    play_effect_if_v2(-0x100);
+}
+
+void TObjEneDimedian::play_death_sound() {
+    play_sound_effect(remap_sound_for_area(0x4003AD3D), &position, 0, 0);
+    play_effect_if_v2(-0x100);
+}
+
+void TObjEneDimedian::play_group_chase_sound() {
+    play_sound_effect(remap_sound_for_area(0x4003AD40), &position, 0, 0);
+    play_effect_if_v2(-0x100);
+}
+
+void TObjEneDimedian::run_demo_task() {}
+
+void TObjMotion::set_motion_flags(u32 flags) {
+    motion_flags |= flags;
+}
+
+void TObjMotion::set_override_speed(f32 speed) {
+    this->override_speed = speed;
+    set_motion_flags(MOTION_OVERRIDE_SPEED);
+}
+
+void set_object_position(TObjBase *object, const Vec *position) {
+    VecCopy(&object->position, position);
+}
+
+s16 TObjPlayer::get_atp_range() {
+    return this->atp_range;
+}
+
+s16 TObjPlayer::get_atp() {
+    return this->atp;
 }

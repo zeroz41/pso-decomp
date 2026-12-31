@@ -95,14 +95,6 @@ TObjMotionAction recon_animation_entries[6] = {
 };
 }
 
-f32 TObjEneRecobox::get_recon_offset_max() {
-    return recon_offset_max;
-}
-
-f32 TObjEneRecobox::get_recon_rotate_rad() {
-    return recon_rotate_rad;
-}
-
 void TObjEneRecon::load_resources() {
     recon_recobox_static_instance = TObjEneRecobox::get_bml_resource();
     boss3_volopt_instance = new TBreakUpMdlInfo(recon_recobox_static_instance->models->model);
@@ -354,7 +346,7 @@ void TObjEneRecon::set_orbit_destination(s32 angle) {
     destination.z = __fmadds(rotate_rad, cos_table_lookup(angle), destination.z);
 }
 
-void TObjEneRecon::update_flag2_from_ground_contact() {
+void TObjEneRecon::update_ground_contact_flag() {
     if (update_ground_contact() != NULL) {
         recon_flags |= 2;
         return;
@@ -362,7 +354,7 @@ void TObjEneRecon::update_flag2_from_ground_contact() {
     recon_flags &= ~2;
 }
 
-void TObjEneRecon::set_flag2(f32 x, f32 z, f32 r) {
+void TObjEneRecon::move_and_update_ground_contact_flag(f32 x, f32 z, f32 r) {
     if (this->move_with_wall_slide_commit(x, z, r) != NULL) {
         recon_flags |= 2;
         return;
@@ -370,7 +362,7 @@ void TObjEneRecon::set_flag2(f32 x, f32 z, f32 r) {
     recon_flags &= ~2;
 }
 
-void TObjEneRecon::update_collide_flag() {
+void TObjEneRecon::turn_move_and_update_ground_contact_flag() {
     if (enemy_turn_and_move_xz_slide(movementParameters->turn_speed, recon_movement_params->collide_distance) != 0) {
         recon_flags |= 2;
         return;
@@ -610,7 +602,7 @@ void TObjEneRecon::state_launch(s32 reason) {
             }
             break;
         }
-        update_flag2_from_ground_contact();
+        update_ground_contact_flag();
         prev_position.x = body_center.x;
         prev_position.z = body_center.z;
         clamp_min_height();
@@ -698,7 +690,7 @@ void TObjEneRecon::state_attack(s32 reason) {
             update_velocity();
             velocity.x = sin_table_lookup(rotation.y);
             velocity.z = cos_table_lookup(rotation.y);
-            update_collide_flag();
+            turn_move_and_update_ground_contact_flag();
             hover_height = approach_value(hover_height, destination.y);
             clamp_min_height();
             if (is_in_strike_range()) {
@@ -714,7 +706,7 @@ void TObjEneRecon::state_attack(s32 reason) {
                 requested_action = 2;
                 play_sound_effect(TObjEneRecobox::remap_area_sound_id(0x4003A808), &position, 0, 0);
             }
-            update_flag2_from_ground_contact();
+            update_ground_contact_flag();
             break;
         case ATTACK_STEP_STRIKE:
             if (is_passing_frame(3.0f) || is_passing_frame(4.0f)) {
@@ -745,7 +737,7 @@ void TObjEneRecon::state_attack(s32 reason) {
             if (test_motion_held()) {
                 state_step = ATTACK_STEP_DONE;
             }
-            update_flag2_from_ground_contact();
+            update_ground_contact_flag();
             break;
         }
         check_collisions();
@@ -899,7 +891,7 @@ void TObjEneRecon::state_orbit(s32 reason) {
                 break;
             }
             VecCopy(&velocity, &destination_direction);
-            set_flag2(velocity.x, velocity.z, r);
+            move_and_update_ground_contact_flag(velocity.x, velocity.z, r);
             hover_height = approach_value(hover_height, destination.y + h);
             clamp_min_height();
             t = current_target;
@@ -985,7 +977,7 @@ void TObjEneRecon::state_damage(s32 reason) {
         velocity.x = TObjAction::velocity.x;
         velocity.z = TObjAction::velocity.z;
         v = normalize_vector_xz(&velocity);
-        set_flag2(velocity.x, velocity.z, v);
+        move_and_update_ground_contact_flag(velocity.x, velocity.z, v);
         clamp_min_height();
         TObjAction::velocity.x *= 0.5f;
         TObjAction::velocity.z *= 0.5f;
@@ -1026,7 +1018,7 @@ void TObjEneRecon::state_death(s32 reason) {
         switch (state_step) {
         case DEATH_STEP_FALL:
         case DEATH_STEP_BOUNCE:
-            set_flag2(velocity.x, velocity.z, move_speed);
+            move_and_update_ground_contact_flag(velocity.x, velocity.z, move_speed);
             {
                 Vec v = position;
                 v.y += hover_height;
@@ -1167,7 +1159,7 @@ void TObjEneRecon::render() {
                 saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
                 saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
                 if ((mode == MODE_FADE_OUT) && fade.has_visible_opacity()) {
-                    fade.set_flags_and_apply_damage_color();
+                    fade.begin_fade_render();
                     if (defer_render() != 0) {
                         draw_now = 0;
                     }
@@ -1196,14 +1188,14 @@ void TObjEneRecon::render() {
                     } else {
                         draw_motion_model();
                     }
-                    model_render_flags &= 0xFEFFFFFF;
+                    model_render_flags &= ~0x1000000;
                     end_effect_render();
                     set_chunk_model_node_callback(NULL);
                     pop_matrix();
                     update_primary_light();
                 }
                 if ((mode == MODE_FADE_OUT) && fade.has_visible_opacity()) {
-                    fade.clear_flag_and_notify();
+                    fade.end_fade_render();
                 }
                 model_render_flags = saved_model_render_flags;
                 chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;

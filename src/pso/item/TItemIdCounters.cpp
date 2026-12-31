@@ -1,6 +1,7 @@
 #include "pso/enemy/EnemyStateRecord.h"
 #include "types.h"
 #include "pso/network/protocol/ItemDropPacket.h"
+#include "pso/item/FloorItemSyncHelpers.h"
 #include "pso/item/TItem.h"
 #include "pso/item/FloorItemSync.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
@@ -28,6 +29,8 @@
 #include "pso/map/TSetManager.h"
 #include "pso/object/base/EntityId.h"
 #include "pso/enemy/EnemyRtIndex.h"
+#include "pso/network/protocol/subcmd_6x_item_drop.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
 
 s32 lbl_805D54E0;
 s32 build_item_id_mode;
@@ -35,41 +38,36 @@ s32 build_item_id_mode;
 s32 *item_sync_counter_table;
 s32 *item_id_counter_table;
 
-void QuestObjectEntry::copy_from(QuestObjectEntry *src) {
-    flags = src->flags;
-    drop_id_base = src->drop_id_base;
-}
-
 s32 set_quest_object_entry(s16 index, QuestObjectEntry *entry) {
     if (index > SET_OBJECT_ROW_COUNT - 1) {
         return 0;
     }
-    quest_object_entries[index].copy_from(entry);
+    quest_object_entries[index] = *entry;
     return 1;
 }
 
 void G_DestroyFloorItem_6x5C::bswap() {
-    header.bswap();
+    bswap_header();
     bswap_32(&floor);
     bswap_32(&item_id);
 }
 
 G_DropItem_DC_6x5F::G_DropItem_DC_6x5F() {
-    header.subcommand = SUBCMD_6x5F_DROP_ITEM;
-    header.size = 10;
+    subcommand = SUBCMD_6x5F_DROP_ITEM;
+    size = 10;
 }
 
 G_DropItem_PC_V3_BB_6x5F::G_DropItem_PC_V3_BB_6x5F() {
-    header.subcommand = SUBCMD_6x5F_DROP_ITEM;
+    subcommand = SUBCMD_6x5F_DROP_ITEM;
     version[0] = 2;
     version[1] = 0;
     version[2] = 0;
     version[3] = 0;
-    header.size = 11;
+    size = 11;
 }
 
 void bswap_item_packet(G_DropItem_DC_6x5F *packet) {
-    packet->header.bswap();
+    packet->bswap_header();
     bswap_item(&packet->item);
 }
 
@@ -126,7 +124,7 @@ void add_item_condition(s16 floor, f32 x, f32 z, s16 room, TItemData *item) {
 void handle_6x5F_drop_item(game_subcommand *subcommand) {
     G_DropItem_DC_6x5F *pkt = static_cast<G_DropItem_DC_6x5F *>(subcommand);
     bswap_item_packet(pkt);
-    if ((u32)pkt->header.size * 4 == sizeof(G_DropItem_DC_6x5F)) {
+    if ((u32)pkt->size * 4 == sizeof(G_DropItem_DC_6x5F)) {
         pkt->item.item.convert_from_version(0);
     } else {
         pkt->item.item.convert_from_version(2);
@@ -147,12 +145,12 @@ void handle_6x5F_drop_item(game_subcommand *subcommand) {
 
 void handle_6x60_standard_drop_item_request(game_subcommand *subcommand) {
     G_StandardDropItemRequest_PC_V3_BB_6x60 *req = static_cast<G_StandardDropItemRequest_PC_V3_BB_6x60 *>(subcommand);
-    const G_StandardDropItemRequest_DC_6x60 &drop = req->__base_G_StandardDropItemRequest_DC_6x60;
+    const G_StandardDropItemRequest_DC_6x60 &drop = *req;
     s32 client;
     s32 slot;
     s8 rt_index;
-    req->__base_G_StandardDropItemRequest_DC_6x60.bswap();
-    if ((u32)(drop.header.size * 4) == sizeof(G_StandardDropItemRequest_DC_6x60)) {
+    req->G_StandardDropItemRequest_DC_6x60::bswap();
+    if ((u32)(drop.size * 4) == sizeof(G_StandardDropItemRequest_DC_6x60)) {
         client = drop.floor;
         slot = get_floor_area(client);
     } else {
@@ -176,7 +174,7 @@ void handle_box_drop_directive(G_SpecializableItemDropRequest_6xA2 *request);
 void handle_6xA2_specializable_item_drop_request(game_subcommand *subcommand) {
     G_SpecializableItemDropRequest_6xA2 *request = static_cast<G_SpecializableItemDropRequest_6xA2 *>(subcommand);
     const G_StandardDropItemRequest_PC_V3_BB_6x60 &extended = *request;
-    const G_StandardDropItemRequest_DC_6x60 &drop = extended.__base_G_StandardDropItemRequest_DC_6x60;
+    const G_StandardDropItemRequest_DC_6x60 &drop = extended;
     s8 rt_index;
     request->bswap();
     rt_index = static_cast<s8>(drop.rt_index);
@@ -260,8 +258,8 @@ void handle_6x5A_pick_up_item_request(game_subcommand *subcommand) {
     command->bswap();
     if (find_item_condition(command->floor, command->item_id) != 0) {
         G_PickUpItem_6x59 cmd;
-        cmd.header.client_id = command->header.client_id;
-        cmd.client_id2 = command->header.client_id;
+        cmd.entity_id = command->entity_id;
+        cmd.client_id2 = command->entity_id;
         cmd.floor = command->floor;
         cmd.item_id = command->item_id;
         cmd.send();
@@ -276,7 +274,7 @@ void handle_6x5C_destroy_floor_item(game_subcommand *subcommand) {
 
 void handle_box_drop_directive(G_SpecializableItemDropRequest_6xA2 *request) {
     const G_StandardDropItemRequest_PC_V3_BB_6x60 &extended = *request;
-    const G_StandardDropItemRequest_DC_6x60 &drop = extended.__base_G_StandardDropItemRequest_DC_6x60;
+    const G_StandardDropItemRequest_DC_6x60 &drop = extended;
     ObjectSetData set;
     TItemData item;
     u32 id;

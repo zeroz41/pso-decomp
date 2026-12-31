@@ -211,7 +211,7 @@ s32 TObjEneRe7BeruraPunch::update_attack_collision() {
     if (TObjEneDD::check_v2_mode()) {
         attack.contact_flags &= ~2;
     }
-    this->call_vt16_with_default(&attack, this->attack_history);
+    this->deliver_physical(&attack, this->attack_history);
     if (owner != 0) {
         owner->reload_base_stats();
     }
@@ -266,7 +266,7 @@ void TObjEneRe7BeruraPunch::render() {
         saved_model_render_flags = model_render_flags;
         TObjEneDD::enable_model_depth_write();
         if (this->state == STATE_FADE_OUT) {
-            this->fade.set_flags_and_apply_damage_color();
+            this->fade.begin_fade_render();
             if (this->defer_render() != 0) {
                 model_render_flags = saved_model_render_flags;
                 return;
@@ -282,7 +282,7 @@ void TObjEneRe7BeruraPunch::render() {
         TObjEneRe7Berura::draw_arm(this->arm);
         pop_matrix();
         if (this->state == STATE_FADE_OUT) {
-            this->fade.clear_flag_and_notify();
+            this->fade.end_fade_render();
         }
         end_effect_render();
         model_render_flags = saved_model_render_flags;
@@ -301,8 +301,4 @@ void TObjEneRe7BeruraPunch::apply_hit_if_active(TObjAction *target, const f32 *h
             }
         }
     }
-}
-
-int TObjMotion::is_motion_blending() {
-    return (motion_flags & MOTION_BLENDING) != 0;
 }

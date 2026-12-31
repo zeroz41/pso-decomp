@@ -386,7 +386,7 @@ void TObjEneBalClawBody::update_damage() {
     case STATE_LEAVE:
         break;
     case STATE_ENTER:
-        this->actorFlags &= ~0x200000;
+        this->actorFlags &= ~ACTOR_FLAG_ATTACKING;
         this->requested_action = this->is_form_1() ? 3 : 8;
         this->state = STATE_RUN;
     case STATE_RUN: {
@@ -844,7 +844,7 @@ void TObjEneBalClawBody::render() {
                 rotate_matrix_y(0, rotation.y);
                 if (behavior_flags & 4) {
                     if (fade.has_visible_opacity()) {
-                        fade.set_flags_and_apply_damage_color();
+                        fade.begin_fade_render();
                         visible = 1;
                         if (defer_render() != 0) {
                             visible = 0;
@@ -856,7 +856,7 @@ void TObjEneBalClawBody::render() {
                                 draw_motion_model();
                             }
                         }
-                        fade.clear_flag_and_notify();
+                        fade.end_fade_render();
                     } else {
                         shadow = 0;
                     }

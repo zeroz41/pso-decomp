@@ -4,8 +4,12 @@
 #include "types.h"
 #include "pso/system/BmlResourceDescriptor.h"
 
-// The Sil Dragon arena's archive (bm_obj_boss1_common_j.bml) and its textures, loaded by TBoss8DragonEffTail.
+// The Sil Dragon arena's archive (bm_obj_boss1_common_j.bml).
 extern BmlResourceDescriptor bm_obj_boss1_common_j_resource_descriptor;
-extern const char obj_boss1_common_j_texture_filename[];
+
+// Load the archive and its textures (obj_boss1_common_j.gvm), and free them: a pair in Boss8DemoObjects.cpp's
+// static_resource_callback_table.
+void load_boss8_dragon_ground_assets();
+void free_boss8_dragon_ground_assets();
 
 #endif

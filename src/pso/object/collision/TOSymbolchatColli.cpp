@@ -28,7 +28,7 @@ CollisionBody symbolchatcolli_collision_body_parts[1] = {
 // clang-format on
 const char *symbolchatcolli_prs = "symbolchatcolli.prs";
 const char *symbolchat_colli_name = "TOSymbolchatColli";
-u8 *symbolchat_colli_param_table[4];
+u8 *symbolchat_colli_param_table[3];
 SymbolChatPreset *symbol_chat_colli_entries;
 
 TOSymbolchatColli::TOSymbolchatColli(TObject *parent, ObjectSetData *set_data) : TObjAction(parent) {

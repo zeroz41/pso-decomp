@@ -1,4 +1,5 @@
 #include "types.h"
+#include "pso/math/ClampedStep.h"
 #include "pso/weapon/TItemWpnSunShade.h"
 #include "pso/item/TItemHeapObject.h"
 #include "pso/item/TItemUpHP.h"
@@ -21,11 +22,23 @@ TItemWpnSunShade::TItemWpnSunShade(TObject *parent, TItemData *item) : TItemWeap
 TItemWpnSunShade::~TItemWpnSunShade() {}
 
 void TItemWpnSunShade::update_attack() {
-    scale.close();
+    approach_value(&scale.x, -0.14f, 0.3f);
+    approach_value(&scale.y, 0.04000001f, 1.2f);
+    approach_value(&scale.z, -0.14f, 0.3f);
 }
 
 void TItemWpnSunShade::update_idle() {
-    if (scale.open() == 1) {
+    s32 reached_limit = 0;
+    if (scale.x < 1.0f) {
+        scale.x += 0.14f;
+        if (1.0f <= scale.x) {
+            scale.x = 1.0f;
+            reached_limit = 1;
+        }
+    }
+    approach_value(&scale.y, -0.04000001f, 1.0f);
+    approach_value(&scale.z, 0.14f, 1.0f);
+    if (reached_limit == 1) {
         play_sound_effect(0x4001AA24, &owner->position, 0, 0);
     }
 }

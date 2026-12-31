@@ -205,7 +205,6 @@ struct TWindowDD : public TObject {
     static TWindowDDValueList *get_element_ptr(s32 list_id);
     virtual void render();
     void reset_selection(WordSelectMessage *message);
-    static void copy_chat_entry(WordSelectMessage *dst, WordSelectMessage *src);
     static void build_player_word_lists();
     static void free_buffers();
     static void open(WordSelectMessage *message, u16 speaker);
@@ -245,7 +244,7 @@ struct TWindowDD : public TObject {
     static void spawn_window();
     static void play_se();
     static void play_sound();
-    int test_input_flag_4();
+    int is_word_select_decide_input();
     s32 get_word_select_context();
     void build_item_list();
     // Word-select entry value lookups per language; get_entry_value_by_language picks one by data_language.
@@ -316,7 +315,6 @@ LAYOUT_ASSERT(WindowListSize, sizeof(TWindowDDValueList) == 8);
 LAYOUT_ASSERT(WindowListCountOffset, offsetof(TWindowDDValueList, count) == 4);
 
 s32 TWindowDD_check_input_mask(void *input_context, s32 mask);
-void measure_message_text_width_default(TWindowItemString *entry);
 void load_word_select_data(void);
 void clear_window_dd_nodes(void);
 void ws_data_load(void);

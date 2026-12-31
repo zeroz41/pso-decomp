@@ -30,45 +30,26 @@
 #include <ginja/MatrixVector.h>
 #include "ArrayCount.h"
 
-static __declspec(section ".rodata") const char wreck_model_02[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_zangai02.gj";
-static __declspec(section ".rodata") const char wreck_model_01[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_zangai01.gj";
-static __declspec(section ".rodata") const char wreck_model_03[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_zangai03.gj";
-static __declspec(section ".rodata") const char wreck_model_05[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_zangai05.gj";
-static __declspec(section ".rodata") const char wreck_model_04[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_zangai04.gj";
-static __declspec(section ".rodata") const char wreck_model_07[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_zangai07.gj";
-static __declspec(section ".rodata") const char wreck_model_06[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_zangai06.gj";
-static __declspec(section ".rodata") const char wreck_archive[] ATTRIBUTE_ALIGN(4) = "bm_o_wreck_ancient.bml";
-static __declspec(section ".rodata") const char debris_model_01[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_hahen01.gj";
-static __declspec(section ".rodata") const char debris_model_02[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_hahen02.gj";
-static __declspec(section ".rodata") const char debris_model_03[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_hahen03.gj";
-static __declspec(section ".rodata") const char debris_model_04[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_hahen04.gj";
-static __declspec(section ".rodata") const char debris_model_05[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_hahen05.gj";
-static __declspec(section ".rodata") const char debris_model_06[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_hahen06.gj";
-static __declspec(section ".rodata") const char debris_model_07[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_hahen07.gj";
-static __declspec(section ".rodata") const char debris_model_08[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_hahen08.gj";
-static __declspec(section ".rodata") const char debris_model_09[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_hahen09.gj";
-static __declspec(section ".rodata") const char debris_archive[] ATTRIBUTE_ALIGN(4) = "bm_fe_obj_o_hahen.bml";
-
 const char *bm_o_wreck_ancient_model_names[8] = {
-    wreck_model_02, wreck_model_01, wreck_model_03, wreck_model_05,
-    wreck_model_04, wreck_model_07, wreck_model_06, NULL,
+    "fe_obj_o_zangai02.gj", "fe_obj_o_zangai01.gj", "fe_obj_o_zangai03.gj", "fe_obj_o_zangai05.gj",
+    "fe_obj_o_zangai04.gj", "fe_obj_o_zangai07.gj", "fe_obj_o_zangai06.gj", NULL,
 };
 const char *bm_o_wreck_ancient_motion_names[1] = { NULL };
 BmlResourceDescriptor bm_o_wreck_ancient_resource_descriptor = {
-    wreck_archive, bm_o_wreck_ancient_model_names, bm_o_wreck_ancient_motion_names, 7, 0,
+    "bm_o_wreck_ancient.bml", bm_o_wreck_ancient_model_names, bm_o_wreck_ancient_motion_names, 7, 0,
 };
 const char *bm_fe_obj_o_hahen_model_names[10] = {
-    debris_model_01, debris_model_02, debris_model_03, debris_model_04, debris_model_05,
-    debris_model_06, debris_model_07, debris_model_08, debris_model_09, NULL,
+    "fe_obj_o_hahen01.gj", "fe_obj_o_hahen02.gj", "fe_obj_o_hahen03.gj", "fe_obj_o_hahen04.gj", "fe_obj_o_hahen05.gj",
+    "fe_obj_o_hahen06.gj", "fe_obj_o_hahen07.gj", "fe_obj_o_hahen08.gj", "fe_obj_o_hahen09.gj", NULL,
 };
 const char *bm_fe_obj_o_hahen_motion_names[1] = { NULL };
 BmlResourceDescriptor wreck_ancient_resource_descriptor = {
-    debris_archive, bm_fe_obj_o_hahen_model_names, bm_fe_obj_o_hahen_motion_names, 9, 0,
+    "bm_fe_obj_o_hahen.bml", bm_fe_obj_o_hahen_model_names, bm_fe_obj_o_hahen_motion_names, 9, 0,
 };
 const char *wreck_ancient_name = "TOWreckAncient";
 
 // One sphere per wreck model: the subclass passes its model's entry (TOWreckAncient02/03 use it too).
-__declspec(section ".data") const CollisionBody TOWreckAncient::collision_body_templates[7] = {
+CollisionBody TOWreckAncient::collision_body_templates[7] = {
     { { 0.0f, 0.0f, 0.0f }, 20.0f, 0.0f, 0, 0x10003 }, { { 0.0f, 0.0f, 0.0f }, 12.0f, 0.0f, 0, 0x10003 },
     { { 0.0f, 0.0f, 0.0f }, 30.0f, 0.0f, 0, 0x10003 }, { { 0.0f, 0.0f, 0.0f }, 17.0f, 0.0f, 0, 0x10003 },
     { { 0.0f, 0.0f, 0.0f }, 23.0f, 0.0f, 0, 0x10003 }, { { 0.0f, 0.0f, 0.0f }, 18.0f, 0.0f, 0, 0x10003 },
@@ -251,7 +232,7 @@ void TOWreckAncientBrakable::run_task() {
         }
         return;
     case STATE_BROKEN:
-        set_flag8();
+        finish_set_entry();
         queue_destruction();
         break;
     }

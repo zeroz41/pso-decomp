@@ -10,7 +10,6 @@
 #include "pso/item/drop/TItemDrop.h"
 #include "pso/item/armor/TItemProShield.h"
 #include "pso/object/switch/TOSwitchItem.h"
-#include "pso/item/item_param.h"
 #include "pso/item/item_pmt.h"
 #include "pso/item/TItemLoad.h"
 #include "pso/audio/SoundRequests.h"
@@ -291,7 +290,7 @@ void play_weapon_hit_sound(ItemSoundRequest *request) {
         pos = &target->bodies[request->collider].center;
         target_id = target->get_entity_id();
         if (target_id < FIRST_ENEMY_ID) {
-            cls = static_cast<TObjPlayer *>(target)->appearance.classId;
+            cls = static_cast<TObjPlayer *>(target)->appearance.char_class;
             mode = 1;
         } else if (target_id < FIRST_OBJECT_ID) {
             cls = static_cast<TObjEnemy *>(target)->rt_index;

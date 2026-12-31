@@ -228,42 +228,43 @@ void resolve_creation_sprite_table(NJS_TEXANIM **table, s32 *id) {
     *table = creation_sprite_cells_other_language;
 }
 
-void TChCrEffWall::draw_default_sprite(s32 sprite_id, const vec2f *position, f32 depth) {
+void draw_default_sprite(s32 sprite_id, const NJS_POINT2 *position, f32 depth) {
     draw_ui_sprite(sprite_id, position, depth, 1.0f);
 }
 
-void draw_ui_sprite_opaque(s32 sprite_id, const vec2f *position, const vec2f *scale, f32 depth) {
+void draw_ui_sprite_opaque(s32 sprite_id, const NJS_POINT2 *position, const NJS_POINT2 *scale, f32 depth) {
     draw_ui_sprite_scaled(sprite_id, position, scale, depth, 1.0f);
 }
 
-void draw_ui_sprite(s32 sprite_id, const vec2f *position, f32 depth, f32 alpha) {
-    vec2f scale;
+void draw_ui_sprite(s32 sprite_id, const NJS_POINT2 *position, f32 depth, f32 alpha) {
+    NJS_POINT2 scale;
     if (!(alpha <= 0.0f)) {
         scale.x = scale.y = 1.0f;
         draw_ui_sprite_scaled(sprite_id, position, &scale, depth, alpha);
     }
 }
 
-void draw_ui_sprite_scaled(s32 sprite_id, const vec2f *position, const vec2f *scale, f32 depth, f32 alpha) {
+void draw_ui_sprite_scaled(s32 sprite_id, const NJS_POINT2 *position, const NJS_POINT2 *scale, f32 depth, f32 alpha) {
     if (!(alpha <= 0.0f)) {
         draw_ui_sprite_shaded(sprite_id, position, scale, depth, alpha, 1.0f);
     }
 }
 
-void draw_ui_sprite_shaded(s32 sprite_id, const vec2f *position, const vec2f *scale, f32 depth, f32 alpha,
+void draw_ui_sprite_shaded(s32 sprite_id, const NJS_POINT2 *position, const NJS_POINT2 *scale, f32 depth, f32 alpha,
                            f32 brightness) {
     NJS_ARGB tint;
     if (!(alpha <= 0.0f)) {
         tint.a = alpha;
         tint.r = tint.g = tint.b = brightness;
-        draw_ui_sprite_tinted(sprite_id, (vec2f *)position, (vec2f *)scale, &tint, depth);
+        draw_ui_sprite_tinted(sprite_id, const_cast<NJS_POINT2 *>(position), const_cast<NJS_POINT2 *>(scale), &tint,
+                              depth);
     }
 }
 
 // The pointers are not const: CW keeps each load after the previous store only for non-const
 // pointees (a const position/scale/tint hoists the loads above the stores). The angle and z of the
 // sprite are left unset.
-void draw_ui_sprite_tinted(s32 sprite_id, vec2f *position, vec2f *scale, NJS_ARGB *tint, f32 depth) {
+void draw_ui_sprite_tinted(s32 sprite_id, NJS_POINT2 *position, NJS_POINT2 *scale, NJS_ARGB *tint, f32 depth) {
     NJS_SPRITE sprite;
     if (!(tint->a <= 0.0f)) {
         sprite.p.x = position->x;
@@ -272,20 +273,20 @@ void draw_ui_sprite_tinted(s32 sprite_id, vec2f *position, vec2f *scale, NJS_ARG
         sprite.sy = ui_sprite_scale * scale->y;
         sprite.tlist = &creation_sprite_table;
         resolve_creation_sprite_table(&sprite.tanim, &sprite_id);
-        copy_argb(&saved_model_draw_color, &model_material_color);
+        saved_model_draw_color = model_material_color;
         set_constant_material(tint);
         draw_with_camera(&sprite, sprite_id, 0x22, depth);
-        copy_argb(&model_material_color, &saved_model_draw_color);
+        model_material_color = saved_model_draw_color;
     }
 }
 
-void draw_creation_sprite_offset(s32 sprite_id, const vec2f *position, const vec2f *scale, f32 depth, f32 alpha, f32,
-                                 f32, f32) {
+void draw_creation_sprite_offset(s32 sprite_id, const NJS_POINT2 *position, const NJS_POINT2 *scale, f32 depth,
+                                 f32 alpha, f32, f32, f32) {
     NJS_TEXANIM *cells;
     s32 id;
-    vec2f pos;
+    NJS_POINT2 pos;
     NJS_TEXANIM *cell;
-    copy_vec2(&pos, const_cast<vec2f *>(position));
+    pos = *position;
     id = sprite_id;
     resolve_creation_sprite_table(&cells, &id);
     cell = &cells[id];
@@ -294,7 +295,7 @@ void draw_creation_sprite_offset(s32 sprite_id, const vec2f *position, const vec
     draw_ui_sprite_scaled(sprite_id, &pos, scale, depth, alpha);
 }
 
-s32 TObjCMMainMenu::get_creation_sprite_id(s32 sprite_id) {
+s32 get_creation_sprite_id(s32 sprite_id) {
     NJS_TEXANIM *cells;
     resolve_creation_sprite_table(&cells, &sprite_id);
     return cells[sprite_id].sx;

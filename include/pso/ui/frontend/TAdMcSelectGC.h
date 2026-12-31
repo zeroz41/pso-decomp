@@ -28,7 +28,6 @@ struct TAdMcSelectGC : public TObject {
     static TAdMcSelectGC *create(TObject *parent);
     static void open();
     static void close();
-    static TAdMcSelectCursorGC *get_mc_count();
 };
 
 LAYOUT_ASSERT(TAdMcSelectGC_size, sizeof(TAdMcSelectGC) == 0x34);

@@ -31,7 +31,6 @@
 #include "AngleUnits.h"
 
 const char *TObjDFDemo3::name = "TObjDFDemo3";
-__declspec(section ".rodata") Angle3 df_demo3_zero_camera_angles = { 0, 0, 0 };
 ModelNodePositionEntry df_demo3_node_capture_entries[2] = { { 0 }, { -1 } };
 CameraPlayback df_demo3_camera_playback = { 0, 6, 0, 0.0f, 1.0f };
 
@@ -63,7 +62,7 @@ TObjDFDemo3::TObjDFDemo3(TObject *parent, const Vec *position, s32 angle) : TObj
     this->emitters[0] = NULL;
     activate_camera_mode(CAMERA_MODE_SCRIPTED);
     {
-        Angle3 c = df_demo3_zero_camera_angles;
+        Angle3 c = { 0, 0, 0 };
         c.y = this->angle;
         const Vec *camera_position = &this->camera_position;
         set_scripted_camera_origin(camera_position, camera_position, &c);

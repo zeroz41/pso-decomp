@@ -35,6 +35,8 @@
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/boss/barbaray/TBoss7BreakParts_Base.h"
 #include "fused.h"
+#include "pso/system/scene/OfflineGameScene.h"
+#include "pso/system/scene/TScene.h"
 
 const s32 boss7_tunnel_kind0_model_indices[3] = { 0, 1, 2 };
 const s32 boss7_tunnel_kind1_model_indices[4] = { 3, 4, 5, 6 };
@@ -208,14 +210,6 @@ void TObjBoss7Tunnel::advance_effect_timer() {
     if (this->scroll_speed > boss7_tunnel_max_scroll_speed) {
         this->scroll_speed = boss7_tunnel_max_scroll_speed;
     }
-}
-
-// Dead-stripped from the DOL: no code of it survives, only its literal 2.0f
-// (pooled between update_dust_spawn's 600.0f and
-// advance_effect_timer's 0.05f). It sits between the two scroll-speed helpers
-// (update_spawn_timer, advance_effect_timer); body and name inferred from that role.
-void TObjBoss7Tunnel::double_scroll_speed() {
-    scroll_speed *= 2.0f;
 }
 
 void TObjBoss7Tunnel::update_spawn_timer(const s32 *table, s32 count, s32 hold_last) {
@@ -484,7 +478,7 @@ void TObjBoss7TunnelSegment::update_collision() {
 
 TObjBoss7TunnelCol::TObjBoss7TunnelCol(TObject *parent) : TObjColli(parent) {
     m_name = name;
-    copy_collision_body(&collision_body, &TObjBoss7TunnelCol::col_desc);
+    collision_body = col_desc;
     position.x = 85.0f;
     position.y = 0.0f;
     position.z = 0.0f;

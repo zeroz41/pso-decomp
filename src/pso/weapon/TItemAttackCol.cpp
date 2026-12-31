@@ -111,11 +111,6 @@ void TItemAttackColBase::check_hits() {
     reset_global_table();
 }
 
-void copy_actor_body_hit(ActorBodyHit *destination, const ActorBodyHit *source) {
-    destination->target = source->target;
-    destination->body = source->body;
-}
-
 s32 TItemAttackColBase::try_add_hit_target(const ActorBodyHit *hit) {
     s32 ok;
     ActorBodyHit *previous;
@@ -147,7 +142,7 @@ s32 TItemAttackColBase::try_add_hit_target(const ActorBodyHit *hit) {
             previous++;
         }
         if (obj_is_hit_receivable(hit->target)) {
-            copy_actor_body_hit(previous, hit);
+            *previous = *hit;
             hit_count += 1;
             return 1;
         }
@@ -284,11 +279,8 @@ TItemAttackCol::TItemAttackCol(TObject *parent, WeaponEffectDescriptor *params) 
     hit_wall_flags.reset();
     if (params->flags & ATTACK_COL_FLAG_STAR_LIGHT) {
         const StarLightParameters star = {
-            params->star_width,
-            7.0f,
-            { { 0, 255.0f * params->color.r, 255.0f * params->color.g, 255.0f * params->color.b } },
-            0,
-            20.0f,
+            params->star_width,       7.0f, 0,     255.0f * params->color.r, 255.0f * params->color.g,
+            255.0f * params->color.b, 0,    20.0f,
         };
         star_light = spawn_star_light_2d(&body_set.position, &star, this);
     } else {

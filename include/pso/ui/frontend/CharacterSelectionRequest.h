@@ -19,6 +19,5 @@ LAYOUT_ASSERT(CharacterSelectionRequestCountOffset, offsetof(CharacterSelectionR
 
 extern CharacterSelectionRequest chr_select_request_buffer;
 void copy_selected_characters(const CharacterSelectionRequest *request);
-void copy_character_selection_request(CharacterSelectionRequest *destination, const CharacterSelectionRequest *source);
 
 #endif

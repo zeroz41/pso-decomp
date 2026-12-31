@@ -34,7 +34,7 @@
 
 extern "C" {
 s32 challenge_retry_cmd_table[3] = { 1, 0, 0 };
-__declspec(section ".data") f32 challenge_retry_window_pos[2] = { 360.0f, 125.0f };
+f32 challenge_retry_window_pos[2] = { 360.0f, 125.0f };
 }
 
 const char *obj_challenge_retry_class_name = "TObjChallengeRetry";
@@ -62,7 +62,7 @@ void TObjChallengeRetry::run_task() {
     this->is_designated = is_designated_client();
     switch (this->state) {
     case STATE_WAIT_IN_PIONEER2:
-        this->update_state_0();
+        this->wait_in_pioneer2();
         break;
     case STATE_CONFIRM:
         this->handle_challenge_retry_confirm();
@@ -85,7 +85,7 @@ void TObjChallengeRetry::run_task() {
     }
 }
 
-void TObjChallengeRetry::update_state_0() {
+void TObjChallengeRetry::wait_in_pioneer2() {
     s32 no_player_flagged;
     s32 client;
     TObjPlayer *player;
@@ -130,7 +130,7 @@ void TObjChallengeRetry::handle_challenge_retry_confirm() {
     if (player->is_controls_locked()) {
         return;
     }
-    if (!test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_A)) {
+    if (!test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_A)) {
         return;
     }
     send_45_and_close_windows();
@@ -159,7 +159,7 @@ void TObjChallengeRetry::update_challenge_retry() {
             return;
         }
     }
-    if ((close_requested != 0) || test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B)) {
+    if ((close_requested != 0) || test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], BUTTON_B)) {
         close_window_2c();
         send_45_and_close_windows();
         play_default_effect();
@@ -215,7 +215,7 @@ s32 TObjChallengeRetry::is_designated_client() {
 
 void TObjChallengeRetry::play_player_default_effect() {
     TObjPlayer *player = get_player_by_client_id(local_client_id);
-    if ((player != NULL) && !player->check_player_flag1()) {
+    if ((player != NULL) && !player->has_movement_hold()) {
         send_impose_hold(player, -1);
     }
 }
@@ -232,7 +232,7 @@ void TObjChallengeRetry::show_ctrl_and_play_effect() {
 
 void TObjChallengeRetry::send_45_and_close_windows() {
     TObjPlayer *player = get_player_by_client_id(local_client_id);
-    if ((player != NULL) && player->check_player_flag1()) {
+    if ((player != NULL) && player->has_movement_hold()) {
         send_release_hold(player);
     }
     TWindowCtrl::unsuppress_slot(local_client_id);
@@ -287,127 +287,4 @@ s32 is_ready_to_draw() {
         return 0;
     }
     return 1;
-}
-
-void bswap_packet_field(s32 *value) {
-    bswap_32((u32 *)value);
-}
-
-void TObjTombstoneRecord::bswap() {
-    bswap_16((u16 *)&deaths);
-    bswap_32(&date);
-    bswap_32((u32 *)&rt_index);
-    bswap_32((u32 *)&position.x);
-    bswap_32((u32 *)&position.y);
-    bswap_32((u32 *)&position.z);
-}
-
-void TObjTombstoneSpot::bswap() {
-    bswap_32((u32 *)&position.x);
-    bswap_32((u32 *)&position.y);
-    bswap_32((u32 *)&position.z);
-}
-
-void ChallengeStageRank::bswap() {
-    bswap_32(&award_flags);
-    bswap_32((u32 *)&rank);
-}
-
-void ChallengeRecord::bswap() {
-    s32 i;
-    bswap_16(&title_color);
-    for (i = 0; i < 23; i++) {
-        bswap_packet_field(&stage_times[i]);
-    }
-    tombstone.bswap();
-    tombstone_spot.bswap();
-    for (i = 0; i < ARRAY_COUNT(ranks); i++) {
-        ranks[i].bswap();
-    }
-    ep2_split_rank.bswap();
-    for (i = 0; i < ARRAY_COUNT(ep2_split_stage_times); i++) {
-        bswap_packet_field(&ep2_split_stage_times[i]);
-    }
-}
-
-G_SetChallengeRecords_V3_6x7C::G_SetChallengeRecords_V3_6x7C() {
-    __base_G_SetChallengeRecordsBase_6x7C.header.subcommand = SUBCMD_6x7C_SET_CHALLENGE_RECORDS;
-    __base_G_SetChallengeRecordsBase_6x7C.header.size = 66;
-}
-
-void G_SetChallengeRecords_V3_6x7C::send() {
-    bswap();
-    send_subcommand(this);
-}
-
-void G_SetChallengeRecords_V3_6x7C::bswap() {
-    __base_G_SetChallengeRecordsBase_6x7C.header.bswap();
-    bswap_16(&__base_G_SetChallengeRecordsBase_6x7C.client_id);
-    records.bswap();
-}
-
-void build_6x8A_packet(G_ShowChallengeTimeRecordsWindow_6x8A *packet) {
-    packet->header.subcommand = SUBCMD_6x8A_SHOW_CHALLENGE_TIME_RECORDS_WINDOW;
-    packet->header.size = sizeof(G_ShowChallengeTimeRecordsWindow_6x8A) / 4;
-}
-
-void G_ShowChallengeTimeRecordsWindow_6x8A::send() {
-    bswap();
-    send_subcommand(this);
-}
-
-void G_ShowChallengeTimeRecordsWindow_6x8A::bswap() {
-    header.bswap();
-    bswap_32((u32 *)&which);
-}
-
-void build_6x95_packet(G_SetChallengeTime_6x95 *packet) {
-    packet->header.subcommand = SUBCMD_6x95_SET_CHALLENGE_TIME;
-    packet->header.size = sizeof(G_SetChallengeTime_6x95) / 4;
-}
-
-void G_SetChallengeTime_6x95::send() {
-    bswap();
-    send_subcommand(this);
-}
-
-void G_SetChallengeTime_6x95::bswap() {
-    header.bswap();
-    bswap_32((u32 *)&client_id);
-    bswap_32((u32 *)&time);
-    bswap_32(&unused[0]);
-    bswap_32(&unused[1]);
-}
-
-void build_6x97_packet(G_SelectChallengeModeFailureOption_6x97 *packet) {
-    packet->header.subcommand = SUBCMD_6x97_SELECT_CHALLENGE_MODE_FAILURE_OPTION;
-    packet->header.size = 5;
-}
-
-void bswap_client_id_packet(G_SelectChallengeModeFailureOption_6x97 *packet) {
-    packet->header.bswap();
-    bswap_32(&packet->client_id);
-    bswap_32(&packet->is_retry);
-    bswap_32(&packet->unused1);
-    bswap_32(&packet->unused2);
-}
-
-void send_and_handle_60_wrapper(G_SelectChallengeModeFailureOption_6x97 *packet) {
-    bswap_client_id_packet(packet);
-    send_subcommand(packet);
-}
-
-void build_6x9D_packet(G_SetChallengeDeadFlag_6x9D *packet) {
-    packet->header.subcommand = SUBCMD_6x9D_SET_CHALLENGE_DEAD_FLAG;
-    packet->header.size = 2;
-}
-
-void send_challenge_dead_flag_packet(G_SetChallengeDeadFlag_6x9D *packet) {
-    packet->bswap();
-    send_subcommand(packet);
-}
-
-void G_SetChallengeDeadFlag_6x9D::bswap() {
-    header.bswap();
-    bswap_32(&client_id);
 }

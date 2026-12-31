@@ -4,13 +4,16 @@
 #include "pso/ui/window/TextBuilder.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"
 #include "pso/ui/font/MenuFontGlyphs.h"
-#include "pso/ui/window/BoundedStrlen.h"
+#include "pso/system/StringHelpers.h"
+#include "pso/ui/window/TWindowKeyBoardSoft.h"
+#include "pso/ui/Language.h"
+#include "pso/network/TLobby.h"
+#include "pso/player/PlayerStatusRefresh.h"
+#include "pso/player/PlayerSlots.h"
+#include "pso/player/TObjPlayer.h"
 
 char *text_builder_write_cursor;
 char text_builder_buffer[256];
-
-#include "pso/ui/window/TWindowKeyBoardSoft.h"
-#include "pso/ui/Language.h"
 
 void text_builder_reset(void) {
     text_builder_write_cursor = text_builder_buffer;
@@ -137,7 +140,7 @@ void append_comma() {
     }
 }
 
-void TWindowSubStatusDisp::append_play_time(u32 time) {
+void append_play_time(u32 time) {
     u32 h = time / 3600U;
     u32 rem = time % 3600U;
     if (h > 99U) {
@@ -151,4 +154,11 @@ void TWindowSubStatusDisp::append_play_time(u32 time) {
     append_padded_number(m, 2);
     text_builder_append("\"");
     append_padded_number(rem, 2);
+}
+
+void refresh_player_status(s32 client_id) {
+    TObjPlayer *player = get_player_by_client_id(client_id);
+    if (player != NULL) {
+        text_builder_append(player->get_name());
+    }
 }

@@ -9,7 +9,9 @@
 #include <ginja/AngleLookup.h>
 #include "pso/boss/derolle/RandomAngle.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
+#include "pso/system/GameUtil.h"
 #include "pso/effect/particle/TParticleCtrl.h"
+#include "pso/object/base/TObjAction.h"
 
 TRadPtcl::TRadPtcl(TObject *parent, Vec *position, TParticleCtrl *emitter, f32 radius) : TObject(parent) {
     VecCopy(&this->position, position);
@@ -61,6 +63,6 @@ void TDeadPtcl::place_emitter() {
     stack.x = x;
     stack.z = radius * cos_table_lookup(angle);
     vec3_add_to(&stack, &position);
-    TObjBoss2Tunnel::adjust_to_ground(&stack, &stack);
+    adjust_to_ground(&stack, &stack);
     emitter->set_position(&stack);
 }

@@ -24,6 +24,8 @@
 #include "pso/quest/QuestFloorDesignation.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/scene/TScene.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
 
 CollisionBody attackable_col_collision_parts = { { 0.0f, 0.0f, 0.0f },
                                                  5.0f,
@@ -39,8 +41,8 @@ G_UpdateAttackableColState_6x91 *init_6x91_subcommand(G_UpdateAttackableColState
     init_collision_subcommand_header(msg);
     msg->is_destroyed = 0;
     msg->remaining_hits = 0;
-    msg->header.subcommand = SUBCMD_6x91_UPDATE_ATTACKABLE_COL_STATE;
-    msg->header.size = 5;
+    msg->subcommand = SUBCMD_6x91_UPDATE_ATTACKABLE_COL_STATE;
+    msg->size = 5;
     return msg;
 }
 
@@ -156,7 +158,7 @@ void TOAttackableCol::check_door_trigger() {
 }
 
 void TOAttackableCol::release() {
-    set_flag8();
+    finish_set_entry();
     queue_destruction();
 }
 
@@ -239,7 +241,7 @@ void TOAttackableCol::send_state_change(u16 state) {
     entry = static_cast<FloorObjectSetRow *>(this->set_entry);
     if (entry != NULL) {
         init_6x91_subcommand(&msg);
-        msg.header.entity_id = this->entity_id;
+        msg.entity_id = this->entity_id;
         msg.flags = saved.flags;
         msg.object_index = entry->placement.set_index;
         msg.is_destroyed = state;
@@ -263,8 +265,8 @@ void handle_6x91_update_attackable_col_state(game_subcommand *subcommand) {
 
     if (command != NULL) {
         command->bswap();
-        if (command->header.entity_id != NO_ENTITY_ID && command->header.entity_id >= FIRST_OBJECT_ID) {
-            col = (TOAttackableCol *)find_entity_by_id(command->header.entity_id);
+        if (command->entity_id != NO_ENTITY_ID && command->entity_id >= FIRST_OBJECT_ID) {
+            col = (TOAttackableCol *)find_entity_by_id(command->entity_id);
             if (col != NULL) {
                 if (col->has_name(attackable_col_name)) {
                     QuestObjectEntry saved;

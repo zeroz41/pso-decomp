@@ -37,7 +37,7 @@
 #include "AngleUnits.h"
 #include "ArrayCount.h"
 
-__declspec(section ".data") const char *onlineending_dat_model_names[2] = {
+const char *onlineending_dat_model_names[2] = {
     "ending_blue_oya.nj",
     NULL,
 };
@@ -191,7 +191,7 @@ TObjOnlineEnding::TObjOnlineEnding(TObject *parent) : TObjBase(parent) {
             entry->active = 1;
             entry->id = i;
             strncpy(entry->name, player->appearance.name, sizeof(player->appearance.name));
-            class_type = player->appearance.classId;
+            class_type = player->appearance.char_class;
             {
                 OnlineEndingPlayerPlacement *placement =
                     &online_ending_player_placements[online_ending_seat_slots[player_count] + class_type * 4];
@@ -320,12 +320,4 @@ void TObjOnlineEnding::close_window() {
         result_window->close();
         result_window = NULL;
     }
-}
-
-ActorBodyHit *TObjOnlineEnding::get_attack_entry(int index) {
-    return &player_unique_pair_entries[index];
-}
-
-int TObjOnlineEnding::get_instance() {
-    return player_unique_pair_entry_count;
 }

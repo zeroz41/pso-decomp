@@ -28,24 +28,6 @@ WindowDescriptor window_condition_window_descriptor = {
     0x82B,
 };
 
-void request_active_window_close(void) {
-    if ((TWindowCtrl::instance != NULL) && (TWindowCtrl::instance->chat_window != NULL)) {
-        TWindowCtrl::instance->chat_window->set_flag1e_bit8();
-    }
-}
-
-void TWindowTradeRequest::close_request_window() {
-    short_mail_flags &= ~0x8;
-    TWindowCtrl *controller = reinterpret_cast<TWindowCtrl *>(TWindowCtrl::instance);
-    if (controller != NULL) {
-        TWindowTradeRequest *request = controller->trade_request;
-        if (request != NULL) {
-            request->queue_destruction();
-            reinterpret_cast<TWindowCtrl *>(TWindowCtrl::instance)->trade_request = NULL;
-        }
-    }
-}
-
 TWindowCondition::TWindowCondition(TWindowBase *parent, NJS_POINT2 *ofs, s32 col, s32 mode, s32 client)
     : TWindowBase(&window_condition_window_descriptor, (s16)client, get_zero_vec2()) {
     parent_window = parent;
@@ -53,8 +35,8 @@ TWindowCondition::TWindowCondition(TWindowBase *parent, NJS_POINT2 *ofs, s32 col
     offset.y = ofs->y;
     card_column = col;
     help_mode = mode;
-    target_position[0] = __fmadds(16.0f, (f32)card_column, parent_window->frame_position[0] + offset.x);
-    target_position[1] = parent_window->frame_position[1] + offset.y;
+    target_position.x = __fmadds(16.0f, (f32)card_column, parent_window->frame_position.x + offset.x);
+    target_position.y = parent_window->frame_position.y + offset.y;
     save_position();
     static_cast<TWindowItemTexture *>(get_array_entry(0))->set_help_mode(mode);
 }
@@ -62,8 +44,8 @@ TWindowCondition::TWindowCondition(TWindowBase *parent, NJS_POINT2 *ofs, s32 col
 TWindowCondition::~TWindowCondition() {}
 
 void TWindowCondition::run_task() {
-    target_position[1] = parent_window->frame_position[1] + offset.y;
-    frame_position[1] = target_position[1];
+    target_position.y = parent_window->frame_position.y + offset.y;
+    frame_position.y = target_position.y;
     update_window();
     update_fade();
     update_window_entry_list(&entry_list);
@@ -77,7 +59,7 @@ void TWindowCondition::render() {
 void TWindowCondition::set_column(s32 column) {
     if (card_column != column) {
         card_column = column;
-        target_position[0] = __fmadds(16.0f, (f32)card_column, parent_window->frame_position[0] + offset.x);
+        target_position.x = __fmadds(16.0f, (f32)card_column, parent_window->frame_position.x + offset.x);
         tween_ticks = 15;
     }
 }

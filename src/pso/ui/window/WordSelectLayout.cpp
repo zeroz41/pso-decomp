@@ -81,13 +81,13 @@ extern const f32 word_cursor_depth = 50037.0f;
 extern const f32 mode_window_depth = 50040.0f;
 
 s32 TWindowDD_check_input_mask(void *input_context, s32 mask) {
-    return test_pressed_buttons_packed(&controller_input_state.controllers[0], mask) |
-           test_controller_flag_4c_color(&controller_input_state.keyboard, mask);
+    return test_pressed_buttons_with_cstick(&controller_input_state.controllers[0], mask) |
+           test_pressed_buttons_with_sticks(&controller_input_state.keyboard, mask);
 }
 
 s32 TWindowDD::apply_both_choices(void *unused, s32 buttons) {
-    return test_buttons_press_or_repeat(&controller_input_state.controllers[0], buttons, 6, 1) |
-           test_buttons_press_or_repeat(&controller_input_state.keyboard, buttons, 6, 1);
+    return test_buttons_press_or_repeat_with_cstick(&controller_input_state.controllers[0], buttons, 6, 1) |
+           test_buttons_press_or_repeat_with_cstick(&controller_input_state.keyboard, buttons, 6, 1);
 }
 
 void fill_window_point_table(NJS_POINT2 *points, f32 x, f32 y, f32 width) {

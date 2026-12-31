@@ -1,5 +1,5 @@
 #include "types.h"
-#include "pso/render/ColorCopy.h"
+#include "pso/render/RgbaColor.h"
 #include "pso/render/Draw2D.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/ui/frontend/TAdChrMoveEffectGC.h"
@@ -13,12 +13,12 @@
 #include "ArrayCount.h"
 #include "fused.h"
 
-const f32 chr_move_effect_pos_table[7][2] = {
+const NJS_POINT2 chr_move_effect_pos_table[7] = {
     { 28.0f, 182.0f },  { 28.0f, 225.0f },  { 28.0f, 268.0f },  { 434.0f, 182.0f },
     { 434.0f, 225.0f }, { 434.0f, 268.0f }, { 434.0f, 311.0f },
 };
-const u32 chr_move_effect_color_table[2] = { 0x257668FF, 0x257630FF };
-const f32 chr_move_effect_size[2] = { 180.0f, 38.0f };
+const RgbaColor chr_move_effect_color_table[2] = { { 0x257668FF }, { 0x257630FF } };
+const NJS_POINT2 chr_move_effect_size = { 180.0f, 38.0f };
 const char *TAdChrMoveEffectGC::class_name = "TAdChrMoveEffectGC";
 
 TAdChrMoveEffectGC *chr_move_effect_instance;
@@ -68,8 +68,8 @@ void TAdChrMoveEffectGC::run_task() {
                 vx = __fmadds(-dx / 30.0f, (f32)this->entries[i].frame, dx);
                 vy = __fmadds(-dy / 30.0f, (f32)this->entries[i].frame, dy);
                 if (this->entries[i].frame == 0) {
-                    copy_vec2(&this->entries[i].current, &this->entries[i].start);
-                    copy4(&this->entries[i].current_color, &this->entries[i].start_color);
+                    this->entries[i].current = this->entries[i].start;
+                    this->entries[i].current_color = this->entries[i].start_color;
                 } else {
                     this->entries[i].current.x += vx;
                     this->entries[i].current.y += vy;
@@ -85,8 +85,8 @@ void TAdChrMoveEffectGC::run_task() {
                 this->entries[i].alpha = this->entries[i].current_color.a / 5;
                 this->entries[i].frame++;
             } else {
-                copy_vec2(&this->entries[i].current, &this->entries[i].end);
-                copy4(&this->entries[i].current_color, &this->entries[i].end_color);
+                this->entries[i].current = this->entries[i].end;
+                this->entries[i].current_color = this->entries[i].end_color;
                 t = this->entries[i].end_color.a / 10;
                 this->entries[i].alpha = (this->entries[i].alpha > t) ? this->entries[i].alpha - t : 0;
             }
@@ -94,14 +94,10 @@ void TAdChrMoveEffectGC::run_task() {
     }
 }
 
-void TAdChrMoveEffectGC::copy_effect_data(void *dest, void *source) {
-    *static_cast<ChrMoveEffectParams *>(dest) = *static_cast<ChrMoveEffectParams *>(source);
-}
-
 void TAdChrMoveEffectGC::start_move_effect(ChrMoveEffectParams *params) {
     s32 i;
     for (i = 0; i < ARRAY_COUNT(entries); i++) {
-        copy_effect_data(&entries[i], params);
+        static_cast<ChrMoveEffectParams &>(entries[i]) = *params;
     }
     reset_effect_entries();
     active = 1;
@@ -109,11 +105,11 @@ void TAdChrMoveEffectGC::start_move_effect(ChrMoveEffectParams *params) {
 
 void TAdChrMoveEffectGC::setup_move_effect_params(s32 from_index, s32 to_index) {
     ChrMoveEffectParams p;
-    copy_vec2(&p.start, const_cast<f32 *>(chr_move_effect_pos_table[from_index]));
-    copy_vec2(&p.end, const_cast<f32 *>(chr_move_effect_pos_table[to_index]));
-    copy4(&p.start_color, from_index < 3 ? &chr_move_effect_color_table[0] : &chr_move_effect_color_table[1]);
-    copy4(&p.end_color, to_index < 3 ? &chr_move_effect_color_table[0] : &chr_move_effect_color_table[1]);
-    copy_vec2(&p.size, const_cast<f32 *>(chr_move_effect_size));
+    p.start = chr_move_effect_pos_table[from_index];
+    p.end = chr_move_effect_pos_table[to_index];
+    p.start_color = (from_index < 3 ? &chr_move_effect_color_table[0] : &chr_move_effect_color_table[1])->rgba;
+    p.end_color = (to_index < 3 ? &chr_move_effect_color_table[0] : &chr_move_effect_color_table[1])->rgba;
+    p.size = chr_move_effect_size;
     start_move_effect(&p);
 }
 
@@ -129,8 +125,8 @@ void TAdChrMoveEffectGC::reset_effect_entries() {
     s32 i;
     this->step = 0;
     for (i = 0; i < ARRAY_COUNT(this->entries); i++) {
-        copy_vec2(&this->entries[i].current, &this->entries[i].start);
-        copy4(&this->entries[i].current_color, &this->entries[i].start_color);
+        this->entries[i].current = this->entries[i].start;
+        this->entries[i].current_color = this->entries[i].start_color;
         this->entries[i].alpha = this->entries[i].start_color.a;
         this->entries[i].flags = 0;
         this->entries[i].frame = 0;
@@ -163,21 +159,21 @@ void TAdChrMoveEffectGC::draw_entries() {
                 desc.col = col;
                 desc.tex = NULL;
                 desc.num = 4;
-                copy_vec2(pos, &this->entries[i].current);
+                *pos = this->entries[i].current;
                 src = &this->entries[i].current_color;
-                copy4(&desc.col[0].color, src);
+                reinterpret_cast<RgbaColor *>(&desc.col[0])->rgba = *src;
                 reinterpret_cast<RgbaColor *>(&desc.col[0])->rgba.a = this->entries[i].alpha;
                 desc.p[1].x = this->entries[i].current.x;
                 desc.p[1].y = this->entries[i].current.y + this->entries[i].size.y;
-                copy4(&desc.col[1].color, src);
+                reinterpret_cast<RgbaColor *>(&desc.col[1])->rgba = *src;
                 reinterpret_cast<RgbaColor *>(&desc.col[1])->rgba.a = this->entries[i].alpha;
                 desc.p[2].x = this->entries[i].current.x + this->entries[i].size.x;
                 desc.p[2].y = this->entries[i].current.y + this->entries[i].size.y;
-                copy4(&desc.col[2].color, src);
+                reinterpret_cast<RgbaColor *>(&desc.col[2])->rgba = *src;
                 reinterpret_cast<RgbaColor *>(&desc.col[2])->rgba.a = this->entries[i].alpha;
                 desc.p[3].x = this->entries[i].current.x + this->entries[i].size.x;
                 desc.p[3].y = this->entries[i].current.y;
-                copy4(&desc.col[3].color, src);
+                reinterpret_cast<RgbaColor *>(&desc.col[3])->rgba = *src;
                 reinterpret_cast<RgbaColor *>(&desc.col[3])->rgba.a = this->entries[i].alpha;
                 draw_polygon_2d(&desc, 4, 7, FUSED_MUL_ADD(1e-05f, (f32)i, -1.01f));
             }

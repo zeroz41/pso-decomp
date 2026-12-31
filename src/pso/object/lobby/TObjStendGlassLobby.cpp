@@ -16,7 +16,7 @@
 #include <ginja/MatrixReflect.h>
 
 const char *bm_obj_lobby_stendglass_motion_names[1] = { NULL };
-__declspec(section ".data") const char *bm_obj_lobby_stendglass_model_names[2] = { "lobby_win_s_waku1.gj", NULL };
+const char *bm_obj_lobby_stendglass_model_names[2] = { "lobby_win_s_waku1.gj", NULL };
 BmlResourceDescriptor bm_obj_lobby_stendglass_resource_descriptor = { "bm_obj_lobby_stendglass.bml",
                                                                       bm_obj_lobby_stendglass_model_names,
                                                                       bm_obj_lobby_stendglass_motion_names, 1, 0 };

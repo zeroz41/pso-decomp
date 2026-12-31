@@ -9,6 +9,7 @@
 #include "pso/system/task/TObject.h"
 #include <stdlib.h>
 #include "pso/camera/TCameraCtrl.h"
+#include "pso/object/base/TObjAction.h"
 
 const char *TObjBoss7RaftSplash::name = "TObjBoss7RaftSplash";
 

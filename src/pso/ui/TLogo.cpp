@@ -87,11 +87,11 @@ void TLogo::init_logo_scene() {
     run_load_callback_table(logo_load_callback_table, sizeof(logo_load_callback_table));
     if (is_load_reset_pending()) {
         run_reset_callback();
-        TLobby::clear_reset_callback();
+        clear_reset_callback();
         clear_load_reset_request();
         return;
     }
-    TLobby::clear_reset_callback();
+    clear_reset_callback();
     create_quad_sprites();
     new TLogo(tl_01);
     new TWindowCtrlMain();
@@ -203,11 +203,3 @@ void TLogo::run_task() {
 }
 
 void TLogo::render() {}
-
-s32 CursorAction::get() {
-    return kind;
-}
-
-s32 TObjColli::get_cursor_action() {
-    return cursor_action.get();
-}

@@ -59,13 +59,13 @@ s32 TFadeBase::advance_toward_max() {
     return done;
 }
 
-void TFadeBase::set_flags_and_apply_damage_color() {
+void TFadeBase::begin_fade_render() {
     model_render_flags |= 0x8820;
     set_constant_material(&color);
     set_chunk_material_override_pair(NJD_FST_MASK, NJD_FST_UA);
 }
 
-void TFadeBase::clear_flag_and_notify() {
+void TFadeBase::end_fade_render() {
     model_render_flags &= ~0x8820;
     set_chunk_material_override_pair(NJD_FST_MASK, 0);
     set_chunk_blend(0x2500);

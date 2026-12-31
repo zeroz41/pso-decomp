@@ -49,7 +49,7 @@ struct TCheckRoomSequence : public TShopSequence {
     TCheckRoomSequence(TObject *parent, TObjPlayer *player);
     virtual ~TCheckRoomSequence();
     virtual void update_state();
-    virtual void restore_player_state();
+    virtual void hold_player_for_service();
     virtual void close_window();
 
     static int get_room_data(int slot);

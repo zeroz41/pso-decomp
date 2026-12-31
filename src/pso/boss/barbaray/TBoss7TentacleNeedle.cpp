@@ -49,7 +49,7 @@ const char *boss7_tentacle_needle_name_ptr = "TBoss7TentacleNeedle";
 NJS_OBJECT boss7_tentacle_model_nodes[14];
 Vec TBoss7Tentacle::segment_offsets[14];
 u32 TBoss7Tentacle::needle_offsets[14];
-NJS_MOTION *boss7_tentacle_needle_motions[4];
+NJS_MOTION *boss7_tentacle_needle_motions[3];
 NJS_OBJECT *boss7_tentacle_needle_model;
 
 void TBoss7Tentacle::load_static_resource() {
@@ -61,14 +61,14 @@ void TBoss7Tentacle::load_static_resource() {
     get_boss7_motion(17);
     dst = boss7_tentacle_model_nodes;
     for (i = 0; i < 12; i++) {
-        copy_model_node(dst, src);
+        *dst = *src;
         dst->child = dst + 1;
         dst++;
         src = src->child;
     }
-    copy_model_node(dst, src);
+    *dst = *src;
     dst->sibling = dst + 1;
-    copy_model_node(&dst[1], src->sibling);
+    dst[1] = *src->sibling;
     for (i = 0; i < ARRAY_COUNT(boss7_tentacle_model_nodes); i++) {
         boss7_tentacle_model_nodes[i].evalflags &= ~(NJD_EVAL_UNIT_POS | NJD_EVAL_UNIT_ANG);
         segment_offsets[i].x = (f64)boss7_tentacle_model_nodes[i].pos[0];
@@ -276,10 +276,6 @@ void TBoss7Tentacle::shape_strike_arc(f32 length) {
     }
 }
 
-// The original reaches each table here by its own symbol, not off the unit's pooled .rodata base.
-#pragma push
-#pragma pool_data off
-
 void TBoss7Tentacle::run_task() {
     switch_state();
     switch (state) {
@@ -394,8 +390,6 @@ void TBoss7Tentacle::run_task() {
     }
     update_extend_amount();
 }
-
-#pragma pop
 
 void TBoss7Tentacle::switch_state() {
     state_id state = next_state;

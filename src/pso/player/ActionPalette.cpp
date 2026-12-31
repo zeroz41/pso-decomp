@@ -25,14 +25,7 @@
 #include "ArrayCount.h"
 #include "pso/item/ItemType.h"
 #include "pso/object/base/ActorStatusFlags.h"
-
-s32 LockOnPaletteOverride::is_active() {
-    return active;
-}
-
-void gc_tag::bswap_disp_config_field() {
-    bswap_16((u16 *)&tag2);
-}
+#include "pso/player/TPlyCharData.h"
 
 gc_tag *ActionPalette::get_current_row() {
     if (bank == 0) {
@@ -233,7 +226,7 @@ s32 TObjPlayer::is_palette_entry_displayable(u8 kind, u8 sub) {
         }
         return 1;
     case ACTION_PALETTE_MODE_TECHNIQUE:
-        if (technique_state.test_flag_2() ||
+        if (technique_state.are_techniques_disabled() ||
             test_actor_flags(ACTOR_STATUS_PARALYSIS | ACTOR_STATUS_SHOCK | ACTOR_FLAG_ACTIONS_DISABLED) ||
             get_camera_field() == 0) {
             return 0;
@@ -383,4 +376,26 @@ s32 ActionPalette::find_action_slot(TObjPlayer *player, s16 mode, s32 tag_slot, 
 
 s32 ActionPalette::find_action_slot_for_target(TObjPlayer *player, s16 mode, s32 tag_slot) {
     return find_action_slot(player, mode, tag_slot, get_bank());
+}
+
+void assign_photon_blast_palette_slot(TPlyDispConfig *palettes, s32 slot) {
+    s32 ids[3] = { ACTION_PALETTE_SLOT_A, ACTION_PALETTE_SLOT_X, ACTION_PALETTE_SLOT_B };
+    s32 id;
+    s32 i;
+    for (i = 0; i < ARRAY_COUNT(ids); i++) {
+        id = ids[i];
+        if (palettes->m_secondary_palette.get_tag_mode(1, id) == ACTION_PALETTE_MODE_NONE) {
+            palettes->m_secondary_palette.set_tag(1, id, ACTION_PALETTE_MODE_PHOTON_BLAST, slot);
+            return;
+        }
+    }
+}
+
+void assign_default_photon_blast_palette_slots(TPlyDispConfig *palettes) {
+    s32 tbl[3] = { ACTION_PALETTE_SLOT_A, ACTION_PALETTE_SLOT_B, ACTION_PALETTE_SLOT_X };
+    s32 i = 0;
+    do {
+        palettes->m_secondary_palette.set_tag_mode(1, tbl[i], ACTION_PALETTE_MODE_NONE);
+        i++;
+    } while (i < ARRAY_COUNT(tbl));
 }

@@ -96,3 +96,7 @@ void TWindowMenuIconLine::add_list_entry(u8 icon, const char *src, s32 item) {
         this->entry_count = (this->entry_count + 1);
     }
 }
+
+void TWindowShop::set_capacity(s32 capacity) {
+    this->capacity = capacity;
+}

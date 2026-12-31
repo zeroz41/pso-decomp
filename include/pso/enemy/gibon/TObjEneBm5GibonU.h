@@ -236,11 +236,12 @@ struct TObjEneBm5GibonU : public TObjEneDD_ST {
     }
 };
 
-// Battle-param row ids of the normal and the leader variant (GibonData), read by load_resources.
-extern const u32 gibon_stats_param_ids[2];
-extern const u32 gibon_attack_param_ids[2];
-extern const u32 gibon_resistance_param_ids[2];
-extern const u32 gibon_movement_param_ids[2];
+// The rows themselves, looked up by load_resources (normal, leader).
+extern player_stats *gibon_stats_params[];
+extern AttackParams *gibon_attack_params[];
+extern ActorParamBlock *gibon_resistance_params[];
+extern u8 *gibon_battle_movement_params[];
+extern f32 bm5_gibon_u_zero_vector[];
 
 LAYOUT_ASSERT(TObjEneBm5GibonU_size, sizeof(TObjEneBm5GibonU) == 0x568);
 LAYOUT_ASSERT(TObjEneBm5GibonU_pack_node, offsetof(TObjEneBm5GibonU, pack_node) == 0x3C0);

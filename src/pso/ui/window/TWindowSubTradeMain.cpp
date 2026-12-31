@@ -43,21 +43,6 @@ static const NJS_POINT2 trade_list_window_pos = { 326.0f, 104.0f };
 #include "pso/ui/window/TWindowOptionCtrl.h"
 #include "pso/ui/window/TWindowSubItem.h"
 #include "pso/player/PlayerSlots.h"
-#include "pso/network/TradeModeQuery.h"
-
-// Child-window flag helpers; their only callers are TWindowSubTradeMain's
-// set_child_windows_enabled and run_task, and they follow its dtor/ctor here.
-void TWindowMenuIconLine::clear_flag4() {
-    state_flags &= ~4;
-}
-
-void TWindowInputNumber::enable_input() {
-    inputFlags &= ~0x40;
-}
-
-void TWindowInputNumber::disable_input() {
-    inputFlags |= 0x40;
-}
 
 TWindowSubTradeMain::TWindowSubTradeMain(TWindowMainMenu *parent, s32 client) : TObject(parent) {
     TObjPlayer *player;
@@ -85,7 +70,7 @@ TWindowSubTradeMain::TWindowSubTradeMain(TWindowMainMenu *parent, s32 client) : 
     chat->set_close_after_send();
     player = get_player_by_client_id(client_id);
     if (player != NULL) {
-        player->start_freeze();
+        player->try_begin_service_hold();
     }
 }
 
@@ -95,7 +80,7 @@ TWindowSubTradeMain::~TWindowSubTradeMain() {
     release_trade_main_window(this);
     check_flags_and_proceed();
     if ((player = get_player_by_client_id(this->client_id)) != NULL) {
-        player->end_camera_pan();
+        player->try_end_service_hold();
     }
     if (chat != NULL) {
         chat->queue_destruction();
@@ -145,11 +130,11 @@ void TWindowSubTradeMain::run_task() {
     s32 entry;
     s32 n;
     const char *error_text;
-    if (this->chat->is_mode_bit4() && chat_accept_submission(&this->submission) != 0) {
-        this->chat->consume_active_flag();
+    if (this->chat->has_submission() && chat_accept_submission(&this->submission) != 0) {
+        this->chat->consume_submission();
     }
-    if (this->chat->is_visible()) {
-        this->chat->consume_input_active_flag();
+    if (this->chat->is_input_cancelled()) {
+        this->chat->consume_input_cancelled();
     }
     if (this->chat->is_chat_in_use()) {
         this->set_labels(10);
@@ -293,7 +278,7 @@ void TWindowSubTradeMain::run_task() {
         }
         if (this->request != NULL) {
             this->request->clear_decided();
-            this->request->clear_flag4();
+            this->request->clear_cancelled();
             this->request->deactivate();
         }
         this->state = STATE_OPEN_MENU;
@@ -364,7 +349,7 @@ void TWindowSubTradeMain::run_task() {
         }
         if (this->offer != NULL) {
             this->offer->clear_decided();
-            this->offer->clear_flag4();
+            this->offer->clear_cancelled();
             this->offer->deactivate();
         }
         if (is_local_trade_offer_confirmation_requested()) {
@@ -480,8 +465,8 @@ void TWindowSubTradeMain::run_task() {
     case STATE_WAIT_FOR_FINAL_CONFIRMATION:
         if (!are_both_trade_offers_confirmed() ||
             (!(this->flags & 1) &&
-             (test_pressed_buttons_packed(&controller_input_state.controllers[player], BUTTON_B) ||
-              test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)))) {
+             (test_pressed_buttons_with_cstick(&controller_input_state.controllers[player], BUTTON_B) ||
+              test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B)))) {
             play_sound_effect(0x52F16, 0, 0, 0);
             clear_local_trade_final_confirmation();
             this->state = STATE_CLOSE_FINAL_CONFIRMATION_DIALOG;
@@ -506,10 +491,10 @@ void TWindowSubTradeMain::run_task() {
         if (this->timer > 0) {
             this->timer--;
         } else if (!(this->flags & 1) &&
-                   (test_pressed_buttons_packed(&controller_input_state.controllers[player], BUTTON_B) ||
-                    test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B))) {
+                   (test_pressed_buttons_with_cstick(&controller_input_state.controllers[player], BUTTON_B) ||
+                    test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B))) {
             play_sound_effect(0x52F16, 0, 0, 0);
-            TLobby::cancel_trade_list_send();
+            cancel_trade_list_send();
             this->timer = 900;
             this->state = STATE_RESET_TRADE_SESSION;
         }
@@ -792,7 +777,7 @@ void TWindowSubTradeMain::set_child_windows_enabled(s32 on) {
 }
 
 void TWindowSubTradeMain::update_position_if_changed(TWindowBase *window, NJS_POINT2 *position) {
-    if (window->target_position[0] != position->x || window->target_position[1] != position->y) {
+    if (window->target_position.x != position->x || window->target_position.y != position->y) {
         window->slide_to(position);
     }
 }

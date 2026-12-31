@@ -1,3 +1,4 @@
+#include "pso/map/FloorPopulation.h"
 #include "pso/system/NinjaTypes.h"
 #include "pso/map/Episode.h"
 #include "types.h"
@@ -31,6 +32,7 @@
 #include "pso/object/base/TObjAction.h"
 #include "AngleUnits.h"
 #include "fused.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 extern "C" {
 
@@ -57,7 +59,7 @@ TObjLight::TObjLight(TObject *parent, ObjectSetData *set_data) : TObjBase(parent
     light->actor_direction.y = 0.0f;
     light->actor_direction.z = 0.0f;
     light->phase = 0;
-    copy_argb(&light->scene_color, &scene_light_state.color);
+    light->scene_color = scene_light_state.color;
     VecCopy(&light->scene_direction, &scene_light_state.view_direction);
     light->actor_color.a = 0.5f;
     light->actor_color.r = 0.0f;
@@ -67,7 +69,7 @@ TObjLight::TObjLight(TObject *parent, ObjectSetData *set_data) : TObjBase(parent
 }
 
 TObjLight::~TObjLight() {
-    this->mask_object_set_row_flags(-3);
+    this->mask_object_set_row_flags(~SET_ROW_SPAWNED);
 }
 
 #pragma push
@@ -124,8 +126,7 @@ void TObjLight::run_task() {
     }
     if (radius != 0.0f) {
         s32 i;
-        for (i = TLobby::get_registered_player_count();
-             i < TLobby::get_registered_player_count() + TObjEneDD::get_enemy_count(); i++) {
+        for (i = get_registered_player_count(); i < get_registered_player_count() + TObjEneDD::get_enemy_count(); i++) {
             TObjPlayer *a = TObjPlayer::get_player_data(i);
             if (a != NULL && room == a->room) {
                 f32 d = horizontal_distance_squared(&a->position, &position);

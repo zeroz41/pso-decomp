@@ -42,18 +42,6 @@
 #include "pso/item/ItemType.h"
 #include "pso/player/PlayerClassFlags.h"
 
-void TWindowCtrl::clear_flag_8() {
-    if (instance != NULL) {
-        instance->flags &= ~8;
-    }
-}
-
-void TWindowCtrl::set_flag_active() {
-    if (instance != NULL) {
-        instance->flags |= 8;
-    }
-}
-
 // The class name TObject::m_name points at.
 const char *TWindowShortListCtrl::class_name = "TWindowShortListCtrl";
 
@@ -68,10 +56,6 @@ static const u8 page_first_state[4] = {
     TWindowShortListCtrl::STATE_OPEN_TECHNIQUE_LIST,
 };
 
-s16 TWindowMenu::get_selected_index() {
-    return marked_row;
-}
-
 void TWindowMenu::update_cursor_pos() {
     marked_row = get_cursor_pos();
 }
@@ -81,7 +65,7 @@ s16 TWindowMenu::get_cursor_pos() {
 }
 
 void TWindowShortListCtrl::set_saved_page(s32 client_id, s32 page) {
-    ::set_card_window_flags(client_id, page << 16, (s32)0xFFFCFFFF);
+    ::set_saved_option_bits(client_id, page << 16, ~SAVED_OPTION_SHORT_LIST_PAGE_MASK);
 }
 
 TWindowShortListCtrl::TWindowShortListCtrl(TObject *parent, s32 client_id) : TObject(parent) {
@@ -92,7 +76,7 @@ TWindowShortListCtrl::TWindowShortListCtrl(TObject *parent, s32 client_id) : TOb
         queue_destruction();
         return;
     }
-    CharacterAppearanceFields *appearance = &player->appearance;
+    disp_data_part2 *appearance = &player->appearance;
     if (appearance == NULL) {
         queue_destruction();
         return;
@@ -104,7 +88,7 @@ TWindowShortListCtrl::TWindowShortListCtrl(TObject *parent, s32 client_id) : TOb
             page -= 4;
         }
     }
-    if ((appearance->classFlags & CLASS_FLAG_ANDROID) && page == 3) {
+    if ((appearance->class_flags & CLASS_FLAG_ANDROID) && page == 3) {
         page++;
         if (page >= 4) {
             page -= 4;
@@ -117,7 +101,7 @@ TWindowShortListCtrl::TWindowShortListCtrl(TObject *parent, s32 client_id) : TOb
     help_window = NULL;
     help_item_id = -1;
     TWindowCtrl::begin_client_keyboard_hold(this->client_id);
-    TWindowCtrl::set_flag_active();
+    TWindowCtrl::set_short_list_open();
     player->reset_equip_slots();
 }
 
@@ -127,7 +111,7 @@ TWindowShortListCtrl::~TWindowShortListCtrl() {
         player->init_parts();
     }
     TWindowCtrl::end_client_keyboard_hold(client_id);
-    TWindowCtrl::clear_flag_8();
+    TWindowCtrl::clear_short_list_open();
     if (help_window != NULL) {
         help_window->close();
         help_window = NULL;
@@ -146,7 +130,7 @@ void TWindowShortListCtrl::run_task() {
     s32 idx = is_player_input_active(client_id);
     TObjPlayer *player = get_player_by_client_id(client_id);
     s32 sel;
-    if ((timer > 2 && test_pressed_buttons_packed(&controller_input_state.controllers[idx], BUTTON_Y)) ||
+    if ((timer > 2 && test_pressed_buttons_with_cstick(&controller_input_state.controllers[idx], BUTTON_Y)) ||
         player == NULL) {
         queue_destruction();
         return;
@@ -156,21 +140,21 @@ void TWindowShortListCtrl::run_task() {
     case STATE_OPEN_WEAPON_SHORTCUT_LIST:
         if (list_window == NULL) {
             list_window = create_equip_kind_window(get_window_layout_position(1), &short_list_window_pos, client_id);
-            list_window->set_flag70_bit10();
+            list_window->set_cursor_ignores_main_stick();
             list_window->refresh_weapon_shortcut_list();
             list_window->open_tick = 0x01000000;
         }
         state = STATE_WEAPON_SHORTCUT_LIST;
     case STATE_WEAPON_SHORTCUT_LIST:
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[idx], BUTTON_X)) {
+        if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[idx], BUTTON_X)) {
             if (help_window == NULL) {
                 help_window = new TWindowHelpItem(get_window_layout_position(2), client_id);
                 help_item_id = -1;
-                TWindowCtrl::clear_flag_8();
+                TWindowCtrl::clear_short_list_open();
             } else {
                 help_window->close();
                 help_window = NULL;
-                TWindowCtrl::set_flag_active();
+                TWindowCtrl::set_short_list_open();
             }
         }
         set_displayed_item(list_window->get_cursor_value());
@@ -183,8 +167,8 @@ void TWindowShortListCtrl::run_task() {
         }
         break;
     case STATE_WEAPON_SHORTCUT_DECIDED:
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[idx], BUTTON_B) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
+        if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[idx], BUTTON_B) ||
+            test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B)) {
             play_sound_effect(0x52F16, 0, 0, 0);
             queue_destruction();
             return;
@@ -198,7 +182,7 @@ void TWindowShortListCtrl::run_task() {
     case STATE_OPEN_ITEM_SHORTCUT_LIST:
         if (list_window == NULL) {
             list_window = create_equip_kind_window(get_window_layout_position(1), &short_list_window_pos, client_id);
-            list_window->set_flag70_bit10();
+            list_window->set_cursor_ignores_main_stick();
             list_window->refresh_item_shortcut_list();
             list_window->open_tick = 0x01000000;
         }
@@ -215,8 +199,8 @@ void TWindowShortListCtrl::run_task() {
         break;
     case STATE_ITEM_SHORTCUT_DECIDED:
         assign_item_to_palette(list_window->get_cursor_value(), client_id);
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[idx], BUTTON_B) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
+        if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[idx], BUTTON_B) ||
+            test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B)) {
             play_sound_effect(0x52F16, 0, 0, 0);
             queue_destruction();
             return;
@@ -234,7 +218,7 @@ void TWindowShortListCtrl::run_task() {
     case STATE_OPEN_BATTLE_STAT_LIST:
         if (list_window == NULL) {
             list_window = create_equip_kind_window(get_window_layout_position(1), &short_list_window_pos, client_id);
-            list_window->set_flag70_bit10();
+            list_window->set_cursor_ignores_main_stick();
             list_window->refresh_battle_stat_list();
             list_window->open_tick = 0x01000000;
         }
@@ -250,8 +234,8 @@ void TWindowShortListCtrl::run_task() {
         }
         break;
     case STATE_BATTLE_STAT_DECIDED:
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[idx], BUTTON_B) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
+        if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[idx], BUTTON_B) ||
+            test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B)) {
             play_sound_effect(0x52F16, 0, 0, 0);
             queue_destruction();
             return;
@@ -286,7 +270,7 @@ void TWindowShortListCtrl::run_task() {
         if (TWindowSubTechnique::update_selection(&shown_tp, &shown_hold_status, client_id) != 0) {
             refresh_technique_rows(tech_window, &short_list_window_pos);
         }
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[idx], BUTTON_X)) {
+        if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[idx], BUTTON_X)) {
             if (tech_window->get_selected_index() == -1) {
                 tech_window->update_cursor_pos();
             } else {
@@ -305,8 +289,8 @@ void TWindowShortListCtrl::run_task() {
         break;
     case STATE_TECHNIQUE_DECIDED:
         player->update_cursor((s16)tech_window->get_selected_value());
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[idx], BUTTON_B) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
+        if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[idx], BUTTON_B) ||
+            test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B)) {
             play_sound_effect(0x52F16, 0, 0, 0);
             queue_destruction();
             return;
@@ -334,7 +318,7 @@ TWindowMenu *TWindowShortListCtrl::create_window(const NJS_POINT2 *position, con
     TWindowMenu *window_menu;
 
     window_menu = create_window_menu(position, 0x13, client_id);
-    window_menu->set_flag70_bit10();
+    window_menu->set_cursor_ignores_main_stick();
     ((TWindowSubComCardList *)window_menu)->open_tick = 0x01000000;
     window_menu->set_reveal_all_entries();
     refresh_technique_rows(window_menu, list_position);
@@ -358,11 +342,11 @@ void TWindowShortListCtrl::refresh_technique_rows(TWindowMenu *tech_window, cons
 
 void TWindowShortListCtrl::cycle_list_page() {
     s32 port = is_player_input_active(client_id);
-    if (test_pressed_buttons_packed(&controller_input_state.controllers[port], get_palette_button(client_id))) {
+    if (test_pressed_buttons_with_cstick(&controller_input_state.controllers[port], get_palette_button(client_id))) {
         s8 old_page = page;
         TObjPlayer *player = get_player_by_client_id(client_id);
         if (player != NULL) {
-            CharacterAppearanceFields *appearance = &player->appearance;
+            disp_data_part2 *appearance = &player->appearance;
             if (appearance != NULL && help_window == NULL) {
                 page++;
                 if (page >= 4) {
@@ -374,7 +358,7 @@ void TWindowShortListCtrl::cycle_list_page() {
                         page -= 4;
                     }
                 }
-                if ((appearance->classFlags & CLASS_FLAG_ANDROID) && page == 3) {
+                if ((appearance->class_flags & CLASS_FLAG_ANDROID) && page == 3) {
                     page++;
                     if (page >= 4) {
                         page -= 4;
@@ -446,14 +430,14 @@ s32 TWindowShortListCtrl::is_technique_usable() {
     if (player == NULL) {
         return 0;
     }
-    CharacterAppearanceFields *appearance = &player->appearance;
+    disp_data_part2 *appearance = &player->appearance;
     if (appearance == NULL) {
         return 0;
     }
     if (is_technique_ready()) {
         return 1;
     }
-    return (appearance->classFlags & CLASS_FLAG_ANDROID) != 0;
+    return (appearance->class_flags & CLASS_FLAG_ANDROID) != 0;
 }
 
 void TWindowShortListCtrl::set_displayed_item(s32 item_id) {

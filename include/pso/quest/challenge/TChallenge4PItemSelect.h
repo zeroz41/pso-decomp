@@ -41,8 +41,8 @@ LAYOUT_ASSERT(ChallengeItemSelectResult, offsetof(TChallenge4PItemSelect, result
 LAYOUT_ASSERT(ChallengeItemSelectWindow, offsetof(TChallenge4PItemSelect, menu_window) == 0x2C);
 
 s32 update_challenge_result_player_locks();
-void set_player_hold_flag(TObjPlayer *player);
-void clear_player_hold_flag(TObjPlayer *player);
+void disable_player_targeting(TObjPlayer *player);
+void enable_player_targeting(TObjPlayer *player);
 
 // One selectable item: the first three item-code bytes, stored as words.
 struct Challenge4PItemCode {

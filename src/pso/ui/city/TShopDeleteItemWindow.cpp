@@ -1,4 +1,3 @@
-#define TOBJECT_OUT_OF_LINE_HELPERS
 #include "types.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/ui/window/WindowMenuFactory.h"
@@ -200,7 +199,7 @@ void TShopDeleteItemWindow::update_item_select() {
             } else {
                 confirm_menu =
                     create_yes_no_window(get_window_layout_position(43), player->get_entity_id(), NULL, NULL);
-                confirm_menu->set_ready_flag();
+                confirm_menu->disable_cursor_wrap();
                 confirm_menu->set_selected_index(1);
                 confirm_menu->set_position_xy(get_scale(), get_scale());
                 set_state(SHOP_DELETE_ITEM_CONFIRM);
@@ -215,7 +214,7 @@ void TShopDeleteItemWindow::handle_number_input() {
         if (confirm_menu == NULL) {
             u32 id = player->get_entity_id();
             confirm_menu = create_yes_no_window(get_window_layout_position(43), id, NULL, NULL);
-            confirm_menu->set_ready_flag();
+            confirm_menu->disable_cursor_wrap();
             confirm_menu->set_selected_index(1);
             confirm_menu->set_position_xy(get_scale(), get_scale());
         }

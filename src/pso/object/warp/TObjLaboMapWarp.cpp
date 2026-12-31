@@ -70,6 +70,7 @@
 #include <ginja/MatrixReflect.h>
 #include "ArrayCount.h"
 #include "pso/system/TextGroup.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 s32 city_main_warp_enabled_destinations;
 
@@ -126,7 +127,7 @@ char *get_area_title() {
     return area_title;
 }
 
-void TWindowMenu::set_flag70_bit10() {
+void TWindowMenu::set_cursor_ignores_main_stick() {
     this->menu_flags |= 0x10;
 }
 
@@ -347,7 +348,6 @@ TObjBase *TObjCityMainWarp::create(ObjectSetData *set_data) {
 }
 
 void TObjCityMainWarp::open_confirm_window(s32 client_id) {
-    s32 i;
     s32 n;
     s32 j;
     s32 k;
@@ -363,21 +363,21 @@ void TObjCityMainWarp::open_confirm_window(s32 client_id) {
         city_main_warp_visible_destination_mask = city_main_warp_enabled_destinations;
     }
     if (get_episode() == EPISODE_1) {
-        for (i = 0; i < ARRAY_COUNT(episode1_menu_destinations); i++) {
+        for (s32 i = 0; i < ARRAY_COUNT(episode1_menu_destinations); i++) {
             episode1_menu_destinations[i] = 0;
         }
         n = 0;
-        for (i = 0; i < ARRAY_COUNT(episode1_menu_destinations); i++) {
+        for (s32 i = 0; i < ARRAY_COUNT(episode1_menu_destinations); i++) {
             if (city_main_warp_visible_destination_mask & (1 << i)) {
                 episode1_menu_destinations[n++] = i;
             }
         }
     } else {
-        for (i = 0; i < ARRAY_COUNT(episode2_menu_destinations); i++) {
+        for (s32 i = 0; i < ARRAY_COUNT(episode2_menu_destinations); i++) {
             episode2_menu_destinations[i] = 0;
         }
         n = 0;
-        for (i = 0; i < ARRAY_COUNT(episode2_menu_destinations); i++) {
+        for (s32 i = 0; i < ARRAY_COUNT(episode2_menu_destinations); i++) {
             if (city_main_warp_visible_destination_mask & (1 << i)) {
                 episode2_menu_destinations[n++] = i;
             }
@@ -413,23 +413,23 @@ void TObjCityMainWarp::open_confirm_window(s32 client_id) {
                     }
                 }
             }
-            menu_window->set_flag70_bit10();
+            menu_window->set_cursor_ignores_main_stick();
             menu_window->set_loss_flag();
             menu_window->update_layout_height(288.0f);
-            if (((TWindowSubComCardList *)menu_window)->target_size[1] > 160.0f) {
+            if (((TWindowSubComCardList *)menu_window)->target_size.y > 160.0f) {
                 menu_window->set_scroll_target(288.0f, 160.0f);
             }
             menu_window->align_menu_entry_positions();
         }
     }
-    request_active_window_close();
+    disable_chat_dpad_shortcuts();
     user_client_id = client_id;
 }
 
 void TObjCityMainWarp::close_menu() {
     if (menu_window != NULL) {
         TObjWarpBase::close_menu();
-        TWindowCtrl::clear_flag();
+        TWindowCtrl::enable_chat_dpad_shortcuts();
     }
 }
 
@@ -518,7 +518,7 @@ void TObjCityAreaWarp::open_confirm_window(s32 client_id) {
         menu_window = create_window_menu(get_window_layout_position(51), 1, client_id);
         menu_window->add_text_entry(get_localized_text_entry(TEXT_GROUP_FLOOR_NAMES, TEXT_FLOOR_NAMES_LOBBY), 0xA, 0,
                                     -1);
-        menu_window->set_flag70_bit10();
+        menu_window->set_cursor_ignores_main_stick();
         menu_window->disable_input();
         menu_window->calc_window_size();
         menu_window->align_menu_entry_positions();
@@ -585,7 +585,7 @@ void TObjCityMapWarp::open_confirm_window(s32 client_id) {
         clamp_destination_index();
         playerPopups[client_id]->add_text_entry(
             get_localized_text_entry(TEXT_GROUP_FLOOR_NAMES, map_warp_dest_text_ids[set_params[2]]), 0xA, 0, -1);
-        playerPopups[client_id]->set_flag70_bit10();
+        playerPopups[client_id]->set_cursor_ignores_main_stick();
         playerPopups[client_id]->disable_input();
         playerPopups[client_id]->calc_window_size();
         playerPopups[client_id]->align_menu_entry_positions();
@@ -602,7 +602,7 @@ void TObjCityMapWarp::clamp_destination_index() {
     this->set_params[2] = dest_index;
 }
 
-int TObjCityMapWarp::is_field88_zero() {
+int TObjCityMapWarp::is_model_type_zero() {
     return set_params[1] == 0;
 }
 
@@ -626,7 +626,7 @@ void TObjCityMapWarp::render() {
         push_matrix();
         post_translate_matrix(&this->position.x);
         rotate_matrix_y(NULL, this->rotation.y);
-        if (is_field88_zero()) {
+        if (is_model_type_zero()) {
             draw_ginja_object(model_archive->models[13].model);
             begin_effect_render();
             draw_ginja_model_with_motion(model_archive->models[3].model, model_archive->motions[7].motion,
@@ -687,7 +687,7 @@ void TObjLaboMapWarp::open_confirm_window(s32 client_id) {
         clamp_index();
         playerPopups[client_id]->add_text_entry(
             get_localized_text_entry(TEXT_GROUP_FLOOR_NAMES, map_warp_dest_text_ids[set_params[2]]), 0xA, 0, -1);
-        playerPopups[client_id]->set_flag70_bit10();
+        playerPopups[client_id]->set_cursor_ignores_main_stick();
         playerPopups[client_id]->disable_input();
         playerPopups[client_id]->calc_window_size();
         playerPopups[client_id]->align_menu_entry_positions();
@@ -704,7 +704,7 @@ void TObjLaboMapWarp::clamp_index() {
     this->set_params[2] = dest_index;
 }
 
-int TObjLaboMapWarp::is_field88_zero() {
+int TObjLaboMapWarp::is_model_type_zero() {
     return set_params[1] == 0;
 }
 
@@ -727,7 +727,7 @@ void TObjLaboMapWarp::render() {
         push_matrix();
         post_translate_matrix(&this->position.x);
         rotate_matrix_y(NULL, this->rotation.y);
-        if (is_field88_zero()) {
+        if (is_model_type_zero()) {
             draw_ginja_object(get_bml_model(labo_map_warp_resource_bundle, 1));
             begin_effect_render();
             draw_ginja_model_with_motion(get_bml_model(labo_map_warp_resource_bundle, 0),

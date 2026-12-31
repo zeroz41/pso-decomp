@@ -103,4 +103,6 @@ struct SaveChCrMessageText {
     s32 entry;
 };
 
+extern TSaveChCrStateActions save_chcr_state_actions[];
+
 #endif

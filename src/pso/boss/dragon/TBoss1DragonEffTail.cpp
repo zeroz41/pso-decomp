@@ -29,7 +29,7 @@ TBoss1DragonEffTail::TBoss1DragonEffTail(TBoss1Dragon *dragon, Vec *nodes)
     s32 i;
     m_name = name;
     for (i = 1; i < 17; i++) {
-        copy_collision_body(&bodies[i], data);
+        bodies[i] = *data;
     }
     this->dragon = dragon;
     this->nodes = nodes;
@@ -106,7 +106,7 @@ void TBoss1DragonEffTail::run_task() {
     {
         AreaAttackContact params = { 3.0f, 1 };
         this->dragon->reset_tail_hp();
-        call_vt16_with_default(&params, this->attack_history);
+        deliver_physical(&params, this->attack_history);
     }
     this->dragon->reload_difficulty_stats();
 }

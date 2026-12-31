@@ -3,6 +3,7 @@
 #include "pso/map/FloorArea.h"
 #include "pso/map/FloorResourceCallbacks.h"
 #include "pso/network/TLobby.h"
+#include "pso/system/scene/AreaResourceLoad.h"
 #include "pso/audio/SoundPlayback.h"
 #include "pso/object/base/TObjAction.h"
 #include "pso/audio/MusicControl.h"
@@ -20,7 +21,7 @@ FloorResourceCallbacks dragon_area_scene_callbacks[1] = {
 s32 init_dragon_area_scene(void) {
     LightEntry l;
     load_floor_sound_bank(get_current_floor_area());
-    if (TLobby::load_area_resources() != 0) {
+    if (load_area_resources() != 0) {
         return 0;
     }
     run_load_callback_table(dragon_area_scene_callbacks, sizeof(dragon_area_scene_callbacks));
@@ -56,7 +57,7 @@ s32 init_dragon_area_scene(void) {
         l.color.b = 1.0f;
     }
     init_map_lights(&l);
-    TLobby::create_tasks();
+    create_area_tasks();
     create_boss1_floor();
     play_area_music("dragon.adx");
     return 1;
@@ -69,5 +70,5 @@ void cleanup_dragon_area_scene(void) {
     call_funcs_reverse(dragon_area_scene_callbacks, sizeof(dragon_area_scene_callbacks));
     update_current_floor();
     unload_current_floor_resources();
-    TLobby::clear_session_buffers();
+    free_area_resources();
 }

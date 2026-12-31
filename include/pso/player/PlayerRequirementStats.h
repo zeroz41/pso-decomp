@@ -39,4 +39,10 @@ AttackParams *get_class_attack_template(TObjPlayer *player);
 ActorParamBlock *get_class_defense_template(TObjPlayer *player);
 
 s32 build_player_class_stat_template(TObjPlayer *player, PlayerRequirementStats *out);
+
+inline void PlayerRequirementStats::clear_fields() {
+    atp = dfp = mst = ata = evp = lck = 0;
+    resist[0] = resist[1] = resist[2] = resist[3] = resist[4] = 0;
+}
+
 #endif

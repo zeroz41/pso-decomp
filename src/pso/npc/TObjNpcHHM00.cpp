@@ -37,7 +37,7 @@ void TObjNpcHHM00::free_resources() {
         body_texture_gvm_handle = NULL;
     }
     if (model_object != NULL) {
-        TLobby::free_nodes_with_id(model_object);
+        free_resource_files_with_root(model_object);
         model_object = NULL;
     }
 }

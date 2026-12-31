@@ -1,4 +1,3 @@
-#define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/effect/particle/ParticleFactory.h"
 #include "types.h"
 #include "pso/object/base/TObjAction.h"
@@ -22,6 +21,7 @@
 #include "pso/technique/TechniqueId.h"
 #include "ArrayCount.h"
 #include "pso/object/base/AttackKind.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 const char *TTecAnti::class_name = "TTecAnti";
 
@@ -34,38 +34,13 @@ AntiEmitterRow anti_self_effect_rows[4] = {
 
 void TTecAnti::render() {}
 
-TargetCursorList *copy_technique_target_list(TargetCursorList *d, TargetCursorList *s) {
-    *d = *s;
-    return d;
-}
-
-void TechniqueParams::copy(TechniqueParams *src) {
-    power = src->power;
-    speed = src->speed;
-    range = src->range;
-    cone_apex_offset = src->cone_apex_offset;
-    tp_cost = src->tp_cost;
-    charge_speed = src->charge_speed;
-    mental = src->mental;
-    effect_kind = src->effect_kind;
-    angle = src->angle;
-    vertical_angle = src->vertical_angle;
-    duration = src->duration;
-    max_targets = src->max_targets;
-    tp_cost_percent = src->tp_cost_percent;
-    power_per_level = src->power_per_level;
-    range_step = src->range_step;
-    mental_per_level = src->mental_per_level;
-    angle_step = src->angle_step;
-}
-
 TTecAnti::TTecAnti(TObjBase *owner, Vec *pos, TargetCursorList *target_list, s32 level)
     : TTecPlayerInfluence(owner, pos, level) {
     TObjColli *t;
     m_name = class_name;
     use_targets = 1;
-    copy_technique_target_list(&targets, target_list);
-    params.copy(&technique_param_table[TECHNIQUE_ANTI]);
+    targets = *target_list;
+    params = technique_param_table[TECHNIQUE_ANTI];
     setup_params();
     t = target;
     if (t != NULL) {

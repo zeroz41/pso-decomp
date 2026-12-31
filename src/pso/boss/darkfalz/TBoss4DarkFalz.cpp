@@ -1,10 +1,19 @@
-#define TOBJECT_OUT_OF_LINE_HELPERS
+#include "types.h"
+#include "pso/boss/darkfalz/TBoss4Type2.h"
+#include "pso/boss/darkfalz/TBoss4DarkFalz.h"
+#include "pso/boss/darkfalz/ModelNodeTables.h"
+#include "pso/render/StripBufferPair.h"
+#include "pso/system/BmlAccessors.h"
+#include "pso/render/NinjaUtil.h"
+#include "pso/boss/volopt/TBoss3Volopt.h"
+#include "pso/boss/darkfalz/TBoss4Uro.h"
+#include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
+#include "pso/boss/darkfalz/TOBoss4Rock.h"
+#include "pso/network/TLobby.h"
 #include "pso/boss/darkfalz/TBoss4Fade.h"
 #include "pso/player/TObjPlayerActions.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/effect/particle/ParticleFactory.h"
-#include "types.h"
-#include "pso/boss/darkfalz/TBoss4DarkFalz.h"
 #include "pso/object/ending/TObjOnlineEnding.h"
 #include "pso/system/vector.h"
 #include <ginja/GinjaDrawUtil.h>
@@ -17,12 +26,8 @@
 #include "pso/enemy/TObjEnemy.h"
 #include <stddef.h>
 #include "pso/enemy/BattleParameters.h"
-#include "pso/network/TLobby.h"
 #include "pso/ui/window/TWindowCtrl.h"
 #include "pso/boss/darkfalz/TBoss4Type1.h"
-#include "pso/boss/darkfalz/TBoss4Type2.h"
-#include "pso/boss/darkfalz/TBoss4Uro.h"
-#include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/player/PlayerSlots.h"
@@ -37,7 +42,7 @@
 #include "pso/ui/TLevelSelect.h"
 #include "pso/object/TObjControl.h"
 #include "pso/camera/TCameraCtrl.h"
-#include "pso/boss/darkfalz/TBoss4ZakoDrawCreate.h"
+#include "pso/boss/darkfalz/TBoss4ZakoDraw.h"
 #include "pso/network/protocol/subcmd_6x.h"
 #include <ginja/MatrixOps.h>
 #include <ginja/MatrixTransforms.h>
@@ -56,6 +61,7 @@
 #include "pso/map/FloorArea.h"
 #include "ArrayCount.h"
 #include "pso/system/Difficulty.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 const char *darkfalz_dat_model_names[] = {
     "df_event_tower.nj",
@@ -180,11 +186,6 @@ BmlResourceDescriptor darkfalz_dat_resource_descriptor = {
 
 const char *TBoss4DarkFalz::name = "TBoss4DarkFalz";
 
-// Read-only start positions (.rodata) of the two functions that copy them. Declared const, the visible
-// definition lets CodeWarrior hoist the copy above the stmw in both users, so they are placed explicitly.
-__declspec(section ".rodata") Vec dark_falz_player_ring_center_origin = { 0.0f, 10.0f, 0.0f };
-__declspec(section ".rodata") Vec dark_falz_player_ring_center = { 10000.0f, 10.0f, 0.0f };
-
 Vec dark_falz_zako_ring_origin_vec = { 0.0f, -13.0f, 0.0f };
 
 DarkFalzPushZone dark_falz_push_zone_table[3] = {
@@ -237,7 +238,7 @@ void handle_6x19_dark_falz_actions(game_subcommand *subcommand) {
     TBoss4DarkFalz *boss;
     s32 arg;
     cmd->bswap();
-    boss = (TBoss4DarkFalz *)get_enemy_entity(cmd->header.client_id);
+    boss = (TBoss4DarkFalz *)get_enemy_entity(cmd->entity_id);
     if (boss == NULL) {
         return;
     }
@@ -281,7 +282,7 @@ TBoss4DarkFalz::TBoss4DarkFalz(TObject *parent, EnemyPlacement *set_data) : TObj
     }
     dark_falz_controller_instance = this;
     apply_set_data(set_data);
-    copy_set_entry(&dark_falz_set_entry, set_data);
+    dark_falz_set_entry = *set_data;
     dark_falz_set_entry.child_count = 0;
     clear_lobby_object_state();
     VecCopy(&prev_position, VecCopy(&home_position, VecCopy(&center, &position)));
@@ -398,14 +399,14 @@ void TBoss4DarkFalz::update_roar_sound_timer() {
     }
 }
 
-void TBoss4DarkFalz::freeze_all_players() {
+void TBoss4DarkFalz::hold_all_players_for_service() {
     s32 i;
     TObjPlayer *p;
     TWindowCtrl::suppress_all_slots();
     for (i = 0; i < registered_player_count; i++) {
         p = TObjPlayer::get_player_data(i);
         if (p != 0) {
-            p->start_freeze();
+            p->try_begin_service_hold();
         }
     }
 }
@@ -417,14 +418,14 @@ void TBoss4DarkFalz::end_player_camera_pans() {
     for (i = 0; i < registered_player_count; i++) {
         p = TObjPlayer::get_player_data(i);
         if (p != 0) {
-            p->end_camera_pan();
+            p->try_end_service_hold();
         }
     }
     release_all_players_control_lock();
 }
 
 void TBoss4DarkFalz::place_players_for_demo() {
-    Vec base = dark_falz_player_ring_center_origin;
+    Vec base = { 0.0f, 10.0f, 0.0f };
     s32 rate = calc_rate_from_field();
     s32 ang = rate / 2;
     s32 i;
@@ -448,7 +449,7 @@ void TBoss4DarkFalz::place_players_for_demo() {
 }
 
 void TBoss4DarkFalz::place_players_on_ring() {
-    Vec base = dark_falz_player_ring_center;
+    Vec base = { 10000.0f, 10.0f, 0.0f };
     s32 rate = calc_rate_from_field();
     s32 ang = 0;
     s32 i;
@@ -538,11 +539,6 @@ void TBoss4DarkFalz::spawn_defeat_effects() {
     }
 }
 
-EnemyPlacement *copy_set_entry(EnemyPlacement *dst, const EnemyPlacement *src) {
-    *dst = *src;
-    return dst;
-}
-
 void TBoss4DarkFalz::spawn_zako_rings() {
     TBoss4ZakoSetData p;
     f32 r;
@@ -555,7 +551,7 @@ void TBoss4DarkFalz::spawn_zako_rings() {
     p.owner = this;
     r = 28.571428f;
     dr = 57.142857f;
-    copy_set_entry(&p.entry, &dark_falz_set_entry);
+    p.entry = dark_falz_set_entry;
     p.entry.room = 1;
     if (game_difficulty_selection == DIFFICULTY_ULTIMATE) {
         r *= 1.25f;
@@ -628,7 +624,7 @@ void TBoss4DarkFalz::change_state(s32 state) {
 void TBoss4DarkFalz::send_action_packet(s32 arg) {
     G_DarkFalzActions_6x19 cmd;
     cmd.init();
-    cmd.header.client_id = entity_id;
+    cmd.entity_id = entity_id;
     cmd.state = arg;
     cmd.form_action = -1;
     cmd.send();
@@ -637,7 +633,7 @@ void TBoss4DarkFalz::send_action_packet(s32 arg) {
 void TBoss4DarkFalz::send_code_25_4(s32 arg) {
     G_DarkFalzActions_6x19 cmd;
     cmd.init();
-    cmd.header.client_id = entity_id;
+    cmd.entity_id = entity_id;
     cmd.state = -1;
     cmd.form_action = arg;
     cmd.send();
@@ -808,4 +804,67 @@ void TBoss4DarkFalz::push_players_out_of_zone(s32 zone) {
             refresh_collision_body_centers(player);
         }
     }
+}
+
+void ModelNodeTables::init(const ModelNodeSpec *specs, s32 spec_count) {
+    BmlResource *h = TBoss4DarkFalz::get_dat_resource();
+    s32 i;
+    const ModelNodeSpec *r;
+    NJS_OBJECT *t;
+    s32 j;
+    if (h == 0 || specs == NULL || spec_count < 1) {
+        return;
+    }
+    count = spec_count;
+    items = NULL;
+    items = new StripBufferPair *[count];
+    scroll_u = 0;
+    scroll_v = 0;
+    for (j = 0; j < count; j++) {
+        items[j] = 0;
+    }
+    for (i = 0; i < count; i++) {
+        r = &specs[i];
+        t = find_model_node(get_bml_model(h, r->model), r->node);
+        items[i] = new StripBufferPair(t, r->texture_filter);
+    }
+}
+
+void ModelNodeTables::destroy() {
+    s32 i;
+    for (i = 0; i < count; i++) {
+        if (items[i] != 0) {
+            delete items[i];
+            items[i] = 0;
+        }
+    }
+    delete[] items;
+    items = 0;
+}
+
+void ModelNodeTables::scroll_strips() {
+    s32 i;
+    scroll_u += 8;
+    for (i = 0; i < count; i++) {
+        if (items[i] != 0) {
+            items[i]->scroll_uvs(scroll_u, scroll_v);
+        }
+    }
+}
+
+s32 TBoss4DarkFalz::has_instance() {
+    return (u8)(dark_falz_controller_instance != 0);
+}
+
+int is_boss_phase_reached() {
+    s32 phase;
+
+    if (dark_falz_controller_instance == 0) {
+        return 0;
+    }
+    phase = dark_falz_controller_instance->get_phase();
+    if (game_difficulty_selection == DIFFICULTY_NORMAL) {
+        return (phase >= TBoss4DarkFalz::STATE_DIE_TYPE2) ? 1 : 0;
+    }
+    return (phase >= TBoss4DarkFalz::STATE_DIE_TYPE3) ? 1 : 0;
 }

@@ -60,8 +60,8 @@ TAdLdQuestPrtGC::~TAdLdQuestPrtGC() {
 
 void TAdLdQuestPrtGC::run_task() {
     u32 i;
-    if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_A) ||
-        test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_A)) {
+    if (test_pressed_buttons_with_cstick(&controller_physical_port_bank.controllers[0], BUTTON_A) ||
+        test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_A)) {
         tint_timer = 0;
         tint_index++;
         if (tint_index >= 6) {

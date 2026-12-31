@@ -32,14 +32,14 @@
 
 static const ChrSelPlateLayout chr_sel_b_slot_plate_layout = { 180.0f, 38.0f, { 0xBC, 0x98, 0x36, 0x00 }, 0 };
 // Plate positions of the four entries
-static const CharacterSlotPosition chr_sel_b_slot_positions[4] = {
+static const NJS_POINT2 chr_sel_b_slot_positions[4] = {
     { 434.0f, 182.0f },
     { 434.0f, 225.0f },
     { 434.0f, 268.0f },
     { 434.0f, 311.0f },
 };
-static const CharacterSlotPosition chr_sel_b_slot_entry_position = { 429.0f, 156.0f };
-static const CharacterSlotPosition chr_sel_b_slot_position = { 441.0f, 117.0f };
+static const NJS_POINT2 chr_sel_b_slot_entry_position = { 429.0f, 156.0f };
+static const NJS_POINT2 chr_sel_b_slot_position = { 441.0f, 117.0f };
 const char *TAdChrSelBSlotGC::name = "TAdChrSelBSlotGC";
 
 PlayerSlotLabel chr_select_b_slot_entry;
@@ -603,10 +603,10 @@ void TAdChrSelBSlotGC::update_formatting() {
 void TAdChrSelBSlotGC::update_formatted() {
     TWindowBase *window;
     s32 port = TAdMultiPlyChrSelectGC::get_instance()->get_slot_window_port();
-    if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[port], BUTTON_A) ||
-        test_pressed_buttons_packed(&controller_physical_port_bank.controllers[port], BUTTON_B) ||
-        test_pressed_buttons_packed(&controller_physical_port_bank.controllers[port], BUTTON_X) ||
-        test_pressed_buttons_packed(&controller_physical_port_bank.controllers[port], BUTTON_Y)) {
+    if (test_pressed_buttons_with_cstick(&controller_physical_port_bank.controllers[port], BUTTON_A) ||
+        test_pressed_buttons_with_cstick(&controller_physical_port_bank.controllers[port], BUTTON_B) ||
+        test_pressed_buttons_with_cstick(&controller_physical_port_bank.controllers[port], BUTTON_X) ||
+        test_pressed_buttons_with_cstick(&controller_physical_port_bank.controllers[port], BUTTON_Y)) {
         state = STATE_NO_CARD;
         return;
     }
@@ -630,8 +630,8 @@ void TAdChrSelBSlotGC::update_format_failed() {
     }
     context =
         &controller_physical_port_bank.controllers[TAdMultiPlyChrSelectGC::get_instance()->get_slot_window_port()];
-    if (test_pressed_buttons_packed(context, BUTTON_A) || test_pressed_buttons_packed(context, BUTTON_B) ||
-        test_pressed_buttons_packed(context, BUTTON_X) || test_pressed_buttons_packed(context, BUTTON_Y)) {
+    if (test_pressed_buttons_with_cstick(context, BUTTON_A) || test_pressed_buttons_with_cstick(context, BUTTON_B) ||
+        test_pressed_buttons_with_cstick(context, BUTTON_X) || test_pressed_buttons_with_cstick(context, BUTTON_Y)) {
         state = STATE_NO_CARD;
         return;
     }
@@ -807,7 +807,7 @@ void TAdChrSelBSlotGC::populate_slot_entries() {
         for (i = 0; i < ARRAY_COUNT(chr_sel_b_slot_positions); i++) {
             player_items->set_entry_text(build_slot_entry(i, i, &chr_sel_b_slot_positions[i]));
             if (is_character_transferred(i)) {
-                move_plate->add_plate_rect(const_cast<CharacterSlotPosition *>(&chr_sel_b_slot_positions[i]));
+                move_plate->add_plate_rect(const_cast<NJS_POINT2 *>(&chr_sel_b_slot_positions[i]));
             }
         }
         state = STATE_READY;
@@ -868,14 +868,14 @@ void TAdChrSelBSlotGC::update_wait_save() {
 
 void TAdChrSelBSlotGC::update_save_finished() {}
 
-PlayerSlotLabel *TAdChrSelBSlotGC::build_slot_entry(s32 index, s32 slot, const CharacterSlotPosition *pos) {
+PlayerSlotLabel *TAdChrSelBSlotGC::build_slot_entry(s32 index, s32 slot, const NJS_POINT2 *pos) {
     CardSlotSummary *e = get_secondary_slot_summary(slot);
     chr_select_b_slot_entry.slot = index;
     chr_select_b_slot_entry.name =
         e != NULL ? e->name
                   : get_localized_text_entry(TEXT_GROUP_CHARACTER_CARD_ERRORS, TEXT_CHARACTER_CARD_ERRORS_NO_DATA);
     chr_select_b_slot_entry.level = e != NULL ? e->level + 1 : 0;
-    copy_vec2(&chr_select_b_slot_entry.position, const_cast<CharacterSlotPosition *>(pos));
+    chr_select_b_slot_entry.position = *pos;
     return &chr_select_b_slot_entry;
 }
 

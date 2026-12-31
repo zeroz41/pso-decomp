@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include "pso/ui/city/TShopSequence.h"
+#include "pso/system/task/TMainTask.h"
 
 class TQuestThread;
 class TWindowBase;
@@ -51,8 +52,9 @@ enum hunter_guild_check_step_id {
 struct THunterGuildSeqOnline_Client : public TShopSequence {
     THunterGuildSeqOnline_Client(TObject *parent, TObjPlayer *player);
     virtual ~THunterGuildSeqOnline_Client();
+    static TShopSequence *create(TObjPlayer *player);
     void update_state();
-    void restore_player_state();
+    void hold_player_for_service();
     void close_window();
     void handle_cancel_choice();
     void open_cancel_choice();
@@ -73,8 +75,9 @@ LAYOUT_ASSERT(THunterGuildSeqOnline_Client_size, sizeof(THunterGuildSeqOnline_Cl
 struct THunterGuildSeqOnline_Server : public TShopSequence {
     THunterGuildSeqOnline_Server(TObject *parent, TObjPlayer *player);
     virtual ~THunterGuildSeqOnline_Server();
+    static TShopSequence *create(TObjPlayer *player);
     void update_state();
-    void restore_player_state();
+    void hold_player_for_service();
     void close_window();
     void init_window();
     void handle_party_check();
@@ -102,10 +105,28 @@ LAYOUT_ASSERT(THunterGuildSeqOnline_Server_size, sizeof(THunterGuildSeqOnline_Se
 // The live counter of each side; set by its ctor, cleared by its dtor.
 extern THunterGuildSeqOnline_Server *hunter_guild_seq_online_server_instance;
 extern THunterGuildSeqOnline_Client *hunter_guild_seq_online_client_instance;
+// The state of the online guild counter's client sequence, or -1 when there is none.
+s32 get_online_client_state(void);
 extern s32 quest_download_active;
 // Per-player slot flags, set by each class's ctor and cleared by its dtor.
 extern s32 hunter_guild_online_server_instance_table[4];
 extern s32 hunter_guild_online_client_instance_table[4];
+
+inline s32 get_online_server_instance(s32 client_id) {
+    return hunter_guild_online_server_instance_table[client_id];
+}
+
+inline s32 get_online_client_instance(s32 client_id) {
+    return hunter_guild_online_client_instance_table[client_id];
+}
+
+inline TShopSequence *THunterGuildSeqOnline_Client::create(TObjPlayer *player) {
+    return new THunterGuildSeqOnline_Client(tl_05, player);
+}
+
+inline TShopSequence *THunterGuildSeqOnline_Server::create(TObjPlayer *player) {
+    return new THunterGuildSeqOnline_Server(tl_05, player);
+}
 
 void start_online_quest(TObject *fade);
 void end_online_quest(TObject *fade);

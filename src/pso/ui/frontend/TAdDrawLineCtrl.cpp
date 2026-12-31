@@ -1,4 +1,3 @@
-#define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/item/TItemLoad.h"
 #include "pso/ui/frontend/TAdDrawLineCtrl.h"
 #include "pso/ui/frontend/TAdDrawLineTask.h"
@@ -10,40 +9,14 @@
 #include "ArrayCount.h"
 
 extern const char draw_line_task_resource_path[] = "AdDrawLineTask.prs";
-extern const char draw_line_task_name[] = "TAdDrawLineTask";
-extern const char draw_line_ctrl_name[] = "TAdDrawLineCtrl";
-const char *TAdDrawLineTask::class_name = draw_line_task_name;
-const char *TAdDrawLineCtrl::class_name = draw_line_ctrl_name;
+const char *TAdDrawLineTask::class_name = "TAdDrawLineTask";
+const char *TAdDrawLineCtrl::class_name = "TAdDrawLineCtrl";
 DrawLineGroup *draw_line_task_data;
 RelocatedFile *draw_line_task_resource;
 
-#ifdef __MWERKS__
-#define DRAW_LINE_CONST __declspec(section ".sdata2")
-#else
-#define DRAW_LINE_CONST
-#endif
-DRAW_LINE_CONST extern const f32 draw_line_one;
-DRAW_LINE_CONST extern const f32 draw_line_zero;
-DRAW_LINE_CONST extern const f32 draw_line_minus_one;
-DRAW_LINE_CONST extern const f32 draw_line_half;
-
-// The TObject and TMainTask accessors whose kept out-of-line copies come
-// last in this unit's code.
-void TObject::disallow_rendering() {
-    m_flags |= DISALLOW_RENDER;
-}
-
-void TObject::allow_rendering() {
-    m_flags &= ~DISALLOW_RENDER;
-}
-
-void TObject::suspend_update() {
-    m_flags |= SUSPEND_UPDATE;
-}
-
-s32 TMainTask::get_render_pass() {
-    return render_pass;
-}
+extern const f32 draw_line_one;
+extern const f32 draw_line_zero;
+extern const f32 draw_line_minus_one;
 
 TAdDrawLineTask *create_draw_line_task(TObject *parent, DrawLineRecord *record, TAdDrawLineCtrl *controller) {
     if (record != NULL && draw_line_zero != record->speed) {
@@ -55,7 +28,7 @@ TAdDrawLineTask *create_draw_line_task(TObject *parent, DrawLineRecord *record, 
 TAdDrawLineTask::TAdDrawLineTask(TObject *parent, DrawLineRecord *record, TAdDrawLineCtrl *ctrl) : TObject(parent) {
     m_name = class_name;
     controller = ctrl;
-    copy_draw_line_record(&line, record);
+    line = *record;
     line.start.w = draw_line_minus_one / line.start.w;
     line.end.w = draw_line_minus_one / line.end.w;
     f32 dx = line.end.x - line.start.x;
@@ -76,7 +49,7 @@ TAdDrawLineTask::TAdDrawLineTask(TObject *parent, DrawLineRecord *record, TAdDra
     color.value = line.start.color.value;
     frame = draw_line_zero;
     f32 normal_x = draw_line_minus_one * dy;
-    f32 half_width = line.width * draw_line_half;
+    f32 half_width = line.width / 2.0f;
     half_width_x = normal_x * half_width / length;
     half_width_y = dx * half_width / length;
     vertices[0].x = line.start.x + half_width_x;
@@ -238,8 +211,6 @@ void copy_line_vertex(void *destination, void *source) {
     to->color.value = from->color.value;
 }
 
-DRAW_LINE_CONST extern const f32 draw_line_one = 1.0f;
-DRAW_LINE_CONST extern const f32 draw_line_zero = 0.0f;
-DRAW_LINE_CONST extern const f32 draw_line_minus_one = -1.0f;
-DRAW_LINE_CONST extern const f32 draw_line_half = 0.5f;
-#undef DRAW_LINE_CONST
+extern const f32 draw_line_one = 1.0f;
+extern const f32 draw_line_zero = 0.0f;
+extern const f32 draw_line_minus_one = -1.0f;

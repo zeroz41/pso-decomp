@@ -20,7 +20,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/camera/TCamCharaMake.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/boss/derolle/TObjBoss2Tunnel_Snapshot.h"
+#include "pso/system/GameUtil.h"
 #include "pso/system/ControllerInput.h"
 #include <ginja/AngleLookup.h>
 #include "pso/system/ControllerInputState.h"
@@ -261,16 +261,11 @@ void TCameraCtrl::setup_default_view(Vec *offset) {
     if (vec_squared_length(&d) == 0.0f) {
         pat->z += 1.0f;
     }
-    if (d.x == 0.0f && 0.0f == d.z) {
+    if (d.x == 0.0f && d.z == 0.0f) {
         pat->z += 1.0f;
     }
     set_perspective_projection_from_fov(fov, 1.1333334f, 1.0f, 21000.0f);
     set_camera_look_at(&eye_pos, &at_pos, &TCameraCtrl::up_vector);
-}
-
-CameraMatrix *TCameraCtrl::copy_view_params(CameraMatrix *dst, const CameraMatrix *src) {
-    *dst = *src;
-    return dst;
 }
 
 void TCameraCtrl::run_task() {
@@ -314,7 +309,7 @@ void TCameraCtrl::run_task() {
         if (view_state.controller == CAMERA_MODE_SCRIPTED) {
             store_inverse_current_matrix(&ninja_camera, &TCameraCtrl::view_matrices[get_camera_no()]);
             for (i = 1; i < ARRAY_COUNT(view_matrices); i++) {
-                copy_view_params(&TCameraCtrl::view_matrices[i], &TCameraCtrl::view_matrices[0]);
+                view_matrices[i] = view_matrices[0];
             }
         } else {
             store_inverse_current_matrix(&ninja_camera, &TCameraCtrl::view_matrices[get_camera_no()]);
@@ -619,8 +614,8 @@ void TCameraCtrl::cycle_spectate_target() {
         return;
     }
     pad = &controller_input_state.controllers[1];
-    if (!test_previous_buttons_packed(pad, BUTTON_L) || !test_pressed_buttons_packed(pad, BUTTON_UP) ||
-        !test_previous_buttons_packed(pad, BUTTON_R) || (local = get_player_by_client_id(local_client_id)) == 0 ||
+    if (!test_held_buttons_with_cstick(pad, BUTTON_L) || !test_pressed_buttons_with_cstick(pad, BUTTON_UP) ||
+        !test_held_buttons_with_cstick(pad, BUTTON_R) || (local = get_player_by_client_id(local_client_id)) == 0 ||
         (tries = 0, view_state.controller != CAMERA_MODE_FOLLOW) || get_current_floor_area() == AREA_DRAGON ||
         get_current_floor_area() == AREA_DE_ROL_LE || get_current_floor_area() == AREA_VOL_OPT ||
         get_current_floor_area() == AREA_DARK_FALZ || get_current_floor_area() == AREA_GAL_GRYPHON ||
@@ -986,9 +981,6 @@ Vec *TCameraCtrl::get_target() {
     return &shake_offset;
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void CameraViewParams::apply() {
     TCameraCtrl::view_state.flags = TCameraCtrl::view_state.flags | CAMERA_VIEW_FLAG_VIEW_PARAMS_APPLIED;
     TCameraCtrl::view_params.screen.viewport_width = screen.viewport_width;
@@ -999,11 +991,11 @@ void CameraViewParams::apply() {
     TCameraCtrl::view_params.screen.projection.width = scene_projection_state.aspect;
     TCameraCtrl::view_params.screen.projection.height = 1.0f;
     TCameraCtrl::view_params.screen.projection.aspect =
-        TCameraCtrl::view_params.screen.projection.height / scene_projection_state.aspect;
+        TCameraCtrl::view_params.screen.projection.height / TCameraCtrl::view_params.screen.projection.width;
     TCameraCtrl::view_params.screen.projection.scale_x =
-        scene_projection_state.aspect * scene_projection_state.screen_scale;
+        TCameraCtrl::view_params.screen.projection.width * TCameraCtrl::view_params.screen.projection.distance;
     TCameraCtrl::view_params.screen.projection.scale_y =
-        -(TCameraCtrl::view_params.screen.projection.height * scene_projection_state.screen_scale);
+        -(TCameraCtrl::view_params.screen.projection.height * TCameraCtrl::view_params.screen.projection.distance);
     TCameraCtrl::view_params.scissor.x0 = scissor.x0;
     TCameraCtrl::view_params.scissor.y0 = scissor.y0;
     TCameraCtrl::view_params.scissor.x1 = scissor.x1;
@@ -1011,8 +1003,6 @@ void CameraViewParams::apply() {
     TCameraCtrl::view_params.view_scale[0] = view_scale[0];
     TCameraCtrl::view_params.view_scale[1] = view_scale[1];
 }
-
-#pragma pop
 
 void CameraViewParams::apply_if_overridden() {
     if (TCameraCtrl::view_state.flags & CAMERA_VIEW_FLAG_VIEW_OVERRIDE) {
@@ -1176,7 +1166,7 @@ u16 TCameraCtrl::get_camera_target_id(s32 view) {
 
 void TCameraCtrl::restore_full_screen_view() {
     if (!is_split_screen()) {
-        saved_view_params.copy_view_state(&TCameraCtrl::view_params);
+        saved_view_params = view_params;
         set_screen_center(320.0f, 240.0f);
         GXSetScissorBoxOffset(0, 0);
         GXSetScissor(0, 0, 640, 480);
@@ -1184,18 +1174,14 @@ void TCameraCtrl::restore_full_screen_view() {
     }
 }
 
-void CameraViewParams::copy_view_state(const CameraViewParams *src) {
-    *this = *src;
-}
-
 void TCameraCtrl::restore_saved_view() {
     f32 offset_x;
     f32 offset_y;
     if (!is_split_screen()) {
-        view_params.copy_view_state(&TCameraCtrl::saved_view_params);
+        view_params = saved_view_params;
         offset_x = -(view_params.screen.projection.center_x - 320.0f);
         offset_y = -(view_params.screen.projection.center_y - 240.0f);
-        if (0.0f == offset_x && 0.0f == offset_y) {
+        if (offset_x == 0.0f && offset_y == 0.0f) {
             view_offset_active = 0;
         } else {
             view_offset_active = 1;

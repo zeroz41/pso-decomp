@@ -31,8 +31,6 @@ void create_boss_health_font(Vec *pos, s32 color, s32 life, const char *label, s
 TFontSmallTask *create_font_small_task(Vec *pos, s32 color, s32 life, s32 delay, const char *str, s32 value, u16 view);
 TFontSmallTask *create_font_small_task_default_color(Vec *pos, s32 color, s32 life, s32 delay, const char *str,
                                                      s32 value);
-void set_player_status_text_mode(s32 client_id, s32 mode);
-s32 get_player_status_color(TObjPlayer *player);
 
 // The room leader's level and section id. The section id picks the item drop tables, the shop stock and the Tekker's
 // model; the game join packet sets it online, find_leader_section_id reads it from the leader's player offline.
@@ -46,6 +44,6 @@ struct LeaderSelection {
     void find_leader_section_id(s32 client_id);
 };
 
-__declspec(section ".data") extern LeaderSelection leader_selection;
+extern LeaderSelection leader_selection;
 
 #endif

@@ -1,4 +1,3 @@
-#define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/item/TItemIdCounters.h"
 #include "pso/quest/challenge/ChallengeModeState.h"
 #include "pso/math/CurvePathPoint.h"
@@ -52,6 +51,7 @@
 #include "pso/player/GuildCardSaveData.h"
 #include "pso/item/drop/TItemDropSub.h"
 #include "pso/network/TLobby.h"
+#include "pso/quest/QuestActiveFlag.h"
 #include "pso/system/scene/OfflineGameScene.h"
 #include "pso/map/FloorPopulation.h"
 #include "pso/quest/challenge/ChallengeMode.h"
@@ -158,26 +158,21 @@
 #include "pso/ui/chat/TSymbolChatCapture.h"
 #include "pso/player/ClassTypeName.h"
 #include "pso/ui/city/THunterGuildWarning.h"
-#include "pso/boss/BossPhaseQuery.h"
 #include "pso/map/MapSetData.h"
 #include "pso/object/door/TODoor.h"
-#include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/system/GameModeQueries.h"
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
 #include "pso/system/Difficulty.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
 
 const s32 quest_sound_effect_ids[29] = {
     0x54100, 0x52D01,    0x52802, 0x53703, 0x53704, 0x53705, 0x53F06, 0x53507, 0x52608,    0x52A09,
     0x5250A, 0x5230B,    0x5250C, 0x5280D, 0x5250E, 0x5640F, 0x53C10, 0x5B211, 0x52812,    0x52813,
     0x52E14, 0x40052D15, 0x52F16, 0x52D17, 0x3D20C, 0x5051A, 0x5251B, 0x52B1C, 0x4005191D,
 };
-const char quest_bgm_clear_filename[] = "clear.adx";
-const char quest_bgm_miniclear_filename[] = "miniclear.adx";
-__declspec(section ".data")
-const char *qst_bgm_filename_table[2] = { quest_bgm_clear_filename, quest_bgm_miniclear_filename };
-
-__declspec(section ".rodata") NJS_POINT2 qb_message_window_size[1] = { { 394.0f, 80.0f } };
+const char *qst_bgm_filename_table[2] = { "clear.adx", "miniclear.adx" };
 
 QuestOpcodeEntry qst_opcode_table[QUEST_OPCODE_COUNT] = {
     { qst_getargs_void, qst_op_nop },
@@ -1000,52 +995,6 @@ s32 parse_f_index(const char *a0);
 void append_hero_name(void);
 void append_hero_class_name(void);
 
-const BaInitialFloorTable ba_initial_floor_table = { { 16, 17, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 } };
-
-// inferred names: each qst_op_ba_* setter maps its argument through its own table into the battle_rules field
-// The name gives (trap_count_slots maps qst_op_ba_set_trap_count's slot to the battle_rules.trap_counts index).
-const s32 tech_disk_mode_values[3] = { TECH_DISK_MODE_FORBID_ALL, TECH_DISK_MODE_ALLOW, TECH_DISK_MODE_LIMIT_LEVEL };
-const s32 lobby_menu_byte_1_map[4] = { WEAPON_AND_ARMOR_MODE_FORBID_ALL, WEAPON_AND_ARMOR_MODE_ALLOW,
-                                       WEAPON_AND_ARMOR_MODE_CLEAR_AND_ALLOW, WEAPON_AND_ARMOR_MODE_FORBID_RARES };
-const s32 mag_mode_values[2] = { MAG_MODE_FORBID, MAG_MODE_ALLOW };
-const s32 tool_mode_values[3] = { TOOL_MODE_FORBID_ALL, TOOL_MODE_ALLOW, TOOL_MODE_CLEAR_AND_ALLOW };
-const s32 trap_mode_values[2] = { TRAP_MODE_DEFAULT, TRAP_MODE_ALL_PLAYERS };
-const s32 unused_F817_values[2] = { 0, 1 };
-const s32 respawn_mode_values[3] = { RESPAWN_MODE_FORBID, RESPAWN_MODE_ALLOW, RESPAWN_MODE_LIMIT_LIVES };
-const s32 replace_char_values[2] = { 0, 1 };
-const s32 drop_weapon_values[2] = { 1, 0 };
-const s32 teams_values[2] = { 0, 1 };
-const s32 trap_count_slots[4] = { 0, 2, 3, 1 };
-const s32 meseta_mode_values[3] = { MESETA_MODE_ALLOW, MESETA_MODE_FORBID_ALL, MESETA_MODE_CLEAR_AND_ALLOW };
-const s32 enable_sonar_values[2] = { 0, 1 };
-
-// qst_op_ba_forbid_scape_dolls maps its 0/1 argument through it
-const s32 forbid_scape_dolls_values[2] = { 0, 1 };
-
-const StartOrUpdateGbaJoybootTable lobby_index_identity_table_a = { { 0, 1, 2, 3, 4 } };
-
-// The position qst_op_open_pack_select opens the equip kind window at
-const NJS_POINT2 pack_select_window_pos = { 308.0f, 184.0f };
-
-const InitialFloorTable lobby_index_identity_table_b = { { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16,
-                                                           17 } };
-
-// The <tag> names the message parser replaces, and their handlers.
-const QuestCommandTable message_substitution_handlers = { {
-    { "hero name", append_hero_name },
-    { "hero job", append_hero_class_name },
-    { "time", append_episode_progress_string },
-    { "award item", append_entered_item_name_pair },
-    { "challenge title", append_challenge_title },
-    { "pl_name", append_player_name },
-    { "pl_job", append_default_string },
-    { "last_word", append_card_window_text },
-    { "team_name", append_team_name },
-    { "last_chat", append_unit_list_name },
-    { "name hero", append_hero_name },
-    { "name job", append_hero_class_name },
-} };
-
 s8 *quest_script_read_ptr;
 
 char *quest_string_append_cursor;
@@ -1063,8 +1012,6 @@ enum qst_npc_technique {
     QST_NPC_TECHNIQUE_BARTA_GIBARTA_NO_BACKOFF = 0x0C,
     QST_NPC_TECHNIQUE_ZONDE_RAZONDE_NO_BACKOFF = 0x0D,
 };
-
-extern char qst_cstring_buffer[];
 
 QuestValue qst_args[8];
 s32 qst_call_stack[64];
@@ -1131,11 +1078,11 @@ void override_warp_dest_floor(void) {
     warp_dest_floor_overridden = 1;
 }
 
-void TLobby::set_area_total(int a0) {
+void set_area_total(int a0) {
     area_total = a0;
 }
 
-void TLobby::set_lobby_id(int a0) {
+void set_lobby_id(int a0) {
     current_lobby_id = a0;
 }
 
@@ -1163,21 +1110,21 @@ void clear_lobby_count(void) {
     lobby_count_value = 0;
 }
 
-int TLobby::get_lobby_count() {
+int get_lobby_count() {
     return lobby_count_value;
 }
 
-int TLobby::is_warning_aram_load_done() {
+int is_warning_aram_load_done() {
     return warning_aram_load_done_flag;
 }
 
 void G_SyncQuestRegister_6x77::init() {
-    header.subcommand = SUBCMD_6x77_SYNC_QUEST_REGISTER;
-    header.size = 3;
+    subcommand = SUBCMD_6x77_SYNC_QUEST_REGISTER;
+    size = 3;
 }
 
 void G_SyncQuestRegister_6x77::bswap() {
-    header.bswap();
+    bswap_header();
     bswap_16(&register_number);
     bswap_16(&unused);
     bswap_32(&value);
@@ -1284,13 +1231,13 @@ s32 TObjPlayer::is_in_freeze_state() {
     return test_action_mask(PLAYER_ACTION_MASK_FREEZE);
 }
 
-void TLobby::free_luker_object() {
+void suspend_quest_mission_manager() {
     if (quest_mission_manager != NULL) {
         quest_mission_manager->suspend_update();
     }
 }
 
-void TLobby::clear_quest_vm_flag() {
+void clear_quest_vm_flag() {
     if (quest_mission_manager != NULL) {
         quest_mission_manager->clear_update_suspension();
     }
@@ -1970,16 +1917,16 @@ void qst_op_mes(void) {
     s32 end;
     s32 i;
     close_window_if_active(local_client_id);
-    request_active_window_close();
-    TWindowCtrl::set_close_flag();
+    disable_chat_dpad_shortcuts();
+    TWindowCtrl::block_menus();
     qst_message_speaker = speaker;
     if (speaker < 100) {
-        TWindowCtrl::open(static_cast<u16>(speaker), text, 0x2D);
+        TWindowCtrl::open_text_balloon(static_cast<u16>(speaker), text, 0x2D);
         TWindowCtrl::set_window_id((u16)speaker);
         qst_suspend_reason = QST_WAIT_MESSAGE;
     } else {
-        first = TLobby::get_registered_player_count();
-        end = first + TLobby::get_lobby_flag();
+        first = get_registered_player_count();
+        end = first + get_entity_table_count();
         for (i = first; i < end; i++) {
             actor = TObjPlayer::get_player_data(i);
             if (actor != NULL) {
@@ -1991,7 +1938,7 @@ void qst_op_mes(void) {
                     entity = get_field_d4(actor);
                 }
                 if (entity == speaker) {
-                    TWindowCtrl::open(static_cast<u16>(identity), text, 0x2D);
+                    TWindowCtrl::open_text_balloon(static_cast<u16>(identity), text, 0x2D);
                     TWindowCtrl::set_window_id(identity);
                     qst_suspend_reason = QST_WAIT_MESSAGE;
                     break;
@@ -2019,19 +1966,19 @@ void qst_op_select(void) {
     }
     qst_list_window->calc_window_size();
     qst_list_window->align_menu_entry_positions();
-    qst_list_window->set_ready_flag();
+    qst_list_window->disable_cursor_wrap();
     qst_list_window->set_depth(39000.0f);
     qst_registers[idx].i = 0;
     qst_result_register = idx;
     qst_suspend_reason = QST_WAIT_LIST;
     close_window_if_active(local_client_id);
-    request_active_window_close();
-    TWindowCtrl::set_close_flag();
+    disable_chat_dpad_shortcuts();
+    TWindowCtrl::block_menus();
     delete list;
 }
 
 void qst_op_fadein(void) {
-    TLobby::set_fade_params(NULL);
+    begin_fade_in_from_black(NULL);
     qst_suspend_reason = QST_WAIT_FADE;
 }
 
@@ -2059,15 +2006,15 @@ void qst_op_window(void) {
     qst_message_window = window;
     window->dispatch_message_window_text(text, 3);
     qst_suspend_reason = QST_WAIT_MESSAGE;
-    TWindowCtrl::set_flag_bit2();
+    TWindowCtrl::set_quest_window_open();
     close_window_if_active(local_client_id);
-    request_active_window_close();
-    TWindowCtrl::set_close_flag();
+    disable_chat_dpad_shortcuts();
+    TWindowCtrl::block_menus();
 }
 
 void qst_op_window_board(void) {
     const char *text = qst_args[0].str;
-    NJS_POINT2 size = qb_message_window_size[0];
+    NJS_POINT2 size = { 394.0f, 80.0f };
     if (qst_message_window_qb != 0) {
         qst_message_window_qb->close();
         qst_message_window_qb = 0;
@@ -2111,15 +2058,15 @@ void qst_op_mend(void) {
     s32 f;
     s32 v;
     TWindowCtrl::enable_client_main_menu(local_client_id);
-    TWindowCtrl::clear_flag();
-    TWindowCtrl::clear_flag_2();
+    TWindowCtrl::enable_chat_dpad_shortcuts();
+    TWindowCtrl::unblock_menus();
     id = qst_message_speaker;
     if (id < 100) {
-        TWindowCtrl::close_windows_by_flags(id);
+        TWindowCtrl::close_speaker_balloons(id);
         return;
     }
-    start = TLobby::get_registered_player_count();
-    end = start + TLobby::get_lobby_flag();
+    start = get_registered_player_count();
+    end = start + get_entity_table_count();
     for (i = start; i < end; i++) {
         p = TObjPlayer::get_player_data(i);
         if (p != NULL) {
@@ -2130,7 +2077,7 @@ void qst_op_mend(void) {
                 v = get_field_d4(p);
             }
             if (v == id) {
-                TWindowCtrl::close_windows_by_flags(f);
+                TWindowCtrl::close_speaker_balloons(f);
                 return;
             }
         }
@@ -2142,16 +2089,16 @@ void qst_op_winend(void) {
         qst_message_window->close();
         qst_message_window = NULL;
     }
-    TWindowCtrl::clear_flag_bit2();
+    TWindowCtrl::clear_quest_window_open();
     TWindowCtrl::enable_client_main_menu(local_client_id);
-    TWindowCtrl::clear_flag();
-    TWindowCtrl::clear_flag_2();
+    TWindowCtrl::enable_chat_dpad_shortcuts();
+    TWindowCtrl::unblock_menus();
 }
 
 void qst_op_apc_crt(void) {
-    TLobby::free_luker_object();
+    suspend_quest_mission_manager();
     send_npc_create((u16)qst_args[0].i, qst_args[1].i);
-    TLobby::clear_quest_vm_flag();
+    clear_quest_vm_flag();
 }
 
 void qst_op_apc_param() {
@@ -2209,9 +2156,9 @@ void qst_op_apc_param() {
 void qst_op_apc_crtpk(void) {
     s32 a = qst_args[0].i;
     s32 b = qst_args[1].i;
-    TLobby::free_luker_object();
+    suspend_quest_mission_manager();
     send_npc_create_pk(a & 0xFFFF, 1, b);
-    TLobby::clear_quest_vm_flag();
+    clear_quest_vm_flag();
 }
 
 void qst_op_apc_crppk(u8 regs) {
@@ -2230,9 +2177,9 @@ void qst_op_apc_crppk(u8 regs) {
     a = qst_registers[i++].i;
     b = qst_registers[i++].i;
     c = qst_registers[i].i;
-    TLobby::free_luker_object();
+    suspend_quest_mission_manager();
     send_npc_create_pk_at(a, c, b, &v, angle);
-    TLobby::clear_quest_vm_flag();
+    clear_quest_vm_flag();
 }
 
 void qst_op_apc_crptalk(u8 first) {
@@ -2249,7 +2196,7 @@ void qst_op_apc_crptalk(u8 first) {
     heading = (int)(DEGREES_TO_ANGLE * (f32)qst_registers[i++].i);
     injured = qst_registers[i++].i;
     appearance = qst_registers[i++].i;
-    TLobby::free_luker_object();
+    suspend_quest_mission_manager();
     player = new TObjPlayer(tl_03, 3, 6, load_npc_player_template(appearance));
     if (player != NULL) {
         player->control_state = CONTROL_STATE_SCRIPT;
@@ -2261,7 +2208,7 @@ void qst_op_apc_crptalk(u8 first) {
             set_player_quest_control_flag(player);
         }
     }
-    TLobby::clear_quest_vm_flag();
+    clear_quest_vm_flag();
 }
 
 void qst_op_apc_crptalk_id(u8 first) {
@@ -2280,7 +2227,7 @@ void qst_op_apc_crptalk_id(u8 first) {
     injured = qst_registers[i++].i;
     appearance = qst_registers[i++].i;
     slot = qst_registers[i++].i;
-    TLobby::free_luker_object();
+    suspend_quest_mission_manager();
     player = new TObjPlayer(tl_03, slot, 6, load_npc_player_template(appearance));
     if (player != NULL) {
         player->control_state = CONTROL_STATE_SCRIPT;
@@ -2292,7 +2239,7 @@ void qst_op_apc_crptalk_id(u8 first) {
             set_player_quest_control_flag(player);
         }
     }
-    TLobby::clear_quest_vm_flag();
+    clear_quest_vm_flag();
 }
 
 void qst_op_apc_crp(u8 first) {
@@ -2308,9 +2255,9 @@ void qst_op_apc_crp(u8 first) {
     heading = (int)(DEGREES_TO_ANGLE * (f32)qst_registers[i++].i);
     leader = qst_registers[i++].i;
     appearance = qst_registers[i++].i;
-    TLobby::free_luker_object();
+    suspend_quest_mission_manager();
     create_default_companion(leader, appearance, &pos, heading);
-    TLobby::clear_quest_vm_flag();
+    clear_quest_vm_flag();
 }
 
 void qst_op_apc_crp_id(u8 first) {
@@ -2328,9 +2275,9 @@ void qst_op_apc_crp_id(u8 first) {
     leader = qst_registers[i++].i;
     slot = qst_registers[i++].i;
     appearance = qst_registers[i++].i;
-    TLobby::free_luker_object();
+    suspend_quest_mission_manager();
     create_companion(leader, slot, appearance, &pos, heading);
-    TLobby::clear_quest_vm_flag();
+    clear_quest_vm_flag();
 }
 
 void qst_op_apc_stop(void) {
@@ -2422,7 +2369,7 @@ void qst_op_pl_walk(u8 regs) {
     obj = get_player_by_client_id(player);
     if (obj != NULL) {
         cmd.init();
-        cmd.header.client_id = player;
+        cmd.entity_id = player;
         cmd.pos.x = x;
         cmd.pos.z = z;
         cmd.flags = 0;
@@ -2605,7 +2552,7 @@ void qst_op_p_dead(void) {
                 qst_registers[dest_reg].i = 1;
                 return;
             }
-        } else if (player->check_player_state_flag_2()) {
+        } else if (player->has_died_without_revival_item()) {
             qst_registers[dest_reg].i = 1;
             return;
         }
@@ -2660,7 +2607,7 @@ void qst_op_npl_stop(void) {
     TObjPlayer *player = get_player_by_client_id(local_client_id);
     if (player != NULL) {
         player->disable_action_input();
-        player->release_attached_resource();
+        player->disable_lock_on_cursor();
     }
 }
 
@@ -2670,7 +2617,7 @@ void qst_op_npl_play(void) {
     player = get_player_by_client_id(local_client_id);
     if (player != NULL) {
         player->enable_action_input();
-        player->action_enable_if_present();
+        player->enable_lock_on_cursor();
     }
 }
 
@@ -2683,7 +2630,7 @@ void qst_op_if_zone_clear(u8 dst, u8 regs) {
 }
 
 void qst_op_chk_ene_num(u8 a0) {
-    qst_registers[a0].i = count_quest_enemies_flag8();
+    qst_registers[a0].i = count_finished_quest_enemies();
 }
 
 void qst_op_unhide_obj(u8 regs) {
@@ -2851,15 +2798,15 @@ void qst_op_apc_lang() {
 }
 
 void qst_op_load_pvr() {
-    TLobby::free_luker_object();
+    suspend_quest_mission_manager();
     load_memcard_file();
-    TLobby::clear_quest_vm_flag();
+    clear_quest_vm_flag();
 }
 
 void qst_op_load_midi() {
-    TLobby::free_luker_object();
+    suspend_quest_mission_manager();
     load_midi_stub();
-    TLobby::clear_quest_vm_flag();
+    clear_quest_vm_flag();
 }
 
 void qst_op_apc_lang_clean() {
@@ -3205,7 +3152,7 @@ void qst_op_masterkey_on() {
 }
 
 void qst_op_masterkey_off() {
-    TLobby::reset_door_state();
+    clear_switch_doors_force_closed();
     TObjDoor::reset_instance();
 }
 
@@ -3246,7 +3193,7 @@ void qst_op_setevt(void) {
     G_FloorEvent_6x67 pkt;
     s32 x = qst_args[0].i;
     pkt.init();
-    pkt.header.client_id = 0;
+    pkt.entity_id = 0;
     pkt.floor = get_current_floor();
     pkt.event_id = x;
     pkt.sender_client_id = 0;
@@ -3391,14 +3338,14 @@ void qst_op_start_setevt() {
     s32 y = qst_args[1].i;
     pkt.init();
     pkt.floor = x;
-    pkt.header.client_id = 0;
+    pkt.entity_id = 0;
     pkt.event_id = y;
     pkt.sender_client_id = 0;
     pkt.send();
 }
 
 void qst_op_warp_on(void) {
-    TLobby::set_cleanup_flag();
+    enable_quest_warp();
 }
 
 void qst_op_warp_off() {
@@ -3417,7 +3364,7 @@ void qst_op_sw_send(u8 regs) {
     G_SwitchStateChanged_6x05 pkt;
     pkt.init();
     pkt.client_id = 0;
-    pkt.header.client_id = NO_ENTITY_ID;
+    pkt.entity_id = NO_ENTITY_ID;
     pkt.switch_id = qst_registers[regs++].i;
     pkt.floor = qst_registers[regs++].i;
     pkt.flags = qst_registers[regs].i;
@@ -3487,6 +3434,8 @@ void qst_op_enable_weapon_drop(void) {
     }
 }
 
+const BaInitialFloorTable ba_initial_floor_table = { { 16, 17, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 } };
+
 void qst_op_ba_initial_floor(void) {
     BaInitialFloorTable t = ba_initial_floor_table;
     if ((u32)qst_args[0].i <= (u32)(FLOOR_COUNT - 1)) {
@@ -3498,6 +3447,10 @@ void qst_op_clear_ba_rules() {
     memset(&battle_rules, 0, sizeof(BattleRules));
 }
 
+// inferred names: each qst_op_ba_* setter maps its argument through its own table into the battle_rules field
+// The name gives (trap_count_slots maps qst_op_ba_set_trap_count's slot to the battle_rules.trap_counts index).
+const s32 tech_disk_mode_values[3] = { TECH_DISK_MODE_FORBID_ALL, TECH_DISK_MODE_ALLOW, TECH_DISK_MODE_LIMIT_LEVEL };
+
 void qst_op_ba_set_tech_disk_mode() {
     s8 tech_disk_mode;
     if ((u32)qst_args[0].i <= 2U) {
@@ -3508,6 +3461,9 @@ void qst_op_ba_set_tech_disk_mode() {
     battle_rules.tech_disk_mode = tech_disk_mode;
 }
 
+const s32 lobby_menu_byte_1_map[4] = { WEAPON_AND_ARMOR_MODE_FORBID_ALL, WEAPON_AND_ARMOR_MODE_ALLOW,
+                                       WEAPON_AND_ARMOR_MODE_CLEAR_AND_ALLOW, WEAPON_AND_ARMOR_MODE_FORBID_RARES };
+
 void qst_op_ba_set_weapon_and_armor_mode() {
     if ((u32)qst_args[0].i <= 3U) {
         battle_rules.weapon_and_armor_mode = (s8)lobby_menu_byte_1_map[(u32)qst_args[0].i];
@@ -3515,6 +3471,8 @@ void qst_op_ba_set_weapon_and_armor_mode() {
     }
     battle_rules.weapon_and_armor_mode = (s8)lobby_menu_byte_1_map[0];
 }
+
+const s32 mag_mode_values[2] = { MAG_MODE_FORBID, MAG_MODE_ALLOW };
 
 void qst_op_ba_set_forbid_mags() {
     if ((u32)qst_args[0].i <= 1U) {
@@ -3524,6 +3482,8 @@ void qst_op_ba_set_forbid_mags() {
     battle_rules.mag_mode = (s8)mag_mode_values[0];
 }
 
+const s32 tool_mode_values[3] = { TOOL_MODE_FORBID_ALL, TOOL_MODE_ALLOW, TOOL_MODE_CLEAR_AND_ALLOW };
+
 void qst_op_ba_set_tool_mode(void) {
     if ((u32)qst_args[0].i <= 2U) {
         battle_rules.tool_mode = (s8)tool_mode_values[(u32)qst_args[0].i];
@@ -3531,6 +3491,8 @@ void qst_op_ba_set_tool_mode(void) {
     }
     battle_rules.tool_mode = (s8)tool_mode_values[0];
 }
+
+const s32 trap_mode_values[2] = { TRAP_MODE_DEFAULT, TRAP_MODE_ALL_PLAYERS };
 
 void qst_op_ba_set_trap_mode(void) {
     if ((u32)qst_args[0].i <= 1U) {
@@ -3540,6 +3502,8 @@ void qst_op_ba_set_trap_mode(void) {
     battle_rules.trap_mode = (s8)trap_mode_values[0];
 }
 
+const s32 unused_F817_values[2] = { 0, 1 };
+
 void qst_op_ba_set_unused_F817(void) {
     if ((u32)qst_args[0].i <= 1U) {
         battle_rules.unused_F817 = (s8)unused_F817_values[(u32)qst_args[0].i];
@@ -3547,6 +3511,8 @@ void qst_op_ba_set_unused_F817(void) {
     }
     battle_rules.unused_F817 = (s8)unused_F817_values[0];
 }
+
+const s32 respawn_mode_values[3] = { RESPAWN_MODE_FORBID, RESPAWN_MODE_ALLOW, RESPAWN_MODE_LIMIT_LIVES };
 
 void qst_op_ba_set_respawn(void) {
     if ((u32)qst_args[0].i <= 2U) {
@@ -3556,6 +3522,8 @@ void qst_op_ba_set_respawn(void) {
     battle_rules.respawn_mode = (s8)respawn_mode_values[2];
 }
 
+const s32 replace_char_values[2] = { 0, 1 };
+
 void qst_op_ba_set_replace_char() {
     if ((u32)qst_args[0].i <= 1U) {
         battle_rules.replace_char = (s8)replace_char_values[(u32)qst_args[0].i];
@@ -3564,6 +3532,8 @@ void qst_op_ba_set_replace_char() {
     battle_rules.replace_char = (s8)replace_char_values[1];
 }
 
+const s32 drop_weapon_values[2] = { 1, 0 };
+
 void qst_op_ba_dropwep() {
     if ((u32)qst_args[0].i <= 1U) {
         battle_rules.drop_weapon = (s8)drop_weapon_values[(u32)qst_args[0].i];
@@ -3571,6 +3541,8 @@ void qst_op_ba_dropwep() {
     }
     battle_rules.drop_weapon = (s8)drop_weapon_values[0];
 }
+
+const s32 teams_values[2] = { 0, 1 };
 
 void qst_op_ba_teams() {
     if ((u32)qst_args[0].i <= 1U) {
@@ -3732,7 +3704,7 @@ void qst_op_set_switch_flag_sync() {
     s32 x = qst_args[0].i;
     s32 y = qst_args[1].i;
     pkt.init();
-    pkt.header.client_id = NO_ENTITY_ID;
+    pkt.entity_id = NO_ENTITY_ID;
     pkt.client_id = 0;
     pkt.switch_id = y;
     pkt.floor = x;
@@ -3745,7 +3717,7 @@ void qst_op_clear_switch_flag_sync() {
     s32 x = qst_args[0].i;
     s32 y = qst_args[1].i;
     pkt.init();
-    pkt.header.client_id = NO_ENTITY_ID;
+    pkt.entity_id = NO_ENTITY_ID;
     pkt.client_id = 0;
     pkt.switch_id = y;
     pkt.floor = x;
@@ -3817,7 +3789,7 @@ void qst_op_prepare_npc_visual(u16 label) {
     u8 *record;
     record = qst_label_address(label);
     if (record != NULL) {
-        copy_player_visual_record(&quest_npc_visual_record, (disp_data_part2 *)record);
+        quest_npc_visual_record = *(disp_data_part2 *)record;
     }
 }
 
@@ -3892,6 +3864,8 @@ void qst_op_ba_meseta_score(s32 a) {
     battle_meseta_score = v;
 }
 
+const s32 trap_count_slots[4] = { 0, 2, 3, 1 };
+
 void qst_op_ba_set_trap_count(u8 reg) {
     s32 slot = qst_registers[reg++].i;
     s32 value = qst_registers[reg].i;
@@ -3946,6 +3920,8 @@ void qst_op_ba_death_lvl_up(void) {
     battle_rules.death_level_up = (s8)qst_args[0].i;
 }
 
+const s32 meseta_mode_values[3] = { MESETA_MODE_ALLOW, MESETA_MODE_FORBID_ALL, MESETA_MODE_CLEAR_AND_ALLOW };
+
 void qst_op_ba_set_meseta_drop_mode(void) {
     if ((u32)qst_args[0].i <= 2U) {
         battle_rules.meseta_mode = (s8)meseta_mode_values[(u32)qst_args[0].i];
@@ -3953,11 +3929,11 @@ void qst_op_ba_set_meseta_drop_mode(void) {
 }
 
 void qst_op_set_area_total() {
-    TLobby::set_area_total(qst_args[0].i);
+    set_area_total(qst_args[0].i);
 }
 
 void qst_op_set_current_area_number(void) {
-    TLobby::set_lobby_id(qst_args[0].i);
+    set_lobby_id(qst_args[0].i);
 }
 
 void qst_op_override_warp_dest_floor() {
@@ -3965,7 +3941,7 @@ void qst_op_override_warp_dest_floor() {
 }
 
 void qst_op_restore_warp_dest_floor(void) {
-    TLobby::restore_warp_dest_floor();
+    restore_warp_dest_floor();
 }
 
 void qst_op_set_ult_map() {
@@ -4019,6 +3995,8 @@ void qst_op_p_talk_guild_local(void) {
 void qst_op_set_allow_item_flags(void) {
     TItemMenuCtrl::open_menu(qst_args[0].i);
 }
+
+const s32 enable_sonar_values[2] = { 0, 1 };
 
 void qst_op_ba_enable_sonar() {
     if ((u32)qst_args[0].i <= 1U) {
@@ -4302,7 +4280,7 @@ void qst_op_get_gender(u8 slot_reg, u8 dst) {
     TObjPlayer *player;
     player = get_player_by_client_id(qst_registers[slot_reg].i);
     if (player != NULL) {
-        class_flags = player->appearance.classFlags;
+        class_flags = player->appearance.class_flags;
         if (class_flags & CLASS_FLAG_MALE) {
             qst_registers[dst].i = GENDER_MALE;
             return;
@@ -4320,7 +4298,7 @@ void qst_op_get_gender(u8 slot_reg, u8 dst) {
 void qst_op_get_chara_class(u8 slot_reg, u8 dst) {
     TObjPlayer *player = get_player_by_client_id(qst_registers[slot_reg].i);
     if (player != NULL) {
-        s32 f = player->appearance.classFlags;
+        s32 f = player->appearance.class_flags;
         if (f & CLASS_FLAG_HUMAN) {
             qst_registers[dst].i = RACE_HUMAN;
         } else if (f & CLASS_FLAG_NEWMAN) {
@@ -4417,7 +4395,7 @@ void qst_op_get_pl_job(u8 reg) {
     TObjPlayer *player;
     player = get_player_by_client_id(qst_registers[reg].i);
     if (player != NULL) {
-        strncpy(quest_player_class_name_buffer, get_class_type_name((int)player->appearance.classFlags),
+        strncpy(quest_player_class_name_buffer, get_class_type_name((int)player->appearance.class_flags),
                 sizeof(quest_player_class_name_buffer) - 1);
         quest_player_class_name_buffer[sizeof(quest_player_class_name_buffer) - 1] = 0;
         qst_registers[reg].i = 1;
@@ -4693,11 +4671,10 @@ void qst_op_set_enemy_resist_data(u16 label) {
 }
 
 void qst_op_set_enemy_movement_data(u16 label) {
-    BattleMovementParams params;
     const BattleMovementParams *data;
     data = (const BattleMovementParams *)qst_label_address(label);
     if (data != NULL) {
-        params = *data;
+        BattleMovementParams params = *data;
         params.bswap();
         set_enemy_movement_data(&params);
     }
@@ -4795,6 +4772,9 @@ void qst_op_chl_create_retry_menu() {
     }
     create_challenge_retry_menu();
 }
+
+// qst_op_ba_forbid_scape_dolls maps its 0/1 argument through it
+const s32 forbid_scape_dolls_values[2] = { 0, 1 };
 
 void qst_op_ba_forbid_scape_dolls() {
     u32 v = (u32)qst_args[0].i;
@@ -4962,7 +4942,7 @@ void qst_op_get_cmode_prize_rank(u8 reg) {
 }
 
 void qst_op_get_number_of_players2(u8 a0) {
-    qst_registers[a0].i = TLobby::get_registered_player_count();
+    qst_registers[a0].i = get_registered_player_count();
 }
 
 void qst_op_party_has_name(u8 reg) {
@@ -5093,11 +5073,11 @@ void qst_op_file_dl_req(void) {
 }
 
 void qst_op_get_dl_status(u8 reg) {
-    if (TLobby::get_lobby_count() != 0) {
+    if (get_lobby_count() != 0) {
         qst_registers[reg].i = 0;
         return;
     }
-    if (TLobby::is_warning_aram_load_done()) {
+    if (is_warning_aram_load_done()) {
         qst_registers[reg].i = 2;
         return;
     }
@@ -5109,14 +5089,15 @@ void qst_op_prepare_gba_rom_from_download() {
     gba_joyboot_set_send_buffer(gba_download_data_buffer, static_cast<s32>(gba_download_data_size));
 }
 
+const StartOrUpdateGbaJoybootTable lobby_index_identity_table_a = { { 0, 1, 2, 3, 4 } };
+
 void qst_op_start_or_update_gba_joyboot(u8 idx) {
-    s32 tbl[5];
+    StartOrUpdateGbaJoybootTable tbl = lobby_index_identity_table_a;
     s32 n;
-    *(StartOrUpdateGbaJoybootTable *)tbl = lobby_index_identity_table_a;
     update_gba_joyboot_transfer();
     n = get_gba_download_state();
-    if (n >= 0 && n < ARRAY_COUNT(tbl)) {
-        qst_registers[idx].i = tbl[n];
+    if (n >= 0 && n < ARRAY_COUNT(tbl.w)) {
+        qst_registers[idx].i = tbl.w[n];
     } else {
         qst_registers[idx].i = 2;
     }
@@ -5149,17 +5130,17 @@ void qst_op_qexit() {
 }
 
 static void end_quest(TObject *) {
-    TLobby::clear_quest_active_flag();
+    clear_quest_active_flag();
     quest_source = QUEST_SOURCE_NONE;
     request_area_reload();
 }
 
 void qst_op_use_animation(u8 slot_reg, u8 anim_reg) {
-    apply_to_battle_player_slot(qst_registers[slot_reg].i, qst_registers[anim_reg].i);
+    use_player_animation(qst_registers[slot_reg].i, qst_registers[anim_reg].i);
 }
 
 void qst_op_stop_animation(u8 reg) {
-    end_camera_pan_for_client(qst_registers[reg].i);
+    try_end_service_hold_for_client(qst_registers[reg].i);
 }
 
 void qst_op_run_to_coord(u8 regs, u8) {
@@ -5176,7 +5157,7 @@ void qst_op_run_to_coord(u8 regs, u8) {
     id = qst_registers[i].i;
     if (get_player_by_client_id(id) != 0) {
         m.init();
-        m.header.client_id = id;
+        m.entity_id = id;
         m.pos.x = x;
         m.pos.z = z;
         m.send();
@@ -5248,7 +5229,7 @@ void qst_op_set_screen_bw() {
 }
 
 void qst_op_close_chat_bubble(u8 reg) {
-    TWindowCtrl::close_windows_by_flags(qst_registers[reg].i);
+    TWindowCtrl::close_speaker_balloons(qst_registers[reg].i);
 }
 
 void qst_op_move_coords_object(u8 i, u8 k) {
@@ -5955,11 +5936,14 @@ void qst_op_get_players_present(u8 out) {
 
 void qst_op_prepare_gba_rom_from_disk(void) {
     const char *filename = reinterpret_cast<const char *>(qst_args[0].i);
-    TLobby::free_luker_object();
+    suspend_quest_mission_manager();
     gba_download_load_file(filename);
     gba_joyboot_set_send_buffer(gba_download_data_buffer, static_cast<s32>(gba_download_data_size));
-    TLobby::clear_quest_vm_flag();
+    clear_quest_vm_flag();
 }
+
+// The position qst_op_open_pack_select opens the equip kind window at
+const NJS_POINT2 pack_select_window_pos = { 308.0f, 184.0f };
 
 void qst_op_open_pack_select() {
     qst_pack_select_window = (TWindowMenuIconLine *)create_equip_kind_window(get_window_layout_position(3),
@@ -5978,10 +5962,10 @@ void qst_op_get_chosen_item_id(u8 a0) {
     qst_registers[a0].i = -1;
     qst_result_register = a0;
     qst_suspend_reason = QST_WAIT_ITEM_CHOICE;
-    TWindowCtrl::set_flag_bit2();
+    TWindowCtrl::set_quest_window_open();
     close_window_if_active(local_client_id);
-    request_active_window_close();
-    TWindowCtrl::set_close_flag();
+    disable_chat_dpad_shortcuts();
+    TWindowCtrl::block_menus();
 }
 
 void qst_op_add_color_overlay() {
@@ -6014,10 +5998,10 @@ void qst_op_chat_box() {
     qst_message_window->set_frame_mode(frame_mode);
     qst_message_window->dispatch_message_window_text(text, 3);
     qst_suspend_reason = QST_WAIT_MESSAGE;
-    TWindowCtrl::set_flag_bit2();
+    TWindowCtrl::set_quest_window_open();
     close_window_if_active(local_client_id);
-    request_active_window_close();
-    TWindowCtrl::set_close_flag();
+    disable_chat_dpad_shortcuts();
+    TWindowCtrl::block_menus();
 }
 
 void qst_op_chat_bubble(void) {
@@ -6030,12 +6014,12 @@ void qst_op_chat_bubble(void) {
     s32 win;
     s32 v;
     if (id < 100) {
-        TWindowCtrl::open_default(id, text);
+        TWindowCtrl::open_text_balloon(id, text);
         TWindowCtrl::set_window_id(id);
         return;
     }
-    start = TLobby::get_registered_player_count();
-    end = start + TLobby::get_lobby_flag();
+    start = get_registered_player_count();
+    end = start + get_entity_table_count();
     for (i = start; i < end; i++) {
         player = TObjPlayer::get_player_data(i);
         if (player != NULL) {
@@ -6046,7 +6030,7 @@ void qst_op_chat_bubble(void) {
                 v = get_field_d4(player);
             }
             if (v == id) {
-                TWindowCtrl::open_default(win, text);
+                TWindowCtrl::open_text_balloon(win, text);
                 TWindowCtrl::set_window_id(win);
                 return;
             }
@@ -6233,6 +6217,9 @@ void qst_op_get_item_stackability() {
     qst_registers[dest_reg].i = -1;
 }
 
+const InitialFloorTable lobby_index_identity_table_b = { { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16,
+                                                           17 } };
+
 void qst_op_initial_floor(void) {
     InitialFloorTable t = lobby_index_identity_table_b;
     if (qst_args[0].i <= (u32)(FLOOR_COUNT - 1)) {
@@ -6267,7 +6254,7 @@ void append_string(const char *s) {
     quest_string_append_cursor += len;
 }
 
-s8 TLobby::read_byte_advance() {
+s8 read_byte_advance() {
     s8 *cursor;
 
     cursor = quest_script_read_ptr;
@@ -6292,7 +6279,7 @@ void append_hero_name(void) {
 void append_hero_class_name(void) {
     TObjPlayer *player = get_player_by_client_id(local_client_id);
     if (player != NULL) {
-        append_string(get_class_type_name(player->appearance.classFlags));
+        append_string(get_class_type_name(player->appearance.class_flags));
     } else {
         append_string("Error Job");
     }
@@ -6304,13 +6291,13 @@ void append_episode_progress_string(void) {
     append_string(buf);
 }
 
-void TLobby::append_int_param(s32 reg) {
+void append_int_param(s32 reg) {
     char buf[64];
     sprintf(buf, "%d", qst_registers[reg].i);
     append_string(buf);
 }
 
-void TLobby::append_float_value(s32 reg) {
+void append_float_value(s32 reg) {
     char buf[64];
     sprintf(buf, "%f", qst_registers[reg].f);
     append_string(buf);
@@ -6357,7 +6344,7 @@ s32 parse_f_index(const char *a0) {
     return -1;
 }
 
-s32 TLobby::parse_color_code(char *s) {
+s32 parse_color_code(char *s) {
     s32 v;
     v = -1;
     sscanf(s, "color %d", &v);
@@ -6367,7 +6354,7 @@ s32 TLobby::parse_color_code(char *s) {
     return -1;
 }
 
-void TLobby::append_color_code(s32 color) {
+void append_color_code(s32 color) {
     char buf[64];
     sprintf(buf, "\tC%d", color);
     append_string(buf);
@@ -6415,6 +6402,22 @@ void append_unit_list_name() {
     append_string(s);
 }
 
+// The <tag> names the message parser replaces, and their handlers.
+const QuestCommandTable message_substitution_handlers = { {
+    { "hero name", append_hero_name },
+    { "hero job", append_hero_class_name },
+    { "time", append_episode_progress_string },
+    { "award item", append_entered_item_name_pair },
+    { "challenge title", append_challenge_title },
+    { "pl_name", append_player_name },
+    { "pl_job", append_default_string },
+    { "last_word", append_card_window_text },
+    { "team_name", append_team_name },
+    { "last_chat", append_unit_list_name },
+    { "name hero", append_hero_name },
+    { "name job", append_hero_class_name },
+} };
+
 void parse_message_tag() {
     char buf[64];
     QuestCommandTable tbl = message_substitution_handlers;
@@ -6422,20 +6425,20 @@ void parse_message_tag() {
     s32 idx;
     s8 c;
     for (i = 0; i < ARRAY_COUNT(buf) && !is_message_source_exhausted(); i++) {
-        c = TLobby::read_byte_advance();
+        c = read_byte_advance();
         switch (c) {
         case '>':
             buf[i] = 0;
             if ((idx = parse_r_index(buf)) != -1) {
-                TLobby::append_int_param(idx);
+                append_int_param(idx);
                 return;
             }
             if ((idx = parse_f_index(buf)) != -1) {
-                TLobby::append_float_value(idx);
+                append_float_value(idx);
                 return;
             }
-            if ((idx = TLobby::parse_color_code(buf)) != -1) {
-                TLobby::append_color_code(idx);
+            if ((idx = parse_color_code(buf)) != -1) {
+                append_color_code(idx);
                 return;
             }
             for (i = 0; i < ARRAY_COUNT(tbl.e); i++) {
@@ -6454,7 +6457,7 @@ void parse_message_tag() {
 char *expand_message_substitutions(u8 *source, char *result) {
     begin_message_substitution(source, result);
     while (!is_message_source_exhausted()) {
-        s8 c = TLobby::read_byte_advance();
+        s8 c = read_byte_advance();
         switch (c) {
         case '<':
             parse_message_tag();

@@ -65,6 +65,9 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/quest/QuestFloorDesignation.h"
 #include "fused.h"
+#include "pso/system/scene/OfflineGameScene.h"
+#include "pso/system/scene/TScene.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
 
 // ---- the unit's data, in the original's order (.data, .sdata, .rodata, .sbss)
 // The mine models in bm_o_mine.bml: the four light models, then the four bodies.
@@ -110,8 +113,8 @@ int mine_trap_count;
 
 // ---- functions
 void G_TriggerTrap_6x80::init() {
-    header.subcommand = SUBCMD_6x80_TRIGGER_TRAP;
-    header.size = 2;
+    subcommand = SUBCMD_6x80_TRIGGER_TRAP;
+    size = 2;
 }
 
 void G_TriggerTrap_6x80::send() {
@@ -120,7 +123,7 @@ void G_TriggerTrap_6x80::send() {
 }
 
 void G_TriggerTrap_6x80::bswap() {
-    header.bswap();
+    bswap_header();
     bswap_16(&trap_number);
     bswap_16(&what);
 }
@@ -180,7 +183,7 @@ u16 TOMineTrap::get_owner_entity_id() {
 }
 
 s32 can_see_traps(TObjPlayer *player) {
-    return player->check_flag(0x10000);
+    return player->check_flag(TObjPlayer::STATE_FLAG_TRAP_VISION);
 }
 
 TOMine::TOMine(TObject *parent) : TObjAction(parent) {
@@ -477,7 +480,7 @@ void TOMine::apply_saved_state(QuestObjectEntry *state, s32 live) {
         if (live == 1) {
             play_trigger_effects();
         }
-        set_flag8();
+        finish_set_entry();
         queue_destruction();
         access_object_saved_state(state, 0);
         return;
@@ -973,7 +976,7 @@ void TOMineTrap::send_state_packet(u16 idx) {
     if (idx < COMMAND_COUNT) {
         G_TriggerTrap_6x80 packet;
         packet.init();
-        packet.header.client_id = this->entity_id;
+        packet.entity_id = this->entity_id;
         packet.trap_number = this->trap_number;
         packet.what = idx;
         packet.send();

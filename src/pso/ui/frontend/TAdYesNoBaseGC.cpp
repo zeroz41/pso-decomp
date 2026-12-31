@@ -15,6 +15,7 @@
 
 #include "pso/system/NinjaTypes.h"
 #include "pso/system/ControllerInputState.h"
+#include "pso/system/task/TMainTask.h"
 
 const char *TAdYesNoBaseGC::class_name = "TAdYesNoBaseGC";
 
@@ -73,8 +74,8 @@ void TAdYesNoBaseGC::run_dialog() {
                 this->exit_state = STATE_CANCEL;
                 break;
             }
-        } else if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_B) ||
-                   test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
+        } else if (test_pressed_buttons_with_cstick(&controller_physical_port_bank.controllers[0], BUTTON_B) ||
+                   test_pressed_buttons_with_sticks(&controller_input_state.keyboard, BUTTON_B)) {
             this->state = STATE_CLOSING;
             this->exit_state = STATE_CANCEL;
         }
@@ -107,8 +108,8 @@ void TAdYesNoBaseGC::run_dialog() {
 }
 
 void TAdYesNoBaseGC::init_parts(const NJS_POINT2 *position, const NJS_POINT2 *size) {
-    copy_vec2(&message_position, const_cast<NJS_POINT2 *>(position));
-    copy_vec2(&message_size, const_cast<NJS_POINT2 *>(size));
+    message_position = *position;
+    message_size = *size;
 }
 
 TWindowMenu *TAdYesNoBaseGC::create_menu_window() {
@@ -125,4 +126,10 @@ TWindowMessage *TAdYesNoBaseGC::create_message_window() {
     TWindowMessage *window = create_message_window_for_size(&this->message_position, &this->message_size);
     window->append_line(get_message_text(), 1);
     return window;
+}
+
+void TAdYesNoBaseGC::render_dialog() {
+    if (TMainTask::get_render_pass() == 1) {
+        return;
+    }
 }

@@ -6,6 +6,7 @@
 #include "pso/ui/window/TWindowSubTradeMessage.h"
 #include "types.h"
 #include "pso/network/TLobby.h"
+#include "pso/ui/chat/ShortMail.h"
 #include "pso/ui/window/TWindowMessage.h"
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/map/FloorArea.h"
@@ -15,6 +16,7 @@
 #include "pso/network/client_id.h"
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/network/TPacket.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 struct TWindowSubItem;
 
@@ -29,7 +31,6 @@ struct TWindowSubItem;
 #include "pso/ui/chat/TWindowSubShortMail.h"
 #include "pso/ui/window/TWindowSubStatus.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
-#include "pso/ui/window/HelpWindowToggle.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/ui/charcreate/CharacterAppearance.h"
 #include "pso/ui/window/TWindowSubEquip.h"
@@ -55,12 +56,16 @@ extern const f32 main_menu_help_message_size[2] = { 206.0f, 140.0f };
 #include "pso/ui/window/TWindowSubLog.h"
 #include "pso/ui/window/TWindowSubShortCut.h"
 #include "pso/ui/window/TWindowSubInformationBoard.h"
-#include "pso/ui/frontend/TWindowSubStatusSimple.h"
+#include "pso/ui/window/TWindowSubStatusSimple.h"
 #include "ArrayCount.h"
 #include "pso/player/PlayerClassFlags.h"
+#include "pso/system/ControllerInputState.h"
+#include "pso/ui/window/TWindowBase.h"
+#include "pso/system/ControllerInput.h"
+#include "pso/ui/window/TWindowCtrl.h"
 
 int get_cursor_position_option(s32 client_id) {
-    return test_card_flag(client_id, 4);
+    return test_saved_option(client_id, SAVED_OPTION_CURSOR_POSITION);
 }
 
 void TWindowMainMenu::on_submenu_closed() {}
@@ -349,7 +354,7 @@ void TWindowMainMenu::toggle_help_window() {
 
 s32 TWindowMainMenu::filter_menu_entry(s16 *id, s32 *enabled) {
     TObjPlayer *player = get_player_by_client_id(this->client_index);
-    CharacterAppearanceFields *p;
+    disp_data_part2 *p;
     s32 area;
     if (player == NULL) {
         return 0;
@@ -382,7 +387,7 @@ s32 TWindowMainMenu::filter_menu_entry(s16 *id, s32 *enabled) {
         }
         break;
     case MAIN_MENU_ITEM_TECHNIQUE:
-        if (p->classFlags & CLASS_FLAG_ANDROID) {
+        if (p->class_flags & CLASS_FLAG_ANDROID) {
             return 0;
         }
         if (area == AREA_LOBBY || area == AREA_PIONEER2_EP1 || area == AREA_PIONEER2_EP2) {
@@ -395,7 +400,7 @@ s32 TWindowMainMenu::filter_menu_entry(s16 *id, s32 *enabled) {
         }
         break;
     case MAIN_MENU_ITEM_SIMPLE_MAIL:
-        if (get_main_phase() != MAIN_PHASE_ONLINE && TLobby::get_short_mail_ctrl() <= 0) {
+        if (get_main_phase() != MAIN_PHASE_ONLINE && get_short_mail_entry_count() <= 0) {
             *enabled = 0;
         }
         break;
@@ -521,3 +526,27 @@ f32 get_main_menu_layer_depth(TWindowMainMenu *parent, u32 layer) {
 }
 
 void equip_window_stub(void *, s32) {}
+
+void call_if_split_screen(TWindowBase *window, s32 client_id) {
+    if (is_split_screen() && (window != NULL)) {
+        window->hide_window();
+    }
+}
+
+void toggle_help_window_on_button(TWindowBase *window, s32 client_index) {
+    if (!is_split_screen()) {
+        return;
+    }
+    if (window == NULL) {
+        return;
+    }
+    if (!test_pressed_buttons_with_cstick(&controller_input_state.controllers[is_player_input_active(client_index)],
+                                          BUTTON_X)) {
+        return;
+    }
+    if (window->is_closed()) {
+        window->request_show();
+        return;
+    }
+    window->request_close();
+}

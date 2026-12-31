@@ -22,11 +22,6 @@ public:
     static NJS_MOTION *get_motion(s32 i);
 };
 
-struct BmObjCityCommonResourceDescriptor {
-    BmlResourceDescriptor archive;
-    u32 padding;
-};
-
-extern BmObjCityCommonResourceDescriptor bm_obj_city_common_resource_descriptor;
+extern BmlResourceDescriptor bm_obj_city_common_resource_descriptor;
 
 #endif

@@ -132,9 +132,9 @@ struct TObjEneBm9Mericarol : public TObjEneDD_ST {
     void state_fade_in(s32 reason);
     // The persistent move sound of the walking states (Bringer's play_move_sound shape).
     void play_move_sound();
-    // Empty here; the Re2 Flower twin's states call its clear/set_child_flags at the same points.
-    void clear_child_flags();
-    void set_child_flags();
+    // Empty here; the Re2 Flower twin's states call its disable / enable_collision_body at the same points.
+    void disable_collision_body();
+    void enable_collision_body();
     TAttackTrace_Polygon *trails[2]; // fed the two sampled arm points each swipe frame
     TCloseUpAlpha camera_fades[4];   // one per split-screen camera
     u32 flags;                       // 0x10 while it has a target, 0x400 for the rare colour
@@ -162,12 +162,6 @@ struct TObjEneBm9Mericarol : public TObjEneDD_ST {
 };
 
 extern TObjEneBm9MericarolParams *mericarol_species_movement_params[TObjEneBm9Mericarol::SPECIES_COUNT];
-
-// MericarolData.cpp: the battle-parameter ids of the three species, one table per getter.
-extern const u32 mericarol_species_stats_param_ids[TObjEneBm9Mericarol::SPECIES_COUNT];
-extern const u32 mericarol_species_attack_param_ids[TObjEneBm9Mericarol::SPECIES_COUNT];
-extern const u32 mericarol_species_resistance_param_ids[TObjEneBm9Mericarol::SPECIES_COUNT];
-extern const u32 mericarol_species_movement_param_ids[TObjEneBm9Mericarol::SPECIES_COUNT];
 
 LAYOUT_ASSERT(TObjEneBm9MericarolParams_size, sizeof(TObjEneBm9MericarolParams) == 0x30);
 LAYOUT_ASSERT(TObjEneBm9MericarolFadeOffset, offsetof(TObjEneBm9Mericarol, appear_fade) == 0x46C);

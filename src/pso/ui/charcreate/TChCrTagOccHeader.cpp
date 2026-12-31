@@ -56,8 +56,8 @@ void TChCrTagOccHeader::render() {
 }
 
 void TChCrTagOccHeader::draw_header() {
-    vec2f pos = { 393.0f, 82.0f };
-    vec2f scale;
+    NJS_POINT2 pos = { 393.0f, 82.0f };
+    NJS_POINT2 scale;
     f32 intensity = (m_fade) * (m_highlight);
     f32 alpha;
     f32 depth;

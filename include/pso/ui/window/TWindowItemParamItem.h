@@ -10,7 +10,7 @@
 // Flag 4: value set, 8: compare value set, 0x10: compare enabled, 0x20: draw as a percentage.
 class TWindowItemParamItem : public TWindowItem {
 public:
-    f32 pos[2];
+    NJS_POINT2 pos;
     s32 color; // -1, or the colour of the last change while highlight_timer runs
     s32 highlight_timer;
     char *label;
@@ -28,11 +28,19 @@ public:
     void set_compare_color(s32 count);
     void set_value(s32 value);
     void set_help_text(const char *str);
-    int is_flag20_set();
-    void set_flag0_bit20();
+    int shows_percent();
+    void set_shows_percent();
     s32 get_value();
 };
 
 LAYOUT_ASSERT(TWindowItemParamItem_size, sizeof(TWindowItemParamItem) == 0x24);
+
+inline void TWindowItemParamItem::set_shows_percent() {
+    flags |= 0x20;
+}
+
+inline s32 TWindowItemParamItem::get_value() {
+    return value;
+}
 
 #endif

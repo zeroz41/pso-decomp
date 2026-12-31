@@ -76,8 +76,6 @@ extern s16 AT_IP4_PktSend(NetPacket *self, u32 key, s16 id) {
     }
     return dispatch_handler_by_index(id, e->handle, &key, self);
 }
-#pragma push
-#pragma opt_common_subs on
 s16 get_ipv4_interface_mtu(s16 iface) {
     Ipv4Iface *ifc;
     if ((iface < 0) || (iface >= ipv4_address_routing_state.nifaces)) {
@@ -89,7 +87,6 @@ s16 get_ipv4_interface_mtu(s16 iface) {
     }
     return ifc->mtu;
 }
-#pragma pop
 
 static inline s16 first_iface_addr(s16 *pn, Ipv4Iface **pb, u32 *out) {
     if (*pn <= 0) {
@@ -113,6 +110,8 @@ static inline void remove_iface_route(Ipv4RoutingState *g, u32 dst, u32 gateway)
     }
 }
 
+#pragma push
+#pragma opt_common_subs off
 extern s16 AT_IP4_SrcAddrSel(u32 *out, u32 dst, s16 c)
 {
   s16 n;
@@ -155,6 +154,7 @@ extern s16 AT_IP4_SrcAddrSel(u32 *out, u32 dst, s16 c)
   }
   return -6;
 }
+#pragma pop
 
 extern s16 copy_ipv4_interface_addresses(s16 idx, NetBufferRef *out, s32 len, void *buf) {
     Ipv4RoutingState *g = &ipv4_address_routing_state;
@@ -267,8 +267,6 @@ extern s16 bring_down_ipv4_interface(s16 id) {
     return 0;
 }
 
-#pragma push
-#pragma opt_common_subs on
 extern s16 AT_IP4_IfUp(u32 addr, u32 mask, u32 broadcast, s16 idx) {
     Ipv4RoutingState *g = &ipv4_address_routing_state;
     s16 *pn;
@@ -350,7 +348,6 @@ extern s16 AT_IP4_IfUp(u32 addr, u32 mask, u32 broadcast, s16 idx) {
     }
     return 0;
 }
-#pragma pop
 s16 AT_IP4_IsReachable(u32 dst, u32 src) {
     if (AT_IP4_RouteSearch(dst, src) != NULL) {
         return 1;
@@ -548,8 +545,6 @@ static inline s16 find_iface_by_network(Ipv4Iface *ifaces, s16 n, s16 m, u32 add
 static inline Ipv4Iface *ipv4_ifaces(Ipv4RoutingState *g) {
     return g->ifaces;
 }
-#pragma push
-#pragma opt_common_subs on
 /* CodeWarrior: the K&R definition takes its callers' promoted int arguments and narrows them on entry. */
 #ifdef __MWERKS__
 s16 NetIPv4AddRoute(dst, mask, gateway, origin, type, flags)
@@ -634,7 +629,6 @@ s16 NetIPv4AddRoute(u32 dst, u32 mask, u32 gateway, s16 origin, u8 type, u16 fla
     }
     return 0;
 }
-#pragma pop
 
 s16 ipv4_iface_for_address(u32 ip) {
     Ipv4RoutingState *g;
@@ -701,8 +695,6 @@ s16 NetIPv4IsUnspecified(u32 address) {
     return 0;
 }
 
-#pragma push
-#pragma opt_common_subs on
 s16 NetIPv4IsInterfaceUp(s16 iface) {
     Ipv4Iface *ifc;
     if ((iface < 0) || (iface >= ipv4_address_routing_state.nifaces)) {
@@ -718,10 +710,7 @@ s16 NetIPv4IsInterfaceUp(s16 iface) {
     }
     return 0;
 }
-#pragma pop
 
-#pragma push
-#pragma opt_common_subs on
 s16 *get_active_entry_by_index(s16 iface) {
     Ipv4Iface *ifc;
     if ((iface < 0) || (iface >= ipv4_address_routing_state.nifaces)) {
@@ -733,7 +722,6 @@ s16 *get_active_entry_by_index(s16 iface) {
     }
     return (s16 *)ifc;
 }
-#pragma pop
 
 s16 compare_ipv4_addr(s32 lhs, s32 rhs) {
     s32 diff = lhs - rhs;

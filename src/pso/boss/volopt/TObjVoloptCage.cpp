@@ -47,14 +47,6 @@ static TBreakUpMdlInfo *volopt_cage_breakup_model;
 static NJS_OBJECT *volopt_cage_model;
 static NJS_TEXLIST *volopt_cage_textures;
 
-s32 TObjPlayer::check_flag(s32 flag) {
-    return (state_flags & flag) != 0;
-}
-
-s32 TObjPlayer::check_player_flag1() {
-    return check_flag(1);
-}
-
 void enable_actions(TObjBase *actor) {
     actor->clear_actor_flags(ACTOR_FLAG_ACTIONS_DISABLED);
 }
@@ -99,7 +91,7 @@ TObjVoloptCage::TObjVoloptCage(TObjEnemy *boss, u16 target, u16 id, s32 group) :
 TObjVoloptCage::~TObjVoloptCage() {
     TObjPlayer *player = get_player_by_client_id(targetId);
     if (player != NULL && player->is_locally_controlled()) {
-        if (player->check_player_flag1()) {
+        if (player->has_movement_hold()) {
             send_release_hold(player);
         }
         enable_actions(player);
@@ -226,7 +218,7 @@ void TObjVoloptCage::update_hit() {
     case STATE_LEAVE:
         break;
     case STATE_ENTER:
-        actorFlags &= ~0x200000;
+        actorFlags &= ~ACTOR_FLAG_ATTACKING;
         timer = 30;
         state = STATE_RUN;
     case STATE_RUN:

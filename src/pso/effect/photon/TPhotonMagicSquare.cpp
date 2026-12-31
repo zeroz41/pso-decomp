@@ -24,8 +24,8 @@ NJS_ARGB TPhotonMagicSquare::color_palette[6] = {
     { 0.0f, 0.85f, 0.4f, 1.0f }, { 0.0f, 0.0f, 1.0f, 0.4f },  { 0.0f, 0.0f, 1.0f, 0.75f },
 };
 
-int TObjPlayer::is_technique_charging() {
-    return check_flag(0x80);
+int TObjPlayer::is_charging() {
+    return check_flag(STATE_FLAG_CHARGING);
 }
 
 void create_magic_square_photon_blast_model(void) {}
@@ -46,7 +46,7 @@ TPhotonMagicSquare::TPhotonMagicSquare(TObject *parent, s32 palette_index, u16 o
     scale.x = 0.0f;
     scale.y = 0.0f;
     scale.z = 0.0f;
-    copy_argb(&color, &color_palette[palette_index]);
+    color = color_palette[palette_index];
     owner = find_entity_by_id(owner_id);
     if (owner != NULL) {
         VecCopy(&pos, &owner->position);
@@ -72,7 +72,7 @@ TPhotonMagicSquare::TPhotonMagicSquare(TObject *parent, s32 palette_index, const
     scale.x = 0.0f;
     scale.y = 0.0f;
     scale.z = 0.0f;
-    copy_argb(&color, &color_palette[palette_index]);
+    color = color_palette[palette_index];
     VecCopy(&this->pos, pos);
     age = 0;
     state = STATE_GROW_IN;
@@ -93,7 +93,7 @@ TPhotonMagicSquare::TPhotonMagicSquare(TObject *parent, s32 palette_index, const
     scale.x = 0.0f;
     scale.y = 0.0f;
     scale.z = 0.0f;
-    copy_argb(&color, &color_palette[palette_index]);
+    color = color_palette[palette_index];
     VecCopy(&this->pos, pos);
     age = 0;
     state = STATE_GROW_IN;
@@ -164,7 +164,7 @@ void TPhotonMagicSquare::render() {
     clear_motion_packed_rotation();
     set_constant_material(&chunk_material_color_half_alpha_f32);
     model_render_flags = saved_model_render_flags;
-    copy_argb(&color, &saved);
+    color = saved;
     pop_matrix();
     end_effect_render();
 }

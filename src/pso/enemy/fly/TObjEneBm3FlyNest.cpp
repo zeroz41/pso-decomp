@@ -31,7 +31,7 @@
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/boss/goldragon/TBoss8Dragon.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
-#include "pso/boss/derolle/TObjBoss2Tunnel_Snapshot.h"
+#include "pso/system/GameUtil.h"
 #include "pso/enemy/panarms/TObjEnePanarms.h"
 #include "pso/enemy/berura/TObjEneRe7Berura.h"
 #include "pso/render/TCloseUpAlpha.h"
@@ -58,6 +58,7 @@
 #include "fused.h"
 #include "pso/enemy/EnemyStateEvent.h"
 #include "pso/enemy/EnemyRtIndex.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 void TObjEneBm3FlyNest::render_shadows() {}
 
@@ -91,7 +92,7 @@ const char *TObjEneBm3FlyNest_CarryFly::name = "TObjEneBm3FlyNest_CarryFly";
 extern "C" {
 Vec bm3_fly_nest_attachment_sample_origin;
 f32 fly_nest_vertex_table[6];
-__declspec(section ".data") s32 fly_nest_vertex_indices[2];
+s32 fly_nest_vertex_indices[2];
 Bm3FlyNestVertexList fly_nest_vertex_list;
 player_stats *bm3_fly_nest_stats_params;
 AttackParams *bm3_fly_nest_attack_params;
@@ -322,7 +323,7 @@ TObjEneBm3FlyNest::TObjEneBm3FlyNest(TObject *parent, EnemyPlacement *set_data) 
         fades[i].activate_and_dispatch();
     }
     height_offset = 0.0f;
-    replenish_state = 0;
+    replenish_state = REPLENISH_WAITING;
     pending_spawns = 0;
     replenish_timer = 0;
     replenish_count = 0;
@@ -446,13 +447,13 @@ void TObjEneBm3FlyNest::update_replenish() {
     s32 total_left;
     s32 n;
     switch (replenish_state) {
-    case 0:
+    case REPLENISH_WAITING:
         if ((child_count <= start_num / 2) || (fallen != 0)) {
-            replenish_state = 1;
+            replenish_state = REPLENISH_SENDING;
             replenish_timer = 0;
         }
         return;
-    case 1:
+    case REPLENISH_SENDING:
         if (replenish_count > 0) {
             replenish_timer += 1;
             if (replenish_timer > replenish_interval) {
@@ -1018,7 +1019,7 @@ void TObjEneBm3FlyNest::render() {
             cm = &fades[cam];
             cm->update();
             if (cm->updateFromCamera(&body_center) != 0) {
-                cm->set_flags_and_apply_damage_color();
+                cm->begin_fade_render();
                 if (defer_render() != 0) {
                     visible = 0;
                 }
@@ -1062,7 +1063,7 @@ void TObjEneBm3FlyNest::render() {
             }
             update_primary_light();
             if (cm->updateFromCamera(&body_center) != 0) {
-                cm->clear_flag_and_notify();
+                cm->end_fade_render();
             }
             model_render_flags = saved_model_render_flags;
             chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
@@ -1071,8 +1072,6 @@ void TObjEneBm3FlyNest::render() {
     }
     VecCopy(&body_center, &attachment_points[0]);
 }
-
-#pragma pool_data off
 
 void TObjEneBm3FlyNest::render_with_state_debug() {
     f32 motion_frame;
@@ -1131,5 +1130,3 @@ void TObjEneBm3FlyNest::render_with_state_debug() {
     draw_chunk_object(debug_chunk_object);
     pop_matrix();
 }
-
-#pragma pool_data reset

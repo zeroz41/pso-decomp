@@ -3,8 +3,13 @@
 
 #include "types.h"
 #include "pso/system/NinjaTypes.h"
+#include <stdlib.h>
 
-f32 rand_signed_unit(void);
+// A random value in [-1, 1).
+inline f32 rand_signed_unit(void) {
+    return 2.0f * __fmsubs(1.0f / 32768.0f, (f32)rand(), 0.5f);
+}
+
 f32 random_range(f32 lo, f32 hi);
 
 // A texture coordinate of the trail model as load_resources saved it, one per strip index.

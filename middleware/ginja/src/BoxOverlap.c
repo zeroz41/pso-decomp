@@ -26,9 +26,6 @@ s32 test_aabb_overlap(Vec *minA, Vec *maxA, Vec *minB, Vec *maxB) {
     return !(minA->z > maxB->z);
 }
 
-#pragma push
-#pragma use_lmw_stmw off
-
 // The area of the triangle a, b, c: half of |a - b| times the distance of c from the line through a and b.
 f32 triangle_area(ProjectedPoint *a, ProjectedPoint *b, ProjectedPoint *c) {
     f32 nx;
@@ -544,5 +541,3 @@ s32 test_box_overlap(Vec *cornersA, Vec *cornersB) {
     }
     return 0;
 }
-
-#pragma pop

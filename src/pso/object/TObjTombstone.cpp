@@ -40,17 +40,19 @@
 #include <dolphin/base/PPCArch.h>
 #include "pso/ui/window/TObjBagWarnWin.h"
 #include "pso/ui/font/MenuFontGlyphs.h"
-#include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/system/GameModeQueries.h"
 #include "AngleUnits.h"
 #include "ArrayCount.h"
+#include "pso/system/scene/OfflineGameScene.h"
+#include "pso/system/scene/TScene.h"
 
 extern "C" {
 
 void set_tombstone_position(s32 i, Vec *pos);
 }
 
-__declspec(section ".data") const char *re_b_mark_base_model_names[2] = { "re_b_mark_base.gj", NULL };
-__declspec(section ".sdata") const char *re_b_mark_base_motion_names[1] = { NULL };
+const char *re_b_mark_base_model_names[2] = { "re_b_mark_base.gj", NULL };
+const char *re_b_mark_base_motion_names[1] = { NULL };
 BmlResourceDescriptor tombstone_resource_descriptor = { "re_b_mark_base.bml", re_b_mark_base_model_names,
                                                         re_b_mark_base_motion_names, 1, 0 };
 extern "C" {
@@ -69,14 +71,6 @@ LabelOffset tombstone_name_label_offset_table[8] = {
 BmlResource *tombstone_shared_resource_object;
 s32 tombstone_first_run_flag;
 Vec tombstone_position_table[4];
-}
-
-s32 TCameraCtrl::get_viewport_x() {
-    return viewport_x;
-}
-
-s32 TCameraCtrl::get_viewport_y() {
-    return viewport_y;
 }
 
 TObjTombstone *TObjTombstone::create(TObject *parent, s32 client, const TObjTombstoneRecord *record) {

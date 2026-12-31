@@ -1,7 +1,7 @@
 #include "types.h"
 #include "pso/network/LobbyRuleSettings.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/system/data/pso_const_ids4.h"
+#include "pso/network/LobbyRuleDefaults.h"
 #include "pso/item/drop/TItemDrop.h"
 #include "ArrayCount.h"
 
@@ -302,7 +302,7 @@ void LobbyRuleSettings::set_max_tech_level(u8 level) {
     u8 max_level;
 
     max_level = level;
-    if (!TObjPlayer::is_invalid_slot(max_level) && (max_level > 29U)) {
+    if (!is_invalid_slot(max_level) && (max_level > 29U)) {
         max_level = 0;
     }
     max_tech_level = max_level;
@@ -312,7 +312,7 @@ u8 LobbyRuleSettings::get_max_tech_level() {
     u8 v;
     s32 t = max_tech_level;
     v = t;
-    if (!TObjPlayer::is_invalid_slot(t) && v > 29U) {
+    if (!is_invalid_slot(t) && v > 29U) {
         v = 0;
     }
     return v;

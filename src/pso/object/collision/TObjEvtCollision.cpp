@@ -1,3 +1,4 @@
+#include "pso/map/FloorPopulation.h"
 #include "pso/network/FloorEventCommand.h"
 #include "pso/render/NinjaUtil.h"
 #include "types.h"
@@ -11,6 +12,9 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/network/client_id.h"
+#include "pso/system/scene/OfflineGameScene.h"
+#include "pso/system/scene/TScene.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
 
 extern "C" {
 const char *evt_collision_class_name = "TObjEvtCollision";
@@ -32,12 +36,12 @@ void TObjEvtCollision::run_task() {
     if (--countdown <= 0) {
         if (is_any_player_in_range(trigger_radius * trigger_radius) == 1) {
             pkt.init();
-            pkt.header.client_id = entity_id;
+            pkt.entity_id = entity_id;
             pkt.floor = get_current_floor();
             pkt.event_id = set_params[0];
             pkt.sender_client_id = local_client_id;
             pkt.send();
-            set_event_source_flag(8);
+            set_object_set_row_flags(SET_ROW_FINISHED);
             queue_destruction();
         }
     }

@@ -2,7 +2,6 @@
 #include "pso/player/TPlyCharData.h"
 #include "types.h"
 #include "pso/player/PlayerCharacterRecord.h"
-#include "pso/player/StartingInventory.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/item/InventoryEntryCopy.h"
 #include "pso/player/TPlyInventory.h"
@@ -19,6 +18,7 @@
 #include "pso/object/base/TObjAction.h"
 #include "pso/player/TPlyItem.h"
 #include "pso/ui/frontend/TAdTitleGC.h"
+#include "pso/ui/frontend/OpeningMovie.h"
 #include "pso/system/date.h"
 #include "pso/ui/frontend/TAdSelectGameModeGC.h"
 #include "pso/network/TPlyOnCreated.h"
@@ -26,14 +26,6 @@
 #include "ArrayCount.h"
 #include "pso/player/PlayerClassFlags.h"
 #include "pso/technique/TechniqueId.h"
-
-void TObjPlayer::set_flag_80000() {
-    set_state_flags(0x80000);
-}
-
-void TObjPlayer::clear_flag_80000() {
-    clear_state_flags(0x80000);
-}
 
 void ActionPalette::init_tag(s32 row, s32 index, action_palette_mode mode, u16 slot) {
     set_tag(row, index, mode, slot);
@@ -44,11 +36,11 @@ void init_character_action_config(TPlyDispConfig *config) {
 }
 
 void TPlyCharData::mark_game_files_modified() {
-    m_inventory.m_items[0].m_present[3] |= 0x40;
+    m_items[0].m_present[3] |= 0x40;
 }
 
 u8 *TPlyCharData::technique_level_overflow(s32 tech) {
-    return (u8 *)&m_inventory.m_items[tech].m_present[2];
+    return (u8 *)&m_items[tech].m_present[2];
 }
 
 u8 *TPlyCharData::technique_level(s32 tech) {
@@ -57,18 +49,18 @@ u8 *TPlyCharData::technique_level(s32 tech) {
 
 // Kept a byte at a time in the last m_present byte of inventory slots 0-3.
 void TPlyCharData::set_pending_action(u32 action) {
-    m_inventory.m_items[0].m_present[3] = action;
-    m_inventory.m_items[1].m_present[3] = (u8)(action >> 8);
-    m_inventory.m_items[2].m_present[3] = (u8)(action >> 16);
-    m_inventory.m_items[3].m_present[3] = (u8)(action >> 24);
+    m_items[0].m_present[3] = action;
+    m_items[1].m_present[3] = (u8)(action >> 8);
+    m_items[2].m_present[3] = (u8)(action >> 16);
+    m_items[3].m_present[3] = (u8)(action >> 24);
 }
 
 // The seconds are kept a byte at a time in the last m_present byte of inventory slots 4-7.
 void TPlyCharData::set_save_time(u32 seconds) {
-    m_inventory.m_items[4].m_present[3] = seconds;
-    m_inventory.m_items[5].m_present[3] = (u8)(seconds >> 8);
-    m_inventory.m_items[6].m_present[3] = (u8)(seconds >> 16);
-    m_inventory.m_items[7].m_present[3] = (u8)(seconds >> 24);
+    m_items[4].m_present[3] = seconds;
+    m_items[5].m_present[3] = (u8)(seconds >> 8);
+    m_items[6].m_present[3] = (u8)(seconds >> 16);
+    m_items[7].m_present[3] = (u8)(seconds >> 24);
 }
 
 void TPlyCharData::stamp_save_time() {
@@ -80,31 +72,31 @@ void TPlyCharData::stamp_save_time() {
 }
 
 void TPlyCharData::set_class_flag_1(u8 value) {
-    m_inventory.m_items[14].m_present[3] = value;
+    m_items[14].m_present[3] = value;
 }
 
 void TPlyCharData::set_battle_mode(u8 mode) {
-    m_inventory.m_items[15].m_present[3] = mode;
+    m_items[15].m_present[3] = mode;
 }
 
 void TPlyCharData::set_power_materials_used(u8 count) {
-    m_inventory.m_items[8].m_present[3] = count;
+    m_items[8].m_present[3] = count;
 }
 
 void TPlyCharData::set_mind_materials_used(u8 count) {
-    m_inventory.m_items[9].m_present[3] = count;
+    m_items[9].m_present[3] = count;
 }
 
 void TPlyCharData::set_evade_materials_used(u8 count) {
-    m_inventory.m_items[10].m_present[3] = count;
+    m_items[10].m_present[3] = count;
 }
 
 void TPlyCharData::set_def_materials_used(u8 count) {
-    m_inventory.m_items[11].m_present[3] = count;
+    m_items[11].m_present[3] = count;
 }
 
 void TPlyCharData::set_luck_materials_used(u8 count) {
-    m_inventory.m_items[12].m_present[3] = count;
+    m_items[12].m_present[3] = count;
 }
 
 u8 *TPlyCharData::get_technique_levels() {
@@ -117,30 +109,30 @@ void TPlyCharData::set_technique_level(s32 tech, u8 level) {
 }
 
 void TPlyCharData::set_technique_level_overflow(s32 tech, u8 level) {
-    m_inventory.m_items[tech].m_present[2] = level;
+    m_items[tech].m_present[2] = level;
 }
 
 void TPlyCharData::clear_inventory() {
     int i;
-    for (i = 0; i < ARRAY_COUNT(m_inventory.m_items); i++) {
-        m_inventory.m_items[i].clear();
+    for (i = 0; i < ARRAY_COUNT(m_items); i++) {
+        m_items[i].clear();
     }
 }
 
 void TPlyCharData::set_mag_level(u8 level) {
-    m_inventory.m_items[13].m_present[3] = level;
+    m_items[13].m_present[3] = level;
 }
 
 void TPlyCharData::copy_from_player(TObjPlayer *player) {
     u8 *overflow;
     s32 i;
-    player->set_flag_80000();
-    copy_player_visual_record(&m_disp_part2, (disp_data_part2 *)&player->appearance);
-    m_inventory.m_num_items = player->query_state_if_present(m_inventory.get_items());
+    player->set_record_export_flag();
+    m_disp_part2 = player->appearance;
+    m_num_items = player->query_state_if_present(get_items());
     player->inventory_objects->set_flag_and_update(player);
     player->clamp_stats(&m_stats, player->get_class_stat_entry());
-    m_inventory.m_hp_materials_used = player->get_hp_material_points();
-    m_inventory.m_tp_materials_used = player->get_tp_materials_clamped();
+    m_hp_materials_used = player->get_hp_material_points();
+    m_tp_materials_used = player->get_tp_materials_clamped();
     set_power_materials_used(player->get_power_materials_used());
     set_mind_materials_used(player->get_mind_materials_used());
     set_evade_materials_used(player->get_evade_materials_used());
@@ -149,17 +141,17 @@ void TPlyCharData::copy_from_player(TObjPlayer *player) {
     m_config = player->action_palettes;
     for (i = 0; i < 19; i++) {
         overflow = technique_level_overflow(i);
-        TObjPlayer::split_capped_value(player->technique_state.get_learned_level(i), technique_level(i), overflow);
+        split_capped_value(player->technique_state.get_learned_level(i), technique_level(i), overflow);
     }
-    m_inventory.m_language = current_language;
+    m_language = current_language;
     if (game_files_modified() != 0) {
         mark_game_files_modified();
     }
     player->apply_pending_action(this);
     player->copy_mag_level_to_record(this);
-    player->copy_byte_339_to_record(this);
+    player->copy_class_flag_1_to_record(this);
     player->copy_battle_mode(this);
-    player->clear_flag_80000();
+    player->clear_record_export_flag();
 }
 
 void init_battle_selection() {
@@ -212,8 +204,8 @@ void TObjPlayer::export_state_to_record(TPlyCharData *record) {
     TPlyInventoryItem *entry;
     u8 *overflow;
     s32 m;
-    set_flag_80000();
-    record->m_inventory.m_num_items = query_state_if_present(record->m_inventory.get_items());
+    set_record_export_flag();
+    record->m_num_items = query_state_if_present(record->get_items());
     hp = get_actor_hp();
     tp = get_actor_tp();
     p = items;
@@ -230,8 +222,8 @@ void TObjPlayer::export_state_to_record(TPlyCharData *record) {
             n++;
         }
     }
-    record->m_inventory.m_num_items = n;
-    entry = record->m_inventory.get_items();
+    record->m_num_items = n;
+    entry = record->get_items();
     p = items;
     for (i = 0; i < 30; i++) {
         if (*p != NULL) {
@@ -242,15 +234,15 @@ void TObjPlayer::export_state_to_record(TPlyCharData *record) {
         }
         entry++;
     }
-    record->m_inventory.m_hp_materials_used = get_hp_material_points();
-    record->m_inventory.m_tp_materials_used = get_tp_materials_clamped();
+    record->m_hp_materials_used = get_hp_material_points();
+    record->m_tp_materials_used = get_tp_materials_clamped();
     record->set_power_materials_used(get_power_materials_used());
     record->set_mind_materials_used(get_mind_materials_used());
     record->set_evade_materials_used(get_evade_materials_used());
     record->set_def_materials_used(get_def_materials_used());
     record->set_luck_materials_used(get_luck_materials_used());
     clamp_stats(&record->m_stats, get_class_stat_entry());
-    copy_player_visual_record(&record->m_disp_part2, (disp_data_part2 *)&appearance);
+    record->m_disp_part2 = appearance;
     record->m_config = action_palettes;
     for (k = 0; k < 19; k++) {
         overflow = record->technique_level_overflow(k);
@@ -264,15 +256,15 @@ void TObjPlayer::export_state_to_record(TPlyCharData *record) {
     }
     set_hp_clamped(hp);
     set_tp(tp);
-    record->m_inventory.m_language = get_language();
+    record->m_language = get_language();
     if (game_files_modified() != 0) {
         record->mark_game_files_modified();
     }
     apply_pending_action(record);
     copy_mag_level_to_record(record);
-    copy_byte_339_to_record(record);
+    copy_class_flag_1_to_record(record);
     copy_battle_mode(record);
-    clear_flag_80000();
+    clear_record_export_flag();
 }
 
 void TObjPlayer::export_character_data(TPlyCharData *character) {
@@ -283,8 +275,8 @@ void TObjPlayer::export_character_data(TPlyCharData *character) {
     u8 *overflow;
     s32 j;
     s32 k;
-    set_flag_80000();
-    character->m_inventory.m_num_items = query_state_if_present(character->m_inventory.get_items());
+    set_record_export_flag();
+    character->m_num_items = query_state_if_present(character->get_items());
     hp = get_actor_hp();
     tp = get_actor_tp();
     for (i = 0; i != EQUIP_SLOT_COUNT; i++) {
@@ -293,8 +285,8 @@ void TObjPlayer::export_character_data(TPlyCharData *character) {
             item->remove_equip_stats(1);
         }
     }
-    character->m_inventory.m_hp_materials_used = get_hp_material_points();
-    character->m_inventory.m_tp_materials_used = get_tp_materials_clamped();
+    character->m_hp_materials_used = get_hp_material_points();
+    character->m_tp_materials_used = get_tp_materials_clamped();
     character->set_power_materials_used(get_power_materials_used());
     character->set_mind_materials_used(get_mind_materials_used());
     character->set_evade_materials_used(get_evade_materials_used());
@@ -302,7 +294,7 @@ void TObjPlayer::export_character_data(TPlyCharData *character) {
     character->set_luck_materials_used(get_luck_materials_used());
     character->m_stats = *get_stats();
     clamp_stats(&character->m_stats, get_class_stat_entry());
-    copy_player_visual_record(&character->m_disp_part2, (disp_data_part2 *)&appearance);
+    character->m_disp_part2 = appearance;
     character->m_config = action_palettes;
     for (j = 0; j < 19; j++) {
         overflow = character->technique_level_overflow(j);
@@ -316,17 +308,17 @@ void TObjPlayer::export_character_data(TPlyCharData *character) {
     }
     set_hp_clamped(hp);
     set_tp(tp);
-    character->m_inventory.m_language = get_language();
+    character->m_language = get_language();
     apply_pending_action(character);
     copy_mag_level_to_record(character);
-    copy_byte_339_to_record(character);
+    copy_class_flag_1_to_record(character);
     copy_battle_mode(character);
-    clear_flag_80000();
+    clear_record_export_flag();
 }
 
-s32 TNpcPlayer::send_command(s8 cls, s32 count, TPlyInventoryItem *source, s32 level, TPlyCharData *character) {
-    character->m_inventory.m_num_items = count;
-    copy_item_entry_array(count, source, character->m_inventory.get_items());
+s32 init_character_items_and_stats(s8 cls, s32 count, TPlyInventoryItem *source, s32 level, TPlyCharData *character) {
+    character->m_num_items = count;
+    copy_item_entry_array(count, source, character->get_items());
     init_character_stats_for_level(cls, character, level);
     return 1;
 }
@@ -343,7 +335,7 @@ void TObjPlayer::copy_mag_level_to_record(TPlyCharData *record) {
     record->set_mag_level(get_mag_level());
 }
 
-void TObjPlayer::copy_byte_339_to_record(TPlyCharData *record) {
+void TObjPlayer::copy_class_flag_1_to_record(TPlyCharData *record) {
     record->set_class_flag_1(get_class_flag_1());
 }
 
@@ -362,21 +354,20 @@ s32 TObjPlayer::begin_action_state(TPlyCharData *character) {
         return 0;
     }
     class_index = character->m_disp_part2.char_class;
-    character->m_inventory.m_num_items = 5;
-    copy_entries(5, get_class_starting_inventory(class_index), character->m_inventory.get_items());
+    character->m_num_items = 5;
+    copy_entries(5, get_class_starting_inventory(class_index), character->get_items());
     character->set_mag_level(1);
     init_new_character_stats(character);
-    setup_effect_slots(character->m_disp_part2.v1_flags, &character->m_config.m_primary_palette);
-    init_technique_levels(character->m_disp_part2.v1_flags, character->get_technique_levels());
-    character->m_inventory.m_language = current_language;
+    setup_effect_slots(character->m_disp_part2.class_flags, &character->m_config.m_primary_palette);
+    init_technique_levels(character->m_disp_part2.class_flags, character->get_technique_levels());
+    character->m_language = current_language;
     return 1;
 }
 
 void init_class_starting_inventory(TPlyCharData *character) {
     s8 class_index = character->m_disp_part2.char_class;
-    character->m_inventory.m_num_items = 5;
-    copy_item_entry_array(character->m_inventory.m_num_items, get_class_starting_inventory(class_index),
-                          character->m_inventory.get_items());
+    character->m_num_items = 5;
+    copy_item_entry_array(character->m_num_items, get_class_starting_inventory(class_index), character->get_items());
 }
 
 // The template copy keeps the two reserved presence bytes already in the destination.
@@ -406,24 +397,24 @@ void init_new_character_stats(TPlyCharData *character) {
 void init_character_stats_for_level(s8 cls, TPlyCharData *c, s32 level) {
     struct stats st;
     level = TObjPlayer::clamp_index_to_max(level);
-    copy_stats(&st, get_class_base_stats(cls));
+    st = *get_class_base_stats(cls);
     if (level != 0) {
         apply_class_level_growth(cls, level, &st);
     }
-    c->m_stats.stats.atp = st.atp;
-    c->m_stats.stats.mst = st.mst;
-    c->m_stats.stats.evp = st.evp;
-    c->m_stats.stats.hp = st.hp;
-    c->m_stats.stats.dfp = st.dfp;
-    c->m_stats.stats.ata = st.ata;
-    c->m_stats.stats.lck = st.lck;
+    c->m_stats.atp = st.atp;
+    c->m_stats.mst = st.mst;
+    c->m_stats.evp = st.evp;
+    c->m_stats.hp = st.hp;
+    c->m_stats.dfp = st.dfp;
+    c->m_stats.ata = st.ata;
+    c->m_stats.lck = st.lck;
     c->m_stats.esp = 40;
     c->m_stats.knockback_resist = 10.0f;
     c->m_stats.level = level;
     c->m_stats.exp = TObjPlayer::get_current_state_field(cls, level);
     c->m_stats.meseta = 300;
-    c->m_inventory.m_hp_materials_used = 0;
-    c->m_inventory.m_tp_materials_used = 0;
+    c->m_hp_materials_used = 0;
+    c->m_tp_materials_used = 0;
     c->set_power_materials_used(0);
     c->set_mind_materials_used(0);
     c->set_evade_materials_used(0);
@@ -461,7 +452,7 @@ void TPlyCharData::reset_technique_levels() {
         *p = get_item_count_max();
         p++;
     }
-    if (m_disp_part2.v1_flags & CLASS_FLAG_FORCE) {
+    if (m_disp_part2.class_flags & CLASS_FLAG_FORCE) {
         set_technique_level(TECHNIQUE_FOIE, 0);
     }
     clear_technique_level_overflows();
@@ -475,7 +466,7 @@ void TPlyCharData::clear_technique_level_overflows() {
 }
 
 int init_new_character_data(TPlyCharData *record) {
-    record->m_inventory.m_num_items = 0;
+    record->m_num_items = 0;
     record->clear_inventory();
     init_character_action_config(&record->m_config);
     init_class_starting_inventory(record);

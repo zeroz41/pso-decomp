@@ -10,15 +10,15 @@
 
 const char *TChCrEffTagStr::name = "TChCrEffTagStr";
 
-TChCrEffTagStr *TChCrEffTagStr::create(TObject *parent, s32 sprite_id, vec2f *pos) {
+TChCrEffTagStr *TChCrEffTagStr::create(TObject *parent, s32 sprite_id, NJS_POINT2 *pos) {
     return new TChCrEffTagStr(parent, sprite_id, pos);
 }
 
-TChCrEffTagStr::TChCrEffTagStr(TObject *parent, s32 sprite_id, vec2f *pos) : TObject(parent) {
+TChCrEffTagStr::TChCrEffTagStr(TObject *parent, s32 sprite_id, NJS_POINT2 *pos) : TObject(parent) {
     m_name = name;
     this->sprite_id = sprite_id;
-    copy_vec2(&this->pos, pos);
-    state = 0;
+    this->pos = *pos;
+    state = STATE_FADE_IN;
     fade = 0.0f;
 }
 
@@ -31,7 +31,7 @@ void TChCrEffTagStr::run_task() {
     f32 step0 = 0.13333334f;
     f32 step1 = -0.06666667f;
     switch (state) {
-    case 0:
+    case STATE_FADE_IN:
         current = fade;
         if (!(current >= 1.0f)) {
             grown = current + step0;
@@ -42,7 +42,7 @@ void TChCrEffTagStr::run_task() {
             }
         }
         break;
-    case 1:
+    case STATE_FADE_OUT:
         shrunk = fade + step1;
         fade = shrunk;
         if (shrunk <= 0.0f) {
@@ -54,7 +54,7 @@ void TChCrEffTagStr::run_task() {
 }
 
 void TChCrEffTagStr::render() {
-    vec2f scale;
+    NJS_POINT2 scale;
     f32 fade_value;
     f32 inv_fade;
     set_depth_buffer_settings_1();
@@ -67,5 +67,5 @@ void TChCrEffTagStr::render() {
 }
 
 void TChCrEffTagStr::start_fade_out() {
-    state = 1;
+    state = STATE_FADE_OUT;
 }

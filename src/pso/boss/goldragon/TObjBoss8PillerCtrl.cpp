@@ -5,6 +5,7 @@
 #include "pso/boss/goldragon/TObjBoss8Piller.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/system/task/TObject.h"
+#include "pso/object/base/TObjAction.h"
 
 const char *TObjBoss8PillerCtrl::class_name = "TObjBoss8PillerCtrl";
 

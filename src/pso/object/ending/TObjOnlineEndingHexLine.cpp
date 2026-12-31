@@ -18,6 +18,7 @@
 #include "AngleUnits.h"
 #include "ArrayCount.h"
 #include "pso/system/ControllerInputState.h"
+#include "pso/network/protocol/subcmd_6x_player.h"
 
 NJS_TEXLIST *multiplay_texture_f512_handle;
 
@@ -80,7 +81,7 @@ void TObjOnlineEndingHexMove::run_task() {
     }
     if (timer == 0) {
         pad = &controller_input_state.controllers[0];
-        if (test_previous_buttons_packed(pad, BUTTON_R | BUTTON_L)) {
+        if (test_held_buttons_with_cstick(pad, BUTTON_R | BUTTON_L)) {
             TAdGameStartGC::init_6x92(&pkt);
             pkt.client_id = local_client_id % 4;
             switch (pkt.client_id) {
@@ -107,7 +108,7 @@ void TObjOnlineEndingHexMove::run_task() {
                     min = 3.0f;
                     break;
                 }
-                if (test_previous_buttons_packed(pad, BUTTON_R)) {
+                if (test_held_buttons_with_cstick(pad, BUTTON_R)) {
                     v += step;
                     if (v > max) {
                         v = max;
@@ -122,7 +123,7 @@ void TObjOnlineEndingHexMove::run_task() {
                 break;
             case ENDING_HEX_PARAM_ANGLE:
                 ang = TObjOnlineEndingHexLine::hex_line_params.angle;
-                if (test_previous_buttons_packed(pad, BUTTON_R)) {
+                if (test_held_buttons_with_cstick(pad, BUTTON_R)) {
                     ang += ANGLE_DEGREES(36);
                 } else {
                     ang -= ANGLE_DEGREES(36);
@@ -227,7 +228,7 @@ s32 TObjOnlineEndingHexLine::calc_rotated_hex_point(NJS_POINT2 *out, EndingHexPo
     p.y *= sc;
     p.x += ctr.x;
     p.y += ctr.y;
-    copy_vec2(out, &p);
+    *out = p;
     return 1;
 }
 
@@ -301,7 +302,7 @@ TObjOnlineEndingHexLine::TObjOnlineEndingHexLine(TObject *parent, EndingHexPoint
         }
     }
     for (i = 0; i < ARRAY_COUNT(points); i++) {
-        copy_ending_hex_point(&points[i], &pos);
+        points[i] = pos;
     }
     progress = 1.0f;
 }
@@ -315,33 +316,26 @@ void TObjOnlineEndingHexLine::run_task() {
     }
 }
 
-#pragma push
-#pragma opt_loop_invariants off
-
 void TObjOnlineEndingHexLine::render() {
-    NJS_POINT2 q1;
-    NJS_POINT2 q0;
-    NJS_POINT2 p1;
-    NJS_POINT2 p0;
-    NJS_POINT2COL d;
-    NJS_COLOR cols[32];
     NJS_POINT2 pts[32];
-    NJS_POINT2 *pq1 = &q1;
-    NJS_POINT2 *pp1 = &p1;
+    NJS_COLOR cols[32];
+    NJS_POINT2COL d;
+    NJS_POINT2 head[2];
+    NJS_POINT2 tail[2];
     s32 n = (s32)hex_line_params.count;
     s32 i;
-    s32 last = n - 1;
     for (i = 0; i < n; i++) {
+        s32 last = n - 1;
         if (i == 0) {
-            calc_rotated_hex_point(&q0, &points[0]);
-            calc_rotated_hex_point(pq1, &points[1]);
-            pts[0].x = __fmadds(progress, q0.x - q1.x, q1.x);
-            pts[0].y = __fmadds(progress, q0.y - q1.y, q1.y);
+            calc_rotated_hex_point(&head[0], &points[0]);
+            calc_rotated_hex_point(&head[1], &points[1]);
+            pts[0].x = __fmadds(progress, head[0].x - head[1].x, head[1].x);
+            pts[0].y = __fmadds(progress, head[0].y - head[1].y, head[1].y);
         } else if (i == last) {
-            calc_rotated_hex_point(&p0, &points[last - 1]);
-            calc_rotated_hex_point(pp1, &points[last]);
-            pts[last].x = __fmadds(progress, p0.x - p1.x, p1.x);
-            pts[last].y = __fmadds(progress, p0.y - p1.y, p1.y);
+            calc_rotated_hex_point(&tail[0], &points[last - 1]);
+            calc_rotated_hex_point(&tail[1], &points[last]);
+            pts[last].x = __fmadds(progress, tail[0].x - tail[1].x, tail[1].x);
+            pts[last].y = __fmadds(progress, tail[0].y - tail[1].y, tail[1].y);
         } else {
             calc_rotated_hex_point(&pts[i], &points[i]);
         }
@@ -352,13 +346,6 @@ void TObjOnlineEndingHexLine::render() {
     d.tex = NULL;
     d.num = n;
     draw_color_lines(&d, n, 0x15, -117.0f);
-}
-
-#pragma pop
-
-void copy_ending_hex_point(EndingHexPoint *point, const EndingHexPoint *source) {
-    point->x = source->x;
-    point->y = source->y;
 }
 
 void TObjOnlineEndingHexLine::step_line() {
@@ -378,7 +365,7 @@ void TObjOnlineEndingHexLine::step_line() {
     dy = points[1].y - points[0].y;
     progress = 0.0f;
     for (i = ARRAY_COUNT(points) - 1; i >= 1; i--) {
-        copy_ending_hex_point(&points[i], &points[i - 1]);
+        points[i] = points[i - 1];
     }
     base = ((s16)(points[0].x % 3) + (s16)(points[0].y & 1) * 3) * 3;
     dirs = &online_ending_hex_direction_table[base];

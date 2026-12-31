@@ -25,17 +25,4 @@ public:
 
 LAYOUT_ASSERT(TPlayerSonar_size, sizeof(TPlayerSonar) == 0x28);
 
-// The active character's battle results (CharacterSaveRecord::online_battle): battles won in each place and
-// battles left early. Defined in the same unit as TPlayerSonar.
-void set_active_disconnect_count(u16 count);
-u16 get_active_disconnect_count();
-void set_active_fourth_place_count(u16 count);
-u16 get_active_fourth_place_count();
-void set_active_third_place_count(u16 count);
-u16 get_active_third_place_count();
-void set_active_second_place_count(u16 count);
-u16 get_active_second_place_count();
-void set_active_first_place_count(u16 count);
-u16 get_active_first_place_count();
-
 #endif

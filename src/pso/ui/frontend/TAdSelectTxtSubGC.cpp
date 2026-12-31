@@ -25,7 +25,7 @@ TAdSelectTxtSubGC::TAdSelectTxtSubGC(TObject *parent, TAdSelectTxtEntry *entry) 
     self->m_name = ad_select_txt_sub_gc_class_name;
     self->m_row = entry->value;
     self->m_column = entry->index;
-    copy_vec2(&self->m_origin, entry->position);
+    self->m_origin = entry->position;
     self->m_color = entry->text_id;
     self->m_frame = -1;
     self->m_scale_x = 2.0f;

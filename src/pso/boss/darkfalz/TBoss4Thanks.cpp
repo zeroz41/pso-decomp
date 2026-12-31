@@ -27,11 +27,12 @@
 #include "pso/system/task/TMainTask.h"
 #include "ArrayCount.h"
 #include "pso/system/Difficulty.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 const char *TBoss4Thanks::class_name = "TBoss4Thanks";
 extern "C" {
 // Position of the emitters and of the proximity check (x, y, z).
-__declspec(section ".rodata") Vec boss4_thanks_position = { -9860.0f, 29.0f, -238.9f };
+static const Vec boss4_thanks_position = { -9860.0f, 29.0f, -238.9f };
 // Equipment any_player_has_listed_item() (text_8035C9E8, this TU's code) looks for: {type, group, index}.
 extern const u8 boss4_thanks_listed_item_table[3][3] = { { 0x00, 0x9D, 0x00 },
                                                          { 0x00, 0x9E, 0x00 },
@@ -45,7 +46,7 @@ extern const Boss4ThanksEmitter boss4_thanks_emitter_table[4] = {
 }
 
 s32 any_player_has_listed_item(void) {
-    s32 n = TLobby::get_registered_player_count();
+    s32 n = get_registered_player_count();
     s32 i;
     for (i = 0; i < n; i++) {
         TObjPlayer *pl = TObjPlayer::get_player_data(i);
@@ -196,7 +197,7 @@ int TBoss4Thanks::is_player_nearby() {
     s32 i;
     f32 lim;
     TObjPlayer *p;
-    n = TLobby::get_registered_player_count();
+    n = get_registered_player_count();
     lim = 30.0f;
     for (i = 0; i < n; i++) {
         p = TObjPlayer::get_player_data(i);

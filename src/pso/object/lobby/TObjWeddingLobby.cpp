@@ -18,9 +18,8 @@
 #include <ginja/MatrixReflect.h>
 #include <ginja/ModelDrawContext.h>
 
-__declspec(section ".data")
 const char *bm_obj_lobby_bell_model_names[3] = { "lobby_obj_bell_D8_yane.gj", "lobby_obj_bell_VN_null1.gj", NULL };
-__declspec(section ".data") const char *bm_obj_lobby_bell_motion_names[2] = { "lobby_obj_bell_VN_null1.njm", NULL };
+const char *bm_obj_lobby_bell_motion_names[2] = { "lobby_obj_bell_VN_null1.njm", NULL };
 BmlResourceDescriptor bm_obj_lobby_bell_resource_descriptor = { "bm_obj_lobby_bell.bml", bm_obj_lobby_bell_model_names,
                                                                 bm_obj_lobby_bell_motion_names, 2, 1 };
 const char *obj_wedding_lobby_class_name = "TObjWeddingLobby";

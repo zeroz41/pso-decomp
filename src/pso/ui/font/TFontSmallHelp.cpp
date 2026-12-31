@@ -18,6 +18,7 @@
 #include <ginja/DebugFont.h>
 #include <ginja/MatrixStack.h>
 #include "pso/player/PlayerSlots.h"
+#include "pso/system/scene/OfflineGameScene.h"
 
 const char *font_small_help_class_name = "TFontSmallHelp";
 
