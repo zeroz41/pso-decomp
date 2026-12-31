@@ -1,7 +1,3 @@
-#ifndef __MWERKS__
-// The host's C library declares these its own way.
-#include <stdio.h>
-#else
 #ifndef _STDIO_H_
 #define _STDIO_H_
 
@@ -22,5 +18,4 @@ int sscanf(const char *s, const char *format, ...);
 }
 #endif
 
-#endif
 #endif

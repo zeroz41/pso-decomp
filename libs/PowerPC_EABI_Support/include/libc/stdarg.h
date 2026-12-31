@@ -1,8 +1,6 @@
 #ifndef _STDARG_H_
 #define _STDARG_H_
 
-#ifdef __MWERKS__
-
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -24,16 +22,6 @@ void* __va_arg(va_list v_list, int type);
 
 #ifdef __cplusplus
 }
-#endif
-
-#else
-
-typedef __builtin_va_list va_list;
-
-#define va_start(ap, fmt) __builtin_va_start(ap, fmt)
-#define va_arg(ap, t) __builtin_va_arg(ap, t)
-#define va_end(ap) __builtin_va_end(ap)
-
 #endif
 
 #endif
