@@ -3675,7 +3675,7 @@ KEPT_FORMS: dict[str, dict[str, dict[str, str]]] = {
             "middleware/avetcp/src/NetTcpInput.c": "1135 1168 1206 1293 1353 1372 1397 1485 1575",
             "middleware/avetcp/src/NetUdp.c": "139 176 186 269",
             "middleware/avetcp/src/PppFraming.c": "1020 1147 1194 1196 1220 1222 1249 1256 1272 1274 1298 1300",
-            "middleware/eth/src/eth.c": "513 517 561 585 691",
+            "middleware/eth/src/eth.c": "509 513 557 581 687",
             "middleware/ginja/src/BoxSphereContact.c": "102 104",
             "middleware/ginja/src/ChunkModelDraw.c": "597 603",
             "middleware/modem/src/mdm.c": "260 285 671 854",
