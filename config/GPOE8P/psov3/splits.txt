@@ -2634,7 +2634,10 @@ pso/network/TLobby.cpp:
 	.sdata2     start:0x805DB0A8 end:0x805DB0C0
 
 pso/network/TLobbyHelpers.cpp:
-	.text       start:0x8013A2DC end:0x8013AE18
+	.text       start:0x8013A2DC end:0x8013ACE4
+
+pso/network/TLobbyAccessors.cpp:
+	.text       start:0x8013ACE4 end:0x8013AE18
 
 pso/ui/hud/TMainCursor.cpp:
 	.text       start:0x8013AE18 end:0x8013F290

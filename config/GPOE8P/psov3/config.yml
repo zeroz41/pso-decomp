@@ -1512,7 +1512,7 @@ force_active:
   - global_character_data
   - class_name__22TPlyFollowParticleCtrl
   - __ct__23PlayerHandParticlesBaseFv
-  - copy_guild_card_tag_triplet__FP6gc_tagP6gc_tag
+  - __ct__6gc_tagFRC6gc_tag
   - __ct__14LobbyListEntryFRC14LobbyListEntry
   - class_name__13TPlyOnCreated
   - shared_model_resource__15TPlyPhotonChair
@@ -4894,7 +4894,7 @@ force_active:
   - __as__24CharacterPreviewLoadArgsFRC24CharacterPreviewLoadArgs
   - __as__14QuestVmContextFRC14QuestVmContext
   - __as__15DepthAlphaStateFRC15DepthAlphaState
-  - copy__13ActionPaletteFP13ActionPalette
+  - __ct__13ActionPaletteFRC13ActionPalette
   - copy__14MovieFrameInfoFP14MovieFrameInfo
   - set_battle_param_stats__FlP12player_stats
   - set_battle_param_attack__FlP12AttackParams
@@ -4954,7 +4954,7 @@ force_active:
   - __as__18TargetCursorRecordFRC18TargetCursorRecord
   - __as__19NpcPlayerViewTargetFRC19NpcPlayerViewTarget
   - copy_target__13NpcPlayerViewFP19NpcPlayerViewTargetP19NpcPlayerViewTarget
-  - __as__20UdpSocketEventRecordFRC20UdpSocketEventRecord
+  - __as__11UdpDatagramFRC11UdpDatagram
   - __as__15TBoss6MagMotionFRC15TBoss6MagMotion
   - copy_vec_array__11TBoss6Type2Fv
   - __as__12CameraMatrixFRC12CameraMatrix

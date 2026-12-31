@@ -356,7 +356,7 @@ LAYOUT_ASSERT(TSendClientConfigSize, sizeof(TSendClientConfig) == 0x24);
                                                             handle_C5_player_challenge_data_packet,                    \
                                                             TPlyChallenge *records,                                    \
                                                             s32 count) o(handle_DA_lobby_event_packet, int theme)      \
-                                                            o(handle_AB_quest_stats_response_packet, u16 value) o(     \
+                                                            o(handle_AB_quest_stats_response_packet, s32 value) o(     \
                                                                 handle_D3_execute_trade_packet,                        \
                                                                 TTradeList *trade_list)                                \
                                                                 o(handle_D4_trade_result_packet, s32 state)            \

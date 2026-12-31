@@ -60,6 +60,13 @@ inline void TPlyDispConfig::bswap() {
     m_secondary_palette.bswap();
 }
 
+#ifdef __MWERKS__
+// The copy constructor the compiler would write for TPlyJoinLobby, under its mangled name: it copies each entry with
+// the entry's copy constructor and constructs none first, which a constructor of the class cannot say, and CodeWarrior
+// places its own too early in the file.
+extern "C" void __ct__18TPlyJoinLobbyEntryFRC18TPlyJoinLobbyEntry(TPlyJoinLobbyEntry *dst,
+                                                                  const TPlyJoinLobbyEntry *src);
+
 extern "C" TPlyJoinLobby *__ct__13TPlyJoinLobbyFRC13TPlyJoinLobby(TPlyJoinLobby *dst, const TPlyJoinLobby *src) {
     TPlyJoinLobbyEntry *d = dst->entries;
     const TPlyJoinLobbyEntry *s = src->entries;
@@ -72,18 +79,18 @@ extern "C" TPlyJoinLobby *__ct__13TPlyJoinLobbyFRC13TPlyJoinLobby(TPlyJoinLobby 
     dst->enable_battle_mode = src->enable_battle_mode;
     dst->event = src->event;
     dst->enable_voice_chat = src->enable_voice_chat;
-    dst->unused[0] = src->unused[0];
-    dst->unused[1] = src->unused[1];
-    dst->unused[2] = src->unused[2];
-    dst->unused[3] = src->unused[3];
+    dst->unused1 = src->unused1;
+    dst->unused2 = src->unused2;
+    dst->unused3 = src->unused3;
+    dst->unused4 = src->unused4;
     do {
-        // The entry copy takes a mutable source (TPlyDispConfig::copy_full does).
-        copy_join_lobby_entry(d, (TPlyJoinLobbyEntry *)s);
+        __ct__18TPlyJoinLobbyEntryFRC18TPlyJoinLobbyEntry(d, s);
         d++;
         s++;
-    } while (d < dst->entries + 12);
+    } while (d < dst->entries + ARRAY_COUNT(dst->entries));
     return dst;
 }
+#endif
 
 inline TPlyJoinLobby::~TPlyJoinLobby() {}
 

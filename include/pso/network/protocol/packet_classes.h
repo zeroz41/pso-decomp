@@ -156,6 +156,7 @@ inline TPlyJoinLobbyData::TPlyJoinLobbyData() {}
 class TPlyJoinLobbyEntry {
 public:
     TPlyJoinLobbyEntry();
+    TPlyJoinLobbyEntry(const TPlyJoinLobbyEntry &other);
     ~TPlyJoinLobbyEntry();
     TPlyJoinLobbyEntry &operator=(TPlyJoinLobbyEntry &src);
 
@@ -311,6 +312,12 @@ LAYOUT_ASSERT(TRecvDownloadHeadSize, sizeof(TRecvDownloadHead) == 0x3C);
 // TLobby::on_game_player_add and on_lobby_player_add.
 class TPlyJoinLobby {
 public:
+#ifdef __MWERKS__
+    TPlyJoinLobby(const TPlyJoinLobby &other); // TProtocolLateHelpers.h; elsewhere the compiler writes it
+#endif
+    ~TPlyJoinLobby();
+
+public:
     packet_header header;
     char client_id;
     char leader_id;
@@ -320,12 +327,13 @@ public:
     char enable_battle_mode;
     char event;
     char enable_voice_chat;
-    char unused[4];
+    char unused1;
+    char unused2;
+    char unused3;
+    char unused4;
     TPlyJoinLobbyEntry entries[12];
 
 public:
-    TPlyJoinLobby(const TPlyJoinLobby &other);
-    ~TPlyJoinLobby();
     void bswap();
 };
 

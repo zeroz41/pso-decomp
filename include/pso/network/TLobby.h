@@ -260,7 +260,7 @@ class TPlyCharData;
 
 class TQuestThread;
 // The AB (quest stats response) handler: starts the quest thread at `label`.
-TQuestThread *create_quest_stats_thread(s32 label);
+void create_quest_stats_thread(s32 label);
 
 char *get_lobby_name();
 
@@ -282,22 +282,11 @@ void show_card_list_message(TPlyText<288> &info);
 void show_join_entry_message(s32 id);
 void handle_game_list(int entry_count, GameListEntry *entries, GameListEntry &entry_0);
 
-// A copy of one player record of a 65 or 68 join (TLobby::on_game_player_add, on_lobby_player_add).
-struct LobbyPlayerEntry {
-    u8 tag[8];
-    u32 ip_addr;
-    s32 client_id;
-    char name[16];
-    u8 char_data[1052];
-};
-
 void construct_lobby_players(TPlyJoinLobbyEntry *records, s32 count, int self_id, s32 unused);
 
 char *get_password_input_buffer(void);
 
 extern TPlyChallenge lobby_player_status_records[];
-
-TPlyJoinLobbyEntry *copy_join_lobby_entry(TPlyJoinLobbyEntry *dst, TPlyJoinLobbyEntry *src);
 
 const char *get_connection_message_text(s32 id);
 char *get_access_key_input_buffer(void);
