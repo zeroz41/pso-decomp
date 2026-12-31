@@ -9,9 +9,9 @@
 
 GXRenderModeObj *movie_framebuffer_video_mode = &GXNtsc480Int;
 
-void *movie_current_frame_buffer;
-void *movie_frame_buffer_a;
-void *movie_frame_buffer_b;
+u32 *movie_current_frame_buffer;
+u32 *movie_frame_buffer_a;
+u32 *movie_frame_buffer_b;
 u32 movie_frame_buffer_bytes;
 s32 movie_first_frame_unblank;
 u32 movie_flip_counter;
@@ -25,7 +25,7 @@ void flush_framebuffer(MovieState *movie, MwsfdPly *ply, MovieFrameInfo *frame) 
     DCFlushRangeNoSync(get_capture_texture_pixels(), GXGetTexBufferSize(640, 480, GX_TF_RGBA8, GX_FALSE, 0));
 }
 
-void calc_frame_buffer_size(void *fb_a, void *fb_b) {
+void calc_frame_buffer_size(u32 *fb_a, u32 *fb_b) {
     movie_frame_buffer_a = fb_a;
     movie_frame_buffer_b = fb_b;
     movie_frame_buffer_bytes =
@@ -101,7 +101,7 @@ void pack_movie_frame(MovieFramePlanes *frame) {
     u32 lo;
     u32 c_pad;
 
-    dst = static_cast<u32 *>(movie_current_frame_buffer);
+    dst = movie_current_frame_buffer;
     width = movie_pending_frame_width;
     height = movie_pending_frame_height;
     touch = 32;

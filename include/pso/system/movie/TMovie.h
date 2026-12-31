@@ -125,7 +125,7 @@ void set_ending_movie_active(void);
 void flush_cache();
 void flip_frame_buffer();
 void flush_and_reset();
-void calc_frame_buffer_size(void *fb_a, void *fb_b);
+void calc_frame_buffer_size(u32 *fb_a, u32 *fb_b);
 void set_pending_movie_frame(u32 frame_addr, s32 width, s32 height);
 void flush_framebuffer(MovieState *movie, MwsfdPly *ply, MovieFrameInfo *frame);
 
@@ -140,7 +140,7 @@ struct MovieFramePlanes {
     u32 uv_pitch;
 };
 
-extern void *movie_current_frame_buffer;
+extern u32 *movie_current_frame_buffer;
 extern s32 movie_pending_frame_width;
 extern s32 movie_pending_frame_height;
 

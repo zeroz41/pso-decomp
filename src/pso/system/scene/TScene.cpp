@@ -114,7 +114,7 @@ s32 map_rel_load_size_limit;
 s32 collision_file_size_limit;
 s32 texture_animation_size_limit;
 s32 loaded_floor_rel_file_index;
-void *floor_bin_buffer;
+RoomVisibilityTable *floor_bin_buffer;
 s32 floor_bin_file_size;
 SceneMaterialInfoFile *material_info_buffer;
 s32 scene_file_buffer_size;
@@ -327,14 +327,14 @@ void TScene::load_floor_bin_file(const char *name) {
     size = get_resource_file_size(filename);
     if (get_current_floor_area() == AREA_LOBBY) {
         if (size > 0 && (u32)size <= LOBBY_SMALL_FILE_BUFFER_SIZE) {
-            floor_bin_buffer = alloc(LOBBY_SMALL_FILE_BUFFER_SIZE);
+            floor_bin_buffer = (RoomVisibilityTable *)alloc(LOBBY_SMALL_FILE_BUFFER_SIZE);
             if (floor_bin_buffer != NULL) {
                 read_disc_file(filename, floor_bin_buffer);
                 floor_bin_file_size = 256;
             }
         }
     } else if (size > 0) {
-        floor_bin_buffer = alloc(size);
+        floor_bin_buffer = (RoomVisibilityTable *)alloc(size);
         if (floor_bin_buffer != NULL) {
             read_disc_file(filename, floor_bin_buffer);
             floor_bin_file_size = size;
@@ -1431,7 +1431,7 @@ void TScene::update_room_visibility_from_camera() {
         cull_sections_within_map_radius();
         return;
     }
-    tbl = static_cast<RoomVisibilityTable *>(floor_bin_buffer);
+    tbl = floor_bin_buffer;
     for (i = 0, e = tbl->entries; i < tbl->count; e++, i++) {
         if (e->id == sec) {
             break;
