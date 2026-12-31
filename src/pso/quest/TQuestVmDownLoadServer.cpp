@@ -271,8 +271,8 @@ void TQuestVmDownLoadServer::receive_file_chunk(TRecvDownload &download) {
             }
             download_rng_seed_pair[1] = v;
             download_rng_seed_pair[0] = v;
-            encrypt_download_data((u32 *)quest_download_file_state.data, quest_download_file_state.size);
-            encrypt_download_data((u32 *)quest_download_file_slot.data, quest_download_file_slot.size);
+            encrypt_download_data(quest_download_file_state.data, quest_download_file_state.size);
+            encrypt_download_data(quest_download_file_slot.data, quest_download_file_slot.size);
             create();
         }
         break;
@@ -288,8 +288,8 @@ void TQuestVmDownLoadServer::receive_file_chunk(TRecvDownload &download) {
             }
             download_rng_seed_pair[1] = v;
             download_rng_seed_pair[0] = v;
-            encrypt_download_data((u32 *)quest_download_file_state.data, quest_download_file_state.size);
-            encrypt_download_data((u32 *)quest_download_file_slot.data, quest_download_file_slot.size);
+            encrypt_download_data(quest_download_file_state.data, quest_download_file_state.size);
+            encrypt_download_data(quest_download_file_slot.data, quest_download_file_slot.size);
             create();
         }
         break;
@@ -305,15 +305,16 @@ void TQuestVmDownLoadServer::receive_file_chunk(TRecvDownload &download) {
     }
 }
 
-void TQuestVmDownLoadServer::encrypt_download_data(u32 *data, s32 size) {
+void TQuestVmDownLoadServer::encrypt_download_data(u8 *data, s32 size) {
+    u32 *words = (u32 *)data;
     u32 *body;
     void *src;
     void *dst;
-    body = data + 1;
-    pso_write_be32(&data[0], quest_download_cipher_state.next());
+    body = words + 1;
+    pso_write_be32(&words[0], quest_download_cipher_state.next());
     *body = 0;
     pso_write_be32(body, (u32)calc_download_crc32(data, size));
-    quest_download_cipher_state.set_seed(pso_read_be32(&data[0]));
+    quest_download_cipher_state.set_seed(pso_read_be32(&words[0]));
     quest_download_cipher_state.xor_buffer(body, (size - 4) & ~3);
     quest_download_cipher_state.set_seed(download_rng_seed_pair[0]);
     quest_download_cipher_state.apply_rng_cipher(data, size & ~3);
