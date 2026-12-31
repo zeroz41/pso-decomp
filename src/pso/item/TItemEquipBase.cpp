@@ -133,7 +133,7 @@ void TItemEquipBase::add_equip_stats(s32 apply) {
     TItemData data;
     AttackParams *attack;
     ActorParamBlock *params;
-    s32 item = (saddr)this;
+    TItem *item = this;
     if (owner != NULL) {
         copy_to_item_data(&data);
         data.apply_equip_effects(owner, &attack_bonus, &param_bonus, &stat_bonus, &hp_tp_bonus);
@@ -262,7 +262,7 @@ void TItemEquipBase::subtract_equip_stats(AttackParams *attack, ActorParamBlock 
     }
 }
 
-void TItemEquipBase::deduct_cap_excess(s32 item, s16 *stat, s16 excess) {
+void TItemEquipBase::deduct_cap_excess(TItem *item, s16 *stat, s16 excess) {
     if (excess > 0) {
         *stat -= excess;
     }

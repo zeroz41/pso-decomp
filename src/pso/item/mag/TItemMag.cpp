@@ -552,7 +552,7 @@ void TItemMag::cast_support_technique(s32 technique) {
 s32 TItemMag::feed(TItemData *food) {
     MagStats change;
     Vec pos;
-    s32 *record;
+    ItemToolPmt *record;
     s8 *table;
     s32 i;
 
@@ -567,9 +567,9 @@ s32 TItemMag::feed(TItemData *food) {
     change.pow = 0;
     change.def = 0;
     if (food->data1.data_u8[0] == ITEM_TYPE_TOOL) {
-        record = (s32 *)lookup_item_pmt_record(food->data1.data_u8);
+        record = static_cast<ItemToolPmt *>(lookup_item_pmt_record(food->data1.data_u8));
         if (record != NULL) {
-            table = get_mag_feed_result(feed_table, *record);
+            table = get_mag_feed_result(feed_table, record->id);
             if (table != NULL) {
                 change.def = table[0];
                 change.pow = table[1];

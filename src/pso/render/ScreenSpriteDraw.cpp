@@ -184,7 +184,7 @@ void bswap_u32_in_place(u32 *p) {
 // allocation), stores its type, then applies the POF0 pointer-offset list that follows.
 void *read_ninja_chunk(const u8 *file, u32 *offset, u32 *type, void *destination, u32 *size_out) {
     const u8 *p;
-    void *buf;
+    u8 *buf;
     s32 pos;
     s32 tag;
     u32 size;
@@ -242,9 +242,9 @@ void *read_ninja_chunk(const u8 *file, u32 *offset, u32 *type, void *destination
         goto bad;
     }
     if (destination == NULL) {
-        buf = alloc(size);
+        buf = (u8 *)alloc(size);
     } else {
-        buf = destination;
+        buf = (u8 *)destination;
     }
     if (buf == 0) {
         return 0;
@@ -303,8 +303,8 @@ next:
                 continue;
             }
             pos += off * 4;
-            if (*(uaddr *)((u8 *)buf + pos) != 0) {
-                *(uaddr *)((u8 *)buf + pos) += (uaddr)buf;
+            if (*(uaddr *)(buf + pos) != 0) {
+                *(uaddr *)(buf + pos) += (uaddr)buf;
             }
         }
     }
@@ -354,7 +354,7 @@ void draw_polygon_2d(NJS_POINT2COL *poly, s32 count, u32 flags, f32 depth) {
     u32 tex;
     NJS_POINT2 *pts;
     s32 i;
-    s16 *cols;
+    NJS_COLOR *cols;
     if (!(flags & 2)) {
         tmp.p = v;
         tmp.col = c;
@@ -383,12 +383,12 @@ void draw_polygon_2d(NJS_POINT2COL *poly, s32 count, u32 flags, f32 depth) {
     }
     GXBegin(GX_TRIANGLEFAN, GX_VTXFMT4, count);
     pts = poly->p;
-    cols = reinterpret_cast<s16 *>(poly->col);
-    for (i = 0; i < count; pts++, cols += 2, i++) {
+    cols = poly->col;
+    for (i = 0; i < count; pts++, cols++, i++) {
         gx_write_f32x3(pts->x * depth, pts->y * depth, depth);
-        gx_write_u32(*(u32 *)cols);
+        gx_write_u32(cols->color);
         if (tex) {
-            gx_write_f32x2((f32)cols[0] / 255.0f, (f32)cols[1] / 255.0f);
+            gx_write_f32x2((f32)cols->tex.u / 255.0f, (f32)cols->tex.v / 255.0f);
         }
     }
     draw_2d_stub();
@@ -533,7 +533,7 @@ void draw_shadow_quad(NJS_SPRITE *sprite, s32 frame, s32 flags) {
     f32 ey, ex, cx, cy, z;
     f32 u0, v0, u1, v1;
 
-    set_texture_list(reinterpret_cast<NJS_TEXLIST *>(sprite->tlist));
+    set_texture_list(sprite->tlist);
     set_texture_num(sprite->tanim->texid);
     u0 = 0.01f;
     u1 = 0.99f;

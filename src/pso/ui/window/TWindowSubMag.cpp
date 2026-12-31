@@ -183,7 +183,7 @@ void TWindowSubMag::run_task() {
         }
         list->expand_to_height(188.0f);
         if (card == NULL) {
-            card = (TWindowMenu *)create_action_menu(list->get_cursor_value());
+            card = create_action_menu(list->get_cursor_value());
         }
         card->clear_flag_and_release();
         state = STATE_ACTION_MENU;
@@ -335,7 +335,7 @@ TWindowSubEquipKind *TWindowSubMag::create_list() {
     return equip_kind_window;
 }
 
-void *TWindowSubMag::create_action_menu(s32 id) {
+TWindowMenu *TWindowSubMag::create_action_menu(s32 id) {
     MagStats stats;
     TWindowMenu *window;
     TItemMag *item;

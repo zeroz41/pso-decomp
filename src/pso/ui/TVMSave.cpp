@@ -253,11 +253,10 @@ void TVMSave::wait_card_check() {
 }
 
 void TVMSave::start_character_read() {
-    switch (TAdPlayerLoadGC::get_card_file_info(chr_select_state, pso_character_card_filename.filename, 0)) {
+    switch (TAdPlayerLoadGC::get_card_file_info(chr_select_state, pso_character_card_filename, 0)) {
     case MEMCARD_RESULT_OK:
         if (download_buffer != 0) {
-            switch (start_memcard_read(chr_select_state, pso_character_card_filename.filename, download_buffer,
-                                       flag_count)) {
+            switch (start_memcard_read(chr_select_state, pso_character_card_filename, download_buffer, flag_count)) {
             case MEMCARD_RESULT_OK:
                 state = CHAR_SAVE_LOAD_RESULT;
                 break;
@@ -371,7 +370,7 @@ void TVMSave::wait_character_file_write() {
 }
 
 void TVMSave::check_memcard_space() {
-    switch (TAdPlayerLoadGC::get_card_file_info(chr_select_state, pso_guildcard_card_filename.filename, 0)) {
+    switch (TAdPlayerLoadGC::get_card_file_info(chr_select_state, pso_guildcard_card_filename, 0)) {
     case MEMCARD_RESULT_OK:
         state = CHAR_SAVE_SETUP;
         break;

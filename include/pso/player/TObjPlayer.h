@@ -63,11 +63,12 @@ struct PlayerActionPaletteState {
 LAYOUT_ASSERT(PlayerActionPaletteTagOffset, offsetof(PlayerActionPaletteState, tag) == 4);
 
 // A player's action state (TObjAction::mode): set_action_state enters one and
-// run_action_state_phase dispatches its phases to the state's handler. States 3
-// and 11 have handlers with no known meaning; 0 and 17 have none.
+// run_action_state_phase dispatches its phases to the state's handler. 0 and 17
+// have none.
 enum player_action_state {
     PLAYER_ACTION_IDLE = 1,
     PLAYER_ACTION_WALK = 2,
+    PLAYER_ACTION_WALK_UNUSED = 3, // the walk animation; its phases do nothing
     PLAYER_ACTION_RUN = 4,
     PLAYER_ACTION_ATTACK1 = 5,
     PLAYER_ACTION_ATTACK2 = 6,
@@ -75,6 +76,7 @@ enum player_action_state {
     PLAYER_ACTION_TECHNIQUE = 8,
     PLAYER_ACTION_PHOTON_BLAST = 9,
     PLAYER_ACTION_GUARD = 10,
+    PLAYER_ACTION_SET_ANGLE = 11, // 6x51 set angle; keeps moving with the interact animation
     PLAYER_ACTION_SWITCH_INTERACTION = 12,
     PLAYER_ACTION_HURT = 13,
     PLAYER_ACTION_KNOCKED_DOWN = 14,
@@ -445,7 +447,7 @@ LAYOUT_ASSERT(PlayerIntraMapWarp_size, sizeof(PlayerIntraMapWarp) == 0x14);
 // enter_photon_blast_action turns the player towards.
 struct PhotonBlastAim {
     u16 target_id;
-    u16 pad_2;
+    s16 target_index; // the part of the target, as in PhotonBlastTarget
     Vec position;
 
     PhotonBlastAim();
@@ -657,10 +659,10 @@ struct TObjPlayer : public TObjAction {
     void init_collision_body();
     void create_lockon_cursor();
     void update_lock_on_cursor();
-    void clear_lock_on_cursor(void *data);
+    void clear_lock_on_cursor(PlayerSyncRecord *record);
     void setup_fresh_player_state(TPlyCharData *char_data);
     void init_class_flags(PlayerSyncRecord *record);
-    void load_pending_actions_from_sync_record(u8 *record);
+    void load_pending_actions_from_sync_record(PlayerSyncRecord *record);
     // restores pending_actions (and record_flags_hi) from a save record; apply_pending_action is the inverse
     void load_pending_actions(TPlyCharData *record);
     s32 setup_control_role(s32);
@@ -677,7 +679,7 @@ struct TObjPlayer : public TObjAction {
     void free_loaded_buffers();
     void init_body_parts(disp_data_part2 *visual);
     void init_model_and_idle_pose();
-    void init_model_buffer_and_actions(void *data);
+    void init_model_buffer_and_actions(PlayerSyncRecord *record);
     s32 is_local_or_split_screen();
     int deliver_attack_hits(f32 damage_scale);
     void render_shadows();
@@ -753,9 +755,7 @@ struct TObjPlayer : public TObjAction {
     s32 current_area;
     s32 current_floor;
     s32 control_role;
-    s32 pad_3ec;
-    s32 target_heading;
-    s32 pad_3f4;
+    Angle3 target_rotation; // y is the heading it turns to
     Vec move_target; // (name inferred) run/walk-to target: calc_movement_target and handle_6x40/6x42 set x/z, update_*_movement steer to it
     Vec facing; // (sin, 0, cos) of rotation_y (update_facing_vector)
     Vec ground_normal;
@@ -837,9 +837,6 @@ struct TObjPlayer : public TObjAction {
     // The twelve player slots' characters (create_active_players builds the players from them).
     static PlayerCharDataEntry char_data_array[];
     static void set_shared_count(int count);
-    u16 get_attacker_id();
-    void set_attacker_id(u16 id);
-    s32 is_local_player();
     void apply_velocity();
     void damp_planar_velocity();
     s16 clamp_tp();
@@ -890,7 +887,6 @@ struct TObjPlayer : public TObjAction {
     TItemList *pickup_item(TItem *item);
     s32 can_pickup_item_by_id(TItem *item);
     s32 can_pickup_item(TItemData *data);
-    s32 is_script_controlled();
     // equipped_items[EQUIP_SLOT_MAG], or 0.
     TItem *get_equipped_mag();
     // The items equipped in the armor and shield slots, or 0.
@@ -948,7 +944,7 @@ struct TObjPlayer : public TObjAction {
     short get_knockdown_action();
     short get_hurt_action();
     short get_interact_action();
-    short call_obj_vt26();
+    short get_set_angle_action();
     short get_use_item_action();
     short get_photon_blast_action();
     short get_technique_action();
@@ -1046,8 +1042,8 @@ struct TObjPlayer : public TObjAction {
     void send_6x4B_hurt_reaction();
     void complete_hurt_reaction();
     void request_freeze_if_frozen();
-    void begin_action11();
-    void send_action11_position();
+    void begin_set_angle();
+    void send_set_angle_position();
     int try_apply_status_action();
     s32 try_status_action();
     s32 has_freeze_status();
@@ -1063,7 +1059,7 @@ struct TObjPlayer : public TObjAction {
     void dispatch_technique_cast_state(s16 phase);
     void dispatch_photon_blast_action(s16 phase);
     void run_guard_reaction_phase(s16 phase);
-    void run_action11_phase(s16 phase);
+    void run_set_angle_phase(s16 phase);
     void run_switch_interaction_phase(s16 phase);
     void run_hurt_state_phase(s16 phase);
     void run_fall_reaction_phase(s16 phase);
@@ -1171,7 +1167,7 @@ struct TObjPlayer : public TObjAction {
     const Vec *get_offline_city_arrival_position();
     s32 get_guild_return_yaw();
     s32 get_hospital_yaw();
-    u8 *get_hospital_position();
+    const Vec *get_hospital_position();
     const PlayerAnimTableEntry *get_anim_table_entry(s32 picture);
     const TObjMotionAction *get_table_entry_by_clamped_index();
     s32 get_footstep_floor_index();
@@ -1247,7 +1243,7 @@ struct TObjPlayer : public TObjAction {
     s32 check_technique_castable();
     void sync_current_floor();
     void sync_current_area();
-    static int read_current_floor_area(void *p);
+    static int read_current_floor_area(TObjPlayer *player);
     void set_flag_drop_weapon_on_death();
     void disable_drop_weapon_on_death();
     static void update_photon_chair(TObjPlayer *player);
@@ -1400,10 +1396,10 @@ struct TObjPlayer : public TObjAction {
     void restore_hp_and_tp();
     s32 get_regen_interval(s32 timer);
     void unregister();
-    void init_player_substructs(u8 *data);
+    void init_player_substructs(const TPlyDispConfig *config);
     void init_action_palette_defaults();
     void send_respawn_position();
-    void init_battle(void *data);
+    void init_battle(PlayerSyncRecord *record);
     void reset_area_entry_state();
     void send_6x30_change_player_level();
     void swap_inventory_items(s32 first_id, s32 second_id);
@@ -1456,7 +1452,7 @@ struct TObjPlayer : public TObjAction {
     void check_level_up();
     // The stats shown with `incoming` equipped in place of what its slot holds
     // (1 when filled), and with the item `key` taken off (2 when filled).
-    s32 preview_equip_stats(PlayerRequirementStats *out, u8 *incoming);
+    s32 preview_equip_stats(PlayerRequirementStats *out, TItemData *incoming);
     s32 preview_unequip_stats(PlayerRequirementStats *out, s32 key);
     void send_unequip_held_item();
     void restart_death_pose();
@@ -1497,7 +1493,7 @@ struct TObjPlayer : public TObjAction {
     void remove_status_effect(DirectAttackPayload effect);
     void send_status_effect_remove(DirectAttackPayload effect);
     void dispatch_status_effect_msg(DirectAttackPayload effect);
-    s32 query_state_if_present(void *);
+    s32 query_state_if_present(TPlyInventoryItem *out);
 
     // Placeholder-named members defined in the player units.
     static void request_shadow_pass();
@@ -1554,11 +1550,11 @@ struct TObjPlayer : public TObjAction {
     void fall_reaction_phase2_nop();
     void hurt_phase8_nop();
     void hurt_phase2_nop();
-    void action11_phase6_nop();
-    void update_action11_movement();
+    void set_angle_phase6_nop();
+    void update_set_angle_movement();
     void send_6x51_set_player_angle();
-    void action11_phase8_nop();
-    void action11_phase2_nop();
+    void set_angle_phase8_nop();
+    void set_angle_phase2_nop();
     void switch_interaction_phase6_nop();
     void switch_interaction_phase8_nop();
     void switch_interaction_phase2_nop();
@@ -1623,7 +1619,7 @@ struct TObjPlayer : public TObjAction {
     // Per-part init steps: from a joining player's record and from a saved character.
     void init_session_technique_caps(PlayerSyncRecord *record);
     void init_saved_technique_caps(TPlyCharData *record);
-    void init_session_area_sync(void *record);
+    void init_session_area_sync(PlayerSyncRecord *record);
     s32 build_player_equipment_requirement_stats(PlayerRequirementStats *player_requirement_stats);
     int is_android_player();
     void update_player_action_palette(u8 slot);
@@ -1841,7 +1837,7 @@ inline short TObjPlayer::get_interact_action() {
     return action_provider->get_interact_action();
 }
 
-inline short TObjPlayer::call_obj_vt26() {
+inline short TObjPlayer::get_set_angle_action() {
     return action_provider->get_interact_action();
 }
 

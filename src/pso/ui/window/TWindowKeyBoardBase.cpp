@@ -207,7 +207,7 @@ void TWindowKeyBoardBase::layout_wrapped_glyphs(WindowDrawContext *box, NJS_POIN
             cursor->y += 20.0f;
         }
         if ((s32)ch == ' ') {
-            cursor->x += (f32)(s32)adv;
+            cursor->x += (s32)adv;
         } else {
             if (scaled != 0) {
                 q.x0 = cursor->x;
@@ -250,14 +250,14 @@ void TWindowKeyBoardBase::draw_wrapped_text(WindowDrawContext *context, NJS_POIN
                 cursor->y += 20.0f;
             }
             if ((s32)ch == ' ') {
-                cursor->x += (f32)(s32)adv;
+                cursor->x += (s32)adv;
             } else {
                 q.x0 = cursor->x;
                 q.y0 = cursor->y;
                 set_glyph_quad_extents(adv, &q);
                 context->transform_quad(&q);
                 draw_textured_quad_at_depth(&q.x0, scale);
-                cursor->x += (f32)(s32)adv;
+                cursor->x += (s32)adv;
             }
         }
     }
@@ -290,7 +290,7 @@ void TWindowKeyBoardBase::draw_composition_background(WindowDrawContext *box, NJ
             cursor->y += 20.0f;
         }
         if ((s32)ch == ' ') {
-            cursor->x += (f32)(s32)adv;
+            cursor->x += (s32)adv;
         } else {
             q.x0 = cursor->x;
             q.y0 = cursor->y;
@@ -346,7 +346,7 @@ void TWindowKeyBoardBase::draw_text_glyphs(WindowDrawContext *context, NJS_POINT
                 cursor->y += 20.0f;
             }
             if ((s32)ch == ' ') {
-                cursor->x += (f32)(s32)adv;
+                cursor->x += (s32)adv;
             } else {
                 q.x0 = cursor->x;
                 q.y0 = cursor->y;
@@ -365,7 +365,7 @@ void TWindowKeyBoardBase::draw_text_glyphs(WindowDrawContext *context, NJS_POINT
                 pos[3].x = q.x0;
                 pos[3].y = q.y1;
                 draw_polygon_2d(&d, 4, 6, depth);
-                cursor->x += (f32)(s32)adv;
+                cursor->x += (s32)adv;
             }
         }
     }

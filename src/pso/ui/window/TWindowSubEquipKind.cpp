@@ -32,10 +32,7 @@ extern const s32 status_disp_tab_label_message_ids[4] = {
     TEXT_MENU_TRADE_STATUS_CHANGE,
 };
 
-extern "C" {
-
 static const u8 equip_kind_tab_label_colors[4] = { 1, 2, 2, 1 };
-}
 
 TWindowSubEquipKind::TWindowSubEquipKind(const NJS_POINT2 *position, s32 client)
     : TWindowMenuIconLine(position, 31, client) {
@@ -339,17 +336,16 @@ void disable_pack_item_rows(TWindowMenuIconLine *window, s32 item) {
 }
 
 void TWindowSubEquipKind::mark_unequippable_items() {
-    u8 equip_buf[8];
+    s16 reason;
     s16 i;
-    u8 *item = (u8 *)get_player_by_client_id(client_index);
+    TObjPlayer *player = get_player_by_client_id(client_index);
     TWindowItemIconLine *e;
     TItem *t;
-    if (item != NULL) {
+    if (player != NULL) {
         for (i = 0; i < entry_capacity; i++) {
             e = static_cast<TWindowItemIconLine *>(get_array_entry(i));
             if (e != NULL && e->has_content() && !e->is_grayed_out()) {
-                if ((t = find_item_by_id(e->get_item())) != NULL &&
-                    t->check_equip_requirements((TObjPlayer *)item, (s16 *)equip_buf) == 0) {
+                if ((t = find_item_by_id(e->get_item())) != NULL && t->check_equip_requirements(player, &reason) == 0) {
                     e->flags |= 0x80;
                 }
             }

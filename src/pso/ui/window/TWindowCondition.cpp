@@ -18,7 +18,7 @@
 TWindowConditionLayout window_condition_layout_entries = {
     1,
     1,
-    { LAYOUT_RECORD_SPRITE_PART, { 0.0f, 0.0f }, { 32.0f, 28.0f }, 0.0f, 0.0f, 0.5f, -1, &hud_texlist, 1, 4 },
+    { LAYOUT_RECORD_SPRITE_PART, { 0.0f, 0.0f }, { 32.0f, 28.0f }, 0.0f, 0.0f, 0.5f, 0xFFFFFFFF, &hud_texlist, 1, 4 },
 };
 
 WindowDescriptor window_condition_window_descriptor = {

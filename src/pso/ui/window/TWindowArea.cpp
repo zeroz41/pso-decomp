@@ -37,7 +37,7 @@ TWindowArea *create_window_area() {
     TWindowItemString *title_entry;
     object->hide_window();
     object->update_area_count_text();
-    title_entry = static_cast<TWindowItemString *>(object->get_title_entry());
+    title_entry = object->get_title_entry();
     title_entry->x = __fnmsubs(0.5f, (f32)calc_text_width(title_entry->get_text()), 80.0f);
     return object;
 }
@@ -50,7 +50,7 @@ TWindowArea *create_area_window(const char *text) {
     TWindowItemString *title_entry;
     object->set_entry_display_value(text);
     object->hide_window();
-    title_entry = static_cast<TWindowItemString *>(object->get_title_entry());
+    title_entry = object->get_title_entry();
     title_entry->x = FUSED_SUB_MUL(80.0f, 0.5f, (f32)calc_text_width(text));
     return object;
 }

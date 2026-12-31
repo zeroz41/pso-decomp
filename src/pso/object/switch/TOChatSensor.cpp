@@ -274,8 +274,7 @@ TOChatSensorCapture::TOChatSensorCapture(TObject *parent) : TObject(parent) {
     do {
         lifetime[i] = 0;
         messages[i] = new char[CHAT_SENSOR_MESSAGE_SIZE];
-        // The size of the pointer, not of the buffer: the first four bytes are cleared, which empties the
-        // string.
+        // Clears a pointer's size of bytes only, which is enough to empty the string.
         memset(messages[i], 0, sizeof(messages[i]));
         i += 1;
     } while (i != ARRAY_COUNT(messages));

@@ -875,7 +875,7 @@ s32 TItemDrop::calc_drop_offset(s32 section) {
 
 void TItemDrop::format_drop_table_filename(char *out, const char *prefix) {
     DifficultyLetters names = { { "n", "h", "v", "u" } };
-    char *challenge;
+    const char *challenge;
     s32 section;
     if (drop_table_mode_flags & 1) {
         challenge = "c";

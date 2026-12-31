@@ -195,8 +195,8 @@ TWindowMessage *TAdMultiSaveGC::create_saving_message() {
     return msg;
 }
 
-TWindowSubComCardList *TAdMultiSaveGC::create_save_or_exit_menu() {
-    TWindowSubComCardList *menu = (TWindowSubComCardList *)create_window_menu_default(&save_menu_pos, 2);
+TWindowMenu *TAdMultiSaveGC::create_save_or_exit_menu() {
+    TWindowMenu *menu = create_window_menu_default(&save_menu_pos, 2);
     menu->add_text_entry(get_message_text(TEXT_GAME_MESSAGES_SAVE), 6, 0);
     menu->add_text_entry(get_message_text(TEXT_GAME_MESSAGES_EXIT_WITHOUT_SAVING), 6, 1);
     menu->update_layout_height(289.0f);

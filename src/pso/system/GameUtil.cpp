@@ -74,7 +74,7 @@ static DebugChunkVertices16 debug_chunk_a_vertices = {
 #include "assets/debug_chunk_a_vertices.inc"
 };
 static NJS_CNK_MODEL debug_chunk_a_model = {
-    &debug_chunk_a_vertices, debug_chunk_a_strips, { 0.0f, 0.0f, -0.0f }, 5.385165f
+    &debug_chunk_a_vertices.head, debug_chunk_a_strips, { 0.0f, 0.0f, -0.0f }, 5.385165f
 };
 static NJS_OBJECT debug_chunk_a_object = {
     NJD_EVAL_UNIT_POS | NJD_EVAL_UNIT_ANG | NJD_EVAL_UNIT_SCL | NJD_EVAL_BREAK,
@@ -92,7 +92,7 @@ static DebugChunkVertices58 debug_chunk_b_vertices = {
 #include "assets/debug_chunk_b_vertices.inc"
 };
 static NJS_CNK_MODEL debug_chunk_b_model = {
-    &debug_chunk_b_vertices, debug_chunk_b_strips, { 0.0f, 0.0f, 0.0f }, 7.071068f
+    &debug_chunk_b_vertices.head, debug_chunk_b_strips, { 0.0f, 0.0f, 0.0f }, 7.071068f
 };
 NJS_OBJECT debug_chunk_b_object = {
     NJD_EVAL_UNIT_POS | NJD_EVAL_UNIT_ANG | NJD_EVAL_UNIT_SCL | NJD_EVAL_BREAK,
@@ -800,13 +800,13 @@ s32 take_snapshot(void) {
         }
         *countp = count;
         memset(&card, 0, sizeof(card));
-        strcpy(card.filename, episode_i_and_ii_card_filename.game_name);
+        strcpy(card.filename, episode_i_and_ii_card_filename);
         strcpy(card.title, snapshot_card_title);
         memcpy(card.key, snapshot_card_icon, sizeof(card.key));
         set_card_banner_and_icon(&card, 4);
-        card.pad_4c = 1;
-        card.pad_4e = 1;
-        card.pad_50 = 0;
+        card.icon_count = 1;
+        card.icon_speed = 1;
+        card.visual_data = NULL;
         card.omit_title_space = 0;
         card.data = (u8 *)snap;
         card.size = sizeof(ScreenSnapshot);
@@ -1025,14 +1025,14 @@ s32 ScreenSnapshotCard::start_snapshot_write() {
     // The size of the pointer, not of the image: only the image's first four bytes are cleared.
     memset(snapshot_buffer, 0, sizeof(snapshot_buffer));
     memset(&c, 0, sizeof(c));
-    strcpy(c.filename, episode_i_and_ii_card_filename.game_name);
+    strcpy(c.filename, episode_i_and_ii_card_filename);
     strcpy(c.title, snapshot_card_title);
     memcpy(c.key, snapshot_card_icon, sizeof(c.key));
     set_card_banner_and_icon(&c, 4);
-    c.pad_4c = 1;
+    c.icon_count = 1;
     checksum = &screen_snapshot_image->checksum;
-    c.pad_4e = 1;
-    c.pad_50 = 0;
+    c.icon_speed = 1;
+    c.visual_data = NULL;
     c.omit_title_space = 0;
     *checksum = 0;
     *checksum = calc_crc32_bitwise(screen_snapshot_image, sizeof(ScreenSnapshot));

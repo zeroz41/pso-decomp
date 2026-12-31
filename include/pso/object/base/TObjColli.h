@@ -95,7 +95,7 @@ public:
     static s32 is_valid_and_active(const TObjColli *actor);
     // Empty in this build; the ancient trap and chainsaw call it from their demo and debug-draw updates.
     void collision_update_stub();
-    void *set_collision_body(CollisionBody *body);
+    CollisionBody *set_collision_body(CollisionBody *body);
     void clear_collision_bodies();
     // Clear / set COLLISION_BODY_ENABLED on every body.
     void disable_all_bodies();

@@ -86,7 +86,7 @@ void TItemMagSub::reset() {
     motion = NULL;
 }
 
-inline TItemHeapObject::~TItemHeapObject() {}
+SHARED_INLINE TItemHeapObject::~TItemHeapObject() {}
 
 TItemMagSub::~TItemMagSub() {}
 
@@ -338,7 +338,7 @@ void TItemMagSub::update_node_oscillation(NJS_OBJECT *node) {
     }
 }
 
-void TItemMagSub::apply_node_oscillation(void *node) {
+void TItemMagSub::apply_node_oscillation(NJS_OBJECT *node) {
     s32 i;
     MagNodeOscillationState *state;
 

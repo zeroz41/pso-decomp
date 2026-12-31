@@ -11,6 +11,7 @@ class WindowHeading;
 struct NJS_POINT2;
 struct TWindowSubStatusDisp;
 struct WindowScrollBar;
+class TWindowItemString;
 
 // One menu row's state: its flag bits (0x10 = disabled) and the value it returns when chosen.
 struct TWindowMenuRow {
@@ -22,7 +23,7 @@ struct TWindowMenu : public TWindowAddition {
     static const char *class_name;
     TWindowMenu(u32 rows, s32 client, const NJS_POINT2 *position);
     virtual ~TWindowMenu();
-    void *get_selected_entry();
+    TWindowItemString *get_selected_entry();
     void calc_window_size();
     void update_layout_height(f32 width);
     void calc_layout_height(f32 width);

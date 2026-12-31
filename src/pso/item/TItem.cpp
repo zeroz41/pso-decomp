@@ -489,13 +489,13 @@ s32 TItem::copy_to_item_data(TItemData *data) {
     return 0;
 }
 
-void encode_uploaded_player_inventory(void *) {}
+void encode_uploaded_player_inventory(TPlyCharData *record) {}
 
-void encode_player_record_inventory(void *) {}
+void encode_player_record_inventory(PlayerSyncRecord *record) {}
 
-void decode_remote_player_inventory(void *) {}
+void decode_remote_player_inventory(PlayerSyncRecord *record) {}
 
-void decode_created_player_inventory(void *) {}
+void decode_created_player_inventory(TPlyCharData *record) {}
 
 s32 TItem::insert_sorted_by_id() {
     s32 id = item_id;

@@ -44,7 +44,7 @@ s16 register_loopback_handlers(void)
     driver.multicast_ctl = loopback_update_multicast;
     driver.release_frame = release_loopback_slot;
     driver.forward = forward_loopback_packet;
-    driver.output = (NetLinkOutputFn)send_loopback_frame;
+    driver.output = send_loopback_frame;
 
     r = register_link_handler(&driver, 1);
     if (r < 0) {

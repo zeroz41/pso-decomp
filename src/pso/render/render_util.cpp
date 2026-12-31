@@ -1,6 +1,7 @@
 #include "pso/render/render_util.h"
 #include "pso/render/RenderUtilHelpers.h"
 #include "pso/render/ConstantColorDraw.h"
+#include "pso/math/ScratchVectors.h"
 #include <dolphin/gx.h>
 #include <ginja/AngleLookup.h>
 #include <ginja/MatrixVector.h>
@@ -122,9 +123,11 @@ Vec scratch_vec ATTRIBUTE_ALIGN(32);
 Vec scratch_vec2 ATTRIBUTE_ALIGN(32);
 Vec scratch_vec3 ATTRIBUTE_ALIGN(32);
 Vec scratch_vec4 ATTRIBUTE_ALIGN(32);
-f32 scratch_vec5[16] ATTRIBUTE_ALIGN(32);
-u32 scratch_rotation[16];
-NJS_ARGB player_feedback_light_color;
+Vec scratch_vec5 ATTRIBUTE_ALIGN(32);
+Vec scratch_vec6 ATTRIBUTE_ALIGN(32); // no reference in the game, nor to scratch_rotation2: kinds taken from their row
+ScratchRotation scratch_rotation ATTRIBUTE_ALIGN(32);
+ScratchRotation scratch_rotation2 ATTRIBUTE_ALIGN(32);
+NJS_ARGB player_feedback_light_color ATTRIBUTE_ALIGN(32);
 NJS_ARGB color_draw_saved_color;
 DepthAlphaState depth_buffer_settings;
 DepthAlphaState depth_buffer_config_copy;
@@ -268,7 +271,7 @@ void debug_draw_marker(const Vec *pos, f32 size) {}
 
 void debug_draw_box(const Vec *pos, const s32 *rotation, const Vec *size, const NJS_ARGB *color) {}
 
-extern "C" void debug_draw_uniform_scaled(const Vec *pos, const NJS_ARGB *color, f32 size) {
+void debug_draw_uniform_scaled(const Vec *pos, const NJS_ARGB *color, f32 size) {
     Vec scale;
     scale.x = size;
     scale.y = size;

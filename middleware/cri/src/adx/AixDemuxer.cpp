@@ -12,7 +12,7 @@
 #define READ_BE16(p) (((p)[0] << 8) | (p)[1])
 
 extern "C" {
-char *cri_copyright_string = "(c)CRI";
+const char *cri_copyright_string = "(c)CRI";
 
 AixDemuxer aix_demuxer_pool[4];
 

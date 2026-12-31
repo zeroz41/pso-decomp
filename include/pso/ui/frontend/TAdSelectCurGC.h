@@ -33,7 +33,7 @@ public:
     s32 confirmation_result() const;
     void set_selection_index(s32 index);
     void reset_entries();
-    void append_entry(const void *position);
+    void append_entry(const NJS_POINT2 *position);
     void lock_navigation();
     void set_wait_directions_released();
     void request_navigation_unlock();

@@ -57,11 +57,11 @@ const NJS_POINT2 enter_base_callback_size = { 494.0f, 60.0f };
 
 // create_parts: TAdSelectCurGC rects; SERIAL_ENTRY_FIELD_PROVIDER_PASSWORD starts at the third position and the
 // second size.
-const TAdEnterBaseGC::Position enter_base_cursor_positions[4] = {
+const NJS_POINT2 enter_base_cursor_positions[4] = {
     { 155.0f, 231.0f }, { 155.0f, 251.0f }, { 87.0f, 231.0f }, { 87.0f, 251.0f }
 };
 
-const TAdEnterBaseGC::Position enter_base_cursor_sizes[2] = { { 330.0f, 20.0f }, { 466.0f, 18.0f } };
+const NJS_POINT2 enter_base_cursor_sizes[2] = { { 330.0f, 20.0f }, { 466.0f, 18.0f } };
 
 const s32 serial_keyboard_field_width_table[4] = { 10, 12, 8, 31 };
 
@@ -148,13 +148,10 @@ void TAdEnterBaseGC::create_parts() {
     new TAdBackTxtGC(this);
     if (entry_field == SERIAL_ENTRY_FIELD_PROVIDER_PASSWORD) {
         this->select_cursor =
-            new TAdSelectCurGC(tl_clipout, reinterpret_cast<const NJS_POINT2 *>(&enter_base_cursor_positions[2]),
-                               reinterpret_cast<const NJS_POINT2 *>(&enter_base_cursor_sizes[1]));
+            new TAdSelectCurGC(tl_clipout, &enter_base_cursor_positions[2], &enter_base_cursor_sizes[1]);
         return;
     }
-    this->select_cursor =
-        new TAdSelectCurGC(tl_clipout, reinterpret_cast<const NJS_POINT2 *>(enter_base_cursor_positions),
-                           reinterpret_cast<const NJS_POINT2 *>(enter_base_cursor_sizes));
+    this->select_cursor = new TAdSelectCurGC(tl_clipout, enter_base_cursor_positions, enter_base_cursor_sizes);
 }
 
 void TAdEnterBaseGC::run_task() {}

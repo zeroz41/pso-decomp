@@ -4,6 +4,7 @@
 #include "pso/system/ResourceFile.h"
 #include "pso/ui/MenuText.h"
 #include "types.h"
+#include "ByteOrder.h"
 #include "pso/render/Draw2D.h"
 #include "pso/system/prs.h"
 #include <ginja/GinjaView.h>
@@ -63,7 +64,7 @@ const char *get_player_name_copy_buffer(void) {
     return player_name_copy_buffer;
 }
 
-void copy_name(char *name) {
+void copy_name(const char *name) {
     strncpy(player_name_copy_buffer, name, sizeof(player_name_copy_buffer));
     if (strncmp(name, "..", 16) == 0) {
         clear_player_name_copy_buffer();
@@ -494,8 +495,8 @@ u32 decrypt_quest_data(void *src, s32 size, void *dst, u32 capacity) {
 }
 
 u32 QuestDownloadFile::decrypt(s32 size, void *dst, u32 capacity) {
-    u32 v0 = decompressed_size;
-    s32 v4 = seed;
+    u32 v0 = pso_read_be32(&decompressed_size);
+    s32 v4 = pso_read_be32(&seed);
 
     if (v0 > capacity) {
         return 0;
@@ -508,8 +509,8 @@ u32 QuestDownloadFile::decrypt(s32 size, void *dst, u32 capacity) {
 }
 
 void *QuestDownloadFile::alloc_download_quest(s32 size, s32 *out_size) {
-    s32 v0 = decompressed_size;
-    s32 v4 = seed;
+    s32 v0 = pso_read_be32(&decompressed_size);
+    s32 v4 = pso_read_be32(&seed);
     void *ret;
 
     ret = alloc(v0);
@@ -546,14 +547,14 @@ void *load_encrypted_text_archive(const char *name, s32 *out_size) {
         TGStream st(name, 1);
         buf = (QuestDownloadFile *)alloc(ADXF_DEF_SCT_SIZE);
         st.read_sectors_sync(1, buf);
-        archive_size = buf->decompressed_size;
-        h = buf->seed;
+        archive_size = pso_read_be32(&buf->decompressed_size);
+        h = pso_read_be32(&buf->seed);
         safe_free(buf);
         ret = alloc(archive_size);
         buf = (QuestDownloadFile *)load_disc_file(name);
         SubtractiveRng rng;
         rng.set_seed(h);
-        rng.xor_buffer((u32 *)buf->data, size - 8);
+        rng.xor_buffer(buf->data, size - 8);
         prs_decompress_buffer(buf->data, ret);
         safe_free(buf);
     }

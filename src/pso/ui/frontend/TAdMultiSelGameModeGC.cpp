@@ -94,14 +94,13 @@ TAdMultiSelGameModeGC::TAdMultiSelGameModeGC(TObject *parent, mode_id mode) : TO
     rule_text = new TAdSelectTxtGC(this, (TAdSelectTxtLayout *)&multi_sel_text_layouts[5], multi_sel_rule + 9);
     episode_text = new TAdSelectTxtGC(this, (TAdSelectTxtLayout *)&multi_sel_text_layouts[6], multi_sel_episode + 4);
     {
-        Float2 cur = { { 442.0f, 28.0f } };
-        Float8 pos = { { 144.0f, 146.0f, 114.0f, 198.0f, 84.0f, 250.0f, 54.0f, 302.0f } };
-        cursor = new TAdSelectCurGC(this, reinterpret_cast<const NJS_POINT2 *>(&pos),
-                                    reinterpret_cast<const NJS_POINT2 *>(&cur));
-        cursor->append_entry(&pos.v[0]);
-        cursor->append_entry(&pos.v[2]);
-        cursor->append_entry(&pos.v[4]);
-        cursor->append_entry(&pos.v[6]);
+        NJS_POINT2 cur = { 442.0f, 28.0f };
+        NJS_POINT2 pos[4] = { { 144.0f, 146.0f }, { 114.0f, 198.0f }, { 84.0f, 250.0f }, { 54.0f, 302.0f } };
+        cursor = new TAdSelectCurGC(this, pos, &cur);
+        cursor->append_entry(&pos[0]);
+        cursor->append_entry(&pos[1]);
+        cursor->append_entry(&pos[2]);
+        cursor->append_entry(&pos[3]);
     }
     cursor->set_selection_index(selection);
     guide = new TAdGuideTxtGC(this);

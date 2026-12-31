@@ -44,7 +44,7 @@ TWindowMeseta::TWindowMeseta(const NJS_POINT2 *position, s32 client, const char 
     m_name = class_name;
     this->client = client;
     meseta = this->get_meseta_value();
-    a = (TWindowItemString *)get_array_entry(0);
+    a = static_cast<TWindowItemString *>(get_array_entry(0));
     b = static_cast<TWindowItemNumberAdjust *>(get_array_entry(1));
     a->set_text_entry_string(str, 0);
     b->set_all_values(meseta);

@@ -14,7 +14,7 @@ class TChCrLoadReq;
 // TChCrLoadReq for the character select screens.
 class CharacterPreview {
 public:
-    CharacterPreview(TObject *parent, void *visual, s32 load_slot);
+    CharacterPreview(TObject *parent, const disp_data_part2 *visual, s32 load_slot);
     ~CharacterPreview();
     // Nonzero once no part is still pending (completion_flags all clear).
     int is_unloaded();

@@ -105,7 +105,7 @@ void TEF_LensFlare::render() {
                 sprite->scale_x = 20.0f * s;
                 sprite->scale_y = sprite->scale_x;
                 begin_screen_draw(1);
-                set_texture_list(reinterpret_cast<NJS_TEXLIST *>(particle_definitions[15].texlist));
+                set_texture_list(particle_definitions[15].texlist);
                 set_draw_texture_and_color(particle_definitions[15].texture, -1);
                 f32 x = at.x;
                 f32 y = at.y;
@@ -155,7 +155,7 @@ void TEF_LensFlare::render() {
             sprite->scale_x = 1.0f;
             sprite->scale_y = sprite->scale_x;
             begin_screen_draw(1);
-            set_texture_list(reinterpret_cast<NJS_TEXLIST *>(particle_definitions[9].texlist));
+            set_texture_list(particle_definitions[9].texlist);
             set_draw_texture_and_color(particle_definitions[9].texture, -1);
             f32 x = at.x;
             f32 y = at.y;

@@ -1,3 +1,4 @@
+#include "ByteOrder.h"
 #include <dolphin/dvd.h>
 #include <dolphin/gx/GXStruct.h>
 #include <ginja/GinjaMaterialState.h>
@@ -28,11 +29,11 @@ void set_ginja_draw_flags(s32 flags) {
     ginja_draw_flags = flags;
 }
 
-void bind_texture_name_table(NJS_TEXLIST *list, NJS_TEXNAME *entries, uaddr names, s32 count) {
+void bind_texture_name_table(NJS_TEXLIST *list, NJS_TEXNAME *entries, const char *names, s32 count) {
     int i;
 
     for (i = 0; i < count; ++i) {
-        entries[i].filename = (char *)(names + i * 28);
+        entries[i].filename = (const char *)((uaddr)names + i * 28);
     }
     list->textures = entries;
 }
@@ -255,7 +256,7 @@ void gvm_stream_seek(s32 offset, s32 whence) {
         return;
     }
 }
-void copy_u16_bytes(void *dst, const void *src) {
+void copy_be16(u16 *dst, const void *src) {
     s8 *d = (s8 *)dst;
     const s8 *s = (const s8 *)src;
     s32 hi = s[0];
@@ -265,9 +266,9 @@ void copy_u16_bytes(void *dst, const void *src) {
     d[1] = lo;
 }
 
-void copy_4word_struct(void *dst, void *src) {
+void copy_be32(u32 *dst, const void *src) {
     s8 *d = (s8 *)dst;
-    s8 *s = (s8 *)src;
+    const s8 *s = (const s8 *)src;
     s32 t = s[0];
     d[0] = t;
     t = s[1];
@@ -292,23 +293,24 @@ void replace_gvm_texture_directory(NJS_TEXLIST* list, s32 stride, const GvmTextu
     NJS_TEXNAME* texture;
     s32 index = 0;
     off = 0;
-    flags = header->flags;
+    flags = pso_read_be16(&header->flags);
     names = flags & 1;
     formats = flags & 2;
     dimensions = flags & 4;
     alternateGlobal = flags & 0x400;
     globals = flags & 8;
-    count = header->texture_count;
+    count = pso_read_be_s16(&header->texture_count);
     while (index < count) {
         record = (u8*)gvm_stream_read(stride);
         texture = (NJS_TEXNAME*)((u8*)list->textures + off);
-        copy_u16_bytes(&image, record);
+        copy_be16(&image, record);
         texture->attr = (texture->attr & 0xFFFF0000) | image;
         record += 2;
         if (names) {
+            // A static list's names are string literals, which CodeWarrior keeps in writable memory.
             s32 length = strlen((char*)record);
             if (length > 0) {
-                move_data(texture->filename, record, length);
+                move_data((char*)texture->filename, record, length);
             }
             record += 28;
         }
@@ -316,11 +318,11 @@ void replace_gvm_texture_directory(NJS_TEXLIST* list, s32 stride, const GvmTextu
         if (dimensions) record += 2;
         if (alternateGlobal) {
             if (globals) {
-                copy_4word_struct(&texture->global_index, record);
+                copy_be32(&texture->global_index, record);
                 texture->attr |= 0x01000000;
             }
         } else if (globals) {
-            copy_4word_struct(&texture->global_index, record);
+            copy_be32(&texture->global_index, record);
             texture->attr |= 0x00800000;
         }
         off += sizeof(NJS_TEXNAME);
@@ -390,8 +392,8 @@ s32 load_gvm_texture_archive(void *buf, NJS_TEXLIST *list) {
         texture_error.code = 4;
         return -1;
     }
-    list->nbTexture = header->texture_count;
-    replace_gvm_texture_directory(list, calc_gvm_entry_stride(header->flags), header);
+    list->nbTexture = pso_read_be_s16(&header->texture_count);
+    replace_gvm_texture_directory(list, calc_gvm_entry_stride(pso_read_be16(&header->flags)), header);
     gvm_stream_seek(header->size + 8, 0);
     seek_gvrt_chunk();
     n = list->nbTexture;

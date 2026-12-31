@@ -19,6 +19,7 @@
 #include "pso/system/task/TObject.h"
 
 #include "types.h"
+#include "ByteOrder.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/system/ControllerInput.h"
@@ -169,7 +170,7 @@ void TQuestVmDownLoadServer::begin_file_download(TRecvDownloadHead &download_hea
     if (quest_download_window == NULL) {
         static const NJS_POINT2 window_size = { 444.0f, 84.0f };
         NJS_POINT2 pos = window_size;
-        quest_download_window = (TWindowMessage *)TWindowMessagePage::set_text(get_window_layout_position(47), &pos, 1);
+        quest_download_window = TWindowMessagePage::set_text(get_window_layout_position(47), &pos, 1);
         quest_download_window->append_line(get_message_text(TEXT_GAME_MESSAGES_PLEASE_WAIT), 0x81);
         quest_download_window->complete_reveal();
         quest_total_download_bytes = 0;
@@ -270,8 +271,8 @@ void TQuestVmDownLoadServer::receive_file_chunk(TRecvDownload &download) {
             }
             download_rng_seed_pair[1] = v;
             download_rng_seed_pair[0] = v;
-            encrypt_download_data((u32 *)quest_download_file_state.data, quest_download_file_state.size);
-            encrypt_download_data((u32 *)quest_download_file_slot.data, quest_download_file_slot.size);
+            encrypt_download_data(quest_download_file_state.data, quest_download_file_state.size);
+            encrypt_download_data(quest_download_file_slot.data, quest_download_file_slot.size);
             create();
         }
         break;
@@ -287,8 +288,8 @@ void TQuestVmDownLoadServer::receive_file_chunk(TRecvDownload &download) {
             }
             download_rng_seed_pair[1] = v;
             download_rng_seed_pair[0] = v;
-            encrypt_download_data((u32 *)quest_download_file_state.data, quest_download_file_state.size);
-            encrypt_download_data((u32 *)quest_download_file_slot.data, quest_download_file_slot.size);
+            encrypt_download_data(quest_download_file_state.data, quest_download_file_state.size);
+            encrypt_download_data(quest_download_file_slot.data, quest_download_file_slot.size);
             create();
         }
         break;
@@ -304,15 +305,16 @@ void TQuestVmDownLoadServer::receive_file_chunk(TRecvDownload &download) {
     }
 }
 
-void TQuestVmDownLoadServer::encrypt_download_data(u32 *data, s32 size) {
+void TQuestVmDownLoadServer::encrypt_download_data(u8 *data, s32 size) {
+    u32 *words = (u32 *)data;
     u32 *body;
     void *src;
     void *dst;
-    body = data + 1;
-    data[0] = quest_download_cipher_state.next();
+    body = words + 1;
+    pso_write_be32(&words[0], quest_download_cipher_state.next());
     *body = 0;
-    *body = calc_download_crc32(data, size);
-    quest_download_cipher_state.set_seed(data[0]);
+    pso_write_be32(body, (u32)calc_download_crc32(data, size));
+    quest_download_cipher_state.set_seed(pso_read_be32(&words[0]));
     quest_download_cipher_state.xor_buffer(body, (size - 4) & ~3);
     quest_download_cipher_state.set_seed(download_rng_seed_pair[0]);
     quest_download_cipher_state.apply_rng_cipher(data, size & ~3);
@@ -343,7 +345,7 @@ void TQuestVmDownLoadServer::unshuffle_and_decrypt(u8 *data, s32 size) {
     words = (u32 *)data;
     quest_download_cipher_state.set_seed(download_rng_seed_pair[0]);
     quest_download_cipher_state.apply_rng_cipher(words, size & ~3);
-    quest_download_cipher_state.set_seed(words[0]);
+    quest_download_cipher_state.set_seed(pso_read_be32(&words[0]));
     quest_download_cipher_state.xor_buffer(words + 1, (size - 4) & ~3);
 }
 
@@ -374,7 +376,7 @@ s32 TQuestVmDownLoadServer::verify_checksum(const u8 *data, s32 size) {
     }
     move_data(copy, data, size);
     // The word at +4 is the stored checksum: it must be zero while the CRC runs.
-    stored = copy[1];
+    stored = (s32)pso_read_be32(&copy[1]);
     copy[1] = 0;
     crc = calc_download_crc32(copy, size);
     safe_free(copy);
@@ -798,9 +800,9 @@ void TQuestVmDownLoadServer::build_file_slot_image() {
                 memcpy(req.key, quest_memcard_key, sizeof(req.key));
                 req.banner = memcard_default_banner;
                 req.icon = memcard_default_icon;
-                req.pad_4c = 1;
-                req.pad_4e = 1;
-                req.pad_50 = 0;
+                req.icon_count = 1;
+                req.icon_speed = 1;
+                req.visual_data = NULL;
                 req.omit_title_space = 1;
                 req.data = quest_download_file_slot.data;
                 req.size = quest_download_file_slot.size;
@@ -872,9 +874,9 @@ void TQuestVmDownLoadServer::write_memcard_file() {
                 memcpy(req.key, quest_memcard_key, sizeof(req.key));
                 req.banner = memcard_default_banner;
                 req.icon = memcard_default_icon;
-                req.pad_4c = 1;
-                req.pad_4e = 1;
-                req.pad_50 = 0;
+                req.icon_count = 1;
+                req.icon_speed = 1;
+                req.visual_data = NULL;
                 req.omit_title_space = 1;
                 req.data = quest_download_file_state.data;
                 req.size = quest_download_file_state.size;
@@ -954,9 +956,9 @@ void TQuestVmDownLoadServer::build_file_info_image() {
                     memcpy(req.key, quest_memcard_key, sizeof(req.key));
                     req.banner = memcard_default_banner;
                     req.icon = memcard_default_icon;
-                    req.pad_4c = 1;
-                    req.pad_4e = 1;
-                    req.pad_50 = 0;
+                    req.icon_count = 1;
+                    req.icon_speed = 1;
+                    req.visual_data = NULL;
                     req.omit_title_space = 1;
                     req.data = quest_download_file_info.data;
                     req.size = quest_download_file_info.size;
@@ -1218,8 +1220,7 @@ void TMCFormatSequence::update_open_prompt() {
     if (this->message_window == NULL) {
         static const NJS_POINT2 window_size = { 444.0f, 84.0f };
         NJS_POINT2 t = window_size;
-        this->message_window =
-            (TWindowMessagePage *)TWindowMessagePage::set_text(get_window_layout_position(47), &t, 1);
+        this->message_window = TWindowMessagePage::set_text(get_window_layout_position(47), &t, 1);
         show_message(get_localized_text_entry(this->message_group, this->message_id), 0);
     }
     if (this->confirm_menu == NULL) {

@@ -637,12 +637,13 @@ s32 check_equip_requirements(TObjAction *chara, TItemData *item, s32 *out) {
         }
         return 0;
     }
-    if (chara->is_local_npc() || (player = static_cast<TObjPlayer *>(chara))->is_script_controlled()) {
+    if (chara->is_local_npc() || chara->is_script_controlled()) {
         if (out != 0) {
             *out = 0;
         }
         return 1;
     }
+    player = static_cast<TObjPlayer *>(chara);
     if (is_quest_active()) {
         k = 0;
         switch (item->data1.data_u8[0]) {

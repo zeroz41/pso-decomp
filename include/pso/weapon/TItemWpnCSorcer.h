@@ -30,8 +30,7 @@ public:
 
 // Eight x/y/z scales, indexed by scale_step.
 struct CaneScaleTable {
-    Vec value;
-    Vec remaining[7];
+    Vec steps[8];
 };
 
 #endif

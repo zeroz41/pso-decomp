@@ -141,8 +141,8 @@ void TShopItemListWindow::build_item_list() {
     }
     r = shop_items;
     for (j = 0; j < item_count; j++, r++) {
-        if ((s32)r->data2.data_u32 != -1) {
-            r->data2.data_u32 = calc_price_of(r);
+        if (r->data2.price != -1) {
+            r->data2.price = calc_price_of(r);
         }
     }
     if (item_list == NULL) {
@@ -174,8 +174,8 @@ void TShopItemListWindow::build_item_list() {
     }
     if (cost_window == NULL) {
         cost_window = create_cost_window(player->get_entity_id());
-        if ((c = cost_window) != NULL && (s32)shop_items[0].data2.data_u32 > 0) {
-            c->set_cost((s32)shop_items[0].data2.data_u32);
+        if ((c = cost_window) != NULL && shop_items[0].data2.price > 0) {
+            c->set_cost(shop_items[0].data2.price);
         }
     }
 }
@@ -188,7 +188,7 @@ shop_tool_purchase_check_id TShopItemListWindow::check_purchase_eligibility() {
     }
     sel = item_list->get_cursor_value();
     meseta = player->get_actor_meseta();
-    if ((s32)shop_items[sel].data2.data_u32 > meseta) {
+    if (shop_items[sel].data2.price > meseta) {
         return SHOP_TOOL_PURCHASE_NOT_ENOUGH_MESETA;
     }
     if (player->can_inventory_accept_item(&shop_items[sel]) == 0) {
@@ -230,8 +230,6 @@ void TShopItemListWindow::handle_tool_list_select() {
             display_shop_message(SHOP_TEXT_INVENTORY_FULL, 1);
             set_state(SHOP_ITEM_LIST_INVENTORY_FULL);
             break;
-        case 2:
-            break;
         case SHOP_TOOL_PURCHASE_OK:
             set_state(SHOP_ITEM_LIST_PREPARE_PURCHASE);
             break;
@@ -263,7 +261,7 @@ void TShopItemListWindow::prepare_tool_purchase() {
     if (item_list != NULL) {
         sel = item_list->get_cursor_value();
         room = player->can_inventory_accept_item(&shop_items[sel]);
-        count = player->get_actor_meseta() / (s32)shop_items[sel].data2.data_u32;
+        count = player->get_actor_meseta() / shop_items[sel].data2.price;
         if (count > room) {
             count = room;
         }

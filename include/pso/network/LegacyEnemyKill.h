@@ -17,6 +17,6 @@ void handle_6x09_legacy_kill_enemy(game_subcommand *subcommand);
 void release_legacy_enemy_kill_flags();
 void clear_legacy_enemy_kill_flags();
 
-void bswap_client_id_header(G_ClientIDHeader *header);
+void bswap_client_id_header(game_subcommand *header);
 
 #endif

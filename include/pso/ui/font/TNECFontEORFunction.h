@@ -36,7 +36,7 @@ extern TObject *menu_font_object;
 void load_menu_font();
 void free_menu_font();
 
-extern s16 *menu_font_palette;
+extern u16 *menu_font_palette;
 // Steps over the "\tJ", "\tE" and "\tC<n>" control codes at the head of p, recording the text mode and colour
 // they set, and returns the first character after them. Like strchr, it returns a plain char * into the text.
 char *parse_text_control_codes(const char *p, s32 *shift_jis, s32 *color);

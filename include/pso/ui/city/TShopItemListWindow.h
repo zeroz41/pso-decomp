@@ -13,8 +13,8 @@ struct TWindowHelpItem;
 struct TWindowQuantity;
 struct TWindowCost;
 
-// What check_purchase_eligibility returns in the tool buy list. Nothing returns 2 (the list's switch has an empty
-// case for it); the weapon and armor lists have their own shop_purchase_check_id.
+// What check_purchase_eligibility returns in the tool buy list. Nothing returns 2; the
+// weapon and armor lists have their own shop_purchase_check_id.
 enum shop_tool_purchase_check_id {
     SHOP_TOOL_PURCHASE_NOT_ENOUGH_MESETA = 0,
     SHOP_TOOL_PURCHASE_INVENTORY_FULL = 1,

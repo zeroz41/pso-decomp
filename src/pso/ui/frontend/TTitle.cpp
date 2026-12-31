@@ -42,13 +42,13 @@ extern int lobby_game_mode_state;
 struct TCameraCtrl;
 
 NJS_TEXNAME title_texture_entries[21] = {
-    { (char *)"f256_ad", 0, 0 },           { (char *)"f256_psotitle", 0, 0 },     { (char *)"f256_psotitle02", 0, 0 },
-    { (char *)"f256_titlealpha01", 0, 0 }, { (char *)"f256_titlealpha02", 0, 0 }, { (char *)"f256_titlealpha03", 0, 0 },
-    { (char *)"f256_titlealpha04", 0, 0 }, { (char *)"f256_titlealpha05", 0, 0 }, { (char *)"f256_titlealpha06", 0, 0 },
-    { (char *)"f256_titlealpha07", 0, 0 }, { (char *)"f256_titlealpha08", 0, 0 }, { (char *)"f512_mahoujin", 0, 0 },
-    { (char *)"f512_mahoujin_b", 0, 0 },   { (char *)"s256_1st_title01", 0, 0 },  { (char *)"s256_1st_title02", 0, 0 },
-    { (char *)"s256_1st_title03", 0, 0 },  { (char *)"s256_1st_title04", 0, 0 },  { (char *)"s256_1st_title05", 0, 0 },
-    { (char *)"s256_1st_title06", 0, 0 },  { (char *)"s256_1st_title07", 0, 0 },  { (char *)"s256_1st_title08", 0, 0 },
+    { "f256_ad", 0, 0 },           { "f256_psotitle", 0, 0 },     { "f256_psotitle02", 0, 0 },
+    { "f256_titlealpha01", 0, 0 }, { "f256_titlealpha02", 0, 0 }, { "f256_titlealpha03", 0, 0 },
+    { "f256_titlealpha04", 0, 0 }, { "f256_titlealpha05", 0, 0 }, { "f256_titlealpha06", 0, 0 },
+    { "f256_titlealpha07", 0, 0 }, { "f256_titlealpha08", 0, 0 }, { "f512_mahoujin", 0, 0 },
+    { "f512_mahoujin_b", 0, 0 },   { "s256_1st_title01", 0, 0 },  { "s256_1st_title02", 0, 0 },
+    { "s256_1st_title03", 0, 0 },  { "s256_1st_title04", 0, 0 },  { "s256_1st_title05", 0, 0 },
+    { "s256_1st_title06", 0, 0 },  { "s256_1st_title07", 0, 0 },  { "s256_1st_title08", 0, 0 },
 };
 
 NJS_TEXLIST title_texture_list = { title_texture_entries, 21 };

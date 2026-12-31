@@ -16,9 +16,7 @@ public:
     // Draws the loaded projectile (second_model) while reload_timer is 0.
     virtual void transform_model_node();
     TItemWpnFast(TObject *parent, TItemData *item);
-    f32 pad_1f8;
-    f32 pad_1fc;
-    f32 pad_200;
+    Vec projectile_scale; // the scale transform_model_node writes out again when it draws the projectile
     u8 pad_204[0x234 - 0x204];
     s32 reload_timer; // 60 after a shot, counted down by update_weapon
     f32 pad_238;

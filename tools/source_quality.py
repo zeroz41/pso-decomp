@@ -163,6 +163,12 @@ CATALOG: tuple[Pattern, ...] = (
     _p("pad_access", "Padding fields read or written", "p->pad_3E = 0", _NEVER, "layout"),
     _p("offsetof_access", "offsetof as an address", "bytes[offsetof(TWidget, pos)], p + offsetof(TWidget, pos)",
        r"(?:[\w)\]]\s*\+\s*\(?\s*|\[\s*)offsetof\s*\([^()\n]*\)", "layout", needle=r"offsetof"),
+    _p("value_offset", "Byte offsets from a call or expression", "(s8 *)get_entry(1) + 0x20, (u8 *)(a->b()) + n",
+       _NEVER, "layout",
+       fix="give the function or field the type it holds, get_entry() returning TWidgetItem *, and read the member"),
+    _p("scalar_deref", "Objects read through a scalar pointer", "*(u16 *)entry with TWidgetItem *entry", _NEVER, "layout",
+       fix="read the member at the start of the object, entry->flags: with a vtable the first bytes are the vtable "
+           "pointer on other compilers"),
     _p("scalar_view", "Objects indexed as scalars", "((s16 *)this)[9], ((u32 *)widget)[i]", _NEVER, "layout"),
     _p("byte_view", "Values read a byte at a time", "((u8 *)&value)[3]", _NEVER, "layout",
        fix="read the field the bytes belong to, or shift and mask the value; " + _FIX_TYPE),
@@ -187,6 +193,10 @@ CATALOG: tuple[Pattern, ...] = (
        needle=r"ByteBlock"),
     _p("overlay_type", "Structs only reached by casts", "struct PhaseView { u8 pad[0x28]; s32 phase; };", _NEVER,
        "layout"),
+    _p("endian_union", "Word/byte-struct unions without PSO_LITTLE_ENDIAN",
+       "union Color { u32 value; struct { u8 a, r, g, b; } channels; };", _NEVER, "layout", needle=r"union",
+       fix="order the four byte fields by #if PSO_LITTLE_ENDIAN from ByteOrder.h so each named byte is the same "
+           "lane of the 32-bit word on both big-endian and little-endian CPUs"),
     _p("duplicate_type", "Record types copied under another name", "(RadarDot *)&radar_marker_buffer (RadarMarker's "
        "fields)", _NEVER, "layout",
        fix="keep the type the owner header declares, convert every use of the copy and drop the cast; run "
@@ -282,6 +292,10 @@ CATALOG: tuple[Pattern, ...] = (
        fix="convert the value as it is declared, `(f32)adv`; on assignment to an int drop the outer cast "
            "(`(s32)(u16)x` -> `(u16)x`); a signed step before a float or a signed compare is real on CW, so write "
            "the wrap as `x & 0xFFFF`, or fix the declaration (a parameter declared s32 that is an s16)"),
+    _p("rvalue_addr", "Addresses of temporaries outside #ifdef __MWERKS__",
+       "VecCopy(&dst, &static_cast<const Vec &>(get_pos()))", _NEVER, "types", needle=r"&",
+       fix="assign the returned value to a named local and take its address; where MWCC's bytes require the "
+           "temporary, guard it with #ifdef __MWERKS__ and use a named local in the #else arm"),
     # decompiler output
     _p("dummy_local", "Local arrays nothing uses", "u8 pad[0x10];", _NEVER, "decompiler",
        fix="find the real local the space belongs to (a struct passed by address, a buffer of the right type) or "
@@ -2059,6 +2073,78 @@ def scalar_views(blanked: "_Blanked") -> list[tuple[int, str]]:
                                       and not _SCALAR_NAME.match(c.declared)))]
 
 
+def scalar_derefs(blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, cast) of each class or struct object read through a scalar pointer to it: `*(u16 *)entry` where entry
+    is a TWidgetItem *. CodeWarrior keeps the first field at 0 and the vtable pointer after the fields; the Itanium
+    ABI keeps the vtable pointer at 0."""
+    code = blanked()
+    return [(blanked.line(c.offset), "*" + c.text) for c in typed_casts(blanked)
+            if c.depth == 1 and _SCALAR_NAME.match(c.cast) and not c.member and not c.address and not c.array
+            and _DEREF_BEFORE.search(code, max(0, c.offset - 8), c.offset)
+            and (c.name == "this" or (c.declared_depth == 1 and c.declared and c.declared != "void"
+                                      and not _SCALAR_NAME.match(c.declared)))]
+
+
+# a dereference, not a product: * after an operator, an opening bracket, a separator or a cast's own parenthesis
+_DEREF_BEFORE = re.compile(r"(?:^|[=(,;{}!&|?:<>+\-]|\breturn)\s*\*\s*$")
+_BYTE_CAST_HEAD = re.compile(r"\(\s*(?:const\s+)?" + _BYTE_TYPE + r"\s*\*\s*\)\s*")
+_CHAIN_NAME = re.compile(r"(?:&\s*)?[A-Za-z_][\w:]*")
+_CHAIN_LINK = re.compile(r"\s*(?:->|\.(?!\.))\s*[A-Za-z_]\w*")
+_PLUS = re.compile(r"\s*\+(?![+=])\s*")
+
+
+def _postfix_end(code: str, at: int) -> tuple[int, bool] | None:
+    """(end, whether it holds a call or a cast) of the postfix expression at `at`: `(x)`, `a->b(1)[2].c`."""
+    calls, end = False, at
+    if code[at:at + 1] == "(":
+        close = _parenthesis(code, at)
+        if close is None:
+            return None
+        calls, end = "(" in code[at + 1:close], close + 1
+    else:
+        name = _CHAIN_NAME.match(code, at)
+        if not name:
+            return None
+        end = name.end()
+    while True:
+        link = _CHAIN_LINK.match(code, end)
+        if link:
+            end = link.end()
+        elif code[end:end + 1] == "(":
+            close = _parenthesis(code, end)
+            if close is None:
+                return None
+            calls, end = True, close + 1
+        elif code[end:end + 1] == "[":
+            close = code.find("]", end)
+            if close < 0:
+                return None
+            end = close + 1
+        else:
+            return end, calls
+
+
+def value_offsets(blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, text) of each byte offset added to a call's result or a cast expression, which raw_offset's pattern of
+    plain names does not see: `(s8 *)get_array_entry(1) + 0x20`, `(s8 *)((u8 *)table + row) + 0`."""
+    code, out = blanked(), []
+    for match in _BYTE_CAST_HEAD.finditer(code):
+        before = code[:match.start()].rstrip()[-1:]
+        if before == ")" or before.isalnum() or before == "_":
+            continue   # a parameter list's (u8 *) or a cast of a cast (cast_chain's)
+        found = _postfix_end(code, match.end())
+        if found is None:
+            continue
+        end, calls = found
+        plus_at = end
+        # ((s8 *)f()) + 4: the sum outside the parentheses around the cast
+        if code[:match.start()].rstrip().endswith("(") and code[end:].lstrip().startswith(")"):
+            plus_at = code.index(")", end) + 1
+        if calls and _PLUS.match(code, plus_at):
+            out.append((blanked.line(match.start()), _normal(code[match.start():end])[:80] + " + ..."))
+    return out
+
+
 # --- address integers, byte counts, byte views, names -----------------------------------------------------------
 
 _ADDRESS_INT = re.compile(r"\b[su]addr\b")
@@ -2620,6 +2706,63 @@ def _drops_const(blanked: "_Blanked", at: int) -> bool:
 
 
 _MACRO = re.compile(r"(?m)^[ \t]*#[ \t]*define[ \t]+(\w+)\(([^)\n]*)\)((?:[^\n]*\\\n)*[^\n]*)")
+
+
+_RVALUE_ADDR = re.compile(
+    r"&\s*(?:static_cast\s*<\s*const\s+[^>]+\&\s*>\s*\(|\(\s*const\s+[^)]+\&\s*\))"
+    r"|(?<=[\(,=?:])\s*&\s*[A-Za-z_]\w*\s*\([^()]*\)(?!\s*(?:->|\.|\[))"
+)
+
+
+def rvalue_addrs(blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, text) of each address taken of a cast-to-const-reference or direct function-call temporary outside
+    `#ifdef __MWERKS__`: CodeWarrior accepts them with a warning, while standard C++ compilers reject them."""
+    code, conds, out = blanked(), _conditions(blanked.kept()), []
+    for match in _RVALUE_ADDR.finditer(code):
+        where = blanked.line(match.start())
+        if ("__MWERKS__", True) not in conds[where - 1]:
+            out.append((where, _normal(match[0])))
+    return out
+
+
+_UNION_HEAD = re.compile(r"\bunion\b(?:\s+[A-Za-z_]\w*)?\s*\{")
+_WORD_MEMBER = re.compile(r"\b(?:u32|s32|uint32_t|int32_t)\s+[A-Za-z_]\w*\s*;")
+_BYTE_STRUCT = re.compile(r"\bstruct\b(?:\s+[A-Za-z_]\w*)?\s*\{")
+_BYTE_FIELD = re.compile(r"^(?:u8|s8|unsigned\s+char|signed\s+char|uint8_t|int8_t)\s+"
+                         r"([A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)$")
+
+
+def endian_unions(blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, text) of each union overlaying a 32-bit integer with a 4-byte struct whose fields are not ordered by
+    `PSO_LITTLE_ENDIAN`: the named bytes read the wrong lanes on a little-endian CPU."""
+    code, kept, out = blanked(), blanked.kept(), []
+    for match in _UNION_HEAD.finditer(code):
+        brace = match.end() - 1
+        close = _matching(code, brace)
+        if close <= brace:
+            continue
+        union_body = code[brace + 1:close]
+        if not _WORD_MEMBER.search(union_body):
+            continue
+        for sm in _BYTE_STRUCT.finditer(code, brace + 1, close):
+            sbrace = sm.end() - 1
+            sclose = _matching(code, sbrace)
+            if sclose <= sbrace or sclose >= close:
+                continue
+            if "PSO_LITTLE_ENDIAN" in kept[sbrace + 1:sclose]:
+                continue
+            stmts = [s.strip() for s in code[sbrace + 1:sclose].split(";") if s.strip()]
+            names, all_bytes = [], True
+            for st in stmts:
+                fm = _BYTE_FIELD.match(st)
+                if not fm:
+                    all_bytes = False
+                    break
+                names += [n.strip() for n in fm[1].split(",")]
+            if all_bytes and len(names) == 4:
+                out.append((blanked.line(match.start()), _normal(match[0].rstrip("{"))))
+                break
+    return out
 
 
 def cast_macros(blanked: "_Blanked") -> list[tuple[int, str]]:
@@ -3404,33 +3547,33 @@ def two_step_builds(blanked: "_Blanked") -> list[tuple[int, str]]:
 KEPT_FORMS: dict[str, dict[str, dict[str, str]]] = {
     "ternary_bool": {
         "the plain test compiles to other bytes: CW branches over li 1/li 0 for the ?:, and a returned test goes through bool (clrlwi)": {
-            "middleware/avetcp/src/NetDhcp.c": "1016",
+            "middleware/avetcp/src/NetDhcp.c": "1017",
             "middleware/avetcp/src/PppVj.c": "108",
             "middleware/ginja/src/MotionContext.c": "289 300 314 339",
             "middleware/musyx/src/runtime/hw_aramdma.c": "44",
             "middleware/musyx/src/runtime/hw_dspctrl.c": "617 624",
             "middleware/musyx/src/runtime/synthmacros.c": "1239 1240 1783 1826",
             "src/pso/boss/darkfalz/TBoss4DarkFalz.cpp": "867 869",
-            "src/pso/boss/dragon/TBoss1Dragon.cpp": "5259",
+            "src/pso/boss/dragon/TBoss1Dragon.cpp": "5256",
             "src/pso/boss/galgryphon/TBoss5Gryphon.cpp": "2632",
             "src/pso/boss/goldragon/TBoss8DragonLeaderPart.cpp": "174",
             "src/pso/boss/olgaflow/TBoss6CrushRock.cpp": "122",
-            "src/pso/boss/olgaflow/TBoss6PlotFalz.cpp": "1051",
+            "src/pso/boss/olgaflow/TBoss6PlotFalz.cpp": "1050",
             "src/pso/boss/olgaflow/TBoss6Type1.cpp": "1574 1594",
             "src/pso/boss/olgaflow/TBoss6Type2.cpp": "1109 1869 1894",
             "src/pso/boss/volopt/TBoss3VoloptMonitor.cpp": "166",
             "src/pso/camera/TCameraCtrl.cpp": "1297",
             "src/pso/camera/TCamZelda.cpp": "565",
-            "src/pso/enemy/dubchik/TObjEneDubchik.cpp": "185",
-            "src/pso/enemy/gibon/TObjEneBm5GibonU.cpp": "323",
-            "src/pso/enemy/lappy/TObjEneLappy.cpp": "336",
+            "src/pso/enemy/dubchik/TObjEneDubchik.cpp": "184",
+            "src/pso/enemy/gibon/TObjEneBm5GibonU.cpp": "322",
+            "src/pso/enemy/lappy/TObjEneLappy.cpp": "335",
             "src/pso/enemy/morfos/TObjEneMorfos.cpp": "468",
             "src/pso/enemy/sorcerer/TObjEneRe4Bit.cpp": "128",
             "src/pso/enemy/wolf/TObjEneBm5Wolf.cpp": "263",
             "src/pso/item/TItemData.cpp": "91 481",
-            "src/pso/item/item_create.cpp": "1048",
+            "src/pso/item/item_create.cpp": "1049",
             "src/pso/item/shop/ShopWeaponStock.cpp": "444",
-            "src/pso/network/TLobby.cpp": "1588 2558",
+            "src/pso/network/TLobby.cpp": "1587 2550",
             "src/pso/network/TLobbyAutoReply.cpp": "26",
             "src/pso/network/TradeItemList.cpp": "127 773",
             "src/pso/network/protocol/subcommand_validation.cpp": "41 45 49 56 72 76 80 84 110 146 150 157 185 189 193 221 225 242 246 298 302 327 331 335 363 379 395 469 473 511 518 538 558 586 590 594 598 602 617 627 634 638 664 668 672 676 680",
@@ -3440,11 +3583,11 @@ KEPT_FORMS: dict[str, dict[str, dict[str, str]]] = {
             "src/pso/object/TObjWaitEntryHairMoveSim.cpp": "505",
             "src/pso/object/cave/TORainbowCave01.cpp": "61",
             "src/pso/object/door/TODoorCave01.cpp": "131",
-            "src/pso/object/warp/TObjWarpBoss.cpp": "735",
-            "src/pso/player/PhotonBlastResults.cpp": "415 416",
+            "src/pso/object/warp/TObjWarpBoss.cpp": "733",
+            "src/pso/player/PhotonBlastResults.cpp": "416 417",
             "src/pso/player/PlayerTrapCounts.cpp": "140",
-            "src/pso/player/TObjPlayer.cpp": "1229 1616 2142 4073 4513 4546 6234 6244",
-            "src/pso/player/TObjPlayerActions.cpp": "350 368",
+            "src/pso/player/TObjPlayer.cpp": "1228 1615 2141 4071 4511 4544 6232 6240",
+            "src/pso/player/TObjPlayerActions.cpp": "349 367 1954",
             "src/pso/player/TObjPlayerTechniqueLevels.cpp": "108",
             "src/pso/player/TPlayerBattleCtrl.cpp": "279 905",
             "src/pso/player/TPlayerBattleCtrl4P.cpp": "257 851",
@@ -3453,34 +3596,34 @@ KEPT_FORMS: dict[str, dict[str, dict[str, str]]] = {
             "src/pso/quest/TQuestListVM.cpp": "771",
             "src/pso/quest/challenge/TChallenge4P.cpp": "92",
             "src/pso/render/AltModel.cpp": "23",
-            "src/pso/system/MallocLoadFilePrc.cpp": "126 678",
+            "src/pso/system/MallocLoadFilePrc.cpp": "127 679",
             "src/pso/system/save/TSaveChCr.cpp": "136",
             "src/pso/ui/charcreate/TChCrLoadReq.cpp": "320",
             "src/pso/ui/chat/SymbolChatPreset.cpp": "217",
             "src/pso/ui/chat/TWindowChat.cpp": "476",
-            "src/pso/ui/chat/TWindowSubSymbolChat.cpp": "990",
+            "src/pso/ui/chat/TWindowSubSymbolChat.cpp": "988",
             "src/pso/ui/city/THunterGuildWarning.cpp": "106",
             "src/pso/ui/city/TShopWindowBase.cpp": "47",
-            "src/pso/ui/font/TNECFontEORFunction.cpp": "383",
+            "src/pso/ui/font/TNECFontEORFunction.cpp": "385",
             "src/pso/ui/frontend/TAdChrSelASlotGC.cpp": "838",
             "src/pso/ui/frontend/TAdChrSelBSlotGC.cpp": "887",
-            "src/pso/ui/frontend/TAdEnterBaseGC.cpp": "255",
-            "src/pso/ui/frontend/TAdMultiSelGameModeGC.cpp": "296 301",
-            "src/pso/ui/frontend/TAdPlyChrSelPlateGC.cpp": "108",
-            "src/pso/ui/frontend/TAdSinglePlyChrSelectGC_CardSequence.cpp": "2753",
+            "src/pso/ui/frontend/TAdEnterBaseGC.cpp": "252",
+            "src/pso/ui/frontend/TAdMultiSelGameModeGC.cpp": "295 300",
+            "src/pso/ui/frontend/TAdPlyChrSelPlateGC.cpp": "107",
+            "src/pso/ui/frontend/TAdSinglePlyChrSelectGC_CardSequence.cpp": "2747",
             "src/pso/ui/hud/TRaderMapCore.cpp": "506",
             "src/pso/ui/keyboard/KeyboardKeyState.cpp": "185 217 225 240",
             "src/pso/network/TPacket.cpp": "140",
             "src/pso/ui/window/KeyboardTextBuffer.cpp": "143 335",
-            "src/pso/ui/window/TObjBagWarnWin.cpp": "227",
+            "src/pso/ui/window/TObjBagWarnWin.cpp": "226",
             "src/pso/ui/window/TObjSoloPlayWin.cpp": "107",
             "src/pso/ui/window/TWindowCtrl.cpp": "91 1163 1194",
             "src/pso/ui/window/TWindowCtrlMain.cpp": "308",
             "src/pso/ui/window/TWindowCtrlPlayer.cpp": "371",
             "src/pso/ui/window/TWindowFukidasi.cpp": "743 925 970 985 1084",
             "src/pso/ui/window/TWindowKeyBoardBase.cpp": "1061",
-            "src/pso/ui/window/TWindowKeyBoardHard.cpp": "637 647",
-            "src/pso/ui/window/TWindowMessagePage.cpp": "74",
+            "src/pso/ui/window/TWindowKeyBoardHard.cpp": "636 646",
+            "src/pso/ui/window/TWindowMessagePage.cpp": "75",
             "src/pso/ui/window/TWindowSubItem.cpp": "674",
             "src/pso/weapon/shoot/TItemShoot.cpp": "144",
         },
@@ -3491,14 +3634,14 @@ KEPT_FORMS: dict[str, dict[str, dict[str, str]]] = {
             "src/pso/object/TOHealGeneral.cpp": "277",
             "src/pso/object/collision/TOSymbolchatColli.cpp": "148",
             "src/pso/player/TObjPlayer.cpp": "6242",
-            "src/pso/quest/TQuestVmDownLoadServer.cpp": "381",
+            "src/pso/quest/TQuestVmDownLoadServer.cpp": "383",
             "src/pso/system/GameModeQueries.cpp": "20",
             "src/pso/ui/charcreate/TCharaMaking.cpp": "568",
             "src/pso/ui/city/TCheckRoomSequence.cpp": "893",
-            "src/pso/ui/frontend/TAdSinglePlyChrSelectGC_CardSequence.cpp": "2208 2225 2858 3073",
-            "src/pso/ui/hud/TMainCursor.cpp": "590",
+            "src/pso/ui/frontend/TAdSinglePlyChrSelectGC_CardSequence.cpp": "2202 2219 2852 3063",
+            "src/pso/ui/hud/TMainCursor.cpp": "586",
             "src/pso/ui/window/TWindowDD_WordSelect.cpp": "764",
-            "src/pso/ui/window/TWindowHelpItem.cpp": "1256",
+            "src/pso/ui/window/TWindowHelpItem.cpp": "1293",
             "src/pso/ui/window/TWindowMenuMainMenu.cpp": "340",
             "src/pso/ui/window/TWindowItemString.cpp": "157",
         },
@@ -3511,7 +3654,7 @@ KEPT_FORMS: dict[str, dict[str, dict[str, str]]] = {
     "shift_mask_test": {
         "the mask test compiles to other bytes (another rlwinm sequence or size)": {
             "src/pso/boss/olgaflow/TBoss6Type1.cpp": "1833 1834",
-            "src/pso/ui/window/TWindowHelpItem.cpp": "1096",
+            "src/pso/ui/window/TWindowHelpItem.cpp": "1132",
             "src/pso/ui/window/TWindowItemNumber.cpp": "45",
             "src/pso/ui/window/TWindowItemString.cpp": "158",
         },
@@ -3519,32 +3662,32 @@ KEPT_FORMS: dict[str, dict[str, dict[str, str]]] = {
     "two_step_build": {
         "the one-statement form compiles to other bytes: CW keeps the first value in its own register or adds in another order": {
             "middleware/ask/src/AskNameCache.cpp": "75",
-            "middleware/avetcp/src/NetApi.c": "452 547 842",
+            "middleware/avetcp/src/NetApi.c": "443 537 829",
             "middleware/avetcp/src/NetBufferPool.c": "91",
             "middleware/avetcp/src/NetConfig.c": "158 452",
-            "middleware/avetcp/src/NetEthernet.c": "221 291 349 356 394 428 437 455 485 503 512 573",
+            "middleware/avetcp/src/NetEthernet.c": "217 287 345 352 390 424 433 451 481 499 508 569",
             "middleware/avetcp/src/NetHandlerTable.c": "137 153 169 185 204 223 242 291 309",
             "middleware/avetcp/src/NetIpv4.c": "403 521 675",
-            "middleware/avetcp/src/NetIpv4Route.c": "69 171 676",
-            "middleware/avetcp/src/NetIpv6.c": "639 720",
+            "middleware/avetcp/src/NetIpv4Route.c": "61 163 664",
+            "middleware/avetcp/src/NetIpv6.c": "638 719",
             "middleware/avetcp/src/NetIpv6Route.c": "224 525 686 1144 1168 1214 1270 1336 1404 1574",
             "middleware/avetcp/src/NetTcp.c": "64 729",
-            "middleware/avetcp/src/NetTcpInput.c": "1134 1171 1209 1300 1368 1391 1412 1496 1586",
-            "middleware/avetcp/src/NetUdp.c": "132 263",
-            "middleware/avetcp/src/PppFraming.c": "1207 1234 1288 1315",
-            "middleware/eth/src/eth.c": "513 517 561 585 691",
+            "middleware/avetcp/src/NetTcpInput.c": "1135 1168 1206 1293 1353 1372 1397 1485 1575",
+            "middleware/avetcp/src/NetUdp.c": "139 176 186 269",
+            "middleware/avetcp/src/PppFraming.c": "1020 1147 1194 1196 1220 1222 1249 1256 1272 1274 1298 1300",
+            "middleware/eth/src/eth.c": "509 513 557 581 687",
             "middleware/ginja/src/BoxSphereContact.c": "102 104",
             "middleware/ginja/src/ChunkModelDraw.c": "597 603",
-            "middleware/modem/src/mdm.c": "260 285 668 851",
+            "middleware/modem/src/mdm.c": "260 285 671 854",
             "middleware/musyx/src/runtime/seq.c": "955 961",
             "middleware/musyx/src/runtime/snd_synthapi.c": "70 75 80",
             "middleware/musyx/src/runtime/synth.c": "172 237",
             "middleware/musyx/src/runtime/synthmacros.c": "460 467 1012 1073 1092",
-            "src/pso/audio/SoundRequestVoice.cpp": "906",
+            "src/pso/audio/SoundRequestVoice.cpp": "903",
             "src/pso/boss/barbaray/TBoss7DeRolLeC.cpp": "973",
             "src/pso/boss/barbaray/TBoss7LaserLight.cpp": "77",
             "src/pso/boss/darkfalz/TBoss4Type3.cpp": "146 150",
-            "src/pso/boss/derolle/TBoss2DeRolLe.cpp": "859 1639 1643 1658",
+            "src/pso/boss/derolle/TBoss2DeRolLe.cpp": "860 1640 1644 1659",
             "src/pso/boss/derolle/TBoss2LaserLight.cpp": "71",
             "src/pso/boss/galgryphon/TBoss5GryphonLightningEff.cpp": "52",
             "src/pso/boss/galgryphon/TBoss5GryphonSnarl.cpp": "78",
@@ -3553,15 +3696,15 @@ KEPT_FORMS: dict[str, dict[str, dict[str, str]]] = {
             "src/pso/enemy/AreaSoundRemap.cpp": "93",
             "src/pso/enemy/berura/TObjEneRe7Berura.cpp": "708 765 783",
             "src/pso/ui/hud/PlayTimeClock.cpp": "222",
-            "src/pso/enemy/bringer/TObjEneDf2Bringer.cpp": "274",
+            "src/pso/enemy/bringer/TObjEneDf2Bringer.cpp": "273",
             "src/pso/enemy/bringer/TObjEneDf2Bringer_Eff_TpAbsorb1.cpp": "109",
-            "src/pso/enemy/dubchik/TObjEneDubchik.cpp": "1130",
+            "src/pso/enemy/dubchik/TObjEneDubchik.cpp": "1129",
             "src/pso/enemy/epsilon/TObjEneEpsilonBody.cpp": "118",
             "src/pso/enemy/epsilon/TObjEneEpsilonGuard.cpp": "119",
-            "src/pso/enemy/gibbles/TObjEneGibbles.cpp": "270",
+            "src/pso/enemy/gibbles/TObjEneGibbles.cpp": "269",
             "src/pso/enemy/panarms/TObjEnePanBARA.cpp": "494",
             "src/pso/enemy/recon/TObjEneRecobox.cpp": "274",
-            "src/pso/enemy/saver/TObjEneSaver.cpp": "160",
+            "src/pso/enemy/saver/TObjEneSaver.cpp": "158",
             "src/pso/enemy/sinowzoa/TObjEneMe3SinowZoa.cpp": "906",
             "src/pso/enemy/sorcerer/TObjEneRe4Sorcerer.cpp": "252",
             "src/pso/enemy/stelth/TObjEneMe3Stelth.cpp": "884",
@@ -3572,23 +3715,23 @@ KEPT_FORMS: dict[str, dict[str, dict[str, str]]] = {
             "src/pso/object/TObjLiveMonitor.cpp": "389 394",
             "src/pso/object/switch/TOChatSensor.cpp": "121",
             "src/pso/player/PlayerMotionArchive.cpp": "88",
-            "src/pso/player/TObjPlayerActions.cpp": "3912",
+            "src/pso/player/TObjPlayerActions.cpp": "3911",
             "src/pso/player/TPlayerBattleCtrl.cpp": "1046",
             "src/pso/player/TPlyOnCountOver.cpp": "705",
-            "src/pso/quest/QuestOpcodeHandlers.cpp": "5494 5503",
-            "src/pso/render/TPvrWave.cpp": "35",
+            "src/pso/quest/QuestOpcodeHandlers.cpp": "5497 5506",
+            "src/pso/render/TPvrWave.cpp": "36",
             "src/pso/system/movie/MovieFramePack.cpp": "161 205",
             "src/pso/ui/chat/SymbolChatPreset.cpp": "212",
             "src/pso/ui/chat/TWindowSubSymbolChatFaceType.cpp": "126",
             "src/pso/ui/chat/TWindowSubSymbolChatParts.cpp": "171 215",
             "src/pso/ui/font/TFontSmallHelp.cpp": "116",
-            "src/pso/ui/font/TNECFontEORFunction.cpp": "198 332 334 423 461 497",
+            "src/pso/ui/font/TNECFontEORFunction.cpp": "200 334 336 425 463 499",
             "src/pso/network/TPacket.cpp": "64",
             "src/pso/ui/window/TWindowBase.cpp": "135",
             "src/pso/ui/window/TWindowFukidasi.cpp": "379",
             "src/pso/ui/window/TWindowKeyBoardBase.cpp": "1139",
-            "src/pso/ui/window/TWindowLockOn.cpp": "285",
-            "src/pso/ui/window/WindowLayoutEntries.cpp": "139",
+            "src/pso/ui/window/TWindowLockOn.cpp": "291",
+            "src/pso/ui/window/WindowLayoutEntries.cpp": "118",
             "src/pso/weapon/TItemWpnHand.cpp": "56",
         },
     },
@@ -3669,12 +3812,16 @@ PARSED = {
     "comma_expr": lambda rel, text, blanked: comma_exprs(blanked) if "," in text else [],
     "cntlzw_bool": lambda rel, text, blanked: cntlzw_bools(blanked) if "__cntlzw" in text else [],
     "int_double_cast": lambda rel, text, blanked: int_double_casts(blanked),
+    "rvalue_addr": lambda rel, text, blanked: rvalue_addrs(blanked) if "&" in text else [],
+    "endian_union": lambda rel, text, blanked: endian_unions(blanked) if "union" in text and "struct" in text else [],
     "pragma_balance": lambda rel, text, blanked: pragma_balance(blanked) if "pragma" in text else [],
     "repeat_cast": lambda rel, text, blanked: repeat_casts(blanked) if "*)" in text or "_cast" in text else [],
     "redundant_cast": lambda rel, text, blanked: redundant_casts(blanked),
     "void_value": lambda rel, text, blanked: void_values(blanked) if "void" in text else [],
     "pointer_as_int": lambda rel, text, blanked: pointers_as_int(blanked),
     "scalar_view": lambda rel, text, blanked: scalar_views(blanked) if "*)" in text or "_cast" in text else [],
+    "scalar_deref": lambda rel, text, blanked: scalar_derefs(blanked) if "*)" in text else [],
+    "value_offset": lambda rel, text, blanked: value_offsets(blanked) if "*)" in text else [],
     "void_arg": lambda rel, text, blanked: void_args(blanked) if "void" in text else [],
     "cast_macro": lambda rel, text, blanked: cast_macros(blanked) if "define" in text else [],
     "static_this": lambda rel, text, blanked: static_this_calls(blanked) if "this" in text and "::" in text else [],

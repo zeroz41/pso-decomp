@@ -72,6 +72,13 @@ struct GuildCardNote {
 // has its own generated assignment and constructor between the slot's and the entry's.
 struct GuildCardSlotBase : public GuildCardEntry {};
 
+// Inferred name: the holder of the player's own card in a character's save record.
+struct SavedGuildCard {
+    GuildCardEntry card;
+};
+
+LAYOUT_ASSERT(SavedGuildCard_size, sizeof(SavedGuildCard) == 0x90);
+
 // Number of cards in the guild card file list.
 enum guild_card_slot_count { GUILD_CARD_SLOT_COUNT = 210 };
 

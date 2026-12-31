@@ -19,6 +19,7 @@
 #include "pso/ui/window/TWindowSubStatusDisp.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/ui/window/WindowLayoutRecord.h"
+#include "pso/ui/window/TWindowItemString.h"
 #include "pso/system/ControllerInput.h"
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 #include "pso/system/SoundEffect.h"
@@ -31,7 +32,16 @@ const char *TWindowSnapShot::class_name = "TWindowSnapShot";
 SnapShotWindowLayout window_snapshot_layout_entries = {
     2,
     1,
-    { LAYOUT_RECORD_SPRITE_PART, { 372.0f, 240.0f }, { 18.0f, 18.0f }, 178.0f, 203.0f, 0.5f, -1, &hud_texlist, 0, 4 },
+    { LAYOUT_RECORD_SPRITE_PART,
+      { 372.0f, 240.0f },
+      { 18.0f, 18.0f },
+      178.0f,
+      203.0f,
+      0.5f,
+      0xFFFFFFFF,
+      &hud_texlist,
+      0,
+      4 },
     { LAYOUT_RECORD_TEXT, { 399.0f, 240.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
 };
 

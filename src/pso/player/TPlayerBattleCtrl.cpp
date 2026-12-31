@@ -74,7 +74,7 @@
 
 // The placement ordinals show_score_results prints; their strings open the unit's .sdata2.
 
-char *lobby_rank_ordinal_text_table[] = { "1st", "2nd", "3rd", "4th" };
+const char *lobby_rank_ordinal_text_table[] = { "1st", "2nd", "3rd", "4th" };
 TPlayerBattleCtrl *battle_mode_data_ptr;
 s32 battle_frame_rate;
 BattleRules *battle_config_ptr;
@@ -824,7 +824,7 @@ void init_and_set_flag(void) {
 }
 
 void restart_battle_after_fade(void) {
-    if ((void *)battle_mode_data_ptr != NULL) {
+    if (battle_mode_data_ptr != NULL) {
         battle_mode_data_ptr->state_24 = TPlayerBattleCtrl::STATE_INITIALIZE;
     }
 }

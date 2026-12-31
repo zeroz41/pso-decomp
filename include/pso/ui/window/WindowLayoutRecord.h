@@ -82,7 +82,7 @@ struct SpritePartLayoutRecord {
     f32 u;
     f32 v;
     f32 depth;
-    s32 color;
+    u32 color;
     NJS_TEXLIST **texture_list_slot;
     s32 texture;
     s32 flags;
@@ -98,7 +98,7 @@ struct DirectSpritePartLayoutRecord {
     f32 u1;
     f32 v1;
     f32 depth;
-    s32 color;
+    u32 color;
     NJS_TEXLIST **texture_list_slot;
     s32 texture;
     s32 flags;

@@ -11,32 +11,8 @@
 #include "pso/player/TPlyCharData.h"
 #include "pso/player/TPlyClientConfig.h"
 #include "pso/player/TPlyGuildCardTag.h"
-#include "pso/player/TPlySmth.h"
+#include "pso/player/TPlyHardwareId.h"
 #include "pso/network/TPlyMeetUserExtension.h"
-
-// The header of a game subcommand (6x) inside a 60, 62, 6C or 6D command. The dispatchers pass it
-// to the handlers of pso_command_dispatch_table.
-struct game_command_header {
-    char command;
-    u8 size; // in 4-byte words; 0 for an extended command (size in the extended header)
-    u16 id;
-
-    void bswap() {
-        bswap_16(&id);
-    };
-};
-
-// The header of a subcommand whose game_command_header size is 0: size is the whole subcommand in
-// bytes. recv_pso_data_buf steps over such a subcommand by it.
-struct extended_game_command_header {
-    game_subcommand header;
-    u32 size;
-
-    void bswap() {
-        bswap_16(&header.entity_id);
-        bswap_32(&size);
-    };
-};
 
 // One 1460-byte piece of a long subcommand; TProtocol::SndPsoDataLong2 sends 6D in pieces of this size.
 struct long_game_command {
@@ -57,6 +33,17 @@ struct extended_long_game_command {
 
     void bswap() {
         header.bswap();
+    };
+};
+
+// A game subcommand's header as TProtocol::SndPsoData and SndPsoData2 take it: their log prints command signed.
+struct game_command_header {
+    char command;
+    u8 size; // in 4-byte words; 0 for an extended command (size in the extended header)
+    u16 id;
+
+    void bswap() {
+        bswap_16(&id);
     };
 };
 
@@ -88,7 +75,7 @@ TMenuListEntry(GameListEntry,
 
 TMenuListEntry(LobbyListEntry, LobbyListEntry();
 
-               u32 smth;);
+               u32 unused;);
 
 TMenuListEntry(QuestListEntry, QuestListEntry();
 
@@ -104,10 +91,6 @@ union long_game_command_union {
     struct long_game_command game_cmd;
     struct extended_long_game_command ext_game_cmd;
     u8 bytes[1460];
-
-    // Sends an extended subcommand (header already byte-swapped) to one client; this
-    // console's own id runs it here instead.
-    void send_to_client(u32 client_id);
 };
 
 // A command that carries only a text. 1A and D5: the text TProtocol::RcvText and handle_cmd_D5 pass to
@@ -156,6 +139,7 @@ inline TPlyJoinLobbyData::TPlyJoinLobbyData() {}
 class TPlyJoinLobbyEntry {
 public:
     TPlyJoinLobbyEntry();
+    TPlyJoinLobbyEntry(const TPlyJoinLobbyEntry &other);
     ~TPlyJoinLobbyEntry();
     TPlyJoinLobbyEntry &operator=(TPlyJoinLobbyEntry &src);
 
@@ -311,6 +295,10 @@ LAYOUT_ASSERT(TRecvDownloadHeadSize, sizeof(TRecvDownloadHead) == 0x3C);
 // TLobby::on_game_player_add and on_lobby_player_add.
 class TPlyJoinLobby {
 public:
+    TPlyJoinLobby(const TPlyJoinLobby &other); // TProtocolLateHelpers.h
+    ~TPlyJoinLobby();
+
+public:
     packet_header header;
     char client_id;
     char leader_id;
@@ -320,12 +308,13 @@ public:
     char enable_battle_mode;
     char event;
     char enable_voice_chat;
-    char unused[4];
+    char unused1;
+    char unused2;
+    char unused3;
+    char unused4;
     TPlyJoinLobbyEntry entries[12];
 
 public:
-    TPlyJoinLobby(const TPlyJoinLobby &other);
-    ~TPlyJoinLobby();
     void bswap();
 };
 
@@ -369,7 +358,7 @@ public:
     TRegister();
 
     packet_header header;
-    TPlySmth hardware_id;
+    TPlyHardwareId hardware_id;
     u32 sub_version;
     u8 is_extended;
     u8 language;
@@ -391,7 +380,7 @@ public:
     TSendPsoRegist();
 
     packet_header header;
-    TPlySmth hardware_id;
+    TPlyHardwareId hardware_id;
     u32 sub_version;
     u8 is_extended;
     u8 language;
@@ -497,7 +486,7 @@ public:
 };
 
 // 6C and 6D: a long game subcommand. TProtocol::SndPsoDataLong2 sends 6D to one client (header.flags
-// is the client, long_game_command_union::send_to_client); TProtocol::RcvPsoDataLong hands the subcommand to
+// is the client, extended_game_command_header::send_to_client); TProtocol::RcvPsoDataLong hands the subcommand to
 // recv_pso_data_buf.
 class TRecvPsoDataLong {
 public:

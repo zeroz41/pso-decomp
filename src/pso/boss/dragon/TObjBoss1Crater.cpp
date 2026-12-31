@@ -138,11 +138,10 @@ TObjBoss1Crater::~TObjBoss1Crater() {
 }
 
 void TObjBoss1Crater::area_attack_receive_direct(TObjAction *chara, const f32 *, DirectAttackPayload *attack) {
-    s32 off = 0;
     s32 i;
     CollisionBody *body;
     for (i = 0; i < chara->body_count; i++) {
-        body = (CollisionBody *)((u8 *)chara->bodies + off);
+        body = &chara->bodies[i];
         if (body->flags & COLLISION_BODY_HIT) {
             DirectAttackPayload payload = *attack;
             chara->receive_direct_attack(owner, payload, body, -1, -1);
@@ -151,7 +150,6 @@ void TObjBoss1Crater::area_attack_receive_direct(TObjAction *chara, const f32 *,
             }
             return;
         }
-        off += sizeof(CollisionBody);
     }
 }
 

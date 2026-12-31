@@ -691,7 +691,7 @@ s32 get_task_count(void) {
 
 void parse_dhcp_lease_times(u8 *packet) {
     u8 *p;
-    s32 v;
+    u32 v;
     s32 w;
 
     if (find_dhcp_option(packet, 51, &p) == 4) {
@@ -983,15 +983,16 @@ s16 DHCP_init(s16 iface) {
 }
 
 s32 ensure_dhcp_reply_socket(void) {
-    s32 addr[7];
-    u8 unused[4];
+    u32 pad[1];
+    NetworkAddress addr;
+    s16 sock;
     if (dhcp_state == 4 || dhcp_state == 5 || dhcp_state == 6) {
         if (dhcp_socket > -1) {
             udp_close(dhcp_socket);
         }
-        addr[0] = 4;
-        addr[1] = 0;
-        if ((dhcp_socket = udp_open(0, 68, addr, 67, 0, dhcp_handle_reply)) < 0) {
+        sock = dhcp_open_reply_socket(&addr);
+        dhcp_socket = sock;
+        if (sock < 0) {
             if (dhcp_state == 6) {
                 dhcp_interface_mode = dhcp_set_interface_mode(0);
             }

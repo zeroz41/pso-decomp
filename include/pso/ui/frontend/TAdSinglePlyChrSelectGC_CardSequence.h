@@ -65,16 +65,6 @@ union CharSelectDate {
     u32 words[3];
 };
 
-// The save writers address the neighboring card records relative to the character record.
-struct CardSaveMetadataBlock {
-    CharacterCardMetadata character;
-    char system_filename[32];
-    char system_dir_name[32];
-    char character_dir_name[32];
-    EpisodeCardMetadata episode;
-    GuildCardFile guild_card;
-};
-
 extern u8 quest_memcard_key[];
 
 void delete_character_save_file(void);

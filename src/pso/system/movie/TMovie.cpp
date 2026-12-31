@@ -68,7 +68,7 @@ void TMovie::run_task() {
     }
     render_tick();
     render_tick();
-    calc_frame_buffer_size(video_initial_display_framebuffer, video_initial_draw_framebuffer);
+    calc_frame_buffer_size((u32 *)video_initial_display_framebuffer, (u32 *)video_initial_draw_framebuffer);
     txt = NULL;
     if (is_ending_sequence_active()) {
         txt = new TAdEndText(this);

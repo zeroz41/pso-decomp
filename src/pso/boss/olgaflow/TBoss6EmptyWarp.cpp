@@ -20,7 +20,8 @@ NJS_POINT2 empty_warp_overlay_vertices[4] = {
     { 640.0f, 480.0f },
     { 0.0f, 480.0f },
 };
-extern const f32 empty_warp_overlay_zero_vec[4] = { 0.0f, 0.0f, 0.0f, 0.0f };
+// draw_strip_swap_color rotates the colours in place and back, so they are const only where constants can be written.
+extern const NJS_COLOR empty_warp_overlay_colors[4] = { { 0 }, { 0 }, { 0 }, { 0 } };
 
 TBoss6EmptyWarp *TBoss6EmptyWarp::create() {
     return new TBoss6EmptyWarp(tl_02);
@@ -62,7 +63,7 @@ void TBoss6EmptyWarp::render() {
 
 void draw_empty_warp_overlay(void) {
     NJS_POINT2COL list;
-    list.col = (NJS_COLOR *)empty_warp_overlay_zero_vec;
+    list.col = (NJS_COLOR *)empty_warp_overlay_colors;
     list.tex = NULL;
     list.num = 4;
     list.p = empty_warp_overlay_vertices;

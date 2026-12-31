@@ -19,7 +19,7 @@
 NetPacket *alloc_packet_with_header(ArpFields *f, ArpIface *iface);
 ArpEntry *find_free_peer_entry(void);
 ArpEntry *find_oldest_peer_entry(s16 state);
-ArpEntry *find_or_add_peer_entry(s16 handler, s32 socket, u8 plen, void *paddr, u8 hlen, void *haddr, s16 state);
+ArpEntry *find_or_add_peer_entry(s16 handler, s16 socket, u8 plen, void *paddr, u8 hlen, void *haddr, s16 state);
 
 #include <stddef.h>
 
@@ -99,7 +99,7 @@ s16 forward_net_op_5args(s16 handler, s16 socket, s16 htype, s16 ptype, s16 hlen
     return register_arp_interface(handler, socket, htype, ptype, hlen, haddr, plen, paddr);
 }
 
-s16 arp_handle_packet(u8 *pkt, s16 a, s16 b, s32 c);
+s16 arp_handle_packet(u8 *pkt, s16 a, s16 b, s16 c);
 s32 arp_init(void)
 {
     ArpState *tbl = &arp_state;
@@ -185,7 +185,7 @@ static inline ArpEntry *scan_arp_entries(ArpEntry *peer, s16 n, u8 ff, u8 *p2) {
     }
     return 0;
 }
-s16 arp_handle_packet(u8 *pkt, s16 a, s16 b, s32 c)
+s16 arp_handle_packet(u8 *pkt, s16 a, s16 b, s16 c)
 {
   ArpState *t = &arp_state;
   ArpHeader *pp;
@@ -641,7 +641,21 @@ s32 arp_free_interface(s16 id) {
     return -1;
 }
 
-ArpEntry *find_or_add_peer_entry(s16 handler, s32 socket, u8 plen, void *paddr, u8 hlen, void *haddr, s16 state) {
+static inline void send_held_packet(s16 handler, s16 socket, ArpEntry *e) {
+    NetPacket *p;
+
+            p = alloc_free_entry();
+    if (p != NULL) {
+                p->fragment_count = 1;
+                p->total_bytes = e->hold->len;
+                p->fragments[0].length = e->hold->len;
+                set_value_and_enable(&p->fragments[0].buffer, e->hold->data);
+                call_handler_by_index(handler, socket, 0, e->haddr, p);
+                release_entry(p);
+    }
+}
+
+ArpEntry *find_or_add_peer_entry(s16 handler, s16 socket, u8 plen, void *paddr, u8 hlen, void *haddr, s16 state) {
     ArpState *t = &arp_state;
     ArpEntry *e;
     NetPacket *p;
@@ -663,15 +677,7 @@ ArpEntry *find_or_add_peer_entry(s16 handler, s32 socket, u8 plen, void *paddr, 
         NetMemcpy(e->haddr, haddr, hlen);
         e->state = state;
         if (e->hold != NULL) {
-            p = alloc_free_entry();
-            if (p != NULL) {
-                p->fragment_count = 1;
-                p->total_bytes = e->hold->len;
-                p->fragments[0].length = e->hold->len;
-                set_value_and_enable(&p->fragments[0].buffer, e->hold->data);
-                call_handler_by_index(handler, socket, 0, e->haddr, p);
-                release_entry(p);
-            }
+            send_held_packet(handler, socket, e);
         }
         detach_hold(e);
         return e;

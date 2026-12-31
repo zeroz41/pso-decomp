@@ -1,3 +1,4 @@
+#include <ginja/ChunkMaterial.h>
 #include "pso/system/memory.h"
 #include "pso/render/StripBufferPair.h"
 #include "pso/system/EnemyBmlResource.h"
@@ -86,7 +87,7 @@ static const s32 re7_berura_resistance_param_rows[2] = {
 extern "C" {
 player_stats *re7_berura_stats_params[1];
 ActorParamBlock *re7_berura_resistance_params[1];
-void *re7_berura_movement_params[1];
+BattleMovementParams *re7_berura_movement_params[1];
 BmlResource *re7_berura_shared_resource;
 s32 re7_berura_demo_state;
 // the render flags demo_frame_callback/advance_state save while one node draws with 0x8000 cleared (name inferred)
@@ -95,9 +96,9 @@ Vec *re7_berura_demo_camera_ptr;
 s32 berura_demo_flag;
 s32 re7_berura_demo_flag;
 TDarkAlpha *re7_berura_demo_target;
-u8 *re7_berura_static_buffer;
-s32 *berura_node_matrix_ptr_a;
-s16 *berura_node_matrix_ptr_b;
+GC_Mtx *re7_berura_static_buffer; // both detached parts' node matrices, 17 each
+ChunkColor *berura_node2_diffuse;
+s16 *berura_node1_diffuse;
 StripBufferPair *belra_uv_animation_buffer;
 s32 berura_attack_node_range_start;
 s32 berura_attack_node_range_end;
@@ -175,9 +176,8 @@ void TObjEneRe7Berura::load_static_resources() {
     Vec vecs[4];
     BmlResource *r;
     NJS_OBJECT *m;
-    u8 *buf;
+    GC_Mtx *buf;
     s32 i;
-    void *p;
     if (check_v2_mode()) {
         r = load_enemy_bml_resource_named(&ene_berura_bml_descriptor, "bm_ene_re7_berura_a.bml");
     } else {
@@ -194,10 +194,10 @@ void TObjEneRe7Berura::load_static_resources() {
     re7_berura_demo_flag = 0;
     re7_berura_demo_target = 0;
     m = r->models->model;
-    buf = new u8[1632];
+    buf = new GC_Mtx[34];
     re7_berura_static_buffer = buf;
-    re7_berura_detached_part_states[0].node_matrices = reinterpret_cast<GC_Mtx *>(buf);
-    re7_berura_detached_part_states[1].node_matrices = reinterpret_cast<GC_Mtx *>(buf) + 17;
+    re7_berura_detached_part_states[0].node_matrices = buf;
+    re7_berura_detached_part_states[1].node_matrices = buf + 17;
     re7_berura_detached_part_states[0].first_node = 33;
     re7_berura_detached_part_states[0].last_node = 49;
     re7_berura_detached_part_states[1].first_node = 56;
@@ -232,8 +232,8 @@ void TObjEneRe7Berura::load_static_resources() {
         e->object.child = e->first_object->child;
         e->object.sibling = 0;
     }
-    berura_node_matrix_ptr_a = (s32 *)(find_model_node(m, 2)->chunk_model->polygon_list + 4);
-    berura_node_matrix_ptr_b = find_model_node(m, 1)->chunk_model->polygon_list + 4;
+    berura_node2_diffuse = (ChunkColor *)(find_model_node(m, 2)->chunk_model->polygon_list + 4);
+    berura_node1_diffuse = find_model_node(m, 1)->chunk_model->polygon_list + 4;
     belra_uv_animation_buffer = new StripBufferPair(re7_berura_shared_resource->models->model, 2);
     SampledMotionPoints *sampled = new SampledMotionPoints(4, 14.0f, 17.0f, 0.8f);
     belra_trail_buffer = sampled;
@@ -1425,9 +1425,9 @@ void TObjEneRe7Berura::render() {
                 re7_berura_detached_part_states[i].hide();
             }
         }
-        *berura_node_matrix_ptr_a = node2_color;
-        berura_node_matrix_ptr_b[0] = node1_color;
-        berura_node_matrix_ptr_b[1] = node1_color >> 16;
+        berura_node2_diffuse->word = node2_color;
+        berura_node1_diffuse[0] = node1_color;
+        berura_node1_diffuse[1] = node1_color >> 16;
         belra_uv_animation_buffer->scroll_uvs(texture_scroll, 0);
         fade = &camera_fades[cam];
         fade->update();

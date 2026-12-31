@@ -114,7 +114,7 @@ s32 map_rel_load_size_limit;
 s32 collision_file_size_limit;
 s32 texture_animation_size_limit;
 s32 loaded_floor_rel_file_index;
-void *floor_bin_buffer;
+RoomVisibilityTable *floor_bin_buffer;
 s32 floor_bin_file_size;
 SceneMaterialInfoFile *material_info_buffer;
 s32 scene_file_buffer_size;
@@ -153,16 +153,16 @@ void TScene::load_current_floor() {
         scene_resource_index = res.terrain;
         ent = tbl[res.terrain].map_name;
     }
-    copy_name((char *)current_floor_name);
+    copy_name(current_floor_name);
     load_scene_rel_file(ent);
     if (scene_material_root != NULL && scene_material_root->texlist != NULL) {
         found = 0;
         if (is_split_screen_active() == 1) {
-            replace_file_extension(path, (char *)tbl[scene_resource_index].area_name, "m.gvm");
+            replace_file_extension(path, tbl[scene_resource_index].area_name, "m.gvm");
             found = get_resource_file_size(path);
         }
         if (found <= 0) {
-            replace_file_extension(path, (char *)tbl[scene_resource_index].area_name, ".gvm");
+            replace_file_extension(path, tbl[scene_resource_index].area_name, ".gvm");
         }
         bind_gvm_texture_list(path, scene_material_root->texlist);
     }
@@ -189,7 +189,7 @@ void TScene::load_scene_data(const char *name) {
     scene_collision_data = NULL;
     collision_file_buffer = NULL;
     collision_file_size_limit = 0;
-    replace_file_extension(filename, (char *)name, "c.rel");
+    replace_file_extension(filename, name, "c.rel");
     size = get_resource_file_size(filename);
     if (get_current_floor_area() == AREA_LOBBY) {
         if ((size > 0) && ((u32)size <= LOBBY_COLLISION_BUFFER_SIZE)) {
@@ -226,11 +226,11 @@ void TScene::load_scene_rel_file(const char *name) {
     map_rel_load_size_limit = 0;
     scene_format_index = -1;
     if (is_split_screen_active() == 1) {
-        replace_file_extension(id, (char *)name, "nm.rel");
+        replace_file_extension(id, name, "nm.rel");
         size = get_resource_file_size(id);
     }
     if (size <= 0) {
-        replace_file_extension(id, (char *)name, "n.rel");
+        replace_file_extension(id, name, "n.rel");
         size = get_resource_file_size(id);
     }
     if (area == AREA_LOBBY) {
@@ -265,7 +265,7 @@ void TScene::load_supplementary_t_rel(const char *name) {
     pvr_wave_resource = NULL;
     supplementary_rel_buffer = NULL;
     loaded_floor_rel_file_index = 0;
-    replace_file_extension(id, (char *)name, "t.rel");
+    replace_file_extension(id, name, "t.rel");
     n = get_resource_file_size(id);
     if (n > 0) {
         supplementary_rel_buffer = alloc(n);
@@ -288,11 +288,11 @@ void TScene::load_map_texture_archive(const char *name) {
     size = 0;
     texture_animation_size_limit = 0;
     if (is_split_screen_active() == 1) {
-        replace_file_extension(filename, (char *)name, "m.tam");
+        replace_file_extension(filename, name, "m.tam");
         size = get_resource_file_size(filename);
     }
     if (size <= 0) {
-        replace_file_extension(filename, (char *)name, ".tam");
+        replace_file_extension(filename, name, ".tam");
         size = get_resource_file_size(filename);
     }
     if (area == AREA_LOBBY) {
@@ -320,21 +320,21 @@ void TScene::load_floor_bin_file(const char *name) {
     floor_bin_buffer = NULL;
     floor_bin_file_size = 0;
     if (is_split_screen_active() == 1) {
-        replace_file_extension(filename, (char *)name, "bm.bin");
+        replace_file_extension(filename, name, "bm.bin");
     } else {
-        replace_file_extension(filename, (char *)name, "b.bin");
+        replace_file_extension(filename, name, "b.bin");
     }
     size = get_resource_file_size(filename);
     if (get_current_floor_area() == AREA_LOBBY) {
         if (size > 0 && (u32)size <= LOBBY_SMALL_FILE_BUFFER_SIZE) {
-            floor_bin_buffer = alloc(LOBBY_SMALL_FILE_BUFFER_SIZE);
+            floor_bin_buffer = (RoomVisibilityTable *)alloc(LOBBY_SMALL_FILE_BUFFER_SIZE);
             if (floor_bin_buffer != NULL) {
                 read_disc_file(filename, floor_bin_buffer);
                 floor_bin_file_size = 256;
             }
         }
     } else if (size > 0) {
-        floor_bin_buffer = alloc(size);
+        floor_bin_buffer = (RoomVisibilityTable *)alloc(size);
         if (floor_bin_buffer != NULL) {
             read_disc_file(filename, floor_bin_buffer);
             floor_bin_file_size = size;
@@ -350,7 +350,7 @@ void TScene::load_file_to_buffer(const char *name) {
 
     material_info_buffer = NULL;
     scene_file_buffer_size = 0;
-    replace_file_extension(filename, (char *)name, "i.bin");
+    replace_file_extension(filename, name, "i.bin");
     size = get_resource_file_size(filename);
     if (get_current_floor_area() == AREA_LOBBY) {
         if ((size > 0) && ((u32)size <= LOBBY_SMALL_FILE_BUFFER_SIZE)) {
@@ -432,17 +432,17 @@ void load_floor_scene(void) {
         scene_resource_index = res.terrain;
         ent = tbl[res.terrain].map_name;
     }
-    copy_name((char *)current_floor_name);
+    copy_name(current_floor_name);
     load_scene_map_file(ent);
     load_scene_collision_file(ent);
     if (scene_material_root != NULL && scene_material_root->texlist != NULL) {
         found = 0;
         if (is_split_screen_active() == 1) {
-            replace_file_extension(path, (char *)tbl[scene_resource_index].area_name, "m.gvm");
+            replace_file_extension(path, tbl[scene_resource_index].area_name, "m.gvm");
             found = get_resource_file_size(path);
         }
         if (found <= 0) {
-            replace_file_extension(path, (char *)tbl[scene_resource_index].area_name, ".gvm");
+            replace_file_extension(path, tbl[scene_resource_index].area_name, ".gvm");
         }
         bind_gvm_texture_list(path, scene_material_root->texlist);
     }
@@ -461,7 +461,7 @@ void load_floor_scene(void) {
 
 void load_scene_collision_file(const char *name) {
     char filename[32];
-    replace_file_extension(filename, (char *)name, "c.rel");
+    replace_file_extension(filename, name, "c.rel");
     if (get_resource_file_size(filename) <= collision_file_size_limit) {
         if (collision_file_buffer != NULL) {
             scene_collision_data = (CsnGroup **)load_relocatable_file(filename, collision_file_buffer);
@@ -482,7 +482,7 @@ void load_scene_map_file(const char *name) {
     SceneNameIndex *e;
     scene_material_root = NULL;
     scene_format_index = -1;
-    replace_file_extension(id, (char *)name, "n.rel");
+    replace_file_extension(id, name, "n.rel");
     if (get_resource_file_size(id) <= map_rel_load_size_limit && map_rel_load_buffer != NULL) {
         scene_material_root = (SceneMaterialRoot *)load_relocatable_file(id, map_rel_load_buffer);
     }
@@ -498,7 +498,7 @@ void load_scene_map_file(const char *name) {
 
 void TScene::load_tam_file(const char *name) {
     char filename[32];
-    replace_file_extension(filename, (char *)name, ".tam");
+    replace_file_extension(filename, name, ".tam");
     if (get_resource_file_size(filename) <= texture_animation_size_limit) {
         if (texture_animation_buffer != NULL) {
             read_disc_file(filename, texture_animation_buffer);
@@ -510,7 +510,7 @@ void TScene::load_tam_file(const char *name) {
 
 void TScene::load_floor_rel_file(const char *name) {
     char id[32];
-    replace_file_extension(id, (char *)name, "t.rel");
+    replace_file_extension(id, name, "t.rel");
     if (get_resource_file_size(id) <= loaded_floor_rel_file_index) {
         if (supplementary_rel_buffer != NULL) {
             pvr_wave_resource = (PvrWaveEntry **)load_relocatable_file(id, supplementary_rel_buffer);
@@ -1431,7 +1431,7 @@ void TScene::update_room_visibility_from_camera() {
         cull_sections_within_map_radius();
         return;
     }
-    tbl = static_cast<RoomVisibilityTable *>(floor_bin_buffer);
+    tbl = floor_bin_buffer;
     for (i = 0, e = tbl->entries; i < tbl->count; e++, i++) {
         if (e->id == sec) {
             break;

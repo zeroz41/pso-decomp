@@ -240,7 +240,7 @@ struct TObjEneBm5GibonU : public TObjEneDD_ST {
 extern player_stats *gibon_stats_params[];
 extern AttackParams *gibon_attack_params[];
 extern ActorParamBlock *gibon_resistance_params[];
-extern u8 *gibon_battle_movement_params[];
+extern union BattleMovementParams *gibon_battle_movement_params[];
 extern f32 bm5_gibon_u_zero_vector[];
 
 LAYOUT_ASSERT(TObjEneBm5GibonU_size, sizeof(TObjEneBm5GibonU) == 0x568);

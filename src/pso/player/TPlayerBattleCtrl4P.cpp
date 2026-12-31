@@ -675,7 +675,7 @@ void TPlayerBattleCtrl4P::shuffle_order() {
         this->intro_window = NULL;
     }
     if (this->menu_window != NULL) {
-        ((TWindowBase *)this->menu_window)->close();
+        menu_window->close();
         this->menu_window = NULL;
     }
     close_player_windows();

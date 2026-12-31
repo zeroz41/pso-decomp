@@ -56,15 +56,6 @@ const char avetcp_module_list[] =
 const u8 *const avetcp_version_banner_ptr = avetcp_version_banner;
 const char avetcp_version[] = "<< Network SDK - avetcp.a  Ver.1.16.1 build:Oct 23 2002 17:47:54>>\n";
 u32 network_stack_init_count;
-/* How this API file calls into the TCP, UDP and route modules. These prototypes differ from the definitions
- * (handle width, halfword arguments, result width), and the code here is built against them, so they cannot
- * share a header with the definitions. */
-s16 tcp_start_receive(s32 nh, NetBufferRef *destination, s16 len, TcpCompletion callback);
-s16 AT_TCP_Connect(s32 nh, NetworkAddress *addr, s16 port);
-s32 tcp_pcbbind(s32 nh, NetworkAddress *addr, u16 port);
-s16 AT_UDP_Send(s32 nh, NetPacket *pkt, NetworkAddress *src, NetworkAddress *dst, u16 port, UdpSendOptions *opt);
-s32 NetIPv4AddRoute(u32 dst, u32 mask, u32 gateway, s16 origin, u8 type, u16 flags);
-
 s32 avetcp_term(void) {
     dispatcher_term();
     handler_table_term();
@@ -225,8 +216,8 @@ s32 route4_del(u32 dst, u32 mask, u32 gateway) {
     return result;
 }
 
-s32 route4_add(u32 dst, u32 mask, u32 gateway) {
-    s32 result;
+s16 route4_add(u32 dst, u32 mask, u32 gateway) {
+    s16 result;
     lock_mutex(network_dispatch_state.lock_handle);
     result = NetIPv4AddRoute(dst, mask, gateway, 1, 0, 0);
     unlock_mutex(network_dispatch_state.lock_handle);
@@ -264,7 +255,7 @@ s32 udp_close(s32 nh) {
 }
 
 
-s16 udp_send(s32 nh, NetworkAddress *src, NetworkAddress *dst, u16 port, UdpSendOptions *opt, s8 count, send_buffs *bufs) {
+s16 udp_send(s32 nh, NetworkAddress *src, NetworkAddress *dst, s32 port, UdpSendOptions *opt, s8 count, send_buffs *bufs) {
     NetworkAddress any_addr;
     UdpSendOptions any_opt;
     u16 i;
@@ -332,19 +323,19 @@ s16 udp_send(s32 nh, NetworkAddress *src, NetworkAddress *dst, u16 port, UdpSend
     return r;
 }
 
-s16 udp_open(void *src, s32 sport, void *dst, s32 dport, NetSocketEventCallback eventCallback, NetUdpReceiveCallback cb) {
-    u8 any[20];
+s16 udp_open(NetworkAddress *src, s32 sport, NetworkAddress *dst, s32 dport, NetSocketEventCallback eventCallback, NetUdpReceiveCallback cb) {
+    NetworkAddress any;
     s16 h;
     s16 r;
-    NetMemset(any, 0, 20);
+    NetMemset(&any, 0, sizeof(any));
     if (cb == NULL) {
         return -2;
     }
     if (src == NULL) {
-        src = any;
+        src = &any;
     }
     if (dst == NULL) {
-        dst = any;
+        dst = &any;
     }
     lock_mutex(network_dispatch_state.lock_handle);
     h = NetUdpCreate();
@@ -352,13 +343,13 @@ s16 udp_open(void *src, s32 sport, void *dst, s32 dport, NetSocketEventCallback 
         unlock_mutex(network_dispatch_state.lock_handle);
         return h;
     }
-    r = NetUdpBind(h, (NetworkAddress*)src, sport);
+    r = NetUdpBind(h, src, sport);
     if (r < 0) {
         NetUdpClose(h);
         unlock_mutex(network_dispatch_state.lock_handle);
         return r;
     }
-    r = NetUdpConnect(h, (NetworkAddress*)dst, dport, eventCallback, cb);
+    r = NetUdpConnect(h, dst, dport, eventCallback, cb);
     if (r < 0) {
         NetUdpClose(h);
         unlock_mutex(network_dispatch_state.lock_handle);
@@ -430,7 +421,7 @@ s32 complete_request_callback(s16 handle, TcpSendCallback cb, s16 code, const Tc
     return 0;
 }
 
-s16 tcp_receive(s32 nh, TcpCompletion cb, s32 len, void *buf) {
+s16 tcp_receive(s32 nh, TcpCompletion cb, s16 len, void *buf) {
     NetBufferRef destination;
     s16 r;
     NetworkDispatchState *g;
@@ -522,10 +513,9 @@ s32 set_slot_state_and_resume(s16 idx, TcpCompletion cb, s16 state) {
 s16 tcp_send(s32 nh, TcpCompletion notify, char bufnum, struct send_buffs *sb) {
     TcpTcb *s;
     NetPacket *entry;
-    struct send_buffs *p;
-    u8 *cur;
+    s16 i;
     s16 r;
-    s16 n;
+    u16 n;
     s16 ret;
     if (bufnum > 3) {
         return -2;
@@ -555,23 +545,20 @@ s16 tcp_send(s32 nh, TcpCompletion notify, char bufnum, struct send_buffs *sb) {
         unlock_mutex(network_dispatch_state.lock_handle);
         return -0x101;
     }
-    entry->fragment_count = (u16)bufnum;
-    n = bufnum;
-    p = sb + (u16)n;
-    /* Each pass advances the packet base by one fragment. */
-    cur = (u8 *)entry + (entry->total_bytes = 0) * sizeof(NetPacketFragment);
-    while ((u16)n != 0) {
-        p--;
+    entry->fragment_count = n = bufnum;
+    entry->total_bytes = 0;
+    i = 0;
+    while (n != 0) {
         n--;
-        if (p->len < 0) {
+        if (sb[n].len < 0) {
             release_entry(entry);
             unlock_mutex(network_dispatch_state.lock_handle);
             return -2;
         }
-        init_packet_header(&((NetPacketFragment *)(cur + offsetof(NetPacket, fragments)))->buffer, p->buff);
-        ((NetPacketFragment *)(cur + offsetof(NetPacket, fragments)))->length = p->len;
-        entry->total_bytes += ((NetPacketFragment *)(cur + offsetof(NetPacket, fragments)))->length;
-        cur += sizeof(NetPacketFragment);
+        init_packet_header(&entry->fragments[i].buffer, sb[n].buff);
+        entry->fragments[i].length = sb[n].len;
+        entry->total_bytes += entry->fragments[i].length;
+        i++;
     }
     if (entry->total_bytes == 0) {
         release_entry(entry);
@@ -735,7 +722,7 @@ s32 complete_accept_request(s16 idx, TcpAcceptCallback cb, s16 code, NetworkAddr
     return 0;
 }
 
-s16 tcp_connect(s32 nh, NetworkAddress *addr, u16 port, NetIpOption *opt) {
+s16 tcp_connect(s32 nh, NetworkAddress *addr, s32 port, NetIpOption *opt) {
     NetIpOption tmp;
     s16 r;
     NetworkDispatchState *g;
@@ -789,7 +776,7 @@ s16 tcp_connect(s32 nh, NetworkAddress *addr, u16 port, NetIpOption *opt) {
     return r;
 }
 
-s32 tcp_bind(s32 nh, NetworkAddress *addr, u16 port) {
+s32 tcp_bind(s32 nh, NetworkAddress *addr, s32 port) {
     NetworkAddress tmp;
     s32 r;
     NetworkDispatchState *g;

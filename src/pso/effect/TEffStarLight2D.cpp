@@ -149,9 +149,11 @@ void TEffStarLight2D::render() {
     s32 index = 0;
     TEffStarLightChild *next;
     TEffStarLightChild *child;
-    for (child = (TEffStarLightChild *)m_down; child != NULL; child = (TEffStarLightChild *)child->m_next) {
-        if (child != NULL && child->m_next != NULL) {
-            next = (TEffStarLightChild *)child->m_next;
+    TObject *node;
+    for (node = m_down; node != NULL; node = node->m_next) {
+        if (node != NULL && node->m_next != NULL) {
+            child = (TEffStarLightChild *)node;
+            next = (TEffStarLightChild *)node->m_next;
             if (child->all_parents_unqueued_for_destruction() && next->all_parents_unqueued_for_destruction()) {
                 draw_segment(&child->edges[0], &child->edges[1], &next->edges[1], &next->edges[0], index);
                 index++;
@@ -165,8 +167,8 @@ void TEffStarLight2D::draw_segment(NJS_POINT2 *a, NJS_POINT2 *b, NJS_POINT2 *c, 
     NJS_POINT2 vertices[4];
     NJS_POINT2COL polygon;
     NJS_COLOR colors[4];
-    StarLightColor start_color;
-    StarLightColor end_color;
+    NJS_COLOR start_color;
+    NJS_COLOR end_color;
     u8 alpha = parameters.a;
     f32 step = parameters.alpha_step;
     f32 start_alpha = __fmadds((f32)index, step, (f32)alpha);
@@ -179,30 +181,30 @@ void TEffStarLight2D::draw_segment(NJS_POINT2 *a, NJS_POINT2 *b, NJS_POINT2 *c, 
     u8 r = parameters.r;
     u8 g = parameters.g;
     u8 b_color = parameters.b;
-    start_color.channels.a = clamped_start;
+    start_color.argb.a = clamped_start;
     polygon.p = vertices;
     polygon.col = colors;
     polygon.tex = 0;
     polygon.num = 4;
-    end_color.channels.a = clamped_end;
+    end_color.argb.a = clamped_end;
     polygon.p[0].x = a->x;
     polygon.p[0].y = a->y;
-    start_color.channels.r = r;
-    start_color.channels.g = g;
-    start_color.channels.b = b_color;
-    polygon.col[0].color = start_color.packed;
+    start_color.argb.r = r;
+    start_color.argb.g = g;
+    start_color.argb.b = b_color;
+    polygon.col[0].color = start_color.color;
     polygon.p[1].x = b->x;
     polygon.p[1].y = b->y;
-    polygon.col[1].color = start_color.packed;
-    end_color.channels.r = r;
-    end_color.channels.g = g;
-    end_color.channels.b = b_color;
+    polygon.col[1].color = start_color.color;
+    end_color.argb.r = r;
+    end_color.argb.g = g;
+    end_color.argb.b = b_color;
     polygon.p[2].x = c->x;
     polygon.p[2].y = c->y;
-    polygon.col[2].color = end_color.packed;
+    polygon.col[2].color = end_color.color;
     polygon.p[3].x = d->x;
     polygon.p[3].y = d->y;
-    polygon.col[3].color = end_color.packed;
+    polygon.col[3].color = end_color.color;
     draw_strip_swap_color(&polygon, 4, 7, -15.0f);
 }
 

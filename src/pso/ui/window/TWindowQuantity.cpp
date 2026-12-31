@@ -48,8 +48,8 @@ TWindowQuantity::TWindowQuantity(s32 client)
     id = get_message_text(TEXT_GAME_MESSAGES_ITEM_QUANTITY);
     n = (f32)calc_text_width(id);
     width = calc_title_overflow_width(24.0f + (12.0f + n));
-    e0 = (TWindowItemString *)this->get_array_entry(0);
-    e1 = (TWindowItemCursor *)this->get_array_entry(1);
+    e0 = static_cast<TWindowItemString *>(this->get_array_entry(0));
+    e1 = static_cast<TWindowItemCursor *>(this->get_array_entry(1));
     e0->set_text_entry_string(id, 0);
     e1->x = 24.0f + (12.0f + (8.0f + n));
     target_size.x = get_base_y(width);
@@ -85,7 +85,7 @@ void TWindowQuantity::set_entry_count(TItem *item) {
     s32 amount;
     TWindowItemNumber *entry;
 
-    entry = (TWindowItemNumber *)get_array_entry(1);
+    entry = static_cast<TWindowItemNumber *>(get_array_entry(1));
     if (item == NULL) {
         entry->value = 0;
         return;
@@ -99,5 +99,5 @@ void TWindowQuantity::set_entry_count(TItem *item) {
 }
 
 void TWindowQuantity::set_quantity(s32 quantity) {
-    ((TWindowItemNumber *)get_array_entry(1))->value = quantity;
+    static_cast<TWindowItemNumber *>(get_array_entry(1))->value = quantity;
 }

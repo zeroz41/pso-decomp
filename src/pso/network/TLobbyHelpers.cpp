@@ -1,158 +1,20 @@
-#include "pso/system/TLanguage.h"
 #include "pso/enemy/EnemyStateRecord.h"
-#include "pso/network/TProtocol.h"
-#include "pso/ui/window/TWindowMenu.h"
 #include "pso/map/FloorPopulation.h"
 #include "pso/network/LegacyEnemyKill.h"
 #include "pso/quest/TQuestListOnline.h"
-#include "pso/ui/window/TWindowMakeTeam.h"
-#include "pso/ui/frontend/TAdEnterSerialAccessGC.h"
-#include "pso/network/TPlyJoinLobbyEntry.h"
-#include "pso/ui/frontend/TAdEnterPasswordGC.h"
 #include "pso/player/PlayerSlots.h"
-#include "pso/ui/window/TWindowMenuTeamStatus.h"
 #include "pso/player/PlayerSyncRecord.h"
 #include "pso/quest/QuestFloorDesignation.h"
-#include "pso/map/MapSetData.h"
-#include "pso/object/TObjControl.h"
 #include "pso/network/TPacket.h"
-#include "ArrayCount.h"
-#include "pso/network/TLobby.h"
 #include "pso/network/TDialCut.h"
-#include "pso/system/TextGroup.h"
 
-// Helpers of the lobby code: byte swaps of the records a joining player is sent, record copies, the packets that
-// end a join, and small accessors of the windows and input buffers the lobby reads.
+// Helpers of the lobby code: byte swaps of the records a joining player is sent, record copies and the packets that
+// end a join.
 
-void *TProtocol::operator new(size_t size) {
-    return obj_heap->heap_alloc(size);
-}
-
-char *get_password_input_buffer(void) {
-    return TAdEnterPasswordGC::input_buffer;
-}
-
-const char *get_online_message_text(s32 id) {
-    return text_language_group_table[TEXT_GROUP_ONLINE_MESSAGES][id];
-}
-
-const char *get_connection_message_text(s32 id) {
-    return text_language_group_table[TEXT_GROUP_CONNECTION_MESSAGES][id];
-}
-
-char *get_raw_serial_input_buffer(void) {
-    return TAdEnterSerialAccessGC::raw_serial_buffer;
-}
-
-char *get_serial_number_string() {
-    return TAdEnterSerialAccessGC::hex_to_decimal_string(get_raw_serial_input_buffer());
-}
-
-char *get_access_key_input_buffer(void) {
-    return TAdEnterSerialAccessGC::access_key_input_buffer;
-}
-
-int TWindowMakeTeam::is_registered() {
-    return flags & 1;
-}
-
-u8 TWindowMakeTeam::read_mode() {
-    return mode;
-}
-
-u8 TWindowMakeTeam::get_mode() {
-    return mode;
-}
-
-s32 TWindowMakeTeam::get_kind() {
-    return kind;
-}
-
-int TWindowMakeTeam::is_closed() {
-    return (flags & 2) != 0;
-}
-
-int TWindowMenuIconLine::is_cancelled() {
-    return (this->state_flags & STATE_FLAG_CANCELLED) != 0;
-}
-
-int TWindowMenuIconLine::is_decided() {
-    return (this->state_flags & STATE_FLAG_DECIDED) != 0;
-}
-
-void TWindowMenu::disable_cursor_wrap() {
-    menu_flags |= 0x1;
-}
-
-void set_quest_list_online_state(s32 state) {
-    if (quest_list_online_instance != NULL) {
-        quest_list_online_instance->set_state(state);
-    }
-}
-
-void set_area_random_seed(int a0) {
-    area_random_seed = a0;
-}
-
-void set_item_drop_server_seed(u32 seed) {
-    item_drop_server_seed = seed;
-}
-
-void __ct__16TPlyGuildCardTagFRC16TPlyGuildCardTag(void *to, void *from) {
-    TPlyGuildCardTag *dst = (TPlyGuildCardTag *)to;
-    TPlyGuildCardTag *src = (TPlyGuildCardTag *)from;
-    dst->m_tag0 = src->m_tag0;
-    dst->m_tag1 = src->m_tag1;
-    dst->m_tag2 = src->m_tag2;
-    dst->m_guildcard_number = src->m_guildcard_number;
-}
-
-inline void copy_guild_card_tag_triplet(gc_tag *dst, gc_tag *src) {
-    dst->tag0 = src->tag0;
-    dst->tag1 = src->tag1;
-    dst->tag2 = src->tag2;
-}
-
-inline ActionPalette *ActionPalette::copy(ActionPalette *src) {
-    bank = src->bank;
-    copy_guild_card_tag_triplet(&m_tags[0], &src->m_tags[0]);
-    copy_guild_card_tag_triplet(&m_tags[1], &src->m_tags[1]);
-    copy_guild_card_tag_triplet(&m_tags[2], &src->m_tags[2]);
-    copy_guild_card_tag_triplet(&m_tags[3], &src->m_tags[3]);
-    copy_guild_card_tag_triplet(&m_tags1[0], &src->m_tags1[0]);
-    copy_guild_card_tag_triplet(&m_tags1[1], &src->m_tags1[1]);
-    copy_guild_card_tag_triplet(&m_tags1[2], &src->m_tags1[2]);
-    copy_guild_card_tag_triplet(&m_tags1[3], &src->m_tags1[3]);
-    return this;
-}
-
-inline TPlyDispConfig *TPlyDispConfig::copy_full(TPlyDispConfig *src) {
-    m_primary_palette.copy(&src->m_primary_palette);
-    m_secondary_palette.copy(&src->m_secondary_palette);
-    return this;
-}
-
-inline TPlyCharData *copy_char_data(TPlyCharData *dst, TPlyCharData *src) {
-    dst->m_num_items = src->m_num_items;
-    dst->m_hp_materials_used = src->m_hp_materials_used;
-    dst->m_tp_materials_used = src->m_tp_materials_used;
-    dst->m_language = src->m_language;
-    __memcpy(dst->m_items, src->m_items, sizeof(dst->m_items));
-    __memcpy(&dst->m_stats, &src->m_stats, sizeof(dst->m_stats));
-    __memcpy(&dst->m_disp_part2, &src->m_disp_part2, sizeof(dst->m_disp_part2));
-    dst->m_config.copy_full(&src->m_config);
-    __memcpy(dst->m_tech_levels, src->m_tech_levels, sizeof(dst->m_tech_levels));
-    return dst;
-}
-
-TPlyJoinLobbyEntry *copy_join_lobby_entry(TPlyJoinLobbyEntry *dst, TPlyJoinLobbyEntry *src) {
-    __ct__16TPlyGuildCardTagFRC16TPlyGuildCardTag(&dst->tag, &src->tag);
-    dst->ip_addr = src->ip_addr;
-    dst->client_id = src->client_id;
-    __memcpy(dst->name, src->name, sizeof(dst->name));
-    copy_char_data(&dst->char_data, &src->char_data);
-    return dst;
-}
+// The name is copied in member order, before the character.
+TPlyJoinLobbyEntry::TPlyJoinLobbyEntry(const TPlyJoinLobbyEntry &other)
+    : tag(other.tag), ip_addr(other.ip_addr), client_id(other.client_id),
+      char_data((__memcpy(name, other.name, sizeof(name)), other.char_data)) {}
 
 void EnemyStateRecord::bswap() {
     bswap_32(reinterpret_cast<u32 *>(&flags));
@@ -240,17 +102,17 @@ void bswap_and_handle_packet(G_SetQuestFlags_V2_V3_6x6F *packet, int client_id) 
 }
 
 inline void bswap_header_fields(extended_game_command_header *header) {
-    bswap_16(&header->header.entity_id);
-    bswap_32(&header->size);
+    bswap_16(&header->entity_id);
+    bswap_32(&header->total_size);
 }
 
 void bswap_extended_subcommand_header(extended_game_command_header *header) {
     bswap_header_fields(header);
 }
 
-void bswap_and_send_extended_subcommand(void *p, u32 client_id) {
-    bswap_extended_subcommand_header((extended_game_command_header *)p);
-    ((long_game_command_union *)p)->send_to_client(client_id);
+void bswap_and_send_extended_subcommand(extended_game_command_header *packet, u32 client_id) {
+    bswap_extended_subcommand_header(packet);
+    packet->send_to_client(client_id);
 }
 
 void set_lobby_player_count(int a0) {

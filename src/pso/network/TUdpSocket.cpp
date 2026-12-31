@@ -429,7 +429,7 @@ s16 TUdpSocket::handle_socket_event(s16 received, NetworkReceivePrefix *event) {
     }
     if (received == 0) {
         event->buf = socket->m_packet_buffer;
-        socket->m_event = *(UdpSocketEventRecord *)event;
+        socket->m_event = *(UdpDatagram *)event;
         event->len = 2048;
     } else {
         socket->m_buffer_cleared = false;

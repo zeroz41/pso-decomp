@@ -293,25 +293,25 @@ void clear_floor_population(void) {
     floor_decoration_row_count = 0;
     floor_decoration_row_count_b = 0;
     lbl_805D6100 = 0;
-    for (s32 i = 17; i >= 0; i--) {
+    for (s32 i = FLOOR_COUNT - 1; i >= 0; i--) {
         if (floor_set_archives[i].enemies != NULL) {
             floor_set_archive_pool->free(floor_set_archives[i].enemies);
             floor_set_archives[i].enemies = NULL;
         }
     }
-    for (s32 i = 17; i >= 0; i--) {
+    for (s32 i = FLOOR_COUNT - 1; i >= 0; i--) {
         if (floor_set_archives[i].objects != NULL) {
             floor_set_archive_pool->free(floor_set_archives[i].objects);
             floor_set_archives[i].objects = NULL;
         }
     }
-    for (s32 i = 17; i >= 0; i--) {
+    for (s32 i = FLOOR_COUNT - 1; i >= 0; i--) {
         if (floor_enemy_group_table[i].enemy_rows != NULL) {
             floor_saved_row_heap->heap_free(floor_enemy_group_table[i].enemy_rows);
             floor_enemy_group_table[i].enemy_rows = NULL;
         }
     }
-    for (s32 i = 17; i >= 0; i--) {
+    for (s32 i = FLOOR_COUNT - 1; i >= 0; i--) {
         if (floor_enemy_group_table[i].object_rows != NULL) {
             floor_saved_row_heap->heap_free(floor_enemy_group_table[i].object_rows);
             floor_enemy_group_table[i].object_rows = NULL;
@@ -381,9 +381,9 @@ s32 load_map_decoration_rows(s32 map, s32 grp, s32 room) {
         return 0;
     }
     if (is_ult_map()) {
-        replace_file_extension(path, (char *)r->decoration_set_name, "ad.dat");
+        replace_file_extension(path, r->decoration_set_name, "ad.dat");
     } else {
-        replace_file_extension(path, (char *)r->decoration_set_name, "d.dat");
+        replace_file_extension(path, r->decoration_set_name, "d.dat");
     }
     size = get_resource_file_size(path);
     if (size < 0) {
@@ -1373,7 +1373,7 @@ s32 TSetManager::load_floor_enemy_group_entries(s32 idx, FloorObjectSetRow *src,
         }
         t->object_rows =
             (FloorSavedSetRow *)floor_saved_row_heap->heap_alloc(t->object_count * sizeof(FloorSavedSetRow));
-        memset(t->object_rows, 0, t->object_count * 8);
+        memset(t->object_rows, 0, t->object_count * sizeof(FloorSavedSetRow));
         s = src;
         d = t->object_rows;
         for (i = 0; i < n; i++) {
@@ -1421,7 +1421,7 @@ s32 init_quest_floor_enemies(s32 idx, EnemySetRecord *src, u32 size) {
             s++;
         }
         t->enemy_rows = (FloorSavedSetRow *)floor_saved_row_heap->heap_alloc(t->enemy_count * sizeof(FloorSavedSetRow));
-        memset(t->enemy_rows, 0, t->enemy_count * 8);
+        memset(t->enemy_rows, 0, t->enemy_count * sizeof(FloorSavedSetRow));
         s = src;
         d = t->enemy_rows;
         for (i = 0; i < (s32)(sz / sizeof(EnemySetRecord)); i++) {

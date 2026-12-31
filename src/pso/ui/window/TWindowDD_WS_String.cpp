@@ -42,7 +42,7 @@ TWindowDD_WS_String::TWindowDD_WS_String(NJS_POINT2 *pos, NJS_POINT2 *size, cons
     start_position = *pos;
     end_position = *size;
     text_style = style;
-    entry = (TWindowItemString *)get_array_entry(0);
+    entry = static_cast<TWindowItemString *>(get_array_entry(0));
     if (entry != NULL) {
         entry->set_text_entry_string(str, 0x80);
         entry->x = 0.0f;
@@ -59,14 +59,14 @@ TWindowDD_WS_String::TWindowDD_WS_String(NJS_POINT2 *pos, NJS_POINT2 *size, cons
 TWindowDD_WS_String::~TWindowDD_WS_String() {}
 
 void TWindowDD_WS_String::set_first_entry_text(const char *str) {
-    TWindowItemString *entry = (TWindowItemString *)get_array_entry(0);
+    TWindowItemString *entry = static_cast<TWindowItemString *>(get_array_entry(0));
     if (entry != NULL) {
         entry->set_text_entry_string(str, 0x80);
     }
 }
 
 void TWindowDD_WS_String::fit_width_to_text() {
-    TWindowItemString *entry = (TWindowItemString *)get_array_entry(0);
+    TWindowItemString *entry = static_cast<TWindowItemString *>(get_array_entry(0));
     if (entry != NULL) {
         measure_message_text_width_default(entry);
         target_size.x = __fmadds(2.0f, window_dd_frame_margin, entry->width);
@@ -92,7 +92,7 @@ void TWindowDD_WS_String::move_to_start(s32 ticks) {
 void TWindowDD_WS_String::run_task() {
     update_window();
     update_fade();
-    update_window_entry_list(reinterpret_cast<const WindowLayoutEntries *>(&entry_list));
+    update_window_entry_list(&entry_list);
 }
 
 void TWindowDD_WS_String::draw_entry_if_visible(WindowDrawContext *context) {

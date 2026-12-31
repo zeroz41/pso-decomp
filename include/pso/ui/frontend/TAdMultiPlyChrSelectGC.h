@@ -208,7 +208,7 @@ struct TAdMultiPlyChrSelectGC : public TObject {
     TWindowMenu *create_choice_menu();
     void collect_player_slots();
     s32 get_slot_window_port();
-    u8 *format_player_number_text(s32 player_number);
+    char *format_player_number_text(s32 player_number);
     void update_save_leave();
     void update_save_slot_a_save_failed();
     void update_save_original_missing_notice();

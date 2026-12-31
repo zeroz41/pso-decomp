@@ -21,13 +21,13 @@ char texture_prs_stream_filename_buffer[128];
 // The texture entries and the 28-byte name slots bind_gvm_texture_list loads a PVM through (512 of each,
 // allocated by init_buffers).
 NJS_TEXNAME *temporary_texture_entries;
-s32 temporary_texture_names;
+char *temporary_texture_names;
 
 void init_buffers(void) {
     NJS_TEXNAME *entries = static_cast<NJS_TEXNAME *>(xmalloc(TEMPORARY_TEXTURE_COUNT * sizeof(NJS_TEXNAME)));
     temporary_texture_entries = entries;
     memset(entries, 0, TEMPORARY_TEXTURE_COUNT * sizeof(NJS_TEXNAME));
-    temporary_texture_names = (saddr)xmalloc(TEMPORARY_TEXTURE_COUNT * 28);
+    temporary_texture_names = (char *)xmalloc(TEMPORARY_TEXTURE_COUNT * 28);
 }
 
 s32 load_texture_if_valid(NJS_TEXLIST *texlist) {

@@ -218,7 +218,7 @@ TBoss6Type1::TBoss6Type1(TObject *parent, Boss6BodySpawnParams *params) : TObjEn
     texlist = 0;
     model = 0;
     VecCopy(&position, &boss6_type1_spawn_position);
-    copy_xyz(&rotation, const_cast<s32 *>(boss6_type1_spawn_rotation));
+    copy_xyz(&rotation, boss6_type1_spawn_rotation);
     VecCopy(&prev_position, VecCopy(&home_position, VecCopy(&center, &position)));
     init_collision_body_parts(collision_body_parts, ARRAY_COUNT(collision_body_parts));
     update_position();
@@ -606,14 +606,14 @@ void TBoss6Type1::init_motions() {
 }
 
 void TBoss6Type1::advance_animations() {
-    s32 cur = *(const s32 *)&boss6_type1_main_anim_index;
+    const s32 &cur = boss6_type1_main_anim_index;
     s32 i;
     Boss6PartMotion *a;
     f32 len;
     f32 b;
     f32 lim;
-    s32 n = *(const s32 *)&boss6_type1_anim_count;
-    for (i = 0; i < n; i++) {
+    const s32 &count = boss6_type1_anim_count;
+    for (i = 0; i < count; i++) {
         if (i == cur)
             continue;
         a = &motion_state.part_motions[i];
@@ -1184,8 +1184,8 @@ void TBoss6Type1::check_laser_hits() {
             continue;
         }
         inside = 1;
-        VecCopy(&pts[0], (const Vec *)((void *)VecCopy(p3, (const Vec *)((void *)VecCopy(p4, pA)))));
-        VecCopy(p1, (const Vec *)((void *)VecCopy(p2, pB)));
+        VecCopy(&pts[0], VecCopy(p3, VecCopy(p4, pA)));
+        VecCopy(p1, VecCopy(p2, pB));
         off.x = -500.0f * sin_table_lookup(rotation.y);
         off.y = 0.0f;
         off.z = -500.0f * cos_table_lookup(rotation.y);

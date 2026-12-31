@@ -131,9 +131,8 @@ Vec map_warp_destination_offsets[4] = {
 // Screen position of the warp id string: one entry for a single screen, then the
 // split-screen views of camera 2 (1 entry), 3 (2) and 4 (4), see TObjWarpString::get_screen_position.
 WarpStringScreenPosition warp_string_screen_position_table[10] = {
-    { { 320.0f }, { 200.0f } }, { { 320.0f }, { 120.0f } }, { { 320.0f }, { 260.0f } }, { { 160.0f }, { 120.0f } },
-    { { 480.0f }, { 120.0f } }, { { 320.0f }, { 260.0f } }, { { 160.0f }, { 120.0f } }, { { 480.0f }, { 120.0f } },
-    { { 160.0f }, { 260.0f } }, { { 480.0f }, { 260.0f } },
+    { 320.0f, 200.0f }, { 320.0f, 120.0f }, { 320.0f, 260.0f }, { 160.0f, 120.0f }, { 480.0f, 120.0f },
+    { 320.0f, 260.0f }, { 160.0f, 120.0f }, { 480.0f, 120.0f }, { 160.0f, 260.0f }, { 480.0f, 260.0f },
 };
 
 void bswap_6x94_inter_level_warp(G_InterLevelWarp_6x94 *packet) {
@@ -1048,30 +1047,29 @@ void TObjWarpString::render() {
     f32 y;
     f32 yt;
     f32 yb;
-    WarpStringPos pos;
     u32 color;
     u32 width;
 
-    pos.packed = get_screen_position(client_id);
+    WarpStringScreenPosition pos = get_screen_position(client_id);
     width = calc_text_width(text) >> 1;
-    pos.xy.x -= (f32)width;
-    y = pos.xy.y;
+    pos.x -= (f32)width;
+    y = pos.y;
     color = (u8)alpha << 24;
-    draw_menu_text(pos.xy.x - 2.0f, yt = y - 2.0f, text, color);
-    draw_menu_text(pos.xy.x, yt, text, color);
-    draw_menu_text(xr = 2.0f + pos.xy.x, yt, text, color);
-    draw_menu_text(pos.xy.x - 2.0f, y, text, color);
+    draw_menu_text(pos.x - 2.0f, yt = y - 2.0f, text, color);
+    draw_menu_text(pos.x, yt, text, color);
+    draw_menu_text(xr = 2.0f + pos.x, yt, text, color);
+    draw_menu_text(pos.x - 2.0f, y, text, color);
     draw_menu_text(xr, y, text, color);
-    draw_menu_text(pos.xy.x - 2.0f, yb = 2.0f + y, text, color);
-    draw_menu_text(pos.xy.x, yb, text, color);
+    draw_menu_text(pos.x - 2.0f, yb = 2.0f + y, text, color);
+    draw_menu_text(pos.x, yb, text, color);
     draw_menu_text(xr, yb, text, color);
     color = ((u8)alpha << 24) | 0xFFFFFF;
     begin_effect_render();
-    draw_menu_text(pos.xy.x, y, text, color);
+    draw_menu_text(pos.x, y, text, color);
     end_effect_render();
 }
 
-s64 TObjWarpString::get_screen_position(u16 client_id) {
+WarpStringScreenPosition TObjWarpString::get_screen_position(u16 client_id) {
     const WarpStringScreenPosition *p = warp_string_screen_position_table;
     if (is_split_screen_active() == 1) {
         switch (TCameraCtrl::get_camera_view_count()) {
@@ -1087,7 +1085,7 @@ s64 TObjWarpString::get_screen_position(u16 client_id) {
         }
         p += TCameraCtrl::get_split_screen_view_index(client_id);
     }
-    return *(const s64 *)p;
+    return *p;
 }
 
 TObjWarpString *create_TObjWarpString(char *text, u16 client_id) {

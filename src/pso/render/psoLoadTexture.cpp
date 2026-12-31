@@ -15,8 +15,6 @@
 #include "pso/system/MallocLoadFilePrc.h"
 #include "pso/system/FileExtension.h"
 
-// A GVM texture archive's header ("GVMH").
-
 u8 *gvm_read_cursor;
 
 s32 read_u16_le() {
@@ -44,6 +42,7 @@ int read_file_header(u8 *cursor, GvmFileHeader *hdr) {
     hdr->size = read_u32_le();
     hdr->flags = read_u16_le();
     hdr->count = read_u16_le();
+    // The fields are big-endian, so reading them low byte first reverses them.
     bswap_32(&hdr->size);
     bswap_16(&hdr->flags);
     bswap_16(&hdr->count);

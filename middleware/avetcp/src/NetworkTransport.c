@@ -33,14 +33,30 @@ typedef struct PppAuthBuffers {
 } PppAuthBuffers;
 LAYOUT_ASSERT(PppAuthBuffers_size, sizeof(PppAuthBuffers) == 0xA88);
 
+/* A PppFrame's buffer: the record, then the room its data points into. */
+typedef union PppFrameBuffer70 {
+    PppFrame frame;
+    u32 words[70];
+} PppFrameBuffer70;
+
+typedef union PppFrameBuffer550 {
+    PppFrame frame;
+    u32 words[550];
+} PppFrameBuffer550;
+
+typedef union PppFrameBuffer1030 {
+    PppFrame frame;
+    u32 words[1030];
+} PppFrameBuffer1030;
+
 typedef struct NetworkPacketBufferStorage {
     u8 packet_slots[4][1500];
-    u32 workspace_70_a[70];
-    u32 workspace_550_a[550];
-    u32 workspace_550_b[550];
-    u32 workspace_1030[1030];
-    u32 workspace_70_b[70];
-    u32 workspace_550_pair[2][550];
+    PppFrameBuffer70 workspace_70_a;
+    PppFrameBuffer550 workspace_550_a;
+    PppFrameBuffer550 workspace_550_b;
+    PppFrameBuffer1030 workspace_1030;
+    PppFrameBuffer70 workspace_70_b;
+    PppFrameBuffer550 workspace_550_pair[2];
 } NetworkPacketBufferStorage;
 LAYOUT_ASSERT(NetworkPacketBufferStorage_size, sizeof(NetworkPacketBufferStorage) == 0x4C18);
 
@@ -228,11 +244,11 @@ void init_net_buffer_desc(PppBuffers *bufs) {
     bufs->pool = (u8 *)network_packet_buffer_storage.workspace_550_pair;
     bufs->npool = 2;
     bufs->pool_words = 550;
-    bufs->packet = (PppFrame *)network_packet_buffer_storage.workspace_70_b;
-    bufs->frame_out = (PppFrame *)network_packet_buffer_storage.workspace_1030;
-    bufs->ip_out = (PppFrame *)network_packet_buffer_storage.workspace_550_b;
-    bufs->frame_in = (PppFrame *)network_packet_buffer_storage.workspace_550_a;
-    bufs->reply = (PppFrame *)network_packet_buffer_storage.workspace_70_a;
+    bufs->packet = &network_packet_buffer_storage.workspace_70_b.frame;
+    bufs->frame_out = &network_packet_buffer_storage.workspace_1030.frame;
+    bufs->ip_out = &network_packet_buffer_storage.workspace_550_b.frame;
+    bufs->frame_in = &network_packet_buffer_storage.workspace_550_a.frame;
+    bufs->reply = &network_packet_buffer_storage.workspace_70_a.frame;
     bufs->headroom = 24;
     bufs->packet_words = 70;
     bufs->frame_out_words = 1030;
@@ -453,8 +469,7 @@ s32 configure_modem_options(s32 ms_mode, s32 error_correction, s32 compression, 
         if (result != 1 && result != -8) {
             return -1;
         }
-        cmd = (char *)(cmd_len + (uaddr)cmd);
-        cmd++;
+        cmd += cmd_len + 1;
         count--;
     }
     return 0;
@@ -570,7 +585,7 @@ after_close:
 
 s32 open_network_transport(NetTransportOpenCfg *cfg) {
     PppoeNames *names = &pppoe_discovery_name_storage;
-    char *name;
+    const char *name;
     s32 ret;
     if (send_ring_buffer_base == NULL) {
         return 2;
@@ -588,7 +603,7 @@ s32 open_network_transport(NetTransportOpenCfg *cfg) {
         if (cfg->modem_name != NULL) {
             name = cfg->modem_name;
         } else {
-            name = (char *)modem_default_connect_argument;
+            name = modem_default_connect_argument;
         }
         unlock_mutex(net_thread_state.mutex);
         ret = MDMInit(name);

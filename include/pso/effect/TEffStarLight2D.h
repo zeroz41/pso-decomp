@@ -6,14 +6,6 @@
 #include <stddef.h>
 #include <dolphin/mtx/GeoTypes.h>
 
-union StarLightColor {
-    struct {
-        u8 a, r, g, b;
-    } channels;
-
-    u32 packed;
-};
-
 struct StarLightParameters {
     f32 width;
     f32 speed;
@@ -45,7 +37,6 @@ public:
     StarLightParameters parameters;
 };
 
-LAYOUT_ASSERT(StarLightColorSize, sizeof(StarLightColor) == 4);
 LAYOUT_ASSERT(StarLightParametersSize, sizeof(StarLightParameters) == 0x14);
 LAYOUT_ASSERT(TEffStarLight2DSize, sizeof(TEffStarLight2D) == 0x4C);
 LAYOUT_ASSERT(StarLightPositionOffset, offsetof(TEffStarLight2D, position) == 0x2C);

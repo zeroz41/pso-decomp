@@ -30,7 +30,7 @@ struct TNeedleShoot : public TObject {
     TObjColli *collider;
     Vec pos;
     u8 pad_78[0x10];
-    Vec pad_88; // set to 1, 1, 1
+    Vec scale; // set to 1, 1, 1, never read (inferred name)
     Vec dir;
     s32 rotation_x; // atan2 angles of the direction, set in the ctor
     s32 rotation_y;

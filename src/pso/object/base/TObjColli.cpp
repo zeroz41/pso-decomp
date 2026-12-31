@@ -164,7 +164,7 @@ void TObjColli::free_collision_body_parts() {
     }
 }
 
-void *TObjColli::set_collision_body(CollisionBody *body) {
+CollisionBody *TObjColli::set_collision_body(CollisionBody *body) {
     body_count = 1;
     bodies = body;
     body_flags = &own_body_flags;

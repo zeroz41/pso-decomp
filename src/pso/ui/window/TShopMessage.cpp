@@ -39,7 +39,7 @@ TWindowMessagePage *TShopMessage::create_window(const NJS_POINT2 *position, cons
     else
         scale = 1.0f;
     if (window == NULL) {
-        window = (TWindowMessagePage *)TWindowMessagePage::set_text(position, extent, 1);
+        window = TWindowMessagePage::set_text(position, extent, 1);
         window->set_position_xy(scale, scale);
         return window;
     }
@@ -54,7 +54,7 @@ TWindowMessagePage *TShopMessage::create_message_window(const NJS_POINT2 *positi
     else
         scale = 1.0f;
     if (window == NULL) {
-        window = (TWindowMessagePage *)TWindowMessagePage::create(position, extent, 1, flags);
+        window = TWindowMessagePage::create(position, extent, 1, flags);
         window->set_position_xy(scale, scale);
         return window;
     }

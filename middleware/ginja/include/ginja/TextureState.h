@@ -9,7 +9,8 @@ extern "C" {
 #endif
 
 
-// The image description at the start of a GVRT chunk: GX format and attribute bits, then the size.
+// The image description at the start of a GVRT chunk: GX format and attribute bits, then the size. The file's is
+// big-endian, though the chunk's tag and length are little-endian.
 struct GvrTextureDesc {
     u32 format;
     u16 width;

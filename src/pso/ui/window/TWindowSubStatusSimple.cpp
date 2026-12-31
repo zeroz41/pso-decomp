@@ -14,7 +14,7 @@
 
 TWindowSubStatusSimple *sub_status_simple_instance;
 
-extern "C" void update_transition_anim_if_active(TWindowCallBack *, WindowDrawContext *);
+void update_transition_anim_if_active(TWindowCallBack *, WindowDrawContext *);
 
 TWindowSubStatusSimple::TWindowSubStatusSimple(TObject *parent, s32 client) : TObject(parent) {
     this->parent = parent;
@@ -95,7 +95,7 @@ void TWindowSubStatusSimple::update_transition_anim() {
     draw_lobby_location_text(this->position1X, this->position1Y, -1.5f, fade1);
 }
 
-extern "C" void update_transition_anim_if_active(TWindowCallBack *, WindowDrawContext *) {
+void update_transition_anim_if_active(TWindowCallBack *, WindowDrawContext *) {
     if (sub_status_simple_instance != NULL) {
         sub_status_simple_instance->update_transition_anim();
     }

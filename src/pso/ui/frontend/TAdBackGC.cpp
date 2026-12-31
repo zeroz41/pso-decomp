@@ -12,9 +12,8 @@
 #include "pso/system/task/TObject.h"
 
 NJS_TEXNAME chr_select_ad_pic_2_texnames[8] = {
-    { (char *)"f256_adpic01", 0, 0 }, { (char *)"f256_adpic02", 0, 0 }, { (char *)"f256_adpic03", 0, 0 },
-    { (char *)"f256_adpic04", 0, 0 }, { (char *)"f128_adpic05", 0, 0 }, { (char *)"f128_adpic06", 0, 0 },
-    { (char *)"f128_adpic07", 0, 0 }, { (char *)"f128_adpic08", 0, 0 },
+    { "f256_adpic01", 0, 0 }, { "f256_adpic02", 0, 0 }, { "f256_adpic03", 0, 0 }, { "f256_adpic04", 0, 0 },
+    { "f128_adpic05", 0, 0 }, { "f128_adpic06", 0, 0 }, { "f128_adpic07", 0, 0 }, { "f128_adpic08", 0, 0 },
 };
 NJS_TEXLIST chr_select_ad_pic_2_texture_descriptor = { chr_select_ad_pic_2_texnames, 8 };
 const char *TAdBackGC::class_name = "TAdBackGC";

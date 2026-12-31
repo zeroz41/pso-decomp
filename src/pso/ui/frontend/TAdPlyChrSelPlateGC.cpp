@@ -16,19 +16,18 @@
 const char *TAdPlyChrSelPlateGC::name = "TAdPlyChrSelPlateGC";
 
 TAdPlyChrSelPlateGC::TAdPlyChrSelPlateGC(TObject *parent, ChrSelPlateLayout *layout) : TObject(parent) {
-    SelectionPlateInit *state = reinterpret_cast<SelectionPlateInit *>(this);
     s32 i;
-    state->name = name;
-    state->settings = layout->settings;
-    state->frame = -1;
-    state->count = 0;
-    for (i = 0; i < ARRAY_COUNT(state->shown); ++i) {
-        state->shown[i] = 0;
-        state->progress[i] = 0.0f;
-        state->color[i][0] = 0;
-        state->color[i][1] = 0;
-        state->color[i][2] = 0;
-        state->color[i][3] = 0;
+    m_name = name;
+    settings = layout->settings;
+    animation_frame = -1;
+    plate_count = 0;
+    for (i = 0; i < ARRAY_COUNT(plate_shown); i++) {
+        plate_shown[i] = 0;
+        plate_progress[i] = 0.0f;
+        plate_color[i].r = 0;
+        plate_color[i].g = 0;
+        plate_color[i].b = 0;
+        plate_color[i].a = 0;
     }
     plate_size = layout->size;
     active_color = layout->color;

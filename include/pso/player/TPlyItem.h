@@ -43,6 +43,7 @@ struct PendingItemDrop : PlacementSlot {
     s32 source_id;
     TItemData item;
     PendingItemDrop();
+    TItemData *get_data();
     void set_source_id(s32 id);
     void copy_item_data(TItemData *source);
 };
@@ -130,7 +131,7 @@ s32 copy_equipped_weapon_and_mag(s32 count, const TPlyInventoryItem *source, TPl
 s32 check_player_action_allowed();
 s32 selected_character_has_item(s32 item_id);
 void remove_list_entry_by_id(s32 id);
-void *reset(TPlyInventoryItem *item);
+void reset(TPlyInventoryItem *item);
 void start_placement_search(TPutPosCtrl *queue, Vec *pos, TObjBase *source);
 
 struct InventorySortEntry {
@@ -155,8 +156,8 @@ inline s32 is_count_positive(s32 *count) {
     return *count > 0;
 }
 
-inline TItemData *TPlyInventoryItem::get_data() {
-    return &m_data;
+inline TItemData *PendingItemDrop::get_data() {
+    return &item;
 }
 
 inline void PendingItemDrop::set_source_id(s32 id) {

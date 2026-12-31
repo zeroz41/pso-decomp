@@ -451,10 +451,10 @@ inline void LockOnTargetPart::reset_target_part_entry() {
 inline void LockOnSelection::reset_state() {
     target.reset_target();
     cursor_target.reset_target();
-    unk_8.init();
-    unk_0 = 0xffff;
-    unk_2 = 0;
-    unk_4 = 0.0f;
+    palette_tag.init();
+    id = NO_ENTITY_ID;
+    flag = 0;
+    value = 0.0f;
 }
 
 inline ActionListBase::~ActionListBase() {}

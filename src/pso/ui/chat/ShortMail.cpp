@@ -173,9 +173,9 @@ void send_simple_mail(s32 target_card_id, void *message) {
     if (TLobby::protocol_instance != NULL) {
         own_card = TWindowSubComCard::get_own_guild_card();
         mail.tag = TLobby::protocol_instance->m_guildcard_tag;
+        // The game copies the name as if the packet held 24 bytes of it: what follows overwrites the excess.
         strncpy(mail.name, own_card->get_name(), sizeof(own_card->name) - 1);
         mail.to_guildcard_number = target_card_id;
-        // The game terminates the name as if it were 24 bytes long; the byte lands in the text.
         mail.name[sizeof(own_card->name) - 1] = 0;
         strncpy(mail.text, (char *)message, SHORT_MAIL_TEXT_SIZE - 1);
         mail.text[SHORT_MAIL_TEXT_SIZE - 1] = 0;

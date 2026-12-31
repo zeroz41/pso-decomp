@@ -61,7 +61,7 @@ enum chara_control_state {
     CONTROL_STATE_LOCAL = 1,      // this machine's pad (is_locally_controlled)
     CONTROL_STATE_REMOTE = 2,     // another machine: its packets
     CONTROL_STATE_LOCAL_NPC = 3,  // an NPC partner this machine's TNpcPlayer drives
-    CONTROL_STATE_SCRIPT = 6,     // a script (TObjPlayer::is_script_controlled)
+    CONTROL_STATE_SCRIPT = 6,     // a script (is_script_controlled)
     CONTROL_STATE_FIXED_POSE = 7, // none: it holds a fixed pose (is_in_fixed_pose)
 };
 
@@ -85,6 +85,10 @@ public:
     s32 is_remotely_controlled();
     // CONTROL_STATE_LOCAL: this machine drives it.
     s32 is_locally_controlled();
+    // CONTROL_STATE_SCRIPT: a script drives it.
+    s32 is_script_controlled();
+    // A player this machine drives.
+    s32 is_local_player();
     // CONTROL_STATE_FIXED_POSE: the owner holds a fixed pose its mag aligns to.
     s32 is_in_fixed_pose();
     void calc_attach_pos();
@@ -156,6 +160,8 @@ public:
     // Records a non-null attacker's entity id as the attack source.
     void attach_mine_trap(TObjBase *attacker);
     u16 get_local_attacker_id();
+    u16 get_attacker_id();
+    void set_attacker_id(u16 id);
     void clear_immunity_flags();
     // Status-effect particles at body_center; play_sound adds the cue.
     void spawn_poison_effect(s32 play_sound);
@@ -224,7 +230,8 @@ public:
     // Clears ACTOR_FLAG_DEAD and refills HP and TP.
     virtual void resurrect();
     virtual void get_anim_node_position(s32 node, Vec *out);
-    virtual u32 vfunc_66(s32 attach_slot);
+    // Nonzero: the weapon in attach_slot leaves the action provider variant alone when it is unequipped.
+    virtual u32 keeps_action_provider_variant(s32 attach_slot);
     virtual int deliver_attack_hits(f32 damage_scale);
     virtual void get_pos(Vec *out);
     virtual void apply_switch_attack();
@@ -251,7 +258,7 @@ public:
     void set_model_id(s16 v);
     s16 get_special_kind();
     s16 get_special_power();
-    void apply_actor_gravity(s32 *ground_position, f32 hover_height);
+    void apply_actor_gravity(Vec *ground_position, f32 hover_height);
     s32 calc_freeze_chance(TObjBase *attacker, TObjBase *target, f32 base_chance);
     s32 calc_shock_chance(TObjBase *attacker, TObjBase *target, f32 power);
     void record_local_damage_if_enabled(TObjBase *attacker, s32 damage);
@@ -407,6 +414,10 @@ inline s32 TObjAction::actor_rand_int(s32 range) {
 
 inline s32 TObjAction::is_locally_controlled() {
     return (u8)(this->control_state == CONTROL_STATE_LOCAL);
+}
+
+inline s32 TObjAction::is_script_controlled() {
+    return this->control_state == CONTROL_STATE_SCRIPT;
 }
 
 inline s16 TObjAction::get_eic() {

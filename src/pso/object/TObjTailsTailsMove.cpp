@@ -44,7 +44,7 @@ void TObjTailsTailsMove::find_vertex_list() {
     NJS_CNK_MODEL *model = tail->chunk_model;
     if (model == NULL || model->vertex_list == NULL)
         return;
-    m_vertices = (u32 *)model->vertex_list;
+    m_vertices = model->vertex_list;
     m_state = STATE_ADVANCE_PHASE;
 }
 
@@ -77,7 +77,7 @@ void TObjTailsTailsMove::transform_vertex_list() {
             return;
         }
         n = p[1] >> 16;
-        stride = (kind + 3) * 4;
+        stride = kind + 3;
         p += 2;
         while (n > 0) {
             v[0] = bits_to_f32(p[0]);
@@ -88,7 +88,7 @@ void TObjTailsTailsMove::transform_vertex_list() {
                 p[1] = f32_bits(v[1]);
                 p[2] = f32_bits(v[2]);
             }
-            p = (u32 *)((u8 *)p + stride);
+            p += stride;
             n--;
         }
         i++;

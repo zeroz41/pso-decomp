@@ -277,7 +277,7 @@ TBoss6SwordShot::TBoss6SwordShot(TObject *owner, const Vec *position, s32 with_p
     VecCopy(&this->position, position);
     this->radius = radius;
     age = 0;
-    v = *(f32 *)get_battle_movement_params(43);
+    v = get_battle_movement_params(43)->values.floats[0];
     damage = (s32)v;
     if (v == 0.0f) {
         damage = 20;

@@ -44,8 +44,8 @@ typedef struct DnsQueryHeader {
 } DnsQueryHeader;
 
 typedef struct DnsQuestion {
-    s16 type;
-    s16 cls;
+    u16 type;
+    u16 cls;
 } DnsQuestion;
 
 LAYOUT_ASSERT(DnsQueryHeader_size_check, sizeof(DnsQueryHeader) == DNS_HEADER_SIZE);
@@ -53,7 +53,7 @@ LAYOUT_ASSERT(DnsQuestion_size_check, sizeof(DnsQuestion) == DNS_QUESTION_FIXED_
 
 s32 dns_compare_addr(DnsAddr *node, DnsAddr *rec);
 
-s32 dns_encode_name(u8 *dst, char *src, s32 max);
+s16 dns_encode_name(u8 *dst, char *src, s16 max);
 
 s32 dns_term(void) {
     s32 ret;
@@ -770,10 +770,9 @@ void complete_pending_request(s16 id, s16 event) {
 }
 
 s32 build_dns_query_aaaa(DnsQuery *q, char *name, s16 len) {
-    s32 dns_encode_name(u8 *dst, char *src, s16 len);
     DnsQueryHeader *h;
     u8 *body;
-    s32 n;
+    s16 n;
     s16 total;
     DnsQuestion qt;
     h = (DnsQueryHeader *)q->msg->data;
@@ -788,7 +787,7 @@ s32 build_dns_query_aaaa(DnsQuery *q, char *name, s16 len) {
     total = DNS_HEADER_SIZE;
     n = dns_encode_name(body, name, len);
     qt.type = DNS_TYPE_AAAA;
-    body += (s16)n;
+    body += n;
     qt.cls = DNS_CLASS_IN;
     total += n;
     NetMemcpy(body, &qt, DNS_QUESTION_FIXED_SIZE);
@@ -798,10 +797,9 @@ s32 build_dns_query_aaaa(DnsQuery *q, char *name, s16 len) {
 }
 
 s32 build_dns_query_a(DnsQuery *q, char *name, s16 len) {
-    s32 dns_encode_name(u8 *dst, char *src, s16 len);
     DnsQueryHeader *h;
     u8 *body;
-    s32 n;
+    s16 n;
     s16 total;
     DnsQuestion qt;
     h = (DnsQueryHeader *)q->msg->data;
@@ -816,7 +814,7 @@ s32 build_dns_query_a(DnsQuery *q, char *name, s16 len) {
     total = DNS_HEADER_SIZE;
     n = dns_encode_name(body, name, len);
     qt.type = DNS_TYPE_A;
-    body += (s16)n;
+    body += n;
     qt.cls = DNS_CLASS_IN;
     total += n;
     NetMemcpy(body, &qt, DNS_QUESTION_FIXED_SIZE);
@@ -825,17 +823,17 @@ s32 build_dns_query_a(DnsQuery *q, char *name, s16 len) {
     return 0;
 }
 
-s32 dns_encode_name(u8 *dst, char *src, s32 max)
+s16 dns_encode_name(u8 *dst, char *src, s16 max)
 {
     s8 c;
     s16 i;
     u8 n;
     u8 *len = dst;
-    s32 ret;
+    s16 ret;
     n = 0;
     i = 0;
     dst++;
-    while (i < (s16)max) {
+    while (i < max) {
         c = *src;
         if (c == '.') {
             *len = n;

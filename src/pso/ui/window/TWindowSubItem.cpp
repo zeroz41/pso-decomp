@@ -96,7 +96,7 @@ void TWindowSubItemList::gray_out_battle_item_entries() {
     TWindowItemIconLine *e;
 
     for (i = 0; i < entry_capacity; i++) {
-        e = (TWindowItemIconLine *)get_array_entry(i);
+        e = static_cast<TWindowItemIconLine *>(get_array_entry(i));
         if (e->has_content() && (e->get_item() & -0x10) == -0x10) {
             e->category_style = 0xFFAAAAAA;
             e->style = 0xFF909090;
@@ -112,7 +112,7 @@ void TWindowSubItemList::gray_out_unusable_entries() {
     TWindowItemIconLine *e;
 
     for (i = 0; i < entry_capacity; i++) {
-        e = (TWindowItemIconLine *)get_array_entry(i);
+        e = static_cast<TWindowItemIconLine *>(get_array_entry(i));
         if (e->has_content() && e->get_item() == -0xFF) {
             e->category_style = 0xFFAAAAAA;
             e->suffix_style = 0xFF909090;
@@ -126,7 +126,7 @@ s32 get_battle_item_id(s32 stat) {
 }
 
 s32 TWindowSubItemList::get_selected_entry() {
-    return ((TWindowItemIconLine *)get_array_entry(selected_index))->get_item();
+    return static_cast<TWindowItemIconLine *>(get_array_entry(selected_index))->get_item();
 }
 
 void TWindowSubItemList::set_cursor(s16 index) {

@@ -18,7 +18,7 @@
 #include "pso/player/TPlyCharData.h"
 #include "pso/player/TPlyDispData.h"
 #include "pso/player/TPlyInventory.h"
-#include "pso/player/TPlySmth.h"
+#include "pso/player/TPlyHardwareId.h"
 #include "pso/player/TPlyClientConfig.h"
 #include "pso/item/TItem.h"
 #include <stddef.h>
@@ -115,7 +115,7 @@ inline void TPlyMeetUserExtension::bswap() {
     for (int i = 0; i < ARRAY_COUNT(tags); ++i) {
         tags[i].bswap();
     }
-    bswap_32(&unknown);
+    bswap_32(&unused);
 }
 
 inline void TRecvPsoRegistConnect::bswap() {

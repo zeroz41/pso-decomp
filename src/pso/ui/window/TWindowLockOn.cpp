@@ -43,7 +43,16 @@ const char *TWindowLockOn::class_name = "TWindowLockOn";
 LockOnPlayerLayout lock_on_window_params = {
     2,
     1,
-    { LAYOUT_RECORD_SPRITE_PART, { 10.0f, 0.0f }, { 34.0f, 29.0f }, 34.0f, 202.0f, 0.5f, -1, &hud_texlist, 0, 4 },
+    { LAYOUT_RECORD_SPRITE_PART,
+      { 10.0f, 0.0f },
+      { 34.0f, 29.0f },
+      34.0f,
+      202.0f,
+      0.5f,
+      0xFFFFFFFF,
+      &hud_texlist,
+      0,
+      4 },
     { LAYOUT_RECORD_TEXT, { 44.0f, 5.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
 };
 
@@ -60,10 +69,10 @@ LockOnEnemyLayout lock_on_window_layout_entries = {
     { LAYOUT_RECORD_TEXT, { 10.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
     { LAYOUT_RECORD_TEXT, { 10.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
     { LAYOUT_RECORD_TEXT, { 10.0f, 20.0f }, 0.7f, 0xFFFFFFFF, 0, NULL },
-    { LAYOUT_RECORD_SPRITE_PART, { 10.0f, 44.0f }, { 32.0f, 28.0f }, 0.0f, 0.0f, 0.1f, -1, &hud_texlist, 1, 6 },
-    { LAYOUT_RECORD_SPRITE_PART, { 26.0f, 44.0f }, { 32.0f, 28.0f }, 0.0f, 0.0f, 0.2f, -1, &hud_texlist, 1, 6 },
-    { LAYOUT_RECORD_SPRITE_PART, { 42.0f, 44.0f }, { 32.0f, 28.0f }, 0.0f, 0.0f, 0.3f, -1, &hud_texlist, 1, 6 },
-    { LAYOUT_RECORD_SPRITE_PART, { 58.0f, 44.0f }, { 32.0f, 28.0f }, 0.0f, 0.0f, 0.4f, -1, &hud_texlist, 1, 6 },
+    { LAYOUT_RECORD_SPRITE_PART, { 10.0f, 44.0f }, { 32.0f, 28.0f }, 0.0f, 0.0f, 0.1f, 0xFFFFFFFF, &hud_texlist, 1, 6 },
+    { LAYOUT_RECORD_SPRITE_PART, { 26.0f, 44.0f }, { 32.0f, 28.0f }, 0.0f, 0.0f, 0.2f, 0xFFFFFFFF, &hud_texlist, 1, 6 },
+    { LAYOUT_RECORD_SPRITE_PART, { 42.0f, 44.0f }, { 32.0f, 28.0f }, 0.0f, 0.0f, 0.3f, 0xFFFFFFFF, &hud_texlist, 1, 6 },
+    { LAYOUT_RECORD_SPRITE_PART, { 58.0f, 44.0f }, { 32.0f, 28.0f }, 0.0f, 0.0f, 0.4f, 0xFFFFFFFF, &hud_texlist, 1, 6 },
     { { LAYOUT_RECORD_STATUS_GAUGE_FEEDBACK, { 10.0f, 50.0f }, 0.5f, 0xFF00FF15, 0x2A, 100.0f, 0, 0 },
       0xFF00CA9E,
       0xFFFF2924 },
@@ -108,7 +117,7 @@ void TWindowLockOn::run_task() {
     validate_target();
     update_window();
     update_fade();
-    update_window_entry_list(reinterpret_cast<const WindowLayoutEntries *>(&entry_list));
+    update_window_entry_list(&entry_list);
     old = frames_left;
     frames_left = old - 1;
     if (old < 0) {
@@ -133,7 +142,7 @@ void TWindowLockOn::render() {
     if (target_size.y != frame_size.y) {
         return;
     }
-    draw_visible_window_entries(this, reinterpret_cast<const WindowLayoutEntries *>(&entry_list), context);
+    draw_visible_window_entries(this, &entry_list, context);
 }
 
 TWindowLockOn *TWindowLockOn::create_for_target(s32 player, u16 id) {
@@ -175,7 +184,7 @@ void TWindowLockOn::bind_target(u16 id) {
 }
 
 void TWindowLockOn::update_for_target(TObjColli *actor) {
-    reinterpret_cast<WindowLayoutEntries *>(&entry_list)->destroy_all_items();
+    entry_list.destroy_all_items();
     if (actor->test_actor_flags(ACTOR_FLAG_PLAYER)) {
         update_for_other_player(actor);
         return;
@@ -192,10 +201,9 @@ void TWindowLockOn::update_for_target(TObjColli *actor) {
 void TWindowLockOn::update_for_other_player(TObjColli *player) {
     TWindowItemString *name;
     u16 id;
-    init_window_layout_entries(reinterpret_cast<WindowLayoutEntries *>(&entry_list), &lock_on_window_params,
-                               client_index);
+    init_window_layout_entries(&entry_list, &lock_on_window_params, client_index);
     refresh = &TWindowLockOn::update_photon_blast_marker;
-    name = (TWindowItemString *)get_array_entry(1);
+    name = static_cast<TWindowItemString *>(get_array_entry(1));
     id = player->get_entity_id();
     name->show_player_name(id);
     name->reveal_all();
@@ -211,10 +219,9 @@ void TWindowLockOn::update_for_item(TItem *item) {
     TWindowItemIconLine *e;
     TWindowItemRare *e2;
     f32 r;
-    init_window_layout_entries(reinterpret_cast<WindowLayoutEntries *>(&entry_list), &lockon_window_layout_entries,
-                               client_index);
+    init_window_layout_entries(&entry_list, &lockon_window_layout_entries, client_index);
     refresh = &TWindowLockOn::refresh_ground_item;
-    e = (TWindowItemIconLine *)get_array_entry(0);
+    e = static_cast<TWindowItemIconLine *>(get_array_entry(0));
     e->init_item_row(item, 0);
     e->calc_row_width();
     e->x = -8.0f;
@@ -223,7 +230,7 @@ void TWindowLockOn::update_for_item(TItem *item) {
     }
     target_size.x = e->width;
     target_size.y = 38.0f;
-    e2 = (TWindowItemRare *)get_array_entry(1);
+    e2 = static_cast<TWindowItemRare *>(get_array_entry(1));
     if (item->get_item_type() == ITEM_TYPE_WEAPON || item->get_item_type() == ITEM_TYPE_ARMOR) {
         e2->stars = (u8)item->calc_display_grade();
         target_size.y += 20.0f;
@@ -249,14 +256,13 @@ void TWindowLockOn::update_for_enemy(TObjAction *enemy) {
     TWindowItemBarDouble *p;
     u32 w2;
 
-    init_window_layout_entries(reinterpret_cast<WindowLayoutEntries *>(&entry_list), &lock_on_window_layout_entries,
-                               client_index);
+    init_window_layout_entries(&entry_list, &lock_on_window_layout_entries, client_index);
     refresh = &TWindowLockOn::refresh_enemy_statuses;
-    e = (TWindowItemString *)get_array_entry(1);
+    e = static_cast<TWindowItemString *>(get_array_entry(1));
     TWindowDuelResult::set_default_status(e, TWindowSubStatusDisp::get_message_10(TEXT_MENU_ATTRIBUTE));
     e->reveal_all();
     width = calc_text_width(e->get_text());
-    e = (TWindowItemString *)get_array_entry(0);
+    e = static_cast<TWindowItemString *>(get_array_entry(0));
     TWindowDuelResult::set_default_status(e, enemy_name_for_rt_index(((TObjEnemy *)enemy)->get_rt_index()));
     e->reveal_all();
     target_size.x = (f32)calc_text_width(e->get_text());
@@ -277,7 +283,7 @@ void TWindowLockOn::update_for_enemy(TObjAction *enemy) {
     } else {
         kind = LOCK_ON_ENEMY_TYPE_HIDDEN;
     }
-    e = (TWindowItemString *)get_array_entry(2);
+    e = static_cast<TWindowItemString *>(get_array_entry(2));
     TWindowDuelResult::set_default_status(e, type_names[kind]);
     e->reveal_all();
     e->x = 10.0f + (f32)width;
@@ -290,11 +296,11 @@ void TWindowLockOn::update_for_enemy(TObjAction *enemy) {
     target_size.x += 28.0f;
     target_position.y = __fnmsubs(target_size.y, height_scale, get_window_layout_y(30));
     tween_ticks = 0;
-    p = (TWindowItemBarDouble *)get_array_entry(7);
+    p = static_cast<TWindowItemBarDouble *>(get_array_entry(7));
     p->length = target_size.x - 28.0f;
     p->maximum = (f32)enemy->get_hpmax();
     p->target = (f32)enemy->hp;
-    p = (TWindowItemBarDouble *)get_array_entry(8);
+    p = static_cast<TWindowItemBarDouble *>(get_array_entry(8));
     p->length = target_size.x - 28.0f;
     p->maximum = (f32)enemy->get_tpmax();
     p->target = (f32)enemy->tp;
@@ -325,13 +331,13 @@ void TWindowLockOn::refresh_enemy_statuses() {
         i++;
     } while (i < 4);
     {
-        g = (TWindowItemBarDouble *)get_array_entry(7);
+        g = static_cast<TWindowItemBarDouble *>(get_array_entry(7));
         g->maximum = enemy->get_hpmax();
         g->target = enemy->hp;
         g->hide();
     }
     {
-        g = (TWindowItemBarDouble *)get_array_entry(8);
+        g = static_cast<TWindowItemBarDouble *>(get_array_entry(8));
         g->maximum = enemy->get_tpmax();
         g->target = enemy->tp;
         g->hide();
@@ -343,7 +349,7 @@ s32 TWindowLockOn::is_lockable_target(TObjColli *actor) {
         return 0;
     }
     if (actor->test_actor_flags(ACTOR_FLAG_PLAYER)) {
-        if (((TObjAction *)actor)->is_local_npc() || ((TObjPlayer *)actor)->is_script_controlled()) {
+        if (((TObjAction *)actor)->is_local_npc() || ((TObjAction *)actor)->is_script_controlled()) {
             return 0;
         }
         return 1;

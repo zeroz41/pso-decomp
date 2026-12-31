@@ -251,7 +251,7 @@ void TOMine::run_task() {
     s32 countdown;
 
     if (check_demo_mode() != 1) {
-        this->vfunc_79();
+        this->begin_update();
         update_float_height();
         switch (this->mode) {
         case MODE_ARMED:
@@ -376,7 +376,7 @@ void TOMine::follow_target() {
     unsigned short none_id;
     Vec stack;
     f32 prev_y;
-    none_id = -1U;
+    none_id = NO_ENTITY_ID;
     if (((this->target_id) == none_id) || ((this->target) == 0)) {
         this->mode = MODE_ARMED;
         return;
@@ -607,7 +607,7 @@ int TOMine::calc_distance_accuracy_penalty(TObjAction *attacker, CollisionBody *
     return 0;
 }
 
-void TOMine::vfunc_79() {}
+void TOMine::begin_update() {}
 
 void TOMine::apply_knockback_from_attacker(TObjBase *, f32) {}
 
@@ -746,7 +746,7 @@ TOMineTrap::~TOMineTrap() {
     free_collision_body_parts();
 }
 
-void *TOMineTrap::get_mine_data_ptr() {
+const Vec *TOMineTrap::get_mine_data_ptr() {
     return &float_position;
 }
 
@@ -1119,7 +1119,7 @@ void TOMineDisp::run_task() {
         break;
     case STATE_VISIBLE:
         mine->submit_cursor_target(this->client_id);
-        VecCopy(&this->position, (const Vec *)(((TOMineTrap *)mine)->get_mine_data_ptr()));
+        VecCopy(&this->position, ((TOMineTrap *)mine)->get_mine_data_ptr());
         break;
     }
 }
@@ -1196,7 +1196,7 @@ void TOMineTrapDisp::run_task() {
         break;
     case STATE_VISIBLE:
         d->submit_cursor_target(client_id);
-        VecCopy(&position, (const Vec *)(((TOMineTrap *)d)->get_mine_data_ptr()));
+        VecCopy(&position, ((TOMineTrap *)d)->get_mine_data_ptr());
         break;
     case 3:
         break;

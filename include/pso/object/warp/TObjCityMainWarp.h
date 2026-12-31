@@ -47,7 +47,6 @@ struct TObjCityMainWarp : public TObjAreaWarp, public TObjCityCommon {
     static void update_unlock_flags();
     static void set_active_bit(s32 floor);
     static void reset();
-    static s32 get_phase_flag();
     void render();
     static TObjBase *create(ObjectSetData *set_data);
     static void clear_active_bit(s32 floor);
@@ -72,4 +71,6 @@ extern s32 city_main_warp_destination_id;
 // The challenge-mode area title the warp windows show.
 char *get_area_title();
 void update_main_warp_visible_mask(s32 select_type);
+// Nonzero when an online game has lost its connection to the lobby.
+s32 is_online_connection_lost();
 #endif

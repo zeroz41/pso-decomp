@@ -1,4 +1,3 @@
-#include "pso/enemy/EnemyMovement.h"
 #include "pso/quest/TQuestTask.h"
 #include <ginja/MatrixStack.h>
 #include "types.h"
@@ -194,7 +193,7 @@ void TObjNpcBase::render() {
     if ((update_object_view_visibility(view_distance, view_radius) != 0) && (visible == 1)) {
         select_actor_lighting(this);
         model_render_flags |= 1;
-        set_texture_list(reinterpret_cast<NJS_TEXLIST *>(texlist));
+        set_texture_list(texlist);
         push_matrix_from(0);
         translate_matrix_vec3(0, &position);
         rotate_matrix_y(0, rotation.y);

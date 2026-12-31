@@ -212,7 +212,7 @@ void TObjDFDemo0::render() {
         }
         push_matrix();
         set_motion_packed_rotation();
-        post_translate_matrix((f32 *)&df_demo0_model_offset);
+        post_translate_matrix(&df_demo0_model_offset.x);
         for (i = 0; i < ARRAY_COUNT(models); i++) {
             frame = motion_frame;
             if (i == 0 || i == 1) {

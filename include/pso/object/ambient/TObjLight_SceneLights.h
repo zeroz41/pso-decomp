@@ -30,10 +30,10 @@ void select_actor_lighting(TObjBase *obj);
 // One area's light setup: lightentry.bin holds one per area (little-endian on disc);
 // init_map_lights makes it the scene light.
 struct LightEntry {
-    Vec direction;      // 0x00: the configured direction, normalised
-    Vec view_direction; // 0x0C: direction rotated by matrix 0, what GX gets
-    f32 pad_18;
-    f32 intensity;          // 0x1C
+    Vec direction;          // 0x00: the configured direction, normalised
+    Vec view_direction;     // 0x0C: direction rotated by matrix 0, what GX gets
+    f32 specular;           // 0x18: specular intensity, copied but not used
+    f32 intensity;          // 0x1C: diffuse intensity
     f32 ambient;            // 0x20: ambient intensity
     NJS_ARGB color;         // 0x24: diffuse colour
     NJS_ARGB ambient_color; // 0x34

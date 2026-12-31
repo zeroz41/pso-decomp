@@ -73,14 +73,6 @@ enum multi_sel_rule_id { MULTI_SEL_RULE_NORMAL = 0, MULTI_SEL_RULE_BATTLE = 1, M
 void apply_multi_sel_rule();
 void reset_multi_sel_rule();
 
-struct Float8 {
-    f32 v[8];
-};
-
-struct Float2 {
-    f32 v[2];
-};
-
 inline s32 max_difficulty_level_stub(void) {
     return S32_MAX;
 }

@@ -46,8 +46,8 @@ void TBoss2Joint::apply_paralysis() {}
 
 void TBoss2Joint::apply_poison_status() {}
 
-TBoss2Joint::TBoss2Joint(TObject *parent, u16 entity_id, s32 set_index, const Vec *anchor,
-                         TBoss2JointMaterial *body_material, TBoss2JointMaterial *rim_material)
+TBoss2Joint::TBoss2Joint(TObject *parent, u16 entity_id, s32 set_index, const Vec *anchor, u16 *body_material,
+                         ChunkColor *rim_material)
     : TObjEneDD(parent) {
     m_name = name;
     init_common_from(static_cast<TObjBase *>(parent));
@@ -79,9 +79,9 @@ void TBoss2Joint::init_params() {
     joint_flags = 0;
     shell_hp = TBoss2DeRolLe::get_shell_max_hp();
     color = 0xFFFFFFFF;
-    pad_3a4 = 1.0f;
+    shell_alpha = 1.0f;
     flash = 0.0f;
-    flash_color = *(NJS_ARGB *)joint_flash_colors;
+    flash_color = joint_flash_colors[0];
 }
 
 TBoss2Joint::~TBoss2Joint() {
@@ -176,7 +176,7 @@ void TBoss2Joint::start_flash(s32 kind) {
 void TBoss2Joint::update_flash_color() {
     f32 t;
     if (joint_flags & SHELL_BROKEN) {
-        pad_3a4 = 0.0f;
+        shell_alpha = 0.0f;
         color = 0;
         return;
     }
@@ -204,23 +204,25 @@ void TBoss2Joint::start_pad_flash() {
 // Writes color into the segment's materials; a broken shell draws with its alpha.
 void TBoss2Joint::apply_flash_color() {
     u32 c;
-    TBoss2JointMaterial *mat;
+    u16 *mat;
     u32 low_mask = ~0xFF000000;
     if (joint_flags & SHELL_BROKEN) {
         c = color;
         mat = body_material;
-        mat->diffuse = ((((c >> 16) & low_mask) | ((c << 16) & 0xFF000000)) & ~0xFF0000) | ((c << 16) & 0xFF0000);
-        mat->strip_head |= NJD_FST_UA;
-        ((s16 *)mat)[-2] = 0x2517;
-        rim_material->diffuse = (rim_material->diffuse & ~0xFF00) | ((color >> 16) & 0xFF00);
+        ((ChunkColor *)mat)->word =
+            ((((c >> 16) & low_mask) | ((c << 16) & 0xFF000000)) & ~0xFF0000) | ((c << 16) & 0xFF0000);
+        mat[BODY_STRIP_HEAD] |= NJD_FST_UA;
+        mat[BODY_MATERIAL_HEAD] = NJD_FBS_SA | NJD_FBD_ISA | NJD_CM_DAS;
+        rim_material->word = (rim_material->word & ~0xFF00) | ((color >> 16) & 0xFF00);
         return;
     }
     c = color;
     mat = body_material;
-    mat->diffuse = ((((c >> 16) & low_mask) | ((c << 16) & 0xFF000000)) & ~0xFF0000) | ((c << 16) & 0xFF0000);
-    mat->strip_head &= ~NJD_FST_UA;
-    ((s16 *)mat)[-2] = 0x2517;
-    rim_material->diffuse |= 0xFF00;
+    ((ChunkColor *)mat)->word =
+        ((((c >> 16) & low_mask) | ((c << 16) & 0xFF000000)) & ~0xFF0000) | ((c << 16) & 0xFF0000);
+    mat[BODY_STRIP_HEAD] &= ~NJD_FST_UA;
+    mat[BODY_MATERIAL_HEAD] = NJD_FBS_SA | NJD_FBD_ISA | NJD_CM_DAS;
+    rim_material->word |= 0xFF00;
 }
 
 void TBoss2Joint::dispatch_action(u32 state, s32 reason) {

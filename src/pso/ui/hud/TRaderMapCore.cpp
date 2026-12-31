@@ -100,7 +100,7 @@ extern f32 radar_compass_positions[][4];
 extern RadarScissorRect radar_map_view_scissor_table[3];
 extern RadarViewportRect radar_map_view_rect_table[3];
 s32 init_radar_floor_flags(s32 floor, RadarRegionMap *map);
-extern RadarBackdropColor radar_map_backdrop_color;
+extern NJS_ARGB radar_map_backdrop_color;
 // Marker colours (a, r, g, b) per player slot: red, green, yellow, blue.
 static const NJS_ARGB radar_player_slot_color_table[4] = {
     { 1.0f, 1.0f, 0.0f, 0.0f },
@@ -109,7 +109,7 @@ static const NJS_ARGB radar_player_slot_color_table[4] = {
     { 1.0f, 0.0f, 0.0f, 1.0f },
 };
 
-RadarBackdropColor radar_map_backdrop_color = { 1.0f, 0.3f, 0.3f, 0.3f };
+NJS_ARGB radar_map_backdrop_color = { 1.0f, 0.3f, 0.3f, 0.3f };
 RadarViewportRect radar_map_view_rect_table[3] = {
     { 544.0f, 128.0f, 640.0f, 480.0f, 500.0f },
     { 256.0f, 352.0f, 640.0f, 480.0f, 500.0f },
@@ -210,10 +210,10 @@ void TRaderMapCore::load_map_resources() {
     s32 area = get_current_floor_area();
     status = TScene::get_status();
     files = get_floor_scene_table(area);
-    replace_file_extension(buf, (char *)files[status].map_name, "r.rel");
+    replace_file_extension(buf, files[status].map_name, "r.rel");
     floor_map_resource = static_cast<RadarRegionMap *>(create_named_object(buf));
     if (floor_map_resource != NULL && TRaderMapCore::floor_map_resource->textures != 0) {
-        replace_file_extension(buf, (char *)files[status].map_name, "r");
+        replace_file_extension(buf, files[status].map_name, "r");
         bind_gvm_texture_list(buf, floor_map_resource->textures);
     }
     copy_name("..");
@@ -566,7 +566,7 @@ void TRaderMapCore::render_region_records(radar_view_mode_id mode) {
     }
     i = 0;
     {
-        RadarBackdropColor c = radar_map_backdrop_color;
+        NJS_ARGB c = radar_map_backdrop_color;
         r = floor_map_resource->regions;
         for (; i < floor_map_resource->count; i++, r++) {
             if (!(r->flags & 1)) {
@@ -574,8 +574,8 @@ void TRaderMapCore::render_region_records(radar_view_mode_id mode) {
                 if (r->fade > core->alpha_limit) {
                     r->fade = core->alpha_limit;
                 }
-                c.r = r->fade;
-                set_constant_material((const NJS_ARGB *)(((f32 *)&c)));
+                c.a = r->fade;
+                set_constant_material(&c);
                 push_matrix();
                 translate_matrix(0, r->x, r->y, r->z);
                 rotate_matrix_zyx(0, r->angles[0], r->angles[1], r->angles[2]);
@@ -1154,12 +1154,12 @@ void TRaderMapCore::add_zoom_distance(f32 delta) {
 }
 
 void TRaderMapCore::set_radar_marker_color(u32 color) {
-    f32 rgba[4];
-    rgba[0] = (f32)(color >> 24) / 255.0f;
-    rgba[1] = (f32)(u8)(color >> 16) / 255.0f;
-    rgba[2] = (f32)(u8)(color >> 8) / 255.0f;
-    rgba[3] = (f32)(u8)color / 255.0f;
-    set_constant_material((const NJS_ARGB *)rgba);
+    NJS_ARGB argb;
+    argb.a = (f32)(color >> 24) / 255.0f;
+    argb.r = (f32)(u8)(color >> 16) / 255.0f;
+    argb.g = (f32)(u8)(color >> 8) / 255.0f;
+    argb.b = (f32)(u8)color / 255.0f;
+    set_constant_material(&argb);
 }
 
 void TRaderMapCore::set_piece_flags(s32 piece_flags) {
@@ -1179,7 +1179,7 @@ void TRaderMapCore::create_heap(void) {
     s32 i;
     map_heap = new THeap(0x1000, 0x20);
     for (i = 0; i < FLOOR_COUNT; i++) {
-        ((s16 **)&TRaderMapCore::floor_discovery_table)[i] = NULL;
+        floor_discovery_table[i] = NULL;
     }
 }
 
@@ -1191,9 +1191,9 @@ void TRaderMapCore::free_heap() {
 void TRaderMapCore::free_map_data() {
     s32 i;
     for (i = 17; i >= 0; i--) {
-        if (((s16 **)&TRaderMapCore::floor_discovery_table)[i] != NULL) {
-            map_heap->heap_free(((s16 **)&TRaderMapCore::floor_discovery_table)[i]);
-            ((s16 **)&TRaderMapCore::floor_discovery_table)[i] = NULL;
+        if (floor_discovery_table[i] != NULL) {
+            map_heap->heap_free(floor_discovery_table[i]);
+            floor_discovery_table[i] = NULL;
         }
     }
 }
@@ -1209,7 +1209,7 @@ s32 init_radar_floor_flags(s32 floor, RadarRegionMap *map) {
             piece->flags = *p;
         }
     } else {
-        saved = (s16 *)TRaderMapCore::map_heap->heap_zalloc((u32)map->count * 2);
+        saved = (s16 *)TRaderMapCore::map_heap->heap_zalloc(map->count * sizeof(s16));
         if (saved != NULL) {
             TRaderMapCore::floor_discovery_table[floor] = saved;
         } else {
@@ -1223,7 +1223,7 @@ s32 init_radar_floor_flags(s32 floor, RadarRegionMap *map) {
 }
 
 s32 TRaderMapCore::save_floor_discovery(int floor, RadarRegionMap *map) {
-    s16 *saved = ((s16 **)&TRaderMapCore::floor_discovery_table)[floor];
+    s16 *saved = floor_discovery_table[floor];
     s16 *p;
     RadarRegion *region;
     s32 i;

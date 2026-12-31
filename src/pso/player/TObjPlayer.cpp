@@ -164,7 +164,6 @@
 #include "pso/object/collision/TObjBgmColCtrl.h"
 #include "pso/object/base/AttackKind.h"
 #include "pso/object/base/ActorStatusFlags.h"
-#include "pso/system/CxxRuntime.h"
 #include "pso/player/PhotonBlastResults.h"
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"
@@ -394,7 +393,7 @@ TObjPlayer::TObjPlayer(TObject *parent, s32 slot, s32 role, TPlyCharData *record
     this->init_model_and_idle_pose();
     this->init_control_mode(role);
     init_saved_technique_caps(record);
-    init_player_substructs(reinterpret_cast<u8 *>(&record->m_config));
+    init_player_substructs(&record->m_config);
     this->load_character_state(record);
     this->update_if_active();
     assign_owner_ids();
@@ -419,7 +418,7 @@ TObjPlayer::TObjPlayer(TObject *parent, PlayerSyncRecord *record) : TObjAction(p
     init_battle(record);
     init_from_sync_record_stub(record);
     this->init_class_flags(record);
-    load_pending_actions_from_sync_record((u8 *)record);
+    load_pending_actions_from_sync_record(record);
     this->hp = record->current_hp;
 }
 
@@ -487,7 +486,7 @@ void TObjPlayer::update_input_and_draw() {
     update_action_animation();
 }
 
-void TObjPlayer::init_model_buffer_and_actions(void *data) {
+void TObjPlayer::init_model_buffer_and_actions(PlayerSyncRecord *record) {
     joint_matrices = shared_model_buffer[get_entity_id()];
     select_class_action_provider();
     action_provider->load_motions(get_entity_id());
@@ -666,7 +665,7 @@ void TObjPlayer::update_state() {
     }
 }
 
-void TObjPlayer::init_session_area_sync(void *record) {}
+void TObjPlayer::init_session_area_sync(PlayerSyncRecord *record) {}
 
 // A saved character's technique levels.
 void TObjPlayer::init_saved_technique_caps(TPlyCharData *record) {
@@ -722,7 +721,7 @@ void TObjPlayer::reset_area_entry_state() {
     }
 }
 
-void TObjPlayer::init_battle(void *record) {
+void TObjPlayer::init_battle(PlayerSyncRecord *record) {
     assign_owner_ids();
     ::set_position_known_flag(this);
     appear_fade.begin();
@@ -787,9 +786,9 @@ void TObjPlayer::reset_state() {
     freeze_escape_step = 0;
     clear_state_flags(STATE_FLAG_MOVEMENT_HOLD | STATE_FLAG_ITEM_DROP_PENDING | STATE_FLAG_CHARGING |
                       STATE_FLAG_FROZEN);
-    pad_3f4 = 0;
-    target_heading = 0;
-    pad_3ec = 0;
+    target_rotation.z = 0;
+    target_rotation.y = 0;
+    target_rotation.x = 0;
     move_target.z = 0.0f;
     move_target.y = 0.0f;
     move_target.x = 0.0f;
@@ -1044,7 +1043,7 @@ void TObjPlayer::update_lock_on_cursor() {
         m->reset_and_spawn_cursors();
 }
 
-void TObjPlayer::clear_lock_on_cursor(void *data) {
+void TObjPlayer::clear_lock_on_cursor(PlayerSyncRecord *record) {
     this->lock_on_cursor = NULL;
 }
 
@@ -1053,8 +1052,8 @@ void TObjPlayer::init_action_palette_defaults() {
     set_selected_palette_tag(0, 1, ACTION_PALETTE_SLOT_TARGET, ACTION_PALETTE_MODE_INTERACT, 0);
 }
 
-void TObjPlayer::init_player_substructs(u8 *data) {
-    action_palettes = *(TPlyDispConfig *)data;
+void TObjPlayer::init_player_substructs(const TPlyDispConfig *config) {
+    action_palettes = *config;
     init_action_palette_defaults();
 }
 
@@ -1139,10 +1138,11 @@ void TObjPlayer::release_pending_action() {}
 
 void TObjPlayer::reset_pending_action() {}
 
-void TObjPlayer::load_pending_actions_from_sync_record(u8 *record) {
-    u32 state = record[0x143] | (record[0x15F] << 8);
-    state |= (record[0x17B] << 16) & 0xFF0000;
-    state |= record[0x197] << 24;
+void TObjPlayer::load_pending_actions_from_sync_record(PlayerSyncRecord *record) {
+    u32 state = (u8)record->inventory.items[0].m_present[3];
+    state |= (u8)record->inventory.items[1].m_present[3] << 8;
+    state |= (u8)record->inventory.items[2].m_present[3] << 16;
+    state |= (u8)record->inventory.items[3].m_present[3] << 24;
     pending_actions.set_bits(state);
 }
 
@@ -1175,8 +1175,7 @@ void TObjPlayer::reset_motion_fields() {
             if (!is_multi_view()) {
                 this->set_meseta(0);
             }
-            send_6x24_teleport_player(this->get_entity_id(), (const Vec *)this->get_hospital_position(),
-                                      this->get_hospital_yaw());
+            send_6x24_teleport_player(this->get_entity_id(), this->get_hospital_position(), this->get_hospital_yaw());
             this->set_state_flags(STATE_FLAG_CITY_RETURN);
             this->set_return_destination(PLAYER_RETURN_MEDICAL_CENTER);
         }
@@ -1869,7 +1868,7 @@ void TObjPlayer::unequip_all_units() {
     } while (i <= EQUIP_SLOT_UNIT_4);
 }
 
-s32 TObjPlayer::preview_equip_stats(PlayerRequirementStats *out, u8 *incoming) {
+s32 TObjPlayer::preview_equip_stats(PlayerRequirementStats *out, TItemData *incoming) {
     player_stats b;
     AttackParams a;
     ActorParamBlock d;
@@ -1882,14 +1881,14 @@ s32 TObjPlayer::preview_equip_stats(PlayerRequirementStats *out, u8 *incoming) {
         b = *this->stat_block;
         a = *this->attack_params;
         d = *this->param_block;
-        switch (incoming[0]) {
+        switch (incoming->data1.data_u8[0]) {
         case ITEM_TYPE_WEAPON:
             prev = get_equipped_weapon();
             break;
         case ITEM_TYPE_ARMOR:
-            if (incoming[1] == ARMOR_GROUP_FRAME) {
+            if (incoming->data1.data_u8[1] == ARMOR_GROUP_FRAME) {
                 prev = this->get_equipped_armor();
-            } else if (incoming[1] == ARMOR_GROUP_SHIELD) {
+            } else if (incoming->data1.data_u8[1] == ARMOR_GROUP_SHIELD) {
                 prev = this->get_equipped_shield();
             }
             break;
@@ -1908,7 +1907,7 @@ s32 TObjPlayer::preview_equip_stats(PlayerRequirementStats *out, u8 *incoming) {
                 }
             }
         }
-        ((TItemData *)incoming)->apply_equip_effects(this, &a, &d, &b, NULL);
+        incoming->apply_equip_effects(this, &a, &d, &b, NULL);
         b.atp = clamp_s32(b.atp, 0, get_class_stat_entry()->atp);
         b.mst = clamp_s32(b.mst, 0, get_class_stat_entry()->mst);
         b.evp = clamp_s32(b.evp, 0, get_class_stat_entry()->evp);
@@ -1991,7 +1990,7 @@ void TObjPlayer::send_unequip_held_item() {
     if (item->check_equip_requirements(this, (s16 *)0) != 0) {
         return;
     }
-    if (this != NULL && this->is_remotely_controlled()) {
+    if (!IS_NOT_REMOTE_PLAYER(this)) {
         return;
     }
     cmd.init();
@@ -2128,7 +2127,7 @@ s32 TObjPlayer::can_pickup_item(TItemData *item_data) {
     TItem *held;
 
     if (item_data->lookup_item_def() != 0) {
-        if ((u8) * (u8 *)item_data == 4) {
+        if (item_data->data1.data_u8[0] == ITEM_TYPE_MESETA) {
             return get_actor_meseta() < MESETA_MAX;
         }
         TItemList *list = this->inventory_objects->set_mode_and_refresh_object(item_data);
@@ -2318,7 +2317,7 @@ s32 TObjPlayer::send_trap_packet(int kind) {
     s32 trap = kind;
     G_PlaceTrap_6x83 pkt;
 
-    if ((u8 *)this != NULL && this->is_remotely_controlled()) {
+    if (!IS_NOT_REMOTE_PLAYER(this)) {
         return 0;
     }
     if (!TWindowCtrl::is_client_countdown_done((u16)get_entity_id())) {
@@ -2401,7 +2400,7 @@ void TObjPlayer::drop_items_on_death() {
         if (get_actor_meseta() != 0) {
             record = &records[count];
             record->set_source_id(-1);
-            item = reinterpret_cast<TPlyInventoryItem *>(record)->get_data();
+            item = record->get_data();
             item->init_meseta(get_actor_meseta());
             count += 1;
             item->id = -1;
@@ -2497,17 +2496,16 @@ void handle_6x2B_create_inventory_item(game_subcommand *subcommand) {
     }
 }
 
-s32 TObjPlayer::query_state_if_present(void *out) {
+s32 TObjPlayer::query_state_if_present(TPlyInventoryItem *out) {
     TPlyItem *inventory = this->inventory_objects;
-    u8 *raw = (u8 *)out;
     if (inventory == NULL) {
         return 0;
     }
-    return inventory->run_state_query((TPlyInventoryItem *)raw);
+    return inventory->run_state_query(out);
 }
 
 void TObjPlayer::create_inventory() {
-    if ((void *)this->inventory_objects == NULL) {
+    if (this->inventory_objects == NULL) {
         this->inventory_objects = new TPlyItem(this);
     }
     this->inventory_objects->item_list = new TItemList((TObject *)this->inventory_objects);
@@ -3206,7 +3204,7 @@ void apply_class_level_growth(s8 cls, s32 level, stats *st) {
     }
 }
 
-inline EquippedItemSlot::EquippedItemSlot() {
+SHARED_INLINE EquippedItemSlot::EquippedItemSlot() {
     slot = 0;
     item = NULL;
 }
@@ -4652,7 +4650,7 @@ void complete_deferred_player_death(TFadeRed *fade) {
 
 void TObjPlayer::prepare_hospital_return() {
     send_6x21_inter_level_warp(this, 0);
-    set_arrival_override_pos(this->get_entity_id(), get_hospital_yaw(), (const Vec *)this->get_hospital_position());
+    set_arrival_override_pos(this->get_entity_id(), get_hospital_yaw(), this->get_hospital_position());
     this->set_state_flags(STATE_FLAG_CITY_RETURN);
     this->set_return_destination(PLAYER_RETURN_MEDICAL_CENTER);
     apply_to_players((s32)(floor_transition_state.get_next_floor()), get_npc_hospital_return_position(),
@@ -5081,7 +5079,7 @@ void handle_6x24_teleport_player(game_subcommand *subcommand) {
         return;
     }
     player->set_position_from(&pkt.pos);
-    player->rotation.y = player->target_heading = pkt.angle_y;
+    player->rotation.y = player->target_rotation.y = pkt.angle_y;
     player->calc_attach_pos();
     player->set_teleported_flag();
     player->refresh_equipment_slot();
@@ -5262,7 +5260,7 @@ s16 TObjPlayer::get_mode_animation(u32 mode) {
     default:
         return this->get_idle_animation();
     case PLAYER_ACTION_WALK:
-    case 3:
+    case PLAYER_ACTION_WALK_UNUSED:
         return get_walk_action();
     case PLAYER_ACTION_RUN:
         return this->get_run_action();
@@ -5278,8 +5276,8 @@ s16 TObjPlayer::get_mode_animation(u32 mode) {
         return this->get_photon_blast_action();
     case PLAYER_ACTION_GUARD:
         return this->get_use_item_action();
-    case 11:
-        return this->call_obj_vt26();
+    case PLAYER_ACTION_SET_ANGLE:
+        return this->get_set_angle_action();
     case PLAYER_ACTION_SWITCH_INTERACTION:
         return this->get_interact_action();
     case PLAYER_ACTION_HURT:
@@ -5955,7 +5953,7 @@ s32 TObjPlayer::calc_battle_score() {
     return (s32)v;
 }
 
-int TObjPlayer::read_current_floor_area(void *p) {
+int TObjPlayer::read_current_floor_area(TObjPlayer *player) {
     return ((int)get_current_floor_area());
 }
 

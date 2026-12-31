@@ -6,6 +6,7 @@
 #include <cri/adx/AdxHeader.h>
 
 #include "types.h"
+#include "ByteOrder.h"
 #include "ArrayCount.h"
 
 #define ADXENC_MAX(a, b) (((a) > (b)) ? (a) : (b))
@@ -13,7 +14,7 @@
 
 extern "C" {
 s32 adx_encoder_max_scale = 0x1000;
-char *adx_encoder_copyright_tag = "(c)CRI";
+const char *adx_encoder_copyright_tag = "(c)CRI";
 
 /* The encoder's file-local work pools: 61C4 addresses all three from one .bss base register, which CW
    only does for static data of one TU. */
@@ -275,7 +276,7 @@ inline s32 header_put16(SjRingBuffer *s, const void *v) {
         return 0;
     }
     s16 *d = (s16 *)b.data;
-    *d = *(const s16 *)v;
+    pso_write_be16(d, *(const s16 *)v);
     s->interface->put_chunk(s, 1, &b);
     return 1;
 }
@@ -288,12 +289,12 @@ inline s32 header_put32(SjRingBuffer *s, const void *v) {
         return 0;
     }
     s32 *d = (s32 *)b.data;
-    *d = *(const s32 *)v;
+    pso_write_be32(d, *(const s32 *)v);
     s->interface->put_chunk(s, 1, &b);
     return 1;
 }
 
-inline s32 header_put_bytes(SjRingBuffer *s, void *src, s32 n) {
+inline s32 header_put_bytes(SjRingBuffer *s, const void *src, s32 n) {
     SjChunk b;
     s->interface->get_chunk(s, 0, n, &b);
     if (b.size < n) {
@@ -446,7 +447,7 @@ inline void stream_put16(SjRingBuffer *s, const void *src) {
         s->interface->unget_chunk(s, 0, &b);
     } else {
         s16 *d = (s16 *)b.data;
-        *d = *(const s16 *)src;
+        pso_write_be16(d, *(const s16 *)src);
         s->interface->put_chunk(s, 1, &b);
     }
 }

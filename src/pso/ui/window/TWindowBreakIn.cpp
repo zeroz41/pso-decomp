@@ -17,14 +17,86 @@ BreakInWindowLayout window_break_in_layout_entries = {
     8,
     1,
     {
-        { LAYOUT_RECORD_SPRITE_PART, { 72.0f, 0.0f }, { 40.0f, 30.0f }, 137.0f, 203.0f, 0.4f, -1, &hud_texlist, 0, 6 },
-        { LAYOUT_RECORD_SPRITE_PART, { 76.0f, 0.0f }, { 32.0f, 30.0f }, 185.0f, 62.0f, 0.6f, -1, &hud_texlist, 0, 10 },
-        { LAYOUT_RECORD_SPRITE_PART, { 48.0f, 0.0f }, { 40.0f, 30.0f }, 137.0f, 203.0f, 0.4f, -1, &hud_texlist, 0, 6 },
-        { LAYOUT_RECORD_SPRITE_PART, { 52.0f, 0.0f }, { 32.0f, 30.0f }, 224.0f, 185.0f, 0.6f, -1, &hud_texlist, 0, 10 },
-        { LAYOUT_RECORD_SPRITE_PART, { 24.0f, 0.0f }, { 40.0f, 30.0f }, 137.0f, 203.0f, 0.4f, -1, &hud_texlist, 0, 6 },
-        { LAYOUT_RECORD_SPRITE_PART, { 28.0f, 0.0f }, { 32.0f, 30.0f }, 224.0f, 152.0f, 0.6f, -1, &hud_texlist, 0, 10 },
-        { LAYOUT_RECORD_SPRITE_PART, { 0.0f, 0.0f }, { 40.0f, 30.0f }, 137.0f, 203.0f, 0.4f, -1, &hud_texlist, 0, 6 },
-        { LAYOUT_RECORD_SPRITE_PART, { 4.0f, 0.0f }, { 32.0f, 30.0f }, 224.0f, 119.0f, 0.6f, -1, &hud_texlist, 0, 10 },
+        { LAYOUT_RECORD_SPRITE_PART,
+          { 72.0f, 0.0f },
+          { 40.0f, 30.0f },
+          137.0f,
+          203.0f,
+          0.4f,
+          0xFFFFFFFF,
+          &hud_texlist,
+          0,
+          6 },
+        { LAYOUT_RECORD_SPRITE_PART,
+          { 76.0f, 0.0f },
+          { 32.0f, 30.0f },
+          185.0f,
+          62.0f,
+          0.6f,
+          0xFFFFFFFF,
+          &hud_texlist,
+          0,
+          10 },
+        { LAYOUT_RECORD_SPRITE_PART,
+          { 48.0f, 0.0f },
+          { 40.0f, 30.0f },
+          137.0f,
+          203.0f,
+          0.4f,
+          0xFFFFFFFF,
+          &hud_texlist,
+          0,
+          6 },
+        { LAYOUT_RECORD_SPRITE_PART,
+          { 52.0f, 0.0f },
+          { 32.0f, 30.0f },
+          224.0f,
+          185.0f,
+          0.6f,
+          0xFFFFFFFF,
+          &hud_texlist,
+          0,
+          10 },
+        { LAYOUT_RECORD_SPRITE_PART,
+          { 24.0f, 0.0f },
+          { 40.0f, 30.0f },
+          137.0f,
+          203.0f,
+          0.4f,
+          0xFFFFFFFF,
+          &hud_texlist,
+          0,
+          6 },
+        { LAYOUT_RECORD_SPRITE_PART,
+          { 28.0f, 0.0f },
+          { 32.0f, 30.0f },
+          224.0f,
+          152.0f,
+          0.6f,
+          0xFFFFFFFF,
+          &hud_texlist,
+          0,
+          10 },
+        { LAYOUT_RECORD_SPRITE_PART,
+          { 0.0f, 0.0f },
+          { 40.0f, 30.0f },
+          137.0f,
+          203.0f,
+          0.4f,
+          0xFFFFFFFF,
+          &hud_texlist,
+          0,
+          6 },
+        { LAYOUT_RECORD_SPRITE_PART,
+          { 4.0f, 0.0f },
+          { 32.0f, 30.0f },
+          224.0f,
+          119.0f,
+          0.6f,
+          0xFFFFFFFF,
+          &hud_texlist,
+          0,
+          10 },
     },
 };
 
@@ -69,14 +141,14 @@ void TWindowBreakIn::render() {
 }
 
 void TWindowBreakIn::update_entry_visibility() {
-    TWindowItem *entry7 = (TWindowItem *)this->get_array_entry(7);
-    TWindowItem *entry6 = (TWindowItem *)this->get_array_entry(6);
-    TWindowItem *entry5 = (TWindowItem *)this->get_array_entry(5);
-    TWindowItem *entry4 = (TWindowItem *)this->get_array_entry(4);
-    TWindowItem *entry3 = (TWindowItem *)this->get_array_entry(3);
-    TWindowItem *entry2 = (TWindowItem *)this->get_array_entry(2);
-    TWindowItem *entry1 = (TWindowItem *)this->get_array_entry(1);
-    TWindowItem *entry0 = (TWindowItem *)this->get_array_entry(0);
+    TWindowItem *entry7 = this->get_array_entry(7);
+    TWindowItem *entry6 = this->get_array_entry(6);
+    TWindowItem *entry5 = this->get_array_entry(5);
+    TWindowItem *entry4 = this->get_array_entry(4);
+    TWindowItem *entry3 = this->get_array_entry(3);
+    TWindowItem *entry2 = this->get_array_entry(2);
+    TWindowItem *entry1 = this->get_array_entry(1);
+    TWindowItem *entry0 = this->get_array_entry(0);
     if (is_guild_card_receive_active()) {
         if (entry7 != NULL) {
             entry7->show();

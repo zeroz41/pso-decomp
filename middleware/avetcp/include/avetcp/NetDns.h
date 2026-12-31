@@ -53,7 +53,7 @@ typedef struct DnsPtr {
 typedef struct DnsRrHeader {
     u16 type;                   /* DNS_TYPE_* */
     u16 rclass;                 /* 0x02: DNS_CLASS_IN */
-    s32 ttl;                    /* 0x04 */
+    u32 ttl;                    /* 0x04 */
     u16 rdlength;               /* 0x08 */
 } DnsRrHeader;
 

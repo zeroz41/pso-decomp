@@ -54,10 +54,6 @@ typedef struct ApplyQuatRotationQ { f32 x, y, z, w; } ApplyQuatRotationQ;
 
 typedef struct Matrix34 { f32 elements[3][4]; } Matrix34;
 
-typedef struct ResolveTexlistEntry { u8 *p; s32 a; s32 b; } ResolveTexlistEntry;
-
-typedef struct ResolveTexlistEntryTable { u8 pad[8]; ResolveTexlistEntry arr[1]; } ResolveTexlistEntryTable;
-
 #ifdef __cplusplus
 }
 #endif

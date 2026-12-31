@@ -16,6 +16,7 @@ enum set_table_capacity {
 };
 
 struct FloorObjectSetRow;
+struct EnemySetRecord;
 struct QuestChunkHeader;
 
 class TSetManager : public TObject {
@@ -63,20 +64,13 @@ void free_floor_decorations();
 extern s32 object_condition_count;
 extern s32 enemy_condition_count;
 
-struct IsRoomFreeOfActiveEnemiesRow {
-    s16 type, flags;
-    u8 u4[8];
-    s16 room;
-    u8 ue[0x3a];
-};
-
 s32 link_matching_objects(s16 room, s16 wave);
 s32 find_floor_object_factory(s32 area, s16 *object_type);
 s32 count_finished_quest_enemies();
 s32 spawn_matching_objects(s16 room, s16 wave, TEnemyTaskList *wave_members);
 
 enum challenge_buffer_size {
-    ChallengeEnemyBufferSize = 0x9000,
+    ChallengeEnemyCount = 0x200,
     ChallengeEventBufferSize = 0x1400,
     ChallengeCommandBufferSize = 0x1000,
 };
@@ -125,7 +119,7 @@ struct SetDestroyEventRecord;
 
 extern "C" {
 extern u8 *challenge_event_source;
-extern u8 *challenge_enemy_buffer;
+extern EnemySetRecord *challenge_enemy_buffer;
 extern SetDestroyEventRecord *challenge_event_buffer;
 extern s32 challenge_event_count;
 extern u8 *challenge_action_buffer;

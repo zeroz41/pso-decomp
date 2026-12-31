@@ -51,10 +51,10 @@ TObjBase *TObjFogCollision::create(ObjectSetData *set) {
 
 TObjFogCollision::TObjFogCollision(TObject *parent, ObjectSetData *set) : TObjBase(parent) {
     m_name = fog_collision_name;
-    ((TObjFogCollision *)(((u8 *)this)))->apply_object_set_data(set);
+    apply_object_set_data(set);
     this->debug_state = 0;
     this->far_timer = 0;
-    ((TObject *)(((u8 *)this)))->disallow_rendering();
+    disallow_rendering();
 }
 
 TObjFogCollision::~TObjFogCollision() {}

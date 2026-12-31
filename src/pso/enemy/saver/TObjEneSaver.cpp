@@ -71,8 +71,6 @@
 #include "pso/system/scene/TScene.h"
 
 extern "C" {
-f32 enemy_move_toward(TObjEnemy *enemy, s32 turn_speed, Vec dest, s32 flags, f32 *params, f32 speed);
-
 extern const char *bm_ene_df1_saver_model_names[2];
 extern const char *bm_ene_df1_saver_motion_names[12];
 }
@@ -802,8 +800,7 @@ void TObjEneSaver::update_move_toward_target() {
             break;
         }
         case MOVE_TOWARD_TARGET_PHASE_APPROACH: {
-            enemy_move_toward(this, movementParameters->turn_speed, t->body_center, 0, saver_battle_movement_params,
-                              saver_battle_movement_params[2]);
+            enemy_move_toward(saver_battle_movement_params[2], movementParameters->turn_speed, t->body_center, 0);
             dist = horizontal_distance_squared(&move_destination, &position);
             if (dist < 22500.0f) {
                 state_flags &= ~0x10;

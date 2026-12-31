@@ -194,7 +194,6 @@ const f64 player_radians_to_angle_scale = RADIANS_TO_ANGLE;
 #include "pso/item/ItemType.h"
 #include "pso/object/collision/TObjBgmColCtrl.h"
 #include "pso/object/base/AttackKind.h"
-#include "pso/system/CxxRuntime.h"
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"
 #include "pso/system/GlobalNewDelete.h"
@@ -219,7 +218,7 @@ void TObjPlayer::run_action_state_phase(s16 state, s16 phase) {
     case PLAYER_ACTION_WALK:
         run_walk_state_phase(phase);
         break;
-    case 3:
+    case PLAYER_ACTION_WALK_UNUSED:
         run_action3_phase(phase);
         break;
     case PLAYER_ACTION_RUN:
@@ -243,8 +242,8 @@ void TObjPlayer::run_action_state_phase(s16 state, s16 phase) {
     case PLAYER_ACTION_GUARD:
         run_guard_reaction_phase(phase);
         break;
-    case 11:
-        run_action11_phase(phase);
+    case PLAYER_ACTION_SET_ANGLE:
+        run_set_angle_phase(phase);
         break;
     case PLAYER_ACTION_SWITCH_INTERACTION:
         run_switch_interaction_phase(phase);
@@ -333,7 +332,7 @@ void TObjPlayer::check_idle_movement_request() {
             return;
         }
         if (magnitude >= 0.1f) {
-            this->target_heading = calc_scaled_value(stick_angle);
+            this->target_rotation.y = calc_scaled_value(stick_angle);
             run_action_state_phase(PLAYER_ACTION_WALK, PLAYER_ACTION_PHASE_REQUEST);
         }
     }
@@ -553,11 +552,11 @@ void TObjPlayer::select_walk_request() {
             }
             if (this->test_actor_flags(ACTOR_FLAG_TARGET_NEAR)) {
                 if (move_speed.flags.test_flags_any(4)) {
-                    this->target_heading = heading;
+                    this->target_rotation.y = heading;
                     run_action_state_phase(PLAYER_ACTION_WALK, PLAYER_ACTION_PHASE_REQUEST);
                 }
             } else if (move_speed.flags.test_flags_any(4)) {
-                this->target_heading = heading;
+                this->target_rotation.y = heading;
                 if ((f32)move_speed.get_run_counter() < 24.0f) {
                     run_action_state_phase(PLAYER_ACTION_WALK, PLAYER_ACTION_PHASE_REQUEST);
                     return;
@@ -588,7 +587,7 @@ void TObjPlayer::handle_ring_hit() {
 void TObjPlayer::send_6x40_walk_to_position() {
     G_WalkToPosition_6x40 m;
     if (update_combat_stats() != 0) {
-        calc_movement_target(target_heading, &move_target.x, &move_target.z);
+        calc_movement_target(target_rotation.y, &move_target.x, &move_target.z);
         move_speed.flags.reset();
         if (test_actor_flags(ACTOR_FLAG_TARGET_NEAR)) {
             move_speed.flags.set(8);
@@ -643,9 +642,9 @@ void TObjPlayer::set_attack_state() {
 void TObjPlayer::update_walk_movement() {
     s32 ang;
     f32 dist;
-    target_heading = calc_angle_to(get_position_ptr(), &move_target);
-    rotation.y = approach_angle_adaptive(rotation.y, target_heading);
-    ang = lerp_angle_half(rotation.y, target_heading);
+    target_rotation.y = calc_angle_to(get_position_ptr(), &move_target);
+    rotation.y = approach_angle_adaptive(rotation.y, target_rotation.y);
+    ang = lerp_angle_half(rotation.y, target_rotation.y);
     velocity.x = move_speed.get_speed() * sin_table_lookup(ang);
     velocity.y = 0.0f;
     velocity.z = move_speed.get_speed() * cos_table_lookup(ang);
@@ -682,10 +681,10 @@ s32 TObjPlayer::update_combat_stats() {
         return 0;
     }
     speed = move_speed.calc_speed(this);
-    x = speed * sin_table_lookup(this->target_heading);
+    x = speed * sin_table_lookup(this->target_rotation.y);
     this->velocity.x = x;
     this->velocity.y = 0.0f;
-    this->velocity.z = speed * cos_table_lookup(this->target_heading);
+    this->velocity.z = speed * cos_table_lookup(this->target_rotation.y);
     if (this->check_actor_blocking_move() != 0) {
         clear_velocity();
         return 0;
@@ -807,13 +806,13 @@ void TObjPlayer::select_run_request() {
             if (this->test_actor_flags(ACTOR_FLAG_TARGET_NEAR) || (magnitude < 0.5f)) {
                 move_speed.set_run_counter(0);
                 if (move_speed.flags.test_flags_any(4)) {
-                    this->target_heading = heading;
+                    this->target_rotation.y = heading;
                     run_action_state_phase(PLAYER_ACTION_WALK, PLAYER_ACTION_PHASE_REQUEST);
                 }
             } else {
                 move_speed.increment_run_counter();
                 if (move_speed.flags.test_flags_any(4)) {
-                    this->target_heading = heading;
+                    this->target_rotation.y = heading;
                     run_action_state_phase(PLAYER_ACTION_RUN, PLAYER_ACTION_PHASE_REQUEST);
                 }
             }
@@ -838,7 +837,7 @@ void TObjPlayer::handle_ring_release() {
 void TObjPlayer::send_6x42_run_to_position() {
     G_MoveToPosition_6x41_6x42 m;
     if (update_aim_target() != 0) {
-        calc_movement_target(target_heading, &move_target.x, &move_target.z);
+        calc_movement_target(target_rotation.y, &move_target.x, &move_target.z);
         if (IS_NOT_REMOTE_PLAYER(this)) {
             m.init();
             m.entity_id = get_entity_id();
@@ -888,9 +887,9 @@ void TObjPlayer::start_action() {
 void TObjPlayer::update_run_movement() {
     s32 ang;
     f32 dist;
-    target_heading = calc_angle_to(get_position_ptr(), &move_target);
-    rotation.y = approach_angle_adaptive(rotation.y, target_heading);
-    ang = lerp_angle_half(rotation.y, target_heading);
+    target_rotation.y = calc_angle_to(get_position_ptr(), &move_target);
+    rotation.y = approach_angle_adaptive(rotation.y, target_rotation.y);
+    ang = lerp_angle_half(rotation.y, target_rotation.y);
     velocity.x = move_speed.get_speed() * sin_table_lookup(ang);
     velocity.y = 0.0f;
     velocity.z = move_speed.get_speed() * cos_table_lookup(ang);
@@ -920,10 +919,10 @@ s32 TObjPlayer::update_aim_target() {
     if (!this->is_inactive()) {
         return 0;
     }
-    x = 1.5f * sin_table_lookup(this->target_heading);
+    x = 1.5f * sin_table_lookup(this->target_rotation.y);
     this->velocity.x = x;
     this->velocity.y = 0.0f;
-    this->velocity.z = 1.5f * cos_table_lookup(this->target_heading);
+    this->velocity.z = 1.5f * cos_table_lookup(this->target_rotation.y);
     if (this->check_actor_blocking_move() != 0) {
         clear_velocity();
         return 0;
@@ -1043,7 +1042,7 @@ void handle_6x43_attack(game_subcommand *subcommand) {
     if (player->test_action_mask(PLAYER_ACTION_MASK_PHOTON_BLAST | PLAYER_ACTION_MASK_DEATH))
         return;
     player->attack_state.set_attack_kind(pkt.action_type);
-    player->target_heading = pkt.angle_y;
+    player->target_rotation.y = pkt.angle_y;
     player->run_action_state_phase(PLAYER_ACTION_ATTACK1, PLAYER_ACTION_PHASE_ENTER);
 }
 
@@ -1075,7 +1074,7 @@ void TObjPlayer::reset_lockon() {
 void TObjPlayer::update_attack_stage() {
     s32 timer;
 
-    this->rotation.y = lerp_angle_half(this->rotation.y, this->target_heading);
+    this->rotation.y = lerp_angle_half(this->rotation.y, this->target_rotation.y);
     switch (this->phase) {
     case ATTACK_PHASE_START:
         this->start_attack_preparation();
@@ -1230,12 +1229,12 @@ void TObjPlayer::send_attack_target_packet() {
     if (this->is_hidden()) {
         return;
     }
-    if (this != NULL && this->is_remotely_controlled()) {
+    if (!IS_NOT_REMOTE_PLAYER(this)) {
         return;
     }
     G_AttackFinished_6x46 packet;
     packet.entity_id = this->get_entity_id();
-    copy_attack_targets((u32 *)&packet.targets, (u32 *)(this->attack_state.get_lockon_targets()));
+    packet.targets = *this->attack_state.get_lockon_targets();
     packet.send();
 }
 
@@ -1530,7 +1529,7 @@ void handle_6x44_attack(game_subcommand *subcommand) {
         return;
     player->attack_state.set_attack_kind(pkt.action_type);
     player->attack_state.set_queued_kind(pkt.action_type);
-    player->target_heading = pkt.angle_y;
+    player->target_rotation.y = pkt.angle_y;
     player->run_action_state_phase(PLAYER_ACTION_ATTACK2, PLAYER_ACTION_PHASE_ENTER);
 }
 
@@ -1657,7 +1656,7 @@ void handle_6x45_attack(game_subcommand *subcommand) {
         return;
     player->attack_state.set_attack_kind(pkt.action_type);
     player->attack_state.set_queued_kind(pkt.action_type);
-    player->target_heading = pkt.angle_y;
+    player->target_rotation.y = pkt.angle_y;
     player->run_action_state_phase(PLAYER_ACTION_ATTACK3, PLAYER_ACTION_PHASE_ENTER);
 }
 
@@ -1748,7 +1747,7 @@ void TObjPlayer::request_technique_cast() {
     capture_technique_targets(technique_state.get_technique_id(), this);
     if (lock_on_cursor != NULL) {
         td = technique_state.get_technique_data();
-        ((TLockOnCursor *)lock_on_cursor)->set_cursor_pos(td->entity_id, td->index);
+        lock_on_cursor->set_cursor_pos(td->entity_id, td->index);
     }
     tech = technique_state.get_technique_id();
     split_capped_value(technique_state.get_cast_technique_level(tech), &hi, &lo);
@@ -1849,14 +1848,14 @@ void TObjPlayer::enter_technique_cast() {
     td = technique_state.get_technique_data();
     target = td->entity_id;
     if (target == NO_ENTITY_ID || target == (u16)get_entity_id() || technique_state.get_section_clamped() == 0) {
-        target_heading = rotation.y;
+        target_rotation.y = rotation.y;
     } else {
         actor = find_entity_by_id(target);
         if (actor == 0) {
             td->entity_id = NO_ENTITY_ID;
         } else {
             photon_blast_aim.set_position(&actor->bodies[td->index].center);
-            target_heading = calc_angle_to(get_position_ptr(), photon_blast_aim.get_position());
+            target_rotation.y = calc_angle_to(get_position_ptr(), photon_blast_aim.get_position());
         }
     }
     set_actor_flags(ACTOR_FLAG_CASTING);
@@ -1871,7 +1870,7 @@ void TObjPlayer::enter_technique_cast() {
 void TObjPlayer::update_technique_cast() {
     s16 phase;
     const PlayerCastMotionRecord *cast_record;
-    this->rotation.y = lerp_angle_half(this->rotation.y, this->target_heading);
+    this->rotation.y = lerp_angle_half(this->rotation.y, this->target_rotation.y);
     cast_record = get_cast_motion_record();
     phase = this->phase;
     switch (phase) {
@@ -2247,9 +2246,9 @@ void TObjPlayer::enter_photon_blast_action() {
         }
     }
     if (id == NO_ENTITY_ID) {
-        this->target_heading = this->rotation.y;
+        this->target_rotation.y = this->rotation.y;
     } else {
-        this->target_heading = calc_angle_to(this->get_position_ptr(), photon_blast_aim.get_position());
+        this->target_rotation.y = calc_angle_to(this->get_position_ptr(), photon_blast_aim.get_position());
     }
     this->set_actor_flags(ACTOR_FLAG_CASTING);
     clear_velocity();
@@ -2265,7 +2264,7 @@ void TObjPlayer::enter_photon_blast_action() {
 }
 
 void TObjPlayer::update_photon_blast_action() {
-    this->rotation.y = lerp_angle_half(this->rotation.y, this->target_heading);
+    this->rotation.y = lerp_angle_half(this->rotation.y, this->target_rotation.y);
     switch (this->phase) {
     case PHOTON_BLAST_PHASE_RELEASE:
     case PHOTON_BLAST_PHASE_LAUNCHED:
@@ -2275,7 +2274,7 @@ void TObjPlayer::update_photon_blast_action() {
             this->phase = PHOTON_BLAST_PHASE_HOLD;
             this->motion_flags = (s32)((this->motion_flags) | MOTION_PAUSED);
             this->photon_blast_gauge.set_countdown(
-                (int)(*((s16 *)(((s8 *)get_photon_blast_entry(this->photon_blast_gauge.get_valid_index())) + 0x12))));
+                get_photon_blast_entry(this->photon_blast_gauge.get_valid_index())->charge_speed);
             this->photon_blast_gauge.set_frame_step(-0.2f);
         }
         play_persistent_sound(0x4002A823, this, NULL, 0, 0);
@@ -2692,31 +2691,31 @@ void TObjPlayer::apply_velocity_if_ready() {
 
 void TObjPlayer::switch_interaction_phase6_nop() {}
 
-void TObjPlayer::run_action11_phase(s16 phase) {
+void TObjPlayer::run_set_angle_phase(s16 phase) {
     switch (phase) {
     case PLAYER_ACTION_PHASE_STATUS_ACTION:
         this->try_apply_status_action();
         return;
     case PLAYER_ACTION_PHASE_INPUT:
-        action11_phase2_nop();
+        set_angle_phase2_nop();
         return;
     case PLAYER_ACTION_PHASE_LOCAL:
-        this->send_action11_position();
+        this->send_set_angle_position();
         return;
     case PLAYER_ACTION_PHASE_REMOTE:
-        action11_phase8_nop();
+        set_angle_phase8_nop();
         return;
     case PLAYER_ACTION_PHASE_REQUEST:
         this->send_6x51_set_player_angle();
         return;
     case PLAYER_ACTION_PHASE_ENTER:
-        this->begin_action11();
+        this->begin_set_angle();
         return;
     case PLAYER_ACTION_PHASE_UPDATE:
-        update_action11_movement();
+        update_set_angle_movement();
         return;
     case PLAYER_ACTION_PHASE_EXIT:
-        action11_phase6_nop();
+        set_angle_phase6_nop();
         break;
     }
 }
@@ -2725,15 +2724,15 @@ int TObjPlayer::try_apply_status_action() {
     return try_status_action();
 }
 
-void TObjPlayer::action11_phase2_nop() {}
+void TObjPlayer::set_angle_phase2_nop() {}
 
-void TObjPlayer::send_action11_position() {
+void TObjPlayer::send_set_angle_position() {
     if (this->motion_flags & MOTION_HELD) {
         send_current_position();
     }
 }
 
-void TObjPlayer::action11_phase8_nop() {}
+void TObjPlayer::set_angle_phase8_nop() {}
 
 void TObjPlayer::send_6x51_set_player_angle() {
     G_SetPlayerAngle_6x51 pkt;
@@ -2759,22 +2758,22 @@ void handle_6x51_set_player_angle(game_subcommand *subcommand) {
     }
 }
 
-void TObjPlayer::begin_action11() {
-    this->action_state = 11;
+void TObjPlayer::begin_set_angle() {
+    this->action_state = PLAYER_ACTION_SET_ANGLE;
     run_action_state_phase(this->mode, PLAYER_ACTION_PHASE_EXIT);
     if (is_remotely_controlled()) {
         this->current_action = (s16)get_no_action();
     }
-    this->set_action_state(11, this->call_obj_vt26());
+    this->set_action_state(PLAYER_ACTION_SET_ANGLE, this->get_set_angle_action());
 }
 
-void TObjPlayer::update_action11_movement() {
+void TObjPlayer::update_set_angle_movement() {
     if (this->resolve_move_collision() == 0) {
         this->apply_velocity();
     }
 }
 
-void TObjPlayer::action11_phase6_nop() {}
+void TObjPlayer::set_angle_phase6_nop() {}
 
 void TObjPlayer::run_hurt_state_phase(s16 phase) {
     switch (phase) {

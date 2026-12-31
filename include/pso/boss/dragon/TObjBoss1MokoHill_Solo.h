@@ -24,13 +24,13 @@ public:
 
     u8 pad_1C[0xC];
     Vec position;
-    f32 height;      // 0x34: drawn height, -32 when it starts
-    f32 peak_height; // 0x38
-    s32 pad_3C;      // set to a random 20..40, never read
-    s32 timer;       // 0x40: frames held at peak_height
-    state_id state;  // 0x44
-    s32 v2_mode;     // 0x48: TObjEneDD::check_v2_mode() at creation; picks the material override in render
-    s32 hold_time;   // 0x4C
+    f32 height;           // 0x34: drawn height, -32 when it starts
+    f32 peak_height;      // 0x38
+    s32 random_hold_time; // 0x3C: 20 to 40 frames, never read: run_task holds for hold_time (inferred name)
+    s32 timer;            // 0x40: frames held at peak_height
+    state_id state;       // 0x44
+    s32 v2_mode;          // 0x48: TObjEneDD::check_v2_mode() at creation; picks the material override in render
+    s32 hold_time;        // 0x4C
     static const char *name;
 };
 

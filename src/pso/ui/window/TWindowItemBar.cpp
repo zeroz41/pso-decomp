@@ -21,7 +21,7 @@ TWindowItemBar::TWindowItemBar(StatusGaugeLayout *source, s32 client) : TWindowI
     y = source->pos.y;
     depth = source->depth;
     length = source->length;
-    color = source->color;
+    color.color = source->color;
     flags = (u16)source->flags;
     maximum = source->maximum;
     target = source->target;
@@ -79,7 +79,7 @@ void TWindowItemBar::render(WindowDrawContext *ctx) {
         draw_gauge_frame(ctx, &pos, depth);
     }
     if (avail > 0.0f) {
-        set_constant_material_color(this->color);
+        set_constant_material_color(this->color.color);
         this->draw_status_gauge_bar(ctx, &pos, depth, len);
     }
     end_screen_draw();

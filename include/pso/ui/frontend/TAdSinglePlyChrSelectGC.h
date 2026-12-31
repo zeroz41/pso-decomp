@@ -143,7 +143,6 @@ struct TAdSinglePlyChrSelectGC : public TObject {
     static u32 check_flag(s32 flags);
     static void set_state(int a0);
     static void set_chr_select_state(int a0);
-    void *init_guild_card_tag();
     static s32 map_button_code(s32 code);
     static void render(void *self);
     TWindowMenu *create_chr_warp(const NJS_POINT2 *pos);
@@ -313,28 +312,6 @@ inline int TAdSinglePlyChrSelectGC::get_flag_count() {
 inline GuildCardSaveData *TAdSinglePlyChrSelectGC::get_state() {
     return guild_card_save_payload;
 }
-
-// CodeWarrior: the original calls GuildCardEntry's generated constructor, which placement new reaches only past a null check.
-#ifdef __MWERKS__
-extern "C" {
-
-// The generated GuildCardEntry constructor (emitted in TWindowSubComCard_CardSlots.cpp).
-void *__ct__14GuildCardEntryFv(void *card);
-}
-
-inline void *TAdSinglePlyChrSelectGC::init_guild_card_tag() {
-    __ct__14GuildCardEntryFv(this);
-    return this;
-}
-#else
-#include <new>
-#include "pso/player/GuildCardEntry.h"
-
-inline void *TAdSinglePlyChrSelectGC::init_guild_card_tag() {
-    new (this) GuildCardEntry;
-    return this;
-}
-#endif
 
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC_Accessors.h"
 

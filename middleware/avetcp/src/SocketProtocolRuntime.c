@@ -11,7 +11,7 @@
 
 void tcp_reass_advance(TcpTcb *o);
 
-s32 tcp_user_receive(TcpTcb *self, NetBufferRef *destination, u32 len, TcpCompletion callback) {
+s16 tcp_user_receive(TcpTcb *self, NetBufferRef *destination, u32 len, TcpCompletion callback) {
     s16 idx = self - tcp_protocol_state.tcbs;
     s32 m;
     u32 k;
@@ -506,12 +506,8 @@ void tcp_update_sack_blocks(TcpTcb *tcb) {
         }
         for (j = i - 1; j >= 0; j--) {
             if ((s32)(tcb->sack[i].start - tcb->sack[j].start) >= 0 && (s32)(tcb->sack[i].end - tcb->sack[j].end) <= 0) {
-#ifdef __MWERKS__
-                /* Retail runs one extra iteration before clearing the final slot. */
+                /* Runs one extra iteration before clearing the final slot. */
                 for (k = i; k < last + 1; k++) {
-#else
-                for (k = i; k < last; k++) {
-#endif
                     tcb->sack[k] = tcb->sack[k + 1];
                 }
                 tcb->sack[last].start = 0;
@@ -861,22 +857,14 @@ s32 tcp_gather_send_data(u32 offset, u32 length, NetPacket *packet, TcpTcb *cont
         length -= source_end->length;
         source_end++;
     }
-#ifdef __MWERKS__
-    /* The matching loop pre-decrements its cursor even when the prefix is empty. */
     source_end--;
-#endif
     request_index--;
     while (request_index > -1) {
-#ifndef __MWERKS__
-        source_end = &control->req.fragments[request_index];
-#endif
         packet->fragment_count++;
         NetMemcpy(&packet->fragments[output_count].buffer, &source_end->buffer, sizeof(NetBufferRef));
         packet->total_bytes += packet->fragments[output_count].length = source_end->length;
         output_count++;
-#ifdef __MWERKS__
         source_end--;
-#endif
         request_index--;
     }
     output_tail = &packet->fragments[output_count];

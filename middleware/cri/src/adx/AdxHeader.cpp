@@ -4,6 +4,7 @@
 #include <cri/adx/AdxHeader.h>
 
 #include <math.h>
+#include "ByteOrder.h"
 #include "IntLimits.h"
 
 
@@ -15,10 +16,10 @@ s32 adx_parse_packet_header_len(u8 *hdr, s32 size, s16 *out) {
     if (size < 16) {
         return -1;
     }
-    if (p->type != 0x8001) {
+    if (pso_read_be16(&p->type) != 0x8001) {
         return -2;
     }
-    *out = p->len + 4;
+    *out = pso_read_be16(&p->len) + 4;
     return 0;
 }
 
@@ -32,9 +33,9 @@ s32 adx_parse_header_loop(u8 *hdr, s32 size, s32 *loop_enabled, s16 *loop_type, 
     *loop_type = err = 0;
     if (size < 20) {
         err = -1;
-    } else if (h->magic != 0x8000) {
+    } else if (pso_read_be16(&h->magic) != 0x8000) {
         err = -2;
-    } else if (h->header_offset < 16) {
+    } else if (pso_read_be16(&h->header_offset) < 16) {
         err = -1;
     } else {
         ver = h->version;
@@ -49,27 +50,27 @@ s32 adx_parse_header_loop(u8 *hdr, s32 size, s32 *loop_enabled, s16 *loop_type, 
     if (size < hsz) {
         return -1;
     }
-    if (h->magic != 0x8000) {
+    if (pso_read_be16(&h->magic) != 0x8000) {
         return -2;
     }
-    if (h->header_offset < hsz - 4) {
+    if (pso_read_be16(&h->header_offset) < hsz - 4) {
         return -1;
     }
     off = 0x14;
     if (ver == 4) {
         off = 0x20;
     }
-    *loop_enabled = ((AdxHeaderBlock *)(hdr + off))->loop_enabled_flag;
+    *loop_enabled = pso_read_be16(&((AdxHeaderBlock *)(hdr + off))->loop_enabled_flag);
     f = (AdxHeaderBlock *)(off + (saddr)hdr);
-    *loop_type = f->loop_type;
+    *loop_type = pso_read_be16(&f->loop_type);
     if (*loop_type != 1) {
         return -2;
     }
-    *loop_count = f->loop_count;
-    *loop_start_sample = f->loop_start_sample;
-    *loop_start_byte = f->loop_start_offset;
-    *loop_end_sample = f->loop_end_sample;
-    *loop_end_byte = f->loop_end_offset;
+    *loop_count = pso_read_be16(&f->loop_count);
+    *loop_start_sample = pso_read_be32(&f->loop_start_sample);
+    *loop_start_byte = pso_read_be32(&f->loop_start_offset);
+    *loop_end_sample = pso_read_be32(&f->loop_end_sample);
+    *loop_end_byte = pso_read_be32(&f->loop_end_offset);
     return 0;
 }
 
@@ -79,9 +80,9 @@ s32 adx_parse_header_loop_points(u8 *hdr, s32 size, u16 *out0, u16 *out1) {
     u8 ver;
     if (size < 20) {
         err = -1;
-    } else if (h->magic != 0x8000) {
+    } else if (pso_read_be16(&h->magic) != 0x8000) {
         err = -2;
-    } else if (h->header_offset < 16) {
+    } else if (pso_read_be16(&h->header_offset) < 16) {
         err = -1;
     } else {
         ver = h->version;
@@ -94,16 +95,16 @@ s32 adx_parse_header_loop_points(u8 *hdr, s32 size, u16 *out0, u16 *out1) {
         if (size < 32) {
             return -1;
         }
-        if (h->magic != 0x8000) {
+        if (pso_read_be16(&h->magic) != 0x8000) {
             return -2;
         }
-        if (h->header_offset < 28) {
+        if (pso_read_be16(&h->header_offset) < 28) {
             return -1;
         }
-        out0[0] = h->loop_points[0];
-        out1[0] = h->loop_points[1];
-        out0[1] = h->loop_points[2];
-        out1[1] = h->loop_points[3];
+        out0[0] = pso_read_be16(&h->loop_points[0]);
+        out1[0] = pso_read_be16(&h->loop_points[1]);
+        out0[1] = pso_read_be16(&h->loop_points[2]);
+        out1[1] = pso_read_be16(&h->loop_points[3]);
     } else {
         out0[0] = out1[0] = out0[1] = out1[1] = 0;
     }
@@ -115,13 +116,13 @@ s32 adx_parse_header_cutoff(u8 *hdr, s32 size, u16 *cutoff) {
     if (size < 18) {
         return -1;
     }
-    if (h->magic != 0x8000) {
+    if (pso_read_be16(&h->magic) != 0x8000) {
         return -2;
     }
-    if (h->header_offset < 14) {
+    if (pso_read_be16(&h->header_offset) < 14) {
         return -1;
     }
-    *cutoff = h->cutoff;
+    *cutoff = pso_read_be16(&h->cutoff);
     return 0;
 }
 
@@ -152,7 +153,7 @@ s32 adx_find_end_marker(s16 *samples, s32 count, s16 *out_index) {
     s32 i;
     s32 best = S32_MAX;
     for (i = 0; i < count - 1; i += 2, p++) {
-        if (*p == (s16)0x8000) {
+        if (pso_read_be16(p) == (s16)0x8000) {
             best = (i < S32_MAX) ? i : S32_MAX;
             break;
         }

@@ -219,7 +219,7 @@ void adxt_stat_decinfo(AdxtPlayer *adxt) {
 void adxt_trap_end_update(void *context) {
   AdxtPlayer *o = static_cast<AdxtPlayer *>(context);
   AudioStreamInputState *input_state = o->input_state;
-  SjRingBuffer *ring = o->input_sj;
+  SjObject *ring = o->input_sj;
   SjChunk a;
   SjChunk c;
   SjChunk b;
@@ -308,7 +308,7 @@ void adxt_loop_callback(void *context) {
 void adxt_trap_entry_update(void *context) {
     AdxtPlayer *player = static_cast<AdxtPlayer *>(context);
     SjChunk b;
-    SjRingBuffer *s;
+    SjObject *s;
     s32 total;
     AudioStreamInputState *input = player->input_state;
     s32 off;

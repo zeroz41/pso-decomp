@@ -69,9 +69,7 @@ static const f32 cursor_float_zero = 0.0f;
 
 extern const char *lockon_list_clear_task_name;
 
-extern "C" {
 extern const char *lock_on_start_task_name;
-}
 
 const char *bm_ply_lock_on_cursor_model_names[4] = {
     "obj_f_maincarsol.nj",
@@ -98,7 +96,6 @@ NJS_ARGB target_cursor_color_table[6] = {
 
 struct TLockOnCursor;
 
-extern "C" {
 #define APPLY_TECH_RANGE(t)                                                                                            \
     cur->cone_apex_offset = (t)->cone_apex_offset;                                                                     \
     cur->lock_range = (t)->range + cur->cone_apex_offset;                                                              \
@@ -106,7 +103,6 @@ extern "C" {
     cur->horizontal_cone_cos = cos_table_lookup(cur->horizontal_cone_angle);                                           \
     cur->vertical_cone_angle = (t)->vertical_angle;                                                                    \
     cur->vertical_cone_cos = cos_table_lookup(cur->vertical_cone_angle);
-}
 
 BmlResource *lock_on_cursor_bml_resource;
 NJS_OBJECT *lock_on_cursor_model;
@@ -490,7 +486,7 @@ void TLockOnCursor::setup_action_channel(TObjPlayer *player, s32 slot, s16 mode,
     }
     case ACTION_PALETTE_MODE_PHOTON_BLAST: {
         s32 blast = tag_slot;
-        tech = (TechniqueParams *)get_photon_blast_entry(blast);
+        tech = get_photon_blast_entry(blast);
         cur->activate_action_channel();
         if (!player->pk_state.is_enabled()) {
             cur->set_body_include_mask(COLLISION_BODY_ENEMY);

@@ -39,7 +39,7 @@ struct TAdChrSelPlyPlateGC : public TObject {
     s32 is_confirm_pressed();
     s32 get_active_card_slot();
     void set_active_card_slot(s32 slot);
-    void set_cursor_fields(s32 field_4f4, s32 field_4f0);
+    void set_column_range(s32 first, s32 last);
     void init_slot_position(const NJS_POINT2 *position, s32 row, s32 column);
     void clear_slot_entries(s32 column);
     int get_captured_active_player();
@@ -67,8 +67,9 @@ struct TAdChrSelPlyPlateGC : public TObject {
     s32 slot_count[3];
     s32 captured_card_index;
     s32 cursor_col;
-    s32 unk_4f0;
-    s32 unk_4f4;
+    // The columns the cursor is on in the current screen: 0 to 1, or 2 alone. Nothing reads them.
+    s32 last_column;
+    s32 first_column;
     s32 selection;
     s32 ready;
     s32 slot_active[4][3];

@@ -31,11 +31,8 @@
 #include "pso/object/base/EntityId.h"
 #include "pso/system/scene/OfflineGameScene.h"
 
-extern "C" {
-s32 sndFXCtrl(int, int, int);
 void apply_random_sound_pitch(SoundRequestVoice *);
 void apply_sound_pitch_wobble(SoundRequestVoice *sound);
-}
 void calc_sound_spatial_params(SoundRequestVoice *);
 void send_voice_controller_updates(SoundRequestVoice *voice);
 
@@ -240,19 +237,19 @@ void send_voice_controller_updates(SoundRequestVoice *voice) {
     case 0:
         if ((voice->previousVolume) != voice->volume) {
             voice->previousVolume = voice->volume;
-            sndFXCtrl((int)voice->token, 7, (int)(u8)voice->volume);
+            sndFXCtrl(voice->token, 7, voice->volume);
         }
         if ((voice->previousPan) != voice->pan) {
             voice->previousPan = voice->pan;
-            sndFXCtrl((int)voice->token, 10, (int)(u8)voice->pan);
+            sndFXCtrl(voice->token, 10, voice->pan);
         }
         if (voice->bank == 5) {
-            sndFXCtrl((int)voice->token, 131, 0);
+            sndFXCtrl(voice->token, 131, 0);
             return;
         }
         if ((voice->previousSurround) != voice->surround) {
             voice->previousSurround = voice->surround;
-            sndFXCtrl((int)voice->token, 131, (int)(u8)voice->surround);
+            sndFXCtrl(voice->token, 131, voice->surround);
         }
         break;
     }
@@ -260,14 +257,14 @@ void send_voice_controller_updates(SoundRequestVoice *voice) {
 
 void send_sound_request_reverb(SoundRequestVoice *voice) {
     f32 request = voice->reverb;
-    s32 amount;
+    u8 amount;
     if (request < 0.0f) {
         if (voice->bank == 5 || (voice->flags & 0x10))
             amount = 0;
         else
-            amount = s32(127.0f * voice->owner->reverb_level);
+            amount = u8(127.0f * voice->owner->reverb_level);
     } else
-        amount = s32(127.0f * request);
+        amount = u8(127.0f * request);
     if (voice->bank == 6) {
         switch (voice->index) {
         case 12:
@@ -277,7 +274,7 @@ void send_sound_request_reverb(SoundRequestVoice *voice) {
             break;
         }
     }
-    if (voice->previousReverb != u8(amount))
+    if (voice->previousReverb != amount)
         sndFXCtrl(voice->token, 91, amount);
 }
 

@@ -30,17 +30,13 @@ u8 lcp_read_byte_buffer;
 u8 ipcp_option_value[4];
 s16 wait_for_ipcp_open(PppFsm *self) {
     PppFsm *p;
-    void *ipv6cp_state;
-    PppFsm *ipv6cp;
     NetThreadState *pd;
     PppProtoBlocks *blocks;
     s16 st = 1;
     blocks = self->blocks;
     self->abort = 0;
-    ipv6cp = &ppp_proto_blocks.ipv6cp;
-    ipv6cp_state = ipv6cp;
-    ipv6cp->abort = 0;
-    p = (PppFsm *)ipv6cp_state;
+    p = &ppp_proto_blocks.ipv6cp;
+    p->abort = 0;
     pd = &net_thread_state;
     goto test;
     while (1) {

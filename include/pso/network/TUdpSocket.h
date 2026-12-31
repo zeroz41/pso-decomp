@@ -1,33 +1,16 @@
 #ifndef PSO_NETWORK_TUDPSOCKET_H
 #define PSO_NETWORK_TUDPSOCKET_H
 
+#include <avetcp/UdpRuntime.h>
 #include "types.h"
 #include "pso/macros.h"
 #include "pso/network/TSocket.h"
 
 EXTERN_OBJECT_NAME(TUdpSocket);
 
-struct UdpSocketEventPair {
-    s32 w[2];
-};
-
-struct UdpSocketEventAddr {
-    s32 w[5];
-};
-
-// The record handle_socket_event copies out of each received datagram's event.
-struct UdpSocketEventRecord {
-    UdpSocketEventPair ab;
-    UdpSocketEventAddr c;
-    UdpSocketEventAddr d;
-    u16 e;
-};
-
-struct NetworkReceivePrefix;
-
 class TUdpSocket : public TSocket {
 public:
-    UdpSocketEventRecord m_event;
+    UdpDatagram m_event; // the last datagram's event, as it was before its data was copied
 
 public:
     TUdpSocket(TObject *parent) : TSocket(parent) {

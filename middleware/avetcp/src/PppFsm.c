@@ -520,7 +520,8 @@ s16 ppp_fsm_send_packet(PppFsm *self, u8 code, int reply_identifier, PppFrame *p
     u8 *length_field;
     s32 identifier;
     uaddr payload_length;
-    u8 *write_network_u16_be(u8 *p, u32 v); /* declared here with other parameter types; the definition is u8 *(u8 *, u16) */
+    /* CodeWarrior: the length is passed without narrowing it to the parameter's u16. */
+    u8 *write_network_u16_be(u8 *p, u32 v);
 
     if (payload == NULL) {
         PppFrame *empty = ppp_buffers.reply;

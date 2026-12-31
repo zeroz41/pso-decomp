@@ -1,6 +1,5 @@
 #include "pso/enemy/EnemyPlacement.h"
 #include "pso/object/base/ActorFlags.h"
-#include "pso/enemy/EnemyMovement.h"
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/enemy/EnemyTargeting.h"
 #include "pso/effect/particle/ParticleFactory.h"
@@ -231,10 +230,8 @@ TObjEneNanoDrago::~TObjEneNanoDrago() {
 
 void TObjEneNanoDrago::load_resources() {
     BmlModelEntry *modelEntries;
-    u8 *resource;
 
-    resource = (u8 *)new BmlResource(1, &bm_ene_nanodrago_resource_descriptor, 0, 0, NULL);
-    nano_drago_entry_params_resource = (BmlResource *)resource;
+    nano_drago_entry_params_resource = new BmlResource(1, &bm_ene_nanodrago_resource_descriptor, 0, 0, NULL);
     nano_drago_stats_params = get_battle_stats_params(26);
     nano_drago_attack_params = get_battle_attack_params(26);
     nano_drago_resistance_params = get_battle_resistance_params(26);

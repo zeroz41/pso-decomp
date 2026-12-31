@@ -37,7 +37,7 @@ s32 ipv4_term(void) {
     return 0;
 }
 
-s16 ipv4_input(u8 *ip, s16 len, s16 iface);
+s16 ipv4_input(u8 *ip, s16 len, s16 iface, s16 handle);
 s16 init_ipv4_interfaces(void) {
     s16 i;
     Ipv4RawSocket *e;
@@ -54,7 +54,7 @@ s16 init_ipv4_interfaces(void) {
         e++;
     }
     g->id = 1;
-    register_protocol_handler(0x800, (NetProtocolHandler)ipv4_input);
+    register_protocol_handler(0x800, ipv4_input);
     return 0;
 }
 
@@ -69,7 +69,7 @@ static inline u16 ip_header_checksum(void *p, s16 n)
 #pragma push
 #pragma opt_propagation off
 
-s16 ipv4_input(u8 *ip, s16 len, s16 iface)
+s16 ipv4_input(u8 *ip, s16 len, s16 iface, s16 handle)
 {
   u16 total_len;
   u16 hlen;

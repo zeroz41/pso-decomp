@@ -23,7 +23,7 @@ TWindowItemBarDouble::TWindowItemBarDouble(LayoutEntryCopyRecord *source, s32 cl
     shown = (s16)target;
     rising_color = source->color_rising;
     falling_color = source->color_falling;
-    goal_color = color;
+    goal_color = color.color;
     timer = 0;
 }
 
@@ -31,7 +31,7 @@ TWindowItemBarDouble::~TWindowItemBarDouble() {}
 
 void TWindowItemBarDouble::update() {
     if (flags & 0x40) {
-        color = update_text_color_transition();
+        color.color = update_text_color_transition();
     }
     if ((f32)shown != target) {
         f32 max = maximum;
@@ -112,7 +112,7 @@ void TWindowItemBarDouble::render(WindowDrawContext *context) {
         if (hi > 0.0f) {
             set_constant_material_color(col);
             draw_status_gauge_bar(context, &pos, scale, hi);
-            set_constant_material_color(this->color);
+            set_constant_material_color(this->color.color);
             draw_status_gauge_bar(context, &pos, scale, lo);
         }
         end_screen_draw();
@@ -135,7 +135,7 @@ void TWindowItemBarDouble::start_text_color_transition(u32 rgb, f32 time) {
         fade_target.g = c.g;
         fade_target.b = c.b;
         // The fade starts from the first three bytes of the gauge colour, which holds alpha, red and green there.
-        c = *reinterpret_cast<const RgbaBytes *>(&color);
+        c = color.rgba;
         time = 1.0f / time;
         fade_current.r = c.r;
         fade_current.g = c.g;

@@ -48,13 +48,13 @@ TWindowChallengeResult::TWindowChallengeResult(const char *team_name, s32 clear_
 
     m_name = class_name;
     for (i = 0; i < ARRAY_COUNT(challenge_result_labels); i++) {
-        e = (TWindowItemString *)get_array_entry(i * 2);
+        e = static_cast<TWindowItemString *>(get_array_entry(i * 2));
         e->set_text_entry_string(challenge_result_labels[i], 0);
         measure_message_text_width_default(e);
         e->x = 233.0f - e->width;
     }
-    ((TWindowItemString *)(get_array_entry(1)))->set_text_entry_string(team_name, 0x20);
-    e = (TWindowItemString *)get_array_entry(3);
+    static_cast<TWindowItemString *>(get_array_entry(1))->set_text_entry_string(team_name, 0x20);
+    e = static_cast<TWindowItemString *>(get_array_entry(3));
     text_builder_reset();
     hours = clear_seconds / 3600;
     clear_seconds %= 3600;

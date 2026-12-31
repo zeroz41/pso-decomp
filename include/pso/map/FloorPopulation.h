@@ -40,6 +40,12 @@ struct EnemySetRecord {
     TObjEnemy *enemy;
 };
 
+// A floor's set file (o.dat or e.dat) as read from the disc: a list of object rows or of enemy records.
+union MapSetFile {
+    FloorObjectSetRow objects[1];
+    EnemySetRecord enemies[1];
+};
+
 // Flags and identifiers retained for a floor after its live rows are released.
 struct FloorSavedSetRow {
     u16 id;

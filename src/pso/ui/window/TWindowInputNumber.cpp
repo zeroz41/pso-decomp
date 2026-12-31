@@ -229,7 +229,7 @@ void TWindowInputNumber::refresh_digit_entries() {
     i = 0;
     rest = value;
     do {
-        entry = (TWindowItemNumber *)get_array_entry(i);
+        entry = static_cast<TWindowItemNumber *>(get_array_entry(i));
         entry->value = rest % 10;
         entry->calc_size();
         rest /= 10;

@@ -31,12 +31,8 @@ s16 dix_init(void) {
 }
 
 s32 dix_clear_links(void) {
-    /* CodeWarrior: the comma keeps tbl a variable of its own instead of folding the address into each access. */
-#ifdef __MWERKS__
+    /* The comma keeps tbl a variable of its own instead of folding the address into each access. */
     EthernetState *tbl = (0, (void *)&ethernet_state);
-#else
-    EthernetState *tbl = &ethernet_state;
-#endif
     s16 n;
     s16 i = 0;
     EthLink *ent;
@@ -82,7 +78,7 @@ s16 init_net_sockets(void) {
     driver.multicast_ctl = dix_update_multicast;
     driver.release_frame = dix_free_buffer;
     driver.forward = forward_socket_op_by_handle;
-    driver.output = (NetLinkOutputFn)send_ethernet_frame;
+    driver.output = send_ethernet_frame;
     first = -1;
     cnt = ethernet_state.ndrivers;
     d = ethernet_state.drivers;
@@ -552,11 +548,11 @@ s16 dix_attach_protocol(s16 a, u16 b, s16 c, u8 *k) {
     }
     for (; n > 0; n--, p3++) {
         if (p3->used == 0) {
-            if (cb->open) {
-                goto found;
-            } else {
+            /* The test changes nothing: p3 is never NULL here. */
+            if (p3 != NULL) {
                 goto found;
             }
+            goto found;
         }
     }
     p3 = NULL;

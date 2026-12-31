@@ -10,13 +10,9 @@
 #include "pso/item/TItemUpHP.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/player/CapturedTargetList.h"
+#include "pso/object/base/ActorCollision.h"
 #include "pso/object/base/AttackKind.h"
 #include "pso/weapon/WeaponSpecialId.h"
-
-extern "C" {
-
-TObjAction *resolve_hittable_target(s32, s32);
-}
 
 TItem *TItemWpnOriginalName::create(TItemData *item) {
     if (item != NULL) {
@@ -179,7 +175,7 @@ void TItemWpnOriginalName::send_srank_stat_extra_to_locks() {
             e = lockon_targets->get_captured_target_entry(i);
             uid = e->get_uid();
             v = e->get_captured_target_collider_index();
-            r = resolve_hittable_target(uid, v);
+            r = resolve_hittable_target((u16)uid, v);
             if (r != NULL) {
                 this->send_srank_stat_extra(r, v);
             }

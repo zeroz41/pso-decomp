@@ -1,5 +1,6 @@
 #include "pso/system/SubtractiveRng.h"
 #include "types.h"
+#include "ByteOrder.h"
 #include <string.h>
 #include "pso/system/byteswap.h"
 #include "ArrayCount.h"
@@ -66,7 +67,7 @@ void SubtractiveRng::xor_buffer(void *buffer, s32 len) {
     s32 i;
     s32 n = (len + 3) / 4;
     for (i = 0; i < n; i++) {
-        data[i] ^= next();
+        pso_write_be32(&data[i], pso_read_be32(&data[i]) ^ next());
     }
 }
 
@@ -124,6 +125,6 @@ void SubtractiveRng::apply_rng_cipher(void *buffer, s32 len) {
     s32 i;
     s32 n = (len + 3) / 4;
     for (i = 0; i < n; i++) {
-        data[i] = next() - data[i];
+        pso_write_be32(&data[i], next() - pso_read_be32(&data[i]));
     }
 }

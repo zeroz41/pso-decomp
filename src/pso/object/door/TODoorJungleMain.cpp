@@ -221,7 +221,7 @@ void TODoorJungleMain::free_static_resources() {
         door_jungle_main_gvm_texture = NULL;
     }
     if (bml_resource != NULL) {
-        delete (BmlResource *)bml_resource;
+        delete bml_resource;
         bml_resource = NULL;
     }
 }

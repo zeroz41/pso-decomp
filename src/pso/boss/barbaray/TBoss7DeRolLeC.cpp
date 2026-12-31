@@ -1586,13 +1586,13 @@ void TBoss7DeRolLeC::update_particle_ctrls() {
     ok = 1;
     for (i = 0; i < ARRAY_COUNT(splash_ctrls); i++) {
         if (splash_ctrls[i] == 0) {
-            void *r;
+            TParticleCtrl *r;
             p.z = 0;
             p.y = 0;
             p.x = 0;
             r = create_particle_controller_with_angles(joint_positions, &p, 512, 1, 0x40);
             if (r != 0) {
-                splash_ctrls[i] = (TParticleCtrl *)r;
+                splash_ctrls[i] = r;
                 splash_ctrls[i]->set_flags(2);
                 splash_ctrls[i]->skip_next_run();
             } else {
@@ -3793,7 +3793,6 @@ void TBoss7DeRolLeC::handle_extend_tentacles_state(u32 event) {
 
 void TBoss7DeRolLeC::handle_tentacle_needle_barrage_state(u32 event) {
     TObjPlayer *player;
-    void *o;
     u16 id;
     u16 n;
     switch (event) {

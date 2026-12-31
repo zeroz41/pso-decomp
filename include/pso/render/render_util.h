@@ -118,7 +118,7 @@ public:
 void debug_draw_line(const Vec *from, const Vec *to, u32 from_color, u32 to_color);
 void debug_draw_marker(const Vec *pos, f32 size);
 void debug_draw_box(const Vec *pos, const s32 *rotation, const Vec *size, const NJS_ARGB *color);
-extern "C" void debug_draw_uniform_scaled(const Vec *pos, const NJS_ARGB *color, f32 size);
+void debug_draw_uniform_scaled(const Vec *pos, const NJS_ARGB *color, f32 size);
 void debug_draw_scaled(const Vec *pos, Vec *scale, const NJS_ARGB *color);
 void debug_draw_sphere(const Vec *pos, const NJS_ARGB *color, f32 radius);
 f32 horizontal_distance_squared(const Vec *a, const Vec *b);

@@ -3145,9 +3145,7 @@ void TBoss8Dragon::update_burrow_inward_run(u32 event, s32 action) {
 }
 
 void TBoss8Dragon::update_burrow_outward_run(s32 event) {
-    struct {
-        f32 x, y, z;
-    } offset_from_origin;
+    Vec offset_from_origin;
 
     switch (event) {
     case ENEMY_STATE_ENTER:
@@ -3167,8 +3165,8 @@ void TBoss8Dragon::update_burrow_outward_run(s32 event) {
         send_action_packet(MODE_CONTROLLED_BURROW);
         return;
     case ENEMY_STATE_AI_DECIDE:
-        VecCopy((Vec *)&offset_from_origin, &this->position);
-        if (normalize_vector_xz((Vec *)&offset_from_origin) > 350.0f) {
+        VecCopy(&offset_from_origin, &this->position);
+        if (normalize_vector_xz(&offset_from_origin) > 350.0f) {
             this->pick_next_action();
         }
         return;

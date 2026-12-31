@@ -13,7 +13,7 @@ public:
         MODE_APPROACH = 3,
         MODE_GROUP_CHASE = 4,
         MODE_ATTACK = 5,
-        MODE_EMPTY_UNUSED = 6, // vfunc_89, empty in every beast class
+        MODE_EMPTY_UNUSED = 6, // beast_update_empty, empty in every beast class
         MODE_HURT = 7,
         MODE_DEAD = 8,
         MODE_RETIRE_CORPSE = 9,
@@ -44,7 +44,7 @@ public:
     virtual void beast_update_approach();
     virtual void beast_update_group_chase();
     virtual void beast_update_attack();
-    virtual void vfunc_89();
+    virtual void beast_update_empty();
     virtual void beast_update_hurt();
     virtual void beast_update_dead();
     virtual void beast_retire_corpse();

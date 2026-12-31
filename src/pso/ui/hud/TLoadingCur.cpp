@@ -102,6 +102,7 @@ void TLoadingCur::run_task() {
     velocity.x *= 0.9f;
     velocity.y *= 0.9f;
     velocity.z *= 0.9f;
+    // VecCopy reads the position calc_loading_cursor_pos returns, with no named copy.
     VecCopy(&anchor, &static_cast<const Vec &>(calc_loading_cursor_pos()));
     update_camera_facing_offset();
     if (x != 0.0f || y != 0.0f) {

@@ -300,8 +300,7 @@ TLobby::TLobby(TObject *parent) : TObject(parent) {
     protocol_instance->m_recv_handlers.handle_D1_advance_trade_state_packet = apply_trade_items;
     protocol_instance->m_recv_handlers.handle_D8_infoboard_packet = handle_info_board;
     protocol_instance->m_recv_handlers.handle_DA_lobby_event_packet = set_lobby_event_theme;
-    protocol_instance->m_recv_handlers.handle_AB_quest_stats_response_packet =
-        (recv_packet_handler_handle_AB_quest_stats_response_packet)create_quest_stats_thread;
+    protocol_instance->m_recv_handlers.handle_AB_quest_stats_response_packet = create_quest_stats_thread;
     lobby_challenge_mode = 0;
 }
 
@@ -1923,7 +1922,6 @@ void construct_lobby_players(TPlyJoinLobbyEntry *records, s32 count, int self_id
 }
 
 void TLobby::on_game_player_add(TPlyJoinLobbyEntry *entries, int leader_id, int disable_udp) {
-    LobbyPlayerEntry e;
     G_ResumeGame_6x72 pkt;
     TObjPlayer *p;
     TPacket *n;
@@ -1931,12 +1929,11 @@ void TLobby::on_game_player_add(TPlyJoinLobbyEntry *entries, int leader_id, int 
     if (lobby_state != LOBBY_STATE_UI_DESTROYED && lobby_state != LOBBY_STATE_BURST_DONE) {
         return;
     }
-    copy_join_lobby_entry((TPlyJoinLobbyEntry *)&e, entries);
+    TPlyJoinLobbyEntry e = *entries;
     if (e.client_id == local_client_id) {
-        ((TPlyJoinLobbyEntry *)&e)->~TPlyJoinLobbyEntry();
         return;
     }
-    game_join_player_records[e.client_id].tag = *(TPlyGuildCardTag *)e.tag;
+    game_join_player_records[e.client_id].tag = e.tag;
     game_join_player_records[e.client_id].ip_addr = e.ip_addr;
     game_join_player_records[e.client_id].client_id = e.client_id;
     strncpy(game_join_player_records[e.client_id].name, e.name, sizeof(game_join_player_records[e.client_id].name));
@@ -1987,22 +1984,20 @@ void TLobby::on_game_player_add(TPlyJoinLobbyEntry *entries, int leader_id, int 
     if (get_player_by_client_id(local_client_id) != NULL) {
         send_6x70_player_data(e.client_id);
         if (get_player_by_client_id(e.client_id) == NULL) {
-            plr = create_player_object(e.client_id, PLAYER_CONTROL_ROLE_REMOTE,
-                                       reinterpret_cast<TPlyCharData *>(e.char_data));
-            plr->guild_card_tag = *(PlayerGuildCardTag *)e.tag;
+            plr = create_player_object(e.client_id, PLAYER_CONTROL_ROLE_REMOTE, &e.char_data);
+            plr->guild_card_tag = *(PlayerGuildCardTag *)&e.tag;
             plr->reset_motion_fields();
             open_udp_socket_for_player(e.client_id);
             lobby_debug_printf_stub("burst player %d", e.client_id);
         }
     } else {
         game_join_pending_clients[e.client_id] = 1;
-        lobby_join_entries[e.client_id] = *(TPlyJoinLobbyEntry *)&e;
+        lobby_join_entries[e.client_id] = e;
     }
     if (local_client_id == designated_client_id) {
         init_6x72_resume_packet(&pkt);
         send_packet_60(&pkt);
     }
-    ((TPlyJoinLobbyEntry *)&e)->~TPlyJoinLobbyEntry();
 }
 
 void handle_6x72_resume_game(game_subcommand *) {
@@ -2047,14 +2042,12 @@ void TLobby::remove_player(unsigned int client, int new_leader_id, int join_stat
 TPlyJoinLobbyEntry::~TPlyJoinLobbyEntry() {}
 
 void on_lobby_player_add(TPlyJoinLobbyEntry *entries, int leader_id) {
-    LobbyPlayerEntry e;
     TObjPlayer *p;
     TObjPlayer *plr;
-    copy_join_lobby_entry((TPlyJoinLobbyEntry *)&e, entries);
+    TPlyJoinLobbyEntry e = *entries;
     designated_client_id = leader_id;
     if (e.client_id == local_client_id) {
         lobby_debug_printf_stub("OnBurstLobby over write player %d", e.client_id);
-        ((TPlyJoinLobbyEntry *)&e)->~TPlyJoinLobbyEntry();
         return;
     }
     p = get_player_by_client_id(e.client_id);
@@ -2063,11 +2056,10 @@ void on_lobby_player_add(TPlyJoinLobbyEntry *entries, int leader_id) {
         lobby_debug_printf_stub("delete player %d", e.client_id);
     }
     strncpy(lobby_player_names[e.client_id], e.name, sizeof(lobby_player_names[0]));
-    plr = create_player_object(e.client_id, PLAYER_CONTROL_ROLE_REMOTE, reinterpret_cast<TPlyCharData *>(e.char_data));
-    plr->guild_card_tag = *(PlayerGuildCardTag *)e.tag;
+    plr = create_player_object(e.client_id, PLAYER_CONTROL_ROLE_REMOTE, &e.char_data);
+    plr->guild_card_tag = *(PlayerGuildCardTag *)&e.tag;
     plr->reset_motion_fields();
     lobby_debug_printf_stub("burst player %d", e.client_id);
-    ((TPlyJoinLobbyEntry *)&e)->~TPlyJoinLobbyEntry();
 }
 
 void retire_lobby_player(int idx, int v) {
@@ -2692,8 +2684,8 @@ void TLobby::apply_serial_key_action(s32 index) {
     }
 }
 
-TQuestThread *create_quest_stats_thread(s32 label) {
-    return TQuestThread::create_in_root(label);
+void create_quest_stats_thread(s32 label) {
+    TQuestThread::create_in_root(label);
 }
 
 TDialCut::~TDialCut() {}

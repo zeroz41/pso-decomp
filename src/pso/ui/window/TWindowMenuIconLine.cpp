@@ -52,22 +52,20 @@
 
 const char *TWindowMenuIconLine::class_name = "TWindowMenuIconLine";
 
-extern "C" {
-s32 list_window_layout[3] = { 1, 0, 8 };
+s32 list_window_layout[3] = { 1, 0, LAYOUT_RECORD_ITEM_LIST_ROW };
 WindowDescriptor list_window_descriptor = {
     { 0.0f, 0.0f },
     50050.0f,
     list_window_layout,
     3,
 };
-}
 
 void TWindowMenuInfomation::add_text_entry(const char *label_text, s32 id) {
     s16 next_row;
 
     next_row = next_entry;
     if (next_row < entry_capacity) {
-        ((TWindowItemWriteMessage *)(get_array_entry(next_row)))->set_text(label_text, id);
+        static_cast<TWindowItemWriteMessage *>(get_array_entry(next_row))->set_text(label_text, id);
         ++next_entry;
     }
 }
@@ -77,7 +75,7 @@ void TWindowMenuInfomation::update_next_entry(const char *label, const char *str
 
     next_row = next_entry;
     if (next_row < entry_capacity) {
-        ((TWindowItemWriteMessage *)(get_array_entry(next_row)))->set_text(label, string, id);
+        static_cast<TWindowItemWriteMessage *>(get_array_entry(next_row))->set_text(label, string, id);
         ++next_entry;
     }
 }
@@ -86,7 +84,7 @@ void TWindowMenuInfomation::set_entry_string_by_id(const char *string, s32 entry
     s32 i;
     TWindowItemWriteMessage *e;
     for (i = 0; i < entry_capacity; i++) {
-        e = (TWindowItemWriteMessage *)get_array_entry(i);
+        e = static_cast<TWindowItemWriteMessage *>(get_array_entry(i));
         if (e != 0 && e->has_content() && entry_id == e->get_entry_id()) {
             e->set_string(string);
         }
@@ -97,7 +95,7 @@ void TWindowMenuInfomation::disable_entry_by_id(s32 id) {
     s32 i;
     TWindowItemWriteMessage *e;
     for (i = 0; i < entry_capacity; i++) {
-        e = (TWindowItemWriteMessage *)get_array_entry(i);
+        e = static_cast<TWindowItemWriteMessage *>(get_array_entry(i));
         if (e != 0 && e->has_content() && id == e->get_entry_id()) {
             e->flags &= ~1;
             e->color = 0xFF909090;
@@ -109,7 +107,7 @@ void TWindowMenuInfomation::mark_entry_by_id(s32 entry_id) {
     s32 i;
     TWindowItemWriteMessage *e;
     for (i = 0; i < entry_capacity; i++) {
-        e = (TWindowItemWriteMessage *)get_array_entry(i);
+        e = static_cast<TWindowItemWriteMessage *>(get_array_entry(i));
         if (e != 0 && e->has_content() && entry_id == e->get_entry_id()) {
             e->flags |= 1;
             e->color = -1;
@@ -121,7 +119,7 @@ char *TWindowMenuInfomation::find_entry_value_by_id(s32 key) {
     s32 i;
     TWindowItemWriteMessage *e;
     for (i = 0; i < entry_capacity; i++) {
-        e = (TWindowItemWriteMessage *)get_array_entry(i);
+        e = static_cast<TWindowItemWriteMessage *>(get_array_entry(i));
         if (e != NULL && e->has_content() && key == e->get_entry_id()) {
             return e->label;
         }
@@ -130,7 +128,7 @@ char *TWindowMenuInfomation::find_entry_value_by_id(s32 key) {
 }
 
 s32 TWindowMenuInfomation::get_selected_entry_id() {
-    return ((TWindowItemWriteMessage *)get_array_entry(index))->get_entry_id();
+    return static_cast<TWindowItemWriteMessage *>(get_array_entry(index))->get_entry_id();
 }
 
 int TWindowItem::is_grayed_out() const {
@@ -246,7 +244,7 @@ TWindowMenuIconLine *create_menu_icon_line(const NJS_POINT2 *position, const NJS
 
 void TWindowMenuIconLine::init(u32 count, s32 client) {
     u32 i;
-    TWindowItemString *e;
+    TWindowItemCursor *e;
     m_name = class_name;
     client_index = client;
     entry_count = 0;
@@ -258,7 +256,7 @@ void TWindowMenuIconLine::init(u32 count, s32 client) {
     status_display = 0;
     scroll_bar = 0;
     for (i = 0; i < count; i++) {
-        e = static_cast<TWindowItemString *>(get_array_entry(i));
+        e = static_cast<TWindowItemCursor *>(get_array_entry(i));
         e->y = (f32)(i * 20);
     }
 }
@@ -267,7 +265,7 @@ void TWindowMenuIconLine::draw_selected_list_entry(WindowDrawContext *context) {
     TWindowItemCursor *entry;
 
     if (!(this->state_flags & STATE_FLAG_SELECTION_BAR_HIDDEN)) {
-        entry = (TWindowItemCursor *)this->get_array_entry(this->cursor);
+        entry = static_cast<TWindowItemCursor *>(this->get_array_entry(this->cursor));
         if (entry->flags & 1) {
             draw_selection_bar(context, entry, this->is_decided());
         }
@@ -278,11 +276,11 @@ void TWindowMenuIconLine::draw_selected_list_entry(WindowDrawContext *context) {
 #pragma fp_contract on
 
 void TWindowMenuIconLine::update_scroll_offset() {
-    TWindowItemString *entry;
+    TWindowItemCursor *entry;
     f32 target_y;
     u32 n;
     if ((this->state_flags) & STATE_FLAG_FITTED_TO_SELECTED_ROW) {
-        entry = (TWindowItemString *)get_array_entry(this->cursor);
+        entry = static_cast<TWindowItemCursor *>(get_array_entry(this->cursor));
         target_y = entry->y;
     } else {
         target_y = 0.0f;
@@ -333,7 +331,7 @@ void TWindowMenuIconLine::shrink_to_selected_entry() {
     flags = state_flags;
     if (!(flags & STATE_FLAG_FITTED_TO_SELECTED_ROW)) {
         state_flags = flags | STATE_FLAG_FITTED_TO_SELECTED_ROW;
-        entry = (TWindowItemCursor *)this->get_array_entry(cursor);
+        entry = static_cast<TWindowItemCursor *>(this->get_array_entry(cursor));
         this->target_size.y = 20.0f + entry->height;
         if (this->window_flags & 0x40) {
             this->target_size.y += 6.0f;
@@ -434,7 +432,7 @@ void TWindowMenuIconLine::move_cursor_next() {
 }
 
 void TWindowMenuIconLine::decide() {
-    TWindowItem *entry = static_cast<TWindowItem *>(get_array_entry(this->cursor));
+    TWindowItem *entry = get_array_entry(this->cursor);
     if (!entry->has_content() || entry->is_grayed_out()) {
         play_sound_effect(0x53F06, 0, 0, 0);
         return;
@@ -482,7 +480,7 @@ void set_menu_icon_line_flags(s32 flags) {
 
 void TWindowMenuIconLine::add_text_entry(const char *text, s32 id) {
     if (entry_count < entry_capacity) {
-        TWindowItemIconLine *entry = (TWindowItemIconLine *)get_array_entry(entry_count);
+        TWindowItemIconLine *entry = static_cast<TWindowItemIconLine *>(get_array_entry(entry_count));
         entry->init_display(text, id);
         entry_count++;
     }
@@ -491,7 +489,7 @@ void TWindowMenuIconLine::add_text_entry(const char *text, s32 id) {
 void TWindowMenuIconLine::add_ground_item(TItemData *item, s32 index) {
     if (item != NULL) {
         if (entry_count < entry_capacity) {
-            ((TWindowItemIconLine *)get_array_entry(entry_count))->set_ground_item(item, index);
+            static_cast<TWindowItemIconLine *>(get_array_entry(entry_count))->set_ground_item(item, index);
             entry_count++;
         }
     }
@@ -500,7 +498,7 @@ void TWindowMenuIconLine::add_ground_item(TItemData *item, s32 index) {
 void TWindowMenuIconLine::add_item_info_entry(TItemData *item, s32 index, s32 count) {
     if (item != NULL) {
         if (entry_count < entry_capacity) {
-            ((TWindowItemIconLine *)get_array_entry(entry_count))->set_item_info(item, index, count);
+            static_cast<TWindowItemIconLine *>(get_array_entry(entry_count))->set_item_info(item, index, count);
             entry_count++;
         }
     }
@@ -511,7 +509,7 @@ void TWindowMenuIconLine::add_list_entry(TItem *item, s32 index) {
     if (item != NULL) {
         row = entry_count;
         if (row < entry_capacity) {
-            ((TWindowItemIconLine *)get_array_entry(row))->init_item_row(item, index);
+            static_cast<TWindowItemIconLine *>(get_array_entry(row))->init_item_row(item, index);
             entry_count += 1;
         }
     }
@@ -522,7 +520,7 @@ void TWindowMenuIconLine::add_item(TItem *item, s32 price, s32 index) {
     if (item != NULL) {
         row = entry_count;
         if (row < entry_capacity) {
-            ((TWindowItemIconLine *)get_array_entry(row))->update_from_player(item, price, index);
+            static_cast<TWindowItemIconLine *>(get_array_entry(row))->update_from_player(item, price, index);
             entry_count++;
         }
     }
@@ -533,7 +531,7 @@ void TWindowMenuIconLine::add_inventory_item(TItem *item, s32 count, s32 id) {
     if (item != NULL) {
         index = entry_count;
         if (index < entry_capacity) {
-            ((TWindowItemIconLine *)(get_array_entry(index)))->set_inventory_item(item, count, id);
+            static_cast<TWindowItemIconLine *>(get_array_entry(index))->set_inventory_item(item, count, id);
             entry_count++;
         }
     }
@@ -626,7 +624,7 @@ void TWindowMenuIconLine::add_battle_stat_entry(s32 stat, s32 item, s32 gray_out
                 value = player->trap_counts.get_count(stat);
             }
             if (value > 0) {
-                row = (TWindowItemIconLine *)get_array_entry(entry_count);
+                row = static_cast<TWindowItemIconLine *>(get_array_entry(entry_count));
                 row->setup_stat_line(
                     get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, stat + TEXT_BATTLE_MODE_DAMAGE_TRAP), value, item);
                 if ((gray_out != 0) && (!is_current_area_item_enabled() || is_boss_area())) {
@@ -651,7 +649,7 @@ void TWindowSubShortCutList::add_shortcut_entry(s32 index, s32 kind_icon, const 
 
     if (this->entry_count < this->entry_capacity) {
         get_shortcut_entry_codes(index, &status_icon, &category_icon, this->client_index);
-        ((TWindowItemIconLine *)get_array_entry(this->entry_count))
+        (static_cast<TWindowItemIconLine *>(get_array_entry(this->entry_count)))
             ->init_entry(status_icon, category_icon, kind_icon, src, item);
         this->entry_count = (this->entry_count + 1);
     }
@@ -660,7 +658,7 @@ void TWindowSubShortCutList::add_shortcut_entry(s32 index, s32 kind_icon, const 
 void TWindowMenuIconLine::add_list_entry(s32 message) {
     int index = entry_count;
     if (index < entry_capacity) {
-        ((TWindowItemIconLine *)(get_array_entry(index)))->init_no_item_entry(message);
+        static_cast<TWindowItemIconLine *>(get_array_entry(index))->init_no_item_entry(message);
         entry_count++;
     }
 }
@@ -668,7 +666,7 @@ void TWindowMenuIconLine::add_list_entry(s32 message) {
 void TWindowMenuIconLine::advance_status_disp_entry(s32 message) {
     int index = entry_count;
     if (index < entry_capacity) {
-        ((TWindowItemIconLine *)get_array_entry(index))->setup_entry_msg_d0(message);
+        static_cast<TWindowItemIconLine *>(get_array_entry(index))->setup_entry_msg_d0(message);
         entry_count++;
     }
 }
@@ -676,7 +674,7 @@ void TWindowMenuIconLine::advance_status_disp_entry(s32 message) {
 void TWindowMenuIconLine::advance_line(s32 message) {
     int index = entry_count;
     if (index < entry_capacity) {
-        ((TWindowItemIconLine *)get_array_entry(index))->setup_entry_msg_d1(message);
+        static_cast<TWindowItemIconLine *>(get_array_entry(index))->setup_entry_msg_d1(message);
         entry_count++;
     }
 }
@@ -707,7 +705,7 @@ void TWindowMenuIconLine::calc_content_extent() {
 }
 
 s32 TWindowMenuIconLine::get_cursor_value() {
-    return ((TWindowItemIconLine *)get_array_entry(cursor))->get_item();
+    return static_cast<TWindowItemIconLine *>(get_array_entry(cursor))->get_item();
 }
 
 void TWindowMenuIconLine::reset_list() {
@@ -715,7 +713,7 @@ void TWindowMenuIconLine::reset_list() {
     this->entry_count = 0;
     this->cursor = 0;
     for (i = 0; i < (u32)this->entry_capacity; i++) {
-        ((TWindowItemIconLine *)get_array_entry(i))->reset();
+        static_cast<TWindowItemIconLine *>(get_array_entry(i))->reset();
     }
 }
 
@@ -732,10 +730,10 @@ void TWindowMenuIconLine::clamp_selection_to_valid_entry() {
             cursor = entry_count - 1;
             return;
         }
-        e = (TWindowItem *)get_array_entry(saved_cursor);
+        e = get_array_entry(saved_cursor);
         while (!e->has_content()) {
             saved_cursor -= 1;
-            e = (TWindowItem *)get_array_entry(saved_cursor);
+            e = get_array_entry(saved_cursor);
         }
         cursor = saved_cursor;
     }

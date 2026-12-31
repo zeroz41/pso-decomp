@@ -394,7 +394,7 @@ s16 fragment_send_time_exceeded(NetFragPacket *pkt) {
         msg.type = 3;
         msg.code = 1;
         msg.reserved = 0;
-        return icmp6_send_error(&msg, q, total, pkt->iface);
+        return icmp6_send_error(&msg, (Ipv6Header *)q, total, pkt->iface);
     }
     default:
         return -1;

@@ -2,6 +2,7 @@
 #define PSO_ENEMY_DELDEPTH_TOBJENEDELDEPTH_H
 
 #include "types.h"
+#include "pso/object/base/ActorStatusFlags.h"
 #include "pso/system/NinjaTypes.h"
 #include "pso/enemy/TObjEnemy.h"
 
@@ -193,7 +194,7 @@ struct TObjEneDelDepth : public TObjEnemy {
 LAYOUT_ASSERT(TObjEneDelDepth_size, sizeof(TObjEneDelDepth) == 0x434);
 
 inline int TObjEneDelDepth::is_confused() {
-    return (this->actorFlags & 0x10) != 0;
+    return (this->actorFlags & ACTOR_STATUS_CONFUSE) != 0;
 }
 
 inline f32 TObjEneDelDepth::get_bomb_speed() {

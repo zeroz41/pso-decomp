@@ -29,31 +29,31 @@ SymbolChatSpriteLayout symbol_chat_layout_sprite_records = {
     25,
     1,
     {
-        { LAYOUT_RECORD_SPRITE_PART, { 34.0f, 5.0f }, { 60.0f, 60.0f }, 0.0f, 128.0f, 0.2f, -1, &hud_texlist, 10, 4 },
-        { LAYOUT_RECORD_SPRITE_PART, { -5.0f, 0.0f }, { 50.0f, 40.0f }, 178.0f, 168.0f, 0.23f, -1, &hud_texlist, 10, 20 },
-        { LAYOUT_RECORD_SPRITE_PART, { 91.0f, 0.0f }, { 50.0f, 40.0f }, 128.0f, 168.0f, 0.23f, -1, &hud_texlist, 10, 20 },
-        { LAYOUT_RECORD_SPRITE_PART, { -5.0f, 38.0f }, { 50.0f, 40.0f }, 178.0f, 128.0f, 0.23f, -1, &hud_texlist, 10, 20 },
-        { LAYOUT_RECORD_SPRITE_PART, { 91.0f, 38.0f }, { 50.0f, 40.0f }, 128.0f, 128.0f, 0.23f, -1, &hud_texlist, 10, 20 },
-        { LAYOUT_RECORD_SPRITE_PART, { 0.0f, 0.0f }, { 32.0f, 32.0f }, 0.0f, 96.0f, 0.25f, -1, &hud_texlist, 7, 4 },
-        { LAYOUT_RECORD_SPRITE_PART, { 96.0f, 0.0f }, { 32.0f, 32.0f }, 0.0f, 96.0f, 0.25f, -1, &hud_texlist, 7, 4 },
-        { LAYOUT_RECORD_SPRITE_PART, { 0.0f, 38.0f }, { 32.0f, 32.0f }, 0.0f, 96.0f, 0.25f, -1, &hud_texlist, 7, 4 },
-        { LAYOUT_RECORD_SPRITE_PART, { 96.0f, 38.0f }, { 32.0f, 32.0f }, 0.0f, 96.0f, 0.25f, -1, &hud_texlist, 7, 4 },
-        { LAYOUT_RECORD_SPRITE_PART, { 0.0f, 0.0f }, { 32.0f, 32.0f }, 128.0f, 208.0f, 0.3f, -1, &hud_texlist, 10, 20 },
-        { LAYOUT_RECORD_SPRITE_PART, { 96.0f, 0.0f }, { 32.0f, 32.0f }, 128.0f, 208.0f, 0.3f, -1, &hud_texlist, 10, 20 },
-        { LAYOUT_RECORD_SPRITE_PART, { 0.0f, 38.0f }, { 32.0f, 32.0f }, 128.0f, 208.0f, 0.3f, -1, &hud_texlist, 10, 20 },
-        { LAYOUT_RECORD_SPRITE_PART, { 96.0f, 38.0f }, { 32.0f, 32.0f }, 128.0f, 208.0f, 0.3f, -1, &hud_texlist, 10, 20 },
-        { LAYOUT_RECORD_SPRITE_PART, { 64.0f, 35.0f }, { 16.0f, 16.0f }, 0.0f, 0.0f, 0.35f, -1, &hud_texlist, 10, 20 },
-        { LAYOUT_RECORD_SPRITE_PART, { 64.0f, 35.0f }, { 16.0f, 16.0f }, 0.0f, 0.0f, 0.4f, -1, &hud_texlist, 10, 20 },
-        { LAYOUT_RECORD_SPRITE_PART, { 64.0f, 35.0f }, { 16.0f, 16.0f }, 0.0f, 0.0f, 0.45f, -1, &hud_texlist, 10, 20 },
-        { LAYOUT_RECORD_SPRITE_PART, { 64.0f, 35.0f }, { 16.0f, 16.0f }, 0.0f, 0.0f, 0.5f, -1, &hud_texlist, 10, 20 },
-        { LAYOUT_RECORD_SPRITE_PART, { 64.0f, 35.0f }, { 16.0f, 16.0f }, 0.0f, 0.0f, 0.55f, -1, &hud_texlist, 10, 20 },
-        { LAYOUT_RECORD_SPRITE_PART, { 64.0f, 35.0f }, { 16.0f, 16.0f }, 0.0f, 0.0f, 0.6f, -1, &hud_texlist, 10, 20 },
-        { LAYOUT_RECORD_SPRITE_PART, { 64.0f, 35.0f }, { 16.0f, 16.0f }, 0.0f, 0.0f, 0.65f, -1, &hud_texlist, 10, 20 },
-        { LAYOUT_RECORD_SPRITE_PART, { 64.0f, 35.0f }, { 16.0f, 16.0f }, 0.0f, 0.0f, 0.7f, -1, &hud_texlist, 10, 20 },
-        { LAYOUT_RECORD_SPRITE_PART, { 64.0f, 35.0f }, { 16.0f, 16.0f }, 0.0f, 0.0f, 0.75f, -1, &hud_texlist, 10, 20 },
-        { LAYOUT_RECORD_SPRITE_PART, { 64.0f, 35.0f }, { 16.0f, 16.0f }, 0.0f, 0.0f, 0.8f, -1, &hud_texlist, 10, 20 },
-        { LAYOUT_RECORD_SPRITE_PART, { 64.0f, 35.0f }, { 16.0f, 16.0f }, 0.0f, 0.0f, 0.85f, -1, &hud_texlist, 10, 20 },
-        { LAYOUT_RECORD_SPRITE_PART, { 64.0f, 35.0f }, { 16.0f, 16.0f }, 0.0f, 0.0f, 0.9f, -1, &hud_texlist, 10, 20 },
+        { LAYOUT_RECORD_SPRITE_PART, { 34.0f, 5.0f }, { 60.0f, 60.0f }, 0.0f, 128.0f, 0.2f, 0xFFFFFFFF, &hud_texlist, 10, 4 },
+        { LAYOUT_RECORD_SPRITE_PART, { -5.0f, 0.0f }, { 50.0f, 40.0f }, 178.0f, 168.0f, 0.23f, 0xFFFFFFFF, &hud_texlist, 10, 20 },
+        { LAYOUT_RECORD_SPRITE_PART, { 91.0f, 0.0f }, { 50.0f, 40.0f }, 128.0f, 168.0f, 0.23f, 0xFFFFFFFF, &hud_texlist, 10, 20 },
+        { LAYOUT_RECORD_SPRITE_PART, { -5.0f, 38.0f }, { 50.0f, 40.0f }, 178.0f, 128.0f, 0.23f, 0xFFFFFFFF, &hud_texlist, 10, 20 },
+        { LAYOUT_RECORD_SPRITE_PART, { 91.0f, 38.0f }, { 50.0f, 40.0f }, 128.0f, 128.0f, 0.23f, 0xFFFFFFFF, &hud_texlist, 10, 20 },
+        { LAYOUT_RECORD_SPRITE_PART, { 0.0f, 0.0f }, { 32.0f, 32.0f }, 0.0f, 96.0f, 0.25f, 0xFFFFFFFF, &hud_texlist, 7, 4 },
+        { LAYOUT_RECORD_SPRITE_PART, { 96.0f, 0.0f }, { 32.0f, 32.0f }, 0.0f, 96.0f, 0.25f, 0xFFFFFFFF, &hud_texlist, 7, 4 },
+        { LAYOUT_RECORD_SPRITE_PART, { 0.0f, 38.0f }, { 32.0f, 32.0f }, 0.0f, 96.0f, 0.25f, 0xFFFFFFFF, &hud_texlist, 7, 4 },
+        { LAYOUT_RECORD_SPRITE_PART, { 96.0f, 38.0f }, { 32.0f, 32.0f }, 0.0f, 96.0f, 0.25f, 0xFFFFFFFF, &hud_texlist, 7, 4 },
+        { LAYOUT_RECORD_SPRITE_PART, { 0.0f, 0.0f }, { 32.0f, 32.0f }, 128.0f, 208.0f, 0.3f, 0xFFFFFFFF, &hud_texlist, 10, 20 },
+        { LAYOUT_RECORD_SPRITE_PART, { 96.0f, 0.0f }, { 32.0f, 32.0f }, 128.0f, 208.0f, 0.3f, 0xFFFFFFFF, &hud_texlist, 10, 20 },
+        { LAYOUT_RECORD_SPRITE_PART, { 0.0f, 38.0f }, { 32.0f, 32.0f }, 128.0f, 208.0f, 0.3f, 0xFFFFFFFF, &hud_texlist, 10, 20 },
+        { LAYOUT_RECORD_SPRITE_PART, { 96.0f, 38.0f }, { 32.0f, 32.0f }, 128.0f, 208.0f, 0.3f, 0xFFFFFFFF, &hud_texlist, 10, 20 },
+        { LAYOUT_RECORD_SPRITE_PART, { 64.0f, 35.0f }, { 16.0f, 16.0f }, 0.0f, 0.0f, 0.35f, 0xFFFFFFFF, &hud_texlist, 10, 20 },
+        { LAYOUT_RECORD_SPRITE_PART, { 64.0f, 35.0f }, { 16.0f, 16.0f }, 0.0f, 0.0f, 0.4f, 0xFFFFFFFF, &hud_texlist, 10, 20 },
+        { LAYOUT_RECORD_SPRITE_PART, { 64.0f, 35.0f }, { 16.0f, 16.0f }, 0.0f, 0.0f, 0.45f, 0xFFFFFFFF, &hud_texlist, 10, 20 },
+        { LAYOUT_RECORD_SPRITE_PART, { 64.0f, 35.0f }, { 16.0f, 16.0f }, 0.0f, 0.0f, 0.5f, 0xFFFFFFFF, &hud_texlist, 10, 20 },
+        { LAYOUT_RECORD_SPRITE_PART, { 64.0f, 35.0f }, { 16.0f, 16.0f }, 0.0f, 0.0f, 0.55f, 0xFFFFFFFF, &hud_texlist, 10, 20 },
+        { LAYOUT_RECORD_SPRITE_PART, { 64.0f, 35.0f }, { 16.0f, 16.0f }, 0.0f, 0.0f, 0.6f, 0xFFFFFFFF, &hud_texlist, 10, 20 },
+        { LAYOUT_RECORD_SPRITE_PART, { 64.0f, 35.0f }, { 16.0f, 16.0f }, 0.0f, 0.0f, 0.65f, 0xFFFFFFFF, &hud_texlist, 10, 20 },
+        { LAYOUT_RECORD_SPRITE_PART, { 64.0f, 35.0f }, { 16.0f, 16.0f }, 0.0f, 0.0f, 0.7f, 0xFFFFFFFF, &hud_texlist, 10, 20 },
+        { LAYOUT_RECORD_SPRITE_PART, { 64.0f, 35.0f }, { 16.0f, 16.0f }, 0.0f, 0.0f, 0.75f, 0xFFFFFFFF, &hud_texlist, 10, 20 },
+        { LAYOUT_RECORD_SPRITE_PART, { 64.0f, 35.0f }, { 16.0f, 16.0f }, 0.0f, 0.0f, 0.8f, 0xFFFFFFFF, &hud_texlist, 10, 20 },
+        { LAYOUT_RECORD_SPRITE_PART, { 64.0f, 35.0f }, { 16.0f, 16.0f }, 0.0f, 0.0f, 0.85f, 0xFFFFFFFF, &hud_texlist, 10, 20 },
+        { LAYOUT_RECORD_SPRITE_PART, { 64.0f, 35.0f }, { 16.0f, 16.0f }, 0.0f, 0.0f, 0.9f, 0xFFFFFFFF, &hud_texlist, 10, 20 },
     },
 };
 // clang-format on
@@ -64,8 +64,8 @@ extern const NJS_POINT2 symbol_chat_face_uv_table[4];
 extern const NJS_POINT2 symbol_chat_parts_set_part_uv_table[4];
 extern const NJS_POINT2 symbol_chat_part_uv_table[70];
 extern const NJS_POINT2 symbol_chat_part_size_table[3];
-extern const int symbol_chat_parts_color_table[8];
-extern const int chat_help_color_table[8];
+extern const u32 symbol_chat_parts_color_table[8];
+extern const u32 chat_help_color_table[8];
 
 // Texture coordinates of the face sprites, one per face direction.
 const NJS_POINT2 symbol_chat_face_uv_table[4] = {
@@ -100,11 +100,11 @@ const NJS_POINT2 symbol_chat_part_size_table[3] = {
     { 40.0f, 20.0f },
     { 31.0f, 31.0f },
 };
-const int symbol_chat_parts_color_table[8] = {
+const u32 symbol_chat_parts_color_table[8] = {
     0xFFCFCFCF, 0xFFF3503C, 0xFFFFA32F, 0xFFDFFD04, 0xFF79FD79, 0xFF87ACFA, 0xFFD58BF6, 0xFF787878,
 };
 // The same eight colours, darkened, for the help window.
-const int chat_help_color_table[8] = {
+const u32 chat_help_color_table[8] = {
     0xFF676767, 0xFF79281E, 0xFF805117, 0xFF6FB002, 0xFF3CB03C, 0xFF3E56AF, 0xFF6A407B, 0xFF3C3C3C,
 };
 
@@ -171,7 +171,7 @@ void init_symbol_chat_layout_entries(WindowLayoutEntries *entries, s32 player) {
     init_window_layout_entries(entries, &symbol_chat_layout_sprite_records, player);
 }
 
-extern "C" void apply_object_part_sprites(WindowLayoutEntries *entries, s32 packed, s32 cur);
+void apply_object_part_sprites(WindowLayoutEntries *entries, s32 packed, s32 cur);
 
 void set_symbol_chat_parts(WindowLayoutEntries *entries, SymbolChatPayload *payload) {
     s32 i;
@@ -203,25 +203,24 @@ int set_symbol_chat_face_sprite(TWindowItemTexture *sprite, u8 b) {
     return sprite->color = TWindowSubSymbolChatPartsSet::get_parts_color((b >> 2) & 7);
 }
 
-extern "C" {
-
 void apply_object_part_sprites(WindowLayoutEntries *entries, s32 packed, s32 cur) {
-    TWindowItemTexture **p = (TWindowItemTexture **)entries->items + cur;
-    TWindowSubSymbolChatPartsSet::setup_part_sprites(p[5], p[9], p[1], (u16)(u8)packed, (packed >> 8) & 7,
-                                                     (s32)((packed >> 11) & 1), (s32)((packed >> 12) & 1), cur);
-}
+    TWindowItem **p = entries->items + cur;
+    TWindowSubSymbolChatPartsSet::setup_part_sprites(
+        static_cast<TWindowItemTexture *>(p[5]), static_cast<TWindowItemTexture *>(p[9]),
+        static_cast<TWindowItemTexture *>(p[1]), (u16)(u8)packed, (packed >> 8) & 7, (s32)((packed >> 11) & 1),
+        (s32)((packed >> 12) & 1), cur);
 }
 
 TWindowItemTexture *TWindowSubSymbolChatPartsSet::get_part_sprite(int sel) {
-    return (TWindowItemTexture *)get_array_entry(sel + 5);
+    return static_cast<TWindowItemTexture *>(get_array_entry(sel + 5));
 }
 
 TWindowItemTexture *TWindowSubSymbolChatPartsSet::get_parts_entry(s32 index) {
-    return (TWindowItemTexture *)get_array_entry(index + 9);
+    return static_cast<TWindowItemTexture *>(get_array_entry(index + 9));
 }
 
 TWindowItemTexture *get_shortcut_icon_entry(TWindowBase *window, s32 sel) {
-    return (TWindowItemTexture *)window->get_array_entry(sel + 1);
+    return static_cast<TWindowItemTexture *>(window->get_array_entry(sel + 1));
 }
 
 void TWindowSubSymbolChatPartsSet::setup_part_sprites(TWindowItemTexture *part_sprite, TWindowItemTexture *alternate,
@@ -275,7 +274,7 @@ void apply_part_to_window(WindowLayoutEntries *entries, SymbolChatPart *part, s3
 }
 
 TWindowItemTexture *TWindowSubSymbolChatPartsSet::get_entry_offset_d(s32 sel) {
-    return (TWindowItemTexture *)this->get_array_entry(sel + 13);
+    return static_cast<TWindowItemTexture *>(this->get_array_entry(sel + 13));
 }
 
 void TWindowSubSymbolChatPartsSet::set_part_sprite(TWindowItemTexture *sprite, s16 id, s32 flip_u, s32 flip_v) {

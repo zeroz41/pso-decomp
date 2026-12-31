@@ -15,6 +15,7 @@
 
 #include "pso/ui/window/WindowLayoutRecord.h"
 #include "pso/ui/window/TWindowItemCursor.h"
+#include "pso/ui/window/TWindowItemNumber.h"
 #include "pso/ui/window/WindowLayout.h"
 
 DepositWindowLayout window_deposit_layout_entries = {
@@ -44,8 +45,8 @@ TWindowDeposit::TWindowDeposit(s16 client)
     text = get_message_text(TEXT_GAME_MESSAGES_DEPOSIT);
     text_width = (f32)calc_text_width(text);
     width = calc_title_overflow_width(96.0f + (12.0f + text_width));
-    label = (TWindowItemString *)get_array_entry(0);
-    amount = (TWindowItemCursor *)get_array_entry(1);
+    label = static_cast<TWindowItemString *>(get_array_entry(0));
+    amount = static_cast<TWindowItemCursor *>(get_array_entry(1));
     label->set_text_entry_string(text, 0);
     amount->x = 96.0f + (12.0f + (8.0f + text_width));
     target_size.x = get_base_y(width);
@@ -77,5 +78,5 @@ void TWindowDeposit::render_status(WindowDrawContext *context) {
 }
 
 void TWindowDeposit::set_meseta(s32 meseta) {
-    *(s32 *)((s8 *)get_array_entry(1) + 0x20) = meseta;
+    static_cast<TWindowItemNumber *>(get_array_entry(1))->value = meseta;
 }

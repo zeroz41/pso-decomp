@@ -300,8 +300,8 @@ s32 TAdSystemFileCheckGC::check_system_file_status() {
     if (TAdPlayerLoadGC::check_memcard_status(0) != MEMCARD_RESULT_OK) {
         return SYSTEM_FILE_STATUS_CARD_UNUSABLE;
     }
-    if ((TAdPlayerLoadGC::find_card_file(0, pso_character_card_filename.filename) != MEMCARD_RESULT_OK) ||
-        (TAdPlayerLoadGC::find_card_file(0, pso_guildcard_card_filename.filename) != MEMCARD_RESULT_OK) ||
+    if ((TAdPlayerLoadGC::find_card_file(0, pso_character_card_filename) != MEMCARD_RESULT_OK) ||
+        (TAdPlayerLoadGC::find_card_file(0, pso_guildcard_card_filename) != MEMCARD_RESULT_OK) ||
         (TAdPlayerLoadGC::find_card_file(0, pso_system_card_filename) != MEMCARD_RESULT_OK)) {
         return SYSTEM_FILE_STATUS_FILES_MISSING;
     }
@@ -427,8 +427,8 @@ void TAdSystemFileCheckGC::enter_notice_page_1() {
 }
 
 void TAdSystemFileCheckGC::create_back_objects() {
-    void *o;
-    void *o2;
+    TAdBackGC *o;
+    TAdBackTxtGC *o2;
     if (back == NULL) {
         o = new TAdBackGC(this);
         back = o;
@@ -441,11 +441,11 @@ void TAdSystemFileCheckGC::create_back_objects() {
 
 void TAdSystemFileCheckGC::update_notice_page_1() {
     s32 selected_menu_value;
-    u8 *window_menu;
+    TWindowMenu *window_menu;
     if (leave_if_card_unusable() == 0) {
-        window_menu = (u8 *)menu_window;
+        window_menu = menu_window;
         if (window_menu != NULL) {
-            if (((TWindowMenu *)window_menu)->is_decided()) {
+            if (window_menu->is_decided()) {
                 selected_menu_value = menu_window->get_selected_value();
                 switch (selected_menu_value) {
                 case 0:
@@ -490,7 +490,7 @@ void TAdSystemFileCheckGC::setup_mode_menu(s32 mode) {
             this->menu_window->set_selected_index(0);
         }
         this->menu_window->update_layout_height(system_file_check_menu_height);
-        (reinterpret_cast<TWindowMenu *>(this->menu_window))->align_menu_entry_positions();
+        this->menu_window->align_menu_entry_positions();
     }
 }
 

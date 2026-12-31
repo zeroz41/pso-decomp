@@ -25,15 +25,15 @@ struct DebugChunkVertexVN {
 };
 
 struct DebugChunkVertices16 {
-    s32 head;  // NJD_CV_VN chunk header
-    s32 range; // index offset 0, vertex count
+    u32 head;  // NJD_CV_VN chunk header
+    u32 range; // index offset 0, vertex count
     DebugChunkVertexVN vertex[16];
     s32 end; // NJD_CE
 };
 
 struct DebugChunkVertices58 {
-    s32 head;
-    s32 range;
+    u32 head;
+    u32 range;
     DebugChunkVertexVN vertex[58];
     s32 end;
 };

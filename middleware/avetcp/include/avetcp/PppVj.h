@@ -9,7 +9,7 @@
 
 /* An IPv4 header decoded by NetIPv4ReadHeader. */
 typedef struct ParsedIpHeader {
-    u32 src;
+    u32 src; /* the addresses are in network order, the other numbers in the CPU's */
     u32 dst;
     u16 len;
     u16 id;

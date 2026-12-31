@@ -179,7 +179,7 @@ void TObjBs4CutAtk::run_task() {
             DirectAttackPayload hit;
             attacker = (TObjBase *)m_up;
             hit.kind = ATTACK_KIND_PHYSICAL;
-            hit.power = *(s16 *)get_battle_stats_params(56);
+            hit.power = get_battle_stats_params(56)->atp;
             player->receive_direct_attack(attacker, hit, NULL, -1, -1);
         }
     }
@@ -504,17 +504,17 @@ void TBoss4Type3::draw_faded_models() {
     ModelFadeEntry b;
     ModelFadeEntry a;
     ModelFadeEntry *pb = &b;
-    a.p = boss4_type3_model_ids;
-    a.f = fade;
-    b.p = boss4_type3_index_table;
-    b.f = 1.0f - a.f;
-    if (a.f < 0.5f) {
+    a.model_ids = boss4_type3_model_ids;
+    a.weight = fade;
+    b.model_ids = boss4_type3_index_table;
+    b.weight = 1.0f - a.weight;
+    if (a.weight < 0.5f) {
         ModelFadeEntry tmp = a;
         a = *pb;
         *pb = tmp;
     }
-    this->draw_model_set((const s32 *)a.p, a.f);
-    this->draw_model_set((const s32 *)b.p, b.f);
+    this->draw_model_set(a.model_ids, a.weight);
+    this->draw_model_set(b.model_ids, b.weight);
 }
 
 void TBoss4Type3::set_action_from_table(s32 action) {

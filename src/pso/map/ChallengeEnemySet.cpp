@@ -28,7 +28,7 @@ EventShuffleTable *challenge_event_shuffle;
 u8 *challenge_event_source;
 u8 *destroy_event_data;
 u8 *item_data_table_buffer;
-u8 *challenge_enemy_buffer;
+EnemySetRecord *challenge_enemy_buffer;
 DestroyEventShuffleTableEntry *destroy_event_entries;
 SetDestroyEventRecord *challenge_event_buffer;
 s32 challenge_event_count;
@@ -113,12 +113,12 @@ void free_challenge_event_shuffle() {
 }
 
 void init_challenge_enemy_set_buffers(int id, QuestChunkHeader *chunks) {
-    QuestChunkHeader *items;
+    u8 *items;
 
     challenge_event_source = (u8 *)find_header_by_id(chunks, id);
     destroy_event_data = (u8 *)find_chunk_by_id(chunks, id);
-    items = find_type5_header(chunks, id);
-    item_data_table_buffer = (u8 *)items;
+    items = (u8 *)find_type5_header(chunks, id);
+    item_data_table_buffer = items;
     if (challenge_event_source == NULL) {
         return;
     }
@@ -128,7 +128,7 @@ void init_challenge_enemy_set_buffers(int id, QuestChunkHeader *chunks) {
     if (items == NULL) {
         return;
     }
-    challenge_enemy_buffer = static_cast<u8 *>(alloc(ChallengeEnemyBufferSize));
+    challenge_enemy_buffer = static_cast<EnemySetRecord *>(alloc(ChallengeEnemyCount * sizeof(EnemySetRecord)));
     challenge_event_buffer = static_cast<SetDestroyEventRecord *>(alloc(ChallengeEventBufferSize));
     challenge_event_count = 0;
     challenge_action_buffer = static_cast<u8 *>(alloc(ChallengeCommandBufferSize));
@@ -142,7 +142,6 @@ void init_challenge_enemy_set_buffers(int id, QuestChunkHeader *chunks) {
 }
 
 void build_challenge_enemy_set(s32 floor) {
-    s32 enemyOffset;
     ChallengeRandomEvent *nextEvent;
     u32 commandSize;
     s32 enemyCount;
@@ -162,11 +161,11 @@ void build_challenge_enemy_set(s32 floor) {
     commandSize =
         challenge_event_source_size - (input.eventCount * sizeof(ChallengeRandomEvent) + sizeof(ChallengeEventHeader));
 
-    memset(challenge_enemy_buffer, 0, ChallengeEnemyBufferSize);
+    memset(challenge_enemy_buffer, 0, ChallengeEnemyCount * sizeof(EnemySetRecord));
     memset(challenge_event_buffer, 0, ChallengeEventBufferSize);
     challenge_event_count = 0;
     memset(challenge_action_buffer, 0, ChallengeCommandBufferSize);
-    challenge_action_size = enemyOffset = 0;
+    challenge_action_size = 0;
     enemyCount = 0;
     ChallengeRandomEvent event;
     for (eventIndex = 0; eventIndex < input.eventCount; ++eventIndex) {
@@ -179,13 +178,10 @@ void build_challenge_enemy_set(s32 floor) {
             enemies = item_drop_rng_at_least(event.minEnemies, event.maxEnemies + 1);
             select_event_shuffle_table(event.room);
             while (enemies-- > 0) {
-                u8 *placement = challenge_enemy_buffer + enemyOffset;
-                if (pick_random_slot(reinterpret_cast<EnemySetRecord *>(placement)) == 0) {
-                    reinterpret_cast<EnemySetRecord *>(challenge_enemy_buffer + enemyOffset)->placement.wave = wave;
-                    reinterpret_cast<EnemySetRecord *>(challenge_enemy_buffer + enemyOffset)->placement.room =
-                        event.room;
+                if (pick_random_slot(&challenge_enemy_buffer[enemyCount]) == 0) {
+                    challenge_enemy_buffer[enemyCount].placement.wave = wave;
+                    challenge_enemy_buffer[enemyCount].placement.room = event.room;
                     ++enemyCount;
-                    enemyOffset += sizeof(EnemySetRecord);
                 }
             }
 
@@ -230,8 +226,8 @@ void build_challenge_enemy_set(s32 floor) {
 
     if (enemyCount > 0) {
         area = get_floor_area(floor);
-        reserve_enemy_set_actor_ids((EnemySetRecord *)challenge_enemy_buffer, enemyCount, area);
-        init_floor_enemy_count(floor, (EnemySetRecord *)challenge_enemy_buffer, enemyCount * sizeof(EnemySetRecord));
+        reserve_enemy_set_actor_ids(challenge_enemy_buffer, enemyCount, area);
+        init_floor_enemy_count(floor, challenge_enemy_buffer, enemyCount * sizeof(EnemySetRecord));
     }
 
     if (challenge_event_count > 0) {
@@ -274,7 +270,7 @@ u32 item_drop_rng_at_least(u32 min, u32 max) {
     return value;
 }
 
-QuestChunkHeader *find_header_by_id(QuestChunkHeader *chunks, s32 id) {
+void *find_header_by_id(QuestChunkHeader *chunks, s32 id) {
     QuestChunkHeader *p;
     if ((p = chunks) != NULL) {
         for (;;) {
@@ -445,7 +441,7 @@ void append_swapped_u32(s32 *value) {
     }
 }
 
-QuestChunkHeader *find_chunk_by_id(QuestChunkHeader *chunks, s32 id) {
+void *find_chunk_by_id(QuestChunkHeader *chunks, s32 id) {
     QuestChunkHeader *p;
     if ((p = chunks) != NULL) {
         for (;;) {
@@ -465,7 +461,7 @@ QuestChunkHeader *find_chunk_by_id(QuestChunkHeader *chunks, s32 id) {
     return NULL;
 }
 
-QuestChunkHeader *find_type5_header(QuestChunkHeader *chunks, s32 id) {
+void *find_type5_header(QuestChunkHeader *chunks, s32 id) {
     QuestChunkHeader *p;
     if ((p = chunks) != NULL) {
         for (;;) {
@@ -508,14 +504,11 @@ EventShuffleTable *destroy_event_shuffle_table(EventShuffleTable *table, s16 del
 }
 
 void init_event_shuffle_table(EventShuffleTable *event_shuffle_table, s32 count) {
-    s32 off;
-    s32 i = 0;
-    event_shuffle_table->cursor = off = 0;
+    s32 i;
+    event_shuffle_table->cursor = 0;
     event_shuffle_table->count = count;
-    while (i < event_shuffle_table->count) {
-        *(s32 *)((u8 *)event_shuffle_table->entries + off) = i;
-        i++;
-        off += 4;
+    for (i = 0; i < event_shuffle_table->count; i++) {
+        event_shuffle_table->entries[i] = i;
     }
     shuffle_event_entries(event_shuffle_table);
     shuffle_event_entries(event_shuffle_table);

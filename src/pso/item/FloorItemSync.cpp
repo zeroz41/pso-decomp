@@ -46,7 +46,6 @@
 #include "ArrayCount.h"
 #include "pso/network/protocol/subcmd_6x_player.h"
 
-extern "C" {
 FloorItem *floor_item_entry_pool;
 FloorItem **floor_item_row_table;
 s32 *floor_item_counts_by_floor;
@@ -54,8 +53,7 @@ u16 *floor_item_free_id_stack;
 int floor_item_free_id_count;
 u16 *floor_item_next_sort_keys;
 FlagWord floor_items_synced_flag;
-void set_floor_items_synced_flag(void);
-}
+
 void evict_lowest_key_floor_item(s32 n);
 
 LAYOUT_ASSERT(SyncItemHeaderPlayerIds, offsetof(G_SyncItemState_6x6D_Decompressed, next_item_id_per_player) == 0x20);
@@ -132,10 +130,10 @@ s32 insert_item_condition(FloorItem *item) {
             evict_lowest_key_floor_item(item->floor);
         }
         if (item->floor < FLOOR_COUNT && is_entry_valid(item->floor)) {
+            list = floor_item_row_table[item->floor];
             idx = item->floor;
-            list = floor_item_row_table[idx];
             if (list != NULL) {
-                counts = *(s32 **)&floor_item_counts_by_floor;
+                counts = (s32 *)floor_item_counts_by_floor;
                 val = item->item.id;
                 n = counts[idx];
                 hi = n - 1;
@@ -232,7 +230,7 @@ s32 remove_item_condition(s32 floor, s32 item_id) {
             }
         }
         if (item_id == (s32)list[lo].item.id) {
-            memcpy(&list[lo], &list[lo + 1], (count - (lo + 1)) * 36);
+            memcpy(&list[lo], &list[lo + 1], (count - (lo + 1)) * sizeof(FloorItem));
             floor_item_counts_by_floor[floor]--;
             list[floor_item_counts_by_floor[floor]].clear();
             return 1;

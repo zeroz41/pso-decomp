@@ -3,13 +3,7 @@
 
 // The original has a 32-byte-aligned frame with no live stack locals. MWCC's
 // parameter alignment reproduces that frame without changing the register ABI.
-#ifdef __MWERKS__
-#define NETWORK_INFO_FRAME_ALIGN ATTRIBUTE_ALIGN(32)
-#else
-#define NETWORK_INFO_FRAME_ALIGN
-#endif
-
-s32 request_network_info_load(s32 channel NETWORK_INFO_FRAME_ALIGN, void *buffer) {
+s32 request_network_info_load(s32 channel ATTRIBUTE_ALIGN_PARAM(32), void *buffer) {
     switch (get_network_config_mode()) {
     case 0:
         return -1;
@@ -32,7 +26,6 @@ s32 request_network_info_load(s32 channel NETWORK_INFO_FRAME_ALIGN, void *buffer
     network_info_load_state.result = 200;
     return 0;
 }
-#undef NETWORK_INFO_FRAME_ALIGN
 
 s32 take_network_info_request_result(s32 *card_result, s32 *card_detail) {
     s32 r;

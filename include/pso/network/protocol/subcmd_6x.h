@@ -1555,8 +1555,7 @@ LAYOUT_ASSERT(G_SymbolChat_6x07Size, sizeof(G_SymbolChat_6x07) == 0x44);
 // send_compressed_packet_6c, send_6x6D_item_state and send_6x6E_sync_game_state;
 // received by handle_6x6B_sync_game_state through handle_6x6E_sync_game_state. Used by our code; the data
 // starts at offset 8, and Lzss::decode takes its length from the LZSS header there, not from total_size.
-struct CompressedSyncPacket : G_UnusedHeader {
-    s32 total_size;
+struct CompressedSyncPacket : extended_game_command_header {
     u8 data[1];
 };
 
@@ -1713,9 +1712,9 @@ struct G_EnterOffFloorState_6x57 : G_ClientIDHeader {
 
 LAYOUT_ASSERT(G_EnterOffFloorState_6x57Size, sizeof(G_EnterOffFloorState_6x57) == 0x4);
 
-// 6x78: Toggles the TObjHashi entry of a client. Received by handle_6x78. Used by our code; size
+// 6x78: Starts the 300-frame timer of a client (TObjHashi.cpp), or clears it while it runs. Received by handle_6x78. Used by our code; size
 // not checked against a sender yet. The header is byte-swapped as a G_ClientIDHeader.
-struct G_Unknown_6x78 : G_ClientIDHeader {
+struct G_ToggleClientTimer_6x78 : G_ClientIDHeader {
     u16 client_id;
     u16 unused1;
     u32 unused2;

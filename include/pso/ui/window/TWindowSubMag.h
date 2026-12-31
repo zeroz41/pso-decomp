@@ -73,7 +73,7 @@ struct TWindowSubMag : public TObject {
     void set_mag_mode(mag_menu_action mag_mode);
     TWindowMessage *create_learned_blast_toast();
     TWindowMessage *create();
-    void *create_action_menu(s32 id);
+    TWindowMenu *create_action_menu(s32 id);
     TWindowSubEquipKind *create_list();
     TWindowSubEquipKind *setup_list();
     static void feed_mag(TObjPlayer *player, s32 mag_id, s32 fed_item_id);

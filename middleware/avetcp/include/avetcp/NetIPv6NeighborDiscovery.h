@@ -52,8 +52,8 @@ typedef struct Ipv6NdPrefixInfoOption {
     u8 length;
     u8 prefix_len;
     u8 flags;
-    s32 valid_lifetime;
-    s32 preferred_lifetime;
+    u32 valid_lifetime;
+    u32 preferred_lifetime;
     u8 reserved[4];
     IPv6Address prefix;
 } Ipv6NdPrefixInfoOption;
@@ -64,7 +64,7 @@ typedef struct Ipv6NdMtuOption {
     u8 type;
     u8 length;
     u16 reserved;
-    s32 mtu;
+    u32 mtu;
 } Ipv6NdMtuOption;
 LAYOUT_ASSERT(Ipv6NdMtuOption_size_check, sizeof(Ipv6NdMtuOption) == 8);
 

@@ -377,8 +377,8 @@ s32 TObjEneRe4Sorcerer::select_attack_target(f32 ranger_range_sq, f32 range_sq) 
     TObjAction *p;
     s32 n;
     int i;
-    void *o1;
-    void *o2;
+    TObjColli *o1;
+    TObjColli *o2;
     if (this->is_confused()) {
         best = range_sq;
         id = NO_ENTITY_ID;

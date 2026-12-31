@@ -117,7 +117,7 @@ void TOComputerMachine01::render() {
 }
 
 s32 TOComputerMachine01::update_object_view_visibility(f32 range, f32 radius) {
-    if (xz_distance_squared(&position, (Vec *)&camera_ctrl_instance->pos.x) < radius * radius) {
+    if (xz_distance_squared(&position, &camera_ctrl_instance->pos) < radius * radius) {
         visibility = 1;
         return visibility;
     }

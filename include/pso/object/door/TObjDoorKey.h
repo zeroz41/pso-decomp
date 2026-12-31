@@ -23,8 +23,8 @@ struct TObjDoorKey : public TOKey {
     static void load_resources();
     s32 activated; // set by the activate sound, read by the key's plate
     s32 pad_EC;
-    s32 spin_angle; // the badge's y rotation, advanced while the switch is on
-    s32 pad_F4;
+    s32 spin_angle;          // the badge's y rotation, advanced while the switch is on
+    s32 switch_on_counter;   // += 20 each frame the switch is on; nothing reads it
     TParticleCtrl *particle; // the continuous glow effect
     static TObjBase *create(ObjectSetData *set_data);
 };

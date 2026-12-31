@@ -38,15 +38,15 @@ TAdDrawLineTask::TAdDrawLineTask(TObject *parent, DrawLineRecord *record, TAdDra
     step_x = dx / duration;
     step_y = dy / duration;
     step_w = (line.end.w - line.start.w) / duration;
-    DrawLineColor end_color;
-    DrawLineColor start_color;
-    start_color.value = line.start.color.value;
-    end_color.value = line.end.color.value;
-    color_step.channels.green = (end_color.channels.green - start_color.channels.green) / duration;
-    color_step.channels.red = (end_color.channels.red - start_color.channels.red) / duration;
-    color_step.channels.alpha = (end_color.channels.alpha - start_color.channels.alpha) / duration;
-    color_step.channels.blue = (end_color.channels.blue - start_color.channels.blue) / duration;
-    color.value = line.start.color.value;
+    NJS_COLOR end_color;
+    NJS_COLOR start_color;
+    start_color.color = line.start.color.color;
+    end_color.color = line.end.color.color;
+    color_step.argb.g = (end_color.argb.g - start_color.argb.g) / duration;
+    color_step.argb.r = (end_color.argb.r - start_color.argb.r) / duration;
+    color_step.argb.a = (end_color.argb.a - start_color.argb.a) / duration;
+    color_step.argb.b = (end_color.argb.b - start_color.argb.b) / duration;
+    color.color = line.start.color.color;
     frame = draw_line_zero;
     f32 normal_x = draw_line_minus_one * dy;
     f32 half_width = line.width / 2.0f;
@@ -55,11 +55,11 @@ TAdDrawLineTask::TAdDrawLineTask(TObject *parent, DrawLineRecord *record, TAdDra
     vertices[0].x = line.start.x + half_width_x;
     vertices[0].y = line.start.y + half_width_y;
     vertices[0].w = line.start.w;
-    vertices[0].color.value = line.start.color.value;
+    vertices[0].color.color = line.start.color.color;
     vertices[1].x = line.start.x - half_width_x;
     vertices[1].y = line.start.y - half_width_y;
     vertices[1].w = line.start.w;
-    vertices[1].color.value = line.start.color.value;
+    vertices[1].color.color = line.start.color.color;
     copy_line_vertex(&vertices[2], &vertices[0]);
     copy_line_vertex(&vertices[3], &vertices[1]);
     disallow_rendering();
@@ -70,29 +70,29 @@ TAdDrawLineTask::~TAdDrawLineTask() {}
 void TAdDrawLineTask::run_task() {
     allow_rendering();
     if (draw_line_one + frame < duration) {
-        color.channels.green += color_step.channels.green;
-        color.channels.red += color_step.channels.red;
-        color.channels.alpha += color_step.channels.alpha;
-        color.channels.blue += color_step.channels.blue;
+        color.argb.g += color_step.argb.g;
+        color.argb.r += color_step.argb.r;
+        color.argb.a += color_step.argb.a;
+        color.argb.b += color_step.argb.b;
         vertices[2].x += step_x;
         vertices[2].y += step_y;
         vertices[2].w += step_w;
-        vertices[2].color.value = color.value;
+        vertices[2].color.color = color.color;
         vertices[3].x += step_x;
         vertices[3].y += step_y;
         vertices[3].w += step_w;
-        vertices[3].color.value = color.value;
+        vertices[3].color.color = color.color;
         frame += draw_line_one;
         return;
     }
     vertices[2].x = line.end.x + half_width_x;
     vertices[2].y = line.end.y + half_width_y;
     vertices[2].w = line.end.w;
-    vertices[2].color.value = line.end.color.value;
+    vertices[2].color.color = line.end.color.color;
     vertices[3].x = line.end.x - half_width_x;
     vertices[3].y = line.end.y - half_width_y;
     vertices[3].w = line.end.w;
-    vertices[3].color.value = line.end.color.value;
+    vertices[3].color.color = line.end.color.color;
     if (controller != NULL) {
         controller->start_lines_for_key(line.key);
     }
@@ -208,7 +208,7 @@ void copy_line_vertex(void *destination, void *source) {
     to->x = from->x;
     to->y = from->y;
     to->w = from->w;
-    to->color.value = from->color.value;
+    to->color.color = from->color.color;
 }
 
 extern const f32 draw_line_one = 1.0f;

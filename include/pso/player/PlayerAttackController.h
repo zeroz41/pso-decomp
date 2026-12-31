@@ -127,7 +127,7 @@ inline f32 PlayerAttackController::calc_attack_accuracy_scale(s32 kind) {
 }
 
 inline void PlayerAttackController::set_lockon_targets(CapturedTargetList *src) {
-    copy_attack_targets((u32 *)&lockon_targets, (u32 *)src);
+    lockon_targets = *src;
 }
 
 inline void PlayerAttackController::end_swing() {

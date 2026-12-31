@@ -169,10 +169,11 @@ public:
 // entity id, part and palette action go into target; the player acts on that entity.
 class LockOnSelection {
 public:
-    u16 unk_0;
-    s16 unk_2;
-    f32 unk_4;
-    gc_tag unk_8;
+    // The fields and defaults of an empty TargetCursorRecord, then a palette tag. Nothing reads them.
+    u16 id;
+    s16 flag;
+    f32 value;
+    gc_tag palette_tag;
     CursorTarget target;
     CursorTarget cursor_target; // update_cursor_pos copies target here
 

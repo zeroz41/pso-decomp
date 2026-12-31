@@ -156,7 +156,8 @@ ChunkStripGrid::ChunkStripGrid(s32 width, s32 strips, s32 materialWords, s16 *ma
         vt->normal.z = 0.0f;
         vt++;
     }
-    *(u32 *)vt = 0xff;
+    v = (u32 *)vt;
+    *v = NJD_CE;
     this->model.vertex_list = this->vertices;
     this->model.polygon_list = this->polygons;
     this->model.center[0] = 0.0f;
@@ -345,7 +346,7 @@ void TObjBoss1MokoHill_SoloM::load_resources() {
             }
         }
     }
-    vertex_count = ((u32 *)TObjBoss1Common::model_archive->models[3].model->chunk_model->vertex_list)[1] >> 16;
+    vertex_count = TObjBoss1Common::model_archive->models[3].model->chunk_model->vertex_list[1] >> 16;
     dragon_trail_raised_count = 0;
     vstart = vtx;
     for (count_index = 0; count_index < vertex_count; count_index++, vtx += 6) {
@@ -577,7 +578,7 @@ TObjBoss1MokoHill_Solo::TObjBoss1MokoHill_Solo(TObject *parent, s32 hold_time) :
     VecCopy(&position, get_source_position());
     height = -32.0f;
     peak_height = FUSED_NEG_ADD_MUL(2.0f, 8.0f, (1.0f / 32768.0f) * (f32)rand());
-    pad_3C = (s32)random_range(20.0f, 40.0f);
+    random_hold_time = (s32)random_range(20.0f, 40.0f);
     timer = 0;
     state = STATE_RISING;
     if (TObjEneDD::check_v2_mode()) {

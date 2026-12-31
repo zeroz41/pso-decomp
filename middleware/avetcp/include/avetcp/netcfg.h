@@ -20,7 +20,7 @@ struct NetPacket;
 
 /* A driver's output function: sends pkt on channel handle (mode 0 to the link address addr).  call_handler_by_index
    passes the handle as the s32 its callers hold (find_or_add_peer_entry), so this slot takes it as s32. */
-typedef s16 (*NetLinkOutputFn)(s32 handle, s16 mode, u8 *addr, struct NetPacket *pkt);
+typedef s16 (*NetLinkOutputFn)(s16 handle, s16 mode, u8 *addr, struct NetPacket *pkt);
 
 /* A link-layer driver: the 11 functions a link registers with register_link_handler: loopback
    (register_loopback_handlers, always entry 0), PPP (ppp_link_init) and Ethernet (init_net_sockets).  Each function

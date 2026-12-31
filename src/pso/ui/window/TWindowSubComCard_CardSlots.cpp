@@ -75,7 +75,7 @@ void TObjPlayer::set_com_card_window(s32 client) {
     own_guild_card = NULL;
     record = get_character_save_record((u32)client);
     if (record != NULL) {
-        card = (GuildCardEntry *)record->guild_card;
+        card = &record->guild_card.card;
         if (card != NULL) {
             card->fill_from_char(client);
             own_guild_card = card;
@@ -98,20 +98,11 @@ void GuildCardEntry::fill_from_char(s32 index) {
             if (TLobby::protocol_instance != NULL) {
                 TPlyGuildCardTag *src = &TLobby::protocol_instance->m_guildcard_tag;
                 if (src->m_guildcard_number != 0) {
-                    __as__16TPlyGuildCardTagFRC16TPlyGuildCardTag(this, src);
+                    tag = *src;
                 }
             }
         }
     }
-}
-
-void __as__16TPlyGuildCardTagFRC16TPlyGuildCardTag(void *dst, void *src) {
-    TPlyGuildCardTag *to = (TPlyGuildCardTag *)dst;
-    TPlyGuildCardTag *from = (TPlyGuildCardTag *)src;
-    to->m_tag0 = from->m_tag0;
-    to->m_tag1 = from->m_tag1;
-    to->m_tag2 = from->m_tag2;
-    to->m_guildcard_number = from->m_guildcard_number;
 }
 
 s32 fill_guild_card_from_player(GuildCardEntry *card, u32 client) {
@@ -135,7 +126,7 @@ s32 fill_guild_card_from_player(GuildCardEntry *card, u32 client) {
     if (player_tag->guildcard_number == 0) {
         return 0;
     }
-    __as__16TPlyGuildCardTagFRC16TPlyGuildCardTag(card, player_tag);
+    card->tag = *reinterpret_cast<TPlyGuildCardTag *>(player_tag);
     return 1;
 }
 
@@ -303,7 +294,7 @@ void copy_card_to_matching_slot(GuildCardSlotBase *card, GuildCardSlot *slots, s
     }
 }
 
-extern "C" s32 update_matching_card(GuildCardSlotBase *card, GuildCardSlot *cards, s32 count);
+s32 update_matching_card(GuildCardSlotBase *card, GuildCardSlot *cards, s32 count);
 
 s32 GuildCardEntry::update_in_card_file() {
     GuildCardSlot *temp;

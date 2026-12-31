@@ -173,8 +173,8 @@ s32 TSaveChCr::poll_memcard_status() {
 
 s32 TSaveChCr::has_save_files() {
     if ((TAdPlayerLoadGC::find_card_file(0, pso_system_card_filename) != MEMCARD_RESULT_OK) ||
-        (TAdPlayerLoadGC::find_card_file(0, pso_character_card_filename.filename) != MEMCARD_RESULT_OK) ||
-        (TAdPlayerLoadGC::find_card_file(0, pso_guildcard_card_filename.filename) != MEMCARD_RESULT_OK)) {
+        (TAdPlayerLoadGC::find_card_file(0, pso_character_card_filename) != MEMCARD_RESULT_OK) ||
+        (TAdPlayerLoadGC::find_card_file(0, pso_guildcard_card_filename) != MEMCARD_RESULT_OK)) {
         return 0;
     }
     return 1;

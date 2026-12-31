@@ -18,7 +18,7 @@ struct PhotonBlastDonation {
     void set_target_count(s32 v);
     void set_target_index(s32 v);
     void add_count(int n);
-    void *init_reset_fields();
+    PhotonBlastDonation *init_reset_fields();
     void decrement_state();
 
     s32 state;
@@ -132,7 +132,7 @@ inline void PhotonBlastDonation::add_count(int n) {
     count += n;
 }
 
-inline void *PhotonBlastDonation::init_reset_fields() {
+inline PhotonBlastDonation *PhotonBlastDonation::init_reset_fields() {
     reset_fields();
     return this;
 }

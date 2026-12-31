@@ -81,7 +81,7 @@ struct TObjEneBm3FlyNest : public TObjEneDD {
     void handle_state(s32 reason);
     s32 has_pending_spawns();
     Vec *get_spawn_point();
-    s32 copy_target_state(s32 sound_id);
+    s32 remap_sound(s32 sound_id);
     static void capture_attachment(NJS_OBJECT *object);
     static void handle_attachment_sample(NJS_OBJECT *object);
     static BmlResource *get_bml_resource();
@@ -93,7 +93,7 @@ struct TObjEneBm3FlyNest : public TObjEneDD {
     static void free_fly();
     static TObjEnemy *create(EnemyPlacement *set_data);
     static void load_resources();
-    static void init_vertex_table();
+    static void init_line();
 
     state_id state; // 0x38C the state it starts in after the initial emit: NORMAL, FALLEN or DEAD
     s32 start_num;  // 0x390 "START NUM"
@@ -138,12 +138,5 @@ LAYOUT_ASSERT(TObjEneBm3FlyNest_size, sizeof(TObjEneBm3FlyNest) == 0x4DC);
 LAYOUT_ASSERT(TObjEneBm3FlyNest_child_count_offset, offsetof(TObjEneBm3FlyNest, child_count) == 0x3B0);
 LAYOUT_ASSERT(TObjEneBm3FlyNest_fades_offset, offsetof(TObjEneBm3FlyNest, fades) == 0x440);
 LAYOUT_ASSERT(TObjEneBm3FlyNest_sink_depth_offset, offsetof(TObjEneBm3FlyNest, sink_depth) == 0x4D8);
-
-struct Bm3FlyNestVertexList {
-    f32 *vertices;
-    s32 *indices;
-    s32 pad_08;
-    s32 count;
-};
 
 #endif

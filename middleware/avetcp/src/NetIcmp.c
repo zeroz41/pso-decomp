@@ -32,7 +32,7 @@ s16 icmp_input(NetPacket *pkt, u32 src, u32 dst)
     IPv4Header hdr;
     u8 bytes[24];
   } ip;
-  u8 udp[8];
+  UdpHeader udp;
   u32 addr;
   u8 pad[12];
   NetPacketFragment *q;
@@ -104,9 +104,9 @@ s16 icmp_input(NetPacket *pkt, u32 src, u32 dst)
         break;
 
       case 17:
-        set_value_and_enable(&stream, udp);
+        set_value_and_enable(&stream, &udp);
         netbuf_copy_by_ref(&stream, &rec->buffer, 8);
-        udp_ctlinput(*((u16 *) udp), hdr[1]);
+        udp_ctlinput(udp.src_port, hdr[1]);
         break;
 
     }

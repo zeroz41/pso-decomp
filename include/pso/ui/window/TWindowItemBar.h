@@ -2,6 +2,7 @@
 #define PSO_UI_WINDOW_TWINDOWITEMBAR_H
 #include "types.h"
 #include <stddef.h>
+#include "pso/render/RgbaColor.h"
 #include "pso/ui/window/TWindowItem.h"
 
 struct NJS_POINT2;
@@ -20,7 +21,7 @@ public:
     f32 x;
     f32 y;
     f32 length; // full bar width: the bar shows target * length / maximum
-    u32 color;
+    RgbaColor color;
     f32 width;
     f32 maximum;
     f32 target;

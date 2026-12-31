@@ -194,7 +194,7 @@ void *lookup_item_pmt_record(u8 *item) {
 void TItemData::format_item_name(char *buf) {
     const char *slot;
     const char *name;
-    s32 *pmt;
+    ItemPmtHeader *pmt;
     UnitPmtEntry *unit;
     s8 tmp[10];
     s8 sign[3];
@@ -208,9 +208,9 @@ void TItemData::format_item_name(char *buf) {
         sprintf(buf, "%d%s", data2.meseta, TWindowSubStatusDisp::get_meseta_unit());
         return;
     }
-    pmt = (s32 *)lookup_item_pmt_record(data1.data_u8);
+    pmt = static_cast<ItemPmtHeader *>(lookup_item_pmt_record(data1.data_u8));
     if (pmt != NULL) {
-        name = get_text_collection(*pmt);
+        name = get_text_collection(pmt->id);
     } else {
         name = get_text_collection(0x1F4);
     }
@@ -737,10 +737,10 @@ void TItemData::deserialize_mag(MagStats *dst) {
         dst->pow = tmp.data1.data_u16[3] & 0x7ffe;
         dst->dex = tmp.data1.data_u16[4] & 0x7ffe;
         dst->mind = tmp.data1.data_u16[5] & 0x7ffe;
-        dst->synchro = tmp.data2.data_u8[0];
-        dst->iq = tmp.data2.data_u8[1];
-        dst->photon_blast_flags = tmp.data2.data_u8[2];
-        dst->color = tmp.data2.data_u8[3];
+        dst->synchro = tmp.data2.mag.synchro;
+        dst->iq = tmp.data2.mag.iq;
+        dst->photon_blast_flags = tmp.data2.mag.photon_blast_flags;
+        dst->color = tmp.data2.mag.color;
     }
 }
 
@@ -762,10 +762,10 @@ void TItemData::serialize_mag(const MagStats *mag) {
     copy.data1.data_s16[4] = mag->dex & 0x7FFE;
     copy.data1.data_s16[5] = mag->mind & 0x7FFE;
     copy.id = id;
-    copy.data2.data_u8[0] = mag->synchro;
-    copy.data2.data_u8[1] = mag->iq;
-    copy.data2.data_u8[2] = mag->photon_blast_flags;
-    copy.data2.data_u8[3] = mag->color;
+    copy.data2.mag.synchro = mag->synchro;
+    copy.data2.mag.iq = mag->iq;
+    copy.data2.mag.photon_blast_flags = mag->photon_blast_flags;
+    copy.data2.mag.color = mag->color;
     copy.bswap_fields();
     copy_from(&copy);
 }
@@ -1300,7 +1300,7 @@ s32 TItemData::is_wrapped() {
         }
         return ((data1.data_u8[3] & 0x40) - 0x40) == 0;
     case ITEM_TYPE_MAG:
-        return ((data2.data_u8[2] & 0x40) - 0x40) == 0;
+        return ((data2.mag.photon_blast_flags & 0x40) - 0x40) == 0;
     default:
         return 0;
     }
@@ -1318,7 +1318,7 @@ void TItemData::set_wrapped() {
         }
         break;
     case ITEM_TYPE_MAG:
-        data2.data_u8[2] |= item_wrapped_flag;
+        data2.mag.photon_blast_flags |= item_wrapped_flag;
         break;
     }
 }

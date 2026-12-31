@@ -16,7 +16,7 @@ s16 open_bba_receive_filter(struct EthernetReceiveFilter *filter);
 s16 pppoe_terminate_hook(void);
 s16 open_pppoe_adapter(u8 *out);
 s16 open_ethernet_device(s16 dev);
-void dispatch_received_ethernet_frame(struct EthernetReceiveFilter *filter, u8 *frame, s32 length);
+void dispatch_received_ethernet_frame(struct EthernetReceiveFilter *filter, struct EthernetFrameHeader *header, s32 length);
 void reset_message_thread(void);
 void update_exi_status(void);
 s16 post_send_message(void *data, u16 len);

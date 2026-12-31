@@ -67,7 +67,6 @@ static const TechniqueEmitterSourceTable barta_emitter_bands[TECHNIQUE_LEVEL_TIE
     { barta_band3_emitters, 4 }, { barta_band4_emitters, 4 }, { barta_band5_emitters, 7 },
 };
 const char *TTecBarta::class_name = "TTecBarta";
-struct TechniqueParticleEmitter;
 
 void TTecShoot::spawn_miss_effect() {}
 
@@ -120,18 +119,16 @@ void TTecBarta::run_task() {
             pos.y -= 10.0f;
         }
         if (this->emitters[i] != NULL) {
-            ((TParticleCtrl *)this->emitters[i])->set_position(&pos);
+            this->emitters[i]->set_position(&pos);
         }
         if (this->band == 5 && i == 5 && this->emitters[i] != NULL) {
-            ((TParticleCtrl *)this->emitters[i])->set_position(&pos);
+            this->emitters[i]->set_position(&pos);
         }
     }
     if (this->band == 5) {
-        TechniqueParticleEmitter *e =
-            (TechniqueParticleEmitter *)create_timed_particle_emitter(&this->position, 394, 20, 1);
+        TParticleCtrl *e = create_timed_particle_emitter(&this->position, 394, 20, 1);
         if (e != NULL) {
-            attach_particle_model(reinterpret_cast<TParticleCtrl *>(e), get_bml_model(technique_effect_bml, 5),
-                                  technique_texture_list, 0, 0, 1.0f);
+            attach_particle_model(e, get_bml_model(technique_effect_bml, 5), technique_texture_list, 0, 0, 1.0f);
         }
     }
     move_ground_technique_projectile();
@@ -203,30 +200,28 @@ void TTecBarta::create_particle_emitters() {
     angles.x = this->angles[0];
     angles.y = 0;
     angles.z = this->angles[2];
-    this->emitters = new TechniqueParticleEmitter *[barta_emitter_bands[this->band].count];
+    this->emitters = new TParticleCtrl *[barta_emitter_bands[this->band].count];
     for (i = 0; i < barta_emitter_bands[this->band].count; i++) {
         row = &barta_emitter_bands[this->band].rows[i];
         flags = row->flags;
         if (flags & TECHNIQUE_EMITTER_FORWARD) {
-            this->emitters[i] =
-                (TechniqueParticleEmitter *)spawn_continuous_particle_with_direction(&position, &angles, row->entry);
+            this->emitters[i] = spawn_continuous_particle_with_direction(&position, &angles, row->entry);
         } else if (flags & TECHNIQUE_EMITTER_BACKWARD) {
             reverse.x = this->angles[0] + ANGLE_DEGREES(180);
             reverse.y = 0;
             reverse.z = this->angles[2];
-            this->emitters[i] = (TechniqueParticleEmitter *)spawn_continuous_particle_with_direction(
-                &position, &reverse, barta_emitter_bands[this->band].rows[i].entry);
+            this->emitters[i] = spawn_continuous_particle_with_direction(&position, &reverse,
+                                                                         barta_emitter_bands[this->band].rows[i].entry);
         } else {
-            this->emitters[i] = (TechniqueParticleEmitter *)create_particle_emitter(&position, row->entry);
+            this->emitters[i] = create_particle_emitter(&position, row->entry);
         }
         if (this->emitters[i] != NULL) {
             row = &barta_emitter_bands[this->band].rows[i];
             if (row->flags & TECHNIQUE_EMITTER_MODEL) {
-                attach_particle_model(reinterpret_cast<TParticleCtrl *>(this->emitters[i]),
-                                      get_bml_model(technique_effect_bml, 0), technique_texture_list,
+                attach_particle_model(this->emitters[i], get_bml_model(technique_effect_bml, 0), technique_texture_list,
                                       get_bml_motion(technique_effect_bml, 0), 0, 1.0f);
             } else {
-                ((TParticleCtrl *)this->emitters[i])->set_scale(row->scale, row->scale);
+                this->emitters[i]->set_scale(row->scale, row->scale);
             }
         }
     }

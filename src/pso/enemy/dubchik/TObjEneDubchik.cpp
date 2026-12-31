@@ -7,7 +7,6 @@
 #include "pso/object/base/AttackKind.h"
 #include "pso/system/EnemyBmlResource.h"
 #include "pso/system/BmlResource.h"
-#include "pso/enemy/EnemyMovement.h"
 #include "pso/enemy/TAppearAlpha.h"
 #include "pso/npc/TObjNpcEnemy.h"
 #include "pso/npc/NpcAnimationBinding.h"
@@ -65,8 +64,8 @@ BmlResource *dubchik_resource;
 NJS_TEXLIST *dubchik_texlist;
 NJS_TEXLIST *dubchik_variant_texlist;
 }
-NJS_OBJECT *lbl_805D509C;
-NJS_OBJECT *lbl_805D50A0;
+NJS_OBJECT *dubchik_node_21;
+NJS_OBJECT *dubchik_node_42;
 TBreakUpMdlInfo *breakup_model_ptr;
 
 extern "C" {
@@ -258,8 +257,8 @@ void TObjEneDubchik::load_resources() {
     n = find_model_node(dubchik_resource->models[1].model, 23);
     n->sibling = NULL;
     init_fake_tec_texlist();
-    lbl_805D509C = find_model_node(dubchik_resource->models[0].model, 21);
-    lbl_805D50A0 = find_model_node(dubchik_resource->models[0].model, 42);
+    dubchik_node_21 = find_model_node(dubchik_resource->models[0].model, 21);
+    dubchik_node_42 = find_model_node(dubchik_resource->models[0].model, 42);
     find_model_node(dubchik_resource->models[1].model, 21)->evalflags |= NJD_EVAL_HIDE;
     breakup_model_ptr = new TBreakUpMdlInfo(dubchik_resource->models[0].model);
     dubchik_scratch_trail0_points[0] = new SampledMotionPoints(2, 28.0f, 35.0f, 1.0f);

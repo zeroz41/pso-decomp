@@ -492,7 +492,7 @@ void TWindowFukidasi::set_text(const char *str, s32 flags) {
         entry_list.destroy_all_items();
         init_window_layout_entries(&entry_list, &window_fukidasi_layout_entries, client_index);
     }
-    entry = (TWindowItemString *)get_array_entry(0);
+    entry = static_cast<TWindowItemString *>(get_array_entry(0));
     if (flags & 1) {
         entry->set_text_entry_string(str, 0x20);
     } else {
@@ -1050,7 +1050,7 @@ void TWindowFukidasi::calc_text_size(NJS_POINT2 *out) {
     TWindowItemString *e;
     switch (content_kind) {
     case CONTENT_TEXT:
-        e = (TWindowItemString *)get_array_entry(0);
+        e = static_cast<TWindowItemString *>(get_array_entry(0));
         out->x = 0.1f + (8.0f + e->width);
         out->y = 0.1f + (20.0f + e->height);
         break;
@@ -1135,7 +1135,7 @@ void TWindowFukidasi::show_immediately() {
     t = content_kind;
     switch (t) {
     case CONTENT_TEXT:
-        ((TWindowItemString *)get_array_entry(0))->reveal_all();
+        static_cast<TWindowItemString *>(get_array_entry(0))->reveal_all();
         break;
     case CONTENT_SYMBOL_CHAT:
     case CONTENT_NONE:

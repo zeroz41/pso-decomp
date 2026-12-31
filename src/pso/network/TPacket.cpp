@@ -104,7 +104,7 @@ void drain_deferred_packets() {
     s32 i;
     while ((i = deferred_packet_buffer_used) < DEFERRED_PACKET_BUFFER_SIZE) {
         packet *p = (packet *)(deferred_packet_buffer + i);
-        u16 n = (u16)to_be_uint16_t(p->pkt.header.size);
+        s32 n = to_be_uint16_t(p->pkt.header.size);
         if (p->pkt.header.command == 0) {
             break;
         }

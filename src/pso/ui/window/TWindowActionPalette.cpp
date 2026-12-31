@@ -97,12 +97,48 @@ ActionPaletteWindowLayout action_palette_layout_entries = {
       &hud_texlist,
       0,
       0x14 },
-    { LAYOUT_RECORD_SPRITE_PART, { 13.0f, 0.0f }, { 91.0f, 54.0f }, 0.0f, 0.0f, 0.4f, -1, &hud_texlist, 0, 0x14 },
-    { LAYOUT_RECORD_SPRITE_PART, { 50.0f, 32.0f }, { 50.0f, 43.0f }, 150.0f, 86.0f, 0.4f, -1, &hud_texlist, 4, 0x14 },
+    { LAYOUT_RECORD_SPRITE_PART,
+      { 13.0f, 0.0f },
+      { 91.0f, 54.0f },
+      0.0f,
+      0.0f,
+      0.4f,
+      0xFFFFFFFF,
+      &hud_texlist,
+      0,
+      0x14 },
+    { LAYOUT_RECORD_SPRITE_PART,
+      { 50.0f, 32.0f },
+      { 50.0f, 43.0f },
+      150.0f,
+      86.0f,
+      0.4f,
+      0xFFFFFFFF,
+      &hud_texlist,
+      4,
+      0x14 },
     { LAYOUT_RECORD_NUMBER, { 79.0f, 85.0f }, 0.5f, 0xFFFFFFFF, 6, 0 },
-    { LAYOUT_RECORD_SPRITE_PART, { 94.0f, 6.0f }, { 50.0f, 43.0f }, 150.0f, 86.0f, 0.4f, -1, &hud_texlist, 4, 0x14 },
+    { LAYOUT_RECORD_SPRITE_PART,
+      { 94.0f, 6.0f },
+      { 50.0f, 43.0f },
+      150.0f,
+      86.0f,
+      0.4f,
+      0xFFFFFFFF,
+      &hud_texlist,
+      4,
+      0x14 },
     { LAYOUT_RECORD_NUMBER, { 34.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 6, 0 },
-    { LAYOUT_RECORD_SPRITE_PART, { 6.0f, 58.0f }, { 50.0f, 43.0f }, 150.0f, 86.0f, 0.4f, -1, &hud_texlist, 4, 0x14 },
+    { LAYOUT_RECORD_SPRITE_PART,
+      { 6.0f, 58.0f },
+      { 50.0f, 43.0f },
+      150.0f,
+      86.0f,
+      0.4f,
+      0xFFFFFFFF,
+      &hud_texlist,
+      4,
+      0x14 },
     { LAYOUT_RECORD_NUMBER, { 124.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 6, 0 },
 };
 
@@ -202,7 +238,7 @@ void TWindowActionPalette::run_task() {
 
 void TWindowActionPalette::render() {
     WindowDrawContext *context = setup_window_draw_context((f32 *)&scale);
-    draw_visible_window_entries(this, reinterpret_cast<const WindowLayoutEntries *>(&entry_list), context);
+    draw_visible_window_entries(this, &entry_list, context);
     draw_frame(context);
 }
 
@@ -313,7 +349,7 @@ void TWindowActionPalette::update_slot_icon(int idx, u16 mode, u16 slot) {
 }
 
 void TWindowActionPalette::set_bank_panel_art(unsigned short state) {
-    TWindowItemTexture *sprite = (TWindowItemTexture *)get_array_entry(1);
+    TWindowItemTexture *sprite = static_cast<TWindowItemTexture *>(get_array_entry(1));
     sprite->set_sprite_uv_from_pixels(bank_panel_uv_origins[state][0], bank_panel_uv_origins[state][1]);
 }
 

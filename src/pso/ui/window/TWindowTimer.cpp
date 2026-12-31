@@ -77,7 +77,7 @@ void TWindowTimer::draw_tab(WindowDrawContext *context) {
 }
 
 void TWindowTimer::set_time(u32 secs) {
-    TWindowItemString *entry = (TWindowItemString *)get_array_entry(0);
+    TWindowItemString *entry = static_cast<TWindowItemString *>(get_array_entry(0));
     u32 hours;
     u32 mins;
     text_builder_reset();
@@ -101,7 +101,7 @@ void TWindowTimer::set_time(u32 secs) {
 void TWindowTimer::draw(s32 minutes, s32 seconds) {
     TWindowItemString *array_entry;
 
-    array_entry = (TWindowItemString *)get_array_entry(0);
+    array_entry = static_cast<TWindowItemString *>(get_array_entry(0));
     text_builder_reset();
     text_builder_append("\tC8");
     append_padded_number(minutes, 3);
@@ -139,7 +139,7 @@ void TWindowTimer::init_timer_window_layout_alt() {
     TWindowItemString *entry;
     this->flags &= ~1;
     width = (f32)calc_text_width("0'00\"00");
-    entry = (TWindowItemString *)this->get_array_entry(0);
+    entry = static_cast<TWindowItemString *>(this->get_array_entry(0));
     entry->x = __fnmsubs(0.5f, width, 48.0f);
 }
 
@@ -151,7 +151,7 @@ void TWindowTimer::init_timer_window_layout() {
     TWindowItemString *entry;
     this->flags |= 1;
     width = (f32)calc_text_width("000:000");
-    entry = (TWindowItemString *)this->get_array_entry(0);
+    entry = static_cast<TWindowItemString *>(this->get_array_entry(0));
     entry->x = FUSED_SUB_MUL(48.0f, 0.5f, width);
 }
 

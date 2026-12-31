@@ -111,7 +111,7 @@ public:
     static void reset_download();
 
 public:
-    static void encrypt_download_data(u32 *data, s32 size);
+    static void encrypt_download_data(u8 *data, s32 size);
     static void unshuffle_and_decrypt(u8 *data, s32 size);
 
 public:

@@ -16,7 +16,7 @@
 #include "pso/player/TPlyCharData.h"
 #include "pso/player/TPlyClientConfig.h"
 #include "pso/player/TPlyGuildCardTag.h"
-#include "pso/player/TPlySmth.h"
+#include "pso/player/TPlyHardwareId.h"
 #include "pso/item/TItemData.h"
 #include "pso/network/TSocket.h"
 #include "pso/network/TTcpSocket.h"
@@ -35,6 +35,8 @@ extern const char *lobby_server_greeting_text;
 extern const char *port_map_copyright;
 extern u32 game_variations[16][2];
 void set_lobby_count_value();
+
+union QuestValue;
 
 // C6: the guild card numbers of the players the client blocks; header.flags is the count
 // (TProtocol::send_c6_packet).
@@ -97,7 +99,7 @@ public:
     char access_key_v1[16];
     char serial_number[16];
     char access_key[16];
-    TPlySmth hardware_id;
+    TPlyHardwareId hardware_id;
     u32 sub_version;
     char serial_number2[48];
     char access_key2[48];
@@ -115,7 +117,7 @@ public:
 
     packet_header header;
     TPlyGuildCardTag tag;
-    TPlySmth hardware_id;
+    TPlyHardwareId hardware_id;
     u32 sub_version;
     u8 is_extended;
     u8 language;
@@ -354,7 +356,7 @@ LAYOUT_ASSERT(TSendClientConfigSize, sizeof(TSendClientConfig) == 0x24);
                                                             handle_C5_player_challenge_data_packet,                    \
                                                             TPlyChallenge *records,                                    \
                                                             s32 count) o(handle_DA_lobby_event_packet, int theme)      \
-                                                            o(handle_AB_quest_stats_response_packet, u16 value) o(     \
+                                                            o(handle_AB_quest_stats_response_packet, s32 value) o(     \
                                                                 handle_D3_execute_trade_packet,                        \
                                                                 TTradeList *trade_list)                                \
                                                                 o(handle_D4_trade_result_packet, s32 state)            \
@@ -388,7 +390,7 @@ enum server_connect_result {
 
 class TProtocol : public TTcpSocket {
 public:
-    TPlySmth m_hardware_id;
+    TPlyHardwareId m_hardware_id;
     TPlyGuildCardTag m_guildcard_tag;
     u16 m_sub_version;
     int m_regist_state;
@@ -511,7 +513,7 @@ public:
     void send_simple_mail(TChatMessage &message);
 
     void send_quest_barrier();
-    void send_statistic(u16 id, u16 first_label, u16 second_label, u32 *values);
+    void send_statistic(u16 id, u16 first_label, u16 second_label, const QuestValue *values);
     void send_download_head(u8 flags, const char *filename);
     void send_trade_list(TTradeList *list);
     void send_message_box_closed();
@@ -554,7 +556,7 @@ public:
                             TPlyText<512> &auto_reply, char *info_board);
     void SndPsoData(game_command_header &packet, u32 size);
     void SndPsoData2(u32 flags, game_command_header &packet, u32 size);
-    void SndPsoDataLong2(u32 flags, long_game_command &packet, size_t size);
+    void SndPsoDataLong2(u32 flags, game_subcommand &packet, size_t size);
     void SndRoomChange(int idx);
     void SndGenerateID(TRecvGenerateID &packet);
     void SndFindUser(TPlyGuildCardTag tag, u32 gc_num);

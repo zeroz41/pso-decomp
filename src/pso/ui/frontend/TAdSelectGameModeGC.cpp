@@ -55,7 +55,7 @@ TAdSelectGameModeGC::TAdSelectGameModeGC(TObject *parent) : TObject(parent) {
     {
         NJS_POINT2 a = select_game_mode_button_size;
         SelectGameModeButtonRects b = select_game_mode_button_rect;
-        cursor = new TAdSelectCurGC(this, reinterpret_cast<const NJS_POINT2 *>(&b), &a);
+        cursor = new TAdSelectCurGC(this, b.x, &a);
         cursor->append_entry(&b.x[0]);
         cursor->append_entry(&b.x[1]);
     }

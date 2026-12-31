@@ -3,6 +3,7 @@
 #include "types.h"
 #include "pso/system/TextGroup.h"
 #include "pso/ui/window/WindowLayoutEntries.h"
+#include "pso/ui/window/TWindowItemCursor.h"
 #include "pso/ui/window/TWindowMainMenu.h"
 #include "pso/ui/window/TWindowMessage.h"
 #include "pso/ui/window/TWindowBase.h"
@@ -149,13 +150,13 @@ void TWindowSubComCardList::refresh_page() {
 
 void TWindowSubComCardList::draw_card_list_selection(WindowDrawContext *window_key_board_soft) {
     s16 page_row;
-    u16 *array_entry;
+    TWindowItemCursor *entry;
     if (!(actor_frame_tick & 0x10)) {
         page_row = (this->get_selected_index()) - (storage->get_type() * 7);
         if ((page_row >= 0) && (page_row < 7)) {
-            array_entry = (u16 *)this->get_array_entry((s32)page_row);
-            if ((*array_entry) & 1) {
-                draw_selection_bar(window_key_board_soft, (TWindowItemCursor *)array_entry, 1);
+            entry = static_cast<TWindowItemCursor *>(this->get_array_entry((s32)page_row));
+            if (entry->flags & 1) {
+                draw_selection_bar(window_key_board_soft, entry, 1);
             }
         }
     }

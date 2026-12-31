@@ -17,11 +17,7 @@
 
 /* CodeWarrior: the K&R definition below takes promoted ints and narrows them on entry; elsewhere this prototype
  * narrows them at the call. */
-#ifdef __MWERKS__
-s16 configure_and_open_network_transport(int a, int b, int c, int d, int e, char *modem_name, int no_modem);
-#else
-s16 configure_and_open_network_transport(s16 a, s16 b, s16 c, s16 d, s16 e, char *modem_name, s16 no_modem);
-#endif
+s16 configure_and_open_network_transport(int a, int b, int c, int d, int e, const char *modem_name, int no_modem);
 
 s16 network_input_available(u16 *out) {
     if (get_transport_input_count((s16 *)out) != 0) {
@@ -219,7 +215,7 @@ typedef struct ConnectRecord {
 LAYOUT_ASSERT(ConnectRecord_size_check, sizeof(ConnectRecord) == 0x14);
 ConnectRecord ppp_connect_records[8];
 
-s16 ppp_begin_connect(s32 ignored, s32 setting0, s32 setting1, s32 setting2, s32 setting4, s32 setting5, char *modem_name, s32 no_modem) {
+s16 ppp_begin_connect(s32 ignored, s32 setting0, s32 setting1, s32 setting2, s32 setting4, s32 setting5, const char *modem_name, s32 no_modem) {
     s16 transport_rc;
     ppp_connect_records[0].active = 0;
     ppp_connect_records[1].active = 0;
@@ -235,18 +231,14 @@ s16 ppp_begin_connect(s32 ignored, s32 setting0, s32 setting1, s32 setting2, s32
 }
 
 /* CodeWarrior: the K&R definition takes its callers' promoted int arguments and narrows them on entry. */
-#ifdef __MWERKS__
 s16 configure_and_open_network_transport(a, b, c, d, e, modem_name, no_modem)
     s16 a;
     s16 b;
     s16 c;
     s16 d;
     s16 e;
-    char *modem_name;
+    const char *modem_name;
     s16 no_modem;
-#else
-s16 configure_and_open_network_transport(s16 a, s16 b, s16 c, s16 d, s16 e, char *modem_name, s16 no_modem)
-#endif
 {
     NetTransportOpenCfg cfg_block;
     s32 t;

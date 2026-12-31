@@ -33,8 +33,8 @@ ChatShortcut *store_chat_shortcut(s32 index, const ChatShortcut *src) {
 }
 
 void clear_chat_shortcut(s32 i) {
-    void **p = ((void **)get_chat_shortcut(i));
-    *p = 0;
+    ChatShortcut *shortcut = get_chat_shortcut(i);
+    shortcut->value = CHAT_SHORTCUT_KIND_NONE;
 }
 
 void send_chat_shortcut(s32 index) {
@@ -70,6 +70,7 @@ void submit_chat_text(char *text) {
     if (player != NULL && *text != 0) {
         capture_chat_sensor(text);
         if (get_main_phase() == MAIN_PHASE_ONLINE) {
+            // The tag is sent from a copy made as two words.
             const TPlyGuildCardTag &made = TPlyGuildCardTag(0, 0);
             SubmitChatTextTag tmp = *(SubmitChatTextTag *)&made;
             TLobby::protocol_instance->SndChat(*(TPlyGuildCardTag *)&tmp, text);
@@ -79,6 +80,6 @@ void submit_chat_text(char *text) {
     }
 }
 
-char *get_chat_shortcut_text(s32 *text) {
-    return (char *)text;
+char *get_chat_shortcut_text(ChatShortcutBody *body) {
+    return body->text;
 }

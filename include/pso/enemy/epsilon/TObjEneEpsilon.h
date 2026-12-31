@@ -1,6 +1,7 @@
 #ifndef PSO_ENEMY_EPSILON_TOBJENEEPSILON_H
 #define PSO_ENEMY_EPSILON_TOBJENEEPSILON_H
 
+#include <ginja/ChunkMaterial.h>
 #include "types.h"
 #include "pso/enemy/dd/TObjEneDD_ST.h"
 #include "pso/render/TCloseUpAlpha.h"
@@ -25,6 +26,6 @@ extern TBreakUpMdlInfo *epsilon_body_breakup_model;  // model 5, re6_hahen1.nj; 
 extern TBreakUpMdlInfo *epsilon_guard_breakup_model; // model 6, re6_b1_hahen2.nj; each guard breaks into it
 // The chunk polygon lists of the nine guard parts; TObjEneEpsilonBody::set_guard_part_colors rewrites their
 // material colour bytes.
-extern u8 *epsilon_guard_part_color_table[9];
+extern ChunkMaterial *epsilon_guard_part_materials[9];
 
 #endif

@@ -64,12 +64,12 @@ void TAdPlayerLoadGC::run_task() {
         }
         break;
     case CARD_CHECK_STATE_A_CHARACTER_FILE_CORRUPT:
-        if ((u32)find_card_file(0, pso_character_card_filename.filename) != MEMCARD_RESULT_FILE_CORRUPT) {
+        if ((u32)find_card_file(0, pso_character_card_filename) != MEMCARD_RESULT_FILE_CORRUPT) {
             state = CARD_CHECK_STATE_A_NO_CHARACTER_FILE;
         }
         break;
     case CARD_CHECK_STATE_A_NO_CHARACTER_FILE:
-        if ((find_card_file(0, pso_character_card_filename.filename) == MEMCARD_RESULT_OK) &&
+        if ((find_card_file(0, pso_character_card_filename) == MEMCARD_RESULT_OK) &&
             (get_card_load_sequence_state() == CARD_LOAD_SEQUENCE_IDLE)) {
             state = CARD_CHECK_STATE_A_SYSTEM_FILE_CORRUPT;
         }
@@ -141,14 +141,14 @@ void TAdPlayerLoadGC::run_task() {
     case CARD_CHECK_STATE_B_CHARACTER_FILE_CORRUPT:
         if (probe_card_slot(1) == 0) {
             state = CARD_CHECK_STATE_B_NO_CARD;
-        } else if ((u32)find_card_file(1, pso_character_card_filename.filename) != MEMCARD_RESULT_FILE_CORRUPT) {
+        } else if ((u32)find_card_file(1, pso_character_card_filename) != MEMCARD_RESULT_FILE_CORRUPT) {
             state = CARD_CHECK_STATE_B_NO_CHARACTER_FILE;
         }
         break;
     case CARD_CHECK_STATE_B_NO_CHARACTER_FILE:
         if (probe_card_slot(1) == 0) {
             state = CARD_CHECK_STATE_B_NO_CARD;
-        } else if ((find_card_file(1, pso_character_card_filename.filename) == MEMCARD_RESULT_OK) &&
+        } else if ((find_card_file(1, pso_character_card_filename) == MEMCARD_RESULT_OK) &&
                    (get_card_load_sequence_state() == CARD_LOAD_SEQUENCE_IDLE)) {
             state = CARD_CHECK_STATE_B_SYSTEM_FILE_CORRUPT;
         }
@@ -163,7 +163,7 @@ void TAdPlayerLoadGC::run_task() {
     case CARD_CHECK_STATE_B_NO_SYSTEM_FILE:
         if (probe_card_slot(1) == 0) {
             state = CARD_CHECK_STATE_B_NO_CARD;
-        } else if ((find_card_file(1, pso_character_card_filename.filename) == MEMCARD_RESULT_OK) &&
+        } else if ((find_card_file(1, pso_character_card_filename) == MEMCARD_RESULT_OK) &&
                    ((u32)TAdSinglePlyChrSelectGC::check_system_load_result() != (u32)MEMCARD_RESULT_NO_FILE)) {
             state = CARD_CHECK_STATE_B_LOAD_SEQUENCE;
         }

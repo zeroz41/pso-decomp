@@ -15,8 +15,8 @@ s32 calc_binomial_coefficient(s32 n, s32 k) {
     return r / d;
 }
 
-// MSL math.h's inline float classification and split.
-inline int __fpclassifyf(float __value) {
+// MSL math.h's inline __fpclassifyf and modff, under names of their own so as not to replace the C library's.
+inline int classify_float(float __value) {
     switch (*(int *)&__value & 0x7f800000) {
     case 0x7f800000:
         if ((*(int *)&__value & 0x7fffff) != 0) {
@@ -31,10 +31,10 @@ inline int __fpclassifyf(float __value) {
     }
     return 4;
 }
-inline float modff(float x, float *iptr) {
+inline float split_float(float x, float *iptr) {
     float frac;
     long i;
-    switch (__fpclassifyf(x)) {
+    switch (classify_float(x)) {
     case 1:
     case 3:
         *iptr = x;
@@ -56,5 +56,5 @@ inline float modff(float x, float *iptr) {
     return frac;
 }
 f32 fractional_part(f32 x) {
-    return modff(x, &fractional_part_whole);
+    return split_float(x, &fractional_part_whole);
 }

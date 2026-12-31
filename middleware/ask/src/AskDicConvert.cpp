@@ -1,6 +1,7 @@
 #include "types.h"
 #include <ask/AskDicConvert.h>
 #include <ask/AskDicFile.h>
+#include <ask/AskMatchTables.h>
 #include <ask/AskShared.h>
 
 LAYOUT_ASSERT(AskPoolCellSize, sizeof(AskPoolCell) == 0x14);
@@ -9,6 +10,7 @@ enum AskPoolPlacement { ask_pool_storage };
 inline void *operator new(size_t, void *storage, AskPoolPlacement) { return storage; }
 
 u8 *ask_text_write_ptr;
+// The terminator of "  1." falls on ask_page_node_index, which is 0 when the label is set.
 __declspec(section ".sdata") u8 candidate_number_label[4];
 s32 ask_page_node_index;
 s32 ask_page_node_count;
@@ -114,15 +116,9 @@ s32 ask_text_prev_page(s32 mode, s32 force) {
     return 1;
 }
 
-inline AskTextNode *next_entry_group(AskTextNode *p) {
-    while (p->flags & 1) {
-        p = p->next;
-    }
-    return p->next;
-}
 inline AskTextNode *advance_entry_groups(AskTextNode *p, s32 n) {
     while (n-- != 0) {
-        p = next_entry_group(p);
+        p = next_text_group(p);
     }
     return p;
 }
@@ -143,7 +139,7 @@ inline s32 count_fitting_groups(AskTextNode *head) {
             break;
         }
         n++;
-        p = next_entry_group(p);
+        p = next_text_group(p);
     }
     if (n == 0) {
         return 1;
@@ -283,7 +279,7 @@ void render_ask_text_page(void) {
             set_ask_text_run_attr(&ask_text_page_buffer[pos], w, 0);
         }
         pos += w;
-        if ((node = next_entry_group(node)) == NULL) {
+        if ((node = next_text_group(node)) == NULL) {
             break;
         }
     }
@@ -553,6 +549,9 @@ AskTextNode *build_text_node_chain(
     return *head;
 }
 
+// The buffer decoded records go to: it follows the display prefix in the library's buffer pool.
+#define ASK_RECORD_BUFFER(prefix) ((prefix) + sizeof(AskDisplayPrefix))
+
 AskTextNode *build_entry_candidates(const AskEntryPrefix *entry) {
     s32 count;
     AskTextNode *first;
@@ -575,17 +574,17 @@ def:
             goto def;
         }
         if (format_number_text_all_modes(ask_scratch_storage + ask_text_cursor_pos, t->off,
-                                         reinterpret_cast<AskTextRecord *>(base + 0xC), &count) > 0) {
+                                         reinterpret_cast<AskTextRecord *>(ASK_RECORD_BUFFER(base)), &count) > 0) {
             goto build;
         }
         goto def;
     } else {
-        if (read_ask_chunk(t->x4, t->a, t->b, base + 0xC, &count) <= 0) {
+        if (read_ask_chunk(t->x4, t->a, t->b, ASK_RECORD_BUFFER(base), &count) <= 0) {
             goto def;
         }
     }
 build:
-    p = base + 0xC;
+    p = ASK_RECORD_BUFFER(base);
     tail = NULL;
     head = NULL;
     while (count > 0) {
@@ -682,7 +681,7 @@ void seek_ask_text_page(s32 pos, s32 mode) {
     while (pos >= n) {
         pos -= n;
         while (n-- != 0) {
-            p = next_entry_group(p);
+            p = next_text_group(p);
         }
         n = count_fitting_groups(p);
         if (n == 0) {
@@ -740,17 +739,18 @@ def:
             goto def;
         }
         if (format_number_current_mode(ask_scratch_storage + pos, t->off,
-                                             reinterpret_cast<AskTextRecord *>(base + 0xC)) > 0) {
+                                             reinterpret_cast<AskTextRecord *>(ASK_RECORD_BUFFER(base))) > 0) {
             goto build;
         }
         goto def;
     } else {
-        if (find_best_slot_entry(t->x4, t->a, t->b, base + 0xC) <= 0) {
+        if (find_best_slot_entry(t->x4, t->a, t->b,
+                                 reinterpret_cast<AskTextRecord *>(ASK_RECORD_BUFFER(base))) <= 0) {
             goto def;
         }
     }
 build:
-    e->chain = build_text_node_chain(reinterpret_cast<AskTextRecord *>(base + 0xC), t, t->off, &first, &tl);
+    e->chain = build_text_node_chain(reinterpret_cast<AskTextRecord *>(ASK_RECORD_BUFFER(base)), t, t->off, &first, &tl);
 }
 
 u16 jis_to_sjis(u16 jis) {
@@ -2730,7 +2730,7 @@ s32 read_ask_chunk(u32 id, u8 key, u8 sub_key, u8 *buf, s32 *out) {
     return 1;
 }
 
-void find_best_matching_entry(u8 *data, s32 key, s32 sub_key, s32 *best, u8 *dst, s32 flags) {
+void find_best_matching_entry(u8 *data, s32 key, s32 sub_key, s32 *best, AskTextRecord *dst, s32 flags) {
     u8 *p;
     u8 *rec;
     u8 *end;
@@ -2763,7 +2763,7 @@ void find_best_matching_entry(u8 *data, s32 key, s32 sub_key, s32 *best, u8 *dst
         }
     }
     if (*best > start_best) {
-        out = (AskTextRecord *)dst;
+        out = dst;
         out->key = flags | (found - data);
         text = found + 2;
         out->attribute = found[1];
@@ -2775,7 +2775,7 @@ void find_best_matching_entry(u8 *data, s32 key, s32 sub_key, s32 *best, u8 *dst
     }
 }
 
-s32 find_best_slot_entry(s32 id, u8 key, u8 sub_key, void *dst) {
+s32 find_best_slot_entry(s32 id, u8 key, u8 sub_key, AskTextRecord *dst) {
     s32 a;
     s32 b;
     s32 c;
@@ -2790,10 +2790,10 @@ s32 find_best_slot_entry(s32 id, u8 key, u8 sub_key, void *dst) {
     }
     best = -1;
     if (a != -1) {
-        find_best_matching_entry(get_cached_page(page) + a, key, sub_key, &best, (u8 *)dst, 0);
+        find_best_matching_entry(get_cached_page(page) + a, key, sub_key, &best, dst, 0);
     }
     if (b != -1) {
-        find_best_matching_entry(get_buffer_ptr(b), key, sub_key, &best, (u8 *)dst, 0x8000);
+        find_best_matching_entry(get_buffer_ptr(b), key, sub_key, &best, dst, 0x8000);
     }
     if (best == -1) {
         return 0;

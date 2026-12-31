@@ -1,6 +1,5 @@
 #include "pso/enemy/EnemyPlacement.h"
 #include "pso/system/SoundEffect.h"
-#include "pso/enemy/EnemyMovement.h"
 #include "pso/effect/particle/ParticleFactory.h"
 #include "types.h"
 #include "pso/npc/TObjNpcEnemy.h"
@@ -1067,7 +1066,7 @@ void TObjEneBalClawBody::update_retreat() {
         this->requested_action = this->is_form_1() ? 1 : 6;
         Vec d = this->body_center;
         subtract_vector(&d, &this->target->body_center);
-        this->pick_open_direction((f32 *)&d, 60.0f, 30.0f);
+        this->pick_open_direction(&d.x, 60.0f, 30.0f);
         this->state = STATE_RUN;
         break;
     }
@@ -1079,7 +1078,7 @@ void TObjEneBalClawBody::update_retreat() {
         if (this->is_actor_cadence_frame(90)) {
             Vec d2 = this->body_center;
             subtract_vector(&d2, &this->target->body_center);
-            this->pick_open_direction((f32 *)&d2, 60.0f, 30.0f);
+            this->pick_open_direction(&d2.x, 60.0f, 30.0f);
         }
         VecCopy(&this->move_origin, &this->body_center);
         calc_velocity_toward_destination(this->move_origin, this->move_destination,

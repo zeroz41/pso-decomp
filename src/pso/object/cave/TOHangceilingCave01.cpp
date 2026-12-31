@@ -163,7 +163,7 @@ TObjBase *TOHangceilingCave01::create(ObjectSetData *set_data) {
 s32 TOHangceilingCaveBase::is_in_view() {
     Vec view;
 
-    if (xz_distance_squared(&position, (const Vec *)&camera_ctrl_instance->pos.x) < 2500.0f) {
+    if (xz_distance_squared(&position, &camera_ctrl_instance->pos) < 2500.0f) {
         visibility = 1;
         return 1;
     }

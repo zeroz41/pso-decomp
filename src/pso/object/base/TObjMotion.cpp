@@ -54,7 +54,7 @@ f32 TMotionModel::get_frame() {
 }
 
 // Inline: the weak copy follows its first caller here; the vtable it brings is the one TPlyPhotonChair uses.
-inline TDrawableModel::~TDrawableModel() {}
+SHARED_INLINE TDrawableModel::~TDrawableModel() {}
 
 TMotionModel::~TMotionModel() {}
 

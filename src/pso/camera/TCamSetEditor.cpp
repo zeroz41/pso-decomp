@@ -47,6 +47,7 @@ void TCamSetEditor::run_task() {
             fov -= ANGLE_DEGREES(1);
         }
     }
+    // VecCopy reads the position get_demo_camera_position returns, with no named copy.
     VecCopy(&focus, &(const Vec &)get_demo_camera_position());
     set_target_pos(&focus);
     if (test_held_buttons_with_cstick(pad, BUTTON_Y)) {

@@ -2,7 +2,6 @@
 #include "pso/item/ItemType.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/system/SoundEffect.h"
-#include "pso/enemy/EnemyMovement.h"
 #include "pso/object/TTecLight.h"
 #include "pso/player/TPlyDispData.h"
 #include "pso/enemy/EnemyTargeting.h"
@@ -638,18 +637,18 @@ f32 TObjAction::enemy_backstep_from_point(Vec point, f32 speed) {
     return 0.0f;
 }
 
-f32 enemy_pursue_point(TObjEnemy *enemy, s32 turn_speed, Vec point, f32 speed, f32 step) {
+f32 TObjEnemy::enemy_pursue_point(f32 speed, s32 turn_speed, Vec point, f32 step) {
     f32 d0;
     f32 d1;
     f32 d2;
     s32 a;
     Vec d;
-    d0 = horizontal_distance_squared(&enemy->body_center, &enemy->move_origin);
-    d1 = horizontal_distance_squared(&enemy->move_origin, &enemy->move_destination);
-    d2 = horizontal_distance_squared(&enemy->body_center, &enemy->move_destination);
-    if (step * step <= d0 || d1 < (1e-05f) || d2 < (1e-05f) || enemy->is_actor_cadence_frame(150)) {
+    d0 = horizontal_distance_squared(&body_center, &move_origin);
+    d1 = horizontal_distance_squared(&move_origin, &move_destination);
+    d2 = horizontal_distance_squared(&body_center, &move_destination);
+    if (step * step <= d0 || d1 < (1e-05f) || d2 < (1e-05f) || is_actor_cadence_frame(150)) {
         VecCopy(&d, &point);
-        subtract_vector(&d, &enemy->body_center);
+        subtract_vector(&d, &body_center);
         a = (s32)(RADIANS_TO_ANGLE * atan2_float(d.x, d.z));
         d.z = step;
         d.x = d.y = 0.0f;
@@ -657,15 +656,15 @@ f32 enemy_pursue_point(TObjEnemy *enemy, s32 turn_speed, Vec point, f32 speed, f
         rotate_matrix_y(0, a);
         rotate_vector_by_matrix(0, &d, &d);
         pop_matrix();
-        vec3_add_to(&d, &enemy->body_center);
-        if (enemy->select_enemy_destination(d, 1) != 0) {
-            enemy->copy_position_if_valid(enemy->body_center);
+        vec3_add_to(&d, &body_center);
+        if (select_enemy_destination(d, 1) != 0) {
+            copy_position_if_valid(body_center);
         }
     }
-    enemy->enemy_turn_toward_dest(turn_speed);
-    enemy_set_heading_velocity(speed, enemy, enemy->rotation.y);
-    enemy->move_with_wall_slide();
-    return horizontal_distance_squared(&point, &enemy->body_center);
+    enemy_turn_toward_dest(turn_speed);
+    enemy_set_heading_velocity(speed, this, rotation.y);
+    move_with_wall_slide();
+    return horizontal_distance_squared(&point, &body_center);
 }
 
 f32 TObjAction::step_toward_destination(Vec dest, f32 speed) {
@@ -677,17 +676,16 @@ f32 TObjAction::step_toward_destination(Vec dest, f32 speed) {
     return horizontal_distance_squared(&dest, &position);
 }
 
-f32 enemy_move_toward(TObjEnemy *enemy, s32 turn_speed, Vec dest, s32 flags, f32 speed) {
-    if (horizontal_distance_squared(&enemy->move_destination, &enemy->position) < (1e-05f) ||
-        enemy->is_actor_cadence_frame(30)) {
-        if (enemy->select_enemy_destination(dest, flags) != 0) {
-            enemy->copy_position_if_valid(enemy->body_center);
+f32 TObjEnemy::enemy_move_toward(f32 speed, s32 turn_speed, Vec dest, s32 flags) {
+    if (horizontal_distance_squared(&move_destination, &position) < (1e-05f) || is_actor_cadence_frame(30)) {
+        if (select_enemy_destination(dest, flags) != 0) {
+            copy_position_if_valid(body_center);
         }
     }
-    enemy->enemy_turn_toward_dest(turn_speed);
-    enemy_set_heading_velocity(speed, enemy, enemy->rotation.y);
-    enemy->move_with_wall_slide();
-    return horizontal_distance_squared(&dest, &enemy->position);
+    enemy_turn_toward_dest(turn_speed);
+    enemy_set_heading_velocity(speed, this, rotation.y);
+    move_with_wall_slide();
+    return horizontal_distance_squared(&dest, &position);
 }
 
 s32 TObjAction::is_target_in_attack_range() {
@@ -1072,7 +1070,7 @@ s32 TObjAction::roll_physical_accuracy(TObjAction *attacker, s32 collider, f32 a
         return 0;
     }
     if (!this->test_actor_flags(ACTOR_FLAG_DEAD | ACTOR_FLAG_INVULNERABLE)) {
-        v = 0.01f * __fmsubs(accuracy, (f32)((TObjPlayer *)attacker)->get_ata(), 0.2f * (f32)evp);
+        v = 0.01f * __fmsubs(accuracy, (f32)attacker->get_ata(), 0.2f * (f32)evp);
         if (0.0f < v && this->random_ratio() <= v) {
             bodies[collider].flags |= COLLISION_BODY_HIT;
             hit_flags |= 1;
@@ -1180,8 +1178,7 @@ int TObjAction::calc_distance_accuracy_penalty(TObjAction *attacker, CollisionBo
                                                float multiplier) {
     Vec delta;
     if (attacker && body && !(this->actorFlags & ACTOR_FLAG_INVULNERABLE)) {
-        float chance =
-            0.01f * __fmsubs(multiplier, (float)((TObjPlayer *)attacker)->get_ata(), 0.2f * (float)this->evp);
+        float chance = 0.01f * __fmsubs(multiplier, (float)attacker->get_ata(), 0.2f * (float)this->evp);
         VecCopy(&delta, &body->center);
         if (!attacker->has_target_attribute(0x20)) {
             if (origin) {
@@ -1576,7 +1573,7 @@ void TObjAction::resurrect() {
 
 void TObjAction::get_anim_node_position(s32, Vec *) {}
 
-u32 TObjAction::vfunc_66(s32) {
+u32 TObjAction::keeps_action_provider_variant(s32) {
     return 0;
 }
 
@@ -1865,7 +1862,7 @@ f32 TObjAction::receive_direct_attack(TObjBase *att, DirectAttackPayload payload
             }
             set_actor_flags(ACTOR_FLAG_HIT);
             this->hit_flags |= 4;
-            if (this->is_locally_controlled() || ((TObjPlayer *)att)->is_local_player()) {
+            if (this->is_locally_controlled() || ((TObjAction *)att)->is_local_player()) {
                 f = info.power - 250.0f;
                 if (f < 0.0f) {
                     f = 0.0f;
@@ -1893,7 +1890,7 @@ f32 TObjAction::receive_direct_attack(TObjBase *att, DirectAttackPayload payload
             set_actor_flags(ACTOR_FLAG_HIT);
             this->check_heavy_damage_flag(dmg);
             this->hit_flags |= 4;
-            if ((this->is_locally_controlled() || ((TObjPlayer *)att)->is_local_player()) &&
+            if ((this->is_locally_controlled() || ((TObjAction *)att)->is_local_player()) &&
                 calc_shock_chance(att, this, info.power) != 0) {
                 this->apply_shock_status();
             }
@@ -2508,8 +2505,7 @@ f32 TObjAction::receive_weapon_special_attack(TObjAction *att, CollisionBody *co
         set_actor_flags(ACTOR_FLAG_HIT);
         this->check_heavy_damage_flag(dmg);
         hit_flags |= 4;
-        if ((this->is_locally_controlled() || ((TObjPlayer *)att)->is_local_player()) &&
-            calc_shock_chance(att, this, dmg) != 0) {
+        if ((this->is_locally_controlled() || att->is_local_player()) && calc_shock_chance(att, this, dmg) != 0) {
             apply_shock_status();
         }
         if (!test_actor_flags(ACTOR_FLAG_HIDDEN)) {
@@ -2606,14 +2602,14 @@ f32 TObjAction::receive_weapon_special_attack(TObjAction *att, CollisionBody *co
 
 #pragma pop
 
-void TObjAction::apply_actor_gravity(s32 *ground_position, f32 hover_height) {
+void TObjAction::apply_actor_gravity(Vec *ground_position, f32 hover_height) {
     Vec position;
     f32 y;
     s32 grounded;
     VecCopy(&position, &this->position);
     grounded = project_actor_to_ground(&position, &ground_normal);
     if (ground_position != NULL) {
-        VecCopy((Vec *)ground_position, &position);
+        VecCopy(ground_position, &position);
     }
     if (grounded != 0) {
         velocity.y += -0.10888889f;
@@ -3340,18 +3336,18 @@ void TObjAction::activate_switch_attacks(const Vec *pos) {
     }
 }
 
-s32 TObjPlayer::is_local_player() {
+s32 TObjAction::is_local_player() {
     if (this->get_entity_id() < FIRST_ENEMY_ID) {
         return this->is_locally_controlled();
     }
     return 0;
 }
 
-u16 TObjPlayer::get_attacker_id() {
+u16 TObjAction::get_attacker_id() {
     return this->attacker_id;
 }
 
-void TObjPlayer::set_attacker_id(u16 id) {
+void TObjAction::set_attacker_id(u16 id) {
     this->attacker_id = id;
 }
 

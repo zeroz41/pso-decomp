@@ -78,7 +78,7 @@ const char *TLazerFenceSw::class_name = "TLazerFenceSw";
 
 BmlResource *lazer_fence_switch_bml_resource;
 NJS_TEXLIST *lazer_fence_sw_texture_list;
-u8 *lazer_fence_switch_scroll_node;
+NJS_OBJECT *lazer_fence_switch_scroll_node;
 
 TLazerFenceSw::TLazerFenceSw(TObject *parent, ObjectSetData *set_entry) : TOKey(parent) {
     m_name = class_name;
@@ -140,7 +140,7 @@ void TLazerFenceSw::load_resources() {
             lazer_fence_beam_node_table[i++] = n->ginja_model;
         }
     }
-    lazer_fence_switch_scroll_node = (u8 *)find_object_node(lazer_fence_sw_ginja_model_table[1], 3);
+    lazer_fence_switch_scroll_node = find_object_node(lazer_fence_sw_ginja_model_table[1], 3);
 }
 
 void free_lazer_fence_switch_resources() {
@@ -237,8 +237,7 @@ void TLazerFenceSw::draw_laser_beam() {
     set_texture_list(lazer_fence_sw_texture_list);
     if (actor_frame_tick != last_scroll_tick && uv_scroll >= 1.0f) {
         last_scroll_tick = actor_frame_tick;
-        scroll_ginja_mesh_uvs(reinterpret_cast<NJS_OBJECT *>(lazer_fence_switch_scroll_node)->ginja_model, 0,
-                              (s32)uv_scroll, 5, 1);
+        scroll_ginja_mesh_uvs(lazer_fence_switch_scroll_node->ginja_model, 0, (s32)uv_scroll, 5, 1);
         PPCSync();
         uv_scroll -= (f32)(s32)uv_scroll;
     }

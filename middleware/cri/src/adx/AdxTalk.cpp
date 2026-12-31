@@ -24,6 +24,7 @@
 #include <cri/svm/CriSvm.h>
 #include <cri/adx/AdxManager.h>
 #include "IntLimits.h"
+#include "ByteOrder.h"
 #include "ArrayCount.h"
 
 extern "C" {
@@ -35,7 +36,7 @@ void adxt_set_output_mono(s32 mode) {
 s32 adxt_insert_silence(AdxtPlayer *player, s32 channels, s32 samples) {
     s32 blk;
     s32 total;
-    SjRingBuffer *sj;
+    SjObject *sj;
     s32 n1;
     s32 n2;
     SjChunk a;
@@ -66,7 +67,7 @@ s32 adx_check_packet_header(u16 *p, s32 size, s32 *out) {
     if (size < 2) {
         return 0;
     }
-    if (*p != 0x8001) {
+    if (pso_read_be16(p) != 0x8001) {
         return 0;
     }
     *out = size;
@@ -84,7 +85,7 @@ s32 adx_get_data_start_offset(u16 *hdr, s32 size, s32 *out_data_start) {
     if (size < 2) {
         return 0;
     }
-    if (*hdr != 0x8000) {
+    if (pso_read_be16(hdr) != 0x8000) {
         return 0;
     }
     if (adx_parse_header_info((u8 *)hdr, size, &len, &b3, &b4, &b5, &b6, &a7, &a8, &a9) < 0) {
@@ -389,7 +390,19 @@ void adxt_stop_decoding(AdxtPlayer *player) {
 }
 
 extern "C" {
-void adxt_start_sj(AdxtPlayer *player, SjRingBuffer *sj) {
+// Empties the output rings and starts decoding from sj.
+inline void start_decoding_from(AdxtPlayer *player, SjObject *sj) {
+    s32 i;
+    for (i = 0; i < player->max_channels; i++) {
+        player->output_rings[i]->interface->reset(player->output_rings[i]);
+    }
+    player->input_state->set_source(sj);
+    player->input_sj = sj;
+    audio_stream_start(player->input_state);
+    player->stat = 1;
+}
+
+void adxt_start_sj(AdxtPlayer *player, SjObject *sj) {
     s32 i;
     if (player->stream_file != NULL) {
         stop_adx_stream(player->stream_file);
@@ -436,22 +449,10 @@ void adxt_start_sj(AdxtPlayer *player, SjRingBuffer *sj) {
 }
 
 void configure_audio_stream_output(AdxtPlayer *player) {
-    s32 i;
-    SjRingBuffer *sj;
-    AdxtPlayer *pp;
     adxstm_set_read_range(player->stream_file, player->min_sectors << 11, player->total_sectors << 11);
     set_adx_stream_end_sector(player->stream_file, 0x19);
     init_adx_stream_position(player->stream_file);
-    sj = player->input_ring;
-    pp = player;
-    for (i = 0; i < player->max_channels; i++) {
-        pp->output_rings[0]->interface->reset(pp->output_rings[0]);
-        pp = (AdxtPlayer *)((u8 *)pp + 4);
-    }
-    player->input_state->set_source(sj);
-    player->input_sj = sj;
-    audio_stream_start(player->input_state);
-    player->stat = 1;
+    start_decoding_from(player, player->input_ring);
     player->reserved_4C = 0;
     player->started_playback = 0;
     player->total_pages = S32_MAX;
@@ -462,7 +463,7 @@ void configure_audio_stream_output(AdxtPlayer *player) {
     player->source_type = 0;
 }
 
-void start_stream_playback(AdxtPlayer *player, SjRingBuffer *sj) {
+void start_stream_playback(AdxtPlayer *player, SjObject *sj) {
     s32 i;
     for (i = 0; i < player->max_channels; i++) {
         player->output_rings[i]->interface->reset(player->output_rings[i]);
@@ -555,8 +556,8 @@ void adx_destroy_stream_player(AdxtPlayer *player) {
 
 AdxtPlayer *adx_create_stream_player(s32 n, void *work, s32 size) {
     AdxtPlayer *c;
-    uaddr aligned = ((uaddr)work + 0x3F) & ~0x3F;
-    s32 rem = size - (s32)(aligned - (uaddr)work);
+    u8 *aligned = (u8 *)(((uaddr)work + 0x3F) & ~0x3F);
+    s32 rem = size - (aligned - (u8 *)work);
     s32 i;
     s32 t;
     for (i = 0; i < ARRAY_COUNT(adx_stream_player_pool); i++) {
@@ -571,10 +572,10 @@ AdxtPlayer *adx_create_stream_player(s32 n, void *work, s32 size) {
     memset(c, 0, sizeof(AdxtPlayer));
     c->max_channels = n;
     t = (n * 0x2060) << 1;
-    c->input_buf = (u8 *)aligned + t;
+    c->input_buf = aligned + t;
     c->input_buf_size = (rem - t - 36) / 0x800 * 0x800;
     c->input_extra_size = 36;
-    c->output_buf = (u8 *)aligned;
+    c->output_buf = aligned;
     c->output_buf_size = 0x2000;
     c->output_stride = 0x2060;
     c->input_sj = NULL;

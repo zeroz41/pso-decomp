@@ -22,10 +22,8 @@ static TObjMotionAction nights_npc_actions[2] = {
 };
 
 // Bindings of the two nights NPC chunks 0x11 (default action 1, uki) and 0x12 (default action 0, fly).
-const NpcAnimationBinding nights_npc_uki_binding = { NULL, reinterpret_cast<TObjMotionAction *>(nights_npc_actions), 1,
-                                                     1, 2 };
-const NpcAnimationBinding nights_npc_fly_binding = { NULL, reinterpret_cast<TObjMotionAction *>(nights_npc_actions), 0,
-                                                     0, 2 };
+const NpcAnimationBinding nights_npc_uki_binding = { NULL, nights_npc_actions, 1, 1, 2 };
+const NpcAnimationBinding nights_npc_fly_binding = { NULL, nights_npc_actions, 0, 0, 2 };
 
 void load_nights_npc_resource(void) {
     BmlResource *resource = new BmlResource(1, &nights_npc_resource_descriptor, 0, 0, NULL);

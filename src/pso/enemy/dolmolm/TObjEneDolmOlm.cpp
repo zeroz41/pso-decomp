@@ -58,7 +58,6 @@
 #include <ginja/MatrixOps.h>
 #include <ginja/MatrixStack.h>
 #include <ginja/MatrixVector.h>
-#include "pso/enemy/EnemyMovement.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/player/PlayerSlots.h"
@@ -302,7 +301,7 @@ void TObjEneDolmOlm::run_task() {
         beast_update_attack();
         break;
     case MODE_EMPTY_UNUSED:
-        vfunc_89();
+        beast_update_empty();
         break;
     case MODE_HURT:
         beast_update_hurt();

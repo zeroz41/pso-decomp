@@ -1,26 +1,16 @@
 #ifndef PSO_UI_FRONTEND_TADDRAWLINETASK_H
 #define PSO_UI_FRONTEND_TADDRAWLINETASK_H
 
+#include <ginja/NinjaTypes.h>
 #include "pso/system/task/TObject.h"
 
 class TAdDrawLineCtrl;
-
-union DrawLineColor {
-    u32 value;
-
-    struct {
-        u8 alpha;
-        u8 red;
-        u8 green;
-        u8 blue;
-    } channels;
-};
 
 struct DrawLineVertex {
     f32 x;
     f32 y;
     f32 w;
-    DrawLineColor color;
+    NJS_COLOR color;
 };
 
 struct DrawLineRecord {
@@ -47,9 +37,9 @@ public:
     f32 step_x;
     f32 step_y;
     f32 step_w;
-    DrawLineColor color_step;
+    NJS_COLOR color_step;
     DrawLineVertex vertices[4];
-    DrawLineColor color;
+    NJS_COLOR color;
     f32 half_width_x;
     f32 half_width_y;
 };

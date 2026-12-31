@@ -40,7 +40,7 @@ struct GinjaTextureState {
 };
 // One texture of an NJS_TEXLIST: its name and, once loaded, its texture (or a global index).
 struct NJS_TEXNAME {
-  char *filename;
+  const char *filename;
   u32 attr;
   union {
     GinjaTextureState *texture;

@@ -175,7 +175,7 @@ s32 SVM_SetCbSvr(s32 group, AdxWorkerCallback fn, s32 arg) {
     return i;
 }
 
-void svm_report_message(char *src) {
+void svm_report_message(const char *src) {
     strncpy(svm_callback_message_buffer, src, sizeof(svm_callback_message_buffer) - 1);
     if (svm_message_slot.fn != NULL) {
         svm_message_slot.fn(svm_message_slot.arg, svm_callback_message_buffer);

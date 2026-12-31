@@ -425,23 +425,12 @@ u32 sndStreamAllocLength(u32 samples, u32 flags) {
     return ((samples * 2) + 31) & ~31;
 }
 
-static inline void SetupVolumeAndPan2(STREAM_INFO *si, u8 vol, u8 pan, u8 span, u8 auxa, u8 auxb) {
-    si->orgPan = pan;
-    si->orgSPan = span;
-    CheckOutputMode(&pan, &span);
-    si->vol = vol;
-    si->pan = pan;
-    si->span = span;
-    si->auxa = auxa;
-    si->auxb = auxb;
-}
-
 static inline void MixParameterInner(u32 stid, u8 vol, u8 pan, u8 span, u8 fxvol) {
     u32 i;
     hwDisableIrq();
     i = GetPrivateIndex(stid);
     if (i != -1) {
-        SetupVolumeAndPan2(&streamInfo[i], vol, pan, span, fxvol, 0);
+        SetupVolumeAndPan(&streamInfo[i], vol, pan, span, fxvol, 0);
         SetHWMix(&streamInfo[i]);
         if (streamInfo[i].nextStreamHandle != 0xffffffff) {
             sndStreamMixParameter(streamInfo[i].nextStreamHandle, vol, pan, span, fxvol);
@@ -470,7 +459,7 @@ static inline void MixParameterExInner(u32 stid, u8 vol, u8 pan, u8 span, u8 aux
     hwDisableIrq();
     i = GetPrivateIndex(stid);
     if (i != -1) {
-        SetupVolumeAndPan2(&streamInfo[i], vol, pan, span, auxa, auxb);
+        SetupVolumeAndPan(&streamInfo[i], vol, pan, span, auxa, auxb);
         if (streamInfo[i].state == 2) {
             SetHWMix(&streamInfo[i]);
         }

@@ -358,50 +358,6 @@ s32 AskRequest::calc_message_length() const {
     return n + 3;
 }
 
-// The original code addresses the name index relative to the eight page images.
-#ifdef __MWERKS__
-#define ASK_CACHE_INDEX(base) reinterpret_cast<AskCachedNameIndex *>((base) + sizeof(name_cache_image))
-#else
-#define ASK_CACHE_INDEX(base) (&name_cache_index)
-#endif
-
-// The caller supplies the copied, terminated name. The stopping node and its
-// predecessor link are both needed by insertion and page rotation.
-inline AskCachedNameNode *find_cached_name_link(
-        char *name, size_t cacheAddress, u8 inputLength, AskCachedNameNode **&link) {
-    s16 wanted;
-    s32 bucket;
-    AskCachedNameNode *node;
-    AskCachedNameNode *previous = NULL;
-    u8 recordLength;
-    u8 first = (u8)name[0];
-    if (first >= 0xA0 && first < 0xF0) {
-        bucket = first - 0xA0;
-    } else {
-        bucket = 0;
-    }
-    node = ASK_CACHE_INDEX(cacheAddress)->heads[bucket];
-    wanted = (s16)inputLength;
-    for (; node != NULL; node = node->next) {
-        u8 *indexed = node->encodedRecord;
-        recordLength = indexed[2];
-        s32 comparison = strncmp((const char *)(indexed + 3), name, (s16)recordLength);
-        if (comparison == 0) {
-            if (wanted == (s16)recordLength) {
-                break;
-            }
-        } else if (comparison > 0) {
-            break;
-        }
-        previous = node;
-    }
-    if (previous == NULL) {
-        link = &ASK_CACHE_INDEX(cacheAddress)->heads[bucket];
-    } else {
-        link = &previous->next;
-    }
-    return node;
-}
 inline s32 read_name_image_bytes(s32 handle, void *image, s32 length) {
     return aram_read_thunk(handle, image, length);
 }
@@ -464,9 +420,6 @@ u8 *get_buffer_ptr(s32 id) {
 
 void rotate_cache_page(void) {
     char name[80];
-
-    size_t cacheAddress = (size_t)&name_cache_image;
-    u8 *cacheBytes = reinterpret_cast<u8 *>(cacheAddress);
     u8 *record;
     u8 len;
     AskCachedNameNode *node;
@@ -475,7 +428,7 @@ void rotate_cache_page(void) {
     *name_cache_pool_cursor++ = 0;
     *name_cache_pool_cursor++ = 0;
     name_cache_page_index = (name_cache_page_index + 1) % NAME_CACHE_PAGE_COUNT;
-    name_cache_pool_cursor = cacheBytes + name_cache_page_index * NAME_CACHE_PAGE_SIZE;
+    name_cache_pool_cursor = name_cache_image.pages[name_cache_page_index];
     name_cache_pool_end = name_cache_pool_cursor + NAME_CACHE_PAGE_SIZE;
     for (record = name_cache_pool_cursor;
          (u16)(record[0] + (record[1] << 8)) != 0;
@@ -484,7 +437,7 @@ void rotate_cache_page(void) {
         if ((s16)len != 0) {
             strncpy(name, (const char *)(record + 3), (s16)len);
             name[(s16)len] = 0;
-            node = find_cached_name_link(name, cacheAddress, len, link);
+            node = find_cached_name(name, len, &link);
             // The native code also requires a non-null stopping node here.
             if (node->encodedRecord == record) {
                 *link = node->next;
@@ -510,27 +463,25 @@ void save_name_cache(void) {
 #pragma opt_common_subs off
 
 void init_name_cache(void) {
-    size_t cacheAddress = (size_t)&name_cache_image;
-    AskCachedNameNode *node = ASK_CACHE_INDEX(cacheAddress)->nodes;
+    AskCachedNameNode *node = name_cache_index.nodes;
     AskCachedNameNode *end = node + 511;
     for (; node < end; node++) {
         node->next = node + 1;
     }
     node->next = NULL;
-    name_cache_node_list = ASK_CACHE_INDEX(cacheAddress)->nodes;
+    name_cache_node_list = name_cache_index.nodes;
     for (u32 i = 0; i < 80; i++) {
-        ASK_CACHE_INDEX(cacheAddress)->heads[i] = NULL;
+        name_cache_index.heads[i] = NULL;
     }
     if (load_name_cache_image() == -1) {
-        u8 *bytes = reinterpret_cast<u8 *>(cacheAddress);
-        u8 *page = bytes;
+        u8 *page = name_cache_image.pages[0];
         for (s32 i = 0; i < NAME_CACHE_PAGE_COUNT; i++) {
             page[1] = 0;
             page[0] = 0;
             page += NAME_CACHE_PAGE_SIZE;
         }
         name_cache_page_index = 0;
-        name_cache_pool_cursor = bytes;
+        name_cache_pool_cursor = name_cache_image.pages[0];
         // Rewind the completed page walk to the end of the first append page.
         name_cache_pool_end = page -= sizeof(name_cache_image) - NAME_CACHE_PAGE_SIZE;
     }

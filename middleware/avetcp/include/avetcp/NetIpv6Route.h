@@ -178,7 +178,7 @@ s16 alloc_conn_slot(s16 h, u16 type, s16 addr_len, u8 *addr);
 s32 clear_conn_slot(s16 i);
 s16 fill_reply_buffer(s16 h, u8 *p);
 s16 get_slot_offset_or_default(s16 idx);
-s16 *get_valid_entry(s16 iface);
+Ipv6Iface *get_valid_entry(s16 iface);
 s32 reset_net_value(void);
 s32 reset_other_connection_lists(NetFragPacket *self);
 s32 release_packet_fragments(NetPacket *a);

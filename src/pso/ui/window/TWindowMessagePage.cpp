@@ -41,13 +41,14 @@ void TWindowMessagePage::render() {
     TWindowMessage::render();
 }
 
-u8 *TWindowMessagePage::set_text(const NJS_POINT2 *position, const NJS_POINT2 *extent, s32 rows) {
+TWindowMessagePage *TWindowMessagePage::set_text(const NJS_POINT2 *position, const NJS_POINT2 *extent, s32 rows) {
     return create(position, extent, rows, local_client_id);
 }
 
-u8 *TWindowMessagePage::create(const NJS_POINT2 *position, const NJS_POINT2 *extent, s32 rows, s32 client) {
+TWindowMessagePage *TWindowMessagePage::create(const NJS_POINT2 *position, const NJS_POINT2 *extent, s32 rows,
+                                               s32 client) {
     set_message_window_size(extent, (u32)rows);
-    return (u8 *)new TWindowMessagePage(position, rows, client);
+    return new TWindowMessagePage(position, rows, client);
 }
 
 void TWindowMessagePage::set_message(const char *msg, s32 flags) {

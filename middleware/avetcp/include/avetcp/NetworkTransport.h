@@ -23,7 +23,7 @@ typedef struct NetTransportOpenCfg {
     s32 settings[6];  /* mapped from configure_and_open_network_transport's arguments; open_network_transport does not read them */
     s16 reserved;     /* always 0 */
     s16 use_pppoe;    /* nonzero: open the PPPoE transport instead of dialling the modem */
-    char *modem_name; /* MDMInit's argument; NULL uses "00" */
+    const char *modem_name; /* MDMInit's argument; NULL uses "00" */
 } NetTransportOpenCfg;
 
 #ifdef __cplusplus

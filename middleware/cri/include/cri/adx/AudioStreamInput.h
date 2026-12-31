@@ -12,7 +12,7 @@ struct AudioStreamInputState {
     u8 channels;
     char stop_when_drained;
     AdxbDecoder *decoder;
-    SjRingBuffer *source;
+    SjObject *source;
     SjRingBuffer *rings[2];
     SjChunk src_chunk;
     SjChunk out_chunks[2];
@@ -45,7 +45,7 @@ struct AudioStreamInputState {
     s32 get_rate();
     void stop();
     void set_max_samples(s32 result);
-    void set_source(SjRingBuffer *sj);
+    void set_source(SjObject *sj);
 };
 
 extern "C" {

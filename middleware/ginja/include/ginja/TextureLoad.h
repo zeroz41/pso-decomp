@@ -11,7 +11,8 @@ extern "C" {
 #endif
 
 
-// The GVMH chunk at the start of a GVM texture archive; the texture directory follows it.
+// The GVMH chunk at the start of a GVM texture archive; the texture directory follows it. The tag and length are
+// little-endian; the flags, the count and the directory's numbers are big-endian.
 typedef struct GvmTextureHeader {
     u32 magic;
     u32 size;
@@ -35,14 +36,15 @@ s32 load_texture_list(NJS_TEXLIST *list);
 void gvm_stream_begin(void *buf);
 void *gvm_stream_read(s32 stride);
 void gvm_stream_seek(s32 offset, s32 whence);
-void copy_u16_bytes(void *dst, const void *src);
+// Read a big-endian number of the directory, which may lie at any address.
+void copy_be16(u16 *dst, const void *src);
+void copy_be32(u32 *dst, const void *src);
 void replace_gvm_texture_directory(NJS_TEXLIST *list, s32 stride, const GvmTextureHeader *header);
 void *load_nj_chunk_model_resource(u8 *base, u32 *off, u32 *out);
-// GVR files are little-endian: these swap a word's byte order.
+// GVR chunk tags and lengths are little-endian: these swap a word's byte order.
 void bswap32_in_place(u32 *p);
 void bswap_u32(u32 *p);
 u32 bswap32_value(u32 v);
-void copy_4word_struct(void *dst, void *src);
 // Skips the chunks before the GVRT chunk in the GVM stream.
 void seek_gvrt_chunk(void);
 s32 calc_gvm_entry_stride(u16 flags);

@@ -424,7 +424,7 @@ void TObjEneDellBiter::update_contact_attacks() {
         attack_bodies[1]->rotation.y = rotation.y;
         VecCopy(&attack_bodies[1]->position, &part_positions[1]);
         refresh_collision_body_centers(attack_bodies[1]);
-        AreaAttackContact attack = { dell_biter_attack_params->get_atp_min(), 1 };
+        AreaAttackContact attack = { (f32)dell_biter_attack_params->get_atp_min(), 1 };
         if (is_confused()) {
             attack.contact_flags |= 2;
         }
@@ -1256,7 +1256,6 @@ void TObjEneDellBiter::update_change_state(s32 reason) {
 void TObjEneDellBiter::update_laser_state(s32 reason) {
     f32 power;
     s32 drained;
-    void *p;
     switch (reason) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 1;

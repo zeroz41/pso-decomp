@@ -30,7 +30,7 @@ s32 init_gryphon_area(void) {
     l.direction.x = -0.46f;
     l.direction.y = 0.88f;
     l.direction.z = -0.13f;
-    l.pad_18 = 1.0f;
+    l.specular = 1.0f;
     l.intensity = 1.0f;
     l.ambient = 0.15f;
     l.ambient_color.a = 1.0f;

@@ -6,6 +6,7 @@
 #include "pso/ui/window/WindowLayoutRecord.h"
 
 struct NJS_POINT2;
+class TWindowCondition;
 
 struct TWindowSimpleStatus : public TWindowBase {
     TWindowSimpleStatus(const NJS_POINT2 *position, s32 client, WindowDescriptor *descriptor);
@@ -35,7 +36,7 @@ struct TWindowSimpleStatus : public TWindowBase {
     // Fans a ring arc from start_angle to end_angle around center in color.
     void draw_photon_blast_fan(NJS_POINT2 *center, WindowDrawContext *ctx, u32 color, f32 depth_offset, s32 start_angle,
                                s32 end_angle, f32 radius);
-    TWindowBase *w[5]; // child windows; the dtor closes the first four
+    TWindowCondition *w[5]; // the photon blast and status effect icons; the dtor closes the first four
 };
 
 LAYOUT_ASSERT(TWindowSimpleStatus_size, sizeof(TWindowSimpleStatus) == 0x78);

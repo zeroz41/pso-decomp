@@ -11,7 +11,8 @@ typedef struct NetworkAddress {
     u32 family;
     union {
         u8 address[16];
-        u32 ipv4;
+        u32 ipv4; /* in network order */
+        IPv6Address ipv6;
     };
 } NetworkAddress;
 
@@ -28,6 +29,7 @@ typedef struct UdpControlBlock {
     char signature[3];
     u8 index;
     u16 active;
+    /* sourcePort to checksum are the header it sends (UdpHeader). */
     u16 sourcePort;
     u16 destinationPort;
     u16 length;
@@ -94,12 +96,14 @@ struct NetPacket;
 s16 udp_input(struct NetPacket *pkt, NetworkAddress *src, NetworkAddress *dst, s16 iface);
 s16 udp_deliver(struct NetPacket *pkt, NetworkAddress *src, NetworkAddress *dst,
                            u16 port, NetUdpReceiveCallback cb, s16 socket_index);
+/* A K&R definition: it takes promoted ints and narrows them on entry. */
+s16 AT_UDP_Send(int id, struct NetPacket *pkt, NetworkAddress *src, NetworkAddress *dst, int port, UdpSendOptions *opt);
 s32 NetUdpClose(s16 handle);
 s16 NetUdpConnect(s16 handle, NetworkAddress* remoteAddress, s32 port,
                   NetSocketEventCallback eventCallback, NetUdpReceiveCallback receiveCallback);
-s16 udp_open(void *src, s32 sport, void *dst, s32 dport, NetSocketEventCallback eventCallback,
+s16 udp_open(NetworkAddress *src, s32 sport, NetworkAddress *dst, s32 dport, NetSocketEventCallback eventCallback,
              NetUdpReceiveCallback callback);
-s16 udp_send(s32 handle, NetworkAddress *src, NetworkAddress *dst, u16 port, UdpSendOptions *options, s8 count,
+s16 udp_send(s32 handle, NetworkAddress *src, NetworkAddress *dst, s32 port, UdpSendOptions *options, s8 count,
              send_buffs *buffers);
 s32 udp_ctlinput(u16 src_port, u8 code);
 s16 NetUdpCreate(void);

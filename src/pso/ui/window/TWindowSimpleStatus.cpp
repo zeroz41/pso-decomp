@@ -52,7 +52,16 @@ const u32 photon_blast_gauge_ring_color_table[7] = {
 SimpleStatusWindowLayout simple_status_window_layout_entries = {
     8,
     1,
-    { LAYOUT_RECORD_SPRITE_PART, { 7.0f, 5.0f }, { 34.0f, 29.0f }, 112.0f, 84.0f, 0.5f, -1, &hud_texlist, 0, 4 },
+    { LAYOUT_RECORD_SPRITE_PART,
+      { 7.0f, 5.0f },
+      { 34.0f, 29.0f },
+      112.0f,
+      84.0f,
+      0.5f,
+      0xFFFFFFFF,
+      &hud_texlist,
+      0,
+      4 },
     { LAYOUT_RECORD_TEXT, { 47.0f, 26.0f }, 0.5f, 0xFFFFFFFF, 4, NULL },
     { LAYOUT_RECORD_NUMBER, { 47.0f, 39.0f }, 0.5f, 0xFFFFFFFF, 4, 1 },
     { { LAYOUT_RECORD_STATUS_GAUGE_FEEDBACK, { 67.0f, 4.0f }, 0.5f, 0xFF00FF15, 0x28, 85.0f, 0, 0 },
@@ -61,9 +70,36 @@ SimpleStatusWindowLayout simple_status_window_layout_entries = {
     { { LAYOUT_RECORD_STATUS_GAUGE_FEEDBACK, { 67.0f, 16.0f }, 0.5f, 0xFF008CFC, 0x28, 85.0f, 0, 0 },
       0xFF008DEE,
       0xFFFF2924 },
-    { LAYOUT_RECORD_SPRITE_PART, { 2.0f, 39.0f }, { 15.0f, 11.0f }, 230.0f, 104.0f, 0.5f, -1, &hud_texlist, 0xB, 4 },
-    { LAYOUT_RECORD_SPRITE_PART, { 47.0f, 3.0f }, { 19.0f, 10.0f }, 230.0f, 80.0f, 0.5f, -1, &hud_texlist, 0xB, 4 },
-    { LAYOUT_RECORD_SPRITE_PART, { 47.0f, 15.0f }, { 19.0f, 10.0f }, 230.0f, 92.0f, 0.5f, -1, &hud_texlist, 0xB, 4 },
+    { LAYOUT_RECORD_SPRITE_PART,
+      { 2.0f, 39.0f },
+      { 15.0f, 11.0f },
+      230.0f,
+      104.0f,
+      0.5f,
+      0xFFFFFFFF,
+      &hud_texlist,
+      0xB,
+      4 },
+    { LAYOUT_RECORD_SPRITE_PART,
+      { 47.0f, 3.0f },
+      { 19.0f, 10.0f },
+      230.0f,
+      80.0f,
+      0.5f,
+      0xFFFFFFFF,
+      &hud_texlist,
+      0xB,
+      4 },
+    { LAYOUT_RECORD_SPRITE_PART,
+      { 47.0f, 15.0f },
+      { 19.0f, 10.0f },
+      230.0f,
+      92.0f,
+      0.5f,
+      0xFFFFFFFF,
+      &hud_texlist,
+      0xB,
+      4 },
 };
 WindowDescriptor simple_status_window_layout = {
     { 153.0f, 50.0f },
@@ -231,7 +267,7 @@ void update_photon_blast_player_marker(TWindowItemTexture *help, s32 client_id) 
 }
 
 void TWindowSimpleStatus::update_lockon_window() {
-    TWindowItemString *name = (TWindowItemString *)get_array_entry(1);
+    TWindowItemString *name = static_cast<TWindowItemString *>(get_array_entry(1));
     name->show_player_name(get_width());
 }
 
@@ -271,10 +307,10 @@ void TWindowItemString::show_player_name(s32 client_id) {
 }
 
 void TWindowSimpleStatus::update_hp_tp_level() {
-    TWindowItemTexture *hp_label = (TWindowItemTexture *)this->get_array_entry(6);
+    TWindowItemTexture *hp_label = static_cast<TWindowItemTexture *>(this->get_array_entry(6));
     TWindowItemTexture *tp_label;
     hp_label->color = this->update_hp_entry();
-    tp_label = (TWindowItemTexture *)this->get_array_entry(7);
+    tp_label = static_cast<TWindowItemTexture *>(this->get_array_entry(7));
     tp_label->color = this->update_hp_gauge();
     update_status_entry();
 }
@@ -356,14 +392,14 @@ void TWindowSimpleStatus::update_status_icons(NJS_POINT2 *ofs) {
             }
         }
         help_mode = get_chain_help_mode(i);
-        window = (TWindowCondition *)this->w[j];
+        window = this->w[j];
         if (window == NULL) {
             window = new TWindowCondition(this, ofs, 0, help_mode, this->client_index);
             this->w[j] = window;
             this->w[j]->set_depth(1.0f + get_scale());
         } else {
             window->set_column(0);
-            ((TWindowCondition *)this->w[j])->set_selected_index(help_mode);
+            this->w[j]->set_selected_index(help_mode);
         }
         count = 1;
     } else if (this->w[j] != NULL) {
@@ -380,14 +416,14 @@ void TWindowSimpleStatus::update_status_icons(NJS_POINT2 *ofs) {
             }
         } else {
             help_mode = get_status_effect_icon_index(word);
-            window = (TWindowCondition *)this->w[j];
+            window = this->w[j];
             if (window == NULL) {
                 window = new TWindowCondition(this, ofs, count, help_mode, this->client_index);
                 this->w[j] = window;
                 this->w[j]->set_depth(2.0f + ((f32)k + get_scale()));
             } else {
                 window->set_column(count);
-                ((TWindowCondition *)this->w[j])->set_selected_index(help_mode);
+                this->w[j]->set_selected_index(help_mode);
             }
             count++;
         }
@@ -403,7 +439,7 @@ s32 TWindowSimpleStatus::update_hp_entry() {
         this->init_gauge_entry();
         return 0xFF00FF15;
     }
-    gauge = (TWindowItemBarDouble *)get_array_entry(3);
+    gauge = static_cast<TWindowItemBarDouble *>(get_array_entry(3));
     gauge->maximum = (f32)player->get_hpmax();
     if (gauge->target > (f32)player->hp) {
         this->shake_ticks = 4;
@@ -431,7 +467,7 @@ s32 TWindowSimpleStatus::update_hp_gauge() {
         start_hp_text_color_transition();
         return 0xFF008CFC;
     }
-    gauge = (TWindowItemBarDouble *)get_array_entry(4);
+    gauge = static_cast<TWindowItemBarDouble *>(get_array_entry(4));
     gauge->maximum = (f32)player->get_tpmax();
     gauge->target = (f32)player->tp;
     if (gauge->target > (0.2f * gauge->maximum)) {
@@ -448,13 +484,13 @@ s32 TWindowSimpleStatus::update_hp_gauge() {
 void TWindowSimpleStatus::update_status_entry() {
     TObjPlayer *player = get_player_by_client_id(get_width());
     if (player != NULL) {
-        TWindowItemNumber *level = (TWindowItemNumber *)get_array_entry(2);
+        TWindowItemNumber *level = static_cast<TWindowItemNumber *>(get_array_entry(2));
         level->value = player->get_actor_level_index() + 1;
     }
 }
 
 void TWindowSimpleStatus::init_gauge_entry() {
-    TWindowItemBarDouble *gauge = (TWindowItemBarDouble *)get_array_entry(3);
+    TWindowItemBarDouble *gauge = static_cast<TWindowItemBarDouble *>(get_array_entry(3));
     gauge->maximum = 0.0f;
     gauge->target = 0.0f;
     gauge->calc_bar_width();
@@ -462,7 +498,7 @@ void TWindowSimpleStatus::init_gauge_entry() {
 }
 
 void TWindowSimpleStatus::start_hp_text_color_transition() {
-    TWindowItemBarDouble *gauge = (TWindowItemBarDouble *)get_array_entry(4);
+    TWindowItemBarDouble *gauge = static_cast<TWindowItemBarDouble *>(get_array_entry(4));
     gauge->maximum = 0.0f;
     gauge->target = 0.0f;
     gauge->start_text_color_transition(0xFF008CFC, 1.0f);

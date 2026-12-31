@@ -1,3 +1,4 @@
+#include <ginja/ChunkMaterial.h>
 #include "pso/object/base/ActorFlags.h"
 #include "pso/system/memory.h"
 #include "pso/system/EnemyBmlResource.h"
@@ -96,7 +97,7 @@ TObjEneMe3ShinowaParams *TObjEneMe3ShinowaMirage::battle_movement_params[2];
 // Copy of the model's texture list (the mirage swaps the first three texture addresses).
 NJS_TEXLIST TObjEneMe3ShinowaMirage::alternate_texture_list;
 Vec TObjEneMe3ShinowaMirage::body_node_position;
-s32 *TObjEneMe3ShinowaMirage::material_color_pointers[3];
+ChunkColor *TObjEneMe3ShinowaMirage::material_color_pointers[3];
 
 EnemyMoveParams TObjEneMe3ShinowaMirage::init_params = {
     225.0f,
@@ -217,19 +218,19 @@ void load_shinowa_mirage_resources() {
     root = TObjEneMe3ShinowaMirage::bml_resource->models->model;
     cnk = find_model_node(root, 9)->chunk_model;
     if (cnk != NULL) {
-        TObjEneMe3ShinowaMirage::material_color_pointers[0] = (s32 *)(cnk->polygon_list + 2);
+        TObjEneMe3ShinowaMirage::material_color_pointers[0] = (ChunkColor *)(cnk->polygon_list + 2);
     } else {
         TObjEneMe3ShinowaMirage::material_color_pointers[0] = NULL;
     }
     cnk = find_model_node(root, 13)->chunk_model;
     if (cnk != NULL) {
-        TObjEneMe3ShinowaMirage::material_color_pointers[1] = (s32 *)(cnk->polygon_list + 2);
+        TObjEneMe3ShinowaMirage::material_color_pointers[1] = (ChunkColor *)(cnk->polygon_list + 2);
     } else {
         TObjEneMe3ShinowaMirage::material_color_pointers[1] = NULL;
     }
     cnk = find_model_node(root, 38)->chunk_model;
     if (cnk != NULL) {
-        TObjEneMe3ShinowaMirage::material_color_pointers[2] = (s32 *)(cnk->polygon_list + 2);
+        TObjEneMe3ShinowaMirage::material_color_pointers[2] = (ChunkColor *)(cnk->polygon_list + 2);
     } else {
         TObjEneMe3ShinowaMirage::material_color_pointers[2] = NULL;
     }
@@ -1583,7 +1584,7 @@ void TObjEneMe3Shinowa::render() {
         toggle_particle_effect();
         for (i = 0; i < 3; i++) {
             if (TObjEneMe3ShinowaMirage::material_color_pointers[i] != NULL) {
-                *TObjEneMe3ShinowaMirage::material_color_pointers[i] = material_color;
+                TObjEneMe3ShinowaMirage::material_color_pointers[i]->word = material_color;
             }
         }
         draw = 1;
@@ -1660,7 +1661,7 @@ void TObjEneMe3Shinowa::render_demo() {
         scale_matrix(0, 1.0f, 1.0f, 1.0f);
         for (i = 0; i < 3; i++) {
             if (TObjEneMe3ShinowaMirage::material_color_pointers[i] != NULL) {
-                *TObjEneMe3ShinowaMirage::material_color_pointers[i] = 0xB000FFB0;
+                TObjEneMe3ShinowaMirage::material_color_pointers[i]->word = 0xB000FFB0;
             }
         }
         if (mode == MODE_RESET) {

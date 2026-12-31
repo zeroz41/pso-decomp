@@ -23,7 +23,7 @@ public:
     s32 m_count;
     BreakupNodeRecord *m_records;
     s32 is_ginja; // the node models are Ginja models (else chunk models)
-    TBreakUpMdlInfo(long model, long motion, f32 frame);
+    TBreakUpMdlInfo(NJS_OBJECT *model, f32 frame, NJS_MOTION *motion); // node models are Ginja models
     TBreakUpMdlInfo(NJS_OBJECT *model, NJS_MOTION *motion, f32 frame);
     TBreakUpMdlInfo(NJS_OBJECT *model);
     virtual ~TBreakUpMdlInfo();

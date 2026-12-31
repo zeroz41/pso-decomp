@@ -346,7 +346,7 @@ void TAdTimeSetGC::enter_delete_character_file() {
 }
 
 void TAdTimeSetGC::update_delete_character_file() {
-    if (TAdPlayerLoadGC::delete_memcard_file(0, pso_character_card_filename.filename) == 0) {
+    if (TAdPlayerLoadGC::delete_memcard_file(0, pso_character_card_filename) == 0) {
         change_state(STATE_CHARACTER_FILE_DELETED);
     }
 }
@@ -381,7 +381,7 @@ void TAdTimeSetGC::enter_delete_guild_card_file() {
 }
 
 void TAdTimeSetGC::update_delete_guild_card_file() {
-    if (TAdPlayerLoadGC::delete_memcard_file(0, pso_guildcard_card_filename.filename) == 0) {
+    if (TAdPlayerLoadGC::delete_memcard_file(0, pso_guildcard_card_filename) == 0) {
         change_state(STATE_GUILD_CARD_FILE_DELETED);
     }
 }
@@ -824,7 +824,7 @@ void TAdTimeSetGC::open_message_choice(const char *text, s32 sel, const char *fi
         menu_window->add_text_entry(entry_text, 5, 1);
     }
     menu_window->update_layout_height(time_set_menu_width);
-    (reinterpret_cast<TWindowMenu *>(menu_window))->align_menu_entry_positions();
+    menu_window->align_menu_entry_positions();
     if (sel == -2) {
         menu_window->set_selected_index(0);
     } else {
@@ -988,11 +988,11 @@ s32 TAdTimeSetGC::is_system_card_file_absent() {
 }
 
 s32 TAdTimeSetGC::is_card_file_absent_b() {
-    return TAdPlayerLoadGC::find_card_file(0, pso_character_card_filename.filename) == MEMCARD_RESULT_OK;
+    return TAdPlayerLoadGC::find_card_file(0, pso_character_card_filename) == MEMCARD_RESULT_OK;
 }
 
 s32 TAdTimeSetGC::is_card_file_absent_a() {
-    return TAdPlayerLoadGC::find_card_file(0, pso_guildcard_card_filename.filename) == MEMCARD_RESULT_OK;
+    return TAdPlayerLoadGC::find_card_file(0, pso_guildcard_card_filename) == MEMCARD_RESULT_OK;
 }
 
 s32 TAdTimeSetGC::is_system_card_file_missing() {
@@ -1000,11 +1000,11 @@ s32 TAdTimeSetGC::is_system_card_file_missing() {
 }
 
 s32 TAdTimeSetGC::is_card_file_missing_b() {
-    return TAdPlayerLoadGC::find_card_file(0, pso_character_card_filename.filename) == MEMCARD_RESULT_FILE_CORRUPT;
+    return TAdPlayerLoadGC::find_card_file(0, pso_character_card_filename) == MEMCARD_RESULT_FILE_CORRUPT;
 }
 
 s32 TAdTimeSetGC::is_card_file_missing_a() {
-    return TAdPlayerLoadGC::find_card_file(0, pso_guildcard_card_filename.filename) == MEMCARD_RESULT_FILE_CORRUPT;
+    return TAdPlayerLoadGC::find_card_file(0, pso_guildcard_card_filename) == MEMCARD_RESULT_FILE_CORRUPT;
 }
 
 T_ATS_DrawCalendar *T_ATS_DrawCalendar::create() {

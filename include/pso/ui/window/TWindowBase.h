@@ -10,6 +10,7 @@ struct WindowDescriptor;
 
 struct WindowDrawContext;
 struct TexturedQuad;
+class TWindowItem;
 class TWindowItemCursor;
 
 class TWindowBase : public TObject {
@@ -46,7 +47,7 @@ public:
     f32 get_normalized_progress();
     f32 get_scale();
     s32 is_closed();
-    void *get_array_entry(int index);
+    TWindowItem *get_array_entry(int index);
     virtual void render();
     virtual void run_task();
     void slide_to(NJS_POINT2 *pos);

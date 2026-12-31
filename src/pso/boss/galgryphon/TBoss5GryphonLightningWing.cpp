@@ -50,21 +50,11 @@ TBoss5GryphonLightningWing::TBoss5GryphonLightningWing(TObject *parent, Vec *sta
     life_frames = grow_frames + hold_frames;
     VecCopy(&segments[0].pos, start);
     VecCopy(&segments[segment_count - 1].pos, end);
-    // CodeWarrior: the original addresses the segments from a copy of this, not as this + (i * 16 + 0x48).
-#ifdef __MWERKS__
-    TBoss5GryphonLightningWing *self = this;
-    for (s32 i = 1; i < segment_count - 1; i++) {
-        self->segments[i].pos.x = mid->x;
-        self->segments[i].pos.y = mid->y;
-        self->segments[i].pos.z = mid->z;
-    }
-#else
     for (s32 i = 1; i < segment_count - 1; i++) {
         segments[i].pos.x = mid->x;
         segments[i].pos.y = mid->y;
         segments[i].pos.z = mid->z;
     }
-#endif
 }
 
 TBoss5GryphonLightningWing::~TBoss5GryphonLightningWing() {}

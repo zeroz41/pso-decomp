@@ -1,4 +1,3 @@
-#include "pso/enemy/EnemyMovement.h"
 #include "pso/enemy/EnemyTargeting.h"
 #include "pso/effect/particle/ParticleFactory.h"
 #include "pso/player/PlayerAttackParams.h"
@@ -137,7 +136,7 @@ void TObjEneZako::run_task() {
         beast_update_attack();
         break;
     case MODE_EMPTY_UNUSED:
-        vfunc_89();
+        beast_update_empty();
         break;
     case MODE_HURT:
         beast_update_hurt();
@@ -469,10 +468,11 @@ void TObjEneZako::beast_update_approach() {
             update_target_near_flag();
             select_move_speed();
             advance_animation();
-            enemy_move_toward(this, movementParameters->turn_speed, dest, 0, move_speed);
+            enemy_move_toward(move_speed, movementParameters->turn_speed, dest, 0);
             if (targetId == NO_ENTITY_ID) {
-                if (horizontal_distance_squared(&move_destination, &position) < (r = move_speed + bodies->radius) * r ||
-                    BEAST_DESTINATION_TIMEOUT_FRAMES < (f32)move_timer++) {
+                f32 distance = horizontal_distance_squared(&move_destination, &position);
+                r = move_speed + bodies->radius;
+                if (distance < r * r || BEAST_DESTINATION_TIMEOUT_FRAMES < (f32)move_timer++) {
                     target = NULL;
                     move_timer = 0;
                 }
@@ -628,7 +628,7 @@ void TObjEneZako::run_miss_reaction() {
     clear_actor_flags(ACTOR_FLAG_ATTACK_MISSED);
 }
 
-void TObjEneZako::vfunc_89() {}
+void TObjEneZako::beast_update_empty() {}
 
 void TObjEneZako::run_hit_reaction() {
     if (mode != MODE_HURT) {

@@ -537,7 +537,7 @@ void TAdMultiChgGameModeGC::open_pso_pass_save_scene() {
 }
 
 void TAdMultiChgGameModeGC::apply_bgm_col_ctrl(const char *name) {
-    if (strcmp((const char *)get_current_slot_entry(), name) != 0) {
+    if (strcmp(get_current_slot_entry(), name) != 0) {
         play_area_music(name);
     }
 }

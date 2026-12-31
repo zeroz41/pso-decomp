@@ -54,9 +54,9 @@ TNeedleShoot::TNeedleShoot(TObjBase *owner, Vec *from, Vec *to) : TObject(tl_06)
     rotation_y = RADIANS_TO_ANGLE * atan2_float(dx, dz);
     rotation_z = RADIANS_TO_ANGLE * atan2_float(dx, dy);
     pad_b4 = 4.0f;
-    pad_88.x = 1.0f;
-    pad_88.y = 1.0f;
-    pad_88.z = 1.0f;
+    scale.x = 1.0f;
+    scale.y = 1.0f;
+    scale.z = 1.0f;
     distance = 0.0f;
     this->owner = owner;
     speed = 5.0f;

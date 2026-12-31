@@ -11,6 +11,7 @@
 #include <cri/adx/AiffHeader.h>
 #include "FourCC.h"
 #include "IntLimits.h"
+#include "ByteOrder.h"
 #include "ArrayCount.h"
 
 // The RIFF chunk ids parse_wav_header_info scans a WAVE header for.
@@ -90,7 +91,7 @@ inline void parse_audio_stream_input_header(AudioStreamInputState *st) {
     SjChunk b;
     SjChunk b2;
     AdxbDecoder *h;
-    SjRingBuffer *s = st->source;
+    SjObject *s = st->source;
     s32 n;
     h = st->decoder;
     s->interface->get_chunk(s, 1, 0x1000, &b);
@@ -129,7 +130,7 @@ void process_audio_stream_input(AudioStreamInputState *st) {
 
 inline void feed_audio_stream_decoder(AudioStreamInputState *st) {
     AdxbDecoder *h = st->decoder;
-    SjRingBuffer *s = st->source;
+    SjObject *s = st->source;
     s32 need;
     if (st->stop_when_drained == 1 && s->interface->get_available(s, 1) == 0) {
         st->state = 3;
@@ -137,7 +138,7 @@ inline void feed_audio_stream_decoder(AudioStreamInputState *st) {
     }
     s->interface->get_chunk(s, 1, S32_MAX, &st->src_chunk);
     // An ADX footer ends the stream before the next block is submitted.
-    if (h->get_format() == 0 && st->src_chunk.size >= 2 && (u16)*(s16 *)st->src_chunk.data == 0x8001) {
+    if (h->get_format() == 0 && st->src_chunk.size >= 2 && (u16)pso_read_be16((s16 *)st->src_chunk.data) == 0x8001) {
         st->state = 3;
         s->interface->unget_chunk(s, 1, &st->src_chunk);
         return;
@@ -162,7 +163,7 @@ inline void feed_audio_stream_decoder(AudioStreamInputState *st) {
 inline void drain_audio_stream_decoder(AudioStreamInputState *st) {
     s32 n;
     AdxbDecoder *h = st->decoder;
-    SjRingBuffer *s = st->source;
+    SjObject *s = st->source;
     SjChunk head;
     SjChunk tail;
     s32 bytes;
@@ -268,7 +269,7 @@ void AudioStreamInputState::set_max_samples(s32 result) {
     max_samples = result;
     decoder->set_max_samples(result);
 }
-void AudioStreamInputState::set_source(SjRingBuffer *sj) {
+void AudioStreamInputState::set_source(SjObject *sj) {
     source = sj;
     decoder->invoke_notify_callback();
 }
@@ -454,12 +455,12 @@ void adxb_exec_wav_pcm16(AdxbDecoder *adxb) {
         if (adxb->channels == 2) {
             r = adxb->buf + (adxb->rOff + adxb->pos);
             for (i = 0; i < n; i++) {
-                l[i] = (((src[i * 2]) & 0xFF) << 8) | (((src[i * 2]) >> 8) & 0xFF);
-                r[i] = (((src[i * 2 + 1]) & 0xFF) << 8) | (((src[i * 2 + 1]) >> 8) & 0xFF);
+                l[i] = pso_read_le16(&src[i * 2]);
+                r[i] = pso_read_le16(&src[i * 2 + 1]);
             }
         } else {
             for (i = 0; i < n; i++) {
-                l[i] = (((src[i]) & 0xFF) << 8) | (((src[i]) >> 8) & 0xFF);
+                l[i] = pso_read_le16(&src[i]);
             }
         }
         adxb->n = n;

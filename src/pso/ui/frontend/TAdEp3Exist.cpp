@@ -25,7 +25,7 @@
 #include "pso/system/TextGroup.h"
 #include "pso/system/ControllerInputState.h"
 
-const f32 ep3_exist_cursor_pos[2] = { 89.0f, 394.0f };
+const NJS_POINT2 ep3_exist_cursor_pos = { 89.0f, 394.0f };
 const f32 ep3_exist_cursor_size[2] = { 462.0f, 18.0f };
 const char *TAdEp3Exist::name = "TAdEp3Exist";
 const NJS_POINT2 serial_access_window_pos = { 85.0f, 384.0f };
@@ -68,9 +68,8 @@ TAdEp3Exist::TAdEp3Exist(TObject *parent) : TObject(parent) {
     scroll_window = new TAdScrollWinGC(
         this, TAdScrollWinGC::MODE_TEXT,
         get_localized_text_entry(TEXT_GROUP_PLUS_SAVE_NOTICE, TEXT_PLUS_SAVE_NOTICE_SAME_SERIAL_NUMBER_NOTICE));
-    cursor = new TAdSelectCurGC(tl_clipout, (const NJS_POINT2 *)ep3_exist_cursor_pos,
-                                (const NJS_POINT2 *)ep3_exist_cursor_size);
-    cursor->append_entry(ep3_exist_cursor_pos);
+    cursor = new TAdSelectCurGC(tl_clipout, &ep3_exist_cursor_pos, (const NJS_POINT2 *)ep3_exist_cursor_size);
+    cursor->append_entry(&ep3_exist_cursor_pos);
     cursor->set_wait_directions_released();
     cursor->set_selection_index(0);
 }

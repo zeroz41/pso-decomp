@@ -100,10 +100,10 @@ const char *epsilon_body_class_name = "TObjEneEpsilonBody";
 // Writes the body's colour into the material colour bytes of the nine guard parts.
 void TObjEneEpsilonBody::set_guard_part_colors(NJS_ARGB *color) {
     s32 i;
-    for (i = 0; i < ARRAY_COUNT(epsilon_guard_part_color_table); i++) {
-        epsilon_guard_part_color_table[i][7] = color->r;
-        epsilon_guard_part_color_table[i][4] = color->g;
-        epsilon_guard_part_color_table[i][5] = color->b;
+    for (i = 0; i < ARRAY_COUNT(epsilon_guard_part_materials); i++) {
+        epsilon_guard_part_materials[i]->diffuse.channel.r = color->r;
+        epsilon_guard_part_materials[i]->diffuse.channel.g = color->g;
+        epsilon_guard_part_materials[i]->diffuse.channel.b = color->b;
     }
 }
 

@@ -10,7 +10,7 @@ public:
     TPlyMeetUserExtension();
 
     TPlyGuildCardTag tags[8];
-    u32 unknown;
+    u32 unused; // only byte-swapped
     char player_name[16];
     char player_name2[16];
 

@@ -10,15 +10,15 @@
 #include <avetcp/NetIPv6NeighborDiscovery.h>
 
 /* Defined K&R with an s16 mtu (NetIpv6Route.c). */
-s16 icmp6_send_echo_reply(u8 type, u8 code, u8 *src, u8 *dst, NetPacket *pkt, s16 idx);
+s16 icmp6_send_echo_reply(u8 type, u8 code, IPv6Address *src, IPv6Address *dst, NetPacket *pkt, s16 idx);
 typedef struct Icmp6ErrorInfo {
     u8 type;
     u8 code;
     u16 checksum;
-    s32 pointer;
+    u32 pointer;
 } Icmp6ErrorInfo;
 LAYOUT_ASSERT(Icmp6ErrorInfo_size_check, sizeof(Icmp6ErrorInfo) == 8);
-s16 NetIPv6HandleIcmpMessage(NetPacket *pkt, u8 *src, u8 *dst, u8 hop_limit, s16 iface) {
+s16 NetIPv6HandleIcmpMessage(NetPacket *pkt, IPv6Address *src, IPv6Address *dst, u8 hop_limit, s16 iface) {
     NetBufferRef ref;
     Ipv6Header ip;
     Icmp6ErrorInfo icmp;
@@ -31,7 +31,7 @@ s16 NetIPv6HandleIcmpMessage(NetPacket *pkt, u8 *src, u8 *dst, u8 hop_limit, s16
     NetPacketFragment *body;
     NetPacket *reply;
 
-    if (calc_ipv6_pseudo_header_checksum((const IPv6Address *)src, (const IPv6Address *)dst, IPV6_NH_ICMPV6, pkt, 0)) {
+    if (calc_ipv6_pseudo_header_checksum(src, dst, IPV6_NH_ICMPV6, pkt, 0)) {
         return -1;
     }
     body = &pkt->fragments[1];
@@ -85,7 +85,7 @@ s16 NetIPv6HandleIcmpMessage(NetPacket *pkt, u8 *src, u8 *dst, u8 hop_limit, s16
         }
         switch (icmp.code) {
         case 0:
-            r = NetIPv6HandleRouterSolicitation(pkt, src, dst, iface);
+            r = NetIPv6HandleRouterSolicitation(pkt, src->bytes, dst->bytes, iface);
             if (r < 0) {
                 return r;
             }
@@ -98,7 +98,7 @@ s16 NetIPv6HandleIcmpMessage(NetPacket *pkt, u8 *src, u8 *dst, u8 hop_limit, s16
         }
         switch (icmp.code) {
         case 0:
-            r = NetIPv6HandleRouterAdvertisement(pkt, src, dst, iface);
+            r = NetIPv6HandleRouterAdvertisement(pkt, src->bytes, dst->bytes, iface);
             if (r < 0) {
                 return r;
             }
@@ -111,7 +111,7 @@ s16 NetIPv6HandleIcmpMessage(NetPacket *pkt, u8 *src, u8 *dst, u8 hop_limit, s16
         }
         switch (icmp.code) {
         case 0:
-            r = NetIPv6HandleNeighborSolicitation(pkt, src, dst, iface);
+            r = NetIPv6HandleNeighborSolicitation(pkt, src->bytes, dst->bytes, iface);
             if (r < 0) {
                 return r;
             }
@@ -124,7 +124,7 @@ s16 NetIPv6HandleIcmpMessage(NetPacket *pkt, u8 *src, u8 *dst, u8 hop_limit, s16
         }
         switch (icmp.code) {
         case 0:
-            r = NetIPv6HandleNeighborAdvertisement(pkt, src, dst, iface);
+            r = NetIPv6HandleNeighborAdvertisement(pkt, src->bytes, dst->bytes, iface);
             if (r < 0) {
                 return r;
             }
@@ -137,7 +137,7 @@ s16 NetIPv6HandleIcmpMessage(NetPacket *pkt, u8 *src, u8 *dst, u8 hop_limit, s16
         }
         switch (icmp.code) {
         case 0:
-            r = NetIPv6HandleRedirect(pkt, src, dst, iface);
+            r = NetIPv6HandleRedirect(pkt, src->bytes, dst->bytes, iface);
             if (r < 0) {
                 return r;
             }
@@ -154,19 +154,18 @@ s16 NetIPv6HandleIcmpMessage(NetPacket *pkt, u8 *src, u8 *dst, u8 hop_limit, s16
     return 0;
 }
 
-s16 icmp6_send_error(NetIcmpv6Header *msg, u8 *src, s16 c, s16 flag) {
-    Ipv6Header *ip = (Ipv6Header *)src;
+s16 icmp6_send_error(NetIcmpv6Header *msg, Ipv6Header *ip, s16 len, s16 iface) {
     IPv6Address buf;
     IPv6Address *p;
     NetPacket *pkt;
     s16 r;
     s16 t;
     s16 d;
-    s32 len;
+    s32 excess;
 
     if (NetIPv6IsUnspecified(ip->src.bytes) ||
         NetIPv6IsMulticast(ip->src.bytes) ||
-        NetIPv6IsAnycastAddress(ip->src.bytes, flag)) {
+        NetIPv6IsAnycastAddress(ip->src.bytes, iface)) {
         return -1;
     }
     if (NetIPv6IsMulticast(ip->dst.bytes)) {
@@ -177,7 +176,7 @@ s16 icmp6_send_error(NetIcmpv6Header *msg, u8 *src, s16 c, s16 flag) {
         default:
             return -1;
         }
-        t = NetIPv6SelectSourceAddress(buf.bytes, ip->src.bytes, flag);
+        t = NetIPv6SelectSourceAddress(buf.bytes, ip->src.bytes, iface);
         if (t < 0) {
             return t;
         }
@@ -190,16 +189,16 @@ s16 icmp6_send_error(NetIcmpv6Header *msg, u8 *src, s16 c, s16 flag) {
         return -1;
     }
     pkt->fragment_count = 0;
-    pkt->total_bytes = c;
-    pkt->fragments[pkt->fragment_count].length = c;
-    set_value_and_enable(&pkt->fragments[pkt->fragment_count].buffer, src);
+    pkt->total_bytes = len;
+    pkt->fragments[pkt->fragment_count].length = len;
+    set_value_and_enable(&pkt->fragments[pkt->fragment_count].buffer, ip);
     pkt->fragment_count += 1;
     pkt->total_bytes += 8;
     pkt->fragments[pkt->fragment_count].length = 8;
     set_value_and_enable(&pkt->fragments[pkt->fragment_count].buffer, msg);
     pkt->fragment_count += 1;
     if (pkt->total_bytes + 40 > 1280) {
-        d = len = pkt->total_bytes - 1240;
+        d = excess = pkt->total_bytes - 1240;
         if (d > pkt->fragments[0].length) {
             return -1;
         }
@@ -219,12 +218,12 @@ typedef struct Icmp6MessageHeader {
     u16 checksum;
 } Icmp6MessageHeader;
 LAYOUT_ASSERT(Icmp6MessageHeader_size_check, sizeof(Icmp6MessageHeader) == 4);
-s16 icmp6_send_echo_reply(u8 type, u8 code, u8 *src, u8 *dst, NetPacket *pkt, s16 idx) {
+s16 icmp6_send_echo_reply(u8 type, u8 code, IPv6Address *src, IPv6Address *dst, NetPacket *pkt, s16 idx) {
     Icmp6MessageHeader hdr;
     s16 r;
 
-    if (NetIPv6IsMulticast(src) || NetIPv6IsUnspecified(src)) {
-        r = NetIPv6SelectSourceAddress(src, dst, idx);
+    if (NetIPv6IsMulticast(src->bytes) || NetIPv6IsUnspecified(src->bytes)) {
+        r = NetIPv6SelectSourceAddress(src->bytes, dst->bytes, idx);
         if (r < 0) {
             return r;
         }
@@ -243,8 +242,8 @@ s16 icmp6_send_echo_reply(u8 type, u8 code, u8 *src, u8 *dst, NetPacket *pkt, s1
     hdr.type = type;
     hdr.code = code;
     hdr.checksum = 0;
-    hdr.checksum = calc_ipv6_pseudo_header_checksum((const IPv6Address *)src, (const IPv6Address *)dst, IPV6_NH_ICMPV6, pkt, 1);
-    if (ipv6_output(pkt, dst, src, NULL, IPV6_NH_ICMPV6)) {
+    hdr.checksum = calc_ipv6_pseudo_header_checksum(src, dst, IPV6_NH_ICMPV6, pkt, 1);
+    if (ipv6_output(pkt, dst->bytes, src->bytes, NULL, IPV6_NH_ICMPV6)) {
         return -1;
     }
     return 0;

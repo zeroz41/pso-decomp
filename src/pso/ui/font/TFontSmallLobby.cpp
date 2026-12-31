@@ -21,7 +21,7 @@
 const char *TFontSmallLobby_class_name = "TFontSmallLobby";
 
 // One letter per language (J/E/G/F/S), appended after the player name.
-char *status_text_label_table[5] = { "J", "E", "G", "F", "S" };
+const char *status_text_label_table[5] = { "J", "E", "G", "F", "S" };
 
 TFontPlayerStatusHelp::TFontPlayerStatusHelp(u32 id) : TFontSmallHelp(id, -1, -1, 0) {
     status_text_mode = PLAYER_STATUS_TEXT_COUNT; // none yet: the first update rebuilds the text
@@ -63,19 +63,19 @@ TFontPlayerStatusHelp *TFontSmallLobby::create(s32 id) {
 
 char *build_status_text(s32 client_id) {
     s32 mode = get_player_status_text_mode(client_id);
-    char *name;
-    u8 *info;
+    const char *name;
+    disp_data_part2 *appearance;
     s32 idx;
     s32 lvl;
     TObjPlayer *p = get_player_by_client_id(client_id);
     if (p == NULL) {
         return 0;
     }
-    info = (u8 *)p->appearance.name;
-    if (info == NULL) {
+    appearance = &p->appearance;
+    if (appearance == NULL) {
         return 0;
     }
-    name = (char *)p->get_name();
+    name = p->get_name();
     idx = p->get_language();
     lvl = p->get_actor_level_index();
     text_builder_reset();
@@ -90,7 +90,7 @@ char *build_status_text(s32 client_id) {
         append_padded_number(lvl + 1, 3);
         break;
     case PLAYER_STATUS_TEXT_BATTLE_RECORD:
-        if ((s8)info[0x33] < 2) {
+        if ((s8)appearance->version < 2) {
             return 0;
         }
         text_builder_append("W:");
@@ -99,7 +99,7 @@ char *build_status_text(s32 client_id) {
         text_builder_append_int(lobby_player_status_records[client_id].battle_disconnect_count);
         break;
     case PLAYER_STATUS_TEXT_CHALLENGE_TITLE:
-        if ((s8)info[0x33] < 2) {
+        if ((s8)appearance->version < 2) {
             return 0;
         }
         text_builder_append(decode_challenge_rank_title(&lobby_player_status_records[client_id].challenge));

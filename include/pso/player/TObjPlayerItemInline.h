@@ -13,10 +13,6 @@ inline TItem *TObjPlayer::get_equipped_item(s32 slot) {
     return get_slot_value(equipped_items.items, slot);
 }
 
-inline s32 TObjPlayer::is_script_controlled() {
-    return this->control_state == CONTROL_STATE_SCRIPT;
-}
-
 inline TItem *TObjPlayer::get_equipped_mag() {
     return get_slot_value(equipped_items.items, EQUIP_SLOT_MAG);
 }

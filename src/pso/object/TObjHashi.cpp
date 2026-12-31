@@ -93,7 +93,7 @@ void set_handle_6x78_entry(u16 index, s32 value) {
 }
 
 void handle_6x78(game_subcommand *subcommand) {
-    G_Unknown_6x78 *cmd = static_cast<G_Unknown_6x78 *>(subcommand);
+    G_ToggleClientTimer_6x78 *cmd = static_cast<G_ToggleClientTimer_6x78 *>(subcommand);
     cmd->bswap();
     if (get_handle_6x78_entry(cmd->client_id) != 0) {
         set_handle_6x78_entry(cmd->client_id, 0);
@@ -174,7 +174,7 @@ s32 TObjHashiBase::update_object_view_visibility(f32 depth, f32 radius) {
     if (TMainTask::get_render_pass() == 1) {
         return visibility;
     }
-    if (xz_distance_squared((const Vec *)&camera_ctrl_instance->pos.x, &position) < (radius * radius)) {
+    if (xz_distance_squared(&camera_ctrl_instance->pos, &position) < (radius * radius)) {
         visibility = 1;
         return 1;
     }
