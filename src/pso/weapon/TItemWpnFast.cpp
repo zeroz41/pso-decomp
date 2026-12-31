@@ -24,9 +24,7 @@ TItem *create_panzer_faust(TItemData *item) {
 }
 
 TItemWpnFast::TItemWpnFast(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
-    pad_200 = 0.1f;
-    pad_1fc = 0.1f;
-    pad_1f8 = 0.1f;
+    projectile_scale.x = projectile_scale.y = projectile_scale.z = 0.1f;
     reload_timer = 0;
     shot_speed = 10.0f;
     set_weapon_flags(WEAPON_FLAG_SHOT_MODEL);
