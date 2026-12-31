@@ -753,9 +753,7 @@ struct TObjPlayer : public TObjAction {
     s32 current_area;
     s32 current_floor;
     s32 control_role;
-    s32 pad_3ec;
-    s32 target_heading;
-    s32 pad_3f4;
+    Angle3 target_rotation; // y is the heading it turns to
     Vec move_target; // (name inferred) run/walk-to target: calc_movement_target and handle_6x40/6x42 set x/z, update_*_movement steer to it
     Vec facing; // (sin, 0, cos) of rotation_y (update_facing_vector)
     Vec ground_normal;

@@ -786,9 +786,9 @@ void TObjPlayer::reset_state() {
     freeze_escape_step = 0;
     clear_state_flags(STATE_FLAG_MOVEMENT_HOLD | STATE_FLAG_ITEM_DROP_PENDING | STATE_FLAG_CHARGING |
                       STATE_FLAG_FROZEN);
-    pad_3f4 = 0;
-    target_heading = 0;
-    pad_3ec = 0;
+    target_rotation.z = 0;
+    target_rotation.y = 0;
+    target_rotation.x = 0;
     move_target.z = 0.0f;
     move_target.y = 0.0f;
     move_target.x = 0.0f;
@@ -5078,7 +5078,7 @@ void handle_6x24_teleport_player(game_subcommand *subcommand) {
         return;
     }
     player->set_position_from(&pkt.pos);
-    player->rotation.y = player->target_heading = pkt.angle_y;
+    player->rotation.y = player->target_rotation.y = pkt.angle_y;
     player->calc_attach_pos();
     player->set_teleported_flag();
     player->refresh_equipment_slot();
