@@ -20,7 +20,7 @@ void adxt_encode_into_input(AdxtPlayer *player, s32 channels, s32 sample_rate, s
     SjChunk b1;
     SjChunk b2;
     SjRingBuffer *src;
-    SjRingBuffer *dst;
+    SjObject *dst;
     AdxEncoder *enc;
     adx_encoder_pool_init();
     src = sj_ring_buffer_create(adx_stream_ring_buffer, sizeof(adx_stream_ring_buffer), 0);

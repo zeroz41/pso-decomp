@@ -6,25 +6,25 @@
 #include <cri/adx/AdxmThreadStorage.h>
 #include <cri/adx/AdxtInternal.h>
 #include <cri/lsc/LscStream.h>
-#include <cri/sj/SjRingBuffer.h>
 
 #include "types.h"
+#include "ByteOrder.h"
 #include <cri/svm/CriSvm.h>
 
 void ADXT_StartMemIdx(AdxtPlayer *player, u8 *table_data, s32 entry_index) {
-    SjRingBuffer *ring_handle;
+    SjObject *sj;
     stop_audio_stream(player);
-    if (entry_index >= ((AdxtMemTableEntry *)table_data)[0].length || entry_index < 0) {
+    if (entry_index >= pso_read_be32(&((AdxtMemTableEntry *)table_data)[0].length) || entry_index < 0) {
         return;
     }
     adx_lock();
-    ring_handle = (SjRingBuffer *)sj_memory_buffer_create(table_data + *(s32 *)(table_data + (entry_index + 1) * 8), 0x40000000);
-    if (ring_handle == 0) {
+    sj = sj_memory_buffer_create(table_data + pso_read_be32(&((AdxtMemTableEntry *)(table_data + (entry_index + 1) * sizeof(AdxtMemTableEntry)))->offset), 0x40000000);
+    if (sj == 0) {
         adx_unlock();
         adxerr_report("E8101207: can't create sj (ADXT_StartMemIdx)");
         return;
     }
-    start_stream_playback(player, ring_handle);
+    start_stream_playback(player, sj);
     player->source_type = 2;
     player->sync_mode_flag = 0;
     adx_unlock();

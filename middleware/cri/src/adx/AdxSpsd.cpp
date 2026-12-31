@@ -1,5 +1,6 @@
 // CRI adx_bsps.c: the SPSD decoder (ADXB_CheckSpsd, ADXB_ExecOneSpsd, header decode and info).
 #include "types.h"
+#include "ByteOrder.h"
 #include <string.h>
 #include <cri/adx/AdxbDecoder.h>
 #include <cri/adx/AdxExpand.h>
@@ -32,12 +33,12 @@ void adxb_exec_one_spsd(AdxbDecoder *adxb) {
         if (adxb->channels == 2) {
             r = adxb->buf + (adxb->rOff + adxb->pos);
             for (i = 0; i < n; i++) {
-                l[i] = src[i * 2];
-                r[i] = src[i * 2 + 1];
+                l[i] = pso_read_be16(&src[i * 2]);
+                r[i] = pso_read_be16(&src[i * 2 + 1]);
             }
         } else {
             for (i = 0; i < n; i++) {
-                l[i] = src[i];
+                l[i] = pso_read_be16(&src[i]);
             }
         }
         adxb->n = n;
@@ -85,20 +86,20 @@ s32 adxb_decode_header_spsd(AdxbDecoder *adxb, u8 *hdr, s32 size) {
 s32 adx_parse_spsd_header(SpsdHeader *hdr, s32 size, s16 *len, s8 *encoding_type, s8 *bits, s8 *block_bytes, s8 *channels, s32 *rate, s32 *samples, s32 *block_samples, s16 *encoding) {
     *len = hdr->header_length * 16;
     *channels = (hdr->channel_flags & 3) + 1;
-    *rate = hdr->rate;
+    *rate = pso_read_be16(&hdr->rate);
     switch (hdr->encoding) {
     case 0:
         *bits = 16;
         *block_bytes = *channels * 2;
         *block_samples = 1;
-        *samples = hdr->data_size / 2;
+        *samples = pso_read_be32(&hdr->data_size) / 2;
         *encoding = 0;
         break;
     case 1:
         *bits = 8;
         *block_bytes = *channels;
         *block_samples = 1;
-        *samples = hdr->data_size;
+        *samples = pso_read_be32(&hdr->data_size);
         *encoding = 1;
         break;
     case 2:
@@ -106,13 +107,13 @@ s32 adx_parse_spsd_header(SpsdHeader *hdr, s32 size, s16 *len, s8 *encoding_type
         *bits = 4;
         *block_bytes = *channels;
         *block_samples = 2;
-        *samples = hdr->data_size * 2;
+        *samples = pso_read_be32(&hdr->data_size) * 2;
         *encoding = 2;
         break;
     }
     *block_bytes = 2;
     *block_samples = 1;
-    *samples = hdr->data_size / 2;
+    *samples = pso_read_be32(&hdr->data_size) / 2;
     *bits = 16;
     *encoding_type = -1;
     return 0;

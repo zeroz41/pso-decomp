@@ -7,6 +7,7 @@
 #include <cri/adx/AdxbDecoder.h>
 #include <cri/adx/AdxExpand.h>
 #include <cri/adx/AdxHeader.h>
+#include "ByteOrder.h"
 #include "ArrayCount.h"
 
 AdxbDecoder adx_channel_record_pool[16];
@@ -277,7 +278,7 @@ void adxb_set_read_callback(AdxbDecoder *adxb, s16 *(*read)(void *, s32 *, s32 *
 }
 
 s32 adxb_decode_header(AdxbDecoder *adxb, u8 *hdr, s32 size) {
-    if (*(u16 *)hdr == 0x8000) {
+    if (pso_read_be16((u16 *)hdr) == 0x8000) {
         return ADXB_DecodeHeaderAdx(adxb, hdr, size);
     }
     if (adxb_is_spsd_header(hdr)) {

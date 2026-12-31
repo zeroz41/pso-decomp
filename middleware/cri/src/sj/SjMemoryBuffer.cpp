@@ -5,10 +5,11 @@
 extern "C" {
 extern SjMemoryBuffer sj_memory_buffer_pool[32];
 extern s32 sj_memory_buffer_init_count;
-extern SjMemoryBufferInterface sj_memory_buffer_interface;
+extern SjInterface sj_memory_buffer_interface;
 __declspec(section ".rodata") extern const u8 sj_memory_buffer_uuid[16];
 
-s32 sj_memory_buffer_is_chunk_available(SjMemoryBuffer* sj_memory_buffer, s32 side, s32 requested_size, s32* available_size) {
+bool sj_memory_buffer_is_chunk_available(SjObject *sj, s32 side, s32 requested_size, s32* available_size) {
+    SjMemoryBuffer *sj_memory_buffer = static_cast<SjMemoryBuffer *>(sj);
     s32 n;
     middleware_interrupt_lock_enter();
     if (side == 0) {
@@ -29,7 +30,8 @@ s32 sj_memory_buffer_is_chunk_available(SjMemoryBuffer* sj_memory_buffer, s32 si
     return 1;
 }
 
-void sj_memory_buffer_unget_chunk(SjMemoryBuffer* sj_memory_buffer, s32 side, SjChunk* sj_chunk) {
+void sj_memory_buffer_unget_chunk(SjObject *sj, s32 side, SjChunk* sj_chunk) {
+  SjMemoryBuffer *sj_memory_buffer = static_cast<SjMemoryBuffer *>(sj);
   s32 d;
   s32 len;
   s32 n;
@@ -85,12 +87,13 @@ void sj_memory_buffer_unget_chunk(SjMemoryBuffer* sj_memory_buffer, s32 side, Sj
   middleware_interrupt_lock_leave();
 }
 
-void sj_memory_buffer_put_chunk(SjMemoryBuffer* sj_memory_buffer, u32 side, SjChunk* sj_chunk) {
+void sj_memory_buffer_put_chunk(SjObject *sj, s32 side, SjChunk* sj_chunk) {
+    SjMemoryBuffer *sj_memory_buffer = static_cast<SjMemoryBuffer *>(sj);
     if (sj_chunk->size <= 0 || sj_chunk->data == 0) {
         return;
     }
     middleware_interrupt_lock_enter();
-    if (side > 1) {
+    if ((u32)side > 1) {
         sj_chunk->size = 0;
         sj_chunk->data = 0;
         if (sj_memory_buffer->error_callback != 0) {
@@ -100,7 +103,8 @@ void sj_memory_buffer_put_chunk(SjMemoryBuffer* sj_memory_buffer, u32 side, SjCh
     middleware_interrupt_lock_leave();
 }
 
-void sj_memory_buffer_get_chunk(SjMemoryBuffer* sj_memory_buffer, s32 side, s32 requested_size, SjChunk* sj_chunk) {
+void sj_memory_buffer_get_chunk(SjObject *sj, s32 side, s32 requested_size, SjChunk* sj_chunk) {
+    SjMemoryBuffer *sj_memory_buffer = static_cast<SjMemoryBuffer *>(sj);
     middleware_interrupt_lock_enter();
     if (side == 0) {
         sj_chunk->size = 0;
@@ -120,7 +124,8 @@ void sj_memory_buffer_get_chunk(SjMemoryBuffer* sj_memory_buffer, s32 side, s32 
     middleware_interrupt_lock_leave();
 }
 
-s32 sj_memory_buffer_get_available(SjMemoryBuffer* sj_memory_buffer, s32 side) {
+s32 sj_memory_buffer_get_available(SjObject *sj, s32 side) {
+    SjMemoryBuffer *sj_memory_buffer = static_cast<SjMemoryBuffer *>(sj);
     SjErrorCallback error_callback;
 
     if (side == 1) {
@@ -136,21 +141,25 @@ s32 sj_memory_buffer_get_available(SjMemoryBuffer* sj_memory_buffer, s32 side) {
     return 0;
 }
 
-void sj_memory_buffer_reset(SjMemoryBuffer* sj_memory_buffer) {
+void sj_memory_buffer_reset(SjObject *sj) {
+    SjMemoryBuffer *sj_memory_buffer = static_cast<SjMemoryBuffer *>(sj);
     sj_memory_buffer->readable_bytes = (s32) sj_memory_buffer->buffer_size;
     sj_memory_buffer->read_position = 0;
 }
 
-void sj_memory_buffer_set_error_callback(SjMemoryBuffer* sj_memory_buffer, SjErrorCallback callback, void* context) {
+void sj_memory_buffer_set_error_callback(SjObject *sj, SjErrorCallback callback, void* context) {
+    SjMemoryBuffer *sj_memory_buffer = static_cast<SjMemoryBuffer *>(sj);
     sj_memory_buffer->error_callback = callback;
     sj_memory_buffer->error_context = context;
 }
 
-const u8* sj_memory_buffer_get_uuid(SjMemoryBuffer* sj_memory_buffer) {
+const u8* sj_memory_buffer_get_uuid(SjObject *sj) {
+    SjMemoryBuffer *sj_memory_buffer = static_cast<SjMemoryBuffer *>(sj);
     return sj_memory_buffer->type_uuid;
 }
 
-void sj_memory_buffer_destroy(SjMemoryBuffer* sj_memory_buffer) {
+void sj_memory_buffer_destroy(SjObject *sj) {
+    SjMemoryBuffer *sj_memory_buffer = static_cast<SjMemoryBuffer *>(sj);
     if (sj_memory_buffer != NULL) {
         memset(sj_memory_buffer, 0, sizeof(*sj_memory_buffer));
         sj_memory_buffer->in_use = 0;
@@ -161,14 +170,14 @@ SjMemoryBuffer* sj_memory_buffer_create(void* data, s32 buffer_size) {
     s32 i;
     SjMemoryBuffer *s;
     for (i = 0; i < ARRAY_COUNT(sj_memory_buffer_pool); i++) {
-        if (((SjMemoryBuffer *)&sj_memory_buffer_pool)[i].in_use == 0) {
+        if (sj_memory_buffer_pool[i].in_use == 0) {
             break;
         }
     }
     if (i == ARRAY_COUNT(sj_memory_buffer_pool)) {
         return NULL;
     }
-    s = &((SjMemoryBuffer *)&sj_memory_buffer_pool)[i];
+    s = &sj_memory_buffer_pool[i];
     s->in_use = 1;
     s->interface = &sj_memory_buffer_interface;
     s->buffer = (u8*)data;
@@ -204,7 +213,7 @@ void sj_memory_buffer_error_halt(void*, s32) {
 SjMemoryBuffer sj_memory_buffer_pool[32];
 s32 sj_memory_buffer_init_count;
 __declspec(section ".rodata") extern const u8 sj_memory_buffer_uuid[16] = {0xDD, 0x9E, 0xEE, 0x41, 0x16, 0x79, 0x11, 0xD2, 0x93, 0x6C, 0x00, 0x60, 0x08, 0x94, 0x48, 0xBC};
-SjMemoryBufferInterface sj_memory_buffer_interface = {
+SjInterface sj_memory_buffer_interface = {
     0,
     0,
     0,

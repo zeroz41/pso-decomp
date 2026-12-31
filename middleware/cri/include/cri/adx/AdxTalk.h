@@ -24,7 +24,6 @@ void adxt_stop_decoding(AdxtPlayer *player);
 void adx_destroy_stream_player(AdxtPlayer *player);
 AdxtPlayer *adx_create_stream_player(s32 n, void *work, s32 size);
 s32 adx_get_data_start_offset(u16 *hdr, s32 size, s32 *out_offset);
-void adxt_run_server(void);
 }
 // --- end of C functions
 

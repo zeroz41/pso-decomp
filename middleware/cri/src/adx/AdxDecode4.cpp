@@ -1,6 +1,7 @@
 // CRI adx_dcd5.c: the 4-bit ADX block decoders (mono, stereo, stereo as mono).
 #include "types.h"
 #include <cri/adx/AdxDecode4.h>
+#include "ByteOrder.h"
 #include "IntLimits.h"
 
 // Sign-extend the low four bits in the same way as the high nibble.
@@ -52,14 +53,14 @@ s32 decode_adx_stereo_downmix(s8 *src, s32 nblk, s16 *outl, s16 *dlyl, s16 *outr
     n = nblk / 2;
     for (i = 0; i < n; i++) {
         frame = (AdxFrame *)src;
-        if (frame->scale & 0x8000) {
+        if (pso_read_be16(&frame->scale) & 0x8000) {
             return i * 2;
         }
-        scalel = (frame->scale & 0x1FFF) + 1;
-        if (frame[1].scale & 0x8000) {
+        scalel = (pso_read_be16(&frame->scale) & 0x1FFF) + 1;
+        if (pso_read_be16(&frame[1].scale) & 0x8000) {
             return i * 2;
         }
-        scaler = (frame[1].scale & 0x1FFF) + 1;
+        scaler = (pso_read_be16(&frame[1].scale) & 0x1FFF) + 1;
         src += 2;
         for (j = 0; j < 16; j++) {
             bl = src[0];
@@ -123,14 +124,14 @@ s32 decode_adx_stereo(s8 *src, s32 nblk, s16 *outl, s16 *dlyl, s16 *outr, s16 *d
     n = nblk / 2;
     for (i = 0; i < n; i++) {
         frame = (AdxFrame *)src;
-        if (frame->scale & 0x8000) {
+        if (pso_read_be16(&frame->scale) & 0x8000) {
             return i * 2;
         }
-        scalel = (frame->scale & 0x1FFF) + 1;
-        if (frame[1].scale & 0x8000) {
+        scalel = (pso_read_be16(&frame->scale) & 0x1FFF) + 1;
+        if (pso_read_be16(&frame[1].scale) & 0x8000) {
             return i * 2;
         }
-        scaler = (frame[1].scale & 0x1FFF) + 1;
+        scaler = (pso_read_be16(&frame[1].scale) & 0x1FFF) + 1;
         src += 2;
         for (j = 0; j < 16; j++) {
             bl = src[0];
@@ -184,10 +185,10 @@ s32 decode_adx_mono_blocks(s8 *src, s32 nblk, s16 *out, s16 *dly, s16 k0, s16 k1
     d2 = dly[1];
     for (i = 0; i < nblk; i++) {
         frame = (AdxFrame *)src;
-        if (frame->scale & 0x8000) {
+        if (pso_read_be16(&frame->scale) & 0x8000) {
             return i;
         }
-        scale = (frame->scale & 0x1FFF) + 1;
+        scale = (pso_read_be16(&frame->scale) & 0x1FFF) + 1;
         src += 2;
         for (j = 0; j < 16; j++) {
             b = *src;

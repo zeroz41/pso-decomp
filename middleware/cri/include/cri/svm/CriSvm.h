@@ -34,7 +34,7 @@ void svm_set_message_callback(AdxMessageCallback callback, s32 context);
 void SVM_SetCbSvrId(s32 group, s32 slot, AdxWorkerCallback callback, s32 context);
 void SVM_DelCbSvr(s32 group, s32 id);
 s32 SVM_SetCbSvr(s32 group, AdxWorkerCallback callback, s32 context);
-void svm_report_message(char *src);
+void svm_report_message(const char *src);
 }
 
 #endif

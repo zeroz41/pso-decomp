@@ -27,11 +27,6 @@ s32 cvFsMakeDir(char *path);
 s32 cvFsRemoveDir(char *path);
 s32 cvFsSetCurVolume(char *dev, void *img);
 void cvFsSetDefVol(char *dev, char *vol);
-void cvfs_add_device_prefix(char *dev, char *file);
-void *cvfs_alloc_handle(void);
-void cvfs_error(const char *msg);
-char *cvfs_get_default_device(char *dev);
-void cvfs_split_path(char *dev, char *file, char *path);
 }
 
 void cvFsSetDefDev(char *src);

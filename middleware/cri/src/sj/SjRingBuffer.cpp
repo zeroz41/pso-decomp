@@ -10,7 +10,8 @@ s32 sj_ring_buffer_get_buffer_size(SjRingBuffer* buffer) { return buffer->buffer
 u8* sj_ring_buffer_get_buffer(SjRingBuffer* buffer) { return buffer->buffer; }
 #define SJ_MIN(a, b) ((a) < (b) ? (a) : (b))
 
-bool sj_ring_buffer_is_chunk_available(SjRingBuffer *buffer, s32 side, s32 requested_size, s32 *available_size) {
+bool sj_ring_buffer_is_chunk_available(SjObject *sj, s32 side, s32 requested_size, s32 *available_size) {
+    SjRingBuffer *buffer = static_cast<SjRingBuffer *>(sj);
     s32 t;
     middleware_interrupt_lock_enter();
     if (side == 0) {
@@ -30,7 +31,8 @@ bool sj_ring_buffer_is_chunk_available(SjRingBuffer *buffer, s32 side, s32 reque
     return !(requested_size - side);
 }
 
-void sj_ring_buffer_unget_chunk(SjRingBuffer *sj_ring_buffer, s32 side, SjChunk *sj_chunk) {
+void sj_ring_buffer_unget_chunk(SjObject *sj, s32 side, SjChunk *sj_chunk) {
+    SjRingBuffer *sj_ring_buffer = static_cast<SjRingBuffer *>(sj);
     SjErrorCallback err_cb_w;
     SjErrorCallback err_cb_r;
     SjErrorCallback err_cb_bad;
@@ -77,7 +79,8 @@ void sj_ring_buffer_unget_chunk(SjRingBuffer *sj_ring_buffer, s32 side, SjChunk 
         middleware_interrupt_lock_leave();
     }
 
-void sj_ring_buffer_put_chunk(SjRingBuffer *buffer, s32 side, SjChunk *chunk) {
+void sj_ring_buffer_put_chunk(SjObject *sj, s32 side, SjChunk *chunk) {
+    SjRingBuffer *buffer = static_cast<SjRingBuffer *>(sj);
     s32 d;
     s32 n;
     s32 e;
@@ -109,7 +112,8 @@ void sj_ring_buffer_put_chunk(SjRingBuffer *buffer, s32 side, SjChunk *chunk) {
     middleware_interrupt_lock_leave();
 }
 
-void sj_ring_buffer_get_chunk(SjRingBuffer *buffer, s32 side, s32 requested_size, SjChunk *chunk) {
+void sj_ring_buffer_get_chunk(SjObject *sj, s32 side, s32 requested_size, SjChunk *chunk) {
+    SjRingBuffer *buffer = static_cast<SjRingBuffer *>(sj);
     middleware_interrupt_lock_enter();
     if (side == 0) {
         chunk->size = SJ_MIN(buffer->writable_bytes, buffer->extra_buffer_size + (buffer->buffer_size - buffer->write_position));
@@ -133,7 +137,8 @@ void sj_ring_buffer_get_chunk(SjRingBuffer *buffer, s32 side, s32 requested_size
     middleware_interrupt_lock_leave();
 }
 
-s32 sj_ring_buffer_get_available(SjRingBuffer *sj_ring_buffer, s32 side) {
+s32 sj_ring_buffer_get_available(SjObject *sj, s32 side) {
+    SjRingBuffer *sj_ring_buffer = static_cast<SjRingBuffer *>(sj);
     SjErrorCallback error_callback;
 
     if (side == 1) {
@@ -149,23 +154,27 @@ s32 sj_ring_buffer_get_available(SjRingBuffer *sj_ring_buffer, s32 side) {
     return 0;
 }
 
-void sj_ring_buffer_reset(SjRingBuffer *sj_ring_buffer) {
+void sj_ring_buffer_reset(SjObject *sj) {
+    SjRingBuffer *sj_ring_buffer = static_cast<SjRingBuffer *>(sj);
     sj_ring_buffer->readable_bytes = 0;
     sj_ring_buffer->writable_bytes = (s32) sj_ring_buffer->buffer_size;
     sj_ring_buffer->write_position = 0;
     sj_ring_buffer->read_position = 0;
 }
 
-void sj_ring_buffer_set_error_callback(SjRingBuffer *sj_ring_buffer, SjErrorCallback callback, void* context) {
+void sj_ring_buffer_set_error_callback(SjObject *sj, SjErrorCallback callback, void* context) {
+    SjRingBuffer *sj_ring_buffer = static_cast<SjRingBuffer *>(sj);
     sj_ring_buffer->error_callback = callback;
     sj_ring_buffer->error_context = context;
 }
 
-const u8* sj_ring_buffer_get_uuid(SjRingBuffer *sj_ring_buffer) {
+const u8* sj_ring_buffer_get_uuid(SjObject *sj) {
+    SjRingBuffer *sj_ring_buffer = static_cast<SjRingBuffer *>(sj);
     return sj_ring_buffer->type_uuid;
 }
 
-void sj_ring_buffer_destroy(SjRingBuffer *sj_ring_buffer) {
+void sj_ring_buffer_destroy(SjObject *sj) {
+    SjRingBuffer *sj_ring_buffer = static_cast<SjRingBuffer *>(sj);
     middleware_interrupt_lock_enter();
     if (sj_ring_buffer != NULL) {
         memset(sj_ring_buffer, 0, sizeof(*sj_ring_buffer));
@@ -177,7 +186,7 @@ void sj_ring_buffer_destroy(SjRingBuffer *sj_ring_buffer) {
 extern SjRingBuffer sj_ring_buffer_pool[256];
 extern s32 sj_ring_buffer_init_count;
 
-extern SjRingBufferInterface sj_ring_buffer_interface;
+extern SjInterface sj_ring_buffer_interface;
 __declspec(section ".rodata") extern const u8 sj_ring_buffer_uuid[16];
 __declspec(section ".sdata2") extern const char *const volatile sj_version_pointer;
 SjRingBuffer *sj_ring_buffer_create(void* buffer, s32 buffer_size, s32 extra_buffer_size) {
@@ -236,7 +245,7 @@ s32 sj_ring_buffer_init_count;
 extern const char sj_version_string[] = "\nSJ/GC Ver.6.07 Build:Jun 13 2002 19:00:23\n";
 __declspec(section ".rodata") extern const u8 sj_ring_buffer_uuid[16] = {0x3B,0x9A,0x9E,0x81,0x0D,0xBB,0x11,0xD2,0xA6,0xBF,0x44,0x45,0x53,0x54,0x00,0x00};
 __declspec(section ".sdata2") extern const char* const volatile sj_version_pointer = sj_version_string;
-SjRingBufferInterface sj_ring_buffer_interface = {
+SjInterface sj_ring_buffer_interface = {
     0,0,0,
     sj_ring_buffer_destroy,
     sj_ring_buffer_get_uuid,
