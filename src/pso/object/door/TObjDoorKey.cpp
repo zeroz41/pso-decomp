@@ -96,7 +96,7 @@ TObjDoorKey::TObjDoorKey(TObject *parent, ObjectSetData *set_entry) : TOKey(pare
     activated = 0;
     spin_angle = 0;
     pad_EC = 0x14;
-    pad_F4 = 0;
+    switch_on_counter = 0;
     particle = NULL;
     this->m_id = door_key_id_counter++;
     if (this->set_params[2] < 0) {
@@ -136,7 +136,7 @@ void TObjDoorKey::update_switch_off() {
 }
 
 void TObjDoorKey::update_switch_on() {
-    pad_F4 += 0x14;
+    switch_on_counter += 0x14;
     spin_angle = (spin_angle + 0x200);
 }
 
