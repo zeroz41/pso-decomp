@@ -152,11 +152,11 @@ s16 icmp_input(NetPacket *pkt, u32 src, u32 dst);
 s16 icmp_send_error(Icmp4Header *icmp, IPv4Header *ip, s16 len, s16 iface);
 u16 ones_complement_sum(void *data, s16 n);
 /* ICMPv6 (NetIcmp6.c). */
-s16 NetIPv6HandleIcmpMessage(struct NetPacket *pkt, u8 *src, u8 *dst, u8 hop_limit, s16 iface);
-s16 icmp6_send_error(NetIcmpv6Header *msg, u8 *src, s16 c, s16 flag);
+s16 NetIPv6HandleIcmpMessage(struct NetPacket *pkt, IPv6Address *src, IPv6Address *dst, u8 hop_limit, s16 iface);
+s16 icmp6_send_error(NetIcmpv6Header *msg, Ipv6Header *ip, s16 len, s16 iface);
 /* IPv6 input (NetIpv6.c). */
-s16 ipv6_process_options(u8 *p, s16 n, u8 *self, s16 c, s16 d);
-s16 ipv6_forward(u8 *self, u8 *p, s16 lim, s16 ctx);
+s16 ipv6_process_options(u8 *p, s16 n, Ipv6Header *self, s16 c, s16 d);
+s16 ipv6_forward(Ipv6Header *self, Ipv6Header *p, s16 lim, s16 ctx);
 
 s16 icmp_send(u8 type, u8 code, u32 src, u32 dst, NetPacket *pkt);
 NetPacket *fragment_input(u8 *self, u16 hdr_len, s16 frag_len, u8 ttl, u32 ident, NetworkAddress *src, u16 frag_off, u8 more, s16 iface);

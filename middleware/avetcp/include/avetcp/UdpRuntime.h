@@ -12,6 +12,7 @@ typedef struct NetworkAddress {
     union {
         u8 address[16];
         u32 ipv4; /* in network order */
+        IPv6Address ipv6;
     };
 } NetworkAddress;
 

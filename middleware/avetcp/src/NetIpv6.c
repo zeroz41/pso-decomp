@@ -34,7 +34,7 @@ s32 NetIPv6Shutdown(void) {
     return 0;
 }
 
-s16 ipv6_input(u8 *ip, int len, s16 id, s16 handle);
+s16 ipv6_input(Ipv6Header *ip, int len, s16 id, s16 handle);
 s16 NetIPv6Init(void) {
     s16 i;
     Ipv6RawSocket *e;
@@ -55,7 +55,7 @@ s16 NetIPv6Init(void) {
     return 0;
 }
 
-static inline s16 process_options_header(u8 *ext, s16 rem, u8 *ip, s16 len, s16 iface) {
+static inline s16 process_options_header(u8 *ext, s16 rem, Ipv6Header *ip, s16 len, s16 iface) {
     s32 options_len;
     u8 *options = ext + 2;
     options_len = ((ext[1] + 1) << 3) - 2;
@@ -68,7 +68,7 @@ static inline s16 process_options_header(u8 *ext, s16 rem, u8 *ip, s16 len, s16 
     return 0;
 }
 
-static inline NetPacket *input_fragment_header(u8 *ip, Ipv6FragmentHeader *frag, s32 remaining, s16 total_len, s16 iface, NetworkAddress *src, NetIcmpv6Header *error) {
+static inline NetPacket *input_fragment_header(Ipv6Header *ip, Ipv6FragmentHeader *frag, s32 remaining, s16 total_len, s16 iface, NetworkAddress *src, NetIcmpv6Header *error) {
     u32 offset_flags;
     u32 more;
     u32 offset;
@@ -84,7 +84,7 @@ static inline NetPacket *input_fragment_header(u8 *ip, Ipv6FragmentHeader *frag,
         }
         return 0;
     }
-    return fragment_input(ip, total_len - (remaining - sizeof(Ipv6FragmentHeader)), remaining - sizeof(Ipv6FragmentHeader), IPV6_REASSEMBLY_TIMEOUT, frag->ident, src, offset, more, iface);
+    return fragment_input((u8 *)ip, total_len - (remaining - sizeof(Ipv6FragmentHeader)), remaining - sizeof(Ipv6FragmentHeader), IPV6_REASSEMBLY_TIMEOUT, frag->ident, src, offset, more, iface);
 }
 static inline s32 min_s32(s32 a, s32 b) {
     if (a < b) {
@@ -93,7 +93,7 @@ static inline s32 min_s32(s32 a, s32 b) {
     return b;
 }
 
-static inline NetPacket *make_input_packet(u8 *ip, s16 total_len, u8 *payload, s32 payload_len) {
+static inline NetPacket *make_input_packet(Ipv6Header *ip, s16 total_len, u8 *payload, s32 payload_len) {
     NetPacket *pkt = alloc_free_entry();
     if (pkt == 0) {
         return 0;
@@ -113,7 +113,7 @@ static inline NetPacket *make_input_packet(u8 *ip, s16 total_len, u8 *payload, s
 #pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
-s16 ipv6_input(u8 *ip, int len, s16 id, s16 handle) {
+s16 ipv6_input(Ipv6Header *ip, int len, s16 id, s16 handle) {
     NetworkAddress src_addr;
     NetworkAddress dst_addr;
     NetIcmpv6Header error;
@@ -126,18 +126,17 @@ s16 ipv6_input(u8 *ip, int len, s16 id, s16 handle) {
     s32 remaining;
     u8 *ext;
     u8 *next_header_field;
-    u8 *src;
+    IPv6Address *src;
     Ipv6ProtocolState *state;
-    u8 *hdr;
+    Ipv6Header *hdr;
     s16 result;
     u8 *dst_cmp;
     s16 status;
-    u8 *dst;
+    IPv6Address *dst;
     s16 delivered;
     NetPacket *pkt;
     s16 reassembled;
     Ipv6RawSocket *sock;
-    Ipv6Header *header = (Ipv6Header *)ip;
 
     if (((s16) len) < (s32) sizeof(Ipv6Header)) {
         goto ret;
@@ -146,13 +145,13 @@ s16 ipv6_input(u8 *ip, int len, s16 id, s16 handle) {
     if (get_valid_entry(iface) == NULL) {
         goto ret;
     }
-    if ((ip[0] & 0xF0) != 0x60) {
+    if ((ip->version & 0xF0) != 0x60) {
         return -1;
     }
-    total_len = min_s32(header->payload_length + sizeof(Ipv6Header), (s16) len);
+    total_len = min_s32(ip->payload_length + sizeof(Ipv6Header), (s16) len);
     if (!NetIPv6IsLoopbackInterface(iface)) {
-        if (ipv6_iface_for_address(header->dst.bytes) < 0) {
-            if (!NetIPv6IsMulticast(header->dst.bytes)) {
+        if (ipv6_iface_for_address(ip->dst.bytes) < 0) {
+            if (!NetIPv6IsMulticast(ip->dst.bytes)) {
                 if (ipv6_forward(ip, ip, total_len, iface) == 0) {
                     return 0;
                 }
@@ -161,18 +160,18 @@ s16 ipv6_input(u8 *ip, int len, s16 id, s16 handle) {
         }
     }
     src_addr.family = 6;
-    src = src_addr.address;
-    NetMemcpy(src, header->src.bytes, 16);
+    src = &src_addr.ipv6;
+    NetMemcpy(src, ip->src.bytes, 16);
     dst_addr.family = 6;
-    dst = dst_addr.address;
-    NetMemcpy(dst, header->dst.bytes, 16);
-    next_header = header->next_header;
+    dst = &dst_addr.ipv6;
+    NetMemcpy(dst, ip->dst.bytes, 16);
+    next_header = ip->next_header;
     remaining = total_len - sizeof(Ipv6Header);
     hdr = ip;
-    ext = hdr + sizeof(Ipv6Header);
-    next_header_field = &header->next_header;
+    ext = (u8 *)(hdr + 1);
+    next_header_field = &ip->next_header;
     reassembled = 0;
-    dst_cmp = dst;
+    dst_cmp = dst->bytes;
     delivered = 0;
     for (;;) {
         if (next_header == IPV6_NH_NONE) {
@@ -181,7 +180,7 @@ s16 ipv6_input(u8 *ip, int len, s16 id, s16 handle) {
         if (((s16) remaining) < 8) {
             error.type = ICMP6_PARAM_PROB;
             error.code = ICMP6_PARAMPROB_NEXTHEADER;
-            error.reserved = next_header_field - hdr;
+            error.reserved = next_header_field - (u8 *)hdr;
             icmp6_send_error(&error, hdr, total_len, id);
             goto ret;
         }
@@ -190,7 +189,7 @@ s16 ipv6_input(u8 *ip, int len, s16 id, s16 handle) {
             if (total_len != (((s16) remaining) + (s32) sizeof(Ipv6Header))) {
                 options_error.type = ICMP6_PARAM_PROB;
                 options_error.code = ICMP6_PARAMPROB_NEXTHEADER;
-                options_error.reserved = next_header_field - hdr;
+                options_error.reserved = next_header_field - (u8 *)hdr;
                 icmp6_send_error(&options_error, hdr, total_len, id);
                 status = -1;
             } else {
@@ -249,7 +248,7 @@ payload:
 
     switch (next_header) {
     case IPV6_NH_ICMPV6:
-        result = NetIPv6HandleIcmpMessage(pkt, src, dst, ((Ipv6Header *) hdr)->hop_limit, iface);
+        result = NetIPv6HandleIcmpMessage(pkt, src, dst, hdr->hop_limit, iface);
         iface = id;
         if (result < 0) {
             goto fail;
@@ -289,9 +288,9 @@ payload:
     sock = state->sockets;
     for (i = 0; i < state->nsockets; i++, sock++) {
         if (((sock->used == 1) && (sock->proto == next_header)) && (sock->owner != 0)) {
-            if (NetIPv6IsUnspecified(sock->local) || (NetIPv6CompareAddresses(sock->local, src) == 0)) {
+            if (NetIPv6IsUnspecified(sock->local) || (NetIPv6CompareAddresses(sock->local, src->bytes) == 0)) {
                 if (NetIPv6IsUnspecified(sock->remote) || (NetIPv6CompareAddresses(sock->remote, dst_cmp) == 0)) {
-                    raw_socket_deliver(pkt, src, dst, sock->owner, i);
+                    raw_socket_deliver(pkt, src->bytes, dst->bytes, sock->owner, i);
                     delivered = 1;
                 }
             }
@@ -309,7 +308,7 @@ payload:
     if (reassembled != 1) {
         error.type = ICMP6_PARAM_PROB;
         error.code = ICMP6_PARAMPROB_NEXTHEADER;
-        error.reserved = next_header_field - hdr;
+        error.reserved = next_header_field - (u8 *)hdr;
         icmp6_send_error(&error, hdr, total_len, iface);
     }
 fail:
@@ -322,18 +321,18 @@ ret:
 }
 #pragma pop
 
-static inline s16 process_hop_by_hop(u8 *p, s16 lim, s16 ctx, s16 l, s16 rem, u8 *q, u8 *prev) {
+static inline s16 process_hop_by_hop(Ipv6Header *p, s16 lim, s16 ctx, s16 l, s16 rem, u8 *q, u8 *prev) {
     NetIcmpv6Header error;
     if (l != rem + 40) {
         error.type = ICMP6_PARAM_PROB;
         error.code = ICMP6_PARAMPROB_NEXTHEADER;
-        error.reserved = prev - p;
+        error.reserved = prev - (u8 *)p;
         icmp6_send_error(&error, p, lim, ctx);
         return -1;
     }
     return process_options_header(q, rem, p, lim, ctx);
 }
-extern s16 ipv6_forward(u8 *self, u8 *p, s16 lim, s16 ctx)
+extern s16 ipv6_forward(Ipv6Header *self, Ipv6Header *p, s16 lim, s16 ctx)
 {
   NetIPv6SendParameters params;
   NetIcmpv6Header error;
@@ -354,15 +353,15 @@ extern s16 ipv6_forward(u8 *self, u8 *p, s16 lim, s16 ctx)
   tot = lim - 40;
   hop_limit = &params.hop_limit;
   rem = tot;
-  q = p + 40;
-  prev = p + 6;
+  q = (u8 *)(p + 1);
+  prev = &p->next_header;
   flag = 0;
-  params.flow_label = (((Ipv6Header *) self)->version_class_flow);
-  params.traffic_class_bits = (((Ipv6Header *) self)->version_class);
-  params.next_header = self[6];
-  state = self[7];
+  params.flow_label = self->version_class_flow;
+  params.traffic_class_bits = self->version_class;
+  params.next_header = self->next_header;
+  state = self->hop_limit;
   params.hop_limit = state;
-  state = self[6];
+  state = self->next_header;
   while (rem >= 8)
   {
     switch (state)
@@ -402,7 +401,7 @@ extern s16 ipv6_forward(u8 *self, u8 *p, s16 lim, s16 ctx)
     }
     return -1;
   }
-  hit = NetIPv6LookupRoute(self + 0x18, self + 8);
+  hit = NetIPv6LookupRoute(self->dst.bytes, self->src.bytes);
   if (hit == ((void *) 0))
   {
     if ((flag == 0) || (flags == 0))
@@ -417,7 +416,7 @@ extern s16 ipv6_forward(u8 *self, u8 *p, s16 lim, s16 ctx)
   switch (hit->type)
   {
     case 1:
-      dst = self + 0x18;
+      dst = self->dst.bytes;
       break;
 
     case 2:
@@ -447,10 +446,10 @@ extern s16 ipv6_forward(u8 *self, u8 *p, s16 lim, s16 ctx)
   e->fragment_count = 0;
   e->total_bytes = tot;
   e->fragments[e->fragment_count].length = (s16) tot;
-  set_value_and_enable(&e->fragments[e->fragment_count].buffer, p + 40);
+  set_value_and_enable(&e->fragments[e->fragment_count].buffer, p + 1);
   e->fragment_count = e->fragment_count + 1;
-  NetMemcpy(&params.source, self + 8, sizeof(params.source));
-  NetMemcpy(&params.destination, self + 0x18, sizeof(params.destination));
+  NetMemcpy(&params.source, self->src.bytes, sizeof(params.source));
+  NetMemcpy(&params.destination, self->dst.bytes, sizeof(params.destination));
   if (!NetIPv6IsMulticast(dst) && NetIPv6InterfaceNeedsResolution(hit->iface))
   {
     sent = NetIPv6NeighborOutput(e, dst, &params, hit->iface);
@@ -469,7 +468,7 @@ typedef struct Ipv6Option {
     u8 length;
 } Ipv6Option;
 
-s16 ipv6_process_options(u8* p, s16 n, u8* self, s16 c, s16 d) {
+s16 ipv6_process_options(u8* p, s16 n, Ipv6Header *self, s16 c, s16 d) {
     s32 len;
 
     while (n > 0) {
@@ -491,7 +490,7 @@ s16 ipv6_process_options(u8* p, s16 n, u8* self, s16 c, s16 d) {
                 p += len;
                 break;
             case 0xC0:
-                if (NetIPv6IsMulticast(self + 0x18)) {
+                if (NetIPv6IsMulticast(self->dst.bytes)) {
                     return -1;
                 }
                 /* fallthrough */
@@ -500,7 +499,7 @@ s16 ipv6_process_options(u8* p, s16 n, u8* self, s16 c, s16 d) {
 
                 msg.type = ICMP6_PARAM_PROB;
                 msg.code = ICMP6_PARAMPROB_OPTION;
-                msg.reserved = p - self;
+                msg.reserved = p - (u8 *)self;
                 icmp6_send_error(&msg, self, c, d);
             }
             case 0x40:

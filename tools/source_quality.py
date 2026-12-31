@@ -3669,7 +3669,7 @@ KEPT_FORMS: dict[str, dict[str, dict[str, str]]] = {
             "middleware/avetcp/src/NetHandlerTable.c": "137 153 169 185 204 223 242 291 309",
             "middleware/avetcp/src/NetIpv4.c": "403 521 675",
             "middleware/avetcp/src/NetIpv4Route.c": "61 163 664",
-            "middleware/avetcp/src/NetIpv6.c": "639 720",
+            "middleware/avetcp/src/NetIpv6.c": "638 719",
             "middleware/avetcp/src/NetIpv6Route.c": "224 525 686 1144 1168 1214 1270 1336 1404 1574",
             "middleware/avetcp/src/NetTcp.c": "64 729",
             "middleware/avetcp/src/NetTcpInput.c": "1135 1168 1206 1293 1353 1372 1397 1485 1575",
