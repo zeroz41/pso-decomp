@@ -46,7 +46,8 @@ struct TOMine : public TObjAction {
     void play_trigger_effects();
     void update_state();
     s32 is_target_in_list(TObjBase *obj);
-    virtual void vfunc_79();
+    // Runs first in each frame's run_task; empty in every mine class.
+    virtual void begin_update();
     virtual void play_trigger_sound();
     virtual void play_effect_sound();
     virtual void spawn_blast_particle();

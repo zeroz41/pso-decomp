@@ -251,7 +251,7 @@ void TOMine::run_task() {
     s32 countdown;
 
     if (check_demo_mode() != 1) {
-        this->vfunc_79();
+        this->begin_update();
         update_float_height();
         switch (this->mode) {
         case MODE_ARMED:
@@ -607,7 +607,7 @@ int TOMine::calc_distance_accuracy_penalty(TObjAction *attacker, CollisionBody *
     return 0;
 }
 
-void TOMine::vfunc_79() {}
+void TOMine::begin_update() {}
 
 void TOMine::apply_knockback_from_attacker(TObjBase *, f32) {}
 
