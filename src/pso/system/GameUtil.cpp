@@ -806,7 +806,7 @@ s32 take_snapshot(void) {
         set_card_banner_and_icon(&card, 4);
         card.pad_4c = 1;
         card.pad_4e = 1;
-        card.pad_50 = 0;
+        card.pad_50 = NULL;
         card.omit_title_space = 0;
         card.data = (u8 *)snap;
         card.size = sizeof(ScreenSnapshot);
@@ -1032,7 +1032,7 @@ s32 ScreenSnapshotCard::start_snapshot_write() {
     c.pad_4c = 1;
     checksum = &screen_snapshot_image->checksum;
     c.pad_4e = 1;
-    c.pad_50 = 0;
+    c.pad_50 = NULL;
     c.omit_title_space = 0;
     *checksum = 0;
     *checksum = calc_crc32_bitwise(screen_snapshot_image, sizeof(ScreenSnapshot));

@@ -44,7 +44,7 @@ struct PvrWaveEntry {
 
 // A scene format tag and the scene_format_index it selects (scene_format_dispatch_tables).
 struct SceneNameIndex {
-    char *name;
+    const char *name;
     s32 idx;
 };
 

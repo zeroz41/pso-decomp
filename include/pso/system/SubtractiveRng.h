@@ -13,7 +13,7 @@ struct SubtractiveRng {
     s32 seed;
     // The next sample as a ratio in [0, 1).
     f32 next_ratio();
-    // Subtracts the next samples from `len` bytes of words.
+    // Replaces each of `len` bytes of big-endian words by the next sample minus it.
     void apply_rng_cipher(void *data, s32 len);
     // Moves each 256-byte block's bytes to the positions of make_shuffle's permutation.
     void permute_save_blocks(const void *source, void *destination, u32 size);
@@ -32,7 +32,7 @@ struct SubtractiveRng {
     void make_shuffle();
     // Moves each 256-byte block's bytes back through make_shuffle's inverse permutation.
     void unshuffle(const void *source, void *destination, u32 size);
-    // XORs the next samples into `len` bytes of words.
+    // XORs the next samples into `len` bytes of big-endian words.
     void xor_buffer(void *data, s32 len);
 };
 

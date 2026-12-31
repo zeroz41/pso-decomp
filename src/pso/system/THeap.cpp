@@ -91,14 +91,14 @@ void THeap::heap_free(void *ptr) {
         for (; node = prev_node->next, node < HEAP_NODE_OF(data); prev_node = node)
             ;
 
-        if (((u8 *)&HEAP_NODE_OF(data)->next + HEAP_NODE_OF(data)->remaining_size) == (u8 *)&node->next) {
+        if (((u8 *)HEAP_NODE_OF(data) + HEAP_NODE_OF(data)->remaining_size) == (u8 *)node) {
             HEAP_NODE_OF(data)->next = node->next;
             HEAP_NODE_OF(data)->remaining_size += node->remaining_size;
         } else {
             HEAP_NODE_OF(data)->next = node;
         }
 
-        if (((u8 *)&prev_node->next + prev_node->remaining_size) == (u8 *)HEAP_NODE_OF(data)) {
+        if (((u8 *)prev_node + prev_node->remaining_size) == (u8 *)HEAP_NODE_OF(data)) {
             prev_node->next = HEAP_NODE_OF(data)->next;
             prev_node->remaining_size += HEAP_NODE_OF(data)->remaining_size;
         } else {

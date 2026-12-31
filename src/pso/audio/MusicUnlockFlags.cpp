@@ -61,7 +61,7 @@ const char *option_name_table[MUSIC_TRACK_COUNT] = {
 };
 
 // Stream file of each song, same order as option_name_table.
-char *bgm_adx_filename_table[MUSIC_TRACK_COUNT] = {
+const char *bgm_adx_filename_table[MUSIC_TRACK_COUNT] = {
     "title.adx",       "opening.adx",  "advr.adx",   "CHARA.adx",        "LOBBY.ADX",     "city.adx",
     "GUILD.adx",       "MEDICAL.adx",  "SHOP.adx",   "soutoku.adx",      "forest_n.adx",  "forest_b.adx",
     "dragon.adx",      "cave_n.adx",   "cave_b.adx", "delo.adx",         "machin_n.adx",  "machin_b.adx",
@@ -98,7 +98,7 @@ const char *get_option_table_entry(s32 idx) {
     return option_name_table[idx];
 }
 
-char *get_bgm_filename(s32 index) {
+const char *get_bgm_filename(s32 index) {
     if (index < 0) {
         return NULL;
     }

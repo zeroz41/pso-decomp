@@ -33,7 +33,7 @@ s32 lbl_805D3710 = -140;
 s32 area_music_fade_frame_count = 60;
 f32 music_fade_full_scale = 200.0f;
 s16 music_playing_slot_number = -1;
-char *lobby_current_slot_entry = "";
+const char *lobby_current_slot_entry = "";
 
 extern "C" {
 u32 ar_stack_index[6] = { 0x0, 0x0, 0x0, 0x0, 0x0, 0x0 };
