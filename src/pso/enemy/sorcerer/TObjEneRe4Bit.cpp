@@ -58,7 +58,7 @@ CollisionBody re4_bit_model_node_desc = { { 0.0f, 0.0f, 0.0f },
 player_stats *re4_bit_stats_params[2];
 AttackParams *re4_bit_attack_params[2];
 ActorParamBlock *re4_bit_resistance_params[2];
-void *re4_bit_movement_params[2];
+BattleMovementParams *re4_bit_movement_params[2];
 
 void TObjEneRe4Bit::apply_defense_stat_status(DirectAttackPayload *) {}
 

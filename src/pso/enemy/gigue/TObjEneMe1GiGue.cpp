@@ -1,5 +1,4 @@
 #include "pso/enemy/EnemyPlacement.h"
-#include "pso/enemy/EnemyMovement.h"
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/enemy/EnemyTargeting.h"
 #include "pso/effect/particle/ParticleFactory.h"
@@ -1317,22 +1316,9 @@ s32 TObjEneMe1GiGue::get_barrier_duration() {
 }
 
 s32 TObjEneMe1GiGue::is_active_state() {
-    s32 r = 0;
-    s16 v = mode;
-    if (v == 9)
-        goto yes;
-    if (v == 10)
-        goto yes;
-    if (v == 11)
-        goto yes;
-    if (v == 4)
-        goto yes;
-    if (v != 5)
-        goto done;
-yes:
-    r = 1;
-done:
-    return (u8)r;
+    bool active = mode == MODE_MULTI_SHOT || mode == MODE_MISSILE || mode == MODE_TECHNIQUE || mode == MODE_HIT ||
+                  mode == MODE_BREAK_APART;
+    return active;
 }
 
 void TObjEneMe1GiGue::set_barrier_active() {

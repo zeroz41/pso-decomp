@@ -58,7 +58,6 @@ struct NJS_OBJECT;
 #include "pso/render/render_util.h"
 #include "pso/render/model_render_state.h"
 #include "pso/ui/hud/TRaderMapCore.h"
-#include "pso/enemy/EnemyMovement.h"
 #include <ginja/MatrixTransforms.h>
 #include <ginja/MatrixOps.h>
 #include <ginja/MatrixStack.h>
@@ -861,7 +860,7 @@ void TObjEneGibbles::state_chase_target() {
     case CHASE_TARGET_PHASE_APPROACH: {
         f32 speed = gibbles_battle_movement_params->walk_speed;
         this->state_timer += speed;
-        enemy_move_toward(this, movementParameters->turn_speed, target->body_center, 0, speed);
+        enemy_move_toward(speed, movementParameters->turn_speed, target->body_center, 0);
     }
         d = horizontal_distance_squared(&move_destination, &position);
         ok = select_enemy_destination(target->body_center, 1);

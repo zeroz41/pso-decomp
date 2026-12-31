@@ -3,6 +3,7 @@
 
 struct EnemyPlacement;
 #include "types.h"
+#include "pso/object/base/ActorStatusFlags.h"
 #include "pso/enemy/TObjEnemy.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/render/TCloseUpAlpha.h"
@@ -44,7 +45,7 @@ public:
     // Death: run_death_reaction enters STATE_DEAD (sink), whose update enters STATE_VANISHED
     // when it ends.
     s32 is_dying();
-    int get_state_flag();
+    int is_confused();
     int is_slide_in_done();
     s32 is_attacking();
     s32 is_dead();
@@ -163,8 +164,8 @@ inline int TObjEnePanBARA::is_slide_in_done() {
     return state == STATE_SLIDE_IN && action_timer < 0;
 }
 
-inline int TObjEnePanBARA::get_state_flag() {
-    return (this->actorFlags >> 4) & 0x1;
+inline int TObjEnePanBARA::is_confused() {
+    return (this->actorFlags & ACTOR_STATUS_CONFUSE) != 0;
 }
 
 inline s32 TObjEnePanBARA::is_dying() {

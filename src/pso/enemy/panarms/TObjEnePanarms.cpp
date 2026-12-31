@@ -698,7 +698,7 @@ void TObjEnePanarms::update_move() {
         if ((f32)this->state_timer < 49.999996f) {
             mode = 0;
         }
-        if (get_state_flag() != 0) {
+        if (is_confused() != 0) {
             turn_toward_target(0x100);
         } else {
             turn_to_nearest_player(0x100, mode);
@@ -719,7 +719,7 @@ void TObjEnePanarms::update_move() {
         pos.z = __fmadds(-r, sin_table_lookup(this->rotation.y), pos.z);
         try_warp_to_position(&pos);
     }
-    if (get_state_flag() == 0) {
+    if (is_confused() == 0) {
         if (is_far_from_players()) {
             set_state(STATE_WAIT_HIDDEN);
             return;
@@ -732,7 +732,7 @@ void TObjEnePanarms::update_move() {
     if (--this->state_timer > 0) {
         return;
     }
-    if (get_state_flag() == 0 && this->move_count >= 3 && has_ground_around(&this->position) != 0) {
+    if (is_confused() == 0 && this->move_count >= 3 && has_ground_around(&this->position) != 0) {
         this->move_count = 0;
         set_state(STATE_SPLIT);
         return;
@@ -990,7 +990,7 @@ void TObjEnePanarms::update_separated() {
             }
             if (timer < 0) {
                 if (this->halves[0]->is_slide_in_done() && this->halves[1]->is_slide_in_done()) {
-                    if ((this->halves[0]->get_state_flag() != 0) || (this->halves[1]->get_state_flag() != 0)) {
+                    if ((this->halves[0]->is_confused() != 0) || (this->halves[1]->is_confused() != 0)) {
                         this->state_timer = -1;
                         return;
                     }

@@ -1,4 +1,5 @@
 
+#include <ginja/ChunkMaterial.h>
 #include "pso/effect/TBreakUpMdl.h"
 #include "types.h"
 #include "pso/npc/NpcAnimationBinding.h"
@@ -21,7 +22,6 @@ extern const s32 sinow_zoa_movement_param_ids[2] = { 67, 68 };
 
 #include <ginja/GinjaMaterialState.h>
 #include "pso/system/memory.h"
-#include "pso/enemy/EnemyMovement.h"
 #include "pso/system/memory.h"
 #include "pso/system/EnemyBmlResource.h"
 #include "pso/system/BmlResource.h"
@@ -107,7 +107,7 @@ TObjEneMe3SinowZoaParams *sinow_zoa_movement_params[2];
 // installs it for the alternate form (named after the Stelth twin, load_shared_resources).
 NJS_TEXLIST me3_sinow_zoa_alternate_texture_list;
 Vec me3_sinow_zoa_body_node_position;
-u32 *me3_sinow_zoa_material_color_pointers[3];
+ChunkColor *me3_sinow_zoa_material_color_pointers[3];
 
 BmlResource *me3_sinow_zoa_bml_resource;
 s32 me3_sinow_zoa_render_node_index;
@@ -221,19 +221,19 @@ void TObjEneMe3SinowZoa::load_resources() {
     model = me3_sinow_zoa_bml_resource->models->model;
     chunk = find_model_node(model, 9)->chunk_model;
     if (chunk != NULL) {
-        me3_sinow_zoa_material_color_pointers[0] = reinterpret_cast<u32 *>(chunk->polygon_list + 2);
+        me3_sinow_zoa_material_color_pointers[0] = reinterpret_cast<ChunkColor *>(chunk->polygon_list + 2);
     } else {
         me3_sinow_zoa_material_color_pointers[0] = NULL;
     }
     chunk = find_model_node(model, 13)->chunk_model;
     if (chunk != NULL) {
-        me3_sinow_zoa_material_color_pointers[1] = reinterpret_cast<u32 *>(chunk->polygon_list + 2);
+        me3_sinow_zoa_material_color_pointers[1] = reinterpret_cast<ChunkColor *>(chunk->polygon_list + 2);
     } else {
         me3_sinow_zoa_material_color_pointers[1] = NULL;
     }
     chunk = find_model_node(model, 38)->chunk_model;
     if (chunk != NULL) {
-        me3_sinow_zoa_material_color_pointers[2] = reinterpret_cast<u32 *>(chunk->polygon_list + 2);
+        me3_sinow_zoa_material_color_pointers[2] = reinterpret_cast<ChunkColor *>(chunk->polygon_list + 2);
     } else {
         me3_sinow_zoa_material_color_pointers[2] = NULL;
     }
@@ -1740,7 +1740,7 @@ void TObjEneMe3SinowZoa::render() {
         set_texture_list(this->texlist);
         for (i = 0; i < 3; i++) {
             if (me3_sinow_zoa_material_color_pointers[i] != NULL) {
-                *me3_sinow_zoa_material_color_pointers[i] = this->material_color;
+                me3_sinow_zoa_material_color_pointers[i]->word = chunk_color_word(this->material_color);
             }
         }
         draw = 1;
@@ -1855,7 +1855,7 @@ void TObjEneMe3SinowZoa::render_demo() {
             s32 i;
             for (i = 0; i < 3; i++) {
                 if (me3_sinow_zoa_material_color_pointers[i] != NULL) {
-                    *me3_sinow_zoa_material_color_pointers[i] = 0xB000FFB0;
+                    me3_sinow_zoa_material_color_pointers[i]->word = chunk_color_word(0xB000FFB0);
                 }
             }
         }

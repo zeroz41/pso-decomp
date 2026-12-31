@@ -1,5 +1,5 @@
+#include <ginja/ChunkMaterial.h>
 #include "pso/system/memory.h"
-#include "pso/enemy/EnemyMovement.h"
 #include "pso/player/PlayerAttackParams.h"
 #include "pso/system/EnemyBmlResource.h"
 #include "pso/effect/particle/ParticleFactory.h"
@@ -112,7 +112,7 @@ ActorParamBlock *stelth_resistance_params[2];
 StelthBehaviorParams *stelth_movement_params[2];
 NJS_TEXLIST me3_stelth_alternate_texture_list;
 f32 me3_stelth_body_node_position[3];
-u32 *me3_stelth_material_color_pointers[3];
+ChunkColor *me3_stelth_material_color_pointers[3];
 
 EnemyMoveParams me3_stelth_shared_params = { 225.0f, 0.0f, 0x600, { 0, 0, 0, 0 } };
 CollisionBody me3_stelth_collision_body_template = {
@@ -238,19 +238,19 @@ void TObjEneMe3Stelth::load_shared_resources() {
     m = me3_stelth_bml_resource->models->model;
     q = find_model_node(m, 9)->chunk_model;
     if (q != NULL) {
-        me3_stelth_material_color_pointers[0] = (u32 *)(q->polygon_list + 2);
+        me3_stelth_material_color_pointers[0] = (ChunkColor *)(q->polygon_list + 2);
     } else {
         me3_stelth_material_color_pointers[0] = 0;
     }
     q = find_model_node(m, 13)->chunk_model;
     if (q != NULL) {
-        me3_stelth_material_color_pointers[1] = (u32 *)(q->polygon_list + 2);
+        me3_stelth_material_color_pointers[1] = (ChunkColor *)(q->polygon_list + 2);
     } else {
         me3_stelth_material_color_pointers[1] = 0;
     }
     q = find_model_node(m, 38)->chunk_model;
     if (q != NULL) {
-        me3_stelth_material_color_pointers[2] = (u32 *)(q->polygon_list + 2);
+        me3_stelth_material_color_pointers[2] = (ChunkColor *)(q->polygon_list + 2);
     } else {
         me3_stelth_material_color_pointers[2] = 0;
     }
@@ -1660,7 +1660,7 @@ void TObjEneMe3Stelth::render() {
             s32 i;
             for (i = 0; i < 3; i++) {
                 if (me3_stelth_material_color_pointers[i] != 0) {
-                    *me3_stelth_material_color_pointers[i] = material_color;
+                    me3_stelth_material_color_pointers[i]->word = chunk_color_word(material_color);
                 }
             }
             draw = 1;
@@ -1729,7 +1729,7 @@ void TObjEneMe3Stelth::render() {
             set_texture_list(texlist);
             for (i = 0; i < 3; i++) {
                 if (me3_stelth_material_color_pointers[i] != 0) {
-                    *me3_stelth_material_color_pointers[i] = material_color;
+                    me3_stelth_material_color_pointers[i]->word = chunk_color_word(material_color);
                 }
             }
             begin_fade_render();
@@ -1824,7 +1824,7 @@ void TObjEneMe3Stelth::draw_with_debug_info() {
             s32 i;
             for (i = 0; i < 3; i++) {
                 if (me3_stelth_material_color_pointers[i] != NULL) {
-                    *me3_stelth_material_color_pointers[i] = 0xB000FFB0;
+                    me3_stelth_material_color_pointers[i]->word = chunk_color_word(0xB000FFB0);
                 }
             }
         }

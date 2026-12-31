@@ -1,3 +1,4 @@
+#include <ginja/ChunkMaterial.h>
 #include "pso/system/task/TMainTask.h"
 #include "pso/object/base/ActorFlags.h"
 #include "pso/system/EnemyBmlResource.h"
@@ -73,7 +74,7 @@ Vec *gee_camera_ctrl_step_ptr;
 TBreakUpMdlInfo *gee_leader_breakup_model;
 TBreakUpMdlInfo *gee_breakup_model;
 // The colour word of model node 4's first material chunk (polygon_list + 2); apply_model_color writes core_color_packed.
-s32 *gee_node4_diffuse;
+ChunkColor *gee_node4_diffuse;
 EnemyMoveParams me1_gee_init_params = { 225.0f, 0.0f, 0x600 };
 
 CollisionBody gee_collision_body = {
@@ -159,7 +160,7 @@ void TObjEneMe1Gee::load_resources() {
     p = new TBreakUpMdlInfo(me1_gee_resource_bundle->models->model);
     gee_breakup_model = p;
     gee_node4_diffuse =
-        (s32 *)(find_model_node(me1_gee_resource_bundle->models->model, 4)->chunk_model->polygon_list + 2);
+        (ChunkColor *)(find_model_node(me1_gee_resource_bundle->models->model, 4)->chunk_model->polygon_list + 2);
     init_alt_model();
     {
         NpcAnimationBinding params = { NULL, me1_gee_motion_parameters, 0, 0, 4 };
@@ -652,7 +653,7 @@ void TObjEneMe1Gee::update_packed_color() {
 
 void TObjEneMe1Gee::apply_model_color() {
     if (gee_node4_diffuse != NULL) {
-        *gee_node4_diffuse = this->core_color_packed;
+        gee_node4_diffuse->word = chunk_color_word(this->core_color_packed);
     }
 }
 

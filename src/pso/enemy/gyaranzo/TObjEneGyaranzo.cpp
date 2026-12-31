@@ -3,7 +3,6 @@
 #include "types.h"
 #include "dolphin/mtx.h"
 #include "pso/enemy/EnemyTargeting.h"
-#include "pso/enemy/EnemyMovement.h"
 #include "pso/system/BmlAccessors.h"
 #include "pso/system/EnemyBmlResource.h"
 #include "pso/effect/particle/ParticleFactory.h"

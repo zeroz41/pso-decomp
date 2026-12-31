@@ -24,6 +24,8 @@ struct TObjEnemy : public TObjAction {
     void draw_motion_model();
     s32 calc_joint_matrices(f32);
     s32 enemy_turn_toward_dest(s32);
+    f32 enemy_move_toward(f32 speed, s32 turn_speed, Vec dest, s32 flags);
+    f32 enemy_pursue_point(f32 speed, s32 turn_speed, Vec point, f32 step);
     void send_6x0A_enemy_state(EnemyStateRecord *state_in);
     s32 bind_enemy_combat_stats(player_stats *base_stats, AttackParams *attack_stats,
                                 ActorParamBlock *resistance_stats);

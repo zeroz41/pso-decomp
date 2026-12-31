@@ -30,7 +30,7 @@
 #include "pso/enemy/BattleParamTables.h"
 
 Vec epsilon_zero_vector;
-u8 *epsilon_guard_part_color_table[9];
+ChunkMaterial *epsilon_guard_part_materials[9];
 BmlResource *epsilon_bml_resource;
 TBreakUpMdlInfo *epsilon_body_breakup_model;
 TBreakUpMdlInfo *epsilon_guard_breakup_model;
@@ -74,23 +74,28 @@ void TObjEneEpsilon::load_assets() {
     epsilon_guard_attack_params = get_battle_attack_params(36);
     epsilon_guard_resistance_params = get_battle_resistance_params(36);
     epsilon_guard_movement_params = (TObjEneEpsilonGuardParams *)get_battle_movement_params(36);
-    epsilon_guard_part_color_table[0] = (u8 *)get_bml_model(epsilon_bml_resource, 0)->child->chunk_model->polygon_list;
-    epsilon_guard_part_color_table[1] =
-        (u8 *)get_bml_model(epsilon_bml_resource, 0)
+    epsilon_guard_part_materials[0] =
+        (ChunkMaterial *)get_bml_model(epsilon_bml_resource, 0)->child->chunk_model->polygon_list;
+    epsilon_guard_part_materials[1] =
+        (ChunkMaterial *)get_bml_model(epsilon_bml_resource, 0)
             ->child->sibling->child->child->sibling->child->child->sibling->sibling->child->chunk_model->polygon_list;
-    epsilon_guard_part_color_table[2] = (u8 *)get_bml_model(epsilon_bml_resource, 0)
-                                            ->child->sibling->child->child->sibling->child->child->sibling->sibling
-                                            ->sibling->child->chunk_model->polygon_list;
-    epsilon_guard_part_color_table[3] = (u8 *)get_bml_model(epsilon_bml_resource, 0)
-                                            ->child->sibling->child->child->sibling->child->child->sibling->sibling
-                                            ->sibling->sibling->child->chunk_model->polygon_list;
-    epsilon_guard_part_color_table[4] = (u8 *)get_bml_model(epsilon_bml_resource, 0)
-                                            ->child->sibling->child->child->sibling->child->child->sibling->sibling
-                                            ->sibling->sibling->sibling->child->chunk_model->polygon_list;
-    epsilon_guard_part_color_table[5] = (u8 *)get_bml_model(epsilon_bml_resource, 1)->child->chunk_model->polygon_list;
-    epsilon_guard_part_color_table[6] = (u8 *)get_bml_model(epsilon_bml_resource, 2)->child->chunk_model->polygon_list;
-    epsilon_guard_part_color_table[8] = (u8 *)get_bml_model(epsilon_bml_resource, 3)->chunk_model->polygon_list;
-    epsilon_guard_part_color_table[7] = (u8 *)get_bml_model(epsilon_bml_resource, 4)->chunk_model->polygon_list;
+    epsilon_guard_part_materials[2] = (ChunkMaterial *)get_bml_model(epsilon_bml_resource, 0)
+                                          ->child->sibling->child->child->sibling->child->child->sibling->sibling
+                                          ->sibling->child->chunk_model->polygon_list;
+    epsilon_guard_part_materials[3] = (ChunkMaterial *)get_bml_model(epsilon_bml_resource, 0)
+                                          ->child->sibling->child->child->sibling->child->child->sibling->sibling
+                                          ->sibling->sibling->child->chunk_model->polygon_list;
+    epsilon_guard_part_materials[4] = (ChunkMaterial *)get_bml_model(epsilon_bml_resource, 0)
+                                          ->child->sibling->child->child->sibling->child->child->sibling->sibling
+                                          ->sibling->sibling->sibling->child->chunk_model->polygon_list;
+    epsilon_guard_part_materials[5] =
+        (ChunkMaterial *)get_bml_model(epsilon_bml_resource, 1)->child->chunk_model->polygon_list;
+    epsilon_guard_part_materials[6] =
+        (ChunkMaterial *)get_bml_model(epsilon_bml_resource, 2)->child->chunk_model->polygon_list;
+    epsilon_guard_part_materials[8] =
+        (ChunkMaterial *)get_bml_model(epsilon_bml_resource, 3)->chunk_model->polygon_list;
+    epsilon_guard_part_materials[7] =
+        (ChunkMaterial *)get_bml_model(epsilon_bml_resource, 4)->chunk_model->polygon_list;
     init_alt_model();
     {
         NpcAnimationBinding binding = { NULL, epsilon_action_table, 0, 0, 1 };

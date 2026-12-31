@@ -3,7 +3,6 @@
 #include "pso/map/Episode.h"
 #include "pso/render/psoLoadTexture.h"
 #include "pso/enemy/EnemyPlacement.h"
-#include "pso/enemy/EnemyMovement.h"
 #include "pso/enemy/EnemyTargeting.h"
 #include "pso/system/BmlResource.h"
 #include "pso/system/BmlResourceDescriptor.h"

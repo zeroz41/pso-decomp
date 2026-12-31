@@ -74,10 +74,6 @@
 #include "pso/object/base/ActorStatusFlags.h"
 #include "pso/system/scene/OfflineGameScene.h"
 #include "pso/system/scene/TScene.h"
-extern "C" {
-// The Moja passes its behaviour parameters too; enemy_pursue_point does not read them.
-f32 enemy_pursue_point(TObjEnemy *enemy, s32 turn_speed, Vec point, BattleMovementParams *params, f32 speed, f32 step);
-}
 
 // The Moja's models and motions, and the archive that holds them; the second
 // set is the one Ultimate loads.
@@ -782,9 +778,8 @@ void TObjEneMoja::update_approach_state() {
         t = target;
         if (t != NULL) {
             if (movementParameters->search_range * movementParameters->search_range <
-                enemy_pursue_point(this, movementParameters->turn_speed, t->body_center,
-                                   moja_battle_movement_params[variant],
-                                   moja_battle_movement_params[variant]->values.floats[2], 30.0f)) {
+                enemy_pursue_point(moja_battle_movement_params[variant]->values.floats[2],
+                                   movementParameters->turn_speed, t->body_center, 30.0f)) {
                 target = NULL;
             }
             if (horizontal_distance_squared(&move_destination, &position) <
@@ -986,7 +981,6 @@ void TObjEneMoja::update_technique_state() {
     Vec pos;
     Angle3 ang;
     s32 ang2;
-    void *obj;
     TObjPlayer *p;
     s32 a;
     u16 id = targetId;
@@ -1133,7 +1127,7 @@ void TObjEneMoja::update_technique_state() {
         }
         break;
     }
-    apply_actor_gravity((s32 *)0, 0.0f);
+    apply_actor_gravity(NULL, 0.0f);
     update_collisions();
 }
 

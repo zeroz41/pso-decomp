@@ -1,5 +1,4 @@
 #include "AngleUnits.h"
-#include "pso/enemy/EnemyMovement.h"
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/system/EnemyBmlResource.h"
 #include "pso/boss/galgryphon/TBoss5Gryphon.h"
@@ -159,7 +158,7 @@ const NpcAnimationBinding bm5_gibon_u_spawn_params = { NULL, gibon_u_action_tabl
 player_stats *gibon_stats_params[2];
 AttackParams *gibon_attack_params[2];
 ActorParamBlock *gibon_resistance_params[2];
-u8 *gibon_battle_movement_params[2];
+BattleMovementParams *gibon_battle_movement_params[2];
 f32 bm5_gibon_u_zero_vector[3]; // zeroed by the resource loader, never read
 
 TObjEneBm5GibonUList bm5_gibon_u_pack_member_list;
@@ -253,7 +252,7 @@ void TObjEneBm5GibonU::load_resources() {
         gibon_stats_params[i] = get_battle_stats_params(gibon_stats_param_ids[i]);
         gibon_attack_params[i] = get_battle_attack_params(gibon_attack_param_ids[i]);
         gibon_resistance_params[i] = get_battle_resistance_params(gibon_resistance_param_ids[i]);
-        gibon_battle_movement_params[i] = (u8 *)get_battle_movement_params(gibon_movement_param_ids[i]);
+        gibon_battle_movement_params[i] = get_battle_movement_params(gibon_movement_param_ids[i]);
     }
     NpcAnimationBinding sp = bm5_gibon_u_spawn_params;
     m = bm5_gibon_u_model_archive;
@@ -865,7 +864,7 @@ void TObjEneBm5GibonU::spot_appearing_state(s32 msg) {
 }
 
 void TObjEneBm5GibonU::sleeping_state(s32 msg) {
-    u8 *entity;
+    TObjEneBm5GibonU *entity;
     switch (msg) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 4;
@@ -883,9 +882,9 @@ void TObjEneBm5GibonU::sleeping_state(s32 msg) {
         if (this->current_target != NULL) {
             this->enemy_copy_target_destination();
             this->set_anim_by_state();
-            entity = (u8 *)find_entity_by_id(this->leader_id);
+            entity = (TObjEneBm5GibonU *)find_entity_by_id(this->leader_id);
             if (entity != 0) {
-                ((TObjEneBm5GibonU *)entity)->set_flag();
+                entity->set_flag();
             }
         }
         return;
@@ -2040,7 +2039,6 @@ void TObjEneBm5GibonU::state_cast_technique(s32 msg) {
                             targets.records[0].flag = 0;
                             TTecGiZonde::create(this, &p, &targets, get_clamped_level());
                         } else {
-                            void *e;
                             spawn_particle_effect(&p, 185);
                             spawn_particle_effect(&p, 186);
                             v.x = 0.0f;

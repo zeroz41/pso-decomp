@@ -144,7 +144,6 @@ void TObjEneDf2Bringer::load_resources() {
     s32 ids[4];
     Vec a;
     Vec d;
-    void *o;
     Vec *p3;
     s32 n;
     Vec *seg;

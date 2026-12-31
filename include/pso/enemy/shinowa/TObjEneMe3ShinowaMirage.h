@@ -1,6 +1,7 @@
 #ifndef PSO_ENEMY_SHINOWA_TOBJENEME3SHINOWAMIRAGE_H
 #define PSO_ENEMY_SHINOWA_TOBJENEME3SHINOWAMIRAGE_H
 
+#include <ginja/ChunkMaterial.h>
 #include "types.h"
 
 struct NJS_OBJECT;
@@ -59,7 +60,7 @@ struct TObjEneMe3ShinowaMirage : public TObjEneMe3Shinowa {
     // Copy of the model's texture list (the mirage swaps the first three texture addresses).
     static NJS_TEXLIST alternate_texture_list;
     static Vec body_node_position;
-    static s32 *material_color_pointers[3];
+    static ChunkColor *material_color_pointers[3];
     static EnemyMoveParams init_params;
 };
 

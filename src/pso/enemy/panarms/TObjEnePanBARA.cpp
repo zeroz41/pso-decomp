@@ -540,7 +540,7 @@ s32 TObjEnePanBARA::find_target_in_front() {
     Vec direction;
     s32 ret;
 
-    if (get_state_flag() != 0) {
+    if (is_confused() != 0) {
         ret = !partner->is_chasing_or_attacking() &&
               (target_id = find_nearest_enemy_with_flag_alt_target(&direction, panbara_target_range[half_index])) !=
                   NO_ENTITY_ID &&

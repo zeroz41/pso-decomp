@@ -251,7 +251,7 @@ public:
     void set_model_id(s16 v);
     s16 get_special_kind();
     s16 get_special_power();
-    void apply_actor_gravity(s32 *ground_position, f32 hover_height);
+    void apply_actor_gravity(Vec *ground_position, f32 hover_height);
     s32 calc_freeze_chance(TObjBase *attacker, TObjBase *target, f32 base_chance);
     s32 calc_shock_chance(TObjBase *attacker, TObjBase *target, f32 power);
     void record_local_damage_if_enabled(TObjBase *attacker, s32 damage);

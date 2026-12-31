@@ -1,6 +1,5 @@
 #include "pso/enemy/EnemyPlacement.h"
 #include "pso/system/SoundEffect.h"
-#include "pso/enemy/EnemyMovement.h"
 #include "pso/effect/particle/ParticleFactory.h"
 #include "types.h"
 #include "pso/npc/TObjNpcEnemy.h"

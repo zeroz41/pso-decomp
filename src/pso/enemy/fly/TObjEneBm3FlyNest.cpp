@@ -91,13 +91,13 @@ const char *bm3_fly_nest_class_name = "TObjEneBm3FlyNest";
 const char *TObjEneBm3FlyNest_CarryFly::name = "TObjEneBm3FlyNest_CarryFly";
 extern "C" {
 Vec bm3_fly_nest_attachment_sample_origin;
-f32 fly_nest_vertex_table[6];
-s32 fly_nest_vertex_indices[2];
-Bm3FlyNestVertexList fly_nest_vertex_list;
+NJS_POINT3 fly_nest_line_points[2];
+u32 fly_nest_line_colors[2];
+NJS_POINT3COL fly_nest_line;
 player_stats *bm3_fly_nest_stats_params;
 AttackParams *bm3_fly_nest_attack_params;
 ActorParamBlock *bm3_fly_nest_resistance_params;
-void *bm3_fly_nest_battle_movement_params;
+BattleMovementParams *bm3_fly_nest_battle_movement_params;
 BmlResource *bm3_fly_nest_bml;
 s32 bm3_fly_nest_node_index;
 Vec *TObjEneBm3FlyNest_attachment_point_ptr;
@@ -105,16 +105,16 @@ Vec *bm3_fly_nest_sample_cursor;
 s32 bm3_fly_nest_attachment_index;
 }
 
-void TObjEneBm3FlyNest::init_vertex_table() {
-    f32 *v = fly_nest_vertex_table;
-    v[3] = v[2] = v[1] = v[0] = 0.0f;
-    v[5] = v[4] = 6.0f;
-    fly_nest_vertex_indices[0] = -1;
-    fly_nest_vertex_indices[1] = -1;
-    fly_nest_vertex_list.vertices = fly_nest_vertex_table;
-    fly_nest_vertex_list.indices = fly_nest_vertex_indices;
-    fly_nest_vertex_list.pad_08 = 0;
-    fly_nest_vertex_list.count = 2;
+void TObjEneBm3FlyNest::init_line() {
+    NJS_POINT3 *p = fly_nest_line_points;
+    p[1].x = p[0].z = p[0].y = p[0].x = 0.0f;
+    p[1].z = p[1].y = 6.0f;
+    fly_nest_line_colors[0] = 0xFFFFFFFF;
+    fly_nest_line_colors[1] = 0xFFFFFFFF;
+    fly_nest_line.p = fly_nest_line_points;
+    fly_nest_line.col = fly_nest_line_colors;
+    fly_nest_line.tex = NULL;
+    fly_nest_line.num = ARRAY_COUNT(fly_nest_line_points);
 }
 
 TObjEneBm3FlyNest_CarryFly::TObjEneBm3FlyNest_CarryFly(TObject *parent, Vec *origin, Vec *target, Vec *unused,
@@ -179,7 +179,7 @@ void TObjEneBm3FlyNest_CarryFly::run_task() {
             arc = -120.0f / (distance * distance);
             height = 30.0f;
         }
-        play_persistent_sound(((TObjEneBm3FlyNest *)m_up)->copy_target_state(0x4003A828), this, origin, 0, 0);
+        play_persistent_sound(((TObjEneBm3FlyNest *)m_up)->remap_sound(0x4003A828), this, origin, 0, 0);
         play_effect_if_v2(-0x400);
         break;
     case STATE_RISE:
@@ -188,7 +188,7 @@ void TObjEneBm3FlyNest_CarryFly::run_task() {
             state = STATE_FLY_OFF;
             velocity.y = 0.5f * distance;
         }
-        play_persistent_sound(((TObjEneBm3FlyNest *)m_up)->copy_target_state(0x4003A828), this, origin, 0, 0);
+        play_persistent_sound(((TObjEneBm3FlyNest *)m_up)->remap_sound(0x4003A828), this, origin, 0, 0);
         play_effect_if_v2(-0x400);
         break;
     case STATE_FLY_OFF:
@@ -197,7 +197,7 @@ void TObjEneBm3FlyNest_CarryFly::run_task() {
         v = FUSED_SUB_MUL(v, 0.05f, spd);
         if (v < 0.5f * -spd) {
             spawn_particle_effect(target, 200);
-            play_sound_effect(((TObjEneBm3FlyNest *)m_up)->copy_target_state(0x4003AB27), target, 0, 0);
+            play_sound_effect(((TObjEneBm3FlyNest *)m_up)->remap_sound(0x4003AB27), target, 0, 0);
             play_effect_if_v2(-0x400);
             queue_destruction();
             break;
@@ -207,7 +207,7 @@ void TObjEneBm3FlyNest_CarryFly::run_task() {
         FUSED_ADD_TO(v, 0.5f, distance);
         offset.x = velocity.x * v;
         offset.z = velocity.z * v;
-        play_persistent_sound(((TObjEneBm3FlyNest *)m_up)->copy_target_state(0x4003A828), this, target, 0, 0);
+        play_persistent_sound(((TObjEneBm3FlyNest *)m_up)->remap_sound(0x4003A828), this, target, 0, 0);
         play_effect_if_v2(-0x400);
         break;
     }
@@ -250,7 +250,7 @@ void TObjEneBm3FlyNest::load_resources() {
     bm3_fly_nest_resistance_params = get_battle_resistance_params(1);
     bm3_fly_nest_battle_movement_params = get_battle_movement_params(1);
     TObjEneBm3Fly::load_resources();
-    init_vertex_table();
+    init_line();
     {
         NpcAnimationBinding anim = { NULL, bm3_flynest_hit_action_table, 0, 8, 10 };
         anim.motions = bm3_fly_nest_bml->motions;
@@ -958,7 +958,7 @@ Vec *TObjEneBm3FlyNest::get_spawn_point() {
     return &attachment_points[1];
 }
 
-s32 TObjEneBm3FlyNest::copy_target_state(s32 sound_id) {
+s32 TObjEneBm3FlyNest::remap_sound(s32 sound_id) {
     return remap_sound_for_area(sound_id);
 }
 
@@ -978,12 +978,16 @@ void TObjEneBm3FlyNest::capture_attachment(NJS_OBJECT *object) {
 
 void TObjEneBm3FlyNest::handle_attachment_sample(NJS_OBJECT *object) {
     Vec *pos;
-    if (bm3_fly_nest_node_index == bm3_fly_nest_attachment_sample_table[bm3_fly_nest_attachment_index]) {
-        pos = bm3_fly_nest_sample_cursor;
-        bm3_fly_nest_attachment_index += 1;
-        bm3_fly_nest_sample_cursor = pos + 1;
-        forward_transform_to_view(&bm3_fly_nest_attachment_sample_origin, pos);
-    }
+    // The console compares the word after the table too once all are sampled; no node index equals it there.
+#ifndef __MWERKS__
+    if (bm3_fly_nest_attachment_index < (s32)ARRAY_COUNT(bm3_fly_nest_attachment_sample_table))
+#endif
+        if (bm3_fly_nest_node_index == bm3_fly_nest_attachment_sample_table[bm3_fly_nest_attachment_index]) {
+            pos = bm3_fly_nest_sample_cursor;
+            bm3_fly_nest_attachment_index += 1;
+            bm3_fly_nest_sample_cursor = pos + 1;
+            forward_transform_to_view(&bm3_fly_nest_attachment_sample_origin, pos);
+        }
     capture_attachment(object);
 }
 

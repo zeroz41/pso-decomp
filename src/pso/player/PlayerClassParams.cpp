@@ -671,8 +671,8 @@ TPlyInventoryItem *get_class_starting_inventory(s8 cls) {
     return const_cast<TPlyInventoryItem *>(class_starting_inventory_table[cls]);
 }
 
-u8 *TObjPlayer::get_hospital_position() {
-    return (u8 *)hospital_position_table_by_episode[get_episode()] + (this->get_entity_id() * 0xC);
+const Vec *TObjPlayer::get_hospital_position() {
+    return hospital_position_table_by_episode[get_episode()] + this->get_entity_id();
 }
 
 s32 TObjPlayer::get_hospital_yaw() {

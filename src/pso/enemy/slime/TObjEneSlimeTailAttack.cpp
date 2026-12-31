@@ -180,6 +180,7 @@ const char *slime_tail_attack_name = slime_tail_attack_class_name_string;
 #include "pso/render/BlobShadow.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/enemy/BattleParameters.h"
 #include "fused.h"
 
 void push_material_color_override(f32 alpha, f32 r, f32 g, f32 b) {
@@ -267,16 +268,15 @@ void TObjEneSlime::run_task() {
 }
 
 void TObjEneSlime::render() {
-    s32 type_offset;
+    s32 type;
     s32 model_index;
     s32 deferred = this->defer_render();
     if (check_demo_mode()) {
-        type_offset = (this->state36C * 4) & 4;
-        debug_printf_at(0x130020, "TYPE [0/1] : %s",
-                        (*(s32 *)((s8 *)((u8 *)slime_debug_label_table + type_offset) + 0)));
+        type = this->state36C & 1;
+        debug_printf_at(0x130020, "TYPE [0/1] : %s", slime_debug_label_table[type]);
         toggle_particle_effect();
         push_matrix();
-        model_index = *(s32 *)((s8 *)((u8 *)slime_model_index_by_type + type_offset) + 0);
+        model_index = slime_model_index_by_type[type];
         post_translate_matrix(&position.x);
         set_texture_list(get_bml_texlist(slime_bml_resource, model_index));
         if (deferred != 0) {
@@ -1285,7 +1285,8 @@ TObjEneSlimeWaterBomb::TObjEneSlimeWaterBomb(TObjEneSlimeOne *parent, TObjEneSli
     movement.z = 0.6f * c;
     lifetime = 0.0f;
     particle = create_particle_emitter(&position, 207);
-    attack_power = *(f32 *)get_battle_movement_params(slime_attack_param_by_variant[this->owner->get_variant()]);
+    attack_power =
+        get_battle_movement_params(slime_attack_param_by_variant[this->owner->get_variant()])->values.floats[0];
     if (attack_power < 0.0f) {
         attack_power = 0.0f;
     }
@@ -1471,7 +1472,7 @@ s32 TObjEneSlimeTailAttack::apply_tail_hits() {
     }
     hit.kind = ATTACK_KIND_PHYSICAL;
     result = 0;
-    hit.power = *(s16 *)get_battle_stats_params(slime_tail_attack_param_ids[this->owner->get_variant()]);
+    hit.power = get_battle_stats_params(slime_tail_attack_param_ids[this->owner->get_variant()])->atp;
     id = find_nearest_visible_player(0, 25.0f);
     if (id != NO_ENTITY_ID && id != this->last_hit_player) {
         e = get_player_by_client_id(id);

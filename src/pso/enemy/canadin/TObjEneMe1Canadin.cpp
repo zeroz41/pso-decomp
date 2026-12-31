@@ -1,3 +1,4 @@
+#include <ginja/ChunkMaterial.h>
 #include "AngleUnits.h"
 #include "pso/system/EnemyBmlResource.h"
 #include "pso/math/FloatRounding.h"
@@ -106,10 +107,10 @@ TBreakUpMdlInfo *canadin_leader_breakup_model;
 TBreakUpMdlInfo *canadin_breakup_model;
 // Colour words of the first material chunk (polygon_list + 2) of nodes 3 and 2 of the leader and member models;
 // apply_model_color writes core_color_packed into them.
-s32 *canadin_leader_node3_diffuse;
-s32 *canadin_leader_node2_diffuse;
-s32 *canadin_node3_diffuse;
-s32 *canadin_node2_diffuse;
+ChunkColor *canadin_leader_node3_diffuse;
+ChunkColor *canadin_leader_node2_diffuse;
+ChunkColor *canadin_node3_diffuse;
+ChunkColor *canadin_node2_diffuse;
 
 EnemyMoveParams canadin_setup_param_block = { 225.0f, 0.0f, 0x600 };
 CollisionBody canadin_collision_body = { { 0.0f, 0.0f, 0.0f },
@@ -182,11 +183,11 @@ void TObjEneMe1Canadin::load_resources() {
     canadin_leader_breakup_model = new TBreakUpMdlInfo(bm_ene_me1_mb_resource->models[1].model);
     canadin_breakup_model = new TBreakUpMdlInfo(bm_ene_me1_mb_resource->models[0].model);
     model = bm_ene_me1_mb_resource->models[1].model;
-    canadin_leader_node3_diffuse = (s32 *)(find_model_node(model, 3)->chunk_model->polygon_list + 2);
-    canadin_leader_node2_diffuse = (s32 *)(find_model_node(model, 2)->chunk_model->polygon_list + 2);
+    canadin_leader_node3_diffuse = (ChunkColor *)(find_model_node(model, 3)->chunk_model->polygon_list + 2);
+    canadin_leader_node2_diffuse = (ChunkColor *)(find_model_node(model, 2)->chunk_model->polygon_list + 2);
     model2 = bm_ene_me1_mb_resource->models[0].model;
-    canadin_node3_diffuse = (s32 *)(find_model_node(model2, 3)->chunk_model->polygon_list + 2);
-    canadin_node2_diffuse = (s32 *)(find_model_node(model2, 2)->chunk_model->polygon_list + 2);
+    canadin_node3_diffuse = (ChunkColor *)(find_model_node(model2, 3)->chunk_model->polygon_list + 2);
+    canadin_node2_diffuse = (ChunkColor *)(find_model_node(model2, 2)->chunk_model->polygon_list + 2);
     init_alt_model();
     s16 ids[2] = { 0x17, 0x18 };
     NpcAnimationBinding params = { bm_ene_me1_mb_resource->motions, canadin_action_table, 0, 0, 7 };
@@ -646,8 +647,8 @@ void TObjEneMe1Canadin::pack_color_rgba() {
 }
 
 void TObjEneMe1Canadin::apply_model_color() {
-    *canadin_node3_diffuse = core_color_packed;
-    *canadin_node2_diffuse = core_color_packed;
+    canadin_node3_diffuse->word = chunk_color_word(core_color_packed);
+    canadin_node2_diffuse->word = chunk_color_word(core_color_packed);
 }
 
 int TObjEneMe1Canadin::has_no_members() {
@@ -2053,8 +2054,8 @@ int TObjEneMe1CanadinLeader::can_member_attack_target(TObjAction *) {
 }
 
 void TObjEneMe1CanadinLeader::apply_model_color() {
-    *canadin_leader_node3_diffuse = core_color_packed;
-    *canadin_leader_node2_diffuse = core_color_packed;
+    canadin_leader_node3_diffuse->word = chunk_color_word(core_color_packed);
+    canadin_leader_node2_diffuse->word = chunk_color_word(core_color_packed);
 }
 
 int TObjEneMe1CanadinLeader::has_no_members() {

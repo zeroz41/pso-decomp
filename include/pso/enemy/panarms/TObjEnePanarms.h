@@ -4,6 +4,7 @@
 struct EnemyPlacement;
 
 #include "types.h"
+#include "pso/object/base/ActorStatusFlags.h"
 #include "pso/enemy/TObjEnemy.h"
 #include "pso/render/TCloseUpAlpha.h"
 
@@ -66,7 +67,7 @@ struct TObjEnePanarms : public TObjEnemy {
     static void spawn_npc_pair();
     static TObjEnePanBARA *create_bara(EnemyPlacement *set_data, s32 index);
     static TObjEnemy *create(EnemyPlacement *set_data);
-    int get_state_flag();
+    int is_confused();
     // State table (enter, update), named after the action each state plays (panarms_motion_param_table):
     // idle (demo), wait hidden under the ground, rise out of it, move (walkl / walkr), dead (deada /
     // deadb), charge the upper beam (btameu), upper beam (beamup), charge the lower beam (btamed),
@@ -141,8 +142,8 @@ struct PanarmsParams {
     s32 wait_frames;
 };
 
-inline int TObjEnePanarms::get_state_flag() {
-    return (this->actorFlags >> 4) & 0x1;
+inline int TObjEnePanarms::is_confused() {
+    return (this->actorFlags & ACTOR_STATUS_CONFUSE) != 0;
 }
 
 inline int TObjEnePanarms::find_nearest_enemy_with_flag(Vec *direction, f32 range) {

@@ -1,5 +1,4 @@
 #include "pso/enemy/EnemyPlacement.h"
-#include "pso/enemy/EnemyMovement.h"
 #include "pso/system/BmlAccessors.h"
 #include "pso/object/base/EntityId.h"
 #include "pso/enemy/EnemyRtIndex.h"
@@ -982,7 +981,7 @@ void TObjEneDarkGunner::update_hide_sequence() {
     case STATE_RUN:
         advance_animation();
         if (!(this->actorFlags & ACTOR_FLAG_ON_GROUND)) {
-            apply_actor_gravity((s32 *)0, 0.0f);
+            apply_actor_gravity(NULL, 0.0f);
         }
         update_collisions();
         left = hide_timer - 1;
@@ -1011,7 +1010,7 @@ void TObjEneDarkGunner::update_return_home() {
     case STATE_RUN: {
         advance_animation();
         if (!(actorFlags & ACTOR_FLAG_ON_GROUND)) {
-            apply_actor_gravity((s32 *)0, 0.0f);
+            apply_actor_gravity(NULL, 0.0f);
         }
         calc_velocity_toward_destination(position, home_position, get_float_parameter(0));
         move_with_wall_slide();

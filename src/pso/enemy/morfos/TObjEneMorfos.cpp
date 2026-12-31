@@ -1305,7 +1305,7 @@ s32 TObjEneMorfos::render_model_if_visible() {
 
 void TObjEneMorfos::draw_body() {
     if (main_task.get_task_flags() & 0x200) {
-        set_texture_list(reinterpret_cast<NJS_TEXLIST *>(morfos_instance->models[2].texlist));
+        set_texture_list(morfos_instance->models[2].texlist);
         push_matrix();
         post_translate_matrix(&node_points[0].x);
         rotate_matrix_y(0, rotation.y);

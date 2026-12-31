@@ -1,5 +1,4 @@
 #include "pso/npc/TargetPlayerLookup.h"
-#include "pso/enemy/EnemyMovement.h"
 #include "pso/enemy/TObjEnemy.h"
 #include "pso/enemy/balclaw/TObjEneBalClawBody.h"
 #include "pso/enemy/dubchik/TObjEneDubchik.h"
