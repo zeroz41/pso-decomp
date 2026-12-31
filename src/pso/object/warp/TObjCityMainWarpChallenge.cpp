@@ -417,7 +417,7 @@ void TObjCityMainWarpChallenge::update_area_transfer() {
         motion = model_archive->motions[5].motion;
         return;
     case BOSS_WARP_TRANSFER_STEP_WAIT:
-        if (TObjCityMainWarp::get_phase_flag() == 0) {
+        if (is_online_connection_lost() == 0) {
             player = find_local_city_warp_player(this, warp_range);
             if (player != NULL) {
                 release_warp_effect(local_client_id);
@@ -577,6 +577,6 @@ s32 TObjCityMainWarpChallenge::are_all_players_in_range() {
     return r;
 }
 
-s32 TObjCityMainWarp::get_phase_flag() {
-    return ((get_main_phase() - MAIN_PHASE_ONLINE) == 0) ? TLobby::connection_lost : 0;
+s32 is_online_connection_lost() {
+    return get_main_phase() == MAIN_PHASE_ONLINE ? TLobby::connection_lost : 0;
 }
