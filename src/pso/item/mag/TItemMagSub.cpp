@@ -338,7 +338,7 @@ void TItemMagSub::update_node_oscillation(NJS_OBJECT *node) {
     }
 }
 
-void TItemMagSub::apply_node_oscillation(void *node) {
+void TItemMagSub::apply_node_oscillation(NJS_OBJECT *node) {
     s32 i;
     MagNodeOscillationState *state;
 

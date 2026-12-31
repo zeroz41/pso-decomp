@@ -3714,7 +3714,7 @@ force_active:
   - apply_mourning_zalure__14TObjEneBm5WolfFv
   - update_dying__12TObjEneLappyFv
   - apply_mylla_effect__18TObjEneRe4SorcererFv
-  - apply_node_oscillation__11TItemMagSubFPv
+  - apply_node_oscillation__11TItemMagSubFP10NJS_OBJECT
   - apply_owner_bonuses__12TItemProUnitFv
   - apply_paralysis__12TBoss1DragonFv
   - apply_paralysis__13TObjEneRe4BitFv

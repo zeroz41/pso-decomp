@@ -69,7 +69,7 @@ public:
 
     static void clear_optional_oscillation_flag(TObject *sub);
     void reset_oscillation(s32 from, s32 to);
-    void apply_node_oscillation(void *node);
+    void apply_node_oscillation(NJS_OBJECT *node);
     static void update_node_oscillation(NJS_OBJECT *node);
     s32 get_world_position(Vec *output);
     void apply_placement_matrix();
