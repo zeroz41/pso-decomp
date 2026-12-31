@@ -469,14 +469,9 @@ void update_card_create(s32 file) {
             return;
         }
     case 19:
-#ifdef __MWERKS__
         // The request slots and the open file table follow the disk id in memory here.
         entry = (CardFileEntry *)((size_t)&card_disk_id + off + OPEN_FILES_OFFSET);
         res = CARDGetStatus(*channel, *(s32 *)((size_t)&card_disk_id + off + OPEN_FILE_NUMBER_OFFSET), &entry->stat);
-#else
-        entry = &card_open_files[file];
-        res = CARDGetStatus(*channel, entry->file_info.fileNo, &entry->stat);
-#endif
         id = *channel;
         load_request_slots[id].result = res;
         if (load_request_slots[id].result < 0) {

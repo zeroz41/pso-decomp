@@ -10,10 +10,8 @@
 #include "FourCC.h"
 
 void swap_u32_bytes(u32 *word) {
-#if !PSO_LITTLE_ENDIAN
     u32 v = *word;
     *word = ((v & 0xFF000000) >> 24) | ((v & 0xFF0000) >> 8) | ((v & 0xFF00) << 8) | ((v & 0xFF) << 24);
-#endif
 }
 
 void set_texture_palette_bank(GinjaTextureState *texture, s32 bank) {

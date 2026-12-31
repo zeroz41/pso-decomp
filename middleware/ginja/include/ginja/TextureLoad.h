@@ -1,7 +1,6 @@
 #ifndef GINJA_TEXTURELOAD_H
 #define GINJA_TEXTURELOAD_H
 
-#include "ByteOrder.h"
 #include "types.h"
 #include <ginja/ChunkPolygonList.h>
 #include <ginja/TextureState.h>
@@ -11,13 +10,6 @@
 extern "C" {
 #endif
 
-
-// A description as the file holds it to the CPU's order.
-static inline void gvr_texture_desc_to_cpu(GvrTextureDesc *desc) {
-    pso_be32_to_cpu(&desc->format);
-    pso_be16_to_cpu(&desc->width);
-    pso_be16_to_cpu(&desc->height);
-}
 
 // The GVMH chunk at the start of a GVM texture archive; the texture directory follows it. The tag and length are
 // little-endian; the flags, the count and the directory's numbers are big-endian.
@@ -49,10 +41,9 @@ void copy_be16(u16 *dst, const void *src);
 void copy_be32(u32 *dst, const void *src);
 void replace_gvm_texture_directory(NJS_TEXLIST *list, s32 stride, const GvmTextureHeader *header);
 void *load_nj_chunk_model_resource(u8 *base, u32 *off, u32 *out);
-// A chunk's little-endian tag or length to the CPU's order.
+// GVR chunk tags and lengths are little-endian: these swap a word's byte order.
 void bswap32_in_place(u32 *p);
 void bswap_u32(u32 *p);
-// v with its bytes reversed, whatever the CPU's order.
 u32 bswap32_value(u32 v);
 // Skips the chunks before the GVRT chunk in the GVM stream.
 void seek_gvrt_chunk(void);

@@ -9,7 +9,7 @@ extern "C" {
 #endif
 
 
-// A GVPL chunk's little-endian tag or length to the CPU's order.
+// Swaps the byte order of a GVPL chunk's little-endian tag or length.
 void swap_u32_bytes(u32 *word);
 // Selects the palette bank (tlut_name) a colour-indexed texture loads its palette from.
 void set_texture_palette_bank(GinjaTextureState *texture, s32 bank);

@@ -929,11 +929,7 @@ inline void set_candidate_span(AskSlot *slot, s32 maximum) {
 }
 
 // The address the slot table has: it follows the workspace in the library's buffer pool.
-#ifdef __MWERKS__
 #define ASK_SLOT_TABLE(address) ((address) + sizeof(AskWorkspace))
-#else
-#define ASK_SLOT_TABLE(address) reinterpret_cast<size_t>(ask_slot_chain_table)
-#endif
 
 #define ASK_WORKSPACE_MATCH(address) reinterpret_cast<AskQueryResult *>((address) + offsetof(AskWorkspace, result))
 

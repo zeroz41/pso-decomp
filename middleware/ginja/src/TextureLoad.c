@@ -231,10 +231,8 @@ s32 load_texture_list(NJS_TEXLIST *list) {
 }
 
 void bswap32_in_place(u32 *p) {
-#if !PSO_LITTLE_ENDIAN
     u32 v = *p;
     *p = ((v & 0xFF000000) >> 24) | ((v & 0xFF0000) >> 8) | ((v & 0xFF00) << 8) | ((v & 0xFF) << 24);
-#endif
 }
 
 void gvm_stream_begin(void *buf) {
@@ -263,22 +261,22 @@ void copy_be16(u16 *dst, const void *src) {
     const s8 *s = (const s8 *)src;
     s32 hi = s[0];
     s32 lo;
-    d[pso_be_byte_index(2, 0)] = hi;
+    d[0] = hi;
     lo = s[1];
-    d[pso_be_byte_index(2, 1)] = lo;
+    d[1] = lo;
 }
 
 void copy_be32(u32 *dst, const void *src) {
     s8 *d = (s8 *)dst;
     const s8 *s = (const s8 *)src;
     s32 t = s[0];
-    d[pso_be_byte_index(4, 0)] = t;
+    d[0] = t;
     t = s[1];
-    d[pso_be_byte_index(4, 1)] = t;
+    d[1] = t;
     t = s[2];
-    d[pso_be_byte_index(4, 2)] = t;
+    d[2] = t;
     t = s[3];
-    d[pso_be_byte_index(4, 3)] = t;
+    d[3] = t;
 }
 
 void replace_gvm_texture_directory(NJS_TEXLIST* list, s32 stride, const GvmTextureHeader* header) {
@@ -309,13 +307,11 @@ void replace_gvm_texture_directory(NJS_TEXLIST* list, s32 stride, const GvmTextu
         texture->attr = (texture->attr & 0xFFFF0000) | image;
         record += 2;
         if (names) {
-#ifdef __MWERKS__
             // A static list's names are string literals, which CodeWarrior keeps in writable memory.
             s32 length = strlen((char*)record);
             if (length > 0) {
                 move_data((char*)texture->filename, record, length);
             }
-#endif
             record += 28;
         }
         if (formats) record += 2;
@@ -421,7 +417,6 @@ s32 load_gvm_texture_archive(void *buf, NJS_TEXLIST *list) {
         }
         data = gvm_stream_read(chunk->size - 8);
         if (r == 0) {
-            gvr_texture_desc_to_cpu(&chunk->desc);
             switch (bind_texlist_texture(list, k, id, tlut_name, &chunk->desc, &slot)) {
             case -1:
                 texture_error.code = 6;
@@ -441,10 +436,8 @@ s32 load_gvm_texture_archive(void *buf, NJS_TEXLIST *list) {
 }
 
 void bswap_u32(u32 *p) {
-#if !PSO_LITTLE_ENDIAN
     u32 v = *p;
     *p = ((v & 0xFF000000) >> 24) | ((v & 0xFF0000) >> 8) | ((v & 0xFF00) << 8) | ((v & 0xFF) << 24);
-#endif
 }
 
 u32 bswap32_value(u32 v) {

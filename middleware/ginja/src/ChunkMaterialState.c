@@ -134,11 +134,7 @@ void clamp_pad_axes(PADStatus *pad) {
 }
 
 void init_matrix_stack(void *buffer, s32 depth) {
-#ifdef __MWERKS__
     GC_Mtx *stack = (GC_Mtx *)LC_BASE;
-#else
-    GC_Mtx *stack = (GC_Mtx *)buffer;
-#endif
 
     matrix_stack_base = stack;
     current_matrix = stack;

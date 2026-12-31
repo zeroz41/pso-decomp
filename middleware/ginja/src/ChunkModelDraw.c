@@ -759,9 +759,6 @@ s32 draw_chunk_vertices_cached(void* arg) {
         if (model->polygon_list) dispatch_chunk_polygon_list(model->polygon_list, cache);
         return 0;
     }
-#ifndef __MWERKS__
-    return 0; // the game leaves the value unset after recording
-#endif
 }
 
 void draw_chunk_model(void *model) {

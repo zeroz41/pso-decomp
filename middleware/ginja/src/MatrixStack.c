@@ -142,10 +142,8 @@ asm void post_translate_matrix(const f32 *v) {
 }
 
 void swap_gvrt_word(u32 *p) {
-#if !PSO_LITTLE_ENDIAN
     u32 v = *p;
     *p = ((v & 0xFF000000) >> 24) | ((v & 0xFF0000) >> 8) | ((v & 0xFF00) << 8) | ((v & 0xFF) << 24);
-#endif
 }
 
 u32 *find_gvrt_texture_chunk(GvrTextureDesc *desc, u32 *out_id, u32 *data) {
@@ -160,7 +158,6 @@ u32 *find_gvrt_texture_chunk(GvrTextureDesc *desc, u32 *out_id, u32 *data) {
         switch (tag) {
         case FOURCC_LE('G', 'V', 'R', 'T'):
             move_data(desc, p + 2, sizeof(*desc));
-            gvr_texture_desc_to_cpu(desc);
             return p + 4;
         case FOURCC_LE('G', 'B', 'I', 'X'): {
             u32 len;

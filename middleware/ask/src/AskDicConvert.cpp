@@ -9,12 +9,8 @@ enum AskPoolPlacement { ask_pool_storage };
 inline void *operator new(size_t, void *storage, AskPoolPlacement) { return storage; }
 
 u8 *ask_text_write_ptr;
-#ifdef __MWERKS__
 // The terminator of "  1." falls on ask_page_node_index, which is 0 when the label is set.
 __declspec(section ".sdata") u8 candidate_number_label[4];
-#else
-u8 candidate_number_label[5];
-#endif
 s32 ask_page_node_index;
 s32 ask_page_node_count;
 AskTextNode *ask_page_node_head;
@@ -559,11 +555,7 @@ AskTextNode *build_text_node_chain(
 }
 
 // The buffer decoded records go to: it follows the display prefix in the library's buffer pool.
-#ifdef __MWERKS__
 #define ASK_RECORD_BUFFER(prefix) ((prefix) + sizeof(AskDisplayPrefix))
-#else
-#define ASK_RECORD_BUFFER(prefix) ask_text_buffer.bytes
-#endif
 
 AskTextNode *build_entry_candidates(const AskEntryPrefix *entry) {
     s32 count;
