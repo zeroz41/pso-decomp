@@ -518,7 +518,6 @@ force_active:
   - fish_texlist__12TEneEffHamon
   - fish_model__12TEneEffHamon
   - TEnemyTaskList_name
-  - fog_ctrl_zero
   - swap_slots__8TFogCtrlFll
   - on_entries_released__8TFogCtrlFv
   - on_entries_loaded__8TFogCtrlFv

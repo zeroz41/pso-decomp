@@ -31,18 +31,11 @@
 #include "fused.h"
 #include "pso/system/scene/OfflineGameScene.h"
 
-static const f32 fog_range_adjust_max_width = 640.0f;
-
 extern "C" {
 static const char fog_entry_file_name[] = "fogentry.dat";
 static const char fog_entry_ult_file_name[] = "fogentry_a.dat";
 const char *TFogCtrl_name = "TFogCtrl";
 const char *TFogCtrl_EOR_name = "TFogCtrl_EOR";
-}
-
-extern "C" {
-extern const f32 fog_ctrl_zero = 0.0f;
-#define FOG_ZERO (*(const f32 *)&fog_ctrl_zero)
 }
 
 s32 area_fog_row_table[AREA_COUNT] = {
@@ -66,10 +59,10 @@ void init_scene_fog_system(void) {
     fog_default_entry.rate = 0.01f;
     fog_default_entry.pad_14 = 0;
     for (i = 0; i < ARRAY_COUNT(fog_default_entry.waves); i++) {
-        fog_default_entry.waves[i] = FOG_ZERO;
+        fog_default_entry.waves[i] = 0.0f;
         fog_default_entry.wave_phases[i] = 0;
     }
-    fog_default_entry.waves[6] = fog_range_adjust_max_width;
+    fog_default_entry.waves[6] = 640.0f;
     fog_entry_array = new FogEntry[128];
     for (i = 0; i < 128; i++) {
         fog_entry_array[i] = fog_default_entry;
@@ -146,22 +139,19 @@ void TFogCtrl::on_entries_released() {}
 
 TFogCtrl::TFogCtrl(TObject *parent, s32 index) : TObject(parent) {
     s32 i;
-    f32 zero;
     m_name = TFogCtrl_name;
     this->index = index;
     if (this->index >= 0 && this->index < ARRAY_COUNT(fog_instance_table)) {
         fog_instance_table[this->index] = this;
     }
     mode = MODE_IDLE;
-    zero = FOG_ZERO;
     for (i = 0; i < ARRAY_COUNT(slot_storage); i++) {
         slot_storage[i].entry = 0;
         slot_storage[i].params = fog_default_entry;
-        slot_storage[i].scroll = zero;
+        slot_storage[i].scroll = 0.0f;
         slots[i] = &slot_storage[i];
     }
     selected = 0;
-    zero = FOG_ZERO;
     request_from = 0;
     request_to = 0;
     request_selected = 0;
@@ -169,8 +159,8 @@ TFogCtrl::TFogCtrl(TObject *parent, s32 index) : TObject(parent) {
     blend_from = 0;
     blend_to = 0;
     blend_selected = 0;
-    blend_amount = zero;
-    blend_rate = zero;
+    blend_amount = 0.0f;
+    blend_rate = 0.0f;
     locked = 0;
     dirty = 0;
     apply_slot_params(0);
@@ -214,13 +204,13 @@ void TFogCtrl::run_task() {
         blend_from = request_from;
         blend_to = request_to;
         blend_selected = request_selected;
-        blend_amount = FOG_ZERO;
+        blend_amount = 0.0f;
         if (blend_to == 0) {
             blend_rate = slots[blend_from]->params.rate;
         } else {
             blend_rate = slots[blend_to]->params.rate;
         }
-        if (blend_rate <= FOG_ZERO) {
+        if (blend_rate <= 0.0f) {
             blend_rate = 0.001f;
         }
         selected = 3;
@@ -230,7 +220,7 @@ void TFogCtrl::run_task() {
         mixed = slots[3];
         from = slots[blend_from];
         to = slots[blend_to];
-        mixed->scroll = FOG_ZERO;
+        mixed->scroll = 0.0f;
         amount = blend_amount;
         if (amount >= 1.0f) {
             swap_slots(request_to, request_selected);
@@ -279,7 +269,7 @@ void TFogCtrl::load_entry_into_slot(s32 i, s32 entry) {
     FogSlot *f = slots[i];
     f->entry = entry;
     f->params = *get_entry(entry);
-    f->scroll = FOG_ZERO;
+    f->scroll = 0.0f;
     for (k = 0; k < ARRAY_COUNT(f->pad_48); k++) {
         f->pad_48[k] = 0;
     }
@@ -297,8 +287,7 @@ s32 TFogCtrl::is_controller_animated(s32 idx) {
     FogSlot *slot = slots[idx];
     u32 flags = slot->params.flags;
     if (flags & FOG_ENTRY_WAVES) {
-        if (FOG_ZERO != slot->params.waves[2] || FOG_ZERO != slot->params.waves[4] ||
-            slot->params.wave_phases[6] != 0) {
+        if (slot->params.waves[2] != 0.0f || slot->params.waves[4] != 0.0f || slot->params.wave_phases[6] != 0) {
             return 1;
         }
         return 0;
@@ -308,7 +297,7 @@ s32 TFogCtrl::is_controller_animated(s32 idx) {
         floor_to_float(scroll);
         next = scroll + slot->params.waves[0];
         floor_to_float(next);
-        if (next < FOG_ZERO) {
+        if (next < 0.0f) {
             next += 128.0f;
         } else if (next >= 128.0f) {
             next -= 128.0f;
@@ -327,18 +316,18 @@ void TFogCtrl::apply_slot_params(s32 idx) {
     color = row->color;
     end = row->end;
     start = row->start;
-    width = fog_range_adjust_max_width;
-    if (FOG_ZERO != row->waves[2]) {
+    width = 640.0f;
+    if (row->waves[2] != 0.0f) {
         t = row->waves[2] * sin_table_lookup((s32)(DEGREES_TO_ANGLE * __fmadds((f32)actor_frame_tick, row->waves[0],
                                                                                (f32)row->wave_phases[2])));
         end += t;
     }
-    if (FOG_ZERO != row->waves[4]) {
+    if (row->waves[4] != 0.0f) {
         t = row->waves[4] * sin_table_lookup((s32)(DEGREES_TO_ANGLE * __fmadds((f32)actor_frame_tick, row->waves[0],
                                                                                (f32)row->wave_phases[4])));
         start += t;
     }
-    if (FOG_ZERO != row->waves[6]) {
+    if (row->waves[6] != 0.0f) {
         width = FUSED_MUL_ADD((f32)row->wave_phases[6],
                               sin_table_lookup((s32)(DEGREES_TO_ANGLE * ((f32)actor_frame_tick * row->waves[0]))),
                               row->waves[6]);
@@ -416,23 +405,29 @@ void TFogCtrl::apply_fog_entry() {
     set_scene_fog_color((color << 8) | (color >> 24));
     set_scene_fog_distances(start, end);
     if (!is_split_screen()) {
-        if (width >= fog_range_adjust_max_width) {
-            width = fog_range_adjust_max_width;
-        } else if (width <= FOG_ZERO) {
-            width = FOG_ZERO;
+        if (width >= 640.0f) {
+            width = 640.0f;
+        } else if (width <= 0.0f) {
+            width = 0.0f;
         }
         GXInitFogAdjTable(&tbl, width, scene_projection_state.matrix);
         GXSetFogRangeAdj(GX_TRUE, 0x140, &tbl);
     } else {
         if (width >= 320.0f) {
             width = 320.0f;
-        } else if (width <= FOG_ZERO) {
-            width = FOG_ZERO;
+        } else if (width <= 0.0f) {
+            width = 0.0f;
         }
         GXInitFogAdjTable(&tbl, width, scene_projection_state.matrix);
         GXSetFogRangeAdj(GX_TRUE, 0xA0, &tbl);
     }
     end_effect_render();
+}
+
+// Dead-stripped: only its literal survives. 0.0f opens the .sdata2 pool ahead of apply_fog_entry's 640.0f,
+// so a function between it and the end of the file used it first. Name inferred.
+static void reset_slot_scroll(FogSlot *slot) {
+    slot->scroll = 0.0f;
 }
 
 void TFogCtrl::apply_dirty_entry() {
