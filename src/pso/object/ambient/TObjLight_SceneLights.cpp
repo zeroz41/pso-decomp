@@ -46,7 +46,7 @@ void LightEntry::bswap_data() {
     bswap_32((u32 *)&view_direction.x);
     bswap_32((u32 *)&view_direction.y);
     bswap_32((u32 *)&view_direction.z);
-    bswap_32((u32 *)&pad_18);
+    bswap_32((u32 *)&specular);
     bswap_32((u32 *)&intensity);
     bswap_32((u32 *)&ambient);
     bswap_32((u32 *)&color.a);
@@ -360,7 +360,7 @@ void init_map_lights(LightEntry *entry) {
     scene_light_state.direction.x = direction.x;
     scene_light_state.direction.y = direction.y;
     scene_light_state.direction.z = direction.z;
-    scene_light_state.pad_18 = entry->pad_18;
+    scene_light_state.specular = entry->specular;
     scene_light_state.intensity = entry->intensity;
     scene_light_state.ambient = entry->ambient;
     scene_light_state.color.r = entry->color.r;
@@ -386,7 +386,7 @@ void init_menu_scene_lights(LightEntry *entry, s32) {
     scene_light_state.direction.x = direction.x;
     scene_light_state.direction.y = direction.y;
     scene_light_state.direction.z = direction.z;
-    scene_light_state.pad_18 = entry->pad_18;
+    scene_light_state.specular = entry->specular;
     scene_light_state.intensity = entry->intensity;
     scene_light_state.ambient = entry->ambient;
     scene_light_state.color.r = entry->color.r;

@@ -29,7 +29,7 @@ s32 init_dragon_area_scene(void) {
         l.direction.x = -1.45f;
         l.direction.y = 2.8f;
         l.direction.z = -0.4f;
-        l.pad_18 = 1.0f;
+        l.specular = 1.0f;
         l.intensity = 0.96f;
         l.ambient = 0.3f;
         l.ambient_color.a = 1.0f;
@@ -44,7 +44,7 @@ s32 init_dragon_area_scene(void) {
         l.direction.x = -1.45f;
         l.direction.y = 2.8f;
         l.direction.z = -0.4f;
-        l.pad_18 = 1.0f;
+        l.specular = 1.0f;
         l.intensity = 0.96f;
         l.ambient = 0.75f;
         l.ambient_color.a = 1.0f;
