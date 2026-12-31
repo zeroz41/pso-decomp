@@ -162,8 +162,6 @@ s32 has_network_adapter(s32 mode) {
             return 1;
         }
         break;
-    case 3: // no adapter type has this value
-        break;
     }
     return 0;
 }
