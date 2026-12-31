@@ -507,7 +507,6 @@ void TWindowSubTradeMain::run_task() {
             this->state = STATE_CLOSED;
         }
         break;
-    case 33:
     case STATE_CLOSED:
         break;
     }

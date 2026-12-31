@@ -424,8 +424,6 @@ void TWindowSubShortMail::run_task() {
             }
         }
         break;
-    case 5:
-    case 6:
     case SHORT_MAIL_CLOSED:
         break;
     }

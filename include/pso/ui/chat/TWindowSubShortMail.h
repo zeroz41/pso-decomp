@@ -15,7 +15,7 @@ struct TWindowMessageYesNo;
 class TKeyBoardControl;
 
 // TWindowSubShortMail::state. The menus' entry values are states: run_task stores the selected
-// value. An OPEN_ state builds its window and falls into the next one. 5 and 6 do nothing.
+// value. An OPEN_ state builds its window and falls into the next one.
 enum short_mail_state_id {
     SHORT_MAIL_INIT = 0,
     SHORT_MAIL_OPEN_MAIN_MENU = 1,

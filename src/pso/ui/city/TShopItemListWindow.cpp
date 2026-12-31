@@ -230,8 +230,6 @@ void TShopItemListWindow::handle_tool_list_select() {
             display_shop_message(SHOP_TEXT_INVENTORY_FULL, 1);
             set_state(SHOP_ITEM_LIST_INVENTORY_FULL);
             break;
-        case 2:
-            break;
         case SHOP_TOOL_PURCHASE_OK:
             set_state(SHOP_ITEM_LIST_PREPARE_PURCHASE);
             break;
