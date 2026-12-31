@@ -1660,7 +1660,7 @@ void TObjEneMe3Stelth::render() {
             s32 i;
             for (i = 0; i < 3; i++) {
                 if (me3_stelth_material_color_pointers[i] != 0) {
-                    me3_stelth_material_color_pointers[i]->word = chunk_color_word(material_color);
+                    me3_stelth_material_color_pointers[i]->word = material_color;
                 }
             }
             draw = 1;
@@ -1729,7 +1729,7 @@ void TObjEneMe3Stelth::render() {
             set_texture_list(texlist);
             for (i = 0; i < 3; i++) {
                 if (me3_stelth_material_color_pointers[i] != 0) {
-                    me3_stelth_material_color_pointers[i]->word = chunk_color_word(material_color);
+                    me3_stelth_material_color_pointers[i]->word = material_color;
                 }
             }
             begin_fade_render();
@@ -1824,7 +1824,7 @@ void TObjEneMe3Stelth::draw_with_debug_info() {
             s32 i;
             for (i = 0; i < 3; i++) {
                 if (me3_stelth_material_color_pointers[i] != NULL) {
-                    me3_stelth_material_color_pointers[i]->word = chunk_color_word(0xB000FFB0);
+                    me3_stelth_material_color_pointers[i]->word = 0xB000FFB0;
                 }
             }
         }

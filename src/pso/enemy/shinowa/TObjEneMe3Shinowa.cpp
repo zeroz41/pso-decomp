@@ -1584,7 +1584,7 @@ void TObjEneMe3Shinowa::render() {
         toggle_particle_effect();
         for (i = 0; i < 3; i++) {
             if (TObjEneMe3ShinowaMirage::material_color_pointers[i] != NULL) {
-                TObjEneMe3ShinowaMirage::material_color_pointers[i]->word = chunk_color_word(material_color);
+                TObjEneMe3ShinowaMirage::material_color_pointers[i]->word = material_color;
             }
         }
         draw = 1;

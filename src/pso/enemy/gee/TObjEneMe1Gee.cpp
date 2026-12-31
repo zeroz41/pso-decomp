@@ -653,7 +653,7 @@ void TObjEneMe1Gee::update_packed_color() {
 
 void TObjEneMe1Gee::apply_model_color() {
     if (gee_node4_diffuse != NULL) {
-        gee_node4_diffuse->word = chunk_color_word(this->core_color_packed);
+        gee_node4_diffuse->word = this->core_color_packed;
     }
 }
 

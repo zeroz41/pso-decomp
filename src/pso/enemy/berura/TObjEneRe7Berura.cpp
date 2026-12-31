@@ -1425,7 +1425,7 @@ void TObjEneRe7Berura::render() {
                 re7_berura_detached_part_states[i].hide();
             }
         }
-        berura_node2_diffuse->word = chunk_color_word(node2_color);
+        berura_node2_diffuse->word = node2_color;
         berura_node1_diffuse[0] = node1_color;
         berura_node1_diffuse[1] = node1_color >> 16;
         belra_uv_animation_buffer->scroll_uvs(texture_scroll, 0);

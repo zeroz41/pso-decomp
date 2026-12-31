@@ -1740,7 +1740,7 @@ void TObjEneMe3SinowZoa::render() {
         set_texture_list(this->texlist);
         for (i = 0; i < 3; i++) {
             if (me3_sinow_zoa_material_color_pointers[i] != NULL) {
-                me3_sinow_zoa_material_color_pointers[i]->word = chunk_color_word(this->material_color);
+                me3_sinow_zoa_material_color_pointers[i]->word = this->material_color;
             }
         }
         draw = 1;
@@ -1855,7 +1855,7 @@ void TObjEneMe3SinowZoa::render_demo() {
             s32 i;
             for (i = 0; i < 3; i++) {
                 if (me3_sinow_zoa_material_color_pointers[i] != NULL) {
-                    me3_sinow_zoa_material_color_pointers[i]->word = chunk_color_word(0xB000FFB0);
+                    me3_sinow_zoa_material_color_pointers[i]->word = 0xB000FFB0;
                 }
             }
         }

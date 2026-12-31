@@ -10,13 +10,13 @@
 #define NJD_FBS_SA (4 << 11)        // source blend: source alpha
 #define NJD_FBD_ISA (5 << 8)        // destination blend: inverse source alpha
 
-// A material chunk's colour. The list is a stream of 16-bit words in the CPU's order, and a colour is two of them:
-// green and blue, then alpha and red.
+// A material chunk's colour. The list is a stream of 16-bit words, and a colour is two of them: green and blue,
+// then alpha and red.
 union ChunkColor {
-    u32 word; // takes chunk_color_word's value
+    u32 word;
     struct {
 #if PSO_LITTLE_ENDIAN
-        u8 b, g, r, a;
+        u8 r, a, b, g;
 #else
         u8 g, b, a, r;
 #endif
@@ -33,14 +33,5 @@ struct ChunkMaterial {
 typedef struct ChunkMaterial ChunkMaterial;
 
 LAYOUT_ASSERT(ChunkMaterial_size, sizeof(ChunkMaterial) == 0x8);
-
-// Converts between a colour as 0xGGBBAARR (its two list words, the first on top) and the word that holds it in memory.
-#if PSO_LITTLE_ENDIAN
-static inline u32 chunk_color_word(u32 ggbbaarr) {
-    return (ggbbaarr << 16) | (ggbbaarr >> 16);
-}
-#else
-#define chunk_color_word(ggbbaarr) (ggbbaarr)
-#endif
 
 #endif

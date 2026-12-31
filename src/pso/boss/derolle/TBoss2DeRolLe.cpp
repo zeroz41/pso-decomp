@@ -1640,12 +1640,11 @@ void TBoss2DeRolLe::update_pulsing_colors() {
     c = 0xFF000000;
     c |= v << 16;
     c |= v >> 2;
-    boss2_derolle_primary_color_targets[2]->word = boss2_derolle_primary_color_targets[0]->word =
-        chunk_color_word(SWAP_COLOR_HALVES(c));
+    boss2_derolle_primary_color_targets[2]->word = boss2_derolle_primary_color_targets[0]->word = SWAP_COLOR_HALVES(c);
     c = 0xFF000000;
     c |= v << 16;
     c |= v << 8;
-    boss2_derolle_primary_color_targets[1]->word = chunk_color_word(SWAP_COLOR_HALVES(c));
+    boss2_derolle_primary_color_targets[1]->word = SWAP_COLOR_HALVES(c);
     ph = pulse_phase;
     for (i = 0; i < 10; i++) {
         ph += 0.2f;
@@ -1660,7 +1659,7 @@ void TBoss2DeRolLe::update_pulsing_colors() {
         c = 0xFF000000;
         c |= v << 16;
         c |= v << 8;
-        boss2_derolle_segment_color_targets[i]->word = chunk_color_word(SWAP_COLOR_HALVES(c));
+        boss2_derolle_segment_color_targets[i]->word = SWAP_COLOR_HALVES(c);
     }
 }
 

@@ -2,22 +2,9 @@
 #define PSO_TEFFSTARLIGHT2D_H
 #include "pso/system/task/TObject.h"
 #include "types.h"
-#include "ByteOrder.h"
 #include "pso/render/ColorLineList.h"
 #include <stddef.h>
 #include <dolphin/mtx/GeoTypes.h>
-
-union StarLightColor {
-    struct {
-#if PSO_LITTLE_ENDIAN
-        u8 b, g, r, a;
-#else
-        u8 a, r, g, b;
-#endif
-    } channels;
-
-    u32 packed;
-};
 
 struct StarLightParameters {
     f32 width;
@@ -50,7 +37,6 @@ public:
     StarLightParameters parameters;
 };
 
-LAYOUT_ASSERT(StarLightColorSize, sizeof(StarLightColor) == 4);
 LAYOUT_ASSERT(StarLightParametersSize, sizeof(StarLightParameters) == 0x14);
 LAYOUT_ASSERT(TEffStarLight2DSize, sizeof(TEffStarLight2D) == 0x4C);
 LAYOUT_ASSERT(StarLightPositionOffset, offsetof(TEffStarLight2D, position) == 0x2C);

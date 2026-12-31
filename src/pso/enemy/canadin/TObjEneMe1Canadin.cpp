@@ -647,8 +647,8 @@ void TObjEneMe1Canadin::pack_color_rgba() {
 }
 
 void TObjEneMe1Canadin::apply_model_color() {
-    canadin_node3_diffuse->word = chunk_color_word(core_color_packed);
-    canadin_node2_diffuse->word = chunk_color_word(core_color_packed);
+    canadin_node3_diffuse->word = core_color_packed;
+    canadin_node2_diffuse->word = core_color_packed;
 }
 
 int TObjEneMe1Canadin::has_no_members() {
@@ -2054,8 +2054,8 @@ int TObjEneMe1CanadinLeader::can_member_attack_target(TObjAction *) {
 }
 
 void TObjEneMe1CanadinLeader::apply_model_color() {
-    canadin_leader_node3_diffuse->word = chunk_color_word(core_color_packed);
-    canadin_leader_node2_diffuse->word = chunk_color_word(core_color_packed);
+    canadin_leader_node3_diffuse->word = core_color_packed;
+    canadin_leader_node2_diffuse->word = core_color_packed;
 }
 
 int TObjEneMe1CanadinLeader::has_no_members() {

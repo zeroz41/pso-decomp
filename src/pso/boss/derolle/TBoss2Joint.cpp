@@ -209,21 +209,20 @@ void TBoss2Joint::apply_flash_color() {
     if (joint_flags & SHELL_BROKEN) {
         c = color;
         mat = body_material;
-        ((ChunkColor *)mat)->word = chunk_color_word(((((c >> 16) & low_mask) | ((c << 16) & 0xFF000000)) & ~0xFF0000) |
-                                                     ((c << 16) & 0xFF0000));
+        ((ChunkColor *)mat)->word =
+            ((((c >> 16) & low_mask) | ((c << 16) & 0xFF000000)) & ~0xFF0000) | ((c << 16) & 0xFF0000);
         ((u16 *)mat)[BODY_STRIP_HEAD] |= NJD_FST_UA;
         mat[BODY_MATERIAL_HEAD] = NJD_FBS_SA | NJD_FBD_ISA | NJD_CM_DAS;
-        rim_material->word =
-            chunk_color_word((chunk_color_word(rim_material->word) & ~0xFF00) | ((color >> 16) & 0xFF00));
+        rim_material->word = (rim_material->word & ~0xFF00) | ((color >> 16) & 0xFF00);
         return;
     }
     c = color;
     mat = body_material;
     ((ChunkColor *)mat)->word =
-        chunk_color_word(((((c >> 16) & low_mask) | ((c << 16) & 0xFF000000)) & ~0xFF0000) | ((c << 16) & 0xFF0000));
+        ((((c >> 16) & low_mask) | ((c << 16) & 0xFF000000)) & ~0xFF0000) | ((c << 16) & 0xFF0000);
     ((u16 *)mat)[BODY_STRIP_HEAD] &= ~NJD_FST_UA;
     mat[BODY_MATERIAL_HEAD] = NJD_FBS_SA | NJD_FBD_ISA | NJD_CM_DAS;
-    rim_material->word |= chunk_color_word(0xFF00);
+    rim_material->word |= 0xFF00;
 }
 
 void TBoss2Joint::dispatch_action(u32 state, s32 reason) {
