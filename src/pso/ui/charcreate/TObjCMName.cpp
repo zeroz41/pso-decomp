@@ -96,8 +96,8 @@ NJS_COLOR proportion_frame_colors[4];
 NJS_POINT2 proportion_marker_points[4];
 NJS_COLOR proportion_marker_colors[4];
 
-s32 *TObjCMMainMenu::get_name_buffer() {
-    return (s32 *)character_creation_name_buffer;
+char *TObjCMMainMenu::get_name_buffer() {
+    return character_creation_name_buffer;
 }
 
 s32 TObjCMMainMenu::is_not_dressing_room_mode() {
@@ -136,7 +136,7 @@ TObjCMMainMenu::TObjCMMainMenu(TObject *parent) : TObject(parent) {
     if (!(character->v2_flags & 0xA) && character->char_class == get_creation_visual_record()->char_class) {
         *character = *get_creation_visual_record();
     }
-    strncpy(character->name, (const char *)get_name_buffer(), CHARACTER_NAME_LENGTH);
+    strncpy(character->name, get_name_buffer(), CHARACTER_NAME_LENGTH);
     character->name[CHARACTER_NAME_LENGTH] = 0;
     character->extra_model = 0;
     character->v2_flags &= ~0xA;
@@ -1227,7 +1227,6 @@ void TObjCMHairMenu::run_task() {
     s16 value;
     s32 sel;
     disp_data_part2 *app;
-    s32 off;
 
     ticks++;
     if (initialized == 0) {
@@ -1274,21 +1273,22 @@ void TObjCMHairMenu::run_task() {
             }
         } else {
             app = appearance;
-            off = (sel + 4) * 2 + 56;
+            s16 *channel =
+                &app->appearance_data[sel + CM_APPEARANCE_KIND_HAIR]; // the red, green and blue after the hair
             if (creation_buttons_pressed(BUTTON_RIGHT)) {
-                *(s16 *)((s8 *)app + off) = *(s16 *)((s8 *)app + off) + 1;
+                *channel += 1;
             } else if (creation_buttons_pressed(BUTTON_LEFT)) {
-                *(s16 *)((s8 *)app + off) = *(s16 *)((s8 *)app + off) - 1;
+                *channel -= 1;
             } else if (creation_buttons_held(BUTTON_RIGHT)) {
-                *(s16 *)((s8 *)app + off) = *(s16 *)((s8 *)app + off) + 5;
+                *channel += 5;
             } else if (creation_buttons_held(BUTTON_LEFT)) {
-                *(s16 *)((s8 *)app + off) = *(s16 *)((s8 *)app + off) - 5;
+                *channel -= 5;
             }
-            value = *(s16 *)((s8 *)app + off);
+            value = *channel;
             if (value > 0xFF) {
-                *(s16 *)((s8 *)app + off) = 0xFF;
+                *channel = 0xFF;
             } else if (value < 0) {
-                *(s16 *)((s8 *)app + off) = 0;
+                *channel = 0;
             }
         }
         if (creation_buttons_pressed(BUTTON_B | BUTTON_A)) {

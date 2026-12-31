@@ -130,7 +130,7 @@ public:
     static s32 is_not_dressing_room_mode();
     // Turns the creation figure by delta.
     static void rotate_figure(s32 delta);
-    static s32 *get_name_buffer();
+    static char *get_name_buffer();
 
     static const char *class_name;
     // Which run_task handler runs.

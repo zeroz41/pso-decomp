@@ -9,9 +9,9 @@ int CharacterPreview::is_unloaded() {
     return completion_flags == 0;
 }
 
-CharacterPreview::CharacterPreview(TObject *parent, void *visual, s32 load_slot) {
+CharacterPreview::CharacterPreview(TObject *parent, const disp_data_part2 *visual, s32 load_slot) {
     CharacterPreviewLoadArgs args;
-    appearance = *(disp_data_part2 *)visual;
+    appearance = *visual;
     completion_flags = 0xFF;
     bind_appearance_texture_lists(&head_textures, &other_textures, &body_textures, &appearance);
     args.appearance = &appearance;

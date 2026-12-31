@@ -150,8 +150,8 @@ TCharaMaking::~TCharaMaking() {
     creation_main_menu_obj = NULL;
 }
 
-void *TCharaMaking::create(TObject *parent, void *appearance) {
-    creation_player_character = (disp_data_part2 *)appearance;
+void *TCharaMaking::create(TObject *parent, disp_data_part2 *appearance) {
+    creation_player_character = appearance;
     return new TCharaMaking(parent);
 }
 
@@ -352,11 +352,11 @@ void TCharaMaking::end_alpha_test_draw() {
     model_render_flags &= ~0x1;
 }
 
-s32 validate_player_visual_record(void *record) {
+s32 validate_player_visual_record(disp_data_part2 *record) {
     s32 bad;
     s32 ok;
     s32 flags;
-    disp_data_part2 *d = (disp_data_part2 *)record;
+    disp_data_part2 *d = record;
     s32 i;
     CharacterClassAppearance *row;
     s32 v;

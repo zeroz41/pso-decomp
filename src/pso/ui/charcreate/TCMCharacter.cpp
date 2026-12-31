@@ -345,7 +345,13 @@ s32 TCMCharacter::bind_model_parts(NJS_OBJECT **selected, const char **names, Cr
         names++;
         parts++;
     }
+#ifdef __MWERKS__
+    // The original indexes from the end of the parts just bound, past them; apply_character_appearance sets the node
+    // again from the chosen head.
     chara_select_head_node = parts[appearance->appearance_data[part]].model;
+#else
+    chara_select_head_node = (parts - count)[appearance->appearance_data[part]].model;
+#endif
     return model_index;
 }
 
@@ -743,10 +749,10 @@ s32 TAdSinglePlyChrSelectGC::map_button_code(s32 code) {
 // model's chunk list with the region weights: positions, normals (renormalised)
 // and the upper half of the Ninja flags word.
 s32 blend_shape_chunk_vertices(void) {
-    s32 *a;
-    s32 *b;
-    s32 *c;
-    s32 *d;
+    u32 *a;
+    u32 *b;
+    u32 *c;
+    u32 *d;
     s32 n;
     s32 extra;
     s32 count;
@@ -759,16 +765,16 @@ s32 blend_shape_chunk_vertices(void) {
     NodeFlagEntry *dst = creation_shape_blend.destination;
     for (k = 0; k < 3; k++) {
     }
-    d = (s32 *)dst->object->chunk_model->vertex_list;
-    a = (s32 *)creation_shape_blend.sources[0]->object->chunk_model->vertex_list;
-    b = (s32 *)creation_shape_blend.sources[1]->object->chunk_model->vertex_list;
-    c = (s32 *)creation_shape_blend.sources[2]->object->chunk_model->vertex_list;
+    d = dst->object->chunk_model->vertex_list;
+    a = creation_shape_blend.sources[0]->object->chunk_model->vertex_list;
+    b = creation_shape_blend.sources[1]->object->chunk_model->vertex_list;
+    c = creation_shape_blend.sources[2]->object->chunk_model->vertex_list;
     for (n = 1000; n > 0; n--) {
         extra = TAdSinglePlyChrSelectGC::map_button_code(*d & 0xFF);
         if (extra < 0) {
             break;
         }
-        count = (u32)d[1] >> 16;
+        count = d[1] >> 16;
         d += 2;
         a += 2;
         b += 2;
