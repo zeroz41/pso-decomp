@@ -610,7 +610,7 @@ void TBoss1Dragon::load_resources() {
     boss1_dragon_capture_flags = 0;
     boss1_dragon_main_instance = NULL;
 
-    NJS_MOTION *lift_motion = reinterpret_cast<NJS_MOTION *>(boss1_dragon_resource->motions[13].motion);
+    NJS_MOTION *lift_motion = boss1_dragon_resource->motions[13].motion;
     NJS_MDATA2 *data = static_cast<NJS_MDATA2 *>(lift_motion->mdata);
     for (i = 0; i < 1; i++) {
         nodes = static_cast<NJS_MKEY_F *>(data[i].p[0]);
@@ -632,7 +632,7 @@ void TBoss1Dragon::load_resources() {
     nodes[39].key[1] += 18.5f;
     nodes[40].key[1] += 30.0f;
 
-    NJS_MOTION *land_motion = reinterpret_cast<NJS_MOTION *>(boss1_dragon_resource->motions[12].motion);
+    NJS_MOTION *land_motion = boss1_dragon_resource->motions[12].motion;
     data = static_cast<NJS_MDATA2 *>(land_motion->mdata);
     nodes = static_cast<NJS_MKEY_F *>(data->p[0]);
     nodes[41].key[1] += 21.0f;

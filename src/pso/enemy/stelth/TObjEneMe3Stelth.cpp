@@ -1148,7 +1148,7 @@ void TObjEneMe3Stelth::state_f_attack(s32 reason) {
             if (entry != NULL) {
                 push_matrix();
                 set_matrix_identity(0);
-                post_translate_matrix((f32 *)&this->position);
+                post_translate_matrix(&this->position.x);
                 rotate_matrix_y(0, this->rotation.y);
                 matrix_mult_vec_array(NULL, entry, points, 2);
                 pop_matrix();
@@ -1817,7 +1817,7 @@ void TObjEneMe3Stelth::draw_with_debug_info() {
             }
         }
         push_matrix();
-        post_translate_matrix((f32 *)&position);
+        post_translate_matrix(&position.x);
         rotate_matrix_y(0, rotation.y);
         scale_matrix(0, 1.0f, 1.0f, 1.0f);
         {
@@ -2035,7 +2035,7 @@ void TObjEneMe3Stelth::state_cast_barta(s32 reason) {
             if (this->is_passing_frame(10.0f)) {
                 this->advance_animation();
                 push_matrix_from(identity_matrix);
-                post_translate_matrix((f32 *)&this->position);
+                post_translate_matrix(&this->position.x);
                 rotate_matrix_y(0, this->rotation.y);
                 set_motion_packed_rotation();
                 this->calc_joint_matrices(10.0f);

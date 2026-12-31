@@ -171,7 +171,7 @@ void TObjDFDemo4::draw_zanzo_parts() {
     post_translate_matrix(&pos.x);
     rotate_matrix_y(NULL, angle);
     for (i = 0; i < ARRAY_COUNT(zanzo_parts); i++) {
-        set_texture_list(reinterpret_cast<NJS_TEXLIST *>(zanzo_parts[i].texlist));
+        set_texture_list(zanzo_parts[i].texlist);
         draw_model_motion(zanzo_parts[i].model, zanzo_parts[i].motion, 120.0f);
     }
     clear_motion_packed_rotation();
@@ -189,7 +189,7 @@ void TObjDFDemo4::draw_body_parts() {
         post_translate_matrix(&pos.x);
         rotate_matrix_y(NULL, angle);
         for (i = 0; i < ARRAY_COUNT(body_parts); i++) {
-            set_texture_list(reinterpret_cast<NJS_TEXLIST *>(body_parts[i].texlist));
+            set_texture_list(body_parts[i].texlist);
             if (i == 0) {
                 node_list->install();
             }

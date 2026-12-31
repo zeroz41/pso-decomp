@@ -447,9 +447,9 @@ BOOL TObjEnemyCustom::select_nearest_target(f32 radius) {
     } else if (enemy == NO_ENTITY_ID) {
         targetId = player;
     } else {
-        player_distance = xz_distance_squared(&position, (Vec *)&find_entity_by_id(player)->position);
-        targetId = player_distance < xz_distance_squared(&position, (Vec *)&find_entity_by_id(enemy)->position) ? player
-                                                                                                                : enemy;
+        player_distance = xz_distance_squared(&position, &find_entity_by_id(player)->position);
+        targetId =
+            player_distance < xz_distance_squared(&position, &find_entity_by_id(enemy)->position) ? player : enemy;
     }
     target = static_cast<TObjAction *>(find_active_entity_by_id(targetId));
     if (target != NULL) {

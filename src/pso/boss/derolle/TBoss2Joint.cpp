@@ -81,7 +81,7 @@ void TBoss2Joint::init_params() {
     color = 0xFFFFFFFF;
     shell_alpha = 1.0f;
     flash = 0.0f;
-    flash_color = *(NJS_ARGB *)joint_flash_colors;
+    flash_color = joint_flash_colors[0];
 }
 
 TBoss2Joint::~TBoss2Joint() {

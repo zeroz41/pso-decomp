@@ -75,7 +75,7 @@ void TObjNpcEnemy::render() {
     if (is_not_jungle_grass()) {
         model_render_flags |= 1;
     }
-    set_texture_list(reinterpret_cast<NJS_TEXLIST *>(this->texlist));
+    set_texture_list(this->texlist);
     push_matrix_from(0);
     translate_matrix_vec3(0, &this->position);
     entry = this->entry;

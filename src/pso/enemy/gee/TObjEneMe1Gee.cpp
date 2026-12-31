@@ -639,7 +639,7 @@ void TObjEneMe1Gee::start_fade_sequence(s32 sequence) {
 }
 
 void TObjEneMe1Gee::set_core_color(const NJS_ARGB *color) {
-    this->core_color = *(NJS_ARGB *)color;
+    this->core_color = *color;
     this->update_packed_color();
 }
 

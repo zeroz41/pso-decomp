@@ -44,7 +44,7 @@ TObjEneMe1GiGueBomb::TObjEneMe1GiGueBomb(Vec *start, u16 target_id, Angle3 *angl
     }
     pop_matrix();
     timer = delay;
-    target = (Vec *)&((TObjAction *)find_entity_by_id(target_id))->body_center.x;
+    target = &((TObjAction *)find_entity_by_id(target_id))->body_center;
     {
         Angle3 ang;
         ang.x = 0;

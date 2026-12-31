@@ -637,7 +637,7 @@ void TObjEneMe1Canadin::start_fade_sequence(s32 sequence) {
 }
 
 void TObjEneMe1Canadin::set_core_color(const NJS_ARGB *color) {
-    core_color = *(NJS_ARGB *)color;
+    core_color = *color;
     pack_color_rgba();
 }
 
