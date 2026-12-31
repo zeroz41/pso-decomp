@@ -68,7 +68,7 @@ enum symbol_chat_state_id {
 };
 
 struct TWindowSubSymbolChat : public TObject {
-    static void *instance;
+    static TWindowSubSymbolChat *instance;
     TWindowSubSymbolChat(TObject *parent, s32 client);
     virtual ~TWindowSubSymbolChat();
     static const char *class_name;

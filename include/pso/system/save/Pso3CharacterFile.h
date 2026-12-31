@@ -11,9 +11,7 @@
 
 // The save record of a PSO3_CHARACTER slot: the CharacterSaveRecord layout with four bank rows.
 struct Pso3CharacterSaveRecord {
-    Pso3CharacterSaveRecord() {
-        ((TAdSinglePlyChrSelectGC *)guild_card)->init_guild_card_tag();
-    }
+    Pso3CharacterSaveRecord() {}
 
     s32 flags;
     s32 creation_seconds;
@@ -28,8 +26,7 @@ struct Pso3CharacterSaveRecord {
     s32 bank_item_count;
     s32 bank_meseta;
     BankItemRecord bank_items[4];
-    // Set up by init_guild_card_tag.
-    u8 guild_card[144];
+    SavedGuildCard guild_card;
     SymbolChatPreset symbol_chat_presets[12];
     ChatShortcut chat_shortcuts[20];
     char short_mail_text[172];

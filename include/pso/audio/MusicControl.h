@@ -88,7 +88,7 @@ extern s32 music_slot_sample_counts[];
 extern f32 music_fade_volumes[];
 extern char music_slot_entries[][32];
 
-u8 *get_current_slot_entry();
+const char *get_current_slot_entry();
 void set_and_notify_default();
 void send_neg30();
 void release_bgm_resource();

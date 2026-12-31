@@ -146,9 +146,9 @@ void TAdSelectCurGC::run_task() {
     }
 }
 
-void TAdSelectCurGC::append_entry(const void *position) {
+void TAdSelectCurGC::append_entry(const NJS_POINT2 *position) {
     if (entry_count < ARRAY_COUNT(entry_positions)) {
-        entry_positions[entry_count] = *static_cast<const NJS_POINT2 *>(position);
+        entry_positions[entry_count] = *position;
         quads[entry_count].x0 = cursor_end_cap_width + entry_positions[entry_count].x;
         quads[entry_count].y0 = entry_positions[entry_count].y;
         quads[entry_count].x1 = quads[entry_count].x0 + (cursor_size.x - cursor_end_caps_width);

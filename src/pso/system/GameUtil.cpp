@@ -800,7 +800,7 @@ s32 take_snapshot(void) {
         }
         *countp = count;
         memset(&card, 0, sizeof(card));
-        strcpy(card.filename, episode_i_and_ii_card_filename.game_name);
+        strcpy(card.filename, episode_i_and_ii_card_filename);
         strcpy(card.title, snapshot_card_title);
         memcpy(card.key, snapshot_card_icon, sizeof(card.key));
         set_card_banner_and_icon(&card, 4);
@@ -1025,7 +1025,7 @@ s32 ScreenSnapshotCard::start_snapshot_write() {
     // The size of the pointer, not of the image: only the image's first four bytes are cleared.
     memset(snapshot_buffer, 0, sizeof(snapshot_buffer));
     memset(&c, 0, sizeof(c));
-    strcpy(c.filename, episode_i_and_ii_card_filename.game_name);
+    strcpy(c.filename, episode_i_and_ii_card_filename);
     strcpy(c.title, snapshot_card_title);
     memcpy(c.key, snapshot_card_icon, sizeof(c.key));
     set_card_banner_and_icon(&c, 4);

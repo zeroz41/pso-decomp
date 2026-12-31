@@ -63,7 +63,7 @@ const char *get_player_name_copy_buffer(void) {
     return player_name_copy_buffer;
 }
 
-void copy_name(char *name) {
+void copy_name(const char *name) {
     strncpy(player_name_copy_buffer, name, sizeof(player_name_copy_buffer));
     if (strncmp(name, "..", 16) == 0) {
         clear_player_name_copy_buffer();

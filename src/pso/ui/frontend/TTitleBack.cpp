@@ -34,9 +34,13 @@ void clear_lobby_global_flags(void) {
 
 void free_lobby_global_flags() {}
 
-// frame is not set: it starts with the word the object heap's block held.
+// The original leaves frame unset: it starts with the word the object heap's block held. On the console that word is
+// negative, so the pulse and the rings' flash, drawn while frame % 300 is near 150, do not show. Elsewhere it is set so.
 TTitleBack::TTitleBack(TTitle *scene) : TObject((TObject *)scene) {
     this->scene = scene;
+#ifndef __MWERKS__
+    frame = (s32)0x80000000;
+#endif
 }
 
 TTitleBack::~TTitleBack() {}

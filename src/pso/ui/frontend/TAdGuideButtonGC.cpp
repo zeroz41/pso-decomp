@@ -8,8 +8,14 @@
 #include "pso/system/vector.h"
 #include "ArrayCount.h"
 
-// The label call passes the label size as a fourth float, which the white-text helper ignores.
+#ifdef __MWERKS__
+// The original's label call is compiled as passing the label size too, which the white-text helper does not take.
 extern "C" s32 draw_menu_font_string_white(const char *, f32, f32, f32);
+#define DRAW_LABEL_TEXT(text, x, y) draw_menu_font_string_white(text, x, y, 22.0f)
+#else
+#include "pso/ui/font/MenuFontGlyphs.h"
+#define DRAW_LABEL_TEXT(text, x, y) draw_menu_font_string_white(text, x, y)
+#endif
 
 extern const NJS_POINT2 guide_button_atlas_origins[4] = {
     { 212.0f, 78.0f },
@@ -136,5 +142,5 @@ void TAdGuideButtonGC::draw_quad(int style) {
 }
 
 void TAdGuideButtonGC::draw_label(int style, const char *text) {
-    draw_menu_font_string_white(text, 22.0f + quads[0].x0, 1.0f + quads[0].y0, 22.0f);
+    DRAW_LABEL_TEXT(text, 22.0f + quads[0].x0, 1.0f + quads[0].y0);
 }

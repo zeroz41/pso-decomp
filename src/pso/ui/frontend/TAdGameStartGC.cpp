@@ -152,6 +152,6 @@ void TAdGameStartGC::destroy_windows() {
 
 void TAdGameStartGC::render() {}
 
-NJS_TEXNAME texture_f512_multiplay_texnames[1] = { { (char *)"f512_multiplay", 0, { 0 } } };
+NJS_TEXNAME texture_f512_multiplay_texnames[1] = { { "f512_multiplay", 0, { 0 } } };
 NJS_TEXLIST texture_f512_multiplay_descriptor = { texture_f512_multiplay_texnames, 1 };
 const char *ad_game_start_name_ptr = "TAdGameStartGC";

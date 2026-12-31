@@ -9,6 +9,7 @@
 #include "pso/system/Difficulty.h"
 #include "pso/ui/chat/SymbolChatPreset.h"
 #include "pso/ui/chat/ChatShortcut.h"
+#include "pso/player/GuildCardEntry.h"
 
 // A character's battle mode results: wins in each place (first to fourth) and battles left early.
 // The client keeps the remaining counts and values only to send them on.
@@ -54,8 +55,7 @@ struct CharacterSaveRecord {
     s32 bank_item_count; // rows of bank_items in use
     s32 bank_meseta;     // meseta kept in the bank
     BankItemRecord bank_items[200];
-    // The player's own GuildCardEntry (set_com_card_window fills it); set up by init_guild_card_tag.
-    u8 guild_card[144];
+    SavedGuildCard guild_card; // the player's own card (set_com_card_window fills it)
     SymbolChatPreset symbol_chat_presets[12];
     ChatShortcut chat_shortcuts[CHAT_SHORTCUT_COUNT];
     char short_mail_text[SHORT_MAIL_TEXT_SIZE]; // the auto-reply text

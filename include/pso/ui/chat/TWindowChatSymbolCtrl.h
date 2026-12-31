@@ -4,7 +4,7 @@
 #include "pso/system/task/TObject.h"
 
 struct TWindowChatSymbol;
-struct TWindowSubComCardList;
+struct TWindowMenu;
 
 class TWindowChatSymbolCtrl : public TObject {
 public:
@@ -15,8 +15,8 @@ public:
     int get_selected_index();
     int is_decided();
     int is_cancelled();
-    TWindowSubComCardList *preset_list; // the 12 symbol chat presets (inferred)
-    TWindowChatSymbol *chat_symbol;     // the symbol chat editor it opens (inferred)
+    TWindowMenu *preset_list;       // the 12 symbol chat presets (inferred)
+    TWindowChatSymbol *chat_symbol; // the symbol chat editor it opens (inferred)
 };
 
 LAYOUT_ASSERT(TWindowChatSymbolCtrl_size, sizeof(TWindowChatSymbolCtrl) == 0x24);

@@ -75,7 +75,7 @@ void TObjPlayer::set_com_card_window(s32 client) {
     own_guild_card = NULL;
     record = get_character_save_record((u32)client);
     if (record != NULL) {
-        card = (GuildCardEntry *)record->guild_card;
+        card = (GuildCardEntry *)record->guild_card.bytes;
         if (card != NULL) {
             card->fill_from_char(client);
             own_guild_card = card;

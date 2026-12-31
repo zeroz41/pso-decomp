@@ -70,7 +70,7 @@ TWindowSubShortCutList *TWindowSubShortCutList::create(const NJS_POINT2 *positio
 }
 
 void TWindowSubShortCutList::refresh_entries() {
-    s32 *chat_shortcut;
+    ChatShortcut *chat_shortcut;
     const char *text;
     s32 i;
     s32 index;
@@ -80,22 +80,21 @@ void TWindowSubShortCutList::refresh_entries() {
     i = 0;
     index *= 4;
     do {
-        chat_shortcut = (s32 *)get_chat_shortcut(index);
-        switch (*chat_shortcut) {
+        chat_shortcut = get_chat_shortcut(index);
+        switch (chat_shortcut->value) {
         case CHAT_SHORTCUT_KIND_NONE:
             add_shortcut_entry(index, ITEM_LIST_ICON_NONE, 0, index);
             break;
         case CHAT_SHORTCUT_KIND_TEXT:
-            text = get_chat_shortcut_text(chat_shortcut + 1);
+            text = get_chat_shortcut_text(&chat_shortcut->body);
             add_shortcut_entry(index, 18, text, index);
             break;
         case CHAT_SHORTCUT_KIND_WORD_SELECT:
-            TWindowDD::format_message(reinterpret_cast<WordSelectMessage *>(chat_shortcut + 1),
-                                      get_shared_text_buffer(), (u16)local_client_id);
+            TWindowDD::format_message(&chat_shortcut->body.message, get_shared_text_buffer(), (u16)local_client_id);
             add_shortcut_entry(index, 16, get_shared_text_buffer(), index);
             break;
         case CHAT_SHORTCUT_KIND_SYMBOL_CHAT: {
-            SymbolChatPreset *preset = TWindowChat::open_symbol_chat(chat_shortcut + 1);
+            SymbolChatPreset *preset = TWindowChat::open_symbol_chat(&chat_shortcut->body.symbol_chat_preset);
             const char *d = preset->get_symbol_chat_data();
             add_shortcut_entry(index, 17, d, index);
             break;

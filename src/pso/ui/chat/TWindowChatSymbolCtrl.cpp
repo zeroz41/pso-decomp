@@ -22,7 +22,7 @@ TWindowChatSymbolCtrl::TWindowChatSymbolCtrl(TObject *parent) : TObject(parent) 
     s32 i;
     const char *text;
     SymbolChatPreset *symbol_chat_preset;
-    preset_list = (TWindowSubComCardList *)create_window_menu_default(&preset_list_pos, 12);
+    preset_list = create_window_menu_default(&preset_list_pos, 12);
     i = 0;
     do {
         symbol_chat_preset = get_symbol_chat_preset(i);

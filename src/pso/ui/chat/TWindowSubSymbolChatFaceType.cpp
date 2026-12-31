@@ -25,10 +25,10 @@ SymbolChatFaceTypeWindowLayout symbol_chat_face_type_layout_entries = {
     4,
     1,
     {
-        { LAYOUT_RECORD_SPRITE_PART, { 16.0f, 16.0f }, { 60.0f, 60.0f }, 2.0f, 194.0f, 0.5f, -1, &hud_texlist, 0xA, 4 },
-        { LAYOUT_RECORD_SPRITE_PART, { 96.0f, 16.0f }, { 60.0f, 60.0f }, 2.0f, 130.0f, 0.5f, -1, &hud_texlist, 0xA, 4 },
-        { LAYOUT_RECORD_SPRITE_PART, { 16.0f, 96.0f }, { 60.0f, 60.0f }, 66.0f, 130.0f, 0.5f, -1, &hud_texlist, 0xA, 4 },
-        { LAYOUT_RECORD_SPRITE_PART, { 96.0f, 96.0f }, { 60.0f, 60.0f }, 66.0f, 194.0f, 0.5f, -1, &hud_texlist, 0xA, 4 },
+        { LAYOUT_RECORD_SPRITE_PART, { 16.0f, 16.0f }, { 60.0f, 60.0f }, 2.0f, 194.0f, 0.5f, 0xFFFFFFFF, &hud_texlist, 0xA, 4 },
+        { LAYOUT_RECORD_SPRITE_PART, { 96.0f, 16.0f }, { 60.0f, 60.0f }, 2.0f, 130.0f, 0.5f, 0xFFFFFFFF, &hud_texlist, 0xA, 4 },
+        { LAYOUT_RECORD_SPRITE_PART, { 16.0f, 96.0f }, { 60.0f, 60.0f }, 66.0f, 130.0f, 0.5f, 0xFFFFFFFF, &hud_texlist, 0xA, 4 },
+        { LAYOUT_RECORD_SPRITE_PART, { 96.0f, 96.0f }, { 60.0f, 60.0f }, 66.0f, 194.0f, 0.5f, 0xFFFFFFFF, &hud_texlist, 0xA, 4 },
     },
 };
 // clang-format on
@@ -94,7 +94,7 @@ void TWindowSubSymbolChatFaceType::render() {
 void TWindowSubSymbolChatFaceType::update_parts_entries() {
     s32 i;
     for (i = 0; i < 4; i++) {
-        TWindowItemTexture *e = (TWindowItemTexture *)get_array_entry(i);
+        TWindowItemTexture *e = static_cast<TWindowItemTexture *>(get_array_entry(i));
         e->color = TWindowSubSymbolChatPartsSet::get_parts_color(*color);
     }
 }
@@ -104,7 +104,7 @@ void TWindowSubSymbolChatFaceType::draw_face_selection(WindowDrawContext *contex
     TWindowItemTexture *face;
     NJS_POINT2 corner;
     entry_index = get_face_index();
-    face = (TWindowItemTexture *)get_array_entry(entry_index);
+    face = static_cast<TWindowItemTexture *>(get_array_entry(entry_index));
     corner.x = face->pos.x - 3.0f;
     corner.y = face->pos.y - 3.0f;
     draw_selection_corners(context, (f32 *)&corner, 66.0f, 0.3f);

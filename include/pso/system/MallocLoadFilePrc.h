@@ -47,7 +47,7 @@ s32 is_load_reset_pending();
 // The name copy_name last stored: a string of up to 16 characters.
 const char *get_player_name_copy_buffer(void);
 
-void copy_name(char *name);
+void copy_name(const char *name);
 
 void clear_player_name_copy_buffer(void);
 

@@ -7,7 +7,6 @@
 class TWindowBase;
 struct TWindowMenu;
 struct TWindowMessage;
-struct TWindowSubComCardList;
 
 struct TAdMultiSaveGC : public TObject {
     // The run_task steps, named after the code each case runs (nothing sets step 9).
@@ -36,7 +35,7 @@ struct TAdMultiSaveGC : public TObject {
     TWindowBase *load_error_window;  // STATE_LOAD_SAVE: system file or save load fails
     TWindowMenu *retry_menu;         // STATE_LOAD_ERROR: 1 leaves (FADE_OUT), 0 retries (NO_CARD)
     static void queue_destruction(TObject *fade);
-    TWindowSubComCardList *create_save_or_exit_menu();
+    TWindowMenu *create_save_or_exit_menu();
     TWindowMessage *create_saving_message();
     TWindowMessage *create_card_status_message();
     TWindowMessage *create_load_error_message();

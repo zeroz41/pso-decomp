@@ -153,7 +153,7 @@ void TScene::load_current_floor() {
         scene_resource_index = res.terrain;
         ent = tbl[res.terrain].map_name;
     }
-    copy_name((char *)current_floor_name);
+    copy_name(current_floor_name);
     load_scene_rel_file(ent);
     if (scene_material_root != NULL && scene_material_root->texlist != NULL) {
         found = 0;
@@ -432,7 +432,7 @@ void load_floor_scene(void) {
         scene_resource_index = res.terrain;
         ent = tbl[res.terrain].map_name;
     }
-    copy_name((char *)current_floor_name);
+    copy_name(current_floor_name);
     load_scene_map_file(ent);
     load_scene_collision_file(ent);
     if (scene_material_root != NULL && scene_material_root->texlist != NULL) {

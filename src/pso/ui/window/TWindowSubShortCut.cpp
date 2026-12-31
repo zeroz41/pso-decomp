@@ -157,8 +157,8 @@ void TWindowSubShortCut::run_task() {
             this->chat_window = NULL;
         }
         if (this->shortcut_window == NULL) {
-            this->shortcut_window = new TWindowShortCut(get_window_layout_position(115), this->shortcut_slot,
-                                                        (s32 *)&this->chat_submission);
+            this->shortcut_window =
+                new TWindowShortCut(get_window_layout_position(115), this->shortcut_slot, &this->chat_submission);
         }
         if (this->confirm_window == NULL) {
             this->confirm_window = open_register_confirm_prompt();

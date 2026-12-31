@@ -8,11 +8,12 @@ class WindowHeading;
 #include "pso/ui/window/TWindowBase.h"
 #include "pso/ui/window/WindowLayoutRecord.h"
 
+struct ChatShortcut;
 struct TWindowChatSymbol;
 struct TWindowMessageQuest;
 
 struct TWindowShortCut : public TWindowBase {
-    TWindowShortCut(const NJS_POINT2 *position, s32 index, s32 *chat_shortcut);
+    TWindowShortCut(const NJS_POINT2 *position, s32 index, ChatShortcut *chat_shortcut);
     virtual ~TWindowShortCut();
     static const char *class_name;
     virtual void render();
@@ -20,9 +21,9 @@ struct TWindowShortCut : public TWindowBase {
     TWindowMessageQuest *preview_window; // text preview of a text or word-select shortcut
     TWindowChatSymbol *symbol_preview;   // preview of a symbol-chat shortcut
     s32 shortcut_index;
-    s32 *shortcut; // the shortcut record (s32 kind, then its payload)
+    ChatShortcut *shortcut;
     virtual void run_task();
-    void show_shortcut(s32 index, s32 *shortcut);
+    void show_shortcut(s32 index, ChatShortcut *shortcut);
 };
 
 LAYOUT_ASSERT(TWindowShortCut_size, sizeof(TWindowShortCut) == 0x74);

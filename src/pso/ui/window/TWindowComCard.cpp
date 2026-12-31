@@ -163,15 +163,15 @@ void update_com_card_display(WindowLayoutEntries *entries, GuildCardEntry *card)
     TWindowItemString *tC;
     TWindowItemString *t8;
     TWindowItemString *t10;
-    void **s = entries->items;
+    TWindowItem **s = entries->items;
     s32 n;
     s32 id;
-    t0 = (TWindowItemString *)s[0];
-    tC = (TWindowItemString *)s[3];
-    t8 = (TWindowItemString *)s[2];
-    t10 = (TWindowItemString *)s[4];
-    t4 = (TWindowItemString *)s[1];
-    t14 = (TWindowItemString *)s[5];
+    t0 = static_cast<TWindowItemString *>(s[0]);
+    tC = static_cast<TWindowItemString *>(s[3]);
+    t8 = static_cast<TWindowItemString *>(s[2]);
+    t10 = static_cast<TWindowItemString *>(s[4]);
+    t4 = static_cast<TWindowItemString *>(s[1]);
+    t14 = static_cast<TWindowItemString *>(s[5]);
     t0->set_text_entry_string(card->get_name(), 0x220);
     n = card->get_language();
     if (n > ARRAY_COUNT(com_card_status_text_table) - 1) {

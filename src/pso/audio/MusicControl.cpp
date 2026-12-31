@@ -568,9 +568,9 @@ void set_and_notify_default() {
     set_and_notify(0);
 }
 
-u8 *get_current_slot_entry() {
+const char *get_current_slot_entry() {
     if (music_state == MUSIC_STATE_PLAYING) {
-        return (u8 *)music_slot_entries[music_fade_slot_index];
+        return music_slot_entries[music_fade_slot_index];
     }
-    return (u8 *)lobby_current_slot_entry;
+    return lobby_current_slot_entry;
 }

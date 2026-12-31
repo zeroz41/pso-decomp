@@ -50,7 +50,8 @@ u32 TAdSinglePlyChrSelectGC::check_slot_flags(s32 slot, u32 mask) {
         if (slot >= 7) {
             return 0;
         }
-        flags = *(u32 *)((u8 *)secondary_card_character_save_buffer + slot * 0x2798 + 0x420);
+        CharacterSaveRecord *record = &secondary_card_character_save_buffer->slots[slot].record;
+        flags = record->flags;
         return (u8)((flags & mask) != 0);
     }
     return 0;
@@ -117,7 +118,7 @@ void TAdChrSelPlyPlateGC::set_cursor_column(s32 column) {
     cursor_col = column;
 }
 
-u8 player_number_text_buffer[128];
+char player_number_text_buffer[128];
 
 static const ChrSelPlateLayout multi_chr_select_plate_layout = { 180.0f, 38.0f, { 0xDD, 0x90, 0x48, 0x00 }, 0 };
 static const NJS_POINT2 multi_chr_select_character_slot_positions[4] = {
@@ -363,8 +364,7 @@ void TAdMultiPlyChrSelectGC::run_task() {
                 if (count_selected_slots() > 0) {
                     if (this->show_flag_notice == 0) {
                         if (is_controller_connected(get_last_selected_player())) {
-                            this->guide->set_line(0, reinterpret_cast<const char *>(
-                                                         this->format_player_number_text(get_last_selected_player())));
+                            this->guide->set_line(0, (this->format_player_number_text(get_last_selected_player())));
                             this->guide->set_line(1, "");
                         } else {
                             this->guide->set_line(0, "");
@@ -570,17 +570,15 @@ void TAdMultiPlyChrSelectGC::update_wait_controllers() {
     if (!is_controller_connected(0)) {
         if (this->guide_state != GUIDE_NO_CONTROLLER_1) {
             this->guide_state = GUIDE_NO_CONTROLLER_1;
-            guide->set_line(
-                0, reinterpret_cast<const char *>((get_localized_text_entry(
-                       TEXT_GROUP_MULTI_CHARACTER_SELECT, TEXT_MULTI_CHARACTER_SELECT_NO_CONTROLLER_IN_SOCKET_1))));
+            guide->set_line(0, ((get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT,
+                                                          TEXT_MULTI_CHARACTER_SELECT_NO_CONTROLLER_IN_SOCKET_1))));
             guide->set_line(1, "");
         }
     } else if (count_ready() < 2) {
         if (this->guide_state != GUIDE_NEEDS_2_CONTROLLERS) {
             this->guide_state = GUIDE_NEEDS_2_CONTROLLERS;
-            guide->set_line(
-                0, reinterpret_cast<const char *>((get_localized_text_entry(
-                       TEXT_GROUP_MULTI_CHARACTER_SELECT, TEXT_MULTI_CHARACTER_SELECT_REQUIRES_2_CONTROLLERS))));
+            guide->set_line(0, ((get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT,
+                                                          TEXT_MULTI_CHARACTER_SELECT_REQUIRES_2_CONTROLLERS))));
             guide->set_line(1, "");
         }
     } else {
@@ -1850,9 +1848,9 @@ s32 TAdMultiPlyChrSelectGC::cursor_to_card_index(s32 cursor) {
     }
 }
 
-u8 *TAdMultiPlyChrSelectGC::format_player_number_text(s32 player_number) {
+char *TAdMultiPlyChrSelectGC::format_player_number_text(s32 player_number) {
     memset(player_number_text_buffer, 0, sizeof(player_number_text_buffer));
-    sprintf((char *)player_number_text_buffer,
+    sprintf(player_number_text_buffer,
             get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT,
                                      TEXT_MULTI_CHARACTER_SELECT_SELECT_PLAYER_CHARACTER),
             player_number + 1);
@@ -1868,7 +1866,7 @@ void TAdMultiPlyChrSelectGC::update_guide_text(s32 cursor) {
                 guide->set_line(1, "");
                 return;
             }
-            guide->set_line(0, reinterpret_cast<const char *>(this->format_player_number_text(get_clamped_cursor())));
+            guide->set_line(0, (this->format_player_number_text(get_clamped_cursor())));
             guide->set_line(1, "");
             break;
         default:
@@ -1877,7 +1875,7 @@ void TAdMultiPlyChrSelectGC::update_guide_text(s32 cursor) {
                 guide->set_line(1, "");
                 return;
             }
-            guide->set_line(0, reinterpret_cast<const char *>(this->format_player_number_text(cursor)));
+            guide->set_line(0, (this->format_player_number_text(cursor)));
             guide->set_line(1, "");
             break;
         }

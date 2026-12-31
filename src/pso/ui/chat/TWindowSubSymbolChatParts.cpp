@@ -36,9 +36,9 @@ SymbolChatPartsWindowLayout symbol_chat_parts_layout_entries = {
     3,
     1,
     {
-        { LAYOUT_RECORD_SPRITE_PART, { 89.0f, 14.0f }, { 50.0f, 40.0f }, 178.0f, 168.0f, 0.4f, -1, &hud_texlist, 0xA, 4 },
-        { LAYOUT_RECORD_SPRITE_PART, { 14.0f, 14.0f }, { 32.0f, 32.0f }, 0.0f, 192.0f, 0.5f, -1, &hud_texlist, 0xA, 4 },
-        { LAYOUT_RECORD_SPRITE_PART, { 94.0f, 14.0f }, { 32.0f, 32.0f }, 128.0f, 208.0f, 0.6f, -1, &hud_texlist, 0xA, 4 },
+        { LAYOUT_RECORD_SPRITE_PART, { 89.0f, 14.0f }, { 50.0f, 40.0f }, 178.0f, 168.0f, 0.4f, 0xFFFFFFFF, &hud_texlist, 0xA, 4 },
+        { LAYOUT_RECORD_SPRITE_PART, { 14.0f, 14.0f }, { 32.0f, 32.0f }, 0.0f, 192.0f, 0.5f, 0xFFFFFFFF, &hud_texlist, 0xA, 4 },
+        { LAYOUT_RECORD_SPRITE_PART, { 94.0f, 14.0f }, { 32.0f, 32.0f }, 128.0f, 208.0f, 0.6f, 0xFFFFFFFF, &hud_texlist, 0xA, 4 },
     },
 };
 // clang-format on
@@ -128,9 +128,9 @@ void TWindowSubSymbolChatParts::show_face_parts(s32 *mirror_mode) {
     TWindowItemTexture *e0;
     this->mirror_mode = mirror_mode;
     *this->mirror_mode = 0;
-    e2 = (TWindowItemTexture *)get_array_entry(2);
-    e0 = (TWindowItemTexture *)get_array_entry(0);
-    *(u16 *)e2 |= 2;
+    e2 = static_cast<TWindowItemTexture *>(get_array_entry(2));
+    e0 = static_cast<TWindowItemTexture *>(get_array_entry(0));
+    e2->flags |= 2;
     e0->set_sprite_dimensions(32.0f, 32.0f);
     e0->set_sprite_uv_from_pixels(185.0f, 22.0f);
     e0->texture = 0;
@@ -163,8 +163,8 @@ void TWindowSubSymbolChatParts::draw_part_icons(WindowDrawContext *ctx) {
     f32 x;
     f32 h;
     row = 0;
-    e1 = (TWindowItemTexture *)get_array_entry(1);
-    e0 = (TWindowItemTexture *)get_array_entry(0);
+    e1 = static_cast<TWindowItemTexture *>(get_array_entry(1));
+    e0 = static_cast<TWindowItemTexture *>(get_array_entry(0));
     h = 32.0f;
     for (i = 0; i < item_count; row++) {
         off = 40.0f * (f32)row;
@@ -203,9 +203,9 @@ void TWindowSubSymbolChatParts::draw_part_choices(WindowDrawContext *ctx) {
     int k;
 
     row = 0;
-    a = (TWindowItemTexture *)get_array_entry(1);
-    b = (TWindowItemTexture *)get_array_entry(2);
-    c = (TWindowItemTexture *)get_array_entry(0);
+    a = static_cast<TWindowItemTexture *>(get_array_entry(1));
+    b = static_cast<TWindowItemTexture *>(get_array_entry(2));
+    c = static_cast<TWindowItemTexture *>(get_array_entry(0));
     i = 0;
     lo = 8.0f;
     hi = 32.0f;
@@ -247,9 +247,9 @@ void TWindowSubSymbolChatParts::draw_preset_parts(WindowDrawContext *ctx) {
     col = 0;
     row = 0;
     chat = &TWindowSubSymbolChat::get_instance()->payload;
-    e1 = (TWindowItemTexture *)get_array_entry(1);
-    e2 = (TWindowItemTexture *)get_array_entry(2);
-    e0 = (TWindowItemTexture *)get_array_entry(0);
+    e1 = static_cast<TWindowItemTexture *>(get_array_entry(1));
+    e2 = static_cast<TWindowItemTexture *>(get_array_entry(2));
+    e0 = static_cast<TWindowItemTexture *>(get_array_entry(0));
     e1->texture = 10;
     e1->color = -1;
     e0->color = -1;

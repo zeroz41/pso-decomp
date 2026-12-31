@@ -23,6 +23,7 @@
 #include "pso/ui/charcreate/CharacterAppearance.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/ui/window/HeadingEntry.h"
+#include "pso/ui/window/TWindowItemNumber.h"
 #include "fused.h"
 #include "pso/player/PlayerClassFlags.h"
 #include "pso/technique/TechniqueId.h"

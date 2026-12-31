@@ -383,8 +383,8 @@ s32 TCheckMemoryCard::has_system_file(s32 chan) {
 
 s32 TCheckMemoryCard::has_save_files(s32 chan) {
     if (TAdPlayerLoadGC::find_card_file(chan, pso_system_card_filename) != MEMCARD_RESULT_OK ||
-        TAdPlayerLoadGC::find_card_file(chan, pso_character_card_filename.filename) != MEMCARD_RESULT_OK ||
-        TAdPlayerLoadGC::find_card_file(chan, pso_guildcard_card_filename.filename) != MEMCARD_RESULT_OK) {
+        TAdPlayerLoadGC::find_card_file(chan, pso_character_card_filename) != MEMCARD_RESULT_OK ||
+        TAdPlayerLoadGC::find_card_file(chan, pso_guildcard_card_filename) != MEMCARD_RESULT_OK) {
         return 0;
     }
     return 1;

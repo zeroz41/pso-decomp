@@ -25,7 +25,7 @@
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/system/ControllerInputState.h"
 
-static const f32 enter_password_item_rect_table[2][2] = { { 155.0f, 231.0f }, { 155.0f, 251.0f } };
+static const NJS_POINT2 enter_password_item_rect_table[2] = { { 155.0f, 231.0f }, { 155.0f, 251.0f } };
 const char *TAdEnterPasswordGC::class_name = "TAdEnterPasswordGC";
 
 typedef void (TAdEnterPasswordGC::*StateHandler)();
@@ -73,7 +73,7 @@ void TAdEnterPasswordGC::open_keyboard_window() {
     callback_window = create_default_callback();
     if (select_cursor != NULL) {
         select_cursor->reset_entries();
-        select_cursor->append_entry(enter_password_item_rect_table[0]);
+        select_cursor->append_entry(&enter_password_item_rect_table[0]);
         select_cursor->lock_navigation();
     }
     password_entry_keyboard_control =
@@ -125,11 +125,11 @@ void TAdEnterPasswordGC::update_password_input() {
         if (cur != 0) {
             if (select_cursor != NULL) {
                 select_cursor->reset_entries();
-                select_cursor->append_entry(enter_password_item_rect_table[1]);
+                select_cursor->append_entry(&enter_password_item_rect_table[1]);
             }
         } else if (select_cursor != NULL) {
             select_cursor->reset_entries();
-            select_cursor->append_entry(enter_password_item_rect_table[0]);
+            select_cursor->append_entry(&enter_password_item_rect_table[0]);
         }
     }
     if ((select_cursor->confirmation_result() == 1) && password_entry_keyboard_control->is_confirmed()) {

@@ -5867,7 +5867,7 @@ force_active:
   - get_shop_rare_tool_pool_count__Fl
   - is_placed__13PlacementSlotFv
   - update_area_count_text__11TWindowAreaFv
-  - apply_object_part_sprites
+  - apply_object_part_sprites__FP19WindowLayoutEntriesll
   - apply_face_appearance_sprite__FP19WindowLayoutEntriesUc
   - has_unconvertible_char__19TWindowKeyBoardBaseFPUc
   - draw_pan_arrows__21TWindowSubAreaMapDispFP17WindowDrawContext

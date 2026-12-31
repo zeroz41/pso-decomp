@@ -6,10 +6,11 @@
 
 struct WindowDrawContext;
 struct GuildCardRecord;
+class TWindowItem;
 
 struct WindowLayoutEntries {
     u32 count;
-    void **items;
+    TWindowItem **items;
 
     void destroy_all_items();
     // The user sort window's rows: name, ship, block and team of the card's owner.

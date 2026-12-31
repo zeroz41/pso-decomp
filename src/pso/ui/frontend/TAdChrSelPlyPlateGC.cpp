@@ -299,7 +299,7 @@ s32 TAdMultiPlyChrSelectGC::is_controller_connected(s32 port) {
     if ((port < 0) || (port > ARRAY_COUNT(multiplayer_controller_device_codes) - 1)) {
         return 0;
     }
-    return *(s32 *)((s8 *)(*(s32 **)((s8 *)get_pad_slot(multiplayer_controller_device_codes[port]) + 0x30)) + 0) & 1;
+    return *get_pad_slot(multiplayer_controller_device_codes[port])->conn & 1;
 }
 
 void TAdChrSelPlyPlateGC::show_selected_slot_tags() {

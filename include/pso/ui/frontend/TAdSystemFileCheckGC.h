@@ -5,6 +5,8 @@
 
 struct TWindowMessage;
 struct TWindowMenu;
+class TAdBackGC;
+class TAdBackTxtGC;
 
 // What check_system_file_status reports about the Memory Card in Slot A (0 when all is well). Every one but
 // CARD_BUSY sends the scene to the time set scene.
@@ -84,8 +86,8 @@ public:
     state_id state; // the entry of system_file_check_state_table that is running
     s32 status;     // what check_system_file_status reported
     s32 language;
-    void *back;
-    void *back_text;
+    TAdBackGC *back;
+    TAdBackTxtGC *back_text;
     TWindowMessage *message_window;
     TWindowMenu *menu_window;
 };
