@@ -1,8 +1,6 @@
 #include <musyx/runtime/musyx_internal.h>
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 u8 s3dCallCnt;
 SND_EMITTER *s3dEmitterRoot;
@@ -679,6 +677,4 @@ void s3dInit(s32 flags) {
     s3dUseMaxVoices = (flags & 2) != 0;
 }
 
-#ifdef __cplusplus
 }
-#endif

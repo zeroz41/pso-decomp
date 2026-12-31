@@ -2,9 +2,7 @@
 #include <string.h>
 #include <musyx/runtime/musyx_internal.h>
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 static inline void DLsetdelay(_SND_REVHI_DELAYLINE * dl, s32 lag) {
     dl->outPoint = dl->inPoint - (lag * 4);
@@ -109,6 +107,4 @@ void ReverbHICallback(s32 *left, s32 *right, s32 *surround, _SND_REVHI_WORK *rv)
     }
 }
 
-#ifdef __cplusplus
 }
-#endif

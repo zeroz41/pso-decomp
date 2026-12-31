@@ -2,9 +2,7 @@
 #include "types.h"
 #include <musyx/runtime/musyx_internal.h>
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 u8 dspSlave[6624] __attribute__((aligned(32))) = {
 #include "assets/dspSlave.inc"
@@ -12,6 +10,4 @@ u8 dspSlave[6624] __attribute__((aligned(32))) = {
 
 u16 dspSlaveLength = sizeof(dspSlave);
 
-#ifdef __cplusplus
 }
-#endif

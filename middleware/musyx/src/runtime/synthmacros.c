@@ -2,9 +2,7 @@
 #include <musyx/musyx.h>
 #include <musyx/runtime/musyx_internal.h>
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 extern u8 DebugMacroSteps;
 extern SynthVoice *macActiveList;
@@ -1863,6 +1861,4 @@ SynthVoice *macTimeQueue;
 u64 macRealTime;
 SynthMacroStep cstep;
 
-#ifdef __cplusplus
 }
-#endif

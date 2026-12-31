@@ -47,9 +47,7 @@ static SynthMacMainTab dataMacMainTab[512];
 static SynthMacSubTab dataMacSubTabmem[2048];
 static SynthFXGroup dataFXGroups[128];
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 u16 dataSmpSDirNum;
 u16 dataCurveNum;
@@ -662,6 +660,4 @@ void dataInit(u32 smpBase, u32 smpLength) {
     hwInitSampleMem(smpBase, smpLength);
 }
 
-#ifdef __cplusplus
 }
-#endif

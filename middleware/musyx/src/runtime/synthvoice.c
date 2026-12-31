@@ -38,9 +38,7 @@ static SynthVoiceList voiceList[64];
     (n)->prev = NULL;                              \
     vidFree = (n);
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 u32 vidCurrentId;
 SynthVidList *vidRoot;
 SynthVidList *vidFree;
@@ -49,12 +47,8 @@ u8 voiceMusicRunning;
 u8 voiceFxRunning;
 u8 voiceListInsert;
 u8 voiceListRoot;
-#ifdef __cplusplus
 }
-#endif
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 void vidInit(void) {
     s32 i;
@@ -688,6 +682,4 @@ void voiceInitLastStarted(void) {
     }
 }
 
-#ifdef __cplusplus
 }
-#endif

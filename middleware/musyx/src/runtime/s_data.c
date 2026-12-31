@@ -34,9 +34,7 @@ typedef struct SynthFXData {
     FX_TAB fx[1];
 } SynthFXData;
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 extern s16 sp;
 
@@ -318,6 +316,4 @@ u32 sndSeqPlayEx(u16 sgid, u16 sid, void *arrfile, SynthPlayPara *para, s32 stud
 
 s16 sp;
 
-#ifdef __cplusplus
 }
-#endif

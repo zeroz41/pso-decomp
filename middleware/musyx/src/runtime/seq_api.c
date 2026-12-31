@@ -1,9 +1,7 @@
 #include <musyx/musyx.h>
 #include <musyx/runtime/musyx_internal.h>
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 void sndSeqSpeed(u32 seqId, u16 speed) {
     hwDisableIrq();
@@ -33,6 +31,4 @@ u16 seqGetMIDIPriority(u8 midiSet, u8 midi) {
     return seqMIDIPriority[midiSet][midi];
 }
 
-#ifdef __cplusplus
 }
-#endif

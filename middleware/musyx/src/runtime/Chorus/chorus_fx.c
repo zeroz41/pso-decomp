@@ -1,8 +1,6 @@
 #include <musyx/runtime/musyx_internal.h>
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 static float rsmpTab12khz[512] = {
     0.097503662109f,  0.802215576172f,  0.101593017578f,  -0.000976562500f, 0.093505859375f,
@@ -236,6 +234,4 @@ u32 sndAuxCallbackPrepareChorus(SND_AUX_CHORUS *chorus) {
     return 0;
 }
 
-#ifdef __cplusplus
 }
-#endif

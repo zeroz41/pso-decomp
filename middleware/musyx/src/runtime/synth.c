@@ -2,9 +2,7 @@
 #include <musyx/musyx.h>
 #include <musyx/runtime/musyx_internal.h>
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 static u32 synthTicksPerSecond[9][16];
 static SynthJobTab synthJobTable[32];
@@ -1149,6 +1147,4 @@ void synthInit(u32 mixFrq, u32 numVoices) {
     hwSetMesgCallback(synthHWMessageHandler);
 }
 
-#ifdef __cplusplus
 }
-#endif

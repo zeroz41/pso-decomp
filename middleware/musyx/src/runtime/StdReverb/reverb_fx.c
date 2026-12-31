@@ -1,9 +1,7 @@
 #include <musyx/musyx.h>
 #include <musyx/runtime/musyx_internal.h>
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 void sndAuxCallbackReverbHI(u8 reason, SND_AUX_INFO *info, void *user) {
     SND_AUX_REVERBHI *rev = (SND_AUX_REVERBHI *)user;
@@ -24,6 +22,4 @@ void sndAuxCallbackPrepareReverbHI(SND_AUX_REVERBHI *rev) {
                    rev->damping, rev->preDelay, rev->crosstalk);
 }
 
-#ifdef __cplusplus
 }
-#endif
