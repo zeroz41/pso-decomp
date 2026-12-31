@@ -164,7 +164,6 @@
 #include "pso/object/collision/TObjBgmColCtrl.h"
 #include "pso/object/base/AttackKind.h"
 #include "pso/object/base/ActorStatusFlags.h"
-#include "pso/system/CxxRuntime.h"
 #include "pso/player/PhotonBlastResults.h"
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"

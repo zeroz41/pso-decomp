@@ -194,7 +194,6 @@ const f64 player_radians_to_angle_scale = RADIANS_TO_ANGLE;
 #include "pso/item/ItemType.h"
 #include "pso/object/collision/TObjBgmColCtrl.h"
 #include "pso/object/base/AttackKind.h"
-#include "pso/system/CxxRuntime.h"
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"
 #include "pso/system/GlobalNewDelete.h"
