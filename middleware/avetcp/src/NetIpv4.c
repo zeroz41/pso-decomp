@@ -18,7 +18,7 @@
 #include <avetcp/NetIpv6Route.h>
 #include <avetcp/NetApi.h>
 /* The object header the stack's records share (laid out like TObject's fields). */
-u16 calc_pseudo_header_checksum(s32 src, s32 dst, s8 proto, NetPacket *pkt, s16 flag);
+net16 calc_pseudo_header_checksum(s32 src, s32 dst, s8 proto, NetPacket *pkt, s16 flag);
 
 #include <stddef.h>
 
@@ -37,7 +37,7 @@ s32 ipv4_term(void) {
     return 0;
 }
 
-s16 ipv4_input(u8 *ip, s16 len, s16 iface);
+s16 ipv4_input(u8 *ip, s16 len, s16 iface, s16 handle);
 s16 init_ipv4_interfaces(void) {
     s16 i;
     Ipv4RawSocket *e;
@@ -54,11 +54,11 @@ s16 init_ipv4_interfaces(void) {
         e++;
     }
     g->id = 1;
-    register_protocol_handler(0x800, (NetProtocolHandler)ipv4_input);
+    register_protocol_handler(0x800, ipv4_input);
     return 0;
 }
 
-static inline u16 ip_header_checksum(void *p, s16 n)
+static inline net16 ip_header_checksum(void *p, s16 n)
 {
   u32 s = ones_complement_sum(p, n);
   s = (s >> 16) + (s & 0xFFFF);
@@ -69,7 +69,7 @@ static inline u16 ip_header_checksum(void *p, s16 n)
 #pragma push
 #pragma opt_propagation off
 
-s16 ipv4_input(u8 *ip, s16 len, s16 iface)
+s16 ipv4_input(u8 *ip, s16 len, s16 iface, s16 handle)
 {
   u16 total_len;
   u16 hlen;
@@ -104,7 +104,7 @@ s16 ipv4_input(u8 *ip, s16 len, s16 iface)
   dst.family = 4;
   NetMemcpy(&dst.ipv4, &h->dst, 4);
   hlen = (h->ver_ihl & 0xF) * 4;
-  total_len = h->len;
+  total_len = net_to_cpu16(h->len);
   data_len = total_len - hlen;
   if (hlen < 20)
   {
@@ -140,7 +140,7 @@ s16 ipv4_input(u8 *ip, s16 len, s16 iface)
       }
     }
   }
-  frag_off = h->frag;
+  frag_off = net_to_cpu16(h->frag);
   if (frag_off & (~0x4000))
   {
     if (frag_off & 0x2000)
@@ -152,7 +152,7 @@ s16 ipv4_input(u8 *ip, s16 len, s16 iface)
       more_frags = 0;
     }
     frag_off = frag_off & 0x1FFF;
-    pkt = fragment_input(ip, hlen, data_len, h->ttl, h->id, &src, frag_off, more_frags, iface);
+    pkt = fragment_input(ip, hlen, data_len, h->ttl, net_to_cpu16(h->id), &src, frag_off, more_frags, iface);
     if (pkt == 0)
     {
       return 0;
@@ -298,7 +298,7 @@ s16 ipv4_input(u8 *ip, s16 len, s16 iface)
 
 s16 AT_IP4_Forward(u32 dst, u32 src, u8 *pkt, s16 len, s16 iface)
 {
-  u16 frag;
+  net16 frag;
   u8 df;
   u8 ttl;
   u16 cksum;
@@ -340,10 +340,10 @@ s16 AT_IP4_Forward(u32 dst, u32 src, u8 *pkt, s16 len, s16 iface)
     return -1;
   }
   NetMemcpy(&frag, pkt + 6, 2);
-  flags = frag & (~0x1FFF);
-  df = frag & 0x4000;
-  frag_off = (u8) (frag & 0x1FFF);
-  frag &= ~0x1FFF;
+  flags = net_to_cpu16(frag) & (~0x1FFF);
+  df = net_to_cpu16(frag) & 0x4000;
+  frag_off = (u8) (net_to_cpu16(frag) & 0x1FFF);
+  frag &= cpu_to_net16(~0x1FFF);
   ttl = pkt[8];
   ttl -= 1;
   if (ttl < 1)
@@ -391,19 +391,19 @@ s16 AT_IP4_Forward(u32 dst, u32 src, u8 *pkt, s16 len, s16 iface)
       {
         mtu = rem;
         tail = mtu % 8;
-        frag = flags;
+        frag = cpu_to_net16(flags);
         nunits = rem / 8;
       }
       else
       {
         tail = 0;
         nunits = max_units;
-        frag |= 0x2000;
+        frag |= cpu_to_net16(0x2000);
       }
-      frag_word = frag_off;
+      frag_word = cpu_to_net16(frag_off);
       frag_word |= frag;
       NetMemcpy(ip + 6, &frag_word, 2);
-      len_word = tail + (nunits * 8) + hlen;
+      len_word = cpu_to_net16(tail + (nunits * 8) + hlen);
       NetMemcpy(ip + 2, &len_word, 2);
       NetMemset(ip + 10, 0, 2);
       cksum = ip_header_checksum(ip, hlen / 2);
@@ -541,10 +541,10 @@ s16 AT_IP4_Send(NetPacket *pkt, u32 dst, u32 src, u8 ttl, u8 tos, u8 df, u8 prot
     return 0;
   }
   len += hlen << 2;
-  ip->len = len;
+  ip->len = cpu_to_net16(len);
   g->id += 1;
   ip->proto = proto;
-  ip->id = g->id;
+  ip->id = cpu_to_net16(g->id);
   NetMemcpy(&ip->src, &src, 4);
   NetMemcpy(&ip->dst, &dst, 4);
   if ((mtu = get_ipv4_interface_mtu(ifidx)) < 0)
@@ -556,7 +556,7 @@ s16 AT_IP4_Send(NetPacket *pkt, u32 dst, u32 src, u8 ttl, u8 tos, u8 df, u8 prot
     ip->frag = 0;
     if (df != 0)
     {
-      ip->frag = 0x4000;
+      ip->frag = cpu_to_net16(0x4000);
     }
     ip->cksum = 0;
     ip->cksum = ip_header_checksum(ip, 10);
@@ -635,11 +635,11 @@ s16 AT_IP4_Send(NetPacket *pkt, u32 dst, u32 src, u8 ttl, u8 tos, u8 df, u8 prot
     else
     {
       rem = chunk;
-      ip->frag = 0x2000;
+      ip->frag = cpu_to_net16(0x2000);
     }
-    ip->frag |= frag_off;
+    ip->frag |= cpu_to_net16(frag_off);
     rem = pp->total_bytes + (hlen << 2);
-    ip->len = rem;
+    ip->len = cpu_to_net16(rem);
     ip->cksum = 0;
     ip->cksum = ip_header_checksum(ip, 10);
     pp->total_bytes += hlen << 2;
@@ -657,9 +657,9 @@ s16 AT_IP4_Send(NetPacket *pkt, u32 dst, u32 src, u8 ttl, u8 tos, u8 df, u8 prot
   return 0;
 }
 /* The IPv4 pseudo-header a TCP or UDP checksum covers (RFC 793, RFC 768). */
-typedef struct Ipv4PseudoHeader { s32 src; s32 dst; u8 zero; s8 proto; u16 len; } Ipv4PseudoHeader;
+typedef struct Ipv4PseudoHeader { s32 src; s32 dst; u8 zero; s8 proto; net16 len; } Ipv4PseudoHeader;
 
-u16 calc_pseudo_header_checksum(s32 src, s32 dst, s8 proto, NetPacket *pkt, s16 flag) {
+net16 calc_pseudo_header_checksum(s32 src, s32 dst, s8 proto, NetPacket *pkt, s16 flag) {
     Ipv4PseudoHeader ph;
     u32 sum;
 
@@ -668,9 +668,9 @@ u16 calc_pseudo_header_checksum(s32 src, s32 dst, s8 proto, NetPacket *pkt, s16 
     ph.zero = 0;
     ph.proto = proto;
     if (flag == 0) {
-        ph.len = pkt->total_bytes - pkt->fragments[0].length;
+        ph.len = cpu_to_net16(pkt->total_bytes - pkt->fragments[0].length);
     } else {
-        ph.len = pkt->total_bytes;
+        ph.len = cpu_to_net16(pkt->total_bytes);
     }
     sum = ones_complement_sum(&ph, 6);
     sum += packet_ones_complement_sum(pkt, flag);
@@ -679,7 +679,7 @@ u16 calc_pseudo_header_checksum(s32 src, s32 dst, s8 proto, NetPacket *pkt, s16 
     return ~sum;
 }
 
-u16 calc_ip_checksum(NetPacket *packet, s16 flag) {
+net16 calc_ip_checksum(NetPacket *packet, s16 flag) {
     u32 s = packet_ones_complement_sum(packet, flag);
     s = (s >> 16) + (s & 0xFFFF);
     s += (s >> 16);

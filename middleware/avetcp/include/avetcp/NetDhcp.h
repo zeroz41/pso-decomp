@@ -1,5 +1,6 @@
 #ifndef AVETCP_NETDHCP_H
 #define AVETCP_NETDHCP_H
+#include <avetcp/NetByteOrder.h>
 #include "types.h"
 #include <stddef.h>
 
@@ -13,9 +14,9 @@ typedef struct BootpPacket {
     u8 htype;
     u8 hlen;
     u8 hops;
-    u32 xid;
-    u16 secs;
-    u16 flags;
+    net32 xid;
+    net16 secs;
+    net16 flags;
     s32 ciaddr;
     u32 yiaddr;
     u32 siaddr;
@@ -23,7 +24,7 @@ typedef struct BootpPacket {
     u8 chaddr[16];
     u8 sname[64];
     u8 file[128];
-    u32 cookie;
+    net32 cookie;
 } BootpPacket;
 
 LAYOUT_ASSERT(BootpPacket_size, sizeof(BootpPacket) == 0xF0);

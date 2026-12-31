@@ -17,14 +17,6 @@
 #include <avetcp/NetIpv6Route.h>
 #include <avetcp/NetApi.h>
 
-/* CodeWarrior: the K&R definition below takes promoted ints and narrows them on entry; elsewhere this prototype
- * narrows them at the call. */
-#ifdef __MWERKS__
-s16 NetIPv4AddRoute(u32 dst, u32 mask, u32 gateway, int origin, int type, int flags);
-#else
-s16 NetIPv4AddRoute(u32 dst, u32 mask, u32 gateway, s16 origin, u8 type, u16 flags);
-#endif
-
 #include <stddef.h>
 
 
@@ -662,7 +654,7 @@ s16 ipv4_iface_for_address(u32 ip) {
 }
 
 s16 NetIPv4IsLoopback(s32 address) {
-    if ((u32) ((address & 0xFF000000) + 0x81000000) == 0U) {
+    if ((u32) ((net_to_cpu32(address) & 0xFF000000) + 0x81000000) == 0) {
         return 1;
     }
     return 0;
@@ -689,7 +681,7 @@ s16 NetIPv4IsBroadcast(u32 address, s16 iface) {
 }
 
 s16 NetIPv4IsUnspecified(u32 address) {
-    if (address == 0U) {
+    if (address == 0) {
         return 1;
     }
     return 0;

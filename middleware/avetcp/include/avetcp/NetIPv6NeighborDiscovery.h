@@ -1,6 +1,7 @@
 #ifndef AVETCP_NETIPV6NEIGHBORDISCOVERY_H
 #define AVETCP_NETIPV6NEIGHBORDISCOVERY_H
 
+#include <avetcp/NetByteOrder.h>
 #include "types.h"
 #include <avetcp/IPv6Send.h>
 #include <avetcp/NetIpv6Route.h>
@@ -9,7 +10,7 @@
 typedef struct NetIcmpv6NeighborAdvertisement {
     u8 type;
     u8 code;
-    u16 checksum;
+    net16 checksum;
     u8 flags;
     u8 reserved[3];
     IPv6Address target;
@@ -52,8 +53,8 @@ typedef struct Ipv6NdPrefixInfoOption {
     u8 length;
     u8 prefix_len;
     u8 flags;
-    s32 valid_lifetime;
-    s32 preferred_lifetime;
+    net32 valid_lifetime;
+    net32 preferred_lifetime;
     u8 reserved[4];
     IPv6Address prefix;
 } Ipv6NdPrefixInfoOption;
@@ -63,8 +64,8 @@ LAYOUT_ASSERT(Ipv6NdPrefixInfoOption_size_check, sizeof(Ipv6NdPrefixInfoOption) 
 typedef struct Ipv6NdMtuOption {
     u8 type;
     u8 length;
-    u16 reserved;
-    s32 mtu;
+    net16 reserved;
+    net32 mtu;
 } Ipv6NdMtuOption;
 LAYOUT_ASSERT(Ipv6NdMtuOption_size_check, sizeof(Ipv6NdMtuOption) == 8);
 

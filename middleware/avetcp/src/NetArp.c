@@ -19,7 +19,7 @@
 NetPacket *alloc_packet_with_header(ArpFields *f, ArpIface *iface);
 ArpEntry *find_free_peer_entry(void);
 ArpEntry *find_oldest_peer_entry(s16 state);
-ArpEntry *find_or_add_peer_entry(s16 handler, s32 socket, u8 plen, void *paddr, u8 hlen, void *haddr, s16 state);
+ArpEntry *find_or_add_peer_entry(s16 handler, s16 socket, u8 plen, void *paddr, u8 hlen, void *haddr, s16 state);
 
 #include <stddef.h>
 
@@ -99,7 +99,7 @@ s16 forward_net_op_5args(s16 handler, s16 socket, s16 htype, s16 ptype, s16 hlen
     return register_arp_interface(handler, socket, htype, ptype, hlen, haddr, plen, paddr);
 }
 
-s16 arp_handle_packet(u8 *pkt, s16 a, s16 b, s32 c);
+s16 arp_handle_packet(u8 *pkt, s16 a, s16 b, s16 c);
 s32 arp_init(void)
 {
     ArpState *tbl = &arp_state;
@@ -170,7 +170,7 @@ static inline ArpIface *find_arp_iface(ArpState *t, s16 b, s16 c) {
 
 static inline s16 arp_header_valid(ArpHeader *pkt, ArpIface *hit) {
     if (NetMemcmp(pkt, &hit->htype, 6) == 0) {
-        if (pkt->op == 1 || pkt->op == 2) {
+        if (net_to_cpu16(pkt->op) == 1 || net_to_cpu16(pkt->op) == 2) {
             return 1;
         }
     }
@@ -185,7 +185,7 @@ static inline ArpEntry *scan_arp_entries(ArpEntry *peer, s16 n, u8 ff, u8 *p2) {
     }
     return 0;
 }
-s16 arp_handle_packet(u8 *pkt, s16 a, s16 b, s32 c)
+s16 arp_handle_packet(u8 *pkt, s16 a, s16 b, s16 c)
 {
   ArpState *t = &arp_state;
   ArpHeader *pp;
@@ -223,11 +223,11 @@ s16 arp_handle_packet(u8 *pkt, s16 a, s16 b, s32 c)
   if (peer != NULL) {
     find_or_add_peer_entry(hit->handler, hit->socket, hit->plen, in.spa, hit->hlen, in.sha, 2);
   }
-  if (pp->op == 1) {
+  if (net_to_cpu16(pp->op) == 1) {
     if (arp_match_own_address(hit, &in, buf) > 0) {
       r = alloc_packet_with_header(&out, hit);
       if (r != NULL) {
-        out.hdr->op = 2;
+        out.hdr->op = cpu_to_net16(2);
         NetMemcpy(out.sha, buf, hit->hlen);
         NetMemcpy(out.tha, in.sha, hit->hlen);
         NetMemcpy(out.spa, in.tpa, hit->plen);
@@ -307,7 +307,7 @@ static inline void send_arp_request(ArpIface *e, void *name) {
     ArpFields o;
     NetPacket *r = alloc_packet_with_header(&o, e);
     if (r != NULL) {
-        o.hdr->op = 1;
+        o.hdr->op = cpu_to_net16(1);
         NetMemcpy(o.sha, e->haddr, e->hlen);
         NetMemcpy(o.spa, e->paddr, e->plen);
         NetMemset(o.tha, 0, e->hlen);
@@ -485,8 +485,8 @@ s16 register_arp_interface(s16 handler, s16 socket, s16 htype, s16 ptype, s16 hl
     slot->socket = socket;
     slot->arp_socket = res;
     slot->index = idx;
-    slot->htype = htype;
-    slot->ptype = ptype;
+    slot->htype = cpu_to_net16(htype);
+    slot->ptype = cpu_to_net16(ptype);
     slot->hlen = hlen;
     slot->plen = plen;
     slot->op = 0;
@@ -641,7 +641,21 @@ s32 arp_free_interface(s16 id) {
     return -1;
 }
 
-ArpEntry *find_or_add_peer_entry(s16 handler, s32 socket, u8 plen, void *paddr, u8 hlen, void *haddr, s16 state) {
+static inline void send_held_packet(s16 handler, s16 socket, ArpEntry *e) {
+    NetPacket *p;
+
+    p = alloc_free_entry();
+    if (p != NULL) {
+        p->fragment_count = 1;
+        p->total_bytes = e->hold->len;
+        p->fragments[0].length = e->hold->len;
+        set_value_and_enable(&p->fragments[0].buffer, e->hold->data);
+        call_handler_by_index(handler, socket, 0, e->haddr, p);
+        release_entry(p);
+    }
+}
+
+ArpEntry *find_or_add_peer_entry(s16 handler, s16 socket, u8 plen, void *paddr, u8 hlen, void *haddr, s16 state) {
     ArpState *t = &arp_state;
     ArpEntry *e;
     NetPacket *p;
@@ -663,15 +677,7 @@ ArpEntry *find_or_add_peer_entry(s16 handler, s32 socket, u8 plen, void *paddr, 
         NetMemcpy(e->haddr, haddr, hlen);
         e->state = state;
         if (e->hold != NULL) {
-            p = alloc_free_entry();
-            if (p != NULL) {
-                p->fragment_count = 1;
-                p->total_bytes = e->hold->len;
-                p->fragments[0].length = e->hold->len;
-                set_value_and_enable(&p->fragments[0].buffer, e->hold->data);
-                call_handler_by_index(handler, socket, 0, e->haddr, p);
-                release_entry(p);
-            }
+            send_held_packet(handler, socket, e);
         }
         detach_hold(e);
         return e;

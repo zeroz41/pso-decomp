@@ -61,40 +61,42 @@ s16 PP_pap_monitor(PppFsm *fsm, u32 timeout) {
 }
 
 PppFrame *pap_build_auth_request(PppFsm *fsm);
+
+static PppFsmProtocol pap_protocol;
+static PapOptions pap_option_values;
+static char pap_peer_id_buffer[128];
+static char pap_secret_buffer[128];
+PppPapState pap_state;
+
 void PP_pap_init(PppProtoBlocks *blocks) {
-    PppPapAuthenticationState *g;
-    PppFsmProtocol *p;
     PppFsm *fsm;
     PppFsmTimer *timer;
 
-    g = &ppp_pap_authentication_state;
-    p = &g->proto;
     fsm = &blocks->pap;
     if (fsm->opts == NULL) {
         timer = &fsm->timer;
-        p->name = "Pap";
-        p->proto = 0xC023;
-        p->code_mask = 0xE;
-        p->tx_counter_index = 1;
-        p->max_terminate_attempts = 0;
-        /* The settings follow the options and name buffers in BSS. */
-        p->max_request_attempts = ((PppPapState *)(g + 1))->max_request_attempts;
-        p->max_peer_attempts = ((PppPapState *)(g + 1))->max_peer_attempts;
-        p->timeout = ((PppPapState *)(g + 1))->timeout_secs * 1000;
-        p->release_resources = fsm_noop_action;
-        p->reset_options = fsm_noop_action;
-        p->start_negotiation = fsm_noop_action;
-        p->link_opened = fsm_noop_action;
-        p->link_closed = fsm_noop_action;
-        p->finish_termination = fsm_noop_action;
-        p->build_config_request = pap_build_auth_request;
-        p->check_config_request = fsm_noop_check;
-        p->check_config_ack = fsm_noop_check;
-        p->check_config_nak = fsm_noop_check;
-        p->check_config_reject = fsm_noop_check;
+        pap_protocol.name = "Pap";
+        pap_protocol.proto = 0xC023;
+        pap_protocol.code_mask = 0xE;
+        pap_protocol.tx_counter_index = 1;
+        pap_protocol.max_terminate_attempts = 0;
+        pap_protocol.max_request_attempts = pap_state.max_request_attempts;
+        pap_protocol.max_peer_attempts = pap_state.max_peer_attempts;
+        pap_protocol.timeout = pap_state.timeout_secs * 1000;
+        pap_protocol.release_resources = fsm_noop_action;
+        pap_protocol.reset_options = fsm_noop_action;
+        pap_protocol.start_negotiation = fsm_noop_action;
+        pap_protocol.link_opened = fsm_noop_action;
+        pap_protocol.link_closed = fsm_noop_action;
+        pap_protocol.finish_termination = fsm_noop_action;
+        pap_protocol.build_config_request = pap_build_auth_request;
+        pap_protocol.check_config_request = fsm_noop_check;
+        pap_protocol.check_config_ack = fsm_noop_check;
+        pap_protocol.check_config_nak = fsm_noop_check;
+        pap_protocol.check_config_reject = fsm_noop_check;
         fsm->blocks = blocks;
-        fsm->proto = p;
-        fsm->opts = &g->options;
+        fsm->proto = &pap_protocol;
+        fsm->opts = &pap_option_values;
         fsm->max_request_attempts = fsm->proto->max_request_attempts;
         fsm->max_peer_attempts = fsm->proto->max_peer_attempts;
         fsm->max_terminate_attempts = fsm->proto->max_terminate_attempts;
@@ -207,25 +209,23 @@ void PP_pap_proc(PppFsm *self, PppFrame *source) {
 #pragma pop
 
 s32 pap_set_secret(char *source, char *pap_password, PppFsm *ppp_fsm) {
-    PppPapAuthenticationState *g;
     PapOptions *opts = ppp_fsm->pap;
     u32 n;
     u32 m;
-    g = &ppp_pap_authentication_state;
     n = NetStringLength(source);
-    if (n >= ARRAY_COUNT(g->peer_id)) {
-        n = ARRAY_COUNT(g->peer_id) - 1;
+    if (n >= ARRAY_COUNT(pap_peer_id_buffer)) {
+        n = ARRAY_COUNT(pap_peer_id_buffer) - 1;
     }
-    NetMemcpy(g->peer_id, source, n);
-    g->peer_id[n] = 0;
+    NetMemcpy(pap_peer_id_buffer, source, n);
+    pap_peer_id_buffer[n] = 0;
     m = NetStringLength(pap_password);
-    if (m >= ARRAY_COUNT(g->password)) {
-        m = ARRAY_COUNT(g->password) - 1;
+    if (m >= ARRAY_COUNT(pap_secret_buffer)) {
+        m = ARRAY_COUNT(pap_secret_buffer) - 1;
     }
-    NetMemcpy(g->password, pap_password, m);
-    g->password[m] = 0;
-    opts->peer_id = g->peer_id;
-    opts->password = g->password;
+    NetMemcpy(pap_secret_buffer, pap_password, m);
+    pap_secret_buffer[m] = 0;
+    opts->peer_id = (u8 *)pap_peer_id_buffer;
+    opts->password = (u8 *)pap_secret_buffer;
     return 0;
 }
 
@@ -296,8 +296,7 @@ s16 pap_recv_auth_request(PppFsm *fsm, PppHeader *header, PppFrame *val) {
     if (ch != -1) {
         s16 cnt;
         u8 *out;
-        p1 = pap_state.peer_id;
-        out = p1;
+        out = p1 = pap_state.peer_id;
         for (cnt = ch; cnt-- > 0;) {
             *out++ = frame_get_byte(&val);
         }
@@ -308,8 +307,7 @@ s16 pap_recv_auth_request(PppFsm *fsm, PppHeader *header, PppFrame *val) {
     if (ch != -1) {
         s16 cnt;
         u8 *out;
-        p2 = pap_state.password;
-        out = p2;
+        out = p2 = pap_state.password;
         for (cnt = ch; cnt-- > 0;) {
             *out++ = frame_get_byte(&val);
         }
@@ -387,6 +385,3 @@ PppFrame *pap_build_auth_request(PppFsm *fsm) {
     blk->len = len + 2;
     return blk;
 }
-
-PppPapState pap_state;
-PppPapAuthenticationState ppp_pap_authentication_state;

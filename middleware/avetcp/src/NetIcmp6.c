@@ -14,8 +14,8 @@ s16 icmp6_send_echo_reply(u8 type, u8 code, u8 *src, u8 *dst, NetPacket *pkt, s1
 typedef struct Icmp6ErrorInfo {
     u8 type;
     u8 code;
-    u16 checksum;
-    s32 pointer;
+    net16 checksum;
+    net32 pointer;
 } Icmp6ErrorInfo;
 LAYOUT_ASSERT(Icmp6ErrorInfo_size_check, sizeof(Icmp6ErrorInfo) == 8);
 s16 NetIPv6HandleIcmpMessage(NetPacket *pkt, u8 *src, u8 *dst, u8 hop_limit, s16 iface) {
@@ -64,14 +64,14 @@ s16 NetIPv6HandleIcmpMessage(NetPacket *pkt, u8 *src, u8 *dst, u8 hop_limit, s16
         case 17:
             set_value_and_enable(&ref, &udp);
             netbuf_copy_by_ref(&ref, &body->buffer, sizeof(udp));
-            udp_ctlinput(udp.src_port, icmp.code);
+            udp_ctlinput(net_to_cpu16(udp.src_port), icmp.code);
             break;
         case 6:
             break;
         }
         return 0;
     case 2:
-        mtu = icmp.pointer;
+        mtu = net_to_cpu32(icmp.pointer);
         if (mtu > 0 && mtu < 0x8000) {
             netbuf_ref_advance(&body->buffer, 8);
             set_value_and_enable(&ref, &ip);
@@ -216,7 +216,7 @@ s16 icmp6_send_error(NetIcmpv6Header *msg, u8 *src, s16 c, s16 flag) {
 typedef struct Icmp6MessageHeader {
     u8 type;
     u8 code;
-    u16 checksum;
+    net16 checksum;
 } Icmp6MessageHeader;
 LAYOUT_ASSERT(Icmp6MessageHeader_size_check, sizeof(Icmp6MessageHeader) == 4);
 s16 icmp6_send_echo_reply(u8 type, u8 code, u8 *src, u8 *dst, NetPacket *pkt, s16 idx) {

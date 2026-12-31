@@ -1,6 +1,7 @@
 /* The TCP layer's state and control blocks (NetTcp.c). */
 #ifndef AVETCP_NETTCPSTATE_H
 #define AVETCP_NETTCPSTATE_H
+#include <avetcp/NetByteOrder.h>
 #include "types.h"
 #include <avetcp/TcpSendQueue.h>
 #include <avetcp/IPv6Send.h>
@@ -29,15 +30,15 @@ typedef struct TcpSeqRange {
 LAYOUT_ASSERT(TcpSeqRange_size_check, sizeof(TcpSeqRange) == 8);
 /* A TCP header. */
 typedef struct TcpHdr {
-    u16 sport;
-    u16 dport;
-    u32 seq;
-    u32 ack;
+    net16 sport;
+    net16 dport;
+    net32 seq;
+    net32 ack;
     u8 off; /* data offset in 32-bit words, in the high nibble */
     u8 flags;
-    u16 win;
-    u16 sum;
-    u16 urp;
+    net16 win;
+    net16 sum;
+    net16 urp;
 } TcpHdr;
 LAYOUT_ASSERT(TcpHdr_size_check, sizeof(TcpHdr) == 0x14);
 /* A user call blocked on (or with a callback for) a TCB operation (NetApi.c). */
@@ -206,6 +207,9 @@ s32 mark_connection_closed(int nh);
 s32 abort_tcp_connection(int nh);
 void tcp_set_ip_options(int nh, void *ip4_opts, void *ip6_opts);
 s16 tcp_start_send(int nh, NetPacket *req, TcpCompletion completion, int urgent);
+s16 tcp_start_receive(int nh, NetBufferRef *destination, s32 len, TcpCompletion callback);
+s16 AT_TCP_Connect(int nh, NetworkAddress *addr, int port);
+s32 tcp_pcbbind(int nh, NetworkAddress *addr, int port);
 #else
 s16 validate_tcp_handle(s16 nh);
 s16 tcp_get_socket_handle(s16 nh);
@@ -214,6 +218,9 @@ s32 mark_connection_closed(s16 nh);
 s32 abort_tcp_connection(s16 nh);
 void tcp_set_ip_options(s16 nh, void *ip4_opts, void *ip6_opts);
 s16 tcp_start_send(s16 nh, NetPacket *req, TcpCompletion completion, u8 urgent);
+s16 tcp_start_receive(s16 nh, NetBufferRef *destination, s32 len, TcpCompletion callback);
+s16 AT_TCP_Connect(s16 nh, NetworkAddress *addr, s16 port);
+s32 tcp_pcbbind(s16 nh, NetworkAddress *addr, u16 port);
 #endif
 /* NetTcpInput.c: claim a free TCB, else the state-10 one with the smallest timers[3]; gives its index or -0x103. */
 s16 tcp_alloc_tcb(void);
@@ -221,7 +228,7 @@ s16 tcp_alloc_tcb(void);
 void tcp_sack_mark_rexmit(TcpTcb *tp, s32 first, s32 last);
 
 /* SocketProtocolRuntime.c: the TCP send and receive queues. */
-s32 tcp_user_receive(TcpTcb *self, NetBufferRef *destination, u32 len, TcpCompletion callback);
+s16 tcp_user_receive(TcpTcb *self, NetBufferRef *destination, u32 len, TcpCompletion callback);
 s32 tcp_notify_receiver(TcpTcb *self);
 void expire_timeout_entries(TcpTcb *tcb);
 s32 tcp_append_rcvbuf(NetPacket *pkt, u16 x, TcpTcb *self);

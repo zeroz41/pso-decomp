@@ -100,16 +100,16 @@ s16 udp_input(NetPacket *pkt, NetworkAddress *src, NetworkAddress *dst, s16 ifac
         } else if (compare_sockaddr(&e->localAddress, dst) != 0) {
             goto next;
         }
-        if (e->remotePort != 0 && e->remotePort != hdr.src_port) {
+        if (e->remotePort != 0 && e->remotePort != net_to_cpu16(hdr.src_port)) {
             goto next;
         }
-        if (e->localPort != hdr.dst_port) {
+        if (e->localPort != net_to_cpu16(hdr.dst_port)) {
             goto next;
         }
         pkt->total_bytes -= 8;
         frag->length -= 8;
         netbuf_ref_advance(&frag->buffer, 8);
-        if (udp_deliver(pkt, src, dst, hdr.src_port, e->receiveCallback, i) != 0) {
+        if (udp_deliver(pkt, src, dst, net_to_cpu16(hdr.src_port), e->receiveCallback, i) != 0) {
             return -1;
         }
         return 0;
@@ -123,7 +123,18 @@ s16 udp_input(NetPacket *pkt, NetworkAddress *src, NetworkAddress *dst, s16 ifac
     return -2;
 }
 
-s16 AT_UDP_Send(s16 id, NetPacket *pkt, NetworkAddress *src, NetworkAddress *dst, u16 port, UdpSendOptions *opt) {
+#ifdef __MWERKS__
+s16 AT_UDP_Send(id, pkt, src, dst, port, opt)
+s16 id;
+NetPacket *pkt;
+NetworkAddress *src;
+NetworkAddress *dst;
+u16 port;
+UdpSendOptions *opt;
+#else
+s16 AT_UDP_Send(s16 id, NetPacket *pkt, NetworkAddress *src, NetworkAddress *dst, u16 port, UdpSendOptions *opt)
+#endif
+{
     s16 r;
     UdpControlBlock *e;
     if (id < 0 || id >= udp_runtime_state.count) {
@@ -144,9 +155,9 @@ s16 AT_UDP_Send(s16 id, NetPacket *pkt, NetworkAddress *src, NetworkAddress *dst
         return -2;
     }
     if (e->remotePort != 0) {
-        e->destinationPort = e->remotePort;
+        e->destinationPort = cpu_to_net16(e->remotePort);
     } else {
-        e->destinationPort = port;
+        e->destinationPort = cpu_to_net16(port);
     }
     if (AT_IP_IsReachable(dst, src) == 0) {
         NetDispatchSocketEvent(id, e->eventCallback, 2, 0x80);
@@ -156,7 +167,7 @@ s16 AT_UDP_Send(s16 id, NetPacket *pkt, NetworkAddress *src, NetworkAddress *dst
     if (r < 0) {
         return r;
     }
-    e->length = pkt->total_bytes + 8;
+    e->length = cpu_to_net16(pkt->total_bytes + 8);
     append_fragment(pkt, &e->sourcePort, 8);
     e->checksum = 0;
     e->checksum = calc_transport_checksum(src, dst, 17, pkt, 1);
@@ -186,7 +197,7 @@ s16 NetUdpConnect(s16 id, NetworkAddress* remoteAddress, s32 port, NetSocketEven
         NetMemset(&entry->remoteAddress, 0, sizeof(NetworkAddress));
     }
     entry->remotePort = port;
-    entry->destinationPort = port;
+    entry->destinationPort = cpu_to_net16(port);
     entry->eventCallback = eventCallback;
     entry->receiveCallback = receiveCallback;
     return 0;
@@ -196,8 +207,7 @@ s16 NetUdpBind(s16 id, NetworkAddress* localAddress, s32 port) {
     UdpControlBlock* entry;
     if (id < 0 || id >= udp_runtime_state.count) return -4;
     if (localAddress != NULL && NetValidateLocalAddress(localAddress) < 0) return -4;
-    entry = udp_runtime_state.entries;
-    entry += id;
+    entry = &udp_runtime_state.entries[id];
     if (!entry->active) return -4;
     if ((u16)port != 0) {
         s16 index = 0;
@@ -217,7 +227,7 @@ s16 NetUdpBind(s16 id, NetworkAddress* localAddress, s32 port) {
     } else {
         entry->localPort = NetUdpAllocateEphemeralPort();
     }
-    entry->sourcePort = entry->localPort;
+    entry->sourcePort = cpu_to_net16(entry->localPort);
     return 0;
 }
 

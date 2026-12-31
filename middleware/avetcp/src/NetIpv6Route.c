@@ -694,9 +694,9 @@ s16 NetIPv6AutoconfigurePrefix(Ipv6NdPrefixEvent *pi, s16 idx)
         return r;
     }
     plen = pi->prefix_len;
+    pfx = pi->prefix;
     if ((pfx && pfx) && pfx) {
     }
-    pfx = pi->prefix;
     if ((s16)plen > 0) {
         n8 = plen / 8;
         NetMemcpy(new_addr, pfx, n8);
@@ -738,7 +738,7 @@ s16 NetIPv6AutoconfigurePrefix(Ipv6NdPrefixEvent *pi, s16 idx)
     }
     pc = (s16 *)((u8 *)g + offsetof(Ipv6State, max_addrs));
     slot = g->addr_pool;
-    r = *(s16 *)((u8 *)g + offsetof(Ipv6State, max_addrs));
+    r = *pc;
     for (i = 0; i < r; i++, slot++) {
         if (slot->in_use == 0) {
             slot->in_use = 1;
@@ -1110,7 +1110,7 @@ s16 ipv6_iface_for_address(void *self) {
     s32 r;
     s16 c;
     for (i = 0, e = base->ifaces; i < base->count; i++, e++) {
-        if (*(s16 *)e == 1) {
+        if (e->state == 1) {
             r = NetMemcmp(&e->addr, self, 16);
             if (r < 0) c = -1;
             else if (r > 0) c = 1;
@@ -1213,7 +1213,7 @@ s16 NetIPv6IsValidAddress(void *self, s16 id) {
     } else {
         e = tbl->ifaces;
         e += id;
-        if (*(s16 *)e != 1) {
+        if (e->state != 1) {
             e = NULL;
         }
     }
@@ -1269,7 +1269,7 @@ s16 NetIPv6IsTentativeAddress(void *self, s16 id) {
     } else {
         e = tbl->ifaces;
         e += id;
-        if (*(s16 *)e != 1) {
+        if (e->state != 1) {
             e = NULL;
         }
     }
@@ -1335,7 +1335,7 @@ s16 NetIPv6IsAnycastAddress(void *self, s16 idx) {
     } else {
         e = tbl->ifaces;
         e += idx;
-        if (*(s16 *)e != 1) {
+        if (e->state != 1) {
             e = NULL;
         }
     }
@@ -1629,16 +1629,16 @@ s16 NetIPv6GetLinkLocalAddress(void *out, s16 idx) {
     return -0x10A;
 }
 
-s16 *get_valid_entry(s16 iface) {
-    s16 *state;
+Ipv6Iface *get_valid_entry(s16 iface) {
+    Ipv6Iface *entry;
     if ((iface < 0) || (iface >= ipv6_address_routing_state.count)) {
         return NULL;
     }
-    state = (s16 *)&ipv6_address_routing_state.ifaces[iface];
-    if ((s16) *state != 1) {
+    entry = &ipv6_address_routing_state.ifaces[iface];
+    if (entry->state != 1) {
         return NULL;
     }
-    return state;
+    return entry;
 }
 
 s32 NetIPv6MakeSolicitedNodeMulticastAddress(u8 *dst, u8 *addr) {

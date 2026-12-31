@@ -24,8 +24,13 @@ s32 init_net_subsystem_block(void) {
 
 s32 ppp_buffer_copy_out(PppFrame *frame, void* dst, s32 n)
 {
-    void NetMemcpy(void*, const void*, s16);
-    s32 m; u16 cap; u32 t;
+#ifdef __MWERKS__
+    /* CodeWarrior: with NetMemcpy's int length the compiler orders the call's arguments otherwise. */
+    void NetMemcpy(void *destination, const void *source, s16 size);
+#endif
+    s32 m;
+    u16 cap;
+    u32 t;
 
     if (dst == NULL) {
         return 0;

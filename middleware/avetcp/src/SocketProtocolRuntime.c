@@ -11,7 +11,7 @@
 
 void tcp_reass_advance(TcpTcb *o);
 
-s32 tcp_user_receive(TcpTcb *self, NetBufferRef *destination, u32 len, TcpCompletion callback) {
+s16 tcp_user_receive(TcpTcb *self, NetBufferRef *destination, u32 len, TcpCompletion callback) {
     s16 idx = self - tcp_protocol_state.tcbs;
     s32 m;
     u32 k;

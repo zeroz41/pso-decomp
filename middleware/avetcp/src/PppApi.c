@@ -236,12 +236,12 @@ static inline void ppp_fill_link_status(NetLinkStatus *status, PppProtoBlocks *b
   {
     status->ppp_up = 0;
   }
-  v0 = a->local.current.words[0];
-  v1 = a->local.current.words[1];
+  v0 = cpu_to_net32(a->local.current.words[0]);
+  v1 = cpu_to_net32(a->local.current.words[1]);
   NetMemcpy(status->addr[0], &v0, 4);
   NetMemcpy(status->addr[1], &v1, 4);
-  v0 = a->local.current.words[2];
-  v1 = a->local.current.words[3];
+  v0 = cpu_to_net32(a->local.current.words[2]);
+  v1 = cpu_to_net32(a->local.current.words[3]);
   NetMemcpy(status->addr[2], &v0, 4);
   NetMemcpy(status->addr[3], &v1, 4);
 }

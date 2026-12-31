@@ -236,7 +236,7 @@ extern s32 tcp_timers(TcpTcb *tcb, s16 timer) {
             if (tcb->idle >= keep + ((g->maxidle < keep * 8) ? g->maxidle : keep * 8)) {
                 goto drop;
             }
-            tcp_respond(&tcb->remote, &tcb->local, tcb->hdr.sport, tcb->hdr.dport, tcb->snd_una - 1, tcb->rcv_nxt, 0x10);
+            tcp_respond(&tcb->remote, &tcb->local, net_to_cpu16(tcb->hdr.sport), net_to_cpu16(tcb->hdr.dport), tcb->snd_una - 1, tcb->rcv_nxt, 0x10);
             tcb->timers[2] = (g->keepintvl < tcb->keepidle) ? g->keepintvl : tcb->keepidle;
         } else if (keep != 0) {
             tcb->timers[2] = keep;
@@ -462,17 +462,17 @@ send:
             tp->snd_nxt = tp->snd_nxt - 1;
             off -= 1;
         }
-        th->seq = tp->snd_una + off;
+        th->seq = cpu_to_net32(tp->snd_una + off);
         optp = 0;
         optlen = 0;
-        th->ack = tp->rcv_nxt;
+        th->ack = cpu_to_net32(tp->rcv_nxt);
         if (flags & 2) {
             tp->rexmit_bytes = 0;
             reset_slot_index(tp);
             opt[0] = 2;
             optp = opt;
             opt[1] = 4;
-            tmp = (tp->rcv_bufsize < (u32)mss) ? tp->rcv_bufsize : mss;
+            tmp = cpu_to_net16((tp->rcv_bufsize < (u32)mss) ? tp->rcv_bufsize : mss);
             NetMemcpy(optp + 2, &tmp, 2);
             optlen = 4;
             if (tp->sack_flags & 1) {
@@ -494,8 +494,8 @@ send:
             i = 0;
             optlen += 2;
             while (i < 5 && q->sack[0].start != q->sack[0].end && (s32)optlen + 8 <= 40) {
-                tmp4 = q->sack[0].start;
-                tmp4b = q->sack[0].end;
+                tmp4 = cpu_to_net32(q->sack[0].start);
+                tmp4b = cpu_to_net32(q->sack[0].end);
                 NetMemcpy(optp + optlen, &tmp4, 4);
                 NetMemcpy(optp + (u16)(optlen + 4), &tmp4b, 4);
                 optlen += 8;
@@ -526,9 +526,9 @@ send:
         if ((u32)recwin > tp->rcv_bufsize) {
             recwin = tp->rcv_bufsize;
         }
-        th->win = recwin;
+        th->win = cpu_to_net16(recwin);
         if ((s32)(tp->snd_up - tp->snd_nxt) > 0) {
-            th->urp = tp->snd_up - tp->snd_nxt;
+            th->urp = cpu_to_net16(tp->snd_up - tp->snd_nxt);
             flags |= 0x20;
         } else {
             tp->snd_up = tp->snd_una;
@@ -632,10 +632,10 @@ s16 tcp_respond(NetworkAddress *dst, NetworkAddress *src_addr, u16 sport, u16 dp
     if (!AT_IP_IsReachable(dst, src_addr)) {
         return -1;
     }
-    src.sport = sport;
-    src.dport = dport;
-    src.seq = seq;
-    src.ack = ack;
+    src.sport = cpu_to_net16(sport);
+    src.dport = cpu_to_net16(dport);
+    src.seq = cpu_to_net32(seq);
+    src.ack = cpu_to_net32(ack);
     src.off = 0x50;
     src.flags = flags;
     src.urp = 0;
@@ -729,12 +729,12 @@ extern TcpTcb *tcp_newconn(TcpTcb *self, TcpHdr *th, NetworkAddress *a, NetworkA
     dst = tcp_protocol_state.tcbs;
     dst += idx;
     dst->hdr.sport = self->hdr.sport;
-    v = self->hdr.dport;
+    v = net_to_cpu16(self->hdr.dport);
     if (v == 0) {
         v = th->sport;
-        dst->hdr.dport = v;
+        dst->hdr.dport = cpu_to_net16(v);
     } else {
-        dst->hdr.dport = v;
+        dst->hdr.dport = cpu_to_net16(v);
     }
 
     if (is_addr_unspecified(&self->remote)) {

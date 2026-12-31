@@ -457,8 +457,8 @@ s16 ipcp_merge_config_options(PppFrame **cursor, IpcpConfig *cfg, IpcpSide *side
     len = hdr[1] - 2;
     switch (hdr[0]) {
     case 1:
-        side->got.our_addr = (ppp_buffer_read(cursor, ipcp_option_value, 4) != 4) ? 0 : read_network_u32_be(ipcp_option_value);
-        side->got.his_addr = (ppp_buffer_read(cursor, ipcp_option_value, 4) != 4) ? 0 : read_network_u32_be(ipcp_option_value);
+        side->got.our_addr = (ppp_buffer_read(cursor, ipcp_option_value, 4) != 4) ? 0 : cpu_to_net32(read_network_u32_be(ipcp_option_value));
+        side->got.his_addr = (ppp_buffer_read(cursor, ipcp_option_value, 4) != 4) ? 0 : cpu_to_net32(read_network_u32_be(ipcp_option_value));
         len -= 8;
         if (c == 0) {
             if (cfg->peer.want.our_addr != 0) {
@@ -559,7 +559,7 @@ s16 ipcp_merge_config_options(PppFrame **cursor, IpcpConfig *cfg, IpcpSide *side
         break;
 
     case 3:
-        side->got.our_addr = (ppp_buffer_read(cursor, ipcp_option_value, 4) != 4) ? 0 : read_network_u32_be(ipcp_option_value);
+        side->got.our_addr = (ppp_buffer_read(cursor, ipcp_option_value, 4) != 4) ? 0 : cpu_to_net32(read_network_u32_be(ipcp_option_value));
         len -= 4;
         if (c == 0) {
             cfg->local.want.our_addr = side->got.our_addr;
@@ -574,7 +574,7 @@ s16 ipcp_merge_config_options(PppFrame **cursor, IpcpConfig *cfg, IpcpSide *side
         break;
 
     case 0x81:
-        side->got.dns[0] = (ppp_buffer_read(cursor, ipcp_option_value, 4) != 4) ? 0 : read_network_u32_be(ipcp_option_value);
+        side->got.dns[0] = (ppp_buffer_read(cursor, ipcp_option_value, 4) != 4) ? 0 : cpu_to_net32(read_network_u32_be(ipcp_option_value));
         len -= 4;
         if (c == 0) {
             cfg->local.want.dns[0] = side->got.dns[0];
@@ -589,7 +589,7 @@ s16 ipcp_merge_config_options(PppFrame **cursor, IpcpConfig *cfg, IpcpSide *side
         break;
 
     case 0x83:
-        side->got.dns[1] = (ppp_buffer_read(cursor, ipcp_option_value, 4) != 4) ? 0 : read_network_u32_be(ipcp_option_value);
+        side->got.dns[1] = (ppp_buffer_read(cursor, ipcp_option_value, 4) != 4) ? 0 : cpu_to_net32(read_network_u32_be(ipcp_option_value));
         len -= 4;
         if (c == 0) {
             cfg->local.want.dns[1] = side->got.dns[1];
@@ -702,7 +702,7 @@ void append_ipcp_option(PppFrame **pbuf, IpcpOptions *opt, s32 type, s32 len, Pp
     p += 2;
     switch (type) {
     case 1:
-        p = write_network_u32_be(write_network_u32_be(p, opt->our_addr), opt->his_addr);
+        p = write_network_u32_be(write_network_u32_be(p, net_to_cpu32(opt->our_addr)), net_to_cpu32(opt->his_addr));
         n -= 8;
         break;
     case 2:
@@ -714,15 +714,15 @@ void append_ipcp_option(PppFrame **pbuf, IpcpOptions *opt, s32 type, s32 len, Pp
         }
         break;
     case 3:
-        p = write_network_u32_be(p, opt->our_addr);
+        p = write_network_u32_be(p, net_to_cpu32(opt->our_addr));
         n -= 4;
         break;
     case 0x81:
-        p = write_network_u32_be(p, opt->dns[0]);
+        p = write_network_u32_be(p, net_to_cpu32(opt->dns[0]));
         n -= 4;
         break;
     case 0x83:
-        p = write_network_u32_be(p, opt->dns[1]);
+        p = write_network_u32_be(p, net_to_cpu32(opt->dns[1]));
         n -= 4;
         break;
     }

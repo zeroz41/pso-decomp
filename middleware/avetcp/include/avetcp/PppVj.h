@@ -1,6 +1,7 @@
 #ifndef AVETCP_PPPVJ_H
 #define AVETCP_PPPVJ_H
 
+#include <avetcp/NetByteOrder.h>
 #include "types.h"
 #include <avetcp/NetworkRuntime.h>
 
@@ -9,7 +10,7 @@
 
 /* An IPv4 header decoded by NetIPv4ReadHeader. */
 typedef struct ParsedIpHeader {
-    u32 src;
+    u32 src; /* the addresses are in network order, the other numbers in the CPU's */
     u32 dst;
     u16 len;
     u16 id;
@@ -90,7 +91,7 @@ typedef struct IpPseudoHeader {
     u8 dst[4];
     u8 zero;
     u8 protocol;
-    u16 length;
+    net16 length;
 } IpPseudoHeader;
 LAYOUT_ASSERT(IpPseudoHeader_size, sizeof(IpPseudoHeader) == 0xC);
 

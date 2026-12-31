@@ -98,9 +98,16 @@ s16 tcp_input(NetPacket *pkt, NetworkAddress *remote, NetworkAddress *local) {
     if ((u16)pkt->total_bytes < len) {
         goto drop;
     }
+    /* From here on hdr holds the CPU's numbers. */
+    hdr.sport = net_to_cpu16(hdr.sport);
+    hdr.dport = net_to_cpu16(hdr.dport);
+    hdr.win = net_to_cpu16(hdr.win);
+    hdr.urp = net_to_cpu16(hdr.urp);
     NetMemcpy(&tmp, &ti->seq, 4);
+    tmp = net_to_cpu32(tmp);
     NetMemcpy(&ti->seq, &tmp, 4);
     NetMemcpy(&tmp, &ti->ack, 4);
+    tmp = net_to_cpu32(tmp);
     NetMemcpy(&ti->ack, &tmp, 4);
     rem = pkt->total_bytes - len;
 retry:
@@ -121,10 +128,10 @@ retry:
             if (compare_sockaddr(&ent->remote, remote)) {
                 continue;
             }
-            if (ent->hdr.dport != hdr.sport) {
+            if (net_to_cpu16(ent->hdr.dport) != hdr.sport) {
                 continue;
             }
-            if (ent->hdr.sport != hdr.dport) {
+            if (net_to_cpu16(ent->hdr.sport) != hdr.dport) {
                 continue;
             }
             found = ent;
@@ -141,7 +148,7 @@ retry:
             if (ent->t_state != 1) {
                 continue;
             }
-            if (ent->hdr.sport != hdr.dport) {
+            if (net_to_cpu16(ent->hdr.sport) != hdr.dport) {
                 continue;
             }
             if (compare_sockaddr(&ent->remote, remote)) {
@@ -149,7 +156,7 @@ retry:
                     continue;
                 }
             }
-            if (ent->hdr.dport == hdr.sport || ent->hdr.dport == 0) {
+            if (net_to_cpu16(ent->hdr.dport) == hdr.sport || ent->hdr.dport == 0) {
                 found = ent;
                 break;
             }
@@ -237,7 +244,7 @@ retry:
                 complete_accept_request(listener_index,
                                      found->accept_cb,
                                      accepted_index, &ent_new->remote,
-                                     (s32)ent_new->hdr.sport, (s32)ent_new->hdr.dport);
+                                     (s32)net_to_cpu16(ent_new->hdr.sport), (s32)net_to_cpu16(ent_new->hdr.dport));
             }
         }
         found = ent_new;
@@ -783,7 +790,7 @@ s32 tcp_dooptions(TcpTcb *self, u8 *data, s16 total, TcpHdr *th)
           if ((sz == 4) && (th->flags & 2))
         {
           NetMemcpy(&tmp16, data + 2, 2);
-          self->peer_mss = tmp16;
+          self->peer_mss = net_to_cpu16(tmp16);
         }
           break;
 
@@ -811,10 +818,10 @@ s32 tcp_dooptions(TcpTcb *self, u8 *data, s16 total, TcpHdr *th)
           for (k = 0; k < n; k++)
           {
             NetMemcpy(&tmp, p, 4);
-            tbl[k].start = tmp;
+            tbl[k].start = net_to_cpu32(tmp);
             NetMemcpy(&tmp, p + 4, 4);
             p += 8;
-            tbl[k].end = tmp;
+            tbl[k].end = net_to_cpu32(tmp);
             if ((s32)(tbl[k].end - last) > 0)
             {
               last = tbl[k].end;
@@ -1117,7 +1124,16 @@ s16 tcp_get_socket_handle(s16 nh)
     return tcp_protocol_state.tcbs[nh].t_state;
 }
 
-s32 tcp_start_receive(s16 handle, NetBufferRef *destination, s32 len, TcpCompletion callback) {
+#ifdef __MWERKS__
+s16 tcp_start_receive(handle, destination, len, callback)
+s16 handle;
+NetBufferRef *destination;
+s32 len;
+TcpCompletion callback;
+#else
+s16 tcp_start_receive(s16 handle, NetBufferRef *destination, s32 len, TcpCompletion callback)
+#endif
+{
     s16 r;
     TcpTcb *e;
 
@@ -1395,7 +1411,15 @@ void tcp_set_ip_options(s16 idx, void *ip4_opts, void *ip6_opts)
 }
 
 u16 tcp_next_ephemeral_port(void);
-s16 AT_TCP_Connect(s16 handle, NetworkAddress *addr, s16 port) {
+#ifdef __MWERKS__
+s16 AT_TCP_Connect(handle, addr, port)
+s16 handle;
+NetworkAddress *addr;
+s16 port;
+#else
+s16 AT_TCP_Connect(s16 handle, NetworkAddress *addr, s16 port)
+#endif
+{
     s16 r;
     TcpTcb *e;
 
@@ -1420,10 +1444,10 @@ s16 AT_TCP_Connect(s16 handle, NetworkAddress *addr, s16 port) {
         return -6;
     }
     if (e->hdr.sport == 0) {
-        e->hdr.sport = tcp_next_ephemeral_port();
+        e->hdr.sport = cpu_to_net16(tcp_next_ephemeral_port());
     }
     NetMemcpy(&e->remote, addr, sizeof(e->remote));
-    e->hdr.dport = port;
+    e->hdr.dport = cpu_to_net16(port);
     if (AT_TCP_Mss(e) < 0) {
         return -6;
     }
@@ -1475,7 +1499,15 @@ extern s32 tcp_unlink_listener(s16 idx) {
     return 0;
 }
 
-s32 tcp_pcbbind(s16 idx, NetworkAddress *a, u16 id) {
+#ifdef __MWERKS__
+s32 tcp_pcbbind(idx, a, id)
+s16 idx;
+NetworkAddress *a;
+u16 id;
+#else
+s32 tcp_pcbbind(s16 idx, NetworkAddress *a, u16 id)
+#endif
+{
     s16 i;
     TcpTcb *e;
     TcpState *g;
@@ -1502,11 +1534,11 @@ s32 tcp_pcbbind(s16 idx, NetworkAddress *a, u16 id) {
         return -6;
     }
     if (id == 0) {
-        e->hdr.sport = tcp_next_ephemeral_port();
+        e->hdr.sport = cpu_to_net16(tcp_next_ephemeral_port());
     } else {
         p = g->tcbs;
         for (i = 0; i < g->count; i++) {
-            if (p->state != 0 && p != e && p->hdr.sport == id) {
+            if (p->state != 0 && p != e && net_to_cpu16(p->hdr.sport) == id) {
                 if (is_addr_unspecified(a) || is_addr_unspecified(&p->local) ||
                     compare_sockaddr(&p->local, a) == 0) {
                     if (p->t_state == 10 && (p->flags & 0x80) != 0) {
@@ -1518,7 +1550,7 @@ s32 tcp_pcbbind(s16 idx, NetworkAddress *a, u16 id) {
             }
             p++;
         }
-        e->hdr.sport = id;
+        e->hdr.sport = cpu_to_net16(id);
     }
     NetMemcpy(&e->local, a, sizeof(e->local));
     return 0;
@@ -1630,7 +1662,7 @@ static inline s16 tcp_port_in_use(TcpState *h, u16 port) {
     e = h->tcbs;
     n = h->count;
     for (i = 0; i < n; i++, e++) {
-        if (e->state == 1 && port == e->hdr.sport) {
+        if (e->state == 1 && port == net_to_cpu16(e->hdr.sport)) {
             return 1;
         }
     }
@@ -1716,7 +1748,6 @@ s16 tcp_alloc_rcv_buf(TcpTcb *tcb) {
 }
 
 s16 tcp_alloc_snd_buf(TcpTcb *tcb) {
-    unsigned char off;
     NetBufferRef buf;
 
     if (tcb->snd_buf.kind == 0) {
@@ -1727,8 +1758,7 @@ s16 tcp_alloc_snd_buf(TcpTcb *tcb) {
         set_value_and_enable(&tcb->snd_buf, buf.data);
     }
     tcb->snd_count = 0;
-    off = offsetof(TcpTcb, snd_head);
-    *(s32 *)((u8 *)tcb + off) = 0;
+    tcb->snd_head = 0;
     tcb->snd_tail = 0;
     return 0;
 }

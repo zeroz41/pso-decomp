@@ -1,6 +1,7 @@
 #ifndef AVETCP_IPV6SEND_H
 #define AVETCP_IPV6SEND_H
 
+#include <avetcp/NetByteOrder.h>
 #include "types.h"
 #include <avetcp/BufferRef.h>
 #include <avetcp/IPv6.h>
@@ -60,8 +61,8 @@ typedef struct NetSourceLinkLayerOption {
 typedef struct NetIcmpv6Header {
     u8 type;
     u8 code;
-    u16 checksum;
-    u32 reserved;
+    net16 checksum;
+    net32 reserved;
 } NetIcmpv6Header;
 
 typedef struct NetIcmpv6NeighborSolicitation {
@@ -76,12 +77,12 @@ typedef struct NetIcmpv6RouterSolicitation {
 typedef struct NetIcmpv6RouterAdvertisement {
     u8 type;
     u8 code;
-    u16 checksum;
+    net16 checksum;
     u8 cur_hop_limit;
     u8 flags;
-    u16 router_lifetime; /* seconds */
-    u32 reachable_time;  /* ms */
-    u32 retrans_timer;   /* ms */
+    net16 router_lifetime; /* seconds */
+    net32 reachable_time;  /* ms */
+    net32 retrans_timer;   /* ms */
 } NetIcmpv6RouterAdvertisement;
 
 #endif

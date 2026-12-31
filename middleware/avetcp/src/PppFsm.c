@@ -520,7 +520,10 @@ s16 ppp_fsm_send_packet(PppFsm *self, u8 code, int reply_identifier, PppFrame *p
     u8 *length_field;
     s32 identifier;
     uaddr payload_length;
-    u8 *write_network_u16_be(u8 *p, u32 v); /* declared here with other parameter types; the definition is u8 *(u8 *, u16) */
+#ifdef __MWERKS__
+    /* CodeWarrior: the length is passed without narrowing it to the parameter's u16. */
+    u8 *write_network_u16_be(u8 *p, u32 v);
+#endif
 
     if (payload == NULL) {
         PppFrame *empty = ppp_buffers.reply;
@@ -673,9 +676,9 @@ s32 NetIPv4ReadHeader(ParsedIpHeader *out, PppFrame **src) {
     }
     out->version = (h.ver_ihl >> 4) & 0xF;
     out->tos = h.tos;
-    out->len = h.len;
-    out->id = h.id;
-    frag = h.frag;
+    out->len = net_to_cpu16(h.len);
+    out->id = net_to_cpu16(h.id);
+    frag = net_to_cpu16(h.frag);
     out->frag = (frag & 0x1FFF) << 3;
     if (frag & 0x2000) {
         out->mf = 1;
@@ -689,7 +692,7 @@ s32 NetIPv4ReadHeader(ParsedIpHeader *out, PppFrame **src) {
     }
     out->ttl = h.ttl;
     out->proto = h.proto;
-    out->cksum = h.cksum;
+    out->cksum = net_to_cpu16(h.cksum);
     out->src = h.src;
     out->dst = h.dst;
     if (out->len - 20 < e->len) {
@@ -736,8 +739,8 @@ PppFrame *NetIPv4WriteHeader(ParsedIpHeader *ip, PppFrame *frame, s32 preserve_c
 
     hdr->ver_ihl = (ip->version << 4) | (n >> 2);
     hdr->tos = ip->tos;
-    hdr->len = ip->len;
-    hdr->id = ip->id;
+    hdr->len = cpu_to_net16(ip->len);
+    hdr->id = cpu_to_net16(ip->id);
     f = (s32)ip->frag >> 3;
     if (ip->df != 0) {
         f |= 0x4000;
@@ -745,11 +748,11 @@ PppFrame *NetIPv4WriteHeader(ParsedIpHeader *ip, PppFrame *frame, s32 preserve_c
     if (ip->mf != 0) {
         f |= 0x2000;
     }
-    hdr->frag = f;
+    hdr->frag = cpu_to_net16(f);
     hdr->ttl = ip->ttl;
     hdr->proto = ip->proto;
     if ((u16)preserve_checksum != 0) {
-        hdr->cksum = ip->cksum;
+        hdr->cksum = cpu_to_net16(ip->cksum);
     } else {
         hdr->cksum = 0;
     }
@@ -763,7 +766,7 @@ PppFrame *NetIPv4WriteHeader(ParsedIpHeader *ip, PppFrame *frame, s32 preserve_c
         u32 m = n;
         NetMemcpy(data, hdr, m);
         if ((u16)preserve_checksum == 0) {
-            hdr->cksum = ip_frame_checksum(frame, n);
+            hdr->cksum = cpu_to_net16(ip_frame_checksum(frame, n));
         }
         NetMemcpy(data, hdr, m);
     }

@@ -45,7 +45,7 @@ s16 ppp_link_init(void) {
     driver.multicast_ctl = ppp_link_update_multicast;
     driver.release_frame = ppp_link_free_buffer;
     driver.forward = ppp_link_forward_packet;
-    driver.output = (NetLinkOutputFn)ppp_link_send_packet;
+    driver.output = ppp_link_send_packet;
     r = register_link_handler(&driver, 2);
     if (r < 0) {
         return r;

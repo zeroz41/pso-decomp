@@ -1,6 +1,7 @@
 #ifndef AVETCP_NETSTACK_H
 #define AVETCP_NETSTACK_H
 
+#include <avetcp/NetByteOrder.h>
 #include "types.h"
 #include <avetcp/NetworkReceiveCallback.h>
 #include <avetcp/BufferRef.h>
@@ -45,7 +46,7 @@ struct Ipv4ProtocolState {
 extern "C" {
 #endif
 
-u16 calc_ip_checksum(NetPacket *packet, s16 flag);
+net16 calc_ip_checksum(NetPacket *packet, s16 flag);
 s16 dix_init(void);
 void dix_term(void);
 s16 dns_init(void);
@@ -54,7 +55,7 @@ s32 dns_close(s16 i);
 NetPacket *alloc_free_entry(void);
 void release_entry(NetPacket *pkt);
 s32 call_entry_callback(s16 i, s16 arg);
-s16 call_handler_by_index(s16 idx, s32 handle, s16 mode, void *addr, void *pkt);
+s16 call_handler_by_index(s16 idx, s16 handle, s16 mode, void *addr, void *pkt);
 s32 clear_table_entry_locked(s16 idx);
 void term_net_thread_state(void);
 s16 invoke_socket_callback(s16 i, s16 arg);
@@ -97,7 +98,7 @@ void lobby_timer_stop(PppFsmTimer *timer);
 s16 AT_IP_GetMssFromDstSrc(NetworkAddress *remote, NetworkAddress *local);
 void netbuf_copy_by_ref(NetBufferRef *dst, NetBufferRef *src, s32 len);
 s16 ipv6_transmit(NetPacket *packet, NetIPv6SendParameters *params, s16 iface, u8 *link_address);
-u16 calc_ipv6_pseudo_header_checksum(const struct IPv6Address *src, const struct IPv6Address *dst, u8 next_header, const struct NetPacket *pkt, s16 flag);
+net16 calc_ipv6_pseudo_header_checksum(const struct IPv6Address *src, const struct IPv6Address *dst, u8 next_header, const struct NetPacket *pkt, s16 flag);
 void lobby_timer_add(PppFsmTimer *timer, s32 period);
 void link_input(u8 *msg, s16 len, s16 idx, s16 second, u16 type);
 s32 arp_free_interface(s16 id);
@@ -112,7 +113,7 @@ s16 is_multicast_address(NetworkAddress *addr, s16 iface);
 s16 is_addr_unspecified(NetworkAddress *addr);
 s16 AT_IP4_IsReachable(u32 dst, u32 src);
 s16 AT_IP_IsReachable(NetworkAddress *dst, NetworkAddress *src);
-u16 calc_transport_checksum(NetworkAddress *src, NetworkAddress *dst, s8 proto, NetPacket *pkt, s16 flag);
+net16 calc_transport_checksum(NetworkAddress *src, NetworkAddress *dst, s8 proto, NetPacket *pkt, s16 flag);
 s16 AT_IP4_Send(NetPacket *pkt, u32 dst, u32 src, u8 ttl, u8 tos, u8 df, u8 proto);
 s16 AT_IP4_Forward(u32 dst, u32 src, u8 *pkt, s16 len, s16 iface);
 s16 AT_IP4_PktSend(NetPacket *self, u32 key, s16 id);
@@ -120,7 +121,7 @@ s16 AT_IP4_SrcAddrSel(u32 *out, u32 dst, s16 c);
 s16 ipv6_output(NetPacket *pkt, u8 *dst, u8 *src, NetIPv6SendOptions *opts, u8 proto);
 extern NetPacketPool lobby_udp_socket_table;
 /* Shared by the modules cut out of this unit; each is defined in the file named in its comment. */
-u16 packet_ones_complement_sum(const struct NetPacket *, s16); /* PppFraming.c */
+net16 packet_ones_complement_sum(const struct NetPacket *, s16); /* PppFraming.c */
 s16 dispatch_slot_a(s16, u8 *);                       /* NetArp.c */
 s16 dispatch_slot_b(s16, u8 *);                       /* NetArp.c */
 s16 forward_net_op(s16, u8 *, NetPacket *);                 /* NetArp.c */
@@ -144,13 +145,13 @@ s16 link_get_address_length(s16 idx, s16 handle);
 typedef struct Icmp4Header {
     u8 type;
     u8 code;
-    u16 checksum;
-    u32 unused; /* the error messages send it as 0 */
+    net16 checksum;
+    net32 unused; /* the error messages send it as 0 */
 } Icmp4Header;
 LAYOUT_ASSERT(Icmp4Header_size_check, sizeof(Icmp4Header) == 8);
 s16 icmp_input(NetPacket *pkt, u32 src, u32 dst);
 s16 icmp_send_error(Icmp4Header *icmp, IPv4Header *ip, s16 len, s16 iface);
-u16 ones_complement_sum(void *data, s16 n);
+net16 ones_complement_sum(void *data, s16 n);
 /* ICMPv6 (NetIcmp6.c). */
 s16 NetIPv6HandleIcmpMessage(struct NetPacket *pkt, u8 *src, u8 *dst, u8 hop_limit, s16 iface);
 s16 icmp6_send_error(NetIcmpv6Header *msg, u8 *src, s16 c, s16 flag);

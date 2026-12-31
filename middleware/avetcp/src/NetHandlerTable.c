@@ -63,7 +63,7 @@ s16 link_packet_length(NetPacket *pkt) {
 }
 
 static inline s32 copy_packet_out(u8 *dst, NetPacket *pkt) {
-    u8 tmp[16];
+    NetBufferRef out[2]; /* only the first is used */
     NetPacketFragment *p;
     u8 *acc;
     s16 n;
@@ -72,8 +72,8 @@ static inline s32 copy_packet_out(u8 *dst, NetPacket *pkt) {
     acc = dst;
     p = pkt->fragments + n - 1;
     while (n > 0) {
-        set_value_and_enable((NetBufferRef *)tmp, acc);
-        netbuf_copy_by_ref((NetBufferRef *)tmp, &pkt->fragments[n - 1].buffer, p->length);
+        set_value_and_enable(&out[0], acc);
+        netbuf_copy_by_ref(&out[0], &pkt->fragments[n - 1].buffer, p->length);
         acc += p->length;
         sum += p->length;
         p--;
@@ -129,7 +129,7 @@ s16 handler_table_init(void) {
     return 0;
 }
 
-s16 call_handler_by_index(s16 idx, s32 handle, s16 mode, void *addr, void *pkt) {
+s16 call_handler_by_index(s16 idx, s16 handle, s16 mode, void *addr, void *pkt) {
     LobbyHandler *e;
     if (idx < 0 || idx > lobby_handler_table_desc.count) {
         return -0x10F;

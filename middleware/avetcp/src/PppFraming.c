@@ -177,10 +177,10 @@ s32 NetTcpReadHeader(ParsedTcpHeader *record, PppFrame **pp)
   u8 cb;
   s32 ret = ppp_buffer_read(pp, &hdr, 20);
   u8 c;
-  record->src_port = hdr.sport;
-  record->dst_port = hdr.dport;
-  record->seq = hdr.seq;
-  record->ack = hdr.ack;
+  record->src_port = net_to_cpu16(hdr.sport);
+  record->dst_port = net_to_cpu16(hdr.dport);
+  record->seq = net_to_cpu32(hdr.seq);
+  record->ack = net_to_cpu32(hdr.ack);
   flags = hdr.flags;
   cb = hdr.off;
   record->urg = flags & 0x20;
@@ -190,9 +190,9 @@ s32 NetTcpReadHeader(ParsedTcpHeader *record, PppFrame **pp)
   record->syn = flags & 0x2;
   record->fin = flags & 0x1;
   cb = (cb & 0xf0) >> 2;
-  record->window = hdr.win;
-  record->checksum = hdr.sum;
-  record->urgent = hdr.urp;
+  record->window = net_to_cpu16(hdr.win);
+  record->checksum = net_to_cpu16(hdr.sum);
+  record->urgent = net_to_cpu16(hdr.urp);
   record->mss = 0;
   record->option_len = cb - 20;
   if ((((u16) ret) < 20) || (20 > cb))
@@ -246,15 +246,15 @@ s32 NetTcpReadHeader(ParsedTcpHeader *record, PppFrame **pp)
 }
 
 typedef struct TcpHeaderOut {
-    u16 src_port;
-    u16 dst_port;
-    u32 seq;
-    u32 ack;
+    net16 src_port;
+    net16 dst_port;
+    net32 seq;
+    net32 ack;
     u8 data_offset;
     u8 flags;
-    u16 window;
-    u16 checksum;
-    u16 urgent;
+    net16 window;
+    net16 checksum;
+    net16 urgent;
     u8 options[40];
 } TcpHeaderOut;
 
@@ -279,10 +279,10 @@ PppFrame *NetTcpWriteHeader(ParsedTcpHeader *record, PppFrame *frame, IpPseudoHe
     dst = buf->data;
     hp = &hdr;
     flags = 0;
-    hp->src_port = record->src_port;
-    hp->dst_port = record->dst_port;
-    hp->seq = record->seq;
-    hp->ack = record->ack;
+    hp->src_port = cpu_to_net16(record->src_port);
+    hp->dst_port = cpu_to_net16(record->dst_port);
+    hp->seq = cpu_to_net32(record->seq);
+    hp->ack = cpu_to_net32(record->ack);
     hp->data_offset = (u8)((n + 20) << 2);
     if (record->urg) {
         flags |= 0x20;
@@ -303,13 +303,13 @@ PppFrame *NetTcpWriteHeader(ParsedTcpHeader *record, PppFrame *frame, IpPseudoHe
         flags |= 0x1;
     }
     hp->flags = flags;
-    hp->window = record->window;
+    hp->window = cpu_to_net16(record->window);
     if (pseudo == NULL) {
-        hp->checksum = record->checksum;
+        hp->checksum = cpu_to_net16(record->checksum);
     } else {
         hp->checksum = 0;
     }
-    hp->urgent = record->urgent;
+    hp->urgent = cpu_to_net16(record->urgent);
     len = 0;
     if ((u16)n > len) {
         NetMemcpy(hp->options, record->options, record->option_len);
@@ -317,7 +317,7 @@ PppFrame *NetTcpWriteHeader(ParsedTcpHeader *record, PppFrame *frame, IpPseudoHe
     len = (u16)(n + 20);
     NetMemcpy(dst, hp, len);
     if (pseudo != NULL) {
-        hp->checksum = ip_pseudo_header_checksum(pseudo, buf, pseudo->length);
+        hp->checksum = cpu_to_net16(ip_pseudo_header_checksum(pseudo, buf, net_to_cpu16(pseudo->length)));
     }
     NetMemcpy(dst, hp, len);
     return buf;
@@ -817,19 +817,11 @@ s16 ppp_output_protocol(s32 a, s32 b, u16 code, PppFrame *self) {
 /* 1 while the address and control fields (LCP_OPT_ACFC) or the high protocol byte (LCP_OPT_PFC) must be sent:
    always for LCP frames, otherwise until the peer has agreed to the compression option. */
 static inline s32 ppp_keep_field(s32 is_lcp, LcpOpts *opts, s32 opt) {
-    s32 r = 1;
-    if (!is_lcp && (opts->remote.got.mask & opt)) {
-        r = 0;
-    }
-    return r;
+    return is_lcp || !(opts->remote.got.mask & opt);
 }
 
 static inline s32 ppp_protocol_field_is_two_bytes(s32 is_lcp, LcpOpts *opts, u16 proto) {
-    s32 r = 1;
-    if (ppp_keep_field(is_lcp, opts, LCP_OPT_PFC) == 0 && proto < 0xff) {
-        r = 0;
-    }
-    return r;
+    return ppp_keep_field(is_lcp, opts, LCP_OPT_PFC) || proto >= 0xff;
 }
 
 #pragma push
@@ -983,7 +975,7 @@ s32 netbuf_release(NetBufferRef *ref) {
 
 #pragma push
 #pragma opt_lifetimes off
-u16 packet_ones_complement_sum(const NetPacket *pkt, s16 flag)
+net16 packet_ones_complement_sum(const NetPacket *pkt, s16 flag)
 {
     const NetPacketFragment *e;
     u32 sum;

@@ -34,18 +34,18 @@ extern void dns_complete_query(DnsQuery *self, s16 a, s16 b);
 #include <avetcp/NetDns.h>
 
 typedef struct DnsQueryHeader {
-    u16 id;
+    net16 id;
     u8 flags_high;
     u8 flags_low;
-    u16 qd;
-    u16 an;
-    u16 ns;
-    u16 ar;
+    net16 qd;
+    net16 an;
+    net16 ns;
+    net16 ar;
 } DnsQueryHeader;
 
 typedef struct DnsQuestion {
-    s16 type;
-    s16 cls;
+    net16 type;
+    net16 cls;
 } DnsQuestion;
 
 LAYOUT_ASSERT(DnsQueryHeader_size_check, sizeof(DnsQueryHeader) == DNS_HEADER_SIZE);
@@ -53,7 +53,7 @@ LAYOUT_ASSERT(DnsQuestion_size_check, sizeof(DnsQuestion) == DNS_QUESTION_FIXED_
 
 s32 dns_compare_addr(DnsAddr *node, DnsAddr *rec);
 
-s32 dns_encode_name(u8 *dst, char *src, s32 max);
+s16 dns_encode_name(u8 *dst, char *src, s16 max);
 
 s32 dns_term(void) {
     s32 ret;
@@ -560,13 +560,13 @@ extern void dns_tick_queries(void)
             }
             base->server = e->status % *dp;
             e->timer = base->timeouts[e->status / *dp];
-            buf[0] = DNS_TYPE_A;
+            buf[0] = cpu_to_net16(DNS_TYPE_A);
             NetMemcpy((u8 *)e->msg->data + e->msg->len - DNS_QUESTION_FIXED_SIZE, &buf[0], 2);
             dst = found;
             tmp.len = e->msg->len;
             tmp.buff = e->msg->data;
             ret = udp_send(e->socket, NULL, dst, 0, NULL, 1, &tmp);
-            val = DNS_TYPE_AAAA;
+            val = cpu_to_net16(DNS_TYPE_AAAA);
             NetMemcpy((u8 *)e->msg->data + e->msg->len - DNS_QUESTION_FIXED_SIZE, &val, 2);
             if (ret < 0) {
                 e->timer = 1;
@@ -770,26 +770,25 @@ void complete_pending_request(s16 id, s16 event) {
 }
 
 s32 build_dns_query_aaaa(DnsQuery *q, char *name, s16 len) {
-    s32 dns_encode_name(u8 *dst, char *src, s16 len);
     DnsQueryHeader *h;
     u8 *body;
-    s32 n;
+    s16 n;
     s16 total;
     DnsQuestion qt;
     h = (DnsQueryHeader *)q->msg->data;
-    h->id = q->id;
+    h->id = cpu_to_net16(q->id);
     body = (u8 *)(h + 1);
     h->flags_high = 1;
     h->flags_low = 0;
-    h->qd = 1;
+    h->qd = cpu_to_net16(1);
     h->an = 0;
     h->ns = 0;
     h->ar = 0;
     total = DNS_HEADER_SIZE;
     n = dns_encode_name(body, name, len);
-    qt.type = DNS_TYPE_AAAA;
-    body += (s16)n;
-    qt.cls = DNS_CLASS_IN;
+    qt.type = cpu_to_net16(DNS_TYPE_AAAA);
+    body += n;
+    qt.cls = cpu_to_net16(DNS_CLASS_IN);
     total += n;
     NetMemcpy(body, &qt, DNS_QUESTION_FIXED_SIZE);
     total += DNS_QUESTION_FIXED_SIZE;
@@ -798,26 +797,25 @@ s32 build_dns_query_aaaa(DnsQuery *q, char *name, s16 len) {
 }
 
 s32 build_dns_query_a(DnsQuery *q, char *name, s16 len) {
-    s32 dns_encode_name(u8 *dst, char *src, s16 len);
     DnsQueryHeader *h;
     u8 *body;
-    s32 n;
+    s16 n;
     s16 total;
     DnsQuestion qt;
     h = (DnsQueryHeader *)q->msg->data;
-    h->id = q->id;
+    h->id = cpu_to_net16(q->id);
     body = (u8 *)(h + 1);
     h->flags_high = 1;
     h->flags_low = 0;
-    h->qd = 1;
+    h->qd = cpu_to_net16(1);
     h->an = 0;
     h->ns = 0;
     h->ar = 0;
     total = DNS_HEADER_SIZE;
     n = dns_encode_name(body, name, len);
-    qt.type = DNS_TYPE_A;
-    body += (s16)n;
-    qt.cls = DNS_CLASS_IN;
+    qt.type = cpu_to_net16(DNS_TYPE_A);
+    body += n;
+    qt.cls = cpu_to_net16(DNS_CLASS_IN);
     total += n;
     NetMemcpy(body, &qt, DNS_QUESTION_FIXED_SIZE);
     total += DNS_QUESTION_FIXED_SIZE;
@@ -825,13 +823,13 @@ s32 build_dns_query_a(DnsQuery *q, char *name, s16 len) {
     return 0;
 }
 
-s32 dns_encode_name(u8 *dst, char *src, s32 max)
+s16 dns_encode_name(u8 *dst, char *src, s16 max)
 {
     s8 c;
     s16 i;
     u8 n;
     u8 *len = dst;
-    s32 ret;
+    s16 ret;
     n = 0;
     i = 0;
     dst++;
@@ -880,7 +878,7 @@ s16 dns_parse_reply(DnsQuery *self)
   s32 rcode;
   s32 r;
   len = p->len;
-  if (hdr->id != (u16) s->id)
+  if (net_to_cpu16(hdr->id) != (u16) s->id)
   {
     return -1;
   }
@@ -921,7 +919,7 @@ s16 dns_parse_reply(DnsQuery *self)
 
   cur = (u8 *)(hdr + 1);
   len -= DNS_HEADER_SIZE;
-  t = hdr->qd;
+  t = net_to_cpu16(hdr->qd);
   if (t != 0)
   {
     n = t;
@@ -935,7 +933,7 @@ s16 dns_parse_reply(DnsQuery *self)
     }
 
   }
-  cnt = hdr->an;
+  cnt = net_to_cpu16(hdr->an);
   if (cnt != 0)
   {
     while (((s16) cnt) > 0)
@@ -983,14 +981,14 @@ extern s32 dns_parse_answer_record(DnsQuery *self, u8 *rr, s32 avail) {
     }
     NetMemcpy(&hdr, rr, DNS_RR_HEADER_SIZE);
     ret += DNS_RR_HEADER_SIZE;
-    rdlength = hdr.rdlength;
+    rdlength = net_to_cpu16(hdr.rdlength);
     if (m < (s16) ret + (s16) rdlength) {
         return avail;
     }
     ret += rdlength;
-    switch (hdr.rclass) {
+    switch (net_to_cpu16(hdr.rclass)) {
     case DNS_CLASS_IN:
-        switch (hdr.type) {
+        switch (net_to_cpu16(hdr.type)) {
         case DNS_TYPE_A: {
             host = self->req.lookup.host;
             if (host == 0) {
@@ -1012,7 +1010,7 @@ extern s32 dns_parse_answer_record(DnsQuery *self, u8 *rr, s32 avail) {
                 found->host = host;
                 append_to_list(host, found);
             }
-            found->ttl = hdr.ttl;
+            found->ttl = net_to_cpu32(hdr.ttl);
             break;
         }
         case DNS_TYPE_CNAME: {
@@ -1043,13 +1041,13 @@ extern s32 dns_parse_answer_record(DnsQuery *self, u8 *rr, s32 avail) {
                 found->host = host;
                 append_to_list(host, found);
             }
-            found->ttl = hdr.ttl;
+            found->ttl = net_to_cpu32(hdr.ttl);
             break;
         }
         case DNS_TYPE_PTR: {
             DnsPtr *ptr = self->req.ptr.entry;
             if (ptr != 0) {
-                ptr->ttl = hdr.ttl;
+                ptr->ttl = net_to_cpu32(hdr.ttl);
                 dns_expand_name(self, rr + DNS_RR_HEADER_SIZE, rdlength, ptr->name);
             }
             break;

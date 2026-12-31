@@ -7,9 +7,9 @@
 #include <stddef.h>
 
 /* A protocol handler: NetRunProtocolDispatchLoop passes it a received frame's payload, its length (detail), the
-   link it came in on (first) and the link's channel handle (second); ipv4_input and ipv6_input take only the first
-   three.  The result is not used. */
-typedef s16 (*NetProtocolHandler)(u8 *frame, s16 len, s16 link, s32 handle);
+   link it came in on (first) and the link's channel handle (second); ipv4_input and ipv6_input ignore the
+   last.  The result is not used. */
+typedef s16 (*NetProtocolHandler)(u8 *frame, s16 len, s16 link, s16 handle);
 
 typedef struct NetProtocolHandlerEntry {
     s16 used;

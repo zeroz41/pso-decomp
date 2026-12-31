@@ -130,7 +130,7 @@ void message_thread_loop(void) {
 
 void signal_network_message(u8 v) {
     network_message_pending_count++;
-    OSSendMessage(&transport_message_queue.queue, (OSMessage)v, OS_MESSAGE_NOBLOCK);
+    OSSendMessage(&transport_message_queue.queue, (OSMessage)(uaddr)v, OS_MESSAGE_NOBLOCK);
 }
 
 void dispatch_received_ethernet_frame(EthernetReceiveFilter *filter, u8 *frame, s32 length) {
@@ -139,12 +139,12 @@ void dispatch_received_ethernet_frame(EthernetReceiveFilter *filter, u8 *frame, 
     EthernetMulticastEntry *e;
     TransportMessageQueue32 *queues = &exi_send_queue; /* queues[1] is pppoe_message_queue */
     EthernetProtocolRegistration *r = filter->protocols;
-    u16 *key = &header->ether_type;
+    net16 *key = &header->ether_type;
     u8 *src = header->source;
     u16 type = 0;
     i = 0;
     while (i < 5) {
-        if (r->delivery_mode != 0 && r->ether_type == *key) {
+        if (r->delivery_mode != 0 && r->ether_type == net_to_cpu16(*key)) {
             type = r->delivery_mode;
             break;
         }
@@ -539,7 +539,7 @@ u8 *alloc_receive_frame(u16 key, s32 len, u8 status) {
         if (o->protocols[i].delivery_mode != 0 && o->protocols[i].ether_type == key) {
             switch (o->protocols[i].delivery_mode) {
             case 1:
-                hdr.ether_type = key;
+                hdr.ether_type = cpu_to_net16(key);
                 ret = dix_input(0, 0, len - 4, &hdr);
                 break;
             case 2:
