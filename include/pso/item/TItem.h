@@ -14,6 +14,8 @@ struct ActorParamBlock;
 struct player_stats;
 class TPlyInventoryItem;
 struct TObjPlayer;
+struct PlayerSyncRecord;
+class TPlyCharData;
 struct game_subcommand;
 
 // item_render_state bits: what the item model draw switched on.
@@ -226,10 +228,10 @@ extern s32 model_node_counter;
 // Empty in this build: the inventory of a player record is decoded when
 // the record arrives (a player created here or joining) and encoded when it
 // is saved or uploaded; debug_print_item_param printed an item's parameters.
-void decode_created_player_inventory(void *record);
-void decode_remote_player_inventory(void *record);
-void encode_player_record_inventory(void *record);
-void encode_uploaded_player_inventory(void *record);
+void decode_created_player_inventory(TPlyCharData *record);
+void decode_remote_player_inventory(PlayerSyncRecord *record);
+void encode_player_record_inventory(PlayerSyncRecord *record);
+void encode_uploaded_player_inventory(TPlyCharData *record);
 void debug_print_item_param(void *item);
 TItem *find_item_by_id(s32 id);
 s32 consume_item_by_id(s32 id);
