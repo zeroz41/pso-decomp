@@ -1573,7 +1573,7 @@ void TObjAction::resurrect() {
 
 void TObjAction::get_anim_node_position(s32, Vec *) {}
 
-u32 TObjAction::vfunc_66(s32) {
+u32 TObjAction::keeps_action_provider_variant(s32) {
     return 0;
 }
 

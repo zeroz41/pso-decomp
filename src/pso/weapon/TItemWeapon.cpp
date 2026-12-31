@@ -410,7 +410,7 @@ void TItemWeapon::apply_owner_bonuses() {
 }
 
 void TItemWeapon::on_unequip() {
-    if (owner->vfunc_66(get_attach_slot()) == 0) {
+    if (owner->keeps_action_provider_variant(get_attach_slot()) == 0) {
         owner->set_action_provider_variant(0);
     }
     on_unequipped();

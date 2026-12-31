@@ -571,7 +571,7 @@ receive_direct_attack__10TObjActionFP8TObjBase19DirectAttackPayloadP13CollisionB
 apply_knockback_from_attacker__10TObjActionFP8TObjBasef = .text:0x8001401C; // type:function size:0xEC
 receive_physical_attack__10TObjActionFP10TObjActionf = .text:0x80014108; // type:function size:0x728
 deliver_attack_hits__10TObjActionFf = .text:0x80014830; // type:function size:0x8
-vfunc_66__10TObjActionFl = .text:0x80014838; // type:function size:0x8
+keeps_action_provider_variant__10TObjActionFl = .text:0x80014838; // type:function size:0x8
 get_anim_node_position__10TObjActionFlP3Vec = .text:0x80014840; // type:function size:0x4
 resurrect__10TObjActionFv = .text:0x80014844; // type:function size:0x40
 run_death_reaction__10TObjActionFv = .text:0x80014884; // type:function size:0x4

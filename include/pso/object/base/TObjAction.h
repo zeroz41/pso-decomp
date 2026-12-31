@@ -230,7 +230,8 @@ public:
     // Clears ACTOR_FLAG_DEAD and refills HP and TP.
     virtual void resurrect();
     virtual void get_anim_node_position(s32 node, Vec *out);
-    virtual u32 vfunc_66(s32 attach_slot);
+    // Nonzero: the weapon in attach_slot leaves the action provider variant alone when it is unequipped.
+    virtual u32 keeps_action_provider_variant(s32 attach_slot);
     virtual int deliver_attack_hits(f32 damage_scale);
     virtual void get_pos(Vec *out);
     virtual void apply_switch_attack();
