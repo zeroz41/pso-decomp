@@ -96,7 +96,7 @@ Vec *re7_berura_demo_camera_ptr;
 s32 berura_demo_flag;
 s32 re7_berura_demo_flag;
 TDarkAlpha *re7_berura_demo_target;
-u8 *re7_berura_static_buffer;
+GC_Mtx *re7_berura_static_buffer; // both detached parts' node matrices, 17 each
 ChunkColor *berura_node2_diffuse;
 s16 *berura_node1_diffuse;
 StripBufferPair *belra_uv_animation_buffer;
@@ -176,7 +176,7 @@ void TObjEneRe7Berura::load_static_resources() {
     Vec vecs[4];
     BmlResource *r;
     NJS_OBJECT *m;
-    u8 *buf;
+    GC_Mtx *buf;
     s32 i;
     if (check_v2_mode()) {
         r = load_enemy_bml_resource_named(&ene_berura_bml_descriptor, "bm_ene_re7_berura_a.bml");
@@ -194,10 +194,10 @@ void TObjEneRe7Berura::load_static_resources() {
     re7_berura_demo_flag = 0;
     re7_berura_demo_target = 0;
     m = r->models->model;
-    buf = new u8[1632];
+    buf = new GC_Mtx[34];
     re7_berura_static_buffer = buf;
-    re7_berura_detached_part_states[0].node_matrices = reinterpret_cast<GC_Mtx *>(buf);
-    re7_berura_detached_part_states[1].node_matrices = reinterpret_cast<GC_Mtx *>(buf) + 17;
+    re7_berura_detached_part_states[0].node_matrices = buf;
+    re7_berura_detached_part_states[1].node_matrices = buf + 17;
     re7_berura_detached_part_states[0].first_node = 33;
     re7_berura_detached_part_states[0].last_node = 49;
     re7_berura_detached_part_states[1].first_node = 56;
