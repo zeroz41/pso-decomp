@@ -230,7 +230,7 @@ s32 remove_item_condition(s32 floor, s32 item_id) {
             }
         }
         if (item_id == (s32)list[lo].item.id) {
-            memcpy(&list[lo], &list[lo + 1], (count - (lo + 1)) * 36);
+            memcpy(&list[lo], &list[lo + 1], (count - (lo + 1)) * sizeof(FloorItem));
             floor_item_counts_by_floor[floor]--;
             list[floor_item_counts_by_floor[floor]].clear();
             return 1;
