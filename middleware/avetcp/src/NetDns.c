@@ -833,7 +833,7 @@ s16 dns_encode_name(u8 *dst, char *src, s16 max)
     n = 0;
     i = 0;
     dst++;
-    while (i < (s16)max) {
+    while (i < max) {
         c = *src;
         if (c == '.') {
             *len = n;

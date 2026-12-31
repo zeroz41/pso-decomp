@@ -1056,7 +1056,7 @@ s16 NetIPv6HandleRouterSolicitation(NetPacket *pkt, u8 *src, u8 *dst, s16 iface)
 
 s16 NetIPv6ParseRouterSolicitationOptions(NetPacketFragment *opts, u32 len, u8 *src, s16 iface)
 {
-  s16 i;
+  Ipv6NdNeighbor *e;
   s32 step;
   NetPacketFragment *self;
   u8 *q;
@@ -1098,22 +1098,10 @@ s16 NetIPv6ParseRouterSolicitationOptions(NetPacketFragment *opts, u32 len, u8 *
 
   if (q != NULL)
   {
-    i = ipv6_neighbor_discovery_state.nneighbors;
-    p = (u8 *) ipv6_neighbor_discovery_state.neighbors;
-    for (; i > 0; i--, p += sizeof(Ipv6NdNeighbor))
+    e = (Ipv6NdNeighbor *)find_neighbor_slot(&ipv6_neighbor_discovery_state, out);
+    if (e != NULL)
     {
-      if ((((Ipv6NdNeighbor *) p)->used == 1) && (NetMemcmp(((Ipv6NdNeighbor *) p)->addr, out, 16) == 0))
-      {
-        ((Ipv6NdNeighbor *) p)->used += 0;
-        goto found;
-      }
-    }
-
-    p = NULL;
-    found:
-    if (p != NULL)
-    {
-      ((Ipv6NdNeighbor *) p)->flags &= ~0x80;
+      e->flags &= ~0x80;
     }
 
   }
@@ -1412,19 +1400,20 @@ s16 NetIPv6EmitRouterSolicitation(NetPacket *net_packet, NetIPv6SendParameters *
     return ipv6_transmit(net_packet, addr, id, NULL);
 }
 
-static inline saddr send_pending_packet(Ipv6NdNeighbor *e) {
+static inline s16 send_pending_packet(Ipv6NdNeighbor *e) {
     NetPacket *nw = alloc_free_entry();
+    s16 result;
     if (nw == 0) {
-        return (saddr)e;
+        return e->nud;
     }
     nw->fragment_count = 0;
     nw->total_bytes = e->pending->len;
     nw->fragments[nw->fragment_count].length = e->pending->len;
     set_value_and_enable(&nw->fragments[nw->fragment_count].buffer, e->pending->data);
     nw->fragment_count++;
-    ipv6_transmit(nw, &e->pending->params, e->iface, e->lladdr);
+    result = ipv6_transmit(nw, &e->pending->params, e->iface, e->lladdr);
     release_entry(nw);
-    return 1;
+    return result;
 }
 
 Ipv6NdNeighbor *NetIPv6UpdateNeighborLinkAddress(u8 *addr, u8 *lladdr, s16 lladdr_len, s16 iface) {
