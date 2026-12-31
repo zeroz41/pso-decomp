@@ -16,7 +16,7 @@
 #include "pso/player/TPlyCharData.h"
 #include "pso/player/TPlyClientConfig.h"
 #include "pso/player/TPlyGuildCardTag.h"
-#include "pso/player/TPlySmth.h"
+#include "pso/player/TPlyHardwareId.h"
 #include "pso/item/TItemData.h"
 #include "pso/network/TSocket.h"
 #include "pso/network/TTcpSocket.h"
@@ -99,7 +99,7 @@ public:
     char access_key_v1[16];
     char serial_number[16];
     char access_key[16];
-    TPlySmth hardware_id;
+    TPlyHardwareId hardware_id;
     u32 sub_version;
     char serial_number2[48];
     char access_key2[48];
@@ -117,7 +117,7 @@ public:
 
     packet_header header;
     TPlyGuildCardTag tag;
-    TPlySmth hardware_id;
+    TPlyHardwareId hardware_id;
     u32 sub_version;
     u8 is_extended;
     u8 language;
@@ -390,7 +390,7 @@ enum server_connect_result {
 
 class TProtocol : public TTcpSocket {
 public:
-    TPlySmth m_hardware_id;
+    TPlyHardwareId m_hardware_id;
     TPlyGuildCardTag m_guildcard_tag;
     u16 m_sub_version;
     int m_regist_state;

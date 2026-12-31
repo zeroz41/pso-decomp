@@ -7,7 +7,7 @@
 #include "pso/network/protocol/protocol.h"
 #include "pso/network/TPacket.h"
 #include "pso/network/PSOV3EncryptionTCP.h"
-#include "pso/player/TPlySmth.h"
+#include "pso/player/TPlyHardwareId.h"
 #include "pso/quest/QuestVm.h"
 #include "pso/quest/TQuestListOnline.h"
 #include "pso/ui/window/TWindowSubComCard_CardSlots.h"

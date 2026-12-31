@@ -26,19 +26,19 @@ inline void set_lobby_count_value() {
     lobby_count_value = 1;
 }
 
-inline void TPlySmth::bswap() {
+inline void TPlyHardwareId::bswap() {
     bswap_32((u32 *)m_high);
     bswap_32((u32 *)m_low);
 }
 
-inline TPlySmth &TPlySmth::operator=(const TPlySmth &other) {
-    __memcpy(this, &other, sizeof(TPlySmth));
+inline TPlyHardwareId &TPlyHardwareId::operator=(const TPlyHardwareId &other) {
+    __memcpy(this, &other, sizeof(TPlyHardwareId));
     return *this;
 }
 
 inline TSendLogin::TSendLogin() {}
 
-inline TPlySmth::TPlySmth() {}
+inline TPlyHardwareId::TPlyHardwareId() {}
 
 inline TCreateGame::TCreateGame() {}
 

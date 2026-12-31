@@ -11,7 +11,7 @@
 #include "pso/player/TPlyCharData.h"
 #include "pso/player/TPlyClientConfig.h"
 #include "pso/player/TPlyGuildCardTag.h"
-#include "pso/player/TPlySmth.h"
+#include "pso/player/TPlyHardwareId.h"
 #include "pso/network/TPlyMeetUserExtension.h"
 
 // One 1460-byte piece of a long subcommand; TProtocol::SndPsoDataLong2 sends 6D in pieces of this size.
@@ -358,7 +358,7 @@ public:
     TRegister();
 
     packet_header header;
-    TPlySmth hardware_id;
+    TPlyHardwareId hardware_id;
     u32 sub_version;
     u8 is_extended;
     u8 language;
@@ -380,7 +380,7 @@ public:
     TSendPsoRegist();
 
     packet_header header;
-    TPlySmth hardware_id;
+    TPlyHardwareId hardware_id;
     u32 sub_version;
     u8 is_extended;
     u8 language;
