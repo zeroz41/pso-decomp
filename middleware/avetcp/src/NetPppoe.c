@@ -398,12 +398,8 @@ void pppoe_process_slot(PppoeSlot *self) {
 /* Detaches the PPPoE protocols unless the slot is already free (state -1). */
 static inline void detach_unless_free(PppoeSlot *e) {
     if (e->state != -1) {
-        /* CodeWarrior: the client passes detach_pppoe_protocols an argument it ignores. */
-#ifdef __MWERKS__
+        /* Passes detach_pppoe_protocols an argument it ignores. */
         detach_pppoe_protocols(0);
-#else
-        detach_pppoe_protocols();
-#endif
     }
 }
 

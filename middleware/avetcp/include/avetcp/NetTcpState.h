@@ -196,9 +196,8 @@ extern TcpState tcp_protocol_state;
 
 s16 AT_TCP_Rawsend(TcpTcb *tcb);
 /* NetTcpInput.c's socket calls behind the TCP API (NetApi.c); tcp_start_send queues a packet for sending on nh.
- * CodeWarrior: they are K&R definitions, so callers pass promoted ints and each one narrows its handle (and
- * tcp_start_send its urgent flag) on entry; elsewhere these prototypes narrow them at the call. */
-#ifdef __MWERKS__
+ * They are K&R definitions: callers pass promoted ints and each one narrows its handle (and tcp_start_send its
+ * urgent flag) on entry. */
 s16 validate_tcp_handle(int nh);
 s16 tcp_get_socket_handle(int nh);
 s32 get_tcp_stat(int nh, s16 *stat, s16 *backlog, u32 *sendwin, u32 *recvwin);
@@ -209,18 +208,6 @@ s16 tcp_start_send(int nh, NetPacket *req, TcpCompletion completion, int urgent)
 s16 tcp_start_receive(int nh, NetBufferRef *destination, s32 len, TcpCompletion callback);
 s16 AT_TCP_Connect(int nh, NetworkAddress *addr, int port);
 s32 tcp_pcbbind(int nh, NetworkAddress *addr, int port);
-#else
-s16 validate_tcp_handle(s16 nh);
-s16 tcp_get_socket_handle(s16 nh);
-s32 get_tcp_stat(s16 nh, s16 *stat, s16 *backlog, u32 *sendwin, u32 *recvwin);
-s32 mark_connection_closed(s16 nh);
-s32 abort_tcp_connection(s16 nh);
-void tcp_set_ip_options(s16 nh, void *ip4_opts, void *ip6_opts);
-s16 tcp_start_send(s16 nh, NetPacket *req, TcpCompletion completion, u8 urgent);
-s16 tcp_start_receive(s16 nh, NetBufferRef *destination, s32 len, TcpCompletion callback);
-s16 AT_TCP_Connect(s16 nh, NetworkAddress *addr, s16 port);
-s32 tcp_pcbbind(s16 nh, NetworkAddress *addr, u16 port);
-#endif
 /* NetTcpInput.c: claim a free TCB, else the state-10 one with the smallest timers[3]; gives its index or -0x103. */
 s16 tcp_alloc_tcb(void);
 /* NetTcpInput.c: account the resent range [first, last) against the retransmit scoreboard (segs[]). */
