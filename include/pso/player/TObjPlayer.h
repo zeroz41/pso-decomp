@@ -63,11 +63,12 @@ struct PlayerActionPaletteState {
 LAYOUT_ASSERT(PlayerActionPaletteTagOffset, offsetof(PlayerActionPaletteState, tag) == 4);
 
 // A player's action state (TObjAction::mode): set_action_state enters one and
-// run_action_state_phase dispatches its phases to the state's handler. States 3
-// and 11 have handlers with no known meaning; 0 and 17 have none.
+// run_action_state_phase dispatches its phases to the state's handler. 0 and 17
+// have none.
 enum player_action_state {
     PLAYER_ACTION_IDLE = 1,
     PLAYER_ACTION_WALK = 2,
+    PLAYER_ACTION_WALK_UNUSED = 3, // the walk animation; its phases do nothing
     PLAYER_ACTION_RUN = 4,
     PLAYER_ACTION_ATTACK1 = 5,
     PLAYER_ACTION_ATTACK2 = 6,
@@ -75,6 +76,7 @@ enum player_action_state {
     PLAYER_ACTION_TECHNIQUE = 8,
     PLAYER_ACTION_PHOTON_BLAST = 9,
     PLAYER_ACTION_GUARD = 10,
+    PLAYER_ACTION_SET_ANGLE = 11, // 6x51 set angle; keeps moving with the interact animation
     PLAYER_ACTION_SWITCH_INTERACTION = 12,
     PLAYER_ACTION_HURT = 13,
     PLAYER_ACTION_KNOCKED_DOWN = 14,
@@ -942,7 +944,7 @@ struct TObjPlayer : public TObjAction {
     short get_knockdown_action();
     short get_hurt_action();
     short get_interact_action();
-    short call_obj_vt26();
+    short get_set_angle_action();
     short get_use_item_action();
     short get_photon_blast_action();
     short get_technique_action();
@@ -1040,8 +1042,8 @@ struct TObjPlayer : public TObjAction {
     void send_6x4B_hurt_reaction();
     void complete_hurt_reaction();
     void request_freeze_if_frozen();
-    void begin_action11();
-    void send_action11_position();
+    void begin_set_angle();
+    void send_set_angle_position();
     int try_apply_status_action();
     s32 try_status_action();
     s32 has_freeze_status();
@@ -1057,7 +1059,7 @@ struct TObjPlayer : public TObjAction {
     void dispatch_technique_cast_state(s16 phase);
     void dispatch_photon_blast_action(s16 phase);
     void run_guard_reaction_phase(s16 phase);
-    void run_action11_phase(s16 phase);
+    void run_set_angle_phase(s16 phase);
     void run_switch_interaction_phase(s16 phase);
     void run_hurt_state_phase(s16 phase);
     void run_fall_reaction_phase(s16 phase);
@@ -1548,11 +1550,11 @@ struct TObjPlayer : public TObjAction {
     void fall_reaction_phase2_nop();
     void hurt_phase8_nop();
     void hurt_phase2_nop();
-    void action11_phase6_nop();
-    void update_action11_movement();
+    void set_angle_phase6_nop();
+    void update_set_angle_movement();
     void send_6x51_set_player_angle();
-    void action11_phase8_nop();
-    void action11_phase2_nop();
+    void set_angle_phase8_nop();
+    void set_angle_phase2_nop();
     void switch_interaction_phase6_nop();
     void switch_interaction_phase8_nop();
     void switch_interaction_phase2_nop();
@@ -1835,7 +1837,7 @@ inline short TObjPlayer::get_interact_action() {
     return action_provider->get_interact_action();
 }
 
-inline short TObjPlayer::call_obj_vt26() {
+inline short TObjPlayer::get_set_angle_action() {
     return action_provider->get_interact_action();
 }
 

@@ -218,7 +218,7 @@ void TObjPlayer::run_action_state_phase(s16 state, s16 phase) {
     case PLAYER_ACTION_WALK:
         run_walk_state_phase(phase);
         break;
-    case 3:
+    case PLAYER_ACTION_WALK_UNUSED:
         run_action3_phase(phase);
         break;
     case PLAYER_ACTION_RUN:
@@ -242,8 +242,8 @@ void TObjPlayer::run_action_state_phase(s16 state, s16 phase) {
     case PLAYER_ACTION_GUARD:
         run_guard_reaction_phase(phase);
         break;
-    case 11:
-        run_action11_phase(phase);
+    case PLAYER_ACTION_SET_ANGLE:
+        run_set_angle_phase(phase);
         break;
     case PLAYER_ACTION_SWITCH_INTERACTION:
         run_switch_interaction_phase(phase);
@@ -2691,31 +2691,31 @@ void TObjPlayer::apply_velocity_if_ready() {
 
 void TObjPlayer::switch_interaction_phase6_nop() {}
 
-void TObjPlayer::run_action11_phase(s16 phase) {
+void TObjPlayer::run_set_angle_phase(s16 phase) {
     switch (phase) {
     case PLAYER_ACTION_PHASE_STATUS_ACTION:
         this->try_apply_status_action();
         return;
     case PLAYER_ACTION_PHASE_INPUT:
-        action11_phase2_nop();
+        set_angle_phase2_nop();
         return;
     case PLAYER_ACTION_PHASE_LOCAL:
-        this->send_action11_position();
+        this->send_set_angle_position();
         return;
     case PLAYER_ACTION_PHASE_REMOTE:
-        action11_phase8_nop();
+        set_angle_phase8_nop();
         return;
     case PLAYER_ACTION_PHASE_REQUEST:
         this->send_6x51_set_player_angle();
         return;
     case PLAYER_ACTION_PHASE_ENTER:
-        this->begin_action11();
+        this->begin_set_angle();
         return;
     case PLAYER_ACTION_PHASE_UPDATE:
-        update_action11_movement();
+        update_set_angle_movement();
         return;
     case PLAYER_ACTION_PHASE_EXIT:
-        action11_phase6_nop();
+        set_angle_phase6_nop();
         break;
     }
 }
@@ -2724,15 +2724,15 @@ int TObjPlayer::try_apply_status_action() {
     return try_status_action();
 }
 
-void TObjPlayer::action11_phase2_nop() {}
+void TObjPlayer::set_angle_phase2_nop() {}
 
-void TObjPlayer::send_action11_position() {
+void TObjPlayer::send_set_angle_position() {
     if (this->motion_flags & MOTION_HELD) {
         send_current_position();
     }
 }
 
-void TObjPlayer::action11_phase8_nop() {}
+void TObjPlayer::set_angle_phase8_nop() {}
 
 void TObjPlayer::send_6x51_set_player_angle() {
     G_SetPlayerAngle_6x51 pkt;
@@ -2758,22 +2758,22 @@ void handle_6x51_set_player_angle(game_subcommand *subcommand) {
     }
 }
 
-void TObjPlayer::begin_action11() {
-    this->action_state = 11;
+void TObjPlayer::begin_set_angle() {
+    this->action_state = PLAYER_ACTION_SET_ANGLE;
     run_action_state_phase(this->mode, PLAYER_ACTION_PHASE_EXIT);
     if (is_remotely_controlled()) {
         this->current_action = (s16)get_no_action();
     }
-    this->set_action_state(11, this->call_obj_vt26());
+    this->set_action_state(PLAYER_ACTION_SET_ANGLE, this->get_set_angle_action());
 }
 
-void TObjPlayer::update_action11_movement() {
+void TObjPlayer::update_set_angle_movement() {
     if (this->resolve_move_collision() == 0) {
         this->apply_velocity();
     }
 }
 
-void TObjPlayer::action11_phase6_nop() {}
+void TObjPlayer::set_angle_phase6_nop() {}
 
 void TObjPlayer::run_hurt_state_phase(s16 phase) {
     switch (phase) {

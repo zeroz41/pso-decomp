@@ -5259,7 +5259,7 @@ s16 TObjPlayer::get_mode_animation(u32 mode) {
     default:
         return this->get_idle_animation();
     case PLAYER_ACTION_WALK:
-    case 3:
+    case PLAYER_ACTION_WALK_UNUSED:
         return get_walk_action();
     case PLAYER_ACTION_RUN:
         return this->get_run_action();
@@ -5275,8 +5275,8 @@ s16 TObjPlayer::get_mode_animation(u32 mode) {
         return this->get_photon_blast_action();
     case PLAYER_ACTION_GUARD:
         return this->get_use_item_action();
-    case 11:
-        return this->call_obj_vt26();
+    case PLAYER_ACTION_SET_ANGLE:
+        return this->get_set_angle_action();
     case PLAYER_ACTION_SWITCH_INTERACTION:
         return this->get_interact_action();
     case PLAYER_ACTION_HURT:
