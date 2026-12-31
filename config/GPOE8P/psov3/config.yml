@@ -5135,7 +5135,7 @@ force_active:
   - decrypt_network_info_cipher_block__FPUlP22NetworkInfoCipherBlockP22NetworkInfoCipherBlock
   - decrypt_network_info_cipher_blocks__FPUlP22NetworkInfoCipherBlocklP22NetworkInfoCipherBlock
   - decrypt_network_info_cipher_round__FPUlPUl
-  - deduct_cap_excess__14TItemEquipBaseFlPss
+  - deduct_cap_excess__14TItemEquipBaseFP5TItemPss
   - deform_indirect_texture_scroll__FPUcUlUllUl
   - deform_indirect_texture_wave__FPUcllllUc
   - deldepth_actions

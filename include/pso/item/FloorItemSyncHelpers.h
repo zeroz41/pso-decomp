@@ -12,10 +12,7 @@
 #include "pso/network/client_id.h"
 #include "ArrayCount.h"
 
-extern "C" {
 extern FlagWord floor_items_synced_flag;
-void set_floor_items_synced_flag(void);
-}
 
 static void bswap_sync_item_state_header(G_SyncItemState_6x6D_Decompressed *header) {
     for (s32 i = 0; i < ARRAY_COUNT(header->next_drop_number_per_floor); ++i) {
