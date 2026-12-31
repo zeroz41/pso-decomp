@@ -18,14 +18,6 @@ CardRequestSlot load_request_slots[2];
 CardFileEntry card_open_files[100];
 CardSlotInfo card_slot_info[4];
 
-// The linker places the request slots between the disk ID and open-file table.
-// update_card_create addresses the file record from that shared BSS base.
-enum {
-    SLOT_WORDS = sizeof(CardRequestSlot) / sizeof(s32),
-    OPEN_FILES_OFFSET = sizeof(card_disk_id) + sizeof(load_request_slots),
-    OPEN_FILE_NUMBER_OFFSET = OPEN_FILES_OFFSET + offsetof(CardFileEntry, file_info) + offsetof(CARDFileInfo, fileNo),
-};
-
 s32 player_load_channel_flags[2] = {0, 0};
 // inferred: set to 1 by the init function (init_card_lib) and checked first by every entry point
 s32 card_lib_state;
@@ -424,70 +416,58 @@ void update_card_open(s32 file) {
 }
 
 void update_card_create(s32 file) {
-    s32 *channel;
-    s32 off = file * sizeof(card_open_files[0]);
-    s32 *step;
     s32 id;
-    s32 res;
-    CardFileEntry *entry;
+    s32 *result;
+    s32 code;
 
-    channel = (s32 *)((u8 *)&card_open_files[0].channel + off);
-    step = &load_request_slots[0].step;
-    id = *channel;
-    switch (step[id * SLOT_WORDS]) {
+    switch (load_request_slots[card_open_files[file].channel].step) {
     case 6:
-        set_request_disk_id(id);
-        res = CARDCreateAsync(*channel, load_request_slots[*channel].name, load_request_slots[*channel].length, &((CardFileEntry *)((u8 *)card_open_files + off))->file_info, 0);
-        id = *channel;
-        load_request_slots[id].result = res;
+        set_request_disk_id(card_open_files[file].channel);
+        id = card_open_files[file].channel;
+        code = CARDCreateAsync(id, load_request_slots[id].name, load_request_slots[id].length, &card_open_files[file].file_info, 0);
+        id = card_open_files[file].channel;
+        result = &load_request_slots[id].result;
+        *result = code;
         if (load_request_slots[id].result < 0) {
-            id = *channel;
+            id = card_open_files[file].channel;
             restore_disk_id(id);
-            id = *channel;
+            id = card_open_files[file].channel;
             load_request_slots[id].status = -203;
-            step[id * SLOT_WORDS] = 24;
-            return;
+            load_request_slots[id].step = 24;
+            break;
         }
-        step[id * SLOT_WORDS] = 7;
+        load_request_slots[id].step = 7;
     case 7:
-        res = CARDGetResultCode(*channel);
-        id = *channel;
-        load_request_slots[id].result = res;
+        code = CARDGetResultCode(card_open_files[file].channel);
+        id = card_open_files[file].channel;
+        result = &load_request_slots[id].result;
+        *result = code;
         if (load_request_slots[id].result == 0) {
-            id = *channel;
-            restore_disk_id(id);
-            step[*channel * SLOT_WORDS] = 19;
+            restore_disk_id(card_open_files[file].channel);
+            load_request_slots[card_open_files[file].channel].step = 19;
         } else if (load_request_slots[id].result == -1) {
-            return;
+            break;
         } else {
-            res = *channel;
-            id = res;
-            restore_disk_id(id);
-            id = *channel;
+            restore_disk_id(card_open_files[file].channel);
+            id = card_open_files[file].channel;
             load_request_slots[id].status = -203;
-            step[id * SLOT_WORDS] = 24;
-            return;
+            load_request_slots[id].step = 24;
+            break;
         }
     case 19:
-        // The request slots and the open file table follow the disk id in memory here.
-        entry = (CardFileEntry *)((size_t)&card_disk_id + off + OPEN_FILES_OFFSET);
-        res = CARDGetStatus(*channel, *(s32 *)((size_t)&card_disk_id + off + OPEN_FILE_NUMBER_OFFSET), &entry->stat);
-        id = *channel;
-        load_request_slots[id].result = res;
+        code = CARDGetStatus(card_open_files[file].channel, card_open_files[file].file_info.fileNo, &card_open_files[file].stat);
+        id = card_open_files[file].channel;
+        load_request_slots[id].result = code;
         if (load_request_slots[id].result < 0) {
             load_request_slots[id].status = -207;
-            step[id * SLOT_WORDS] = 24;
-            CARDClose(&entry->file_info);
+            load_request_slots[id].step = 24;
+            CARDClose(&card_open_files[file].file_info);
         } else {
             load_request_slots[id].status = 0;
-            step[id * SLOT_WORDS] = 22;
+            load_request_slots[id].step = 22;
         }
         break;
-    case 20:
-    case 21:
-    case 22:
-    case 23:
-    case 24:
+    case 20: case 21: case 22: case 23: case 24:
         return;
     }
 }
