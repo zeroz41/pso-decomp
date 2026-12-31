@@ -445,7 +445,7 @@ LAYOUT_ASSERT(PlayerIntraMapWarp_size, sizeof(PlayerIntraMapWarp) == 0x14);
 // enter_photon_blast_action turns the player towards.
 struct PhotonBlastAim {
     u16 target_id;
-    u16 pad_2;
+    s16 target_index; // the part of the target, as in PhotonBlastTarget
     Vec position;
 
     PhotonBlastAim();
