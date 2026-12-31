@@ -1,3 +1,4 @@
+#include "ByteOrder.h"
 #include "pso/ui/font/TNECFontEORFunction.h"
 #include <ginja/GinjaTextureHeader.h>
 #include "types.h"
@@ -52,7 +53,7 @@ u8 *menu_font_glyph_data;
 // The menu font's palette, loaded as one TLUT.
 enum MenuFontPaletteEntries { MENU_FONT_PALETTE_ENTRIES = 128 };
 
-s16 *menu_font_palette;
+u16 *menu_font_palette;
 s32 menu_font_upload_flags;
 MenuGlyphEntry *menu_font_glyph_table;
 u8 menu_font_upload_epoch;
@@ -91,7 +92,7 @@ void load_menu_font(void) {
             }
         }
     }
-    menu_font_palette = new s16[MENU_FONT_PALETTE_ENTRIES];
+    menu_font_palette = new u16[MENU_FONT_PALETTE_ENTRIES];
     {
         u32 *p = (u32 *)menu_font_palette;
         s32 n;
@@ -99,10 +100,11 @@ void load_menu_font(void) {
             *p++ = 0;
         }
     }
-    menu_font_palette[0] = 0xFFF;
-    menu_font_palette[1] = 0x3FFF;
-    menu_font_palette[2] = 0x5FFF;
-    menu_font_palette[3] = 0x7FFF;
+    // GX reads the palette as big-endian halfwords.
+    pso_write_be16(&menu_font_palette[0], 0xFFF);
+    pso_write_be16(&menu_font_palette[1], 0x3FFF);
+    pso_write_be16(&menu_font_palette[2], 0x5FFF);
+    pso_write_be16(&menu_font_palette[3], 0x7FFF);
     set_texture_list(menu_font_texture_list);
     for (i = 0; i < 2; i++) {
         set_context_texture_palette_bank(i, 0);

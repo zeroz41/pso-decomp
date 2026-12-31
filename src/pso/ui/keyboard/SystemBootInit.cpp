@@ -151,7 +151,7 @@ void main(void) {
 
 void init_game_systems(void) {
     VideoSystemConfig cfg;
-    void *lo;
+    u8 *lo;
     u8 *hi;
     u32 size;
     u8 *start;
@@ -162,7 +162,7 @@ void init_game_systems(void) {
     VIInit();
     PADInit();
     reset_projection_state();
-    lo = OSGetArenaLo();
+    lo = (u8 *)OSGetArenaLo();
     hi = (u8 *)OSGetArenaHi();
     cfg.render_mode = NULL;
     cfg.render_mode = &GXNtsc480IntDf;
