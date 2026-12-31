@@ -7370,6 +7370,8 @@ force_active:
   - lobby_room_title
   - selected_game_name
   - lbl_8050BED0
+  - scratch_vec6
+  - scratch_rotation2
   - npc_player_visual_record
   - npc_player_char_data
   - memcard_file_status
