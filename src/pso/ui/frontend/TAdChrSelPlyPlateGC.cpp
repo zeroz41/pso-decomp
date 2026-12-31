@@ -121,8 +121,8 @@ TAdChrSelPlyPlateGC::TAdChrSelPlyPlateGC(TObject *parent, NJS_POINT2 *pos) : TOb
     TAdMultiPlyChrSelectGC::captured_active_player = 0;
     multi_ply_chr_select_active_player = 0;
     cursor_col = 0;
-    unk_4f0 = 0;
-    unk_4f4 = 0;
+    last_column = 0;
+    first_column = 0;
     selection = 0;
     ready = 0;
     ready_count = multi_ply_chr_select_active_player;

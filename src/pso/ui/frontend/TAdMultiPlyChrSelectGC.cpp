@@ -109,9 +109,9 @@ void TAdChrSelPlyPlateGC::capture_active_player() {
     TAdMultiPlyChrSelectGC::captured_active_player = multi_ply_chr_select_active_player;
 }
 
-void TAdChrSelPlyPlateGC::set_cursor_fields(s32 field_4f4, s32 field_4f0) {
-    unk_4f4 = field_4f4;
-    unk_4f0 = field_4f0;
+void TAdChrSelPlyPlateGC::set_column_range(s32 first, s32 last) {
+    first_column = first;
+    last_column = last;
 }
 
 void TAdChrSelPlyPlateGC::set_cursor_column(s32 column) {
@@ -541,7 +541,7 @@ void TAdMultiPlyChrSelectGC::update_add_slot_positions() {
     player_plate->add_slot_position(&multi_play_chr_select_slot_positions[0], 1);
     player_plate->add_slot_position(&multi_play_chr_select_slot_positions[1], 1);
     player_plate->add_slot_position(&multi_play_chr_select_slot_positions[2], 1);
-    player_plate->set_cursor_fields(0, 1);
+    player_plate->set_column_range(0, 1);
     slot_index = 0;
     do {
         if (is_multiplayer_character_slot_selected(slot_index)) {
@@ -913,7 +913,7 @@ void TAdMultiPlyChrSelectGC::update_wait_slot_a_save() {
 
 void TAdMultiPlyChrSelectGC::update_open_slot_b_window() {
     player_plate->set_cursor_column(2);
-    player_plate->set_cursor_fields(2, 2);
+    player_plate->set_column_range(2, 2);
     player_plate->set_state_ready();
     open_windows();
 }
@@ -923,7 +923,7 @@ void TAdMultiPlyChrSelectGC::update_open_slot_b_window_for_return() {
         this->choice_menu->close();
         this->choice_menu = NULL;
     }
-    player_plate->set_cursor_fields(2, 2);
+    player_plate->set_column_range(2, 2);
     player_plate->set_cursor_column(2);
     player_plate->set_selection(1);
     player_preview->request_state(TAdChrSelPlayerGC::STATE_NONE + 1);
