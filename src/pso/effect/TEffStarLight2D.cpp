@@ -149,9 +149,11 @@ void TEffStarLight2D::render() {
     s32 index = 0;
     TEffStarLightChild *next;
     TEffStarLightChild *child;
-    for (child = (TEffStarLightChild *)m_down; child != NULL; child = (TEffStarLightChild *)child->m_next) {
-        if (child != NULL && child->m_next != NULL) {
-            next = (TEffStarLightChild *)child->m_next;
+    TObject *node;
+    for (node = m_down; node != NULL; node = node->m_next) {
+        if (node != NULL && node->m_next != NULL) {
+            child = (TEffStarLightChild *)node;
+            next = (TEffStarLightChild *)node->m_next;
             if (child->all_parents_unqueued_for_destruction() && next->all_parents_unqueued_for_destruction()) {
                 draw_segment(&child->edges[0], &child->edges[1], &next->edges[1], &next->edges[0], index);
                 index++;

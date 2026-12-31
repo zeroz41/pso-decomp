@@ -7,15 +7,16 @@
 #include "pso/ui/window/TWindowCtrlMain.h"
 
 void resolve_chat_balloon_overlaps(void) {
+    TObject *node;
     s32 i;
     TWindowFukidasi *p;
     TWindowFukidasi *q;
     for (i = 0; i < 6; i++) {
-        p = (TWindowFukidasi *)get_viewport_window_root(i)->m_down;
-        if (p != NULL) {
-            while (p != NULL) {
-                p->clear_overlapped();
-                p = static_cast<TWindowFukidasi *>(p->m_next);
+        node = get_viewport_window_root(i)->m_down;
+        if (node != NULL) {
+            while (node != NULL) {
+                static_cast<TWindowFukidasi *>(node)->clear_overlapped();
+                node = node->m_next;
             }
         }
     }
