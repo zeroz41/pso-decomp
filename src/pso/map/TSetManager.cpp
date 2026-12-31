@@ -389,12 +389,11 @@ s32 load_map_decoration_rows(s32 map, s32 grp, s32 room) {
     if (size < 0) {
         return 0;
     }
-    floor_decoration_row_count = (u32)size / sizeof(ObjectSetFileRow);
+    floor_decoration_row_count = (u32)size / sizeof(FloorObjectSetRow);
     if ((floor_decoration_rows = new FloorObjectSetRow[floor_decoration_row_count]) == 0) {
         return 0;
     }
     read_disc_file(path, floor_decoration_rows);
-    size = unpack_object_set_rows(floor_decoration_rows, floor_decoration_rows, size);
     for (i = 0; i < floor_decoration_row_count; i++) {
         swap_object_row_endian(&floor_decoration_rows[i]);
         floor_decoration_rows[i].flags = 0;

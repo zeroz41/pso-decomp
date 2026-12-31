@@ -127,19 +127,10 @@ s32 load_quest_object_sets(s32 floor) {
             bswap_32((u32 *)&record_floor);
             bswap_32((u32 *)&byte_size);
             if ((type == 1) && (record_floor == floor)) {
-#ifdef __MWERKS__
                 rows = (FloorObjectSetRow *)(record + 1);
-#else
-                rows =
-                    (FloorObjectSetRow *)alloc((byte_size / sizeof(ObjectSetFileRow) + 1) * sizeof(FloorObjectSetRow));
-                byte_size = unpack_object_set_rows(rows, record + 1, byte_size);
-#endif
                 convert_quest_object_rows(rows, byte_size);
                 assign_object_ids(rows, (s32)(byte_size / sizeof(FloorObjectSetRow)), get_floor_area(record_floor));
                 load_object_set_entries(record_floor, rows, byte_size);
-#ifndef __MWERKS__
-                safe_free(rows);
-#endif
                 return 1;
             }
             if (type == 0) {
@@ -170,18 +161,10 @@ s32 load_quest_enemy_sets(s32 floor) {
             bswap_32((u32 *)&record_floor);
             bswap_32((u32 *)&size);
             if ((type == 2) && (record_floor == floor)) {
-#ifdef __MWERKS__
                 rows = (EnemySetRecord *)(record + 1);
-#else
-                rows = (EnemySetRecord *)alloc((size / sizeof(EnemySetFileRow) + 1) * sizeof(EnemySetRecord));
-                size = unpack_enemy_set_rows(rows, record + 1, size);
-#endif
                 bswap_enemy_set_rows(rows, size);
                 reserve_enemy_set_actor_ids(rows, size / sizeof(EnemySetRecord), get_floor_area(record_floor));
                 init_floor_enemy_count(record_floor, rows, size);
-#ifndef __MWERKS__
-                safe_free(rows);
-#endif
                 return 1;
             }
             if (type == 0) {

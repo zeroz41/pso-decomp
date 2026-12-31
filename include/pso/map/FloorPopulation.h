@@ -40,32 +40,6 @@ struct EnemySetRecord {
     TObjEnemy *enemy;
 };
 
-// The rows as a set file or a quest's records hold them. They are live rows of the console, stored whole: each
-// ends in the 32-bit place of its object's pointer.
-struct ObjectSetFileRow {
-    s16 type;
-    s16 flags;
-    ObjectSetData placement;
-    u32 object;
-};
-
-struct EnemySetFileRow {
-    s16 type;
-    s16 flags;
-    EnemyPlacement placement;
-    u32 enemy;
-};
-
-// Make live rows of byte_size bytes of file rows, which may start where the live rows do, and return the live rows'
-// size in bytes. On the console the two are the same bytes.
-#ifdef __MWERKS__
-#define unpack_object_set_rows(rows, file_rows, byte_size) (byte_size)
-#define unpack_enemy_set_rows(rows, file_rows, byte_size)  (byte_size)
-#else
-s32 unpack_object_set_rows(void *rows, const void *file_rows, s32 byte_size);
-s32 unpack_enemy_set_rows(void *rows, const void *file_rows, s32 byte_size);
-#endif
-
 // Flags and identifiers retained for a floor after its live rows are released.
 struct FloorSavedSetRow {
     u16 id;
@@ -94,8 +68,6 @@ LAYOUT_ASSERT(FloorObjectSetRowPlacementOffset, offsetof(FloorObjectSetRow, plac
 LAYOUT_ASSERT(FloorObjectSetRowPositionOffset, offsetof(FloorObjectSetRow, placement.position) == 0x10);
 LAYOUT_ASSERT(FloorObjectSetRowObjectOffset, offsetof(FloorObjectSetRow, object) == 0x40);
 LAYOUT_ASSERT(EnemySetRecordSize, sizeof(EnemySetRecord) == 0x48);
-LAYOUT_ASSERT(ObjectSetFileRowSize, sizeof(ObjectSetFileRow) == 0x44);
-LAYOUT_ASSERT(EnemySetFileRowSize, sizeof(EnemySetFileRow) == 0x48);
 LAYOUT_ASSERT(EnemySetRecordFlags, offsetof(EnemySetRecord, flags) == 2);
 LAYOUT_ASSERT(EnemySetRecordPlacement, offsetof(EnemySetRecord, placement) == 4);
 LAYOUT_ASSERT(EnemySetRecordId, offsetof(EnemySetRecord, placement.id) == 0xA);
