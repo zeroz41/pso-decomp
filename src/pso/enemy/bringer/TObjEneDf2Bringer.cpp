@@ -432,12 +432,8 @@ s32 TObjEneDf2Bringer::check_rush_hits() {
                         TObjEneDD::inflict_confusion(this, player);
                     }
                 }
-                // CodeWarrior: the original's register order needs the parent passed through an integer.
-#ifdef __MWERKS__
+                // The parent goes through an integer: passing it plainly changes the register order.
                 new TObjEneDf2Bringer_Eff_Rush((TObject *)(saddr)this, this, player, 12.0f);
-#else
-                new TObjEneDf2Bringer_Eff_Rush(this, this, player, 12.0f);
-#endif
             }
         }
     }
