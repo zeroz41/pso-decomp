@@ -2,7 +2,6 @@
 #define AVETCP_NETDNS_H
 /* The DNS resolver (dns_resolver_state, PppFraming.c).  init_net_config sets its limits and
  * carves its pools out of one static block; dns_init clears them. */
-#include <avetcp/NetByteOrder.h>
 #include "types.h"
 #include <avetcp/UdpRuntime.h>
 #include <avetcp/NetworkRuntime.h>
@@ -52,10 +51,10 @@ typedef struct DnsPtr {
 
 /* The fixed part of a resource record of an answer (copied out of the message). */
 typedef struct DnsRrHeader {
-    net16 type;                   /* DNS_TYPE_* */
-    net16 rclass;                 /* 0x02: DNS_CLASS_IN */
-    net32 ttl;                    /* 0x04 */
-    net16 rdlength;               /* 0x08 */
+    u16 type;                   /* DNS_TYPE_* */
+    u16 rclass;                 /* 0x02: DNS_CLASS_IN */
+    u32 ttl;                    /* 0x04 */
+    u16 rdlength;               /* 0x08 */
 } DnsRrHeader;
 
 /* Resource record types and class (RFC 1035, RFC 3596 for AAAA). */

@@ -140,7 +140,7 @@ u8 *dix_input(s16 dev, s16 mode, s16 length, EthernetFrameHeader *frame) {
             return NULL;
         }
         base = tbl->sockets;
-        ent = find_socket(base, tbl->nsockets, dev, net_to_cpu16(hdr.ether_type));
+        ent = find_socket(base, tbl->nsockets, dev, hdr.ether_type);
         if (ent == 0) {
             return NULL;
         }
@@ -168,7 +168,7 @@ u8 *dix_input(s16 dev, s16 mode, s16 length, EthernetFrameHeader *frame) {
         return slot->frame;
     }
     if (mode == 1) {
-        key = net_to_cpu16(hdr.ether_type);
+        key = hdr.ether_type;
         base = tbl->sockets;
         ent = find_socket(base, tbl->nsockets, dev, key);
         if (ent == 0) {
@@ -261,7 +261,7 @@ s16 send_ethernet_frame(s16 idx, s16 mode, u8 *addr, NetPacket *pkt) {
         return 0;
     }
     NetMemcpy(hdr.source, c->mac, 6);
-    hdr.ether_type = cpu_to_net16(e->type);
+    hdr.ether_type = e->type;
     NetMemcpy(c->frame, &hdr, sizeof(hdr));
     len = link_packet_length(pkt);
     if (len > 1500) {

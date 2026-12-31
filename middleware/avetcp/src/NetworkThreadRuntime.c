@@ -311,8 +311,8 @@ s16 NetIPv6CPSetInterfaceIdentifier(Ipv6cpOptions *state, u8 *ident) {
     if (NetMemcmp(ident, all_ones, 8) != 0) {
         NetMemcpy(&high, ident, 4);
         NetMemcpy(&low, ident + 4, 4);
-        state->current.words[0] = net_to_cpu32(high);
-        state->current.words[1] = net_to_cpu32(low);
+        state->current.words[0] = high;
+        state->current.words[1] = low;
         state->current.mask = (s16) (state->current.mask | 2);
     } else {
         state->current.words[0] = 0;

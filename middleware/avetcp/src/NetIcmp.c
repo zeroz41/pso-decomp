@@ -106,7 +106,7 @@ s16 icmp_input(NetPacket *pkt, u32 src, u32 dst)
       case 17:
         set_value_and_enable(&stream, &udp);
         netbuf_copy_by_ref(&stream, &rec->buffer, 8);
-        udp_ctlinput(net_to_cpu16(udp.src_port), hdr[1]);
+        udp_ctlinput(udp.src_port, hdr[1]);
         break;
 
     }
@@ -123,10 +123,10 @@ s16 icmp_input(NetPacket *pkt, u32 src, u32 dst)
 
       case 2:
         NetMemcpy(&addr, hdr + 4, 4);
-        a = net_to_cpu32(ip.hdr.dst);
+        a = ip.hdr.dst;
         net = ((a & 0x80000000) == 0) ? (a & 0xFF000000) : (((a & 0xC0000000) == 0x80000000) ? (a & 0xFFFF0000) : (((a & 0xE0000000) == 0xC0000000) ? (a & 0xFFFFFF00) : (0)));
         mask = ((a & 0x80000000) == 0) ? (0xFF000000) : (((a & 0xC0000000) == 0x80000000) ? (0xFFFF0000) : (((a & 0xE0000000) == 0xC0000000) ? (0xFFFFFF00) : (0)));
-        route4_redirect(cpu_to_net32(net), addr, cpu_to_net32(mask), 2, src);
+        route4_redirect(net, addr, mask, 2, src);
         break;
 
       case 1:

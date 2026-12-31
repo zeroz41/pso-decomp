@@ -2,7 +2,6 @@
 #define AVETCP_NETIPV4_H
 /* IPv4 routing (ipv4_address_routing_state, PppFraming.c): the routing table, the interfaces and
  * their extra addresses. init_buffer_descriptor_a sets the counts and the arrays. */
-#include <avetcp/NetByteOrder.h>
 #include "types.h"
 #include <avetcp/BufferRef.h>
 
@@ -61,15 +60,10 @@ extern Ipv4RoutingState ipv4_address_routing_state;
 /* Deletes the route to dst through gateway whose type has bit 0 equal to bit 0 of flag. */
 s32 ipv4_route_delete(u32 dst, u32 mask, u32 gateway, s32 flag);
 
-/* CodeWarrior: the K&R definition takes promoted ints and narrows them on entry; elsewhere this prototype
- * narrows them at the call. */
-#ifdef __MWERKS__
+/* A K&R definition: it takes promoted ints and narrows them on entry. */
 s16 NetIPv4AddRoute(u32 dst, u32 mask, u32 gateway, int origin, int type, int flags);
-#else
-s16 NetIPv4AddRoute(u32 dst, u32 mask, u32 gateway, s16 origin, u8 type, u16 flags);
-#endif
 
-net16 calc_pseudo_header_checksum(s32 src, s32 dst, s8 proto, NetPacket *pkt, s16 flag);
+u16 calc_pseudo_header_checksum(s32 src, s32 dst, s8 proto, NetPacket *pkt, s16 flag);
 s16 bring_down_ipv4_interface(s16 id);
 s16 AT_IP4_IfUp(u32 addr, u32 mask, u32 broadcast, s16 idx);
 s16 copy_ipv4_interface_addresses(s16 idx, NetBufferRef *out, s32 len, void *buf);

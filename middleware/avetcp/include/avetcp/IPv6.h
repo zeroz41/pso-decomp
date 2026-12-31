@@ -1,7 +1,6 @@
 #ifndef AVETCP_IPV6_H
 #define AVETCP_IPV6_H
 
-#include <avetcp/NetByteOrder.h>
 #include "types.h"
 #include <avetcp/NetworkReceiveCallback.h>
 #include <stddef.h>
@@ -137,11 +136,11 @@ typedef struct Ipv6RawSocket {
 typedef struct Ipv6Header {
     /* version (4 bits), traffic class (8 bits), flow label (20 bits) */
     union {
-        net32 version_class_flow;
-        net16 version_class;
+        u32 version_class_flow;
+        u16 version_class;
         u8 version;
     };
-    net16 payload_length;
+    u16 payload_length;
     u8 next_header;
     u8 hop_limit;
     IPv6Address src;
@@ -152,8 +151,8 @@ LAYOUT_ASSERT(Ipv6Header_size_check, sizeof(Ipv6Header) == 0x28);
 typedef struct Ipv6FragmentHeader {
     u8 next_header;
     u8 reserved;
-    net16 offset_flags; /* offset in bytes (a multiple of 8) | 1 if more fragments follow */
-    net32 ident;
+    u16 offset_flags; /* offset in bytes (a multiple of 8) | 1 if more fragments follow */
+    u32 ident;
 } Ipv6FragmentHeader;
 LAYOUT_ASSERT(Ipv6FragmentHeader_size_check, sizeof(Ipv6FragmentHeader) == 8);
 /* ipv6_protocol_state: init_ipv6_interface_config fills it. */

@@ -1,7 +1,6 @@
 /* The TCP layer's state and control blocks (NetTcp.c). */
 #ifndef AVETCP_NETTCPSTATE_H
 #define AVETCP_NETTCPSTATE_H
-#include <avetcp/NetByteOrder.h>
 #include "types.h"
 #include <avetcp/TcpSendQueue.h>
 #include <avetcp/IPv6Send.h>
@@ -30,15 +29,15 @@ typedef struct TcpSeqRange {
 LAYOUT_ASSERT(TcpSeqRange_size_check, sizeof(TcpSeqRange) == 8);
 /* A TCP header. */
 typedef struct TcpHdr {
-    net16 sport;
-    net16 dport;
-    net32 seq;
-    net32 ack;
+    u16 sport;
+    u16 dport;
+    u32 seq;
+    u32 ack;
     u8 off; /* data offset in 32-bit words, in the high nibble */
     u8 flags;
-    net16 win;
-    net16 sum;
-    net16 urp;
+    u16 win;
+    u16 sum;
+    u16 urp;
 } TcpHdr;
 LAYOUT_ASSERT(TcpHdr_size_check, sizeof(TcpHdr) == 0x14);
 /* A user call blocked on (or with a callback for) a TCB operation (NetApi.c). */

@@ -654,7 +654,7 @@ s16 ipv4_iface_for_address(u32 ip) {
 }
 
 s16 NetIPv4IsLoopback(s32 address) {
-    if ((u32) ((net_to_cpu32(address) & 0xFF000000) + 0x81000000) == 0) {
+    if ((u32) ((address & 0xFF000000) + 0x81000000) == 0) {
         return 1;
     }
     return 0;

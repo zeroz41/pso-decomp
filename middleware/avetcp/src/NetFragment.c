@@ -585,7 +585,7 @@ s32 fragment_flush(void) {
     return 0;
 }
 
-net16 ones_complement_sum(void *data, s16 n) {
+u16 ones_complement_sum(void *data, s16 n) {
     u8 *p = (u8 *)data;
     u16 *w;
     u16 tmp[2];

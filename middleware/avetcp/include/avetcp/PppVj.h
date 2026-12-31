@@ -1,7 +1,6 @@
 #ifndef AVETCP_PPPVJ_H
 #define AVETCP_PPPVJ_H
 
-#include <avetcp/NetByteOrder.h>
 #include "types.h"
 #include <avetcp/NetworkRuntime.h>
 
@@ -91,7 +90,7 @@ typedef struct IpPseudoHeader {
     u8 dst[4];
     u8 zero;
     u8 protocol;
-    net16 length;
+    u16 length;
 } IpPseudoHeader;
 LAYOUT_ASSERT(IpPseudoHeader_size, sizeof(IpPseudoHeader) == 0xC);
 

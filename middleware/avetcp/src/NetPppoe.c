@@ -69,15 +69,15 @@ s16 build_ethernet_frame_header(EthernetFrameHeader *frame, void *dst_mac, void 
   s16 r;
   NetMemcpy(eth->destination, dst_mac, 6);
   NetMemcpy(eth->source, src_mac, 6);
-  t = cpu_to_net16(type);
+  t = type;
   NetMemcpy(&eth->ether_type, &t, 2);
   p = (u8 *)(eth + 1);
   c = 0x11;
   NetMemcpy(p, &c, 1);
   NetMemcpy(p + 1, &code, 1);
-  x = cpu_to_net16(session);
+  x = session;
   NetMemcpy(p + 2, &x, 2);
-  l = cpu_to_net16(len);
+  l = len;
   NetMemcpy(p + 4, &l, 2);
   r = ((u32) len) + 20;
   if (r < 60)
@@ -88,14 +88,14 @@ s16 build_ethernet_frame_header(EthernetFrameHeader *frame, void *dst_mac, void 
 }
 
 static inline s16 put_service_name(u8 **p, PppoeSlot *e) {
-    u16 type = cpu_to_net16(0x101);
+    u16 type = 0x101;
     u16 len;
     s16 n;
     s16 ret;
     NetMemcpy(*p, &type, 2);
     *p += 2;
     n = NetStringLength((char *)e->names.service);
-    len = cpu_to_net16(n);
+    len = n;
     NetMemcpy(*p, &len, 2);
     *p += 2;
     NetMemcpy(*p, e->names.service, n);
@@ -105,12 +105,12 @@ static inline s16 put_service_name(u8 **p, PppoeSlot *e) {
 }
 
 static inline s16 put_host_uniq(u8 **p, PppoeSlot *e) {
-    u16 type = cpu_to_net16(0x103);
+    u16 type = 0x103;
     u16 len;
     s16 ret;
     NetMemcpy(*p, &type, 2);
     *p += 2;
-    len = cpu_to_net16(8);
+    len = 8;
     NetMemcpy(*p, &len, 2);
     *p += 2;
     NetMemcpy(*p, e->host_uniq, 8);
@@ -124,10 +124,10 @@ static inline s16 put_ac_cookie(u8 **p, PppoeSlot *e) {
     u16 len;
     s16 n = 0;
     if (e->ac_cookie != NULL) {
-        type = cpu_to_net16(0x104);
+        type = 0x104;
         NetMemcpy(*p, &type, 2);
         *p += 2;
-        len = cpu_to_net16(e->ac_cookie_len);
+        len = e->ac_cookie_len;
         NetMemcpy(*p, &len, 2);
         *p += 2;
         NetMemcpy(*p, e->ac_cookie, e->ac_cookie_len);
@@ -142,10 +142,10 @@ static inline s16 put_relay_session_id(u8 **p, PppoeSlot *e) {
     u16 len;
     s16 n = 0;
     if (e->relay_session_id != NULL) {
-        type = cpu_to_net16(0x110);
+        type = 0x110;
         NetMemcpy(*p, &type, 2);
         *p += 2;
-        len = cpu_to_net16(e->relay_session_id_len);
+        len = e->relay_session_id_len;
         NetMemcpy(*p, &len, 2);
         *p += 2;
         NetMemcpy(*p, e->relay_session_id, e->relay_session_id_len);
@@ -292,11 +292,11 @@ s16 write_pppoe_ac_name_tag(u8 **cursor, PppoeSlot *slot) {
     if (slot->names.name[0] == 0) {
         return 0;
     }
-    tag_type = cpu_to_net16(0x102);
+    tag_type = 0x102;
     NetMemcpy(*cursor, &tag_type, 2);
     *cursor += 2;
     name_len = NetStringLength((char *)slot->names.name);
-    tag_len = cpu_to_net16(name_len);
+    tag_len = name_len;
     NetMemcpy(*cursor, &tag_len, 2);
     *cursor += 2;
     NetMemcpy(*cursor, slot->names.name, name_len);
@@ -339,11 +339,11 @@ void pppoe_process_slot(PppoeSlot *self) {
             if (r >= 0) {
                 if (self->reused) {
                     p = self->frame.bytes + 20;
-                    q = cpu_to_net16(0xC021);
+                    q = 0xC021;
                     NetMemcpy(p, &q, 2);
                     p[2] = 5;
                     p[3] = 1;
-                    a = cpu_to_net16(4);
+                    a = 4;
                     NetMemcpy(p + 4, &a, 2);
                     self->frame_len = build_ethernet_frame_header(&self->frame.ethernet, self->ac_mac, self->local_mac, 0x8864, 0, self->id, 6);
                     send_frame(self, self->frame_len);
@@ -419,7 +419,6 @@ s16 handle_pppoe_discovery_frame(u8 *frame, u16 frame_len) {
     PppoeSlot *p;
 
     NetMemcpy(&id, base + 4, 2);
-    id = net_to_cpu16(id);
     NetMemcpy(&cmd, base + 1, 1);
     switch (cmd) {
     case 0x7:
@@ -468,7 +467,7 @@ s16 handle_pppoe_discovery_frame(u8 *frame, u16 frame_len) {
             break;
         }
         NetMemcpy(&hdr, base + 2, 2);
-        p->id = net_to_cpu16(hdr);
+        p->id = hdr;
         p->state = 4;
         break;
     case 0xa7:
@@ -508,7 +507,7 @@ s32 skip_pppoe_tags(PppoeSlot *slot, u8 *tags, u16 tags_len) {
             break;
         }
         NetMemcpy(&b, p + 2, 2);
-        t = net_to_cpu16(b) + 4;
+        t = b + 4;
         p += t;
         len -= t;
     }
@@ -523,12 +522,10 @@ s16 pppoe_parse_pads_tags(PppoeSlot *e, u8 *p, u16 len) {
     u8 *data;
     while (len != 0) {
         NetMemcpy(&type, cur, 2);
-        type = net_to_cpu16(type);
         if (type == 0) {
             break;
         }
         NetMemcpy(&tag_len, cur + 2, 2);
-        tag_len = net_to_cpu16(tag_len);
         data = cur + 4;
         switch (type) {
         case 0x101:
@@ -572,12 +569,10 @@ s16 pppoe_parse_pado_tags(PppoeSlot *e, u8 *p, u16 len) {
     cur = p;
     while (len != 0) {
         NetMemcpy(&type, cur, 2);
-        type = net_to_cpu16(type);
         if (type == 0) {
             break;
         }
         NetMemcpy(&tag_len, cur + 2, 2);
-        tag_len = net_to_cpu16(tag_len);
         data = cur + 4;
         switch (type) {
         case 0x101:
@@ -630,12 +625,10 @@ PppoeSlot *pppoe_find_slot_by_host_uniq(u8 *p, u16 len) {
     u16 tag_len;
     while (len != 0) {
         NetMemcpy(&type, cur, 2);
-        type = net_to_cpu16(type);
         if (type == 0) {
             break;
         }
         NetMemcpy(&tag_len, cur + 2, 2);
-        tag_len = net_to_cpu16(tag_len);
         switch (type) {
         case 0x103:
             if (tag_len != 8) {
@@ -673,7 +666,6 @@ PppoeSlot *find_pppoe_slot_by_session_id(u8 *frame, u16 frame_len) {
         return NULL;
     }
     NetMemcpy(&id, frame + 0x10, 2);
-    id = net_to_cpu16(id);
     if (id == 0) {
         return NULL;
     }
@@ -728,7 +720,6 @@ s16 pppoe_recv_packet(void *buf, u16 bufLen, u16 *outLen) {
         return 0;
     }
     NetMemcpy(&type, pkt + 0xC, 2);
-    type = net_to_cpu16(type);
     if (type != 0x8863 && type != 0x8864) {
         ret = 0;
     } else if (NetMemcmp(pkt, lobby_pppoe_slot_table.local_mac, 6) != 0) {
@@ -740,7 +731,6 @@ s16 pppoe_recv_packet(void *buf, u16 bufLen, u16 *outLen) {
     } else {
         ret = 0;
         NetMemcpy(&len, pkt + 18, 2);
-        len = net_to_cpu16(len);
         src = pkt + 20;
         if (buf != NULL && len <= bufLen) {
             e = find_pppoe_slot_by_session_id(pkt, id);
@@ -785,12 +775,12 @@ s16 pppoe_send_session_frame(s16 slot, u8 *frame, u16 len) {
     NetMemcpy(hdr, &version, 1);
     code = 0;
     NetMemcpy(hdr + 1, &code, 1);
-    session = cpu_to_net16(e->id);
+    session = e->id;
     NetMemcpy(hdr + 2, &session, 2);
-    length = cpu_to_net16(len);
+    length = len;
     NetMemcpy(hdr + 4, &length, 2);
     dst = e->ac_mac;
-    type = cpu_to_net16(0x8864);
+    type = 0x8864;
     src = e->local_mac;
     NetMemcpy(frame, dst, 6);
     NetMemcpy(frame + 6, src, 6);

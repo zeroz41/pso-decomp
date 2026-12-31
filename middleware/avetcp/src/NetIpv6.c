@@ -34,13 +34,7 @@ s32 NetIPv6Shutdown(void) {
     return 0;
 }
 
-/* The length is a NetProtocolHandler's s16; CodeWarrior needs it as int here. */
-#ifdef __MWERKS__
-typedef int Ipv6InputLength;
-#else
-typedef s16 Ipv6InputLength;
-#endif
-s16 ipv6_input(u8 *ip, Ipv6InputLength len, s16 id, s16 handle);
+s16 ipv6_input(u8 *ip, int len, s16 id, s16 handle);
 s16 NetIPv6Init(void) {
     s16 i;
     Ipv6RawSocket *e;
@@ -78,19 +72,19 @@ static inline NetPacket *input_fragment_header(u8 *ip, Ipv6FragmentHeader *frag,
     u32 offset_flags;
     u32 more;
     u32 offset;
-    offset_flags = net_to_cpu16(frag->offset_flags);
+    offset_flags = frag->offset_flags;
     more = offset_flags & 1;
     offset = (offset_flags >> 3) & 0x1FFF;
     if (((u8) offset_flags & 1) && (((remaining - sizeof(Ipv6FragmentHeader)) & 7) != 0)) {
         if (offset == 0) {
             error->type = ICMP6_PARAM_PROB;
             error->code = ICMP6_PARAMPROB_HEADER;
-            error->reserved = cpu_to_net32(offsetof(Ipv6Header, payload_length));
+            error->reserved = offsetof(Ipv6Header, payload_length);
             icmp6_send_error(error, ip, total_len, iface);
         }
         return 0;
     }
-    return fragment_input(ip, total_len - (remaining - sizeof(Ipv6FragmentHeader)), remaining - sizeof(Ipv6FragmentHeader), IPV6_REASSEMBLY_TIMEOUT, net_to_cpu32(frag->ident), src, offset, more, iface);
+    return fragment_input(ip, total_len - (remaining - sizeof(Ipv6FragmentHeader)), remaining - sizeof(Ipv6FragmentHeader), IPV6_REASSEMBLY_TIMEOUT, frag->ident, src, offset, more, iface);
 }
 static inline s32 min_s32(s32 a, s32 b) {
     if (a < b) {
@@ -119,7 +113,7 @@ static inline NetPacket *make_input_packet(u8 *ip, s16 total_len, u8 *payload, s
 #pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
-s16 ipv6_input(u8 *ip, Ipv6InputLength len, s16 id, s16 handle) {
+s16 ipv6_input(u8 *ip, int len, s16 id, s16 handle) {
     NetworkAddress src_addr;
     NetworkAddress dst_addr;
     NetIcmpv6Header error;
@@ -155,7 +149,7 @@ s16 ipv6_input(u8 *ip, Ipv6InputLength len, s16 id, s16 handle) {
     if ((ip[0] & 0xF0) != 0x60) {
         return -1;
     }
-    total_len = min_s32(net_to_cpu16(header->payload_length) + sizeof(Ipv6Header), (s16) len);
+    total_len = min_s32(header->payload_length + sizeof(Ipv6Header), (s16) len);
     if (!NetIPv6IsLoopbackInterface(iface)) {
         if (ipv6_iface_for_address(header->dst.bytes) < 0) {
             if (!NetIPv6IsMulticast(header->dst.bytes)) {
@@ -187,7 +181,7 @@ s16 ipv6_input(u8 *ip, Ipv6InputLength len, s16 id, s16 handle) {
         if (((s16) remaining) < 8) {
             error.type = ICMP6_PARAM_PROB;
             error.code = ICMP6_PARAMPROB_NEXTHEADER;
-            error.reserved = cpu_to_net32(next_header_field - hdr);
+            error.reserved = next_header_field - hdr;
             icmp6_send_error(&error, hdr, total_len, id);
             goto ret;
         }
@@ -196,7 +190,7 @@ s16 ipv6_input(u8 *ip, Ipv6InputLength len, s16 id, s16 handle) {
             if (total_len != (((s16) remaining) + (s32) sizeof(Ipv6Header))) {
                 options_error.type = ICMP6_PARAM_PROB;
                 options_error.code = ICMP6_PARAMPROB_NEXTHEADER;
-                options_error.reserved = cpu_to_net32(next_header_field - hdr);
+                options_error.reserved = next_header_field - hdr;
                 icmp6_send_error(&options_error, hdr, total_len, id);
                 status = -1;
             } else {
@@ -315,7 +309,7 @@ payload:
     if (reassembled != 1) {
         error.type = ICMP6_PARAM_PROB;
         error.code = ICMP6_PARAMPROB_NEXTHEADER;
-        error.reserved = cpu_to_net32(next_header_field - hdr);
+        error.reserved = next_header_field - hdr;
         icmp6_send_error(&error, hdr, total_len, iface);
     }
 fail:
@@ -333,7 +327,7 @@ static inline s16 process_hop_by_hop(u8 *p, s16 lim, s16 ctx, s16 l, s16 rem, u8
     if (l != rem + 40) {
         error.type = ICMP6_PARAM_PROB;
         error.code = ICMP6_PARAMPROB_NEXTHEADER;
-        error.reserved = cpu_to_net32(prev - p);
+        error.reserved = prev - p;
         icmp6_send_error(&error, p, lim, ctx);
         return -1;
     }
@@ -363,8 +357,8 @@ extern s16 ipv6_forward(u8 *self, u8 *p, s16 lim, s16 ctx)
   q = p + 40;
   prev = p + 6;
   flag = 0;
-  params.flow_label = net_to_cpu32(((Ipv6Header *) self)->version_class_flow);
-  params.traffic_class_bits = net_to_cpu16(((Ipv6Header *) self)->version_class);
+  params.flow_label = (((Ipv6Header *) self)->version_class_flow);
+  params.traffic_class_bits = (((Ipv6Header *) self)->version_class);
   params.next_header = self[6];
   state = self[7];
   params.hop_limit = state;
@@ -386,7 +380,7 @@ extern s16 ipv6_forward(u8 *self, u8 *p, s16 lim, s16 ctx)
         break;
 
       case IPV6_NH_FRAGMENT:
-        flags = net_to_cpu16(((Ipv6FragmentHeader *) q)->offset_flags) & 0xFFF8;
+        flags = ((Ipv6FragmentHeader *) q)->offset_flags & 0xFFF8;
         flag = 1;
 
       default:
@@ -440,7 +434,7 @@ extern s16 ipv6_forward(u8 *self, u8 *p, s16 lim, s16 ctx)
     {
       error.type = ICMP6_PACKET_TOO_BIG;
       error.code = 0;
-      error.reserved = cpu_to_net32(h6);
+      error.reserved = h6;
       icmp6_send_error(&error, p, lim, ctx);
     }
     return -1;
@@ -506,7 +500,7 @@ s16 ipv6_process_options(u8* p, s16 n, u8* self, s16 c, s16 d) {
 
                 msg.type = ICMP6_PARAM_PROB;
                 msg.code = ICMP6_PARAMPROB_OPTION;
-                msg.reserved = cpu_to_net32(p - self);
+                msg.reserved = p - self;
                 icmp6_send_error(&msg, self, c, d);
             }
             case 0x40:
@@ -570,22 +564,22 @@ s16 ipv6_transmit(NetPacket *packet, NetIPv6SendParameters *params, s16 iface, u
   slot->version_class_flow = 0;
   if (params->flow_label)
   {
-    slot->version_class_flow = cpu_to_net32(params->flow_label & 0xFFFFF);
+    slot->version_class_flow = (params->flow_label) & 0xFFFFF;
   }
   else
   {
-    slot->version_class_flow = cpu_to_net32(base->flow_label);
+    slot->version_class_flow = base->flow_label;
   }
   if (params->traffic_class_bits)
   {
-    slot->version_class |= cpu_to_net16(params->traffic_class_bits & 0xFF0);
+    slot->version_class |= (params->traffic_class_bits) & 0xFF0;
   }
   else
   {
-    slot->version_class |= cpu_to_net16(base->traffic_class);
+    slot->version_class |= base->traffic_class;
   }
   slot->version = 0x60;
-  slot->payload_length = cpu_to_net16(used);
+  slot->payload_length = used;
   slot->next_header = params->next_header;
   if (params->hop_limit)
   {
@@ -640,7 +634,7 @@ s16 ipv6_fragment_output(NetPacket *packet, Ipv6Header *hdr, s16 iface, u8 *link
     fh.next_header = hdr->next_header;
     fh.reserved = 0;
     fh.offset_flags = 0;
-    fh.ident = cpu_to_net32(ipv6_protocol_state.ident);
+    fh.ident = ipv6_protocol_state.ident;
     hdr->next_header = IPV6_NH_FRAGMENT;
     limit = room - sizeof(Ipv6FragmentHeader);
     limit &= 0xFFF8;
@@ -679,16 +673,16 @@ s16 ipv6_fragment_output(NetPacket *packet, Ipv6Header *hdr, s16 iface, u8 *link
             k--;
             j--;
         }
-        fh.offset_flags = cpu_to_net16(off & 0xFFF8);
+        fh.offset_flags = off & 0xFFF8;
         if (packet->total_bytes != 0) {
-            fh.offset_flags |= cpu_to_net16(1);
+            fh.offset_flags |= 1;
         }
         off += (s16)iov.total_bytes;
         iov.total_bytes += 8;
         iovp->fragments[iov.fragment_count].length = 8;
         set_value_and_enable(&iovp->fragments[iov.fragment_count].buffer, &fh);
         iov.fragment_count++;
-        hdr->payload_length = cpu_to_net16(iov.total_bytes);
+        hdr->payload_length = iov.total_bytes;
         iov.total_bytes += 40;
         iovp->fragments[iov.fragment_count].length = 40;
         set_value_and_enable(&iovp->fragments[iov.fragment_count].buffer, hdr);
@@ -706,9 +700,9 @@ s16 ipv6_fragment_output(NetPacket *packet, Ipv6Header *hdr, s16 iface, u8 *link
 }
 
 /* The IPv6 pseudo-header the upper-layer checksums cover (RFC 2460 8.1). */
-typedef struct Ipv6PseudoHeader { IPv6Address src; IPv6Address dst; net32 len; u8 zero[3]; u8 next_header; } Ipv6PseudoHeader;
+typedef struct Ipv6PseudoHeader { IPv6Address src; IPv6Address dst; u32 len; u8 zero[3]; u8 next_header; } Ipv6PseudoHeader;
 LAYOUT_ASSERT(Ipv6PseudoHeader_size_check, sizeof(Ipv6PseudoHeader) == 0x28);
-extern net16 calc_ipv6_pseudo_header_checksum(const struct IPv6Address *src, const struct IPv6Address *dst, u8 next_header, const struct NetPacket *pkt, s16 flag) {
+extern u16 calc_ipv6_pseudo_header_checksum(const struct IPv6Address *src, const struct IPv6Address *dst, u8 next_header, const struct NetPacket *pkt, s16 flag) {
     Ipv6PseudoHeader ph;
     u32 sum;
 
@@ -719,9 +713,9 @@ extern net16 calc_ipv6_pseudo_header_checksum(const struct IPv6Address *src, con
     ph.zero[2] = 0;
     ph.next_header = next_header;
     if (flag == 0) {
-        ph.len = cpu_to_net32((u16)(pkt->total_bytes - pkt->fragments[0].length));
+        ph.len = (u16)(pkt->total_bytes - pkt->fragments[0].length);
     } else {
-        ph.len = cpu_to_net32((u16)pkt->total_bytes);
+        ph.len = (u16)pkt->total_bytes;
     }
     sum = ones_complement_sum(&ph, sizeof(ph) / 2);
     sum += packet_ones_complement_sum(pkt, flag);

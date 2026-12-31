@@ -931,8 +931,8 @@ extern s16 NetIPv6ParseRouterAdvertisementOptions(NetPacketFragment *self, s32 n
         netbuf_copy_by_ref(&ref, &self->buffer, 32);
         prefix_event.prefix = prefix;
         prefix_event.prefix_len = prefix_opt.prefix_len;
-        prefix_event.preferred_lifetime = net_to_cpu32(prefix_opt.preferred_lifetime);
-        prefix_event.valid_lifetime = net_to_cpu32(prefix_opt.valid_lifetime);
+        prefix_event.preferred_lifetime = prefix_opt.preferred_lifetime;
+        prefix_event.valid_lifetime = prefix_opt.valid_lifetime;
         NetIPv6HandleRoutingEvent(iface, 2, &prefix_event);
       }
         netbuf_ref_advance(&self->buffer, len);
@@ -944,7 +944,7 @@ extern s16 NetIPv6ParseRouterAdvertisementOptions(NetPacketFragment *self, s32 n
         set_value_and_enable(&ref, &mtu_opt);
         netbuf_copy_by_ref(&ref, &self->buffer, 8);
         mtu_event.router = dst;
-        mtu_event.mtu = net_to_cpu32(mtu_opt.mtu);
+        mtu_event.mtu = mtu_opt.mtu;
         NetIPv6HandleRoutingEvent(iface, 4, &mtu_event);
       }
         netbuf_ref_advance(&self->buffer, len);
@@ -994,13 +994,13 @@ s16 NetIPv6UpdateDefaultRouter(NetIcmpv6RouterAdvertisement *ra, u8 *src, s16 if
         router_addr = src;
         NetIPv6HandleRoutingEvent(iface, 5, &router_addr);
         p->iface = iface;
-        p->lifetime = net_to_cpu16(ra->router_lifetime);
+        p->lifetime = ra->router_lifetime;
         if (ra->reachable_time != 0) {
-            p->reachable_time = net_to_cpu32(ra->reachable_time);
+            p->reachable_time = ra->reachable_time;
             g->reachable_time = p->reachable_time / 1000;
         }
         if (ra->retrans_timer != 0) {
-            p->retrans_timer = net_to_cpu32(ra->retrans_timer);
+            p->retrans_timer = ra->retrans_timer;
             g->retrans_timer = p->retrans_timer / 1000;
             g->retrans_ticks = p->retrans_timer / 1000 + 1;
         }
@@ -1607,13 +1607,13 @@ extern s32 NetIPv6UpdateRouterEntry(void *addr, NetIcmpv6RouterAdvertisement *ra
       if (NetMemcmp(e->addr, addr, 16) == 0)
       {
         e->iface = iface;
-        e->lifetime = net_to_cpu16(ra->router_lifetime);
-        w = net_to_cpu32(ra->reachable_time);
+        e->lifetime = ra->router_lifetime;
+        w = ra->reachable_time;
         if (w != 0)
         {
           e->reachable_time = w;
         }
-        w = net_to_cpu32(ra->retrans_timer);
+        w = ra->retrans_timer;
         if (w != 0)
         {
           e->retrans_timer = w;
@@ -1646,14 +1646,14 @@ extern s32 NetIPv6UpdateRouterEntry(void *addr, NetIcmpv6RouterAdvertisement *ra
   }
   NetMemcpy(e->addr, addr, 16);
   e->iface = iface;
-  e->lifetime = net_to_cpu16(ra->router_lifetime);
-  w = net_to_cpu32(ra->reachable_time);
+  e->lifetime = ra->router_lifetime;
+  w = ra->reachable_time;
   if (w != 0)
   {
     e->reachable_time = w;
     g->reachable_time = e->reachable_time / 1000;
   }
-  w = net_to_cpu32(ra->retrans_timer);
+  w = ra->retrans_timer;
   if (w != 0)
   {
     e->retrans_timer = w;

@@ -177,10 +177,10 @@ s32 NetTcpReadHeader(ParsedTcpHeader *record, PppFrame **pp)
   u8 cb;
   s32 ret = ppp_buffer_read(pp, &hdr, 20);
   u8 c;
-  record->src_port = net_to_cpu16(hdr.sport);
-  record->dst_port = net_to_cpu16(hdr.dport);
-  record->seq = net_to_cpu32(hdr.seq);
-  record->ack = net_to_cpu32(hdr.ack);
+  record->src_port = hdr.sport;
+  record->dst_port = hdr.dport;
+  record->seq = hdr.seq;
+  record->ack = hdr.ack;
   flags = hdr.flags;
   cb = hdr.off;
   record->urg = flags & 0x20;
@@ -190,9 +190,9 @@ s32 NetTcpReadHeader(ParsedTcpHeader *record, PppFrame **pp)
   record->syn = flags & 0x2;
   record->fin = flags & 0x1;
   cb = (cb & 0xf0) >> 2;
-  record->window = net_to_cpu16(hdr.win);
-  record->checksum = net_to_cpu16(hdr.sum);
-  record->urgent = net_to_cpu16(hdr.urp);
+  record->window = hdr.win;
+  record->checksum = hdr.sum;
+  record->urgent = hdr.urp;
   record->mss = 0;
   record->option_len = cb - 20;
   if ((((u16) ret) < 20) || (20 > cb))
@@ -246,15 +246,15 @@ s32 NetTcpReadHeader(ParsedTcpHeader *record, PppFrame **pp)
 }
 
 typedef struct TcpHeaderOut {
-    net16 src_port;
-    net16 dst_port;
-    net32 seq;
-    net32 ack;
+    u16 src_port;
+    u16 dst_port;
+    u32 seq;
+    u32 ack;
     u8 data_offset;
     u8 flags;
-    net16 window;
-    net16 checksum;
-    net16 urgent;
+    u16 window;
+    u16 checksum;
+    u16 urgent;
     u8 options[40];
 } TcpHeaderOut;
 
@@ -279,10 +279,10 @@ PppFrame *NetTcpWriteHeader(ParsedTcpHeader *record, PppFrame *frame, IpPseudoHe
     dst = buf->data;
     hp = &hdr;
     flags = 0;
-    hp->src_port = cpu_to_net16(record->src_port);
-    hp->dst_port = cpu_to_net16(record->dst_port);
-    hp->seq = cpu_to_net32(record->seq);
-    hp->ack = cpu_to_net32(record->ack);
+    hp->src_port = record->src_port;
+    hp->dst_port = record->dst_port;
+    hp->seq = record->seq;
+    hp->ack = record->ack;
     hp->data_offset = (u8)((n + 20) << 2);
     if (record->urg) {
         flags |= 0x20;
@@ -303,13 +303,13 @@ PppFrame *NetTcpWriteHeader(ParsedTcpHeader *record, PppFrame *frame, IpPseudoHe
         flags |= 0x1;
     }
     hp->flags = flags;
-    hp->window = cpu_to_net16(record->window);
+    hp->window = record->window;
     if (pseudo == NULL) {
-        hp->checksum = cpu_to_net16(record->checksum);
+        hp->checksum = record->checksum;
     } else {
         hp->checksum = 0;
     }
-    hp->urgent = cpu_to_net16(record->urgent);
+    hp->urgent = record->urgent;
     len = 0;
     if ((u16)n > len) {
         NetMemcpy(hp->options, record->options, record->option_len);
@@ -317,7 +317,7 @@ PppFrame *NetTcpWriteHeader(ParsedTcpHeader *record, PppFrame *frame, IpPseudoHe
     len = (u16)(n + 20);
     NetMemcpy(dst, hp, len);
     if (pseudo != NULL) {
-        hp->checksum = cpu_to_net16(ip_pseudo_header_checksum(pseudo, buf, net_to_cpu16(pseudo->length)));
+        hp->checksum = ip_pseudo_header_checksum(pseudo, buf, pseudo->length);
     }
     NetMemcpy(dst, hp, len);
     return buf;
@@ -975,7 +975,7 @@ s32 netbuf_release(NetBufferRef *ref) {
 
 #pragma push
 #pragma opt_lifetimes off
-net16 packet_ones_complement_sum(const NetPacket *pkt, s16 flag)
+u16 packet_ones_complement_sum(const NetPacket *pkt, s16 flag)
 {
     const NetPacketFragment *e;
     u32 sum;

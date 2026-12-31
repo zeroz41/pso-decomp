@@ -1,6 +1,5 @@
 #ifndef AVETCP_ETHERNETRECEIVEFILTER_H
 #define AVETCP_ETHERNETRECEIVEFILTER_H
-#include <avetcp/NetByteOrder.h>
 #include "types.h"
 
 typedef struct EthernetProtocolRegistration {
@@ -21,7 +20,7 @@ typedef struct EthernetReceiveFilter {
 typedef struct EthernetFrameHeader {
     u8 destination[6];
     u8 source[6];
-    net16 ether_type;
+    u16 ether_type;
 } EthernetFrameHeader;
 
 #include <stddef.h>

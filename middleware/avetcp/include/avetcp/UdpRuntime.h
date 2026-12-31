@@ -1,7 +1,6 @@
 #ifndef AVETCP_UDPRUNTIME_H
 #define AVETCP_UDPRUNTIME_H
 
-#include <avetcp/NetByteOrder.h>
 #include "types.h"
 #include <stddef.h>
 #include <avetcp/SocketEvents.h>
@@ -18,10 +17,10 @@ typedef struct NetworkAddress {
 
 /* A UDP header (RFC 768). */
 typedef struct UdpHeader {
-    net16 src_port;
-    net16 dst_port;
-    net16 length;
-    net16 checksum;
+    u16 src_port;
+    u16 dst_port;
+    u16 length;
+    u16 checksum;
 } UdpHeader;
 LAYOUT_ASSERT(UdpHeader_size_check, sizeof(UdpHeader) == 8);
 
@@ -30,10 +29,10 @@ typedef struct UdpControlBlock {
     u8 index;
     u16 active;
     /* sourcePort to checksum are the header it sends (UdpHeader). */
-    net16 sourcePort;
-    net16 destinationPort;
-    net16 length;
-    net16 checksum;
+    u16 sourcePort;
+    u16 destinationPort;
+    u16 length;
+    u16 checksum;
     u16 localPort;
     u16 remotePort;
     NetworkAddress localAddress;
@@ -96,13 +95,8 @@ struct NetPacket;
 s16 udp_input(struct NetPacket *pkt, NetworkAddress *src, NetworkAddress *dst, s16 iface);
 s16 udp_deliver(struct NetPacket *pkt, NetworkAddress *src, NetworkAddress *dst,
                            u16 port, NetUdpReceiveCallback cb, s16 socket_index);
-/* CodeWarrior: a K&R definition, so udp_send passes promoted ints and it narrows them on entry; elsewhere this
-   prototype narrows them at the call. */
-#ifdef __MWERKS__
+/* A K&R definition: it takes promoted ints and narrows them on entry. */
 s16 AT_UDP_Send(int id, struct NetPacket *pkt, NetworkAddress *src, NetworkAddress *dst, int port, UdpSendOptions *opt);
-#else
-s16 AT_UDP_Send(s16 id, struct NetPacket *pkt, NetworkAddress *src, NetworkAddress *dst, u16 port, UdpSendOptions *opt);
-#endif
 s32 NetUdpClose(s16 handle);
 s16 NetUdpConnect(s16 handle, NetworkAddress* remoteAddress, s32 port,
                   NetSocketEventCallback eventCallback, NetUdpReceiveCallback receiveCallback);

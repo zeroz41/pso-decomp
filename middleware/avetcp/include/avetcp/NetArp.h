@@ -3,7 +3,6 @@
 /* ARP (arp_state, PppFraming.c): the address cache, the interfaces ARP runs on, the packets
  * held until their next hop's address is known and the other protocol addresses an interface answers for.
  * init_net_buffer_config sets the counts and the arrays; age_arp_cache ages the cache once a minute. */
-#include <avetcp/NetByteOrder.h>
 #include "types.h"
 
 #ifdef __cplusplus
@@ -12,11 +11,11 @@ extern "C" {
 
 /* The fixed part of an ARP packet; the sender's and the target's addresses follow it. */
 typedef struct ArpHeader {
-    net16 htype;                /* hardware type */
-    net16 ptype;                /* 0x02: protocol type */
+    u16 htype;                  /* hardware type */
+    u16 ptype;                  /* 0x02: protocol type */
     u8 hlen;                    /* 0x04: hardware address length */
     u8 plen;                    /* 0x05: protocol address length */
-    net16 op;                   /* 0x06: 1 request, 2 reply */
+    u16 op;                     /* 0x06: 1 request, 2 reply */
 } ArpHeader;
 
 /* Where the fields of an ARP packet being built or read are. */
@@ -68,8 +67,8 @@ typedef struct ArpIface {
     s16 socket;                 /* 0x04: the socket the packets for resolved addresses are sent on */
     s16 arp_socket;             /* 0x06: the link's ARP socket (EtherType 0x806) */
     s16 index;                  /* 0x08 */
-    net16 htype;                /* 0x0A: htype .. plen are the fixed part of its packets (ArpHeader) */
-    net16 ptype;                /* 0x0C */
+    u16 htype;                  /* 0x0A: htype .. plen are the fixed part of its packets (ArpHeader) */
+    u16 ptype;                  /* 0x0C */
     u8 hlen;                    /* 0x0E */
     u8 plen;                    /* 0x0F */
     s16 op;                     /* 0x10: ArpHeader.op after htype .. plen; cleared at registration, never sent */
