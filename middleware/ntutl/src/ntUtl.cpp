@@ -143,7 +143,7 @@ s32 get_network_adapter_type(s32 *out_type) {
         *out_type = NETWORK_ADAPTER_BROADBAND;
     } else if (EXIGetType(0, 2, &adapter_type) != 0) {
         switch (adapter_type) {
-        case -1:
+        case 0xFFFFFFFF:
             *out_type = NETWORK_ADAPTER_NONE;
             break;
         case EXI_MODEM:

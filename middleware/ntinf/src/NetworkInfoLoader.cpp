@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ByteOrder.h"
 #include <string.h>
 #include <dolphin/os/OSAlloc.h>
 #include <dolphin/os/OSThread.h>
@@ -125,7 +126,7 @@ void update_network_info_load(void) {
     case 10:
         network_info_load_state.card_result = take_card_read_result(get_network_config_card_channel(), &network_info_load_state.card_detail);
         if (network_info_load_state.card_result == 0) {
-            if (network_config_buffer->payload_size <= 0 || (u32)network_config_buffer->payload_size > 0x23B8) {
+            if (pso_read_be32(&network_config_buffer->payload_size) <= 0 || (u32)pso_read_be32(&network_config_buffer->payload_size) > 0x23B8) {
                 close_card_slot(network_info_load_state.file_handle);
                 get_or_set_channel_flag(get_network_config_card_channel(), 0);
                 unmount_card(get_network_config_card_channel());
@@ -140,7 +141,7 @@ void update_network_info_load(void) {
                     network_info_load_state.result = -31;
                     s->phase = 27;
                 } else {
-                    crc = network_config_buffer->crc;
+                    crc = pso_read_be32(&network_config_buffer->crc);
                     network_config_buffer->crc = 0;
                     sum = calc_crc32((u8 *)network_config_buffer, 0x8000);
                     if (sum != crc) {
@@ -153,7 +154,7 @@ void update_network_info_load(void) {
                     } else {
                         memcpy(network_info_payload_buffer, network_config_buffer->payload, sizeof(network_config_buffer->payload));
                         memset(lobby_net_config_buffer, 0, sizeof(*lobby_net_config_buffer));
-                        network_info_load_state.card_result = decode_network_info_payload(key, network_info_payload_buffer, network_config_buffer->payload_size, lobby_net_config_buffer);
+                        network_info_load_state.card_result = decode_network_info_payload(key, network_info_payload_buffer, pso_read_be32(&network_config_buffer->payload_size), lobby_net_config_buffer);
                         if (network_info_load_state.card_result != 0) {
                             init_network_config_defaults();
                             close_card_slot(network_info_load_state.file_handle);
