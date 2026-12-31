@@ -606,14 +606,14 @@ void TBoss6Type1::init_motions() {
 }
 
 void TBoss6Type1::advance_animations() {
-    s32 cur = *(const s32 *)&boss6_type1_main_anim_index;
+    const s32 &cur = boss6_type1_main_anim_index;
     s32 i;
     Boss6PartMotion *a;
     f32 len;
     f32 b;
     f32 lim;
-    s32 n = *(const s32 *)&boss6_type1_anim_count;
-    for (i = 0; i < n; i++) {
+    const s32 &count = boss6_type1_anim_count;
+    for (i = 0; i < count; i++) {
         if (i == cur)
             continue;
         a = &motion_state.part_motions[i];

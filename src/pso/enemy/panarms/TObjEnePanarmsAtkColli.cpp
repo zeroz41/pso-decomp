@@ -246,19 +246,23 @@ TObjEnePanarmsAtkColli::TObjEnePanarmsAtkColli(TObject *parent, Vec *position, V
     }
     normalize_vector(&this->velocity);
     switch (this->type) {
-    case 0:
+    case 0: {
         play_sound_effect(remap_sound_for_area(0x4003BC2B), &this->position, 0, 0);
         radius = 5.0f;
         radius_growth = 1.0416666f;
         lifetime = 12;
-        speed = *(const f32 *)&panarms_beam_up_speed;
+        const f32 &up_speed = panarms_beam_up_speed;
+        speed = up_speed;
         break;
-    case 1:
+    }
+    case 1: {
         radius = 5.0f;
         radius_growth = 0.0f;
         lifetime = 12;
-        speed = *(const f32 *)&panarms_beam_down_speed;
+        const f32 &down_speed = panarms_beam_down_speed;
+        speed = down_speed;
         break;
+    }
     }
     this->velocity.x *= speed;
     this->velocity.z *= speed;
