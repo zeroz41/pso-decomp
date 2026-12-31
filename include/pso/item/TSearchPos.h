@@ -19,7 +19,7 @@ public:
     virtual ~TSearchPos();
     void set_ring(u8 index);
     void reset_placement_search_ring();
-    void *find_obstruction(CollisionBodySet *probe);
+    CollisionBody *find_obstruction(CollisionBodySet *probe);
     s32 step_placement_search();
     Vec *get_candidate();
     u8 get_slot();

@@ -404,7 +404,7 @@ void TItemWeapon::apply_owner_bonuses() {
     apply_model_params();
     if (!(this->parameters->flags & WEAPON_PARAM_NO_ATTRIBUTES)) {
         for (i = 0; i != 3; i++) {
-            owner->set_attribute_entry(i, (WeaponAttribute *)&this->attributes[i * 2]);
+            owner->set_attribute_entry(i, &this->attributes[i]);
         }
     }
 }
@@ -434,12 +434,11 @@ void TItemWeapon::remove_owner_bonuses() {
 }
 
 void TItemWeapon::write_item_data(TItemData *data) {
-    s32 off;
     u32 i;
     u8 t;
     s32 ok;
-    for (i = 0, off = 0; i != 3; i++, off += 2) {
-        *((WeaponAttribute *)(data->data1.data_u8 + 6 + off)) = *(WeaponAttribute *)&attributes[off];
+    for (i = 0; i != 3; i++) {
+        data->data1.weapon.attributes[i] = attributes[i];
     }
     ok = 1;
     data->data1.data_u8[3] = grind;
@@ -533,20 +532,20 @@ void TItemWeapon::on_model_loaded() {
 
 void TItemWeapon::update_owned() {
     s32 i;
-    u8 *p;
+    WeaponAttribute *p;
     if (this->parameters->max_grind < this->grind) {
         this->grind = 0;
     }
     if (this->parameters->flags & WEAPON_PARAM_NO_ATTRIBUTES) {
         p = this->attributes;
         for (i = 0; i < 3; i++) {
-            u8 a = p[0];
-            s8 b = p[1];
-            if (a <= 5 && b != 0) {
-                p[0] = 0;
-                p[1] = 0;
+            u8 a = p->area;
+            s8 b = (u8)p->percent;
+            if (a <= WEAPON_ATTRIBUTE_HIT && b != 0) {
+                p->area = WEAPON_ATTRIBUTE_NONE;
+                p->percent = 0;
             }
-            p += 2;
+            p++;
         }
     }
 }

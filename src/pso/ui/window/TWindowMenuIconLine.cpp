@@ -130,7 +130,7 @@ char *TWindowMenuInfomation::find_entry_value_by_id(s32 key) {
 }
 
 s32 TWindowMenuInfomation::get_selected_entry_id() {
-    return ((TWindowItemWriteMessage *)get_array_entry(index))->get_entry_id();
+    return static_cast<TWindowItemWriteMessage *>(get_array_entry(index))->get_entry_id();
 }
 
 int TWindowItem::is_grayed_out() const {

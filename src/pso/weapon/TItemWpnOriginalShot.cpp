@@ -25,26 +25,11 @@ TItemWpnOriginalShot::TItemWpnOriginalShot(TObject *parent, TItemData *item) : T
     set_weapon_flags(WEAPON_FLAG_SPECIAL_AS_HEAVY | WEAPON_FLAG_NO_DEFAULT_ATTACK);
 }
 
-u32 *copy_attack_targets(u32 *dst, u32 *src) {
-    u32 *d = dst;
-    u32 b;
-    u32 a;
-    s32 i;
-    *dst = *src;
-    for (i = 0; i < 5; i++) {
-        a = src[1];
-        b = *(src += 2);
-        d[1] = a;
-        *(d += 2) = b;
-    }
-    return dst;
-}
-
 void TItemWpnOriginalShot::emit_marker_effects() {
     Vec origin;
     s32 effect;
     if (is_special_attack()) {
-        copy_attack_targets((u32 *)&captured_targets, (u32 *)owner->get_lockon_targets());
+        captured_targets = *owner->get_lockon_targets();
         get_gun_point(&captured_muzzle);
         effect = 0;
         if (!((get_internet_beat() / 100) & 1)) {

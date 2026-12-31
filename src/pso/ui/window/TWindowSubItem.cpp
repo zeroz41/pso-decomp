@@ -126,7 +126,7 @@ s32 get_battle_item_id(s32 stat) {
 }
 
 s32 TWindowSubItemList::get_selected_entry() {
-    return ((TWindowItemIconLine *)get_array_entry(selected_index))->get_item();
+    return static_cast<TWindowItemIconLine *>(get_array_entry(selected_index))->get_item();
 }
 
 void TWindowSubItemList::set_cursor(s16 index) {

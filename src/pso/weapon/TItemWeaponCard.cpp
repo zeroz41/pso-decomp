@@ -27,12 +27,6 @@
 #include "AngleUnits.h"
 #include "ArrayCount.h"
 
-struct VecWords {
-    s32 a;
-    s32 b;
-    s32 c;
-};
-
 TItemWpnCard::~TItemWpnCard() {}
 
 TItemWpnCardHitogata::~TItemWpnCardHitogata() {}
@@ -144,26 +138,30 @@ void TItemWpnCard::init_weapon_effect_descriptor(WeaponEffectDescriptor *desc) {
 }
 
 void get_hit_surface_point(const ActorBodyHit *hit, Vec *out, Vec *direction) {
-    s32 *wsrc;
-    s32 a;
-    s32 b;
-    s32 c;
-    VecWords w;
-    // Copy the input words before normalization so the output may alias it.
-    wsrc = (s32 *)direction;
-    c = wsrc[0];
-    a = c;
-    b = wsrc[1];
-    c = wsrc[2];
-    w.a = a;
-    w.b = b;
-    w.c = c;
-    normalize_vector((Vec *)&w);
+    // The output may be the direction itself.
+#ifdef __MWERKS__
+    // This compiler interleaves the loads and stores of a structure copy; the original loads all three words first.
+    Vec w;
+    s32 *source = (s32 *)direction;
+    s32 x;
+    s32 y;
+    s32 z;
+    z = source[0];
+    x = z;
+    y = source[1];
+    z = source[2];
+    *(s32 *)&w.x = x;
+    *(s32 *)&w.y = y;
+    *(s32 *)&w.z = z;
+#else
+    Vec w = *direction;
+#endif
+    normalize_vector(&w);
     const CollisionBody *body = &hit->target->bodies[hit->body];
     const f32 radius = body->radius;
-    out->x = __fnmsubs(*(f32 *)&w.a, radius, body->center.x);
-    out->y = __fnmsubs(*(f32 *)&w.b, radius, body->center.y);
-    out->z = __fnmsubs(*(f32 *)&w.c, radius, body->center.z);
+    out->x = __fnmsubs(w.x, radius, body->center.x);
+    out->y = __fnmsubs(w.y, radius, body->center.y);
+    out->z = __fnmsubs(w.z, radius, body->center.z);
 }
 
 void spawn_hitogata_particle(Vec *pos) {

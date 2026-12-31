@@ -79,7 +79,7 @@ struct TItemEquipBase : public TItem {
     s32 start_effect(u32 wanted, u32 started);
     s32 stop_effect(u32 started);
     void set_attach_joint(s32 joint);
-    static void deduct_cap_excess(s32 item, s16 *stat, s16 excess);
+    static void deduct_cap_excess(saddr item, s16 *stat, s16 excess);
     void reset();
     void request_item_model();
 

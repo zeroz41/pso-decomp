@@ -168,7 +168,7 @@ struct TItemWeapon : public TItemEquipBase {
     TItemEffectWeapon *trails[4];
     s8 trail_start_joints[4]; // set_weapon_trail_joints
     s8 trail_end_joints[4];
-    u8 attributes[6]; // the item's three attribute pairs
+    WeaponAttribute attributes[3];
     u8 pad_1aa[0x1AC - 0x1AA];
     Vec held_position; // the owner's joint 0x30, where get_center puts it
     u32 weapon_flags;  // weapon_flag bits

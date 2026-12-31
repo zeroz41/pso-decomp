@@ -8,8 +8,8 @@
 #include <ginja/MatrixStack.h>
 
 const CaneScaleTable cane_node1_scale_steps = {
-    { 1.0f, 1.0f, 1.0f },
     {
+        { 1.0f, 1.0f, 1.0f },
         { 150000.5f, 150000.5f, 5000.5f },
         { 300000.0f, 300000.0f, 10000.0f },
         { 100000.0f, 100000.0f, 10000.0f },
@@ -20,8 +20,8 @@ const CaneScaleTable cane_node1_scale_steps = {
     },
 };
 const CaneScaleTable cane_node4_scale_steps = {
-    { 1.0f, 1.0f, 1.0f },
     {
+        { 1.0f, 1.0f, 1.0f },
         { 150000.5f, 150000.5f, 5000.5f },
         { 300000.0f, 300000.0f, 10000.0f },
         { 100000.0f, 100000.0f, 10000.0f },
@@ -115,12 +115,12 @@ void TItemWpnCSorcer::transform_model_node() {
     case 1:
         begin_effect_render();
         scale_step = this->scale_step;
-        scale_current_matrix((const f32 *)((u8 *)&cane_node1_scale_steps.value + (scale_step * 12)));
+        scale_current_matrix(&cane_node1_scale_steps.steps[scale_step].x);
         return;
     case 4:
         begin_effect_render();
         step = this->scale_step;
-        scale_current_matrix((const f32 *)((u8 *)&cane_node4_scale_steps.value + (step * 12)));
+        scale_current_matrix(&cane_node4_scale_steps.steps[step].x);
         return;
     case 7:
         begin_effect_render();

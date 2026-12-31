@@ -6,7 +6,7 @@
 #include "pso/technique/TechniqueEmitterTable.h"
 #include "pso/technique/TTecShoot.h"
 
-struct TechniqueParticleEmitter;
+class TParticleCtrl;
 
 struct TTecBarta : public TTecShoot {
     static const char *class_name;
@@ -14,7 +14,7 @@ struct TTecBarta : public TTecShoot {
     TTecBarta(TObjBase *source, Vec *pos, s32 angle, s32 level);
     virtual ~TTecBarta();
     virtual void apply_to_target(TObjAction *);
-    TechniqueParticleEmitter **emitters;
+    TParticleCtrl **emitters;
     u16 hitIds[32];
     s32 hitCursor;
     void update_technique_by_state();

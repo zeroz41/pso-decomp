@@ -1235,7 +1235,7 @@ void TObjPlayer::send_attack_target_packet() {
     }
     G_AttackFinished_6x46 packet;
     packet.entity_id = this->get_entity_id();
-    copy_attack_targets((u32 *)&packet.targets, (u32 *)(this->attack_state.get_lockon_targets()));
+    packet.targets = *this->attack_state.get_lockon_targets();
     packet.send();
 }
 

@@ -104,8 +104,8 @@ void reset_item_id_counters() {
 
 u32 advance_item_id_counter(u16 client) {
     if (get_current_floor_area() == AREA_LOBBY)
-        return reinterpret_cast<u32 *>(item_id_counter_table)[client]++;
-    return reinterpret_cast<u32 *>(item_sync_counter_table)[client]++;
+        return item_id_counter_table[client]++;
+    return item_sync_counter_table[client]++;
 }
 
 void handle_6x62(game_subcommand *) {}

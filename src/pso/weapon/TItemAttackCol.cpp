@@ -279,8 +279,14 @@ TItemAttackCol::TItemAttackCol(TObject *parent, WeaponEffectDescriptor *params) 
     hit_wall_flags.reset();
     if (params->flags & ATTACK_COL_FLAG_STAR_LIGHT) {
         const StarLightParameters star = {
-            params->star_width,       7.0f, 0,     255.0f * params->color.r, 255.0f * params->color.g,
-            255.0f * params->color.b, 0,    20.0f,
+            params->star_width,
+            7.0f,
+            0,
+            (u8)(255.0f * params->color.r),
+            (u8)(255.0f * params->color.g),
+            (u8)(255.0f * params->color.b),
+            0,
+            20.0f,
         };
         star_light = spawn_star_light_2d(&body_set.position, &star, this);
     } else {

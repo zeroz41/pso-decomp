@@ -794,7 +794,7 @@ void TSearchPos::reset_placement_search_ring() {
     this->radius = 6.0f * this->ring;
 }
 
-void *TSearchPos::find_obstruction(CollisionBodySet *probe) {
+CollisionBody *TSearchPos::find_obstruction(CollisionBodySet *probe) {
     s32 end = get_entity_table_count();
     s32 i;
     for (i = get_registered_player_count() + TObjEneDD::get_enemy_count(); i < end; i++) {
@@ -802,7 +802,7 @@ void *TSearchPos::find_obstruction(CollisionBodySet *probe) {
         if (a != 0 && a->bodies != 0 && !(a->actorFlags & ACTOR_FLAG_DEAD)) {
             if (10000.0f > horizontal_distance_squared(&probe->position, &a->position)) {
                 CollisionBodySet b;
-                void *r;
+                CollisionBody *r;
                 b.colliders = a->bodies;
                 b.count = a->body_count;
                 VecCopy(&b.position, &a->position);

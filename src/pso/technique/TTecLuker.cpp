@@ -340,11 +340,9 @@ void TTecLuker::apply_to_target(TObjAction *target) {
 TTecLukerEff::TTecLukerEff(Vec *at, u32 id, TObject *parent) : TObject(parent) {
     Vec v;
     Vec v2;
-    long long off;
     CsnHit *hit;
     const s32 *row;
     s32 i;
-    const u8 *pt;
     VecCopy(&pos, at);
     hit = csnVecterUnder(&pos, 0x100);
     VecCopy(&ground_pos, &pos);
@@ -352,8 +350,6 @@ TTecLukerEff::TTecLukerEff(Vec *at, u32 id, TObject *parent) : TObject(parent) {
         VecCopy(&ground_pos, &hit->contact->point);
     }
     row = telepipe_visual_template_table[id];
-    off = id * 4;
-    pt = (const u8 *)telepipe_owner_tint_table;
     for (i = 0; i < ARRAY_COUNT(particles); i++) {
         switch (i) {
         case 2:
@@ -361,13 +357,13 @@ TTecLukerEff::TTecLukerEff(Vec *at, u32 id, TObject *parent) : TObject(parent) {
             v.y += 1.8f;
             particles[i] = spawn_continuous_particle_effect_with_flags(&v, row[i], PARTICLE_FLAG_ANY_DISTANCE);
             if ((particles[i] != 0) && (id != 3)) {
-                particles[i]->set_tint_color(*((s32 *)(pt + off)));
+                particles[i]->set_tint_color(telepipe_owner_tint_table[id]);
             }
             break;
         default:
             particles[i] = spawn_continuous_particle_effect_with_flags(&ground_pos, row[i], PARTICLE_FLAG_ANY_DISTANCE);
             if ((particles[i] != 0) && (id != 3)) {
-                particles[i]->set_tint_color(*((s32 *)(pt + off)));
+                particles[i]->set_tint_color(telepipe_owner_tint_table[id]);
             }
             break;
         }

@@ -122,11 +122,9 @@ TDeadSpot::TDeadSpot(TObject *parent, const Vec *point, NJS_TEXLIST *texture, s3
     if (scale > 5.0f) {
         for (i = 0; i < 4; i++) {
             VecCopy(&tmp, &center);
-            // Row i of the corners, reached from this + 12 * i as the original does.
-            CornerRow *c = (CornerRow *)((u8 *)this + i * 12);
-            tmp.x = __fmadds(c->corners[0].x, scale, tmp.x);
-            tmp.y = __fmadds(c->corners[0].y, scale, tmp.y);
-            tmp.z = __fmadds(corners[i].z, scale, tmp.z);
+            tmp.x = FUSED_MUL_ADD(corners[i].x, scale, tmp.x);
+            tmp.y = FUSED_MUL_ADD(corners[i].y, scale, tmp.y);
+            tmp.z = FUSED_MUL_ADD(corners[i].z, scale, tmp.z);
             bad = 0;
             ground = csnVecterUnder(&tmp, 0x16EF);
             if (ground != NULL) {
