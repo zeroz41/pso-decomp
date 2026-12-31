@@ -418,7 +418,7 @@ TObjPlayer::TObjPlayer(TObject *parent, PlayerSyncRecord *record) : TObjAction(p
     init_battle(record);
     init_from_sync_record_stub(record);
     this->init_class_flags(record);
-    load_pending_actions_from_sync_record((u8 *)record);
+    load_pending_actions_from_sync_record(record);
     this->hp = record->current_hp;
 }
 
@@ -1138,10 +1138,11 @@ void TObjPlayer::release_pending_action() {}
 
 void TObjPlayer::reset_pending_action() {}
 
-void TObjPlayer::load_pending_actions_from_sync_record(u8 *record) {
-    u32 state = record[0x143] | (record[0x15F] << 8);
-    state |= (record[0x17B] << 16) & 0xFF0000;
-    state |= record[0x197] << 24;
+void TObjPlayer::load_pending_actions_from_sync_record(PlayerSyncRecord *record) {
+    u32 state = (u8)record->inventory.items[0].m_present[3];
+    state |= (u8)record->inventory.items[1].m_present[3] << 8;
+    state |= (u8)record->inventory.items[2].m_present[3] << 16;
+    state |= (u8)record->inventory.items[3].m_present[3] << 24;
     pending_actions.set_bits(state);
 }
 
