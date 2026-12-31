@@ -33,6 +33,39 @@ s32 map_set_enemy_id_counter;
 u8 *map_set_file_buffer;
 s32 map_set_file_buffer_size;
 
+#ifndef __MWERKS__
+// Both step backwards, so that rows widened in place are not written over before they are read.
+s32 unpack_object_set_rows(void *rows, const void *file_rows, s32 byte_size) {
+    s32 count = byte_size / (s32)sizeof(ObjectSetFileRow);
+    s32 i;
+    for (i = count - 1; i >= 0; i--) {
+        ObjectSetFileRow row;
+        FloorObjectSetRow *out = (FloorObjectSetRow *)rows + i;
+        memcpy(&row, (const u8 *)file_rows + i * sizeof(row), sizeof(row));
+        out->type = row.type;
+        out->flags = row.flags;
+        out->placement = row.placement;
+        out->object = NULL;
+    }
+    return count * (s32)sizeof(FloorObjectSetRow);
+}
+
+s32 unpack_enemy_set_rows(void *rows, const void *file_rows, s32 byte_size) {
+    s32 count = byte_size / (s32)sizeof(EnemySetFileRow);
+    s32 i;
+    for (i = count - 1; i >= 0; i--) {
+        EnemySetFileRow row;
+        EnemySetRecord *out = (EnemySetRecord *)rows + i;
+        memcpy(&row, (const u8 *)file_rows + i * sizeof(row), sizeof(row));
+        out->type = row.type;
+        out->flags = row.flags;
+        out->placement = row.placement;
+        out->enemy = NULL;
+    }
+    return count * (s32)sizeof(EnemySetRecord);
+}
+#endif
+
 void swap_floor_set_flags_header(FloorSetFlagsHeader *header) {
     bswap_32(&header->object_offset);
     bswap_32(reinterpret_cast<u32 *>(&header->object_count));
@@ -211,7 +244,12 @@ void clear_map_set_data(void) {
 }
 
 s32 init_handle(s32 size) {
+#ifdef __MWERKS__
     u8 *buffer = static_cast<u8 *>(alloc(size));
+#else
+    // Twice the file's size leaves room for the live rows, which are widened in place.
+    u8 *buffer = static_cast<u8 *>(alloc(size * 2));
+#endif
     map_set_file_buffer = buffer;
     if (buffer != NULL) {
         map_set_file_buffer_size = size;
@@ -309,6 +347,7 @@ s32 load_area_object_set(s32 floor, s32 area, s32 terrain, s32 entities) {
     if (len > map_set_file_buffer_size) {
         return 0;
     }
+    len = unpack_object_set_rows(map_set_file_buffer, map_set_file_buffer, len);
     r = (FloorObjectSetRow *)map_set_file_buffer;
     n = len / sizeof(FloorObjectSetRow);
     for (i = 0; i < n; i++, r++) {
@@ -366,6 +405,7 @@ s32 load_area_enemy_set(s32 floor, s32 area, s32 terrain, s32 entities) {
     if (size > map_set_file_buffer_size) {
         return 0;
     }
+    size = unpack_enemy_set_rows(map_set_file_buffer, map_set_file_buffer, size);
     p = (EnemySetRecord *)map_set_file_buffer;
     count = (u32)size / sizeof(EnemySetRecord);
     for (i = 0; i < count; i++, p++) {
@@ -454,6 +494,7 @@ s32 load_object_set_file(s32 idx, const char *filename) {
     if (size > map_set_file_buffer_size) {
         return 0;
     }
+    size = unpack_object_set_rows(map_set_file_buffer, map_set_file_buffer, size);
     p = (FloorObjectSetRow *)map_set_file_buffer;
     n = size / sizeof(FloorObjectSetRow);
     for (i = 0; i < n; i++, p++) {
@@ -481,6 +522,7 @@ s32 load_enemy_set_file(s32 idx, const char *filename) {
     if (size > map_set_file_buffer_size) {
         return 0;
     }
+    size = unpack_enemy_set_rows(map_set_file_buffer, map_set_file_buffer, size);
     p = (EnemySetRecord *)map_set_file_buffer;
     n = size / sizeof(EnemySetRecord);
     for (i = 0; i < n; i++, p++) {

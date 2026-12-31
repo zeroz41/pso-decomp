@@ -120,7 +120,7 @@ void dispatch_stream_command(u8 opcode) {
 }
 
 void dispatch_opcode_two_u16(u8 opcode) {
-    WaveEventU16U16Action action = (WaveEventU16U16Action)wave_event_action_table[opcode].action;
+    WaveEventS16S16Action action = (WaveEventS16S16Action)wave_event_action_table[opcode].action;
     u16 a = read_stream_u16();
     action(a, read_stream_u16());
 }
@@ -145,30 +145,30 @@ void wave_event_link_objects(s16 room, s16 wave) {
 }
 
 void send_6x05_wave_set_switch(u16 switch_id) {
-    Send6x05WaveSetSwitchPacket pkt;
-    ((G_SwitchStateChanged_6x05 *)&pkt)->init();
-    pkt.a = 0xFFFF;
-    pkt.b = 0;
-    pkt.c = switch_id;
-    pkt.d = ((s8)get_current_floor());
+    G_SwitchStateChanged_6x05 pkt;
+    pkt.init();
+    pkt.entity_id = 0xFFFF;
+    pkt.client_id = 0;
+    pkt.switch_id = switch_id;
+    pkt.floor = ((s8)get_current_floor());
     if (wave_event_first_switch_set != 0) {
-        pkt.e = 3;
+        pkt.flags = 3;
         wave_event_first_switch_set = 0;
     } else {
-        pkt.e = 1;
+        pkt.flags = 1;
     }
-    ((G_SwitchStateChanged_6x05 *)&pkt)->send();
+    pkt.send();
 }
 
 void send_6x05_wave_clear_switch(u16 switch_id) {
-    Send6x05WaveClearSwitchPacket pkt;
-    ((G_SwitchStateChanged_6x05 *)&pkt)->init();
-    pkt.a = 0xFFFF;
-    pkt.b = 0;
-    pkt.c = switch_id;
-    pkt.d = get_current_floor();
-    pkt.e = 0;
-    ((G_SwitchStateChanged_6x05 *)&pkt)->send();
+    G_SwitchStateChanged_6x05 pkt;
+    pkt.init();
+    pkt.entity_id = 0xFFFF;
+    pkt.client_id = 0;
+    pkt.switch_id = switch_id;
+    pkt.floor = get_current_floor();
+    pkt.flags = 0;
+    pkt.send();
 }
 
 void send_6x67_wave_trigger_event(s32 event_id) {

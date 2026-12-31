@@ -66,34 +66,18 @@ struct FloorSceneEntry {
 // The variants of an area's maps (the Ultimate set when is_ult_map), indexed by terrain; NULL past the last area.
 FloorSceneFiles *get_floor_scene_table(s32 area);
 
-struct Send6x05WaveSetSwitchPacket {
-    u8 hdr[2];
-    u16 a;
-    s16 b;
-    s16 pad;
-    s16 c;
-    s8 d;
-    s8 e;
-};
-
-struct Send6x05WaveClearSwitchPacket {
-    u8 cmd;
-    u8 size;
-    u16 a;
-    u16 b;
-    u16 pad;
-    u16 c;
-    u8 d;
-    u8 e;
-};
-
 // Wave event script opcodes, indexed by the opcode byte: decode reads the opcode's operands from the script
 // stream and calls action with them, so each action has the signature its decoder calls it with.
 typedef void (*WaveEventActionFunc)();
-// The shapes the decoders call an action with: one u16 operand, two u16 operands, one 32-bit operand.
+// The shapes the decoders call an action with: one u16 operand, two s16 operands, one 32-bit operand.
 typedef void (*WaveEventU16Action)(u16);
-typedef void (*WaveEventU16U16Action)(u16, u16);
 typedef void (*WaveEventS32Action)(s32);
+#ifdef __MWERKS__
+// The console passes the operands on without extending their signs.
+typedef void (*WaveEventS16S16Action)(u16, u16);
+#else
+typedef void (*WaveEventS16S16Action)(s16, s16);
+#endif
 
 struct WaveEventAction {
     void (*decode)(u8 opcode);
