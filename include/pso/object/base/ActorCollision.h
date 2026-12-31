@@ -44,11 +44,9 @@ s32 resolve_player_box_contact(TObjColli *actor, TObjColli *other, CollisionBody
 void init_entity_tables();
 void clear_entity_tables(void);
 
-extern "C" {
 // The actor with this entity id if it can be hit on that collision body now,
 // else NULL.
 TObjAction *resolve_hittable_target(u16 actor_id, s16 collider);
-}
 // The eight world corners of a box body of an actor at origin turned by
 // facing; 1 when written to *out.
 s32 build_collision_box_corners(Vec origin, s32 facing, CollisionBody *body, CollisionBox *out);
