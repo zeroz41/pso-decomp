@@ -23,7 +23,7 @@ struct TBoss2Joint : public TObjEneDD {
         BODY_STRIP_HEAD = 8,     // the strip chunk's head
     };
 
-    TBoss2Joint(TObject *parent, u16 entity_id, s32 set_index, const Vec *anchor, s16 *body_material,
+    TBoss2Joint(TObject *parent, u16 entity_id, s32 set_index, const Vec *anchor, u16 *body_material,
                 ChunkColor *rim_material);
     virtual ~TBoss2Joint();
     void update_flash_color();
@@ -54,7 +54,7 @@ struct TBoss2Joint : public TObjEneDD {
     s32 joint_flags;          // SHELL_BROKEN
     const Vec *anchor;        // run_task copies the joint's position from it (a TBoss2DeRolLe body point)
     s32 shell_hp;             // damage taken while the shell holds; break_shell runs when it reaches 0
-    s16 *body_material;       // the segment's polygon list at its diffuse colour (body_material_word_id)
+    u16 *body_material;       // the segment's polygon list at its diffuse colour (body_material_word_id)
     ChunkColor *rim_material; // the diffuse colour of the segment's child node
     u32 color;                // packed ARGB that apply_flash_color writes into the materials
     f32 pad_3a4;

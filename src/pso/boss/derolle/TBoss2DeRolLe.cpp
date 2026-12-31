@@ -383,7 +383,7 @@ Vec TBoss2DeRolLe::mine_ground_targets[5];
 
 ChunkColor *boss2_derolle_primary_color_targets[3];
 
-s16 *derolle_segment_body_materials[10];
+u16 *derolle_segment_body_materials[10];
 
 ChunkColor *boss2_derolle_segment_color_targets[10];
 
@@ -581,7 +581,7 @@ void TBoss2DeRolLe::load_resources() {
     // The shell segments' material colour words (just past each chunk list's first 8 bytes).
     n = res->models[2].model->child;
     for (i = 0; i < ARRAY_COUNT(derolle_segment_body_materials); i++) {
-        derolle_segment_body_materials[i] = n->chunk_model->polygon_list + 4;
+        derolle_segment_body_materials[i] = (u16 *)(n->chunk_model->polygon_list + 4);
         boss2_derolle_segment_color_targets[i] = (ChunkColor *)(n->child->chunk_model->polygon_list + 4);
         n = n->sibling;
     }
