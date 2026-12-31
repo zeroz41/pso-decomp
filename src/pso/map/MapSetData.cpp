@@ -290,17 +290,17 @@ s32 load_area_object_set(s32 floor, s32 area, s32 terrain, s32 entities) {
     if (area == AREA_PIONEER2_EP1 || area == AREA_PIONEER2_EP2) {
         switch (get_game_play_mode()) {
         case GAME_PLAY_MODE_NORMAL:
-            replace_file_extension(name, (char *)filename, "o.dat");
+            replace_file_extension(name, filename, "o.dat");
             break;
         case GAME_PLAY_MODE_CHALLENGE:
-            replace_file_extension(name, (char *)filename, "o_c1.dat");
+            replace_file_extension(name, filename, "o_c1.dat");
             break;
         case GAME_PLAY_MODE_BATTLE:
-            replace_file_extension(name, (char *)filename, "o_d.dat");
+            replace_file_extension(name, filename, "o_d.dat");
             break;
         }
     } else {
-        replace_file_extension(name, (char *)filename, "o.dat");
+        replace_file_extension(name, filename, "o.dat");
     }
     len = read_disc_file(name, map_set_file_buffer);
     if (len < 0) {
@@ -347,17 +347,17 @@ s32 load_area_enemy_set(s32 floor, s32 area, s32 terrain, s32 entities) {
     if (area == AREA_PIONEER2_EP1 || area == AREA_PIONEER2_EP2) {
         switch (get_game_play_mode()) {
         case GAME_PLAY_MODE_NORMAL:
-            replace_file_extension(buf, (char *)filename, "e.dat");
+            replace_file_extension(buf, filename, "e.dat");
             break;
         case GAME_PLAY_MODE_CHALLENGE:
-            replace_file_extension(buf, (char *)filename, "e_c1.dat");
+            replace_file_extension(buf, filename, "e_c1.dat");
             break;
         case GAME_PLAY_MODE_BATTLE:
-            replace_file_extension(buf, (char *)filename, "e_d.dat");
+            replace_file_extension(buf, filename, "e_d.dat");
             break;
         }
     } else {
-        replace_file_extension(buf, (char *)filename, "e.dat");
+        replace_file_extension(buf, filename, "e.dat");
     }
     size = read_disc_file(buf, map_set_file_buffer);
     if (size < 0) {
@@ -446,7 +446,7 @@ s32 load_object_set_file(s32 idx, const char *filename) {
     s32 n;
     s32 i;
     s32 area;
-    replace_file_extension(name.s, (char *)filename, "o.dat");
+    replace_file_extension(name.s, filename, "o.dat");
     size = read_disc_file(name.s, map_set_file_buffer);
     if (size < 0) {
         return 0;
@@ -473,7 +473,7 @@ s32 load_enemy_set_file(s32 idx, const char *filename) {
     s32 n;
     s32 i;
     s32 floor;
-    replace_file_extension(name.s, (char *)filename, "e.dat");
+    replace_file_extension(name.s, filename, "e.dat");
     size = read_disc_file(name.s, map_set_file_buffer);
     if (size < 0) {
         return 0;

@@ -16,12 +16,12 @@ int compare_file_extension(const char *path, const char *ext) {
     return -1;
 }
 
-s32 change_file_extension(char *dest, char *filename, const char *ext) {
+s32 change_file_extension(char *dest, const char *filename, const char *ext) {
     char buf[32];
     char *p;
     s32 n;
     if (dest == 0) {
-        dest = filename;
+        dest = (char *)filename;
     }
     p = buf;
     for (n = sizeof(buf); n != 0; n--) {
@@ -42,13 +42,13 @@ s32 change_file_extension(char *dest, char *filename, const char *ext) {
     return 0;
 }
 
-s32 replace_file_extension(char *dest, char *filename, const char *suffix) {
+s32 replace_file_extension(char *dest, const char *filename, const char *suffix) {
     char buf[32];
     char *p;
     s32 n;
     memset(buf, 0, sizeof(buf));
     if (dest == 0) {
-        dest = filename;
+        dest = (char *)filename;
     }
     p = buf;
     for (n = sizeof(buf); n != 0; n--) {

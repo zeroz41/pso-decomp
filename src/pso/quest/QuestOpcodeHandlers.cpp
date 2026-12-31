@@ -20,6 +20,7 @@
 #include "pso/network/FloorEventCommand.h"
 #include "pso/map/FloorTransition.h"
 #include "pso/quest/TQuestTask.h"
+#include "pso/quest/TOInfo.h"
 #include "pso/ui/window/TWindowMenu.h"
 #include "pso/ui/window/WindowMenuFactory.h"
 #include "pso/network/protocol/protocol_types.h"
@@ -179,7 +180,7 @@ QuestOpcodeEntry qst_opcode_table[QUEST_OPCODE_COUNT] = {
     { qst_getargs_void, qst_op_nop },
     { qst_getargs_void, qst_op_return },
     { qst_getargs_void, qst_op_sync },
-    { qst_getargs_s32, qst_op_exit },
+    { qst_getargs_s32, (QuestOpcodeHandler)qst_op_exit },
     { qst_getargs_u16_2, (QuestOpcodeHandler)qst_op_thread },
     { qst_getargs_void, qst_op_va_start },
     { qst_getargs_void, qst_op_va_end },
@@ -946,8 +947,8 @@ QuestOpcodeEntry qst_opcode_table[QUEST_OPCODE_COUNT] = {
     { 0, 0 },
 };
 
-void qst_call_stack_push(s32 value);
-s32 qst_call_stack_pop(void);
+void qst_call_stack_push(saddr value);
+saddr qst_call_stack_pop(void);
 u8 *qst_label_address(u16 label);
 
 u8 *qst_code;
@@ -1015,7 +1016,7 @@ enum qst_npc_technique {
 };
 
 QuestValue qst_args[8];
-s32 qst_call_stack[64];
+saddr qst_call_stack[64];
 char quest_player_name_buffer[16];
 char quest_player_class_name_buffer[16];
 BattleRules battle_rules;
@@ -1172,8 +1173,8 @@ s32 get_npc_object_number(TObjNpcBase *npc) {
     return npc->object_number;
 }
 
-s32 get_field_d4(void *p) {
-    return *(s32 *)((char *)p + 0xd4);
+s32 get_info_script_id(TOInfo *info) {
+    return info->script_id;
 }
 
 void disable_player_warp(TObjPlayer *p) {
@@ -1257,7 +1258,11 @@ void init_quest_script_context(QuestBinHeader *h, QuestVmContext *c) {
     bswap_16(&h->unused[0]);
     bswap_16(&h->unused[1]);
     bswap_16((u16 *)&h->quest_number);
+#if PSO_LITTLE_ENDIAN
+    qst_statistic_id = h->episode; // the byte the console's swap of the pair leaves in quest_number
+#else
     qst_statistic_id = h->quest_number;
+#endif
     c->code = (u8 *)h + h->code_offset;
     c->function_table = (s32 *)((u8 *)h + h->function_table_offset);
     c->registers = (QuestValue *)((u8 *)h + h->size);
@@ -1448,11 +1453,11 @@ u8 *qst_label_address(u16 label) {
     return qst_code + qst_function_table[label];
 }
 
-void qst_call_stack_push(s32 value) {
+void qst_call_stack_push(saddr value) {
     qst_call_stack[qst_call_stack_depth++] = value;
 }
 
-s32 qst_call_stack_pop(void) {
+saddr qst_call_stack_pop(void) {
     if (qst_call_stack_depth > 0) {
         return qst_call_stack[--qst_call_stack_depth];
     }
@@ -1570,7 +1575,7 @@ void qst_op_return(void) {
     }
 }
 
-void qst_op_exit(void) {
+void qst_op_exit(s32) {
     qst_suspend_reason = QST_SUSPEND_EXIT;
 }
 
@@ -1587,7 +1592,7 @@ void qst_op_thread_stg(u16 label) {
 }
 
 void qst_op_let(u8 dst, u8 src) {
-    qst_registers[dst].i = qst_registers[src].i;
+    qst_registers[dst].word = qst_registers[src].word;
 }
 
 void qst_op_leti(u8 a0, s32 a1) {
@@ -1888,17 +1893,17 @@ void qst_op_case_call(u8 reg, u8 count, u16 *labels) {
 }
 
 void qst_op_stack_push(u8 reg) {
-    qst_call_stack_push(qst_registers[reg].i);
+    qst_call_stack_push(qst_registers[reg].word);
 }
 
 void qst_op_stack_pop(u8 a0) {
-    qst_registers[a0].i = qst_call_stack_pop();
+    qst_registers[a0].word = qst_call_stack_pop();
 }
 
 void qst_op_stack_pushm(u8 regs, s32 count) {
     s32 i;
     for (i = 0; i < count; i++) {
-        qst_call_stack_push(qst_registers[regs++].i);
+        qst_call_stack_push(qst_registers[regs++].word);
     }
 }
 
@@ -1906,7 +1911,7 @@ void qst_op_stack_popm(u8 regs, s32 count) {
     s32 i;
     regs += count;
     for (i = count; i > 0; i--) {
-        qst_registers[--regs].i = qst_call_stack_pop();
+        qst_registers[--regs].word = qst_call_stack_pop();
     }
 }
 
@@ -1914,7 +1919,7 @@ void qst_op_mes(void) {
     s32 speaker = qst_args[0].i;
     const char *text = qst_args[1].str;
     s32 first;
-    TObjAction *actor;
+    TObjColli *actor;
     s32 end;
     s32 i;
     close_window_if_active(local_client_id);
@@ -1936,7 +1941,7 @@ void qst_op_mes(void) {
                 if (identity < FIRST_OBJECT_ID) {
                     entity = get_npc_object_number(static_cast<TObjNpcBase *>(actor));
                 } else {
-                    entity = get_field_d4(actor);
+                    entity = get_info_script_id(static_cast<TOInfo *>(actor));
                 }
                 if (entity == speaker) {
                     TWindowCtrl::open_text_balloon(static_cast<u16>(identity), text, 0x2D);
@@ -2052,7 +2057,7 @@ void qst_op_add_msg(void) {
 
 void qst_op_mend(void) {
     s32 id;
-    TObjAction *p;
+    TObjColli *p;
     s32 start;
     s32 end;
     s32 i;
@@ -2075,7 +2080,7 @@ void qst_op_mend(void) {
             if (f < FIRST_OBJECT_ID) {
                 v = get_npc_object_number(static_cast<TObjNpcBase *>(p));
             } else {
-                v = get_field_d4(p);
+                v = get_info_script_id(static_cast<TOInfo *>(p));
             }
             if (v == id) {
                 TWindowCtrl::close_speaker_balloons(f);
@@ -3313,6 +3318,7 @@ void qst_op_set_returncity() {
     }
 }
 
+// Decoded with one argument (qst_getargs_u8), so dst is whatever the argument register held.
 void qst_op_del_item_chkroom(u8 regs, u8 dst) {
     TItemData item;
     item.init();
@@ -3637,10 +3643,10 @@ void qst_op_set_cmode_difficulty() {
     set_challenge_difficulty(difficulty);
 }
 
-void qst_op_exp_multiplication(s32 a) {
-    s32 b = a + 1;
-    f32 v = (f32)qst_registers[(u8)a].i;
-    v += (f32)qst_registers[(u8)b].i / (f32)qst_registers[(u8)++b].i;
+void qst_op_exp_multiplication(u8 a) {
+    f32 v = (f32)qst_registers[a++].i;
+    f32 num = (f32)qst_registers[a++].i;
+    v += num / (f32)qst_registers[a].i;
     if (is_split_screen() == 1) {
         set_camera_height_if_valid(v);
         return;
@@ -3802,66 +3808,66 @@ void qst_op_set_cmode_base_time(u8 reg) {
     set_challenge_base_time(qst_registers[reg].i);
 }
 
-void qst_op_ba_player_give_damage_score(s32 a) {
-    s32 b = a + 1;
-    f32 v = (f32)qst_registers[(u8)a].i;
-    v += (f32)qst_registers[(u8)b].i / (f32)qst_registers[(u8)++b].i;
+void qst_op_ba_player_give_damage_score(u8 a) {
+    f32 v = (f32)qst_registers[a++].i;
+    f32 num = (f32)qst_registers[a++].i;
+    v += num / (f32)qst_registers[a].i;
     battle_player_give_damage_score = v;
 }
 
-void qst_op_ba_player_take_damage_score(s32 a) {
-    s32 b = a + 1;
-    f32 v = (f32)qst_registers[(u8)a].i;
-    v += (f32)qst_registers[(u8)b].i / (f32)qst_registers[(u8)++b].i;
+void qst_op_ba_player_take_damage_score(u8 a) {
+    f32 v = (f32)qst_registers[a++].i;
+    f32 num = (f32)qst_registers[a++].i;
+    v += num / (f32)qst_registers[a].i;
     battle_player_take_damage_score = v;
 }
 
-void qst_op_ba_enemy_give_damage_score(s32 a) {
-    s32 b = a + 1;
-    f32 v = (f32)qst_registers[(u8)a].i;
-    v += (f32)qst_registers[(u8)b].i / (f32)qst_registers[(u8)++b].i;
+void qst_op_ba_enemy_give_damage_score(u8 a) {
+    f32 v = (f32)qst_registers[a++].i;
+    f32 num = (f32)qst_registers[a++].i;
+    v += num / (f32)qst_registers[a].i;
     battle_enemy_give_damage_score = v;
 }
 
-void qst_op_ba_enemy_take_damage_score(s32 a) {
-    s32 b = a + 1;
-    f32 v = (f32)qst_registers[(u8)a].i;
-    v += (f32)qst_registers[(u8)b].i / (f32)qst_registers[(u8)++b].i;
+void qst_op_ba_enemy_take_damage_score(u8 a) {
+    f32 v = (f32)qst_registers[a++].i;
+    f32 num = (f32)qst_registers[a++].i;
+    v += num / (f32)qst_registers[a].i;
     battle_enemy_take_damage_score = v;
 }
 
-void qst_op_ba_player_kill_score(s32 a) {
-    s32 b = a + 1;
-    f32 v = (f32)qst_registers[(u8)a].i;
-    v += (f32)qst_registers[(u8)b].i / (f32)qst_registers[(u8)++b].i;
+void qst_op_ba_player_kill_score(u8 a) {
+    f32 v = (f32)qst_registers[a++].i;
+    f32 num = (f32)qst_registers[a++].i;
+    v += num / (f32)qst_registers[a].i;
     battle_player_kill_score = v;
 }
 
-void qst_op_ba_player_death_score(s32 a) {
-    s32 b = a + 1;
-    f32 v = (f32)qst_registers[(u8)a].i;
-    v += (f32)qst_registers[(u8)b].i / (f32)qst_registers[(u8)++b].i;
+void qst_op_ba_player_death_score(u8 a) {
+    f32 v = (f32)qst_registers[a++].i;
+    f32 num = (f32)qst_registers[a++].i;
+    v += num / (f32)qst_registers[a].i;
     battle_player_death_score = v;
 }
 
-void qst_op_ba_enemy_kill_score(s32 a) {
-    s32 b = a + 1;
-    f32 v = (f32)qst_registers[(u8)a].i;
-    v += (f32)qst_registers[(u8)b].i / (f32)qst_registers[(u8)++b].i;
+void qst_op_ba_enemy_kill_score(u8 a) {
+    f32 v = (f32)qst_registers[a++].i;
+    f32 num = (f32)qst_registers[a++].i;
+    v += num / (f32)qst_registers[a].i;
     battle_enemy_kill_score = v;
 }
 
-void qst_op_ba_enemy_death_score(s32 a) {
-    s32 b = a + 1;
-    f32 v = (f32)qst_registers[(u8)a].i;
-    v += (f32)qst_registers[(u8)b].i / (f32)qst_registers[(u8)++b].i;
+void qst_op_ba_enemy_death_score(u8 a) {
+    f32 v = (f32)qst_registers[a++].i;
+    f32 num = (f32)qst_registers[a++].i;
+    v += num / (f32)qst_registers[a].i;
     battle_enemy_death_score = v;
 }
 
-void qst_op_ba_meseta_score(s32 a) {
-    s32 b = a + 1;
-    f32 v = (f32)qst_registers[(u8)a].i;
-    v += (f32)qst_registers[(u8)b].i / (f32)qst_registers[(u8)++b].i;
+void qst_op_ba_meseta_score(u8 a) {
+    f32 v = (f32)qst_registers[a++].i;
+    f32 num = (f32)qst_registers[a++].i;
+    v += num / (f32)qst_registers[a].i;
     battle_meseta_score = v;
 }
 
@@ -4375,9 +4381,10 @@ void qst_op_get_eventflag(u8 index_reg, u8 dst) {
     }
 }
 
-void qst_op_set_trap_damage(s32 i) {
-    s32 j = i + 1;
-    set_mine_trap_damage((f32)qst_registers[(u8)i].i + (f32)qst_registers[(u8)j].i / (f32)qst_registers[(u8)++j].i);
+void qst_op_set_trap_damage(u8 i) {
+    f32 whole = (f32)qst_registers[i++].i;
+    f32 num = (f32)qst_registers[i++].i;
+    set_mine_trap_damage(whole + num / (f32)qst_registers[i].i);
 }
 
 void qst_op_get_pl_name(u8 reg) {
@@ -4419,10 +4426,10 @@ void qst_op_set_eventflag16() {
 }
 
 void qst_op_animation_check(u8 slot_reg, u8 dst) {
-    u8 *motion;
-    motion = (u8 *)get_player_by_client_id((u16)qst_registers[slot_reg].i);
-    if (motion != NULL) {
-        qst_registers[dst].i = ((TObjMotion *)motion)->is_motion_held();
+    TObjPlayer *player;
+    player = get_player_by_client_id((u16)qst_registers[slot_reg].i);
+    if (player != NULL) {
+        qst_registers[dst].i = player->is_motion_held();
     }
 }
 
@@ -4583,46 +4590,46 @@ void qst_op_chl_get_timerecord(u8 reg) {
 
 void qst_op_set_cmode_grave_rates(u8 reg) {
     TObjTombstoneDropRates rates;
-    s32 *p = &qst_registers[reg].i;
+    const QuestValue *p = &qst_registers[reg];
     f32 num, den, ratio;
-    num = p[0];
-    den = p[1];
+    num = p[0].i;
+    den = p[1].i;
     ratio = num / den;
     rates.count[0] = ratio;
-    num = p[2];
-    den = p[3];
+    num = p[2].i;
+    den = p[3].i;
     ratio = num / den;
     rates.count[1] = ratio;
-    num = p[4];
-    den = p[5];
+    num = p[4].i;
+    den = p[5].i;
     ratio = num / den;
     rates.count[2] = ratio;
-    num = p[6];
-    den = p[7];
+    num = p[6].i;
+    den = p[7].i;
     ratio = num / den;
     rates.count[3] = ratio;
-    num = p[8];
-    den = p[9];
+    num = p[8].i;
+    den = p[9].i;
     ratio = num / den;
     rates.kind[0] = ratio;
-    num = p[10];
-    den = p[11];
+    num = p[10].i;
+    den = p[11].i;
     ratio = num / den;
     rates.kind[1] = ratio;
-    num = p[12];
-    den = p[13];
+    num = p[12].i;
+    den = p[13].i;
     ratio = num / den;
     rates.kind[2] = ratio;
-    num = p[14];
-    den = p[15];
+    num = p[14].i;
+    den = p[15].i;
     ratio = num / den;
     rates.kind[3] = ratio;
-    num = p[16];
-    den = p[17];
+    num = p[16].i;
+    den = p[17].i;
     ratio = num / den;
     rates.kind[4] = ratio;
-    num = p[18];
-    den = p[19];
+    num = p[18].i;
+    den = p[19].i;
     ratio = num / den;
     rates.kind[5] = ratio;
     set_tombstone_drop_rates(&rates);
@@ -4983,15 +4990,15 @@ void qst_op_someone_has_spoken(u8 reg) {
 }
 
 void qst_op_read1() {
-    qst_registers[(u8)qst_args[0].i].i = (s32)(s8) * (u8 *)((s8 *)(((u8 *)qst_args[1].p)) + 0);
+    qst_registers[(u8)qst_args[0].i].i = *(s8 *)qst_args[1].p;
 }
 
 void qst_op_read2(void) {
-    qst_registers[(u8)qst_args[0].i].i = (s32) * (s16 *)((s8 *)(((s16 *)qst_args[1].p)) + 0);
+    qst_registers[(u8)qst_args[0].i].i = *(s16 *)qst_args[1].p;
 }
 
 void qst_op_read4(void) {
-    qst_registers[(u8)qst_args[0].i].i = *(s32 *)((s8 *)(((s32 *)qst_args[1].p)) + 0);
+    qst_registers[(u8)qst_args[0].i].i = *(s32 *)qst_args[1].p;
 }
 
 void qst_op_write1(void) {
@@ -5007,16 +5014,18 @@ void qst_op_write4(void) {
 }
 
 void qst_op_check_for_hacking(u8 out) {
-    u32 *p;
-    s16 i;
     TObjPlayer *player;
     qst_registers[out].i = 0;
-    p = (u32 *)0x8C007220;
+#ifdef __MWERKS__
+    // An address in the Dreamcast's RAM, kept from that version.
+    u32 *p = (u32 *)0x8C007220;
+    s16 i;
     for (i = 0; i < 192U; i++) {
         if (*p++ != 0) {
             qst_registers[out].i |= 1;
         }
     }
+#endif
     if (quest_hack_check_a_stub() == 1) {
         qst_registers[out].i |= 2;
     }
@@ -5741,7 +5750,7 @@ void qst_op_wrap_item() {
     TObjPlayer *player;
     TItemData item;
     TItem *obj;
-    id = ((s32 *)&qst_args)[0];
+    id = (u32)qst_args[0].i;
     obj = find_item_by_id(id);
     if (obj != NULL) {
         obj->copy_to_item_data(&item);
@@ -5750,7 +5759,7 @@ void qst_op_wrap_item() {
     }
     player = get_player_by_client_id(local_client_id);
     if (player != NULL) {
-        TObjPlayer::send_6x29_delete_item(player, (int)id, 1);
+        TObjPlayer::send_6x29_delete_item(player, id, 1);
         item.set_wrapped();
         if (player->can_inventory_accept_item(&item) > 0) {
             player->request_inventory_item(&item);
@@ -5764,8 +5773,8 @@ void qst_op_wrap_item_with_color() {
     TObjPlayer *player;
     TItemData item;
     TItem *obj;
-    id = ((s32 *)&qst_args)[0];
-    n = ((s32 *)&qst_args)[1];
+    id = (u32)qst_args[0].i;
+    n = qst_args[1].i;
     obj = find_item_by_id(id);
     if (obj != NULL) {
         obj->copy_to_item_data(&item);
@@ -5774,7 +5783,7 @@ void qst_op_wrap_item_with_color() {
     }
     player = get_player_by_client_id(local_client_id);
     if (player != NULL) {
-        TObjPlayer::send_6x29_delete_item(player, (int)id, 1);
+        TObjPlayer::send_6x29_delete_item(player, id, 1);
         item.set_wrapped();
         item.set_present_color(n);
         if (player->can_inventory_accept_item(&item) > 0) {
@@ -5811,9 +5820,9 @@ void qst_op_get_slot_meseta(u8 i) {
     }
     w = get_character_save_record(0xFFFF);
     if (w != 0) {
-        (&qst_registers[i].i)[1] = w->bank_meseta;
+        (&qst_registers[i])[1].i = w->bank_meseta;
     } else {
-        (&qst_registers[i].i)[1] = -1;
+        (&qst_registers[i])[1].i = -1;
     }
 }
 
@@ -5956,7 +5965,7 @@ void qst_op_get_players_present(u8 out) {
 }
 
 void qst_op_prepare_gba_rom_from_disk(void) {
-    const char *filename = reinterpret_cast<const char *>(qst_args[0].i);
+    const char *filename = qst_args[0].str;
     suspend_quest_mission_manager();
     gba_download_load_file(filename);
     gba_joyboot_set_send_buffer(gba_download_data_buffer, static_cast<s32>(gba_download_data_size));
@@ -6028,7 +6037,7 @@ void qst_op_chat_box() {
 void qst_op_chat_bubble(void) {
     s32 id = qst_args[0].i;
     const char *text = qst_args[1].str;
-    TObjAction *player;
+    TObjColli *player;
     s32 start;
     s32 end;
     s32 i;
@@ -6048,7 +6057,7 @@ void qst_op_chat_bubble(void) {
             if (win < FIRST_OBJECT_ID) {
                 v = get_npc_object_number(static_cast<TObjNpcBase *>(player));
             } else {
-                v = get_field_d4(player);
+                v = get_info_script_id(static_cast<TOInfo *>(player));
             }
             if (v == id) {
                 TWindowCtrl::open_text_balloon(win, text);
@@ -6132,19 +6141,19 @@ void qst_op_va_end() {
 
 void qst_op_va_call(u16 label) {
     qst_arg_count = 0;
-    qst_registers[1].i = qst_args[0].i;
-    qst_registers[2].i = qst_args[1].i;
-    qst_registers[3].i = qst_args[2].i;
-    qst_registers[4].i = qst_args[3].i;
-    qst_registers[5].i = qst_args[4].i;
-    qst_registers[6].i = qst_args[5].i;
-    qst_registers[7].i = qst_args[6].i;
+    qst_registers[1].word = qst_args[0].word;
+    qst_registers[2].word = qst_args[1].word;
+    qst_registers[3].word = qst_args[2].word;
+    qst_registers[4].word = qst_args[3].word;
+    qst_registers[5].word = qst_args[4].word;
+    qst_registers[6].word = qst_args[5].word;
+    qst_registers[7].word = qst_args[6].word;
     qst_call_stack_push(qst_pc);
     qst_pc = qst_function_table[label];
 }
 
 void qst_op_arg_pushr(u8 a0) {
-    qst_args[qst_arg_count++].i = qst_registers[a0].i;
+    qst_args[qst_arg_count++].word = qst_registers[a0].word;
 }
 
 void qst_op_arg_pushl(s32 a0) {
@@ -6174,8 +6183,7 @@ void qst_op_arg_pushs(char *str) {
 }
 
 void qst_op_send_statistic() {
-    TLobby::protocol_instance->send_statistic(qst_statistic_id, qst_statistic_arg1, qst_statistic_arg2,
-                                              (u32 *)qst_args);
+    TLobby::protocol_instance->send_statistic(qst_statistic_id, qst_statistic_arg1, qst_statistic_arg2, qst_args);
 }
 
 void qst_op_prepare_statistic(void) {
@@ -6215,7 +6223,21 @@ void qst_op_get_recent_symbol_chat() {
     u8 idx;
     idx = (u8)qst_args[1].i;
     send_slot_entity_or_local((u16)qst_args[0].i, &buf);
-    memcpy(&qst_registers[idx].i, &buf, sizeof(buf));
+#ifdef __MWERKS__
+    memcpy(&qst_registers[idx], &buf, sizeof(buf));
+#else
+    // One big-endian word of the payload to a register.
+    QuestValue *reg = &qst_registers[idx];
+    s32 i;
+    (reg++)->i = buf.appearance;
+    for (i = 0; i < ARRAY_COUNT(buf.object_parts); i += 2) {
+        (reg++)->i = ((u32)buf.object_parts[i] << 16) | buf.object_parts[i + 1];
+    }
+    for (i = 0; i < ARRAY_COUNT(buf.parts); i++) {
+        const SymbolChatPart &part = buf.parts[i];
+        (reg++)->i = ((u32)(u8)part.id << 24) | ((u32)part.x << 16) | ((u32)part.y << 8) | part.flags;
+    }
+#endif
 }
 
 void qst_op_create_symbol_chat_capture_buffer() {

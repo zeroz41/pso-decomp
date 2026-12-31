@@ -210,10 +210,10 @@ void TRaderMapCore::load_map_resources() {
     s32 area = get_current_floor_area();
     status = TScene::get_status();
     files = get_floor_scene_table(area);
-    replace_file_extension(buf, (char *)files[status].map_name, "r.rel");
+    replace_file_extension(buf, files[status].map_name, "r.rel");
     floor_map_resource = static_cast<RadarRegionMap *>(create_named_object(buf));
     if (floor_map_resource != NULL && TRaderMapCore::floor_map_resource->textures != 0) {
-        replace_file_extension(buf, (char *)files[status].map_name, "r");
+        replace_file_extension(buf, files[status].map_name, "r");
         bind_gvm_texture_list(buf, floor_map_resource->textures);
     }
     copy_name("..");

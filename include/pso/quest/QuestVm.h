@@ -34,6 +34,7 @@ union QuestValue {
     f32 f;
     void *p;
     char *str;
+    saddr word; // the whole cell
 };
 
 // The register file sits right after the quest script in the script's allocation.
@@ -54,7 +55,7 @@ struct QuestVmContext {
     s32 message_speaker;
     s32 arg_count;
     QuestValue args[8];
-    s32 call_stack[64];
+    saddr call_stack[64]; // return offsets and saved registers
     u8 pad_154;
     u8 pad_155;
     u16 pad_156;
@@ -78,7 +79,7 @@ extern u8 *qst_code;
 extern s32 *qst_function_table;
 // Byte offset of the next instruction in qst_code.
 extern s32 qst_pc;
-extern s32 qst_call_stack[64];
+extern saddr qst_call_stack[64];
 extern s32 qst_call_stack_depth;
 // r0-r255 / f0-f255 quest VM register table
 extern QuestValue *qst_registers;

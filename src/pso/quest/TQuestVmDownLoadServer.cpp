@@ -170,7 +170,7 @@ void TQuestVmDownLoadServer::begin_file_download(TRecvDownloadHead &download_hea
     if (quest_download_window == NULL) {
         static const NJS_POINT2 window_size = { 444.0f, 84.0f };
         NJS_POINT2 pos = window_size;
-        quest_download_window = (TWindowMessage *)TWindowMessagePage::set_text(get_window_layout_position(47), &pos, 1);
+        quest_download_window = TWindowMessagePage::set_text(get_window_layout_position(47), &pos, 1);
         quest_download_window->append_line(get_message_text(TEXT_GAME_MESSAGES_PLEASE_WAIT), 0x81);
         quest_download_window->complete_reveal();
         quest_total_download_bytes = 0;
@@ -801,7 +801,7 @@ void TQuestVmDownLoadServer::build_file_slot_image() {
                 req.icon = memcard_default_icon;
                 req.pad_4c = 1;
                 req.pad_4e = 1;
-                req.pad_50 = 0;
+                req.pad_50 = NULL;
                 req.omit_title_space = 1;
                 req.data = quest_download_file_slot.data;
                 req.size = quest_download_file_slot.size;
@@ -875,7 +875,7 @@ void TQuestVmDownLoadServer::write_memcard_file() {
                 req.icon = memcard_default_icon;
                 req.pad_4c = 1;
                 req.pad_4e = 1;
-                req.pad_50 = 0;
+                req.pad_50 = NULL;
                 req.omit_title_space = 1;
                 req.data = quest_download_file_state.data;
                 req.size = quest_download_file_state.size;
@@ -957,7 +957,7 @@ void TQuestVmDownLoadServer::build_file_info_image() {
                     req.icon = memcard_default_icon;
                     req.pad_4c = 1;
                     req.pad_4e = 1;
-                    req.pad_50 = 0;
+                    req.pad_50 = NULL;
                     req.omit_title_space = 1;
                     req.data = quest_download_file_info.data;
                     req.size = quest_download_file_info.size;
@@ -1219,8 +1219,7 @@ void TMCFormatSequence::update_open_prompt() {
     if (this->message_window == NULL) {
         static const NJS_POINT2 window_size = { 444.0f, 84.0f };
         NJS_POINT2 t = window_size;
-        this->message_window =
-            (TWindowMessagePage *)TWindowMessagePage::set_text(get_window_layout_position(47), &t, 1);
+        this->message_window = TWindowMessagePage::set_text(get_window_layout_position(47), &t, 1);
         show_message(get_localized_text_entry(this->message_group, this->message_id), 0);
     }
     if (this->confirm_menu == NULL) {

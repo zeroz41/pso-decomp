@@ -10,6 +10,7 @@
 struct TItemData;
 struct TObjPlayer;
 struct TObjNpcBase;
+class TOInfo;
 
 int is_player_in_service_hold(TObjPlayer *p);
 int is_player_guarding(TObjPlayer *p);
@@ -38,7 +39,7 @@ void close_windows();
 void enable_player_warp(TObjPlayer *p);
 void disable_player_warp(TObjPlayer *p);
 s32 get_npc_object_number(TObjNpcBase *npc);
-s32 get_field_d4(void *p);
+s32 get_info_script_id(TOInfo *info);
 
 extern int quest_active_flag;
 

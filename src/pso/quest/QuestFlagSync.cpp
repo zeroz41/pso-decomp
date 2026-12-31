@@ -35,25 +35,25 @@ void send_and_handle_6x75(G_UpdateQuestFlag_V3_BB_6x75 *packet) {
 void prepare_offline_quest_filenames(const char *identity) {
     switch (current_language) {
     case LANGUAGE_JAPANESE:
-        replace_file_extension(offline_quest_filename_buffer_a, (char *)identity, (char *)"_j.bin");
+        replace_file_extension(offline_quest_filename_buffer_a, identity, (char *)"_j.bin");
         break;
     case LANGUAGE_ENGLISH:
-        replace_file_extension(offline_quest_filename_buffer_a, (char *)identity, (char *)"_e.bin");
+        replace_file_extension(offline_quest_filename_buffer_a, identity, (char *)"_e.bin");
         break;
     case LANGUAGE_GERMAN:
-        replace_file_extension(offline_quest_filename_buffer_a, (char *)identity, (char *)"_g.bin");
+        replace_file_extension(offline_quest_filename_buffer_a, identity, (char *)"_g.bin");
         break;
     case LANGUAGE_FRENCH:
-        replace_file_extension(offline_quest_filename_buffer_a, (char *)identity, (char *)"_f.bin");
+        replace_file_extension(offline_quest_filename_buffer_a, identity, (char *)"_f.bin");
         break;
     case LANGUAGE_SPANISH:
-        replace_file_extension(offline_quest_filename_buffer_a, (char *)identity, (char *)"_s.bin");
+        replace_file_extension(offline_quest_filename_buffer_a, identity, (char *)"_s.bin");
         break;
     default:
-        replace_file_extension(offline_quest_filename_buffer_a, (char *)identity, (char *)"_e.bin");
+        replace_file_extension(offline_quest_filename_buffer_a, identity, (char *)"_e.bin");
         break;
     }
-    replace_file_extension(offline_quest_filename_buffer_b, (char *)identity, (char *)"_j.dat");
+    replace_file_extension(offline_quest_filename_buffer_b, identity, (char *)"_j.dat");
 }
 
 void handle_6x75_update_quest_flag_dc(game_subcommand *subcommand) {

@@ -36,6 +36,8 @@ extern const char *port_map_copyright;
 extern u32 game_variations[16][2];
 void set_lobby_count_value();
 
+union QuestValue;
+
 // C6: the guild card numbers of the players the client blocks; header.flags is the count
 // (TProtocol::send_c6_packet).
 class TBlockedSenders {
@@ -511,7 +513,7 @@ public:
     void send_simple_mail(TChatMessage &message);
 
     void send_quest_barrier();
-    void send_statistic(u16 id, u16 first_label, u16 second_label, u32 *values);
+    void send_statistic(u16 id, u16 first_label, u16 second_label, const QuestValue *values);
     void send_download_head(u8 flags, const char *filename);
     void send_trade_list(TTradeList *list);
     void send_message_box_closed();

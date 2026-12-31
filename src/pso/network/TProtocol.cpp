@@ -8,6 +8,7 @@
 #include "pso/network/TPacket.h"
 #include "pso/network/PSOV3EncryptionTCP.h"
 #include "pso/player/TPlySmth.h"
+#include "pso/quest/QuestVm.h"
 #include "pso/quest/TQuestListOnline.h"
 #include "pso/ui/window/TWindowSubComCard_CardSlots.h"
 #include "pso/network/TLobby.h"
@@ -66,7 +67,7 @@ void TProtocol::handle_cmd_AB(packet &pkt) {
     }
 }
 
-void TProtocol::send_statistic(u16 id, u16 first_label, u16 second_label, u32 *values) {
+void TProtocol::send_statistic(u16 id, u16 first_label, u16 second_label, const QuestValue *values) {
     TSendQuestStatistic pkt;
     s32 i;
 
@@ -79,7 +80,7 @@ void TProtocol::send_statistic(u16 id, u16 first_label, u16 second_label, u32 *v
     pkt.first_label = first_label;
     pkt.second_label = second_label;
     for (i = 0; i < ARRAY_COUNT(pkt.values); i++) {
-        pkt.values[i] = values[i];
+        pkt.values[i] = values[i].i;
     }
     pkt.bswap();
     send(&pkt, sizeof(pkt));
