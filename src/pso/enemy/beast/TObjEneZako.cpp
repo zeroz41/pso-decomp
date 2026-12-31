@@ -136,7 +136,7 @@ void TObjEneZako::run_task() {
         beast_update_attack();
         break;
     case MODE_EMPTY_UNUSED:
-        vfunc_89();
+        beast_update_empty();
         break;
     case MODE_HURT:
         beast_update_hurt();
@@ -628,7 +628,7 @@ void TObjEneZako::run_miss_reaction() {
     clear_actor_flags(ACTOR_FLAG_ATTACK_MISSED);
 }
 
-void TObjEneZako::vfunc_89() {}
+void TObjEneZako::beast_update_empty() {}
 
 void TObjEneZako::run_hit_reaction() {
     if (mode != MODE_HURT) {

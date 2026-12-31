@@ -296,7 +296,7 @@ void TObjEneMerillLia::run_task() {
         beast_update_attack();
         break;
     case MODE_EMPTY_UNUSED:
-        vfunc_89();
+        beast_update_empty();
         break;
     case MODE_HURT:
         beast_update_hurt();
