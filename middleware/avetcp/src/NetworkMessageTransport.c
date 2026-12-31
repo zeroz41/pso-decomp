@@ -133,8 +133,7 @@ void signal_network_message(u8 v) {
     OSSendMessage(&transport_message_queue.queue, (OSMessage)(uaddr)v, OS_MESSAGE_NOBLOCK);
 }
 
-void dispatch_received_ethernet_frame(EthernetReceiveFilter *filter, u8 *frame, s32 length) {
-    EthernetFrameHeader *header = (EthernetFrameHeader *)frame;
+void dispatch_received_ethernet_frame(EthernetReceiveFilter *filter, EthernetFrameHeader *header, s32 length) {
     s32 i;
     EthernetMulticastEntry *e;
     TransportMessageQueue32 *queues = &exi_send_queue; /* queues[1] is pppoe_message_queue */
@@ -160,19 +159,19 @@ void dispatch_received_ethernet_frame(EthernetReceiveFilter *filter, u8 *frame, 
             dix_input(0, 1, 0, header);
             break;
         case 2:
-            release_entry_by_id(frame);
+            release_entry_by_id((u8 *)header);
             break;
         }
         return;
     }
     if (header->destination[0] & 1) {
-        if (NetMemcmp(frame, transport_broadcast_address, 6) == 0) {
+        if (NetMemcmp(header->destination, transport_broadcast_address, 6) == 0) {
             switch (type) {
             case 1:
                 dix_input(0, 1, length - 4, header);
                 break;
             case 2:
-                post_message(&queues[1].queue, frame, length - 4, 1);
+                post_message(&queues[1].queue, (u8 *)header, length - 4, 1);
                 break;
             }
             return;
@@ -180,13 +179,13 @@ void dispatch_received_ethernet_frame(EthernetReceiveFilter *filter, u8 *frame, 
         i = 0;
         e = filter->multicast;
         for (; i < 6; i++, e++) {
-            if (e->references > 0 && NetMemcmp(frame, e->address, 6) == 0) {
+            if (e->references > 0 && NetMemcmp(header->destination, e->address, 6) == 0) {
                 switch (type) {
                 case 1:
                     dix_input(0, 1, length - 4, header);
                     break;
                 case 2:
-                    post_message(&queues[1].queue, frame, length - 4, 1);
+                    post_message(&queues[1].queue, (u8 *)header, length - 4, 1);
                     break;
                 }
                 return;
@@ -197,18 +196,18 @@ void dispatch_received_ethernet_frame(EthernetReceiveFilter *filter, u8 *frame, 
             dix_input(0, 1, 0, header);
             break;
         case 2:
-            release_entry_by_id(frame);
+            release_entry_by_id((u8 *)header);
             break;
         }
         return;
     }
-    if (NetMemcmp(frame, filter->local_address, 6) != 0) {
+    if (NetMemcmp(header->destination, filter->local_address, 6) != 0) {
         switch (type) {
         case 1:
             dix_input(0, 1, 0, header);
             break;
         case 2:
-            release_entry_by_id(frame);
+            release_entry_by_id((u8 *)header);
             break;
         }
         return;
@@ -218,7 +217,7 @@ void dispatch_received_ethernet_frame(EthernetReceiveFilter *filter, u8 *frame, 
         dix_input(0, 1, length - 4, header);
         break;
     case 2:
-        post_message(&queues[1].queue, frame, length - 4, 1);
+        post_message(&queues[1].queue, (u8 *)header, length - 4, 1);
         break;
     }
 }
@@ -522,7 +521,7 @@ s16 open_channel_checked(s16 dev, u16 ether_type) {
 void forward_to_channel(u8 *frame, s32 length) {
     if (frame != NULL) {
         EthernetReceiveFilter *q = &lobby_net_channel_table.filter;
-        dispatch_received_ethernet_frame(q, frame, length);
+        dispatch_received_ethernet_frame(q, (EthernetFrameHeader *)frame, length);
     }
 }
 
