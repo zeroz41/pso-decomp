@@ -837,9 +837,6 @@ struct TObjPlayer : public TObjAction {
     // The twelve player slots' characters (create_active_players builds the players from them).
     static PlayerCharDataEntry char_data_array[];
     static void set_shared_count(int count);
-    u16 get_attacker_id();
-    void set_attacker_id(u16 id);
-    s32 is_local_player();
     void apply_velocity();
     void damp_planar_velocity();
     s16 clamp_tp();
@@ -890,7 +887,6 @@ struct TObjPlayer : public TObjAction {
     TItemList *pickup_item(TItem *item);
     s32 can_pickup_item_by_id(TItem *item);
     s32 can_pickup_item(TItemData *data);
-    s32 is_script_controlled();
     // equipped_items[EQUIP_SLOT_MAG], or 0.
     TItem *get_equipped_mag();
     // The items equipped in the armor and shield slots, or 0.

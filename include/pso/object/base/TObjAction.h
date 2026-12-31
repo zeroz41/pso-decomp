@@ -61,7 +61,7 @@ enum chara_control_state {
     CONTROL_STATE_LOCAL = 1,      // this machine's pad (is_locally_controlled)
     CONTROL_STATE_REMOTE = 2,     // another machine: its packets
     CONTROL_STATE_LOCAL_NPC = 3,  // an NPC partner this machine's TNpcPlayer drives
-    CONTROL_STATE_SCRIPT = 6,     // a script (TObjPlayer::is_script_controlled)
+    CONTROL_STATE_SCRIPT = 6,     // a script (is_script_controlled)
     CONTROL_STATE_FIXED_POSE = 7, // none: it holds a fixed pose (is_in_fixed_pose)
 };
 
@@ -85,6 +85,10 @@ public:
     s32 is_remotely_controlled();
     // CONTROL_STATE_LOCAL: this machine drives it.
     s32 is_locally_controlled();
+    // CONTROL_STATE_SCRIPT: a script drives it.
+    s32 is_script_controlled();
+    // A player this machine drives.
+    s32 is_local_player();
     // CONTROL_STATE_FIXED_POSE: the owner holds a fixed pose its mag aligns to.
     s32 is_in_fixed_pose();
     void calc_attach_pos();
@@ -156,6 +160,8 @@ public:
     // Records a non-null attacker's entity id as the attack source.
     void attach_mine_trap(TObjBase *attacker);
     u16 get_local_attacker_id();
+    u16 get_attacker_id();
+    void set_attacker_id(u16 id);
     void clear_immunity_flags();
     // Status-effect particles at body_center; play_sound adds the cue.
     void spawn_poison_effect(s32 play_sound);
@@ -407,6 +413,10 @@ inline s32 TObjAction::actor_rand_int(s32 range) {
 
 inline s32 TObjAction::is_locally_controlled() {
     return (u8)(this->control_state == CONTROL_STATE_LOCAL);
+}
+
+inline s32 TObjAction::is_script_controlled() {
+    return this->control_state == CONTROL_STATE_SCRIPT;
 }
 
 inline s16 TObjAction::get_eic() {

@@ -1070,7 +1070,7 @@ s32 TObjAction::roll_physical_accuracy(TObjAction *attacker, s32 collider, f32 a
         return 0;
     }
     if (!this->test_actor_flags(ACTOR_FLAG_DEAD | ACTOR_FLAG_INVULNERABLE)) {
-        v = 0.01f * __fmsubs(accuracy, (f32)((TObjPlayer *)attacker)->get_ata(), 0.2f * (f32)evp);
+        v = 0.01f * __fmsubs(accuracy, (f32)attacker->get_ata(), 0.2f * (f32)evp);
         if (0.0f < v && this->random_ratio() <= v) {
             bodies[collider].flags |= COLLISION_BODY_HIT;
             hit_flags |= 1;
@@ -1178,8 +1178,7 @@ int TObjAction::calc_distance_accuracy_penalty(TObjAction *attacker, CollisionBo
                                                float multiplier) {
     Vec delta;
     if (attacker && body && !(this->actorFlags & ACTOR_FLAG_INVULNERABLE)) {
-        float chance =
-            0.01f * __fmsubs(multiplier, (float)((TObjPlayer *)attacker)->get_ata(), 0.2f * (float)this->evp);
+        float chance = 0.01f * __fmsubs(multiplier, (float)attacker->get_ata(), 0.2f * (float)this->evp);
         VecCopy(&delta, &body->center);
         if (!attacker->has_target_attribute(0x20)) {
             if (origin) {
@@ -1863,7 +1862,7 @@ f32 TObjAction::receive_direct_attack(TObjBase *att, DirectAttackPayload payload
             }
             set_actor_flags(ACTOR_FLAG_HIT);
             this->hit_flags |= 4;
-            if (this->is_locally_controlled() || ((TObjPlayer *)att)->is_local_player()) {
+            if (this->is_locally_controlled() || ((TObjAction *)att)->is_local_player()) {
                 f = info.power - 250.0f;
                 if (f < 0.0f) {
                     f = 0.0f;
@@ -1891,7 +1890,7 @@ f32 TObjAction::receive_direct_attack(TObjBase *att, DirectAttackPayload payload
             set_actor_flags(ACTOR_FLAG_HIT);
             this->check_heavy_damage_flag(dmg);
             this->hit_flags |= 4;
-            if ((this->is_locally_controlled() || ((TObjPlayer *)att)->is_local_player()) &&
+            if ((this->is_locally_controlled() || ((TObjAction *)att)->is_local_player()) &&
                 calc_shock_chance(att, this, info.power) != 0) {
                 this->apply_shock_status();
             }
@@ -2506,8 +2505,7 @@ f32 TObjAction::receive_weapon_special_attack(TObjAction *att, CollisionBody *co
         set_actor_flags(ACTOR_FLAG_HIT);
         this->check_heavy_damage_flag(dmg);
         hit_flags |= 4;
-        if ((this->is_locally_controlled() || ((TObjPlayer *)att)->is_local_player()) &&
-            calc_shock_chance(att, this, dmg) != 0) {
+        if ((this->is_locally_controlled() || att->is_local_player()) && calc_shock_chance(att, this, dmg) != 0) {
             apply_shock_status();
         }
         if (!test_actor_flags(ACTOR_FLAG_HIDDEN)) {
@@ -3338,18 +3336,18 @@ void TObjAction::activate_switch_attacks(const Vec *pos) {
     }
 }
 
-s32 TObjPlayer::is_local_player() {
+s32 TObjAction::is_local_player() {
     if (this->get_entity_id() < FIRST_ENEMY_ID) {
         return this->is_locally_controlled();
     }
     return 0;
 }
 
-u16 TObjPlayer::get_attacker_id() {
+u16 TObjAction::get_attacker_id() {
     return this->attacker_id;
 }
 
-void TObjPlayer::set_attacker_id(u16 id) {
+void TObjAction::set_attacker_id(u16 id) {
     this->attacker_id = id;
 }
 

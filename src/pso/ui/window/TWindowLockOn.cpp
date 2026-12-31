@@ -349,7 +349,7 @@ s32 TWindowLockOn::is_lockable_target(TObjColli *actor) {
         return 0;
     }
     if (actor->test_actor_flags(ACTOR_FLAG_PLAYER)) {
-        if (((TObjAction *)actor)->is_local_npc() || ((TObjPlayer *)actor)->is_script_controlled()) {
+        if (((TObjAction *)actor)->is_local_npc() || ((TObjAction *)actor)->is_script_controlled()) {
             return 0;
         }
         return 1;

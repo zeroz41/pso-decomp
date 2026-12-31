@@ -6717,7 +6717,7 @@ force_active:
   - is_load_complete__12TAdTimeSetGCFv
   - is_lobby_active__17TObjWarpBossMultiFv
   - is_local__8TItemMagFv
-  - is_local_player__10TObjPlayerFv
+  - is_local_player__10TObjActionFv
   - is_local_player__13TOHealGeneralFUs
   - test_keyboard_press_or_repeat__11TWindowMenuFl
   - test_keyboard_press_or_repeat__18TWindowInputNumberFl
