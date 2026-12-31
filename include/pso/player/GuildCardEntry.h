@@ -72,17 +72,9 @@ struct GuildCardNote {
 // has its own generated assignment and constructor between the slot's and the entry's.
 struct GuildCardSlotBase : public GuildCardEntry {};
 
-extern "C" void *__ct__14GuildCardEntryFv(void *card);
-
-// Inferred name: the storage of the GuildCardEntry a character's save record keeps. The constructor makes the
-// card in it; a record is copied with the card's bytes as they are.
+// Inferred name: the holder of the player's own card in a character's save record.
 struct SavedGuildCard {
-    SavedGuildCard() {
-        // Placement new would test the address for NULL first.
-        __ct__14GuildCardEntryFv(this);
-    }
-
-    u8 bytes[sizeof(GuildCardEntry)];
+    GuildCardEntry card;
 };
 
 LAYOUT_ASSERT(SavedGuildCard_size, sizeof(SavedGuildCard) == 0x90);
