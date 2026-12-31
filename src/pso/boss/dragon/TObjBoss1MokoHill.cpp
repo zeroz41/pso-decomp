@@ -578,7 +578,7 @@ TObjBoss1MokoHill_Solo::TObjBoss1MokoHill_Solo(TObject *parent, s32 hold_time) :
     VecCopy(&position, get_source_position());
     height = -32.0f;
     peak_height = FUSED_NEG_ADD_MUL(2.0f, 8.0f, (1.0f / 32768.0f) * (f32)rand());
-    pad_3C = (s32)random_range(20.0f, 40.0f);
+    random_hold_time = (s32)random_range(20.0f, 40.0f);
     timer = 0;
     state = STATE_RISING;
     if (TObjEneDD::check_v2_mode()) {

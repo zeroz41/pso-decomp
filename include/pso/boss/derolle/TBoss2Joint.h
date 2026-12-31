@@ -57,8 +57,8 @@ struct TBoss2Joint : public TObjEneDD {
     u16 *body_material;       // the segment's polygon list at its diffuse colour (body_material_word_id)
     ChunkColor *rim_material; // the diffuse colour of the segment's child node
     u32 color;                // packed ARGB that apply_flash_color writes into the materials
-    f32 pad_3a4;
-    f32 flash; // flash_color's weight, fading by 0.05 per frame
+    f32 shell_alpha;          // 1, then 0 once the shell is broken; never read (inferred name)
+    f32 flash;                // flash_color's weight, fading by 0.05 per frame
     NJS_ARGB flash_color;
     static const char *name;
     // Lobby stat ids, [0] for the intact shell and [1] for the broken one.

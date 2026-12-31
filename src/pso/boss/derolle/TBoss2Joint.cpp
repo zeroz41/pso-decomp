@@ -79,7 +79,7 @@ void TBoss2Joint::init_params() {
     joint_flags = 0;
     shell_hp = TBoss2DeRolLe::get_shell_max_hp();
     color = 0xFFFFFFFF;
-    pad_3a4 = 1.0f;
+    shell_alpha = 1.0f;
     flash = 0.0f;
     flash_color = *(NJS_ARGB *)joint_flash_colors;
 }
@@ -176,7 +176,7 @@ void TBoss2Joint::start_flash(s32 kind) {
 void TBoss2Joint::update_flash_color() {
     f32 t;
     if (joint_flags & SHELL_BROKEN) {
-        pad_3a4 = 0.0f;
+        shell_alpha = 0.0f;
         color = 0;
         return;
     }
