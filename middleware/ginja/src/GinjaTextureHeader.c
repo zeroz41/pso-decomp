@@ -1,3 +1,4 @@
+#include "ByteOrder.h"
 #include <dolphin/gx/GXTexture.h>
 #include <dolphin/os/OSAlloc.h>
 #include "types.h"
@@ -9,8 +10,10 @@
 #include "FourCC.h"
 
 void swap_u32_bytes(u32 *word) {
+#if !PSO_LITTLE_ENDIAN
     u32 v = *word;
     *word = ((v & 0xFF000000) >> 24) | ((v & 0xFF0000) >> 8) | ((v & 0xFF00) << 8) | ((v & 0xFF) << 24);
+#endif
 }
 
 void set_texture_palette_bank(GinjaTextureState *texture, s32 bank) {
@@ -31,10 +34,10 @@ s32 load_gvpl_palette(GvplChunk *chunk, GvplPalette *palette) {
         word = chunk->size;
         swap_u32_bytes((u32 *)&word);
         move_data(palette->data, chunk->data, word - 8);
-        palette->bank = chunk->bank;
-        palette->offset = chunk->offset;
-        palette->entry_count = chunk->entry_count;
-        palette->format = chunk->format;
+        palette->bank = pso_read_be_s16(&chunk->bank);
+        palette->offset = pso_read_be_s16(&chunk->offset);
+        palette->entry_count = pso_read_be_s16(&chunk->entry_count);
+        palette->format = pso_read_be16(&chunk->format);
         break;
     default:
         return -1;

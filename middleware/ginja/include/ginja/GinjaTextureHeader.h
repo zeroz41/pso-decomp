@@ -9,7 +9,7 @@ extern "C" {
 #endif
 
 
-// Reverses the byte order of a 32-bit word in place (GVPL chunk words are stored the other way round).
+// A GVPL chunk's little-endian tag or length to the CPU's order.
 void swap_u32_bytes(u32 *word);
 // Selects the palette bank (tlut_name) a colour-indexed texture loads its palette from.
 void set_texture_palette_bank(GinjaTextureState *texture, s32 bank);
@@ -17,7 +17,8 @@ void set_texture_palette_bank(GinjaTextureState *texture, s32 bank);
 void set_context_texture_palette_bank(s32 index, s32 bank);
 
 
-// A GVPL palette chunk: the palette's GX format, bank, first entry and entry count, then its entries.
+// A GVPL palette chunk: the palette's GX format, bank, first entry and entry count (big-endian, though the tag and
+// length are little-endian), then its entries.
 typedef struct GvplChunk {
     u32 magic;
     u32 size;

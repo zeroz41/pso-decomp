@@ -4,7 +4,7 @@
 #include <string.h>
 
 
-void append_extension_if_missing(char *dest, char *name, char *ext) {
+void append_extension_if_missing(char *dest, const char *name, const char *ext) {
     char buf[8];
     s32 len = strlen(name);
     strcpy(buf, &name[len - 4]);

@@ -118,7 +118,7 @@ BOOL DVDOpenDir(char* dirName, DVDDir* dir);
 BOOL DVDReadDir(DVDDir* dir, DVDDirEntry* dirEntry);
 BOOL DVDCloseDir(DVDDir* dir);
 BOOL DVDGetCurrentDir(char* path, u32 maxLength);
-BOOL DVDChangeDir(char* dirName);
+BOOL DVDChangeDir(const char* dirName);
 s32 DVDConvertPathToEntrynum(char* path);
 
 s32 DVDGetTransferredSize(DVDFileInfo* fileInfo);

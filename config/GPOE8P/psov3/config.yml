@@ -685,7 +685,7 @@ force_active:
   - gvm_stream_begin
   - gvm_stream_read
   - gvm_stream_seek
-  - copy_u16_bytes
+  - copy_be16
   - DHCP_request
   - dhcp_get_option
   - signal_network_message
@@ -4889,7 +4889,7 @@ force_active:
   - convert_quest_object_rows__FP17FloorObjectSetRowUl
   - convert_serial_hex_to_decimal__22TAdEnterSerialAccessGCFPCc
   - copySavedX__12TBoss1DragonFPi
-  - copy_4word_struct
+  - copy_be32
   - __as__15BreakUpParamRowFRC15BreakUpParamRow
   - __as__24CharacterPreviewLoadArgsFRC24CharacterPreviewLoadArgs
   - __as__14QuestVmContextFRC14QuestVmContext

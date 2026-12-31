@@ -263,7 +263,7 @@ BOOL DVDGetCurrentDir(char* path, u32 maxlen) {
     return DVDConvertEntrynumToPath((s32)currentDirectory, path, maxlen);
 }
 
-BOOL DVDChangeDir(char* dirName) {
+BOOL DVDChangeDir(const char* dirName) {
     s32 entry;
     char currentDir[128];
 
