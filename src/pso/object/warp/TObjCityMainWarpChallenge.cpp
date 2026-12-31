@@ -270,7 +270,7 @@ void TObjCityMainWarpChallenge::count_players_in_warp_radius() {
         player_names[i][0] = 0;
     }
     if (old != player_count && player_list_window != 0) {
-        ((TWindowBase *)player_list_window)->close();
+        player_list_window->close();
         player_list_window = 0;
     }
     pl2 = get_player_by_client_id(local_client_id);
@@ -311,7 +311,7 @@ void TObjCityMainWarpChallenge::update_challenge_state() {
             menu_window = NULL;
         }
         if (player_list_window != 0) {
-            ((TWindowBase *)player_list_window)->close();
+            player_list_window->close();
             player_list_window = 0;
         }
         break;
@@ -540,7 +540,7 @@ void TObjCityMainWarpChallenge::close_windows() {
         menu_window = NULL;
     }
     if (player_list_window != NULL) {
-        ((TWindowBase *)player_list_window)->close();
+        player_list_window->close();
         player_list_window = NULL;
     }
     TWindowCtrl::end_client_keyboard_hold(local_client_id);

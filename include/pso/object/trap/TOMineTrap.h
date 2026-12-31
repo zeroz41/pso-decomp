@@ -49,7 +49,7 @@ struct TOMineTrap : public TOMine {
     // A mine trap for owner (a player on this floor) unless v2 is off, kind/slot are out
     // of range or this is a boss or no-item area; NULL then.
     static TOMineTrap *create_placed_trap(TObjBase *owner, s16 kind, s16 slot);
-    void *get_mine_data_ptr();
+    const Vec *get_mine_data_ptr();
     virtual s32 select_melee_contact_body(TObjAction *, f32);
     virtual int calc_distance_accuracy_penalty(TObjAction *, CollisionBody *, const Vec *, float);
     virtual f32 receive_physical_attack(TObjAction *, f32);

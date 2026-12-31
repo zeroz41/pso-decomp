@@ -24,6 +24,7 @@ struct TObjGrass : public TObjEnemy {
         MODE_MISS = 6, // update, set by run_miss_reaction
         MODE_HIT_REACTION = 7,
         MODE_DYING = 8,
+        MODE_UNUSED = 9, // empty; nothing sets it
     };
 
     // The rows of grass_attack_params, as run_attack_action starts them.

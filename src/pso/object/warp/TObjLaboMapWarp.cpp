@@ -416,7 +416,7 @@ void TObjCityMainWarp::open_confirm_window(s32 client_id) {
             menu_window->set_cursor_ignores_main_stick();
             menu_window->set_loss_flag();
             menu_window->update_layout_height(288.0f);
-            if (((TWindowSubComCardList *)menu_window)->target_size.y > 160.0f) {
+            if (menu_window->target_size.y > 160.0f) {
                 menu_window->set_scroll_target(288.0f, 160.0f);
             }
             menu_window->align_menu_entry_positions();

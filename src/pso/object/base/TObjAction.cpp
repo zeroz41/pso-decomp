@@ -2611,7 +2611,7 @@ void TObjAction::apply_actor_gravity(Vec *ground_position, f32 hover_height) {
     VecCopy(&position, &this->position);
     grounded = project_actor_to_ground(&position, &ground_normal);
     if (ground_position != NULL) {
-        VecCopy((Vec *)ground_position, &position);
+        VecCopy(ground_position, &position);
     }
     if (grounded != 0) {
         velocity.y += -0.10888889f;

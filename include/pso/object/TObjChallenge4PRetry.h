@@ -46,7 +46,7 @@ public:
     virtual void run_task();
 
 public:
-    static void *create(TObject *parent);
+    static TObjChallenge4PRetry *create(TObject *parent);
 };
 
 void start_challenge_countdown();

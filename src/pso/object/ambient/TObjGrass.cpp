@@ -302,7 +302,7 @@ void TObjGrass::run_task() {
         case MODE_DYING:
             update_dying();
             break;
-        case 9:
+        case MODE_UNUSED:
             break;
         }
     }
@@ -374,7 +374,7 @@ void TObjGrass::render() {
     case MODE_IDLE:
     case MODE_MOVE_FORWARD:
     case MODE_DYING:
-    case 9:
+    case MODE_UNUSED:
         break;
     default: {
         Vec v;

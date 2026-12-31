@@ -310,7 +310,7 @@ void TContainerAncient01::init_state_vectors() {
 void TContainerAncient01::update_wait_for_player() {
     s32 flag;
     u16 i;
-    u8 *p;
+    TObjPlayer *p;
     f32 c;
     advance_animation();
     flag = 0;
@@ -319,8 +319,8 @@ void TContainerAncient01::update_wait_for_player() {
     } else {
         c = 6400.0f;
         for (i = 0; i < 4; i++) {
-            p = (u8 *)get_player_by_client_id(i);
-            if (p != 0 && horizontal_distance_squared(&position, &((TObjPlayer *)p)->position) < c) {
+            p = get_player_by_client_id(i);
+            if (p != NULL && horizontal_distance_squared(&position, &p->position) < c) {
                 flag = 1;
             }
         }

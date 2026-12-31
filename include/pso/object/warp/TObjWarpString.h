@@ -2,6 +2,7 @@
 #define PSO_OBJECT_WARP_TOBJWARPSTRING_H
 #include "pso/system/task/TObject.h"
 #include "types.h"
+#include "pso/object/warp/ForestWarpResources.h"
 
 // The warp id text ("%xF") a forced map warp shows: fades in, holds, fades out.
 class TObjWarpString : public TObject {
@@ -23,8 +24,8 @@ public:
     void fade_and_destroy();
     virtual void run_task();
     virtual void render();
-    // Packed (x, y) of the text on the split-screen view showing client_id.
-    s64 get_screen_position(u16 client_id);
+    // Position of the text on the split-screen view showing client_id.
+    WarpStringScreenPosition get_screen_position(u16 client_id);
 
     char text[32];
     s32 pad_3C; // set to -1 by the ctor

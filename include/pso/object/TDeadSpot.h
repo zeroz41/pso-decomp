@@ -56,9 +56,4 @@ LAYOUT_ASSERT(TDeadSpot_Dark_size, sizeof(TDeadSpot_Dark) == 0xCC);
 
 extern const char *dead_spot_class_name;
 
-struct CornerRow {
-    u8 pad[0x88];
-    Vec corners[4];
-};
-
 #endif

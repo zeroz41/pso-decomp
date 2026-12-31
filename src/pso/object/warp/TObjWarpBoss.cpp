@@ -312,12 +312,10 @@ void TObjWarpBoss::update() {
 }
 
 void TObjWarpBoss::update_warp_dialogs() {
-    void *player;
     s32 i;
     s32 j;
     u32 color;
     f32 pos[2];
-    void *p;
     switch (state) {
     case BOSS_WARP_STATE_CONFIRM:
         if ((TObjWarpBossMulti::is_lobby_active() == 0) && (yes_no_window == 0)) {
@@ -406,7 +404,7 @@ void TObjWarpBoss::update_warp_occupants() {
         player_names[i][0] = 0;
     }
     if (old != player_count && player_list_window != NULL) {
-        ((TWindowBase *)player_list_window)->close();
+        player_list_window->close();
         player_list_window = NULL;
     }
     pl2 = get_player_by_client_id(local_client_id);
@@ -449,7 +447,7 @@ void TObjWarpBoss::update_warp_confirmation() {
             menu_window = NULL;
         }
         if (player_list_window != NULL) {
-            ((TWindowBase *)player_list_window)->close();
+            player_list_window->close();
             player_list_window = NULL;
         }
         break;
@@ -690,7 +688,7 @@ void TObjWarpBoss::close_windows() {
         menu_window = NULL;
     }
     if (player_list_window != NULL) {
-        ((TWindowBase *)player_list_window)->close();
+        player_list_window->close();
         player_list_window = NULL;
     }
     TWindowCtrl::end_client_keyboard_hold(local_client_id);
@@ -819,7 +817,7 @@ void TObjWarpBossMulti::run_task() {
         pl = player_slot_table[i];
         if (pl != NULL && pl->is_locally_controlled()) {
             if (pl->get_floor() == get_current_floor()) {
-                if (xz_distance_squared(&pl->position, &position) <= (r = 25.0f + warp_range) * r) {
+                if (xz_distance_squared(&pl->position, &position) <= (25.0f + warp_range) * (25.0f + warp_range)) {
                     if (pl->is_warp_enabled()) {
                         player_in_range[i] = 1;
                         pl->disable_warp();

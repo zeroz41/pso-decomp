@@ -29,7 +29,7 @@ const char *butterfly_name = "TButterfly";
 BmlResource *butterfly_bml_resource;
 
 void TButterfly::load_resources() {
-    BmlResource *loaded = (BmlResource *)new BmlResource(1, &bm_o_abe_butterfly_resource_descriptor, 0, 0, NULL);
+    BmlResource *loaded = new BmlResource(1, &bm_o_abe_butterfly_resource_descriptor, 0, 0, NULL);
     butterfly_bml_resource = loaded;
 }
 

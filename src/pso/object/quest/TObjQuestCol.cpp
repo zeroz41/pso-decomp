@@ -32,16 +32,7 @@
 #include "pso/npc/NpcPartnerControl.h"
 #include "pso/object/base/EntityId.h"
 #include "pso/system/ControllerInputState.h"
-
-extern NJS_ARGB debug_color_green_half_alpha;
-extern NJS_ARGB debug_color_purple_half_alpha;
-
-void debug_draw_sphere(const Vec *pos, const NJS_ARGB *color, f32 radius);
-extern "C" {
-// render_util.h declares (pos, color, size); the lock code still loads its collision body into r5 first, which
-// only a third argument explains, though debug_draw_uniform_scaled never reads r5 (TObjRoomId passes nothing there).
-void debug_draw_uniform_scaled(const Vec *pos, const NJS_ARGB *color, CollisionBody *body, f32 size);
-}
+#include "pso/render/render_util.h"
 
 u16 quest_collision_next_id;
 s32 quest_collision_warp_pending;
@@ -288,7 +279,9 @@ TQuestThread *TObjQuestColALock::start_quest_thread() {
 void TObjQuestColALock::draw_debug_bounds() {
     if (update_object_view_visibility(200.0f, 10.0f) != 0) {
         debug_draw_sphere(&position, &debug_color_green_half_alpha, 2.0f * radius);
-        debug_draw_uniform_scaled(&position, &debug_color_purple_half_alpha, bodies, 2.0f * bodies->radius);
+        f32 body_diameter = 2.0f;
+        body_diameter *= bodies->radius;
+        debug_draw_uniform_scaled(&position, &debug_color_purple_half_alpha, body_diameter);
     }
 }
 
@@ -592,7 +585,9 @@ TQuestThread *TObjQuestColALock2::start_quest_thread() {
 void TObjQuestColALock2::draw_debug_bounds() {
     if (update_object_view_visibility(200.0f, 10.0f) != 0) {
         debug_draw_sphere(&position, &debug_color_green_half_alpha, 2.0f * radius);
-        debug_draw_uniform_scaled(&position, &debug_color_purple_half_alpha, bodies, 2.0f * bodies->radius);
+        f32 body_diameter = 2.0f;
+        body_diameter *= bodies->radius;
+        debug_draw_uniform_scaled(&position, &debug_color_purple_half_alpha, body_diameter);
     }
 }
 

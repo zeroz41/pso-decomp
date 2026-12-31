@@ -10,14 +10,9 @@ struct BmlResource;
 struct NJS_TEXLIST;
 struct NJS_OBJECT;
 
-union WarpScreenCoordinate {
-    f32 value;
-    u32 bits;
-};
-
 struct WarpStringScreenPosition {
-    WarpScreenCoordinate x;
-    WarpScreenCoordinate y;
+    f32 x;
+    f32 y;
 };
 
 LAYOUT_ASSERT(WarpStringScreenPosition_size, sizeof(WarpStringScreenPosition) == 8);
