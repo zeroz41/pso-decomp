@@ -1230,7 +1230,7 @@ void TObjPlayer::send_attack_target_packet() {
     if (this->is_hidden()) {
         return;
     }
-    if (this != NULL && this->is_remotely_controlled()) {
+    if (!IS_NOT_REMOTE_PLAYER(this)) {
         return;
     }
     G_AttackFinished_6x46 packet;
@@ -1748,7 +1748,7 @@ void TObjPlayer::request_technique_cast() {
     capture_technique_targets(technique_state.get_technique_id(), this);
     if (lock_on_cursor != NULL) {
         td = technique_state.get_technique_data();
-        ((TLockOnCursor *)lock_on_cursor)->set_cursor_pos(td->entity_id, td->index);
+        lock_on_cursor->set_cursor_pos(td->entity_id, td->index);
     }
     tech = technique_state.get_technique_id();
     split_capped_value(technique_state.get_cast_technique_level(tech), &hi, &lo);
@@ -2275,7 +2275,7 @@ void TObjPlayer::update_photon_blast_action() {
             this->phase = PHOTON_BLAST_PHASE_HOLD;
             this->motion_flags = (s32)((this->motion_flags) | MOTION_PAUSED);
             this->photon_blast_gauge.set_countdown(
-                (int)(*((s16 *)(((s8 *)get_photon_blast_entry(this->photon_blast_gauge.get_valid_index())) + 0x12))));
+                get_photon_blast_entry(this->photon_blast_gauge.get_valid_index())->charge_speed);
             this->photon_blast_gauge.set_frame_step(-0.2f);
         }
         play_persistent_sound(0x4002A823, this, NULL, 0, 0);

@@ -692,8 +692,8 @@ s32 TItem::export_inventory_entry(TPlyInventoryItem *dest) {
     return 0;
 }
 
-void *reset(TPlyInventoryItem *item) {
-    return memset(item, 0, sizeof(*item));
+void reset(TPlyInventoryItem *item) {
+    memset(item, 0, sizeof(*item));
 }
 
 s32 selected_character_has_item(s32 id) {
@@ -937,7 +937,7 @@ void TSearchItemPutPos::run_task() {
             if (static_cast<s32>(r->item.id) == -1) {
                 if (r->source_id == -1) {
                     drop_stacked_item(&r->item, get_client_id(), (f32 *)get_candidate());
-                    TObjPlayer::send_6x29_delete_item(player, r->source_id, r->item.data2.data_u32);
+                    TObjPlayer::send_6x29_delete_item(player, r->source_id, r->item.data2.meseta);
                     send_release_hold(player);
                 } else {
                     drop_stacked_item(&r->item, get_client_id(), (f32 *)get_candidate());

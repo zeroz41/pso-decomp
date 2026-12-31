@@ -12,7 +12,6 @@ class TPlyInventoryItem {
 public:
     void init();
     void bswap();
-    TItemData *get_data();
     void clear_equipped();
     void clear();
 

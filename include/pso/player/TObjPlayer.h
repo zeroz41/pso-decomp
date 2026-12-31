@@ -1400,7 +1400,7 @@ struct TObjPlayer : public TObjAction {
     void restore_hp_and_tp();
     s32 get_regen_interval(s32 timer);
     void unregister();
-    void init_player_substructs(u8 *data);
+    void init_player_substructs(const TPlyDispConfig *config);
     void init_action_palette_defaults();
     void send_respawn_position();
     void init_battle(void *data);
@@ -1456,7 +1456,7 @@ struct TObjPlayer : public TObjAction {
     void check_level_up();
     // The stats shown with `incoming` equipped in place of what its slot holds
     // (1 when filled), and with the item `key` taken off (2 when filled).
-    s32 preview_equip_stats(PlayerRequirementStats *out, u8 *incoming);
+    s32 preview_equip_stats(PlayerRequirementStats *out, TItemData *incoming);
     s32 preview_unequip_stats(PlayerRequirementStats *out, s32 key);
     void send_unequip_held_item();
     void restart_death_pose();
@@ -1497,7 +1497,7 @@ struct TObjPlayer : public TObjAction {
     void remove_status_effect(DirectAttackPayload effect);
     void send_status_effect_remove(DirectAttackPayload effect);
     void dispatch_status_effect_msg(DirectAttackPayload effect);
-    s32 query_state_if_present(void *);
+    s32 query_state_if_present(TPlyInventoryItem *out);
 
     // Placeholder-named members defined in the player units.
     static void request_shadow_pass();

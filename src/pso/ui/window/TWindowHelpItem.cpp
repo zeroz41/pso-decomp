@@ -660,7 +660,7 @@ void TWindowHelpItem::update_stat_comparison() {
     if (is_item_already_equipped()) {
         pl->preview_unequip_stats(&st, primary_id);
     } else {
-        pl->preview_equip_stats(&st, (u8 *)primary_item);
+        pl->preview_equip_stats(&st, primary_item);
     }
     e0->set_compare_value(st.atp);
     e3->set_compare_value(st.ata);
@@ -852,7 +852,7 @@ void TWindowHelpItem::update_resistance_rows() {
             if (is_item_already_equipped()) {
                 pl->preview_unequip_stats(&st, primary_id);
             } else {
-                pl->preview_equip_stats(&st, (u8 *)primary_item);
+                pl->preview_equip_stats(&st, primary_item);
             }
             a->set_compare_value(st.resist[0]);
             b->set_compare_value(st.resist[1]);

@@ -17,7 +17,6 @@ public:
     // Shows bank 0 and clears every tag.
     void init();
     void bswap();
-    ActionPalette *copy(ActionPalette *src);
     int is_first_bank();
     void clear_bank();
     void set_bank();
@@ -64,7 +63,6 @@ public:
     ActionPalette m_secondary_palette;
 
 public:
-    TPlyDispConfig *copy_full(TPlyDispConfig *src);
     // Initialises both palettes.
     void init();
     ActionPalette *ref_primary_palette();

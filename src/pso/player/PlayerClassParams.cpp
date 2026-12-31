@@ -109,7 +109,7 @@ extern const f32 twin_sword_female_marker_table[3][3] = {
     { 0.0f, 24.0f, 23.0f },
     { 0.0f, 0.0f, 0.0f },
 };
-extern const u8 attack_recovery_count_table[20][3] = {
+extern const s8 attack_recovery_count_table[20][3] = {
     { 2, 1, 1 },  { 9, 7, 1 },    { 15, 9, 1 },   { 12, 8, 1 },   { 15, 9, 1 }, { 12, 13, 1 }, { 6, 7, 3 },
     { 7, 6, 4 },  { 31, 29, 27 }, { 18, 15, 10 }, { 9, 7, 1 },    { 8, 6, 1 },  { 9, 7, 1 },   { 4, 4, 1 },
     { 10, 9, 1 }, { 12, 8, 1 },   { 9, 7, 1 },    { 18, 15, 10 }, { 8, 6, 1 },  { 0, 0, 0 },
@@ -556,7 +556,7 @@ f32 TObjPlayer::get_tp_class_factor() {
 }
 
 player_stats *TObjPlayer::get_class_stat_entry() {
-    return (player_stats *)&player_class_stat_caps[get_class_index()];
+    return const_cast<player_stats *>(&player_class_stat_caps[get_class_index()]);
 }
 
 const player_stats *get_class_stat_caps(s8 cls) {
@@ -623,13 +623,11 @@ f32 TObjPlayer::select_normal_attack_marker() {
 
 f32 TObjPlayer::get_attack_recovery_count() {
     s32 falz_phase = get_falz_phase();
-    return (f32)(s8)attack_recovery_count_table[get_handle_value()][falz_phase];
+    return (f32)attack_recovery_count_table[get_handle_value()][falz_phase];
 }
 
 f32 TObjPlayer::get_photon_blast_hold_frame() {
-    s32 offset = get_handle_value() * sizeof(PhotonBlastMotionTiming);
-    const u8 *table = (const u8 *)photon_blast_motion_timing_tables[has_valid_handle()];
-    return ((const PhotonBlastMotionTiming *)(table + offset))->hold_frame;
+    return photon_blast_motion_timing_tables[has_valid_handle()][get_handle_value()].hold_frame;
 }
 
 f32 TObjPlayer::get_photon_blast_upper_bound() {
