@@ -1,3 +1,7 @@
+#ifndef __MWERKS__
+// The host's C library declares these its own way (C++ overloads strchr, strrchr and strstr on const).
+#include <string.h>
+#else
 #ifndef _STRING_H_
 #define _STRING_H_
 
@@ -25,4 +29,5 @@ char* strcat(char* dst, const char* src);
 }
 #endif
 
+#endif
 #endif

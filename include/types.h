@@ -10,8 +10,14 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef signed short s16;
 typedef unsigned short u16;
+// long is 32 bits under CodeWarrior and 64 on most 64-bit hosts.
+#ifdef __MWERKS__
 typedef signed long s32;
 typedef unsigned long u32;
+#else
+typedef signed int s32;
+typedef unsigned int u32;
+#endif
 typedef signed long long s64;
 typedef unsigned long long u64;
 
@@ -19,8 +25,14 @@ typedef float f32;
 typedef double f64;
 
 /* An integer that holds an address, as wide as a pointer: 32 bits on the console. */
+#ifdef __MWERKS__
 typedef u32 uaddr;
 typedef s32 saddr;
+#else
+#include <stdint.h>
+typedef uintptr_t uaddr;
+typedef intptr_t saddr;
+#endif
 
 typedef volatile u8 vu8;
 typedef volatile u16 vu16;
@@ -63,7 +75,12 @@ typedef __SIZE_TYPE__ size_t;
 #endif
 #endif
 
+/* CodeWarrior places a variable at a fixed address; elsewhere it is one shared definition. */
+#ifdef __MWERKS__
 #define AT_ADDRESS(addr) : (addr)
+#else
+#define AT_ADDRESS(addr) __attribute__((weak))
+#endif
 #define ATTRIBUTE_ALIGN(num) __attribute__((aligned(num)))
 /* CodeWarrior: an aligned parameter gets an aligned home in the frame; its value and how it is passed are unchanged. */
 #ifdef __MWERKS__
@@ -79,9 +96,18 @@ typedef __SIZE_TYPE__ size_t;
 #else
 #define SHARED_INLINE
 #endif
+/* C++17 dropped the register keyword. */
+#ifdef __MWERKS__
 #define __REGISTER register
+#else
+#define __REGISTER
+#endif
 
-/* Checks the console's layout at compile time. */
+/* Checks the console's layout at compile time; pointers and vtables are placed otherwise elsewhere. */
+#ifdef __MWERKS__
 #define LAYOUT_ASSERT(name, cond) typedef char name[(cond) ? 1 : -1]
+#else
+#define LAYOUT_ASSERT(name, cond)
+#endif
 
 #endif
