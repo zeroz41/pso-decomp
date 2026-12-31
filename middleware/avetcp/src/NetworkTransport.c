@@ -469,8 +469,7 @@ s32 configure_modem_options(s32 ms_mode, s32 error_correction, s32 compression, 
         if (result != 1 && result != -8) {
             return -1;
         }
-        cmd = (char *)(cmd_len + (uaddr)cmd);
-        cmd++;
+        cmd += cmd_len + 1;
         count--;
     }
     return 0;
