@@ -1,3 +1,4 @@
+#include "ByteOrder.h"
 #include "pso/ui/window/WindowVertexBufferAbi.h"
 #include <cri/adx/AdxUiBridge.h>
 #include <cri/adx/Adxf.h>
@@ -69,6 +70,7 @@ u32 *copy_u32(u32 *p, const u32 *q) {
     return p;
 }
 
+#ifdef __MWERKS__
 void gx_write_f32x2(f32 x, f32 y) {
     GXWGFifo.f32 = x;
     GXWGFifo.f32 = y;
@@ -83,6 +85,19 @@ void gx_write_f32x3(f32 x, f32 y, f32 z) {
 void gx_write_u32(s32 value) {
     GXWGFifo.s32 = value;
 }
+#else
+void gx_write_f32x2(f32 x, f32 y) {
+    GXTexCoord2f32(x, y);
+}
+
+void gx_write_f32x3(f32 x, f32 y, f32 z) {
+    GXPosition3f32(x, y, z);
+}
+
+void gx_write_u32(s32 value) {
+    GXColor1u32(value);
+}
+#endif
 
 void draw_2d_stub(void) {}
 
@@ -94,13 +109,17 @@ void start_duel_stub_b(void) {}
 void start_duel_stub_a(s32) {}
 
 void bswap_32(u32 *val) {
+#if !PSO_LITTLE_ENDIAN
     u32 v = *val;
     *val = (v >> 24) | ((v >> 8) & 0xFF00) | ((v << 8) & 0xFF0000) | (v << 24);
+#endif
 }
 
 void bswap_16(u16 *val) {
+#if !PSO_LITTLE_ENDIAN
     u32 v = *val;
     *val = (u16)(((v >> 8) & 0xFF) | ((v << 8) & 0xFF00));
+#endif
 }
 
 s32 open_afs_file_wait_render(s32 id, const char *name, void *buf, s32 size) {
@@ -176,8 +195,10 @@ void draw_motion(NJS_OBJECT *model, NJS_MOTION *motion, f32 frame) {
 }
 
 void bswap_u32_in_place(u32 *p) {
+#if !PSO_LITTLE_ENDIAN
     u32 v = *p;
     *p = (v >> 24) | ((v >> 8) & 0xFF00) | ((v << 8) & 0xFF0000) | (v << 24);
+#endif
 }
 
 // Reads one Ninja chunk (NJCM, NJTL, NMDM, ...) at file + *offset into dst (or a fresh
@@ -354,7 +375,7 @@ void draw_polygon_2d(NJS_POINT2COL *poly, s32 count, u32 flags, f32 depth) {
     u32 tex;
     NJS_POINT2 *pts;
     s32 i;
-    s16 *cols;
+    NJS_COLOR *cols;
     if (!(flags & 2)) {
         tmp.p = v;
         tmp.col = c;
@@ -383,12 +404,12 @@ void draw_polygon_2d(NJS_POINT2COL *poly, s32 count, u32 flags, f32 depth) {
     }
     GXBegin(GX_TRIANGLEFAN, GX_VTXFMT4, count);
     pts = poly->p;
-    cols = reinterpret_cast<s16 *>(poly->col);
-    for (i = 0; i < count; pts++, cols += 2, i++) {
+    cols = poly->col;
+    for (i = 0; i < count; pts++, cols++, i++) {
         gx_write_f32x3(pts->x * depth, pts->y * depth, depth);
-        gx_write_u32(*(u32 *)cols);
+        gx_write_u32(cols->color);
         if (tex) {
-            gx_write_f32x2((f32)cols[0] / 255.0f, (f32)cols[1] / 255.0f);
+            gx_write_f32x2((f32)cols->tex.u / 255.0f, (f32)cols->tex.v / 255.0f);
         }
     }
     draw_2d_stub();
@@ -505,6 +526,10 @@ void set_viewport_scissor(int mode, const TileRect *r) {
     f32 w;
     f32 h;
     f32 oy;
+#ifndef __MWERKS__
+    // The game leaves adj unset when the centre is above 240 (the upper views of a split screen).
+    adj = 0.0f;
+#endif
     if (mode == 2) {
         x = 32.0f * r->x0;
         y = 32.0f * r->y0;
@@ -533,7 +558,7 @@ void draw_shadow_quad(NJS_SPRITE *sprite, s32 frame, s32 flags) {
     f32 ey, ex, cx, cy, z;
     f32 u0, v0, u1, v1;
 
-    set_texture_list(reinterpret_cast<NJS_TEXLIST *>(sprite->tlist));
+    set_texture_list(sprite->tlist);
     set_texture_num(sprite->tanim->texid);
     u0 = 0.01f;
     u1 = 0.99f;

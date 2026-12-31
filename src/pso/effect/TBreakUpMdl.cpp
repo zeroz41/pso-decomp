@@ -50,12 +50,12 @@ TBreakUpMdlInfo::TBreakUpMdlInfo(NJS_OBJECT *model, NJS_MOTION *motion, f32 fram
     pop_matrix();
 }
 
-TBreakUpMdlInfo::TBreakUpMdlInfo(long model, long motion, f32 frame) {
+TBreakUpMdlInfo::TBreakUpMdlInfo(NJS_OBJECT *model, f32 frame, NJS_MOTION *motion) {
     is_ginja = 1;
-    alloc_breakup_piece_records((NJS_OBJECT *)model);
-    bind_motion_context((NJS_MOTION *)motion, frame);
+    alloc_breakup_piece_records(model);
+    bind_motion_context(motion, frame);
     push_matrix_from(&identity_matrix);
-    collect_node_positions((NJS_OBJECT *)model, 0);
+    collect_node_positions(model, 0);
     pop_matrix();
 }
 

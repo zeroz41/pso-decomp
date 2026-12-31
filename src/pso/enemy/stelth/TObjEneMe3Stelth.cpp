@@ -259,8 +259,8 @@ void TObjEneMe3Stelth::load_shared_resources() {
         me3_stelth_breakup_model =
             new TBreakUpMdlInfo(me3_stelth_bml_resource->models->model, motion, (f32)(motion->nbFrame - 1));
     } else {
-        me3_stelth_breakup_model = new TBreakUpMdlInfo((long)(saddr)me3_stelth_bml_resource->models->model,
-                                                       (long)motion, (f32)(motion->nbFrame - 1));
+        me3_stelth_breakup_model =
+            new TBreakUpMdlInfo(me3_stelth_bml_resource->models->model, (f32)(motion->nbFrame - 1), motion);
     }
     {
         Vec va;

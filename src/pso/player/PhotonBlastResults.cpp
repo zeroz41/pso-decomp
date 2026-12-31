@@ -21,6 +21,7 @@
 #include "pso/player/PlayerCommands.h"
 #include "pso/player/TPhotonBlastSequence.h"
 #include "pso/player/PhotonBlastResults.h"
+#include "pso/technique/TechniqueParams.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/render/TFogCtrl.h"
 #include "pso/player/TObjPlayerActions.h"
@@ -46,7 +47,7 @@
 #include "pso/system/scene/OfflineGameScene.h"
 #include "pso/system/scene/TScene.h"
 
-PhotonBlastEntry photon_blast_entry_table[PHOTON_BLAST_COUNT] = {
+TechniqueParams photon_blast_entry_table[PHOTON_BLAST_COUNT] = {
     { 500.0f, 15.0f, 150.0f, 10.0f, 0, 10, 20, 4, 0x2AAA, 0x1555, 10, 10, 0, 0, 0 },
     { 350.0f, 15.0f, 150.0f, 10.0f, 0, 10, 20, 4, 0x2AAA, 0x1555, 10, 10, 0, 0, 0 },
     { 1200.0f, 15.0f, 150.0f, 10.0f, 0, 10, 20, 4, 0x2AAA, 0x1555, 10, 10, 0, 0, 0 },
@@ -173,19 +174,19 @@ void release_photon_blast_resources(void) {
     TObjPlayer::clear_photon_blast_slots();
 }
 
-PhotonBlastEntry *get_photon_blast_entry(int kind) {
+TechniqueParams *get_photon_blast_entry(int kind) {
     return &photon_blast_entry_table[kind];
 }
 
 void TObjPlayer::start_photon_blast(s32 kind, s32 client_id) {
     TObjPlayer *player;
-    PhotonBlastEntry *entry;
+    TechniqueParams *entry;
 
     player = get_player_by_client_id(client_id);
     if (player != NULL) {
         entry = get_photon_blast_entry(kind);
         if (player->is_locally_controlled()) {
-            send_impose_hold(player, entry->effect_id);
+            send_impose_hold(player, entry->duration);
         }
         spawn_particle_effect(&player->position, 317);
         TCameraCtrl::set_shake_preset(CAMERA_SHAKE_LIGHT);

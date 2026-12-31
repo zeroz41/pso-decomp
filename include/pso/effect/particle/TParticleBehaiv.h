@@ -48,12 +48,14 @@ public:
     // offset the distance to the followed entity, scale_x/scale_y the quad size, uv_index the sprite frame,
     // type QUAD_SPRITE_SCREEN_SPACE when pos is already in screen space, angle the roll of the quad.
     QuadSpriteNode sprite;
-    s32 rot_x;             // 0x98, model rotation angles
-    s32 rot_y;             // 0x9C
-    s32 rot_z;             // 0xA0
-    f32 scale_x;           // 0xA4, multiplies the drawn size
-    f32 scale_y;           // 0xA8
-    u8 from_particle_heap; // 0xAC, set by operator new: 1 = TParticleCtrl::heap
+    s32 rot_x;   // 0x98, model rotation angles
+    s32 rot_y;   // 0x9C
+    s32 rot_z;   // 0xA0
+    f32 scale_x; // 0xA4, multiplies the drawn size
+    f32 scale_y; // 0xA8
+    // 0xAC, 1 = TParticleCtrl::heap. Written by operator new before the constructor and read by operator delete after
+    // the destructor, accesses an optimizer may drop as outside the object's lifetime were they not volatile.
+    volatile u8 from_particle_heap;
     u8 pad_ad[0x3];
     NJS_OBJECT *model;    // 0xB0, the Ginja model drawn when flags & 0x200
     NJS_TEXLIST *texlist; // 0xB4, textures of model

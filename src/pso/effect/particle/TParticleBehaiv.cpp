@@ -206,7 +206,7 @@ void TParticleBehaiv::draw_particle_refraction_quad() {
     rotate_matrix_y(0, camera_ctrl_instance->yaw);
     rotate_matrix_x(0, camera_ctrl_instance->pitch);
     load_projected_texture_matrix(1.1333334f);
-    set_texture_list(reinterpret_cast<NJS_TEXLIST *>(particle_definitions[9].texlist));
+    set_texture_list(particle_definitions[9].texlist);
     set_texture_num(sprite_index);
     setup_particle_draw(1);
     GXSetNumTevStages(2);
@@ -266,7 +266,7 @@ void TParticleEmit::draw_sprite_quad(s32 kind) {
     sx = sy * (480.0f / (480.0f * screen_projection.width));
     begin_effect_render();
     begin_screen_draw(1);
-    set_texture_list(reinterpret_cast<NJS_TEXLIST *>(particle_definitions[kind].texlist));
+    set_texture_list(particle_definitions[kind].texlist);
     set_draw_texture_and_color(particle_definitions[kind].texture, particle_definitions[kind].color);
     uv = particle_definitions[kind].uvs[sprite.uv_index];
     quad.u = uv[0];

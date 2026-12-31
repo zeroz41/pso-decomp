@@ -5,6 +5,7 @@
 #include "pso/camera/CameraPlayback.h"
 #include "pso/effect/photon/PhotonBlastSummon.h"
 #include "pso/player/PhotonBlastResults.h"
+#include "pso/technique/TechniqueParams.h"
 #include <ginja/ChunkModelNodeCallback.h>
 #include "pso/boss/volopt/EnemyEffectHelpers.h"
 #include "pso/system/vector.h"
@@ -344,7 +345,7 @@ void queue_deferred_photon_blast_support(u32 identity, s32 kind, s32 allow_dupli
 }
 
 void queue_photon_blast_hit(u32 identity, s32 kind, s32 allow_duplicate, f32 scale) {
-    const PhotonBlastEntry *entry;
+    const TechniqueParams *entry;
     s32 duplicate = 0;
     s32 i;
     if (photon_blast_hit_count >= ARRAY_COUNT(photon_blast_hit_queue)) {
@@ -370,7 +371,7 @@ void queue_photon_blast_hit(u32 identity, s32 kind, s32 allow_duplicate, f32 sca
 void queue_deferred_photon_blast_hit(u32 identity, s32 kind, s32 allow_duplicate, f32 scale) {
     s32 found = 0;
     if (deferred_photon_blast_hit_count < ARRAY_COUNT(deferred_photon_blast_hit_queue)) {
-        const PhotonBlastEntry *e = get_photon_blast_entry(kind);
+        const TechniqueParams *e = get_photon_blast_entry(kind);
         if (allow_duplicate == 0) {
             s32 i;
             for (i = 0; i < deferred_photon_blast_hit_count; i++) {

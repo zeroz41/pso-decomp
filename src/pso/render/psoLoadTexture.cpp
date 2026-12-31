@@ -1,6 +1,7 @@
 #include "pso/system/memory.h"
 #include <string.h>
 #include <ginja/GvmTextureArchive.h>
+#include "ByteOrder.h"
 #include "types.h"
 #include "pso/render/psoLoadTexture.h"
 #include "pso/system/byteswap.h"
@@ -14,8 +15,6 @@
 #include "pso/system/AsyncFileRead.h"
 #include "pso/system/MallocLoadFilePrc.h"
 #include "pso/system/FileExtension.h"
-
-// A GVM texture archive's header ("GVMH").
 
 u8 *gvm_read_cursor;
 
@@ -44,9 +43,16 @@ int read_file_header(u8 *cursor, GvmFileHeader *hdr) {
     hdr->size = read_u32_le();
     hdr->flags = read_u16_le();
     hdr->count = read_u16_le();
+    // The fields are big-endian, so reading them low byte first reverses them whatever the CPU's order.
+#if PSO_LITTLE_ENDIAN
+    pso_be32_to_cpu(&hdr->size);
+    pso_be16_to_cpu(&hdr->flags);
+    pso_be16_to_cpu(&hdr->count);
+#else
     bswap_32(&hdr->size);
     bswap_16(&hdr->flags);
     bswap_16(&hdr->count);
+#endif
     return hdr->count;
 }
 

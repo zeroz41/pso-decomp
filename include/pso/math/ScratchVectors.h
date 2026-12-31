@@ -16,6 +16,8 @@ extern Vec scratch_vec2;
 extern Vec scratch_vec3;
 extern Vec scratch_vec4;
 extern Vec scratch_vec5;
+extern Vec scratch_vec6;
 extern ScratchRotation scratch_rotation;
+extern ScratchRotation scratch_rotation2;
 
 #endif

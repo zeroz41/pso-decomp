@@ -119,7 +119,7 @@ void TEffSunShine::render() {
     }
     set_additive_blend();
     begin_screen_draw(1);
-    set_texture_list(reinterpret_cast<NJS_TEXLIST *>(particle_definitions[31].texlist));
+    set_texture_list(particle_definitions[31].texlist);
     set_draw_texture_and_color(particle_definitions[31].texture, -1);
     if (facing < 0.0f) {
         color.argb.a = 0;

@@ -223,7 +223,12 @@ void TDLGraph::draw_percent_text(f32 x, f32 y) {
         } else if (percent > 100) {
             percent = 100;
         }
+#ifdef __MWERKS__
+        // MSL writes a lone '%' that ends the format as it stands; elsewhere it is undefined.
         sprintf(buf, "%3d%", percent);
+#else
+        sprintf(buf, "%3d%%", percent);
+#endif
         draw_outlined_string_right_aligned(x, y, buf);
     }
 }

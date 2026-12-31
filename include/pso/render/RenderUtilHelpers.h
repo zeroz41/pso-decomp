@@ -18,7 +18,7 @@ inline f64 sqrt_double(f64 x) {
         guess = 0.5 * guess * __fnmsub(x, guess * guess, 3.0);
         return x * guess;
     }
-    if (0.0 == x) {
+    if (x == 0.0) {
         return 0.0;
     }
     if (x) {
