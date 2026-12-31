@@ -1,3 +1,4 @@
+#include <ginja/ChunkMaterial.h>
 #include "pso/effect/particle/ParticleFactory.h"
 #include "pso/network/protocol/protocol_types.h"
 #include "pso/object/base/EntityId.h"
@@ -116,9 +117,9 @@ static NJS_OBJECT *model_node_39;
 static NJS_OBJECT *model_node_27;
 static NJS_OBJECT *model_node_3c;
 static NJS_OBJECT *model_node_3f;
-static u8 *node_44_color;
-static u8 *node_27_color;
-static u8 *node_3f_color;
+static ChunkMaterial *node_44_material;
+static ChunkMaterial *node_27_material;
+static ChunkMaterial *node_3f_material;
 
 void VoloptPartsMessage::init() {
     subcommand = SUBCMD_6x18_VOL_OPT2_BOSS_ACTIONS;
@@ -282,9 +283,9 @@ void TBoss3VoloptP02::load_resources() {
     for (j = 0; j < ARRAY_COUNT(chain_nodes_b); j++) {
         chain_nodes_b[j] = find_model_node(render_root, chain_node_ids_b[j]);
     }
-    node_44_color = reinterpret_cast<u8 *>(model_node_44->chunk_model->polygon_list);
-    node_27_color = reinterpret_cast<u8 *>(model_node_27->chunk_model->polygon_list);
-    node_3f_color = reinterpret_cast<u8 *>(model_node_3f->chunk_model->polygon_list);
+    node_44_material = reinterpret_cast<ChunkMaterial *>(model_node_44->chunk_model->polygon_list);
+    node_27_material = reinterpret_cast<ChunkMaterial *>(model_node_27->chunk_model->polygon_list);
+    node_3f_material = reinterpret_cast<ChunkMaterial *>(model_node_3f->chunk_model->polygon_list);
     p02_stats_params = get_battle_stats_params(37);
     p02_attack_params = get_battle_attack_params(37);
     p02_resistance_params = get_battle_resistance_params(37);
@@ -305,9 +306,9 @@ void TBoss3VoloptP02::free_resources() {
 void TBoss3VoloptP02::run_task() {
     f32 wave = sin_table_lookup(pulse_angle);
     s32 previous;
-    node_44_color[6] = (s8)fabs_float(wave * pulse_color[0]);
-    node_44_color[5] = (s8)fabs_float(wave * pulse_color[1]);
-    node_44_color[4] = (s8)fabs_float(wave * pulse_color[2]);
+    node_44_material->diffuse.channel.a = (s8)fabs_float(wave * pulse_color[0]);
+    node_44_material->diffuse.channel.b = (s8)fabs_float(wave * pulse_color[1]);
+    node_44_material->diffuse.channel.g = (s8)fabs_float(wave * pulse_color[2]);
     pulse_angle += pulse_speed;
     if (check_demo_mode() != 1) {
         if (is_actor_dead()) {
@@ -950,7 +951,7 @@ void TBoss3VoloptP02::update_pillar_heal_state() {
         t = 0.083333336f * (this->frame - 18.0f);
         f = MAX(t, 0.0f);
         f = MIN(f, 1.0f);
-        node_27_color[7] = (s8)(255.0f * f);
+        node_27_material->diffuse.channel.r = (s8)(255.0f * f);
         if (this->frame >= 38.0f) {
             Vec out;
             push_matrix_from(identity_matrix);
@@ -1035,8 +1036,8 @@ void TBoss3VoloptP02::update_fade_state() {
         if (frame >= 20.0f) {
             alpha = (s8)(13.421053f * (frame - 20.0f));
         }
-        node_44_color[7] = alpha;
-        node_3f_color[7] = alpha;
+        node_44_material->diffuse.channel.r = alpha;
+        node_3f_material->diffuse.channel.r = alpha;
         pulse_angle = ANGLE_DEGREES(90);
         position.y = 25.0f * __fnmsubs(0.025641026f, this->frame, 1.0f);
         if (this->frame >= 38.0f) {
@@ -1160,8 +1161,8 @@ void TBoss3VoloptP02::reset_visual_state() {
     pulse_color[2] = pulse_color_start[2];
     model_node_3f->evalflags &= ~NJD_EVAL_HIDE;
     model_node_44->evalflags &= ~NJD_EVAL_HIDE;
-    node_44_color[7] = 0xff;
-    node_3f_color[7] = 0xff;
+    node_44_material->diffuse.channel.r = 0xff;
+    node_3f_material->diffuse.channel.r = 0xff;
 }
 
 void TBoss3VoloptP02::spawn_breakup_models() {

@@ -67,7 +67,7 @@
 #include "pso/system/scene/OfflineGameScene.h"
 
 const char *TBoss4Type1::name = "TBoss4Type1";
-f32 lbl_80485AE0[10] = { 0.0f, 0.0f, 0.0f, 25.0f, 2.0f, 25.0f, 0.5f, 0.5f, 0.5f, 0.5f };
+TenchuFuruInitial boss4_tenchu_furu_initial = { { 0.0f, 0.0f, 0.0f }, { 25.0f, 2.0f, 25.0f, 0.5f, 0.5f, 0.5f, 0.5f } };
 s32 boss4_type1_tenchu_hit_effect_ids[2] = { 251, 252 };
 // clang-format off
 TBoss4Type1State boss4_type1_states[11] = {
@@ -173,7 +173,7 @@ void pick_tenchu_furu_spots_around(const Vec *center, f32 min_dist) {
     Vec v;
     out = TBoss4Type2::tenchu_furu_array;
     for (total = 0; total < ARRAY_COUNT(TBoss4Type2::tenchu_furu_array); total++, out++) {
-        VecCopy(out, (const Vec *)lbl_80485AE0);
+        VecCopy(out, &boss4_tenchu_furu_initial.position);
     }
 
     total = 0;

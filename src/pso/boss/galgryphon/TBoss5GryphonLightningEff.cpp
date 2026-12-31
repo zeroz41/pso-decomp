@@ -112,8 +112,8 @@ void TBoss5GryphonLightningEff::render() {
     restore_saved_depth_alpha_state();
 }
 
-s32 TBoss5GryphonLightningEff::calc_segment_uvs(void *vertices) {
-    LightningStripSegment *p = (LightningStripSegment *)vertices;
+s32 TBoss5GryphonLightningEff::calc_segment_uvs(NJS_TEXTURE_VTX *strip) {
+    LightningStripSegment *p = reinterpret_cast<LightningStripSegment *>(strip);
     s32 i;
     s16 flags = this->frame;
     f32 base;

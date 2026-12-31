@@ -225,8 +225,8 @@ LAYOUT_ASSERT(Type3Size, (sizeof(TBoss4Type3) == 0x530));
 
 // A model set drawn faded: its model id table and its weight.
 struct ModelFadeEntry {
-    void *p;
-    f32 f;
+    const s32 *model_ids;
+    f32 weight;
 };
 
 inline void TBoss4Type3::get_defeat_params(u16 *a, u16 *b, u16 *out) {

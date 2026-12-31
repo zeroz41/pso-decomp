@@ -184,4 +184,10 @@ inline void TBoss4Type1::apply_paralysis() {}
 
 inline void TBoss4Type1::apply_poison_status() {}
 
+// Where run-time placement starts each falling tenchu; only position is read.
+struct TenchuFuruInitial {
+    Vec position;
+    f32 unread[7];
+};
+
 #endif

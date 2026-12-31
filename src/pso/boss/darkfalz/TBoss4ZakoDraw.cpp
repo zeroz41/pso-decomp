@@ -40,7 +40,7 @@ void draw_boss4_zako_entries();
 }
 
 NJS_TEXLIST *falz_zako_texture_list;
-void *falz_zako_chunk_model;
+NJS_CNK_MODEL *falz_zako_chunk_model;
 s32 TBoss4ZakoDraw::draw_buffer_index;
 s32 TBoss4ZakoDraw::rotation_phase;
 
@@ -49,7 +49,7 @@ void TBoss4DarkFalz::init_uro_link() {
     NJS_OBJECT *child = get_bml_model(get_dat_resource(), 8)->child;
     child->evalflags &= ~NJD_EVAL_UNIT_ANG;
     if (child->model != NULL) {
-        falz_zako_chunk_model = child->model;
+        falz_zako_chunk_model = child->chunk_model;
         TBoss4ZakoDraw::rotation_phase = 0;
         clear_uro_link_state();
     }

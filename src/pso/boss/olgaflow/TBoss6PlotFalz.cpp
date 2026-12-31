@@ -340,7 +340,6 @@ void TBoss6PlotFalz::move_player_to(TObjPlayer *player, Vec *pos) {
 
 void TBoss6PlotFalz::hold_all_players_for_service() {
     s32 i;
-    void *p;
     TWindowCtrl::suppress_all_slots();
     for (i = 0; i < registered_player_count; i++) {
         TObjPlayer *player = TObjPlayer::get_player_data(i);

@@ -1,3 +1,4 @@
+#include <ginja/ChunkMaterial.h>
 #include "pso/system/memory.h"
 #include "pso/boss/derolle/TBoss2DeRolLe.h"
 #include "pso/system/EnemyBmlResource.h"
@@ -380,11 +381,11 @@ NJS_OBJECT *derolle_breakup_node_child; // the node's own first child
 
 Vec TBoss2DeRolLe::mine_ground_targets[5];
 
-u32 *boss2_derolle_primary_color_targets[3];
+ChunkColor *boss2_derolle_primary_color_targets[3];
 
-TBoss2JointMaterial *derolle_segment_joint_node_offsets[10];
+s16 *derolle_segment_body_materials[10];
 
-TBoss2JointMaterial *boss2_derolle_segment_color_targets[10];
+ChunkColor *boss2_derolle_segment_color_targets[10];
 
 AttackParams *TBoss2DeRolLe::battle_attack_params[3];
 NJS_ARGB derolle_capture_color; // the body colour while it draws (derolle_begin_node_capture)
@@ -579,15 +580,15 @@ void TBoss2DeRolLe::load_resources() {
     res = TBoss2DeRolLe_Define::model_archive;
     // The shell segments' material colour words (just past each chunk list's first 8 bytes).
     n = res->models[2].model->child;
-    for (i = 0; i < ARRAY_COUNT(derolle_segment_joint_node_offsets); i++) {
-        derolle_segment_joint_node_offsets[i] = (TBoss2JointMaterial *)(n->chunk_model->polygon_list + 4);
-        boss2_derolle_segment_color_targets[i] = (TBoss2JointMaterial *)(n->child->chunk_model->polygon_list + 4);
+    for (i = 0; i < ARRAY_COUNT(derolle_segment_body_materials); i++) {
+        derolle_segment_body_materials[i] = n->chunk_model->polygon_list + 4;
+        boss2_derolle_segment_color_targets[i] = (ChunkColor *)(n->child->chunk_model->polygon_list + 4);
         n = n->sibling;
     }
-    boss2_derolle_primary_color_targets[0] = (u32 *)(n->chunk_model->polygon_list + 4);
+    boss2_derolle_primary_color_targets[0] = (ChunkColor *)(n->chunk_model->polygon_list + 4);
     m = n->sibling;
-    boss2_derolle_primary_color_targets[1] = (u32 *)(m->chunk_model->polygon_list + 4);
-    boss2_derolle_primary_color_targets[2] = (u32 *)(m->sibling->chunk_model->polygon_list + 4);
+    boss2_derolle_primary_color_targets[1] = (ChunkColor *)(m->chunk_model->polygon_list + 4);
+    boss2_derolle_primary_color_targets[2] = (ChunkColor *)(m->sibling->chunk_model->polygon_list + 4);
     derolle_breakup_node = find_model_node(res->models[2].model, 77);
     derolle_breakup_node_child = derolle_breakup_node->child;
     for (m2 = 0; m2 < ARRAY_COUNT(derolle_breakup_stub_nodes); m2++) {
@@ -695,7 +696,7 @@ TBoss2DeRolLe::TBoss2DeRolLe(TObject *parent, EnemyPlacement *set_data) : TObjEn
     for (j = 0; j < ARRAY_COUNT(joint_positions); j++) {
         VecCopy(&joint_positions[j], &v);
         pad_5B8[j] = -1;
-        joints[j] = new TBoss2Joint(this, id++, set++, &joint_positions[j], derolle_segment_joint_node_offsets[j],
+        joints[j] = new TBoss2Joint(this, id++, set++, &joint_positions[j], derolle_segment_body_materials[j],
                                     boss2_derolle_segment_color_targets[j]);
     }
     for (i = 0; i < ARRAY_COUNT(mines); i++) {
@@ -1639,11 +1640,12 @@ void TBoss2DeRolLe::update_pulsing_colors() {
     c = 0xFF000000;
     c |= v << 16;
     c |= v >> 2;
-    *boss2_derolle_primary_color_targets[2] = *boss2_derolle_primary_color_targets[0] = SWAP_COLOR_HALVES(c);
+    boss2_derolle_primary_color_targets[2]->word = boss2_derolle_primary_color_targets[0]->word =
+        chunk_color_word(SWAP_COLOR_HALVES(c));
     c = 0xFF000000;
     c |= v << 16;
     c |= v << 8;
-    *boss2_derolle_primary_color_targets[1] = SWAP_COLOR_HALVES(c);
+    boss2_derolle_primary_color_targets[1]->word = chunk_color_word(SWAP_COLOR_HALVES(c));
     ph = pulse_phase;
     for (i = 0; i < 10; i++) {
         ph += 0.2f;
@@ -1658,7 +1660,7 @@ void TBoss2DeRolLe::update_pulsing_colors() {
         c = 0xFF000000;
         c |= v << 16;
         c |= v << 8;
-        boss2_derolle_segment_color_targets[i]->diffuse = SWAP_COLOR_HALVES(c);
+        boss2_derolle_segment_color_targets[i]->word = chunk_color_word(SWAP_COLOR_HALVES(c));
     }
 }
 

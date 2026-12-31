@@ -37,7 +37,7 @@ const char *TObjBoss1Floor::name = "TObjBoss1Floor";
 void TObjBoss1Floor::load_resources() {}
 
 void TObjBoss1Floor::create_instance() {
-    void *obj = new TObjBoss1Floor(tl_02);
+    new TObjBoss1Floor(tl_02);
 }
 
 void TObjBoss1Floor::free_resources() {}

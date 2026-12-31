@@ -1,3 +1,4 @@
+#include <ginja/ChunkMaterial.h>
 #include "types.h"
 #include "pso/render/NinjaUtil.h"
 #include "pso/boss/volopt/TBoss3VoloptCore.h"
@@ -58,7 +59,7 @@ TBoss3VoloptP01Params *TBoss3VoloptP01::movement_params;
 BmlResource *TBoss3VoloptP01::resource_bundle;
 TBreakUpMdlInfo *TBoss3VoloptP01::breakup_model;
 static NJS_OBJECT *volopt_p01_chunk_list;
-static u8 *volopt_p01_breakup_color_ptr;
+static ChunkMaterial *volopt_p01_breakup_material;
 
 static TObjMotionAction volopt_p01_action_table[6] = {
     { MOTION_MODE_LOOP, 0, 15, 0.7f, 0 },    { MOTION_MODE_LOOP, 0, 15, 1.0f, 0x1 },
@@ -143,7 +144,7 @@ void TBoss3VoloptP01::init_breakup_effect() {
     volopt_p01_attack_params = get_battle_attack_params(34);
     volopt_p01_resistance_params = get_battle_resistance_params(34);
     movement_params = (TBoss3VoloptP01Params *)get_battle_movement_params(34);
-    volopt_p01_breakup_color_ptr = reinterpret_cast<u8 *>(volopt_p01_chunk_list->chunk_model->polygon_list);
+    volopt_p01_breakup_material = reinterpret_cast<ChunkMaterial *>(volopt_p01_chunk_list->chunk_model->polygon_list);
 }
 
 void TBoss3VoloptP01::destroy() {
@@ -232,13 +233,13 @@ void TBoss3VoloptP01::render() {
                 draw_chunk_model(model->child->model);
             } else {
                 if (flags & BEHAVIOR_FLAG_PRIMARY_ATTACKING) {
-                    volopt_p01_breakup_color_ptr[7] = 255.0f * fabs_float(sin_table_lookup(pulse_angle));
-                    volopt_p01_breakup_color_ptr[4] = 0;
-                    volopt_p01_breakup_color_ptr[5] = 0;
+                    volopt_p01_breakup_material->diffuse.channel.r = 255.0f * fabs_float(sin_table_lookup(pulse_angle));
+                    volopt_p01_breakup_material->diffuse.channel.g = 0;
+                    volopt_p01_breakup_material->diffuse.channel.b = 0;
                 } else {
-                    volopt_p01_breakup_color_ptr[7] = 0;
-                    volopt_p01_breakup_color_ptr[4] = 0xCC;
-                    volopt_p01_breakup_color_ptr[5] = 0xFF;
+                    volopt_p01_breakup_material->diffuse.channel.r = 0;
+                    volopt_p01_breakup_material->diffuse.channel.g = 0xCC;
+                    volopt_p01_breakup_material->diffuse.channel.b = 0xFF;
                 }
                 draw();
             }

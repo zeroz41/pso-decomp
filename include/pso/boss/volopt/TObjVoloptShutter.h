@@ -2,9 +2,8 @@
 #define PSO_BOSS_VOLOPT_TOBJVOLOPTSHUTTER_H
 
 #include "types.h"
+#include "ginja/NinjaTypes.h"
 #include "pso/system/task/TObject.h"
-
-struct NJS_TEXLIST;
 
 // One of the shutters of Vol Opt's room. CLOSING runs update_shutter_slide
 // (both panels return to 0), OPENING runs update_shutter_state (the panels move
@@ -49,8 +48,8 @@ public:
     void open();
 };
 
-extern void *volopt_shutter_model_a;
-extern void *volopt_shutter_model_b;
+extern NJS_CNK_MODEL *volopt_shutter_model_a;
+extern NJS_CNK_MODEL *volopt_shutter_model_b;
 extern NJS_TEXLIST *volopt_shutter_global_param;
 
 inline void TObjVoloptShutter::close() {

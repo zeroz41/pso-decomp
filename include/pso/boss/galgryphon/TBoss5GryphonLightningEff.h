@@ -23,7 +23,7 @@ public:
     virtual void render();
 
 public:
-    s32 calc_segment_uvs(void *vertices); // vertices: a LightningStripSegment strip
+    s32 calc_segment_uvs(NJS_TEXTURE_VTX *strip);
     // The f512_inazuma.gvm bolt textures: load_boss5_gryphon_resources loads them, TBoss5Gryphon::cleanup frees them.
     static void load_texture();
     static void release_texture();

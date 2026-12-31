@@ -4415,7 +4415,7 @@ force_active:
   - calc_rotated_vector__14TObjEneBm5WolfFlP3VecPl
   - calc_rotated_vector__16TObjEneBm5GibonUFlP3VecPl
   - calc_scale__18TWindowEffectLightFv
-  - calc_segment_uvs__25TBoss5GryphonLightningEffFPv
+  - calc_segment_uvs__25TBoss5GryphonLightningEffFP15NJS_TEXTURE_VTX
   - calc_shock_chance__10TObjActionFP8TObjBaseP8TObjBasef
   - calc_slot_offset_position__18TObjEneBalClawBodyFlP3VecPl
   - calc_font_scale__14TFontSmallTaskFv
@@ -5501,7 +5501,7 @@ force_active:
   - empty_post_damage_hook__FPvPv
   - empty_state__14TObjEneBm5WolfFl
   - empty_warp_overlay_vertices
-  - empty_warp_overlay_zero_vec
+  - empty_warp_overlay_colors
   - enable_fog__15TObjBoss2TunnelFv
   - enable_keyboard_polling
   - enable_particles__13TBoss5GryphonFv

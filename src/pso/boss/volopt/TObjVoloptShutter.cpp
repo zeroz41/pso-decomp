@@ -13,8 +13,8 @@
 
 static const char *TObjVoloptShutter_name = "TObjVoloptShutter";
 
-void *volopt_shutter_model_a;
-void *volopt_shutter_model_b;
+NJS_CNK_MODEL *volopt_shutter_model_a;
+NJS_CNK_MODEL *volopt_shutter_model_b;
 NJS_TEXLIST *volopt_shutter_global_param;
 
 TObjVoloptShutter::TObjVoloptShutter(s32 index) : TObject(tl_04) {

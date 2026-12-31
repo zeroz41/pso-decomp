@@ -352,7 +352,7 @@ public:
     s32 controlTimer;        // as TBoss1Dragon::controlTimer: frames of player control
     u32 facingAngle;         // as TBoss1Dragon::facingAngle: the angle state_circle_flight circles on
     s32 attack_kind;         // as TBoss1Dragon::attack_kind: the breath and fire bullets' attack kind (set_mode_params)
-    const s32 *particle_ids; // TBoss1Dragon reads the same ids through effectResource->particle_ids
+    const s32 *particle_ids; // TBoss1Dragon reads the same ids through its particle_ids
     SubtractiveRng randomState; // as TBoss1Dragon::randomState
     s32 stateStep;              // step and frame counter of the current action, as in TBoss1Dragon
     s32 impactAge;

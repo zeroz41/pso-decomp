@@ -333,7 +333,7 @@ void TBoss6Rock::create_map_csn() {
     ObjectSetData set;
     if (map_csn == 0) {
         VecCopy(&set.position, &rock_point);
-        copy_xyz(set.rotation, const_cast<s32 *>(boss6_rock_set_rotation));
+        copy_xyz(set.rotation, boss6_rock_set_rotation);
         e = boss6_rock_kind_params;
         e += kind_index;
         set.set_params[0] = 2;

@@ -344,8 +344,8 @@ void TBoss3Volopt::load_resources() {
     TBoss3VoloptP02::load_resources();
     TBoss3VoloptHiraisin::init_models();
     TBoss3VoloptMonitor::load_resources();
-    volopt_shutter_model_b = boss3_volopt_resources->models[13].model->model;
-    volopt_shutter_model_a = boss3_volopt_resources->models[13].model->child->model;
+    volopt_shutter_model_b = boss3_volopt_resources->models[13].model->chunk_model;
+    volopt_shutter_model_a = boss3_volopt_resources->models[13].model->child->chunk_model;
     volopt_shutter_global_param = boss3_volopt_resources->models[13].texlist;
     TObjVoloptPillar::cache_target_values();
     TObjVoloptCage::init_break_model();

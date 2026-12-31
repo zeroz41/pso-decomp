@@ -26,10 +26,6 @@ struct ControllerInputContext;
 struct NJS_OBJECT;
 struct Boss1DragonParams;
 
-struct DragonEffectResource {
-    s32 particle_ids[8];
-};
-
 // The steps below are the values stateStep takes inside one mode handler (ENTER sets the first one; the appearance
 // picks MOTION or MOTION_V2). The other handlers use stateStep as a frame counter.
 
@@ -340,7 +336,7 @@ struct TBoss1Dragon : public TObjEneDD_ST {
     s32 facingAngle;
     s32 attack_kind; // the fire attacks' DragonAttackParams kind: ATTACK_KIND_FIRE, ATTACK_KIND_ICE_NO_FREEZE in V2
     TBoss1Dragon_FreezeDamage *attack_collider; // the V2 attacks place this sphere instead of TObjEneDD's effects
-    DragonEffectResource *effectResource;
+    const s32 *particle_ids; // boss1_dragon_normal_action_table or, in Ultimate, boss1_dragon_normal_particle_table
     SubtractiveRng randomState;
     s32 stateStep;
     s32 impactAge;
@@ -501,7 +497,7 @@ DRAGON_OFFSET(action_spin, 0x878);
 DRAGON_OFFSET(airTurnVelocity, 0x658);
 DRAGON_OFFSET(airTurnTime, 0x678);
 DRAGON_OFFSET(controlTimer, 0x768);
-DRAGON_OFFSET(effectResource, 0x778);
+DRAGON_OFFSET(particle_ids, 0x778);
 DRAGON_OFFSET(stateStep, 0x864);
 DRAGON_OFFSET(impactAge, 0x868);
 DRAGON_OFFSET(fallVelocity, 0x87C);

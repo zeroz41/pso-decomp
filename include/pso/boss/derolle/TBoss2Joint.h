@@ -5,14 +5,7 @@
 #include "pso/enemy/TObjEnemyCustom.h"
 #include "pso/enemy/dd/TObjEneDD.h"
 #include "pso/system/NinjaTypes.h"
-
-// A shell segment's material in the De Rol Le body model: TBoss2DeRolLe's tables point just past a
-// material chunk's head (polygon_list + 8), at its diffuse colour word.
-struct TBoss2JointMaterial {
-    u32 diffuse;
-    u8 pad_4[0xC];
-    u16 strip_head; // the following strip chunk's [flags|type] head
-};
+#include <ginja/ChunkMaterial.h>
 
 struct TBoss2Joint : public TObjEneDD {
     // What start_flash flashes for (the rows of joint_flash_colors).
@@ -24,8 +17,14 @@ struct TBoss2Joint : public TObjEneDD {
 
     enum { SHELL_BROKEN = 1 }; // joint_flags
 
-    TBoss2Joint(TObject *parent, u16 entity_id, s32 set_index, const Vec *anchor, TBoss2JointMaterial *body_material,
-                TBoss2JointMaterial *rim_material);
+    // Words of the segment's polygon list, counted from the diffuse colour body_material points at.
+    enum body_material_word_id {
+        BODY_MATERIAL_HEAD = -2, // the material chunk's head
+        BODY_STRIP_HEAD = 8,     // the strip chunk's head
+    };
+
+    TBoss2Joint(TObject *parent, u16 entity_id, s32 set_index, const Vec *anchor, s16 *body_material,
+                ChunkColor *rim_material);
     virtual ~TBoss2Joint();
     void update_flash_color();
     virtual void run_task();
@@ -52,12 +51,12 @@ struct TBoss2Joint : public TObjEneDD {
     void update_position_history();
     void init_params();
 
-    s32 joint_flags;                    // SHELL_BROKEN
-    const Vec *anchor;                  // run_task copies the joint's position from it (a TBoss2DeRolLe body point)
-    s32 shell_hp;                       // damage taken while the shell holds; break_shell runs when it reaches 0
-    TBoss2JointMaterial *body_material; // from TBoss2DeRolLe's derolle_segment_joint_node_offsets
-    TBoss2JointMaterial *rim_material;  // from TBoss2DeRolLe's boss2_derolle_segment_color_targets
-    u32 color;                          // packed ARGB that apply_flash_color writes into the materials
+    s32 joint_flags;          // SHELL_BROKEN
+    const Vec *anchor;        // run_task copies the joint's position from it (a TBoss2DeRolLe body point)
+    s32 shell_hp;             // damage taken while the shell holds; break_shell runs when it reaches 0
+    s16 *body_material;       // the segment's polygon list at its diffuse colour (body_material_word_id)
+    ChunkColor *rim_material; // the diffuse colour of the segment's child node
+    u32 color;                // packed ARGB that apply_flash_color writes into the materials
     f32 pad_3a4;
     f32 flash; // flash_color's weight, fading by 0.05 per frame
     NJS_ARGB flash_color;

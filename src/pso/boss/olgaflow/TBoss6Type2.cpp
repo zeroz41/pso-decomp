@@ -208,7 +208,7 @@ TBoss6Type2::TBoss6Type2(TObject *parent, Boss6BodySpawnParams *params) : TObjEn
     texlist = 0;
     model = 0;
     VecCopy(&position, &TBoss6Type2::initial_position);
-    copy_xyz(&rotation, const_cast<s32 *>(initial_rotation));
+    copy_xyz(&rotation, initial_rotation);
     VecCopy(&prev_position, VecCopy(&home_position, VecCopy(&center, &position)));
     init_collision_body_parts(boss6_type2_collision_parts, ARRAY_COUNT(boss6_type2_collision_parts));
     advance_position();
