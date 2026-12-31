@@ -3,7 +3,9 @@
 #include <dolphin/os/OSInterrupt.h>
 #include <musyx/runtime/musyx_internal.h>
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 
 static ARAMTransferQueue aramQueueLo;
 static ARAMTransferQueue aramQueueHi;
@@ -261,4 +263,6 @@ void aramFreeStreamBuffer(u8 id) {
     aramFreeStreamBuffers = fSb;
 }
 
+#ifdef __cplusplus
 }
+#endif

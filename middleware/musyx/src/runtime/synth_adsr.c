@@ -2,7 +2,9 @@
 #include <musyx/runtime/musyx_internal.h>
 #include <musyx/runtime/musyx_internal.h>
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 
 u32 adsrConvertTimeCents(s32 timeCents) {
     return (u32)(1000.0f * powf(2.0f, 1.27156579e-08f * (f32)timeCents));
@@ -217,4 +219,6 @@ u32 adsrHandleLowPrecision(ADSR_VARS *adsr, u16 *adsr_start, u16 *adsr_delta) {
     return 0;
 }
 
+#ifdef __cplusplus
 }
+#endif

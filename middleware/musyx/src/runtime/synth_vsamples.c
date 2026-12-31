@@ -1,6 +1,8 @@
 #include <musyx/runtime/musyx_internal.h>
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 
 typedef struct SND_VIRTUALSAMPLE_INFO {
     u16 smpID;
@@ -240,4 +242,6 @@ void vsSampleUpdates(void) {
     }
 }
 
+#ifdef __cplusplus
 }
+#endif

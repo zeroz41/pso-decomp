@@ -7,7 +7,9 @@
 #include <dolphin/base/PPCArch.h>
 #include <musyx/runtime/musyx_internal.h>
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 
 #define OSCachedToPhysical(caddr) ((uaddr)((u8 *)(caddr) - 0x80000000))
 static inline void callUserCallback(void) {
@@ -158,4 +160,6 @@ volatile u16 hwIrqLevel;
 volatile s32 oldState;
 u8 salAIBufferIndex;
 
+#ifdef __cplusplus
 }
+#endif

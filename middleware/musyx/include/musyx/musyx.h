@@ -201,7 +201,9 @@ typedef struct SND_HOOKS {
     void (*free)(void *addr);
 } SND_HOOKS;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void sndSetHooks(SND_HOOKS *hooks);
 void sndSetAuxProcessingCallbacks(u8 studio, SND_AUX_CALLBACK auxA, void *userA, u8 midiA, SND_SEQID seqIDA,
                                   SND_AUX_CALLBACK auxB, void *userB, u8 midiB, SND_SEQID seqIDB);
@@ -228,6 +230,8 @@ u32 sndStreamActivate(u32 stid);
 void sndStreamDeactivate(u32 stid);
 u32 sndPushGroup(void *prj_data, u16 gid, void *samples, void *sdir, void *pool);
 u32 sndPopGroup(void);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

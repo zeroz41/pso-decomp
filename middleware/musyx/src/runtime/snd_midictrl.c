@@ -1,7 +1,9 @@
 #include <string.h>
 #include <musyx/runtime/musyx_internal.h>
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 
 const u8 midi_ctrl_cold_reset_values[134] = {
     0, 0, 0, 0, 0, 0, 0, 127, 0, 0, 64, 127, 0, 0, 0, 0,
@@ -719,4 +721,6 @@ void inpSetExCtrl(SynthVoice *svoice, u8 ctrl, s16 v) {
     }
 }
 
+#ifdef __cplusplus
 }
+#endif

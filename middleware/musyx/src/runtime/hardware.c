@@ -1,7 +1,9 @@
 #include <dolphin/os/OSCache.h>
 #include <musyx/runtime/musyx_internal.h>
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 
 s8 salTimeOffset;
 SND_HOOKS salHooks;
@@ -442,4 +444,6 @@ u32 hwVoiceInStartup(s32 v) {
     return dspVoice[v].state == 1;
 }
 
+#ifdef __cplusplus
 }
+#endif

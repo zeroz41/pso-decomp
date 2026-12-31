@@ -1,7 +1,9 @@
 #include <dolphin/os/OSCache.h>
 #include <musyx/runtime/musyx_internal.h>
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 
 typedef struct STREAM_INFO {
     u32 stid;
@@ -622,4 +624,6 @@ void sndStreamDeactivate(u32 stid) {
     }
     hwEnableIrq();
 }
+#ifdef __cplusplus
 }
+#endif

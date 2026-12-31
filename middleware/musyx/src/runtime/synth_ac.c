@@ -1,6 +1,8 @@
 #include <musyx/runtime/musyx_internal.h>
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 
 f32 toneup_tab[128] = {
     1.0f, 1.0594635f, 1.1224623f, 1.1892071f, 1.2599211f, 1.3348398f, 1.4142141f, 1.4983072f,
@@ -65,4 +67,6 @@ u32 sndGetPitch(u8 note, u32 r) {
     return 4096.0f * v / (f32)synthInfo.mixFrq;
 }
 
+#ifdef __cplusplus
 }
+#endif

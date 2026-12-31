@@ -1,6 +1,8 @@
 #include <musyx/runtime/musyx_internal.h>
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 
 u32 last_rnd = 1;
 
@@ -126,4 +128,6 @@ u32 sndConvert2Ms(u32 time) {
     return time >> 8;
 }
 
+#ifdef __cplusplus
 }
+#endif

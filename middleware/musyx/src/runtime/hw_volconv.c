@@ -15,7 +15,9 @@ typedef struct SAL_PANINFO {
     f32 rpan_fm;
 } SAL_PANINFO;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 
 static f32 musyx_vol_tab[129] = {
     0.f,           3.0518499e-05f, 0.000152593f,  0.000396741f,  0.00070192601f,
@@ -161,4 +163,6 @@ void salCalcVolume(u8 voltab_index, SAL_VOLINFO *vi, f32 vol, u32 pan, u32 span,
     }
 }
 
+#ifdef __cplusplus
 }
+#endif

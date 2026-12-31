@@ -159,7 +159,9 @@ typedef struct SynthSeqInstance {
     SynthSeqSection section[16];
 } SynthSeqInstance;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 
 SynthSeqNote seqNote[256];
 SynthSeqInstance seqInstance[8];
@@ -1519,4 +1521,6 @@ SynthSeqInstance *seqFreeList;
 SynthSeqInstance *seqPausedList;
 SynthSeqInstance *seqActiveList;
 
+#ifdef __cplusplus
 }
+#endif

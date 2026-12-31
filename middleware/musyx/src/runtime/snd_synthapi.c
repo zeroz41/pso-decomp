@@ -1,7 +1,9 @@
 #include <musyx/musyx.h>
 #include <musyx/runtime/musyx_internal.h>
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 
 s32 sndFXCtrl(u32 vid, u8 ctrl, u8 value) {
     s32 ret;
@@ -158,4 +160,6 @@ void synthRemoveStudioInput(u8 studio, SND_STUDIO_INPUT *in_desc) {
     hwRemoveInput(studio, in_desc);
 }
 
+#ifdef __cplusplus
 }
+#endif

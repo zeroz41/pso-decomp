@@ -3,7 +3,9 @@
 #include <dolphin/os/OSTime.h>
 #include <musyx/runtime/musyx_internal.h>
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 
 DSPstudioinfo dspStudio[8];
 
@@ -1292,4 +1294,6 @@ void salHandleAuxProcessing(void) {
     }
 }
 
+#ifdef __cplusplus
 }
+#endif
