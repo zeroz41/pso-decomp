@@ -24,13 +24,19 @@
 #include <dolphin/ar.h>
 #include "pso/system/task/TMainTask.h"
 
+// A floor's set file (o.dat or e.dat) as read from the disc: a list of object rows or of enemy records.
+union MapSetFile {
+    FloorObjectSetRow objects[1];
+    EnemySetRecord enemies[1];
+};
+
 s32 map_set_data_handle_a;
 s32 map_set_data_handle_b;
 s32 map_set_object_id_counter;
 s32 next_enemy_set_actor_id;
 s32 map_object_id_counter;
 s32 map_set_enemy_id_counter;
-u8 *map_set_file_buffer;
+MapSetFile *map_set_file_buffer;
 s32 map_set_file_buffer_size;
 
 void swap_floor_set_flags_header(FloorSetFlagsHeader *header) {
@@ -211,7 +217,7 @@ void clear_map_set_data(void) {
 }
 
 s32 init_handle(s32 size) {
-    u8 *buffer = static_cast<u8 *>(alloc(size));
+    MapSetFile *buffer = static_cast<MapSetFile *>(alloc(size));
     map_set_file_buffer = buffer;
     if (buffer != NULL) {
         map_set_file_buffer_size = size;
@@ -309,14 +315,14 @@ s32 load_area_object_set(s32 floor, s32 area, s32 terrain, s32 entities) {
     if (len > map_set_file_buffer_size) {
         return 0;
     }
-    r = (FloorObjectSetRow *)map_set_file_buffer;
+    r = map_set_file_buffer->objects;
     n = len / sizeof(FloorObjectSetRow);
     for (i = 0; i < n; i++, r++) {
         swap_object_row_endian(r);
         r->flags = 0;
     }
-    assign_object_ids((FloorObjectSetRow *)map_set_file_buffer, n, area);
-    load_object_set_entries(floor, (FloorObjectSetRow *)map_set_file_buffer, len);
+    assign_object_ids(map_set_file_buffer->objects, n, area);
+    load_object_set_entries(floor, map_set_file_buffer->objects, len);
     return 1;
 }
 
@@ -366,14 +372,14 @@ s32 load_area_enemy_set(s32 floor, s32 area, s32 terrain, s32 entities) {
     if (size > map_set_file_buffer_size) {
         return 0;
     }
-    p = (EnemySetRecord *)map_set_file_buffer;
+    p = map_set_file_buffer->enemies;
     count = (u32)size / sizeof(EnemySetRecord);
     for (i = 0; i < count; i++, p++) {
         bswap_enemy_set_row(p);
         p->flags = 0;
     }
-    reserve_enemy_set_actor_ids((EnemySetRecord *)map_set_file_buffer, count, area);
-    init_floor_enemy_count(floor, (EnemySetRecord *)map_set_file_buffer, size);
+    reserve_enemy_set_actor_ids(map_set_file_buffer->enemies, count, area);
+    init_floor_enemy_count(floor, map_set_file_buffer->enemies, size);
     return 1;
 }
 
@@ -454,15 +460,15 @@ s32 load_object_set_file(s32 idx, const char *filename) {
     if (size > map_set_file_buffer_size) {
         return 0;
     }
-    p = (FloorObjectSetRow *)map_set_file_buffer;
+    p = map_set_file_buffer->objects;
     n = size / sizeof(FloorObjectSetRow);
     for (i = 0; i < n; i++, p++) {
         swap_object_row_endian(p);
         p->flags = 0;
     }
     area = get_floor_area(idx);
-    assign_object_ids((FloorObjectSetRow *)map_set_file_buffer, n, area);
-    load_object_set_entries(idx, (FloorObjectSetRow *)map_set_file_buffer, size);
+    assign_object_ids(map_set_file_buffer->objects, n, area);
+    load_object_set_entries(idx, map_set_file_buffer->objects, size);
     return 1;
 }
 
@@ -481,15 +487,15 @@ s32 load_enemy_set_file(s32 idx, const char *filename) {
     if (size > map_set_file_buffer_size) {
         return 0;
     }
-    p = (EnemySetRecord *)map_set_file_buffer;
+    p = map_set_file_buffer->enemies;
     n = size / sizeof(EnemySetRecord);
     for (i = 0; i < n; i++, p++) {
         bswap_enemy_set_row(p);
         p->flags = 0;
     }
     floor = get_floor_area(idx);
-    reserve_enemy_set_actor_ids((EnemySetRecord *)map_set_file_buffer, n, floor);
-    init_floor_enemy_count(idx, (EnemySetRecord *)map_set_file_buffer, size);
+    reserve_enemy_set_actor_ids(map_set_file_buffer->enemies, n, floor);
+    init_floor_enemy_count(idx, map_set_file_buffer->enemies, size);
     return 1;
 }
 
