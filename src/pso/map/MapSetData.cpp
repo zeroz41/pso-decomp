@@ -24,12 +24,6 @@
 #include <dolphin/ar.h>
 #include "pso/system/task/TMainTask.h"
 
-// A floor's set file (o.dat or e.dat) as read from the disc: a list of object rows or of enemy records.
-union MapSetFile {
-    FloorObjectSetRow objects[1];
-    EnemySetRecord enemies[1];
-};
-
 s32 map_set_data_handle_a;
 s32 map_set_data_handle_b;
 s32 map_set_object_id_counter;
