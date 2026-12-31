@@ -57,7 +57,7 @@ s32 TObjInfoCol::is_target_in_range(f32 radius_squared) {
     return 0;
 }
 
-void G_Unknown_6x78::bswap() {
+void G_ToggleClientTimer_6x78::bswap() {
     bswap_header();
     bswap_16(&client_id);
     bswap_16(&unused1);

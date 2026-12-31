@@ -75,7 +75,7 @@ TMenuListEntry(GameListEntry,
 
 TMenuListEntry(LobbyListEntry, LobbyListEntry();
 
-               u32 smth;);
+               u32 unused;);
 
 TMenuListEntry(QuestListEntry, QuestListEntry();
 

@@ -115,7 +115,7 @@ inline void TPlyMeetUserExtension::bswap() {
     for (int i = 0; i < ARRAY_COUNT(tags); ++i) {
         tags[i].bswap();
     }
-    bswap_32(&unknown);
+    bswap_32(&unused);
 }
 
 inline void TRecvPsoRegistConnect::bswap() {

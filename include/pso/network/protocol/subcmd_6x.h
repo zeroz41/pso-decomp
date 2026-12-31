@@ -1712,9 +1712,9 @@ struct G_EnterOffFloorState_6x57 : G_ClientIDHeader {
 
 LAYOUT_ASSERT(G_EnterOffFloorState_6x57Size, sizeof(G_EnterOffFloorState_6x57) == 0x4);
 
-// 6x78: Toggles the TObjHashi entry of a client. Received by handle_6x78. Used by our code; size
+// 6x78: Starts the 300-frame timer of a client (TObjHashi.cpp), or clears it while it runs. Received by handle_6x78. Used by our code; size
 // not checked against a sender yet. The header is byte-swapped as a G_ClientIDHeader.
-struct G_Unknown_6x78 : G_ClientIDHeader {
+struct G_ToggleClientTimer_6x78 : G_ClientIDHeader {
     u16 client_id;
     u16 unused1;
     u32 unused2;

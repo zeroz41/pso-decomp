@@ -64,7 +64,7 @@ template <> inline void TMenuList<LobbyListEntry, 16, 0>::bswap() {
 
 inline void LobbyListEntry::bswap() {
     tag.bswap();
-    bswap_32(&smth);
+    bswap_32(&unused);
 }
 
 inline void TRecvDownload::bswap() {
