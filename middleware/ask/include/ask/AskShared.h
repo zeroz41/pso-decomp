@@ -144,7 +144,7 @@ AskEntryNode *expand_item_entries(s32 start, s32 end, const AskItemNode *t);
 extern AskCachePage *file_page_cache_head;
 extern AskCachedNameIndex name_cache_index;
 s32 lookup_name_prefix(char *name, s16 name_len, AskNameLookupResult *out);
-void find_best_matching_entry(u8 *data, s32 key, s32 sub_key, s32 *best, u8 *dst, s32 flags);
+void find_best_matching_entry(u8 *data, s32 key, s32 sub_key, s32 *best, AskTextRecord *dst, s32 flags);
 extern const char ask_header_signature[];
 void collect_matching_entries(u8 *data, s32 key, s32 sub_key, s32 *cnt, s32 *total, u8 *buf, s32 flags);
 extern u8 *allowed_char_bitmap;

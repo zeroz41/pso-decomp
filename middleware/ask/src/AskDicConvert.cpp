@@ -744,7 +744,8 @@ def:
         }
         goto def;
     } else {
-        if (find_best_slot_entry(t->x4, t->a, t->b, ASK_RECORD_BUFFER(base)) <= 0) {
+        if (find_best_slot_entry(t->x4, t->a, t->b,
+                                 reinterpret_cast<AskTextRecord *>(ASK_RECORD_BUFFER(base))) <= 0) {
             goto def;
         }
     }
@@ -2729,7 +2730,7 @@ s32 read_ask_chunk(u32 id, u8 key, u8 sub_key, u8 *buf, s32 *out) {
     return 1;
 }
 
-void find_best_matching_entry(u8 *data, s32 key, s32 sub_key, s32 *best, u8 *dst, s32 flags) {
+void find_best_matching_entry(u8 *data, s32 key, s32 sub_key, s32 *best, AskTextRecord *dst, s32 flags) {
     u8 *p;
     u8 *rec;
     u8 *end;
@@ -2762,7 +2763,7 @@ void find_best_matching_entry(u8 *data, s32 key, s32 sub_key, s32 *best, u8 *dst
         }
     }
     if (*best > start_best) {
-        out = (AskTextRecord *)dst;
+        out = dst;
         out->key = flags | (found - data);
         text = found + 2;
         out->attribute = found[1];
@@ -2774,7 +2775,7 @@ void find_best_matching_entry(u8 *data, s32 key, s32 sub_key, s32 *best, u8 *dst
     }
 }
 
-s32 find_best_slot_entry(s32 id, u8 key, u8 sub_key, void *dst) {
+s32 find_best_slot_entry(s32 id, u8 key, u8 sub_key, AskTextRecord *dst) {
     s32 a;
     s32 b;
     s32 c;
@@ -2789,10 +2790,10 @@ s32 find_best_slot_entry(s32 id, u8 key, u8 sub_key, void *dst) {
     }
     best = -1;
     if (a != -1) {
-        find_best_matching_entry(get_cached_page(page) + a, key, sub_key, &best, (u8 *)dst, 0);
+        find_best_matching_entry(get_cached_page(page) + a, key, sub_key, &best, dst, 0);
     }
     if (b != -1) {
-        find_best_matching_entry(get_buffer_ptr(b), key, sub_key, &best, (u8 *)dst, 0x8000);
+        find_best_matching_entry(get_buffer_ptr(b), key, sub_key, &best, dst, 0x8000);
     }
     if (best == -1) {
         return 0;

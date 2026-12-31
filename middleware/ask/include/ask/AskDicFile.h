@@ -35,7 +35,7 @@ s32 ask_char_is_digit(u8 ch);
 s32 ask_char_is_alnum(u8 ch);
 s32 format_number_current_mode(const u8 *input, s32 length, AskTextRecord *output);
 s32 release_slot_entry(u32 index);
-s32 find_best_slot_entry(s32 id, u8 key, u8 sub_key, void *dst);
+s32 find_best_slot_entry(s32 id, u8 key, u8 sub_key, AskTextRecord *dst);
 s32 save_and_close_ask_dictionary(void);
 s32 open_ask_dictionary(s8 *name);
 extern "C" {
