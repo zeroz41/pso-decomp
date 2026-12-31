@@ -486,7 +486,7 @@ void TObjPlayer::update_input_and_draw() {
     update_action_animation();
 }
 
-void TObjPlayer::init_model_buffer_and_actions(void *data) {
+void TObjPlayer::init_model_buffer_and_actions(PlayerSyncRecord *record) {
     joint_matrices = shared_model_buffer[get_entity_id()];
     select_class_action_provider();
     action_provider->load_motions(get_entity_id());
@@ -665,7 +665,7 @@ void TObjPlayer::update_state() {
     }
 }
 
-void TObjPlayer::init_session_area_sync(void *record) {}
+void TObjPlayer::init_session_area_sync(PlayerSyncRecord *record) {}
 
 // A saved character's technique levels.
 void TObjPlayer::init_saved_technique_caps(TPlyCharData *record) {
@@ -721,7 +721,7 @@ void TObjPlayer::reset_area_entry_state() {
     }
 }
 
-void TObjPlayer::init_battle(void *record) {
+void TObjPlayer::init_battle(PlayerSyncRecord *record) {
     assign_owner_ids();
     ::set_position_known_flag(this);
     appear_fade.begin();
@@ -1043,7 +1043,7 @@ void TObjPlayer::update_lock_on_cursor() {
         m->reset_and_spawn_cursors();
 }
 
-void TObjPlayer::clear_lock_on_cursor(void *data) {
+void TObjPlayer::clear_lock_on_cursor(PlayerSyncRecord *record) {
     this->lock_on_cursor = NULL;
 }
 
@@ -5953,7 +5953,7 @@ s32 TObjPlayer::calc_battle_score() {
     return (s32)v;
 }
 
-int TObjPlayer::read_current_floor_area(void *p) {
+int TObjPlayer::read_current_floor_area(TObjPlayer *player) {
     return ((int)get_current_floor_area());
 }
 

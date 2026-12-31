@@ -659,7 +659,7 @@ struct TObjPlayer : public TObjAction {
     void init_collision_body();
     void create_lockon_cursor();
     void update_lock_on_cursor();
-    void clear_lock_on_cursor(void *data);
+    void clear_lock_on_cursor(PlayerSyncRecord *record);
     void setup_fresh_player_state(TPlyCharData *char_data);
     void init_class_flags(PlayerSyncRecord *record);
     void load_pending_actions_from_sync_record(PlayerSyncRecord *record);
@@ -679,7 +679,7 @@ struct TObjPlayer : public TObjAction {
     void free_loaded_buffers();
     void init_body_parts(disp_data_part2 *visual);
     void init_model_and_idle_pose();
-    void init_model_buffer_and_actions(void *data);
+    void init_model_buffer_and_actions(PlayerSyncRecord *record);
     s32 is_local_or_split_screen();
     int deliver_attack_hits(f32 damage_scale);
     void render_shadows();
@@ -1243,7 +1243,7 @@ struct TObjPlayer : public TObjAction {
     s32 check_technique_castable();
     void sync_current_floor();
     void sync_current_area();
-    static int read_current_floor_area(void *p);
+    static int read_current_floor_area(TObjPlayer *player);
     void set_flag_drop_weapon_on_death();
     void disable_drop_weapon_on_death();
     static void update_photon_chair(TObjPlayer *player);
@@ -1399,7 +1399,7 @@ struct TObjPlayer : public TObjAction {
     void init_player_substructs(const TPlyDispConfig *config);
     void init_action_palette_defaults();
     void send_respawn_position();
-    void init_battle(void *data);
+    void init_battle(PlayerSyncRecord *record);
     void reset_area_entry_state();
     void send_6x30_change_player_level();
     void swap_inventory_items(s32 first_id, s32 second_id);
@@ -1619,7 +1619,7 @@ struct TObjPlayer : public TObjAction {
     // Per-part init steps: from a joining player's record and from a saved character.
     void init_session_technique_caps(PlayerSyncRecord *record);
     void init_saved_technique_caps(TPlyCharData *record);
-    void init_session_area_sync(void *record);
+    void init_session_area_sync(PlayerSyncRecord *record);
     s32 build_player_equipment_requirement_stats(PlayerRequirementStats *player_requirement_stats);
     int is_android_player();
     void update_player_action_palette(u8 slot);
