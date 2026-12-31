@@ -426,7 +426,6 @@ void TItemLoadPrsAfs::update_state() {
         return;
     case AFS_FILE_LOAD_READ_DONE:
         on_loaded();
-    case 3:
         return;
     }
 }
